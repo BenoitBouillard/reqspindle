@@ -79,7 +79,7 @@ def test_all_types_have_no_future_policy(project_factory):
     ("root", "GIT_ROOT_INVALID", 2), ("api", "SOURCE_COUNT_UNSUPPORTED", 1),
 ])
 def test_config_and_git_failure_codes(project_factory, kind, code, exit_code):
-    project = project_factory()
+    project = project_factory(initialize=kind != "root")
     config = project / "reqspindle.yaml"
     env = None
     if kind == "missing":
@@ -94,8 +94,6 @@ def test_config_and_git_failure_codes(project_factory, kind, code, exit_code):
         config.write_bytes(b'config_version: "0.1"\nunknown: true\n')
     elif kind == "git":
         env = {**os.environ, "PATH": ""}
-    elif kind == "root":
-        shutil.rmtree(project / ".git")
     elif kind == "api":
         shutil.copyfile(ROOT / "examples/apiscale/reqspindle.yaml", config)
     data = payload(cli(project, env=env), exit_code)

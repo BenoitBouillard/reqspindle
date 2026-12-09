@@ -24,13 +24,14 @@ def commit(project):
 
 @pytest.fixture
 def project_factory(tmp_path):
-    def make(example="minimal", *, committed=True, name="project"):
+    def make(example="minimal", *, committed=True, initialize=True, name="project"):
         root = tmp_path / name
         shutil.copytree(ROOT / "examples" / example, root)
-        git(root, "init", "-q")
-        git(root, "config", "core.autocrlf", "false")
-        if committed:
-            commit(root)
+        if initialize:
+            git(root, "init", "-q")
+            git(root, "config", "core.autocrlf", "false")
+            if committed:
+                commit(root)
         return root
 
     return make

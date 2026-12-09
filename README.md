@@ -51,4 +51,4 @@ For a clean-install check, install the wheel in a separate fresh virtual environ
 
 Start with [AGENTS.md](AGENTS.md) and review the affected requirements before proposing implementation changes. The [project configuration](reqspindle.yaml) points to this repository's own artifact directories. [Examples](examples/README.md) include a minimal project and a proposed ApiScale collection layout. They use independent namespaces.
 
-Released source in this repository uses the [Apache License 2.0](LICENSE).
+ReqSpindle uses the [Apache License 2.0](LICENSE).

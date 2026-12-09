@@ -127,3 +127,12 @@ def test_relationship_errors_and_precedence():
     duplicate = next(d for d in data["diagnostics"] if d["code"] == "DUPLICATE_ID")
     assert duplicate["location"] == loc and duplicate["related_locations"] == [loc]
     assert any(d["code"] == "RELATION_CARDINALITY_INVALID" for d in data["diagnostics"])
+
+
+@pytest.mark.parametrize("name", ["NUL", "NUL.yaml", "COM¹.txt", "CONOUT$", "report:stream", "path.",
+                                  "path ", "sub\\path", "sub/path"])
+def test_windows_native_path_spelling_is_inert(name):
+    from reqspindle.filesystem import safe_windows_entry
+
+    assert not safe_windows_entry(name)
+    assert safe_windows_entry("report[1].yaml")

@@ -1,6 +1,7 @@
 """Confined file reads and case-sensitive, segment-based discovery."""
 
 from contextlib import contextmanager
+from fnmatch import fnmatchcase
 import os
 from pathlib import Path
 import re
@@ -12,6 +13,16 @@ FILE_LIMIT = 5 * 1024 * 1024
 TOTAL_LIMIT = 100 * 1024 * 1024
 FILE_COUNT = 10_000
 DEVICE = re.compile(r"(?:CON|PRN|AUX|NUL|COM[1-9¹²³]|LPT[1-9¹²³])", re.IGNORECASE)
+
+
+def safe_windows_entry(name):
+    """Reject names that Win32 could interpret as devices or alternate streams."""
+    return (
+        name not in ("", ".", "..") and not name.endswith((" ", "."))
+        and not any(ch in '\\/:<>|"*?' or ord(ch) < 32 or ord(ch) == 127 for ch in name)
+        and not DEVICE.fullmatch(name.split(".", 1)[0].rstrip(" "))
+        and name.split(".", 1)[0].rstrip(" ").upper() not in {"CONIN$", "CONOUT$"}
+    )
 
 
 def unsafe_stat(info):
@@ -59,6 +70,8 @@ class Directory:
 
     def stat(self, name):
         if os.name == "nt":
+            if not safe_windows_entry(name):
+                raise Problem("PATH_UNSAFE")
             return (self.path / name).lstat()
         return os.stat(name, dir_fd=self.descriptor, follow_symlinks=False)
 
@@ -143,14 +156,12 @@ def patterns(includes):
 def discover(root, includes, eligible, forbidden, on_error):
     """Visit matching paths only. Git eligibility gates regular artifact files."""
     selected = set()
-    compiled = [[re.compile(re.escape(p).replace(r"\*", ".*"), re.DOTALL) for p in parts]
-                for parts in includes]
 
     def visit(directory, prefix, pending):
         for name in sorted(directory.names()):
             if name.casefold() == ".git":
                 continue
-            matching = [parts[1:] for parts in pending if parts[0].fullmatch(name)]
+            matching = [parts[1:] for parts in pending if fnmatchcase(name, parts[0])]
             if not matching:
                 continue
             logical = "/".join((*prefix, name))
@@ -181,7 +192,7 @@ def discover(root, includes, eligible, forbidden, on_error):
             except OSError as exc:
                 raise Problem("INPUT_UNREADABLE") from exc
 
-    visit(root, (), compiled)
+    visit(root, (), includes)
     return sorted(selected)
 
 
