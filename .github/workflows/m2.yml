@@ -8,7 +8,7 @@ on:
       run_macos:
         type: boolean
         description: Include the two macOS targets
-        default: true
+        default: false
 
 permissions:
   contents: read

@@ -1,0 +1,194 @@
+{
+  "revision": "4853cda2ebc1bcd4709155afc560a7766eb4a025",
+  "workflow_run": 48358216846,
+  "job_log_excerpts": [
+    {
+      "id": 148497222878,
+      "lines": [
+        "﻿2026-12-09T17:10:01.7948793Z Current runner version: '2.338.2'\r",
+        "2026-12-09T17:10:01.7979584Z Version: 20261111.635\r",
+        "2026-12-09T17:10:01.7989968Z Image: windows-2025-vs2026\r",
+        "2026-12-09T17:10:01.7990628Z Version: 20261129.326.1\r",
+        "2026-12-09T17:10:05.1937900Z ##[group]Getting Git version info\r",
+        "2026-12-09T17:10:05.1940717Z git version 2.56.1.windows.1\r",
+        "2026-12-09T17:10:10.3167406Z   python-version: 3.11\r",
+        "2026-12-09T17:10:34.4713200Z platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0\r",
+        "2026-12-09T17:11:04.8318173Z ======================= 636 passed, 4 skipped in 31.42s =======================\r",
+        "2026-12-09T17:11:11.0369852Z Artifact m2-windows-latest-python-3.11.zip successfully finalized. Artifact ID 16309184060\r",
+        "2026-12-09T17:11:11.0370940Z Artifact m2-windows-latest-python-3.11 has been successfully uploaded! Final size is 112105 bytes. Artifact ID is 16309184060\r",
+        "2026-12-09T17:11:11.4655528Z git version 2.56.1.windows.1\r"
+      ]
+    },
+    {
+      "id": 148497223038,
+      "lines": [
+        "﻿2026-12-09T17:10:02.0333458Z Current runner version: '2.338.2'",
+        "2026-12-09T17:10:02.0423442Z Version: 20261111.635",
+        "2026-12-09T17:10:02.0440767Z Image: ubuntu-26.04",
+        "2026-12-09T17:10:02.0441817Z Version: 20261129.15.1",
+        "2026-12-09T17:10:03.3411708Z ##[group]Getting Git version info",
+        "2026-12-09T17:10:03.3422111Z [command]/usr/bin/git version",
+        "2026-12-09T17:10:03.3477035Z git version 2.56.1",
+        "2026-12-09T17:10:04.3924614Z   python-version: 3.11",
+        "2026-12-09T17:10:16.2500917Z platform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0",
+        "2026-12-09T17:10:31.6263813Z ======================= 639 passed, 1 skipped in 15.65s ========================",
+        "2026-12-09T17:10:36.6799519Z Artifact m2-ubuntu-latest-python-3.11.zip successfully finalized. Artifact ID 16311807213",
+        "2026-12-09T17:10:36.6801245Z Artifact m2-ubuntu-latest-python-3.11 has been successfully uploaded! Final size is 111451 bytes. Artifact ID is 16311807213",
+        "2026-12-09T17:10:37.0102845Z [command]/usr/bin/git version",
+        "2026-12-09T17:10:37.0226733Z git version 2.56.1"
+      ]
+    },
+    {
+      "id": 148497223070,
+      "lines": [
+        "﻿2026-12-09T17:10:01.8578593Z Current runner version: '2.338.2'\r",
+        "2026-12-09T17:10:01.8610655Z Version: 20261207.648\r",
+        "2026-12-09T17:10:01.8620990Z Image: windows-2025-vs2026\r",
+        "2026-12-09T17:10:01.8621700Z Version: 20261207.335.1\r",
+        "2026-12-09T17:10:03.7209334Z ##[group]Getting Git version info\r",
+        "2026-12-09T17:10:03.7213618Z git version 2.56.1.windows.2\r",
+        "2026-12-09T17:10:10.4809660Z   python-version: 3.14\r",
+        "2026-12-09T17:10:28.1949644Z platform win32 -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0\r",
+        "2026-12-09T17:10:58.5797160Z ======================= 636 passed, 4 skipped in 30.63s =======================\r",
+        "2026-12-09T17:11:04.7302374Z Artifact m2-windows-latest-python-3.14.zip successfully finalized. Artifact ID 16309279083\r",
+        "2026-12-09T17:11:04.7303489Z Artifact m2-windows-latest-python-3.14 has been successfully uploaded! Final size is 110884 bytes. Artifact ID is 16309279083\r",
+        "2026-12-09T17:11:05.1787138Z git version 2.56.1.windows.2\r"
+      ]
+    },
+    {
+      "id": 148497223112,
+      "lines": [
+        "﻿2026-12-09T17:10:02.2594731Z Current runner version: '2.338.2'",
+        "2026-12-09T17:10:02.2624649Z Version: 20261111.635",
+        "2026-12-09T17:10:02.2634953Z Image: ubuntu-26.04",
+        "2026-12-09T17:10:02.2635407Z Version: 20261129.15.1",
+        "2026-12-09T17:10:03.6081776Z ##[group]Getting Git version info",
+        "2026-12-09T17:10:03.6085239Z [command]/usr/bin/git version",
+        "2026-12-09T17:10:03.6086037Z git version 2.56.1",
+        "2026-12-09T17:10:04.6224723Z   python-version: 3.13",
+        "2026-12-09T17:10:14.8615114Z platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0",
+        "2026-12-09T17:10:28.3642397Z ======================= 639 passed, 1 skipped in 14.00s ========================",
+        "2026-12-09T17:10:32.8471441Z Artifact m2-ubuntu-latest-python-3.13.zip successfully finalized. Artifact ID 16311862173",
+        "2026-12-09T17:10:32.8472661Z Artifact m2-ubuntu-latest-python-3.13 has been successfully uploaded! Final size is 111556 bytes. Artifact ID is 16311862173",
+        "2026-12-09T17:10:33.0876674Z [command]/usr/bin/git version",
+        "2026-12-09T17:10:33.0940912Z git version 2.56.1"
+      ]
+    },
+    {
+      "id": 148497223131,
+      "lines": [
+        "﻿2026-12-09T17:10:01.8269875Z Current runner version: '2.338.2'",
+        "2026-12-09T17:10:01.8342494Z Version: 20261111.635",
+        "2026-12-09T17:10:01.8353733Z Image: ubuntu-26.04",
+        "2026-12-09T17:10:01.8354383Z Version: 20261129.15.1",
+        "2026-12-09T17:10:03.1869057Z ##[group]Getting Git version info",
+        "2026-12-09T17:10:03.1880947Z [command]/usr/bin/git version",
+        "2026-12-09T17:10:03.1959754Z git version 2.56.1",
+        "2026-12-09T17:10:04.4680509Z   python-version: 3.14",
+        "2026-12-09T17:10:14.0900471Z platform linux -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0",
+        "2026-12-09T17:10:29.1609648Z ======================= 639 passed, 1 skipped in 15.28s ========================",
+        "2026-12-09T17:10:34.5641048Z Artifact m2-ubuntu-latest-python-3.14.zip successfully finalized. Artifact ID 16312111192",
+        "2026-12-09T17:10:34.5642209Z Artifact m2-ubuntu-latest-python-3.14 has been successfully uploaded! Final size is 111563 bytes. Artifact ID is 16312111192",
+        "2026-12-09T17:10:34.8077573Z [command]/usr/bin/git version",
+        "2026-12-09T17:10:34.8105005Z git version 2.56.1"
+      ]
+    },
+    {
+      "id": 148497223284,
+      "lines": [
+        "﻿2026-12-09T17:10:02.3601725Z Current runner version: '2.338.2'",
+        "2026-12-09T17:10:02.3627650Z Version: 20261207.648",
+        "2026-12-09T17:10:02.3636446Z Image: ubuntu-26.04",
+        "2026-12-09T17:10:02.3636955Z Version: 20261207.23.1",
+        "2026-12-09T17:10:03.5443658Z ##[group]Getting Git version info",
+        "2026-12-09T17:10:03.5447767Z [command]/usr/bin/git version",
+        "2026-12-09T17:10:03.5531788Z git version 2.56.1",
+        "2026-12-09T17:10:04.8116328Z   python-version: 3.12",
+        "2026-12-09T17:10:13.1247109Z platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0",
+        "2026-12-09T17:10:27.5077565Z ======================= 639 passed, 1 skipped in 14.72s ========================",
+        "2026-12-09T17:10:32.3842661Z Artifact m2-ubuntu-latest-python-3.12.zip successfully finalized. Artifact ID 16311007914",
+        "2026-12-09T17:10:32.3844549Z Artifact m2-ubuntu-latest-python-3.12 has been successfully uploaded! Final size is 111455 bytes. Artifact ID is 16311007914",
+        "2026-12-09T17:10:32.6815211Z [command]/usr/bin/git version",
+        "2026-12-09T17:10:32.6881412Z git version 2.56.1"
+      ]
+    },
+    {
+      "id": 148498185464,
+      "lines": [
+        "﻿2026-12-09T17:11:18.7892242Z Current runner version: '2.338.2'",
+        "2026-12-09T17:11:18.7917738Z Version: 20261111.635",
+        "2026-12-09T17:11:18.7925853Z Image: ubuntu-26.04",
+        "2026-12-09T17:11:18.7926495Z Version: 20261129.15.1",
+        "2026-12-09T17:11:22.7637350Z Artifact m2-byte-comparison.zip successfully finalized. Artifact ID 16311472294",
+        "2026-12-09T17:11:22.7638468Z Artifact m2-byte-comparison has been successfully uploaded! Final size is 676 bytes. Artifact ID is 16311472294"
+      ]
+    },
+    {
+      "id": 148497222312,
+      "lines": [
+        "﻿2026-12-09T17:10:01.4429027Z Current runner version: '2.338.2'",
+        "2026-12-09T17:10:01.4460022Z Version: 20261111.635",
+        "2026-12-09T17:10:01.4471085Z Image: ubuntu-26.04",
+        "2026-12-09T17:10:01.4471796Z Version: 20261129.15.1",
+        "2026-12-09T17:10:03.0369750Z ##[group]Getting Git version info",
+        "2026-12-09T17:10:03.0382175Z [command]/usr/bin/git version",
+        "2026-12-09T17:10:03.1336974Z git version 2.56.1",
+        "2026-12-09T17:10:04.5970430Z   python-version: 3.12",
+        "2026-12-09T17:20:23.0260551Z Artifact m2-resource-measurements.zip successfully finalized. Artifact ID 16312641561",
+        "2026-12-09T17:20:23.0261888Z Artifact m2-resource-measurements has been successfully uploaded! Final size is 14173 bytes. Artifact ID is 16312641561",
+        "2026-12-09T17:20:23.3292206Z [command]/usr/bin/git version",
+        "2026-12-09T17:20:23.3315039Z git version 2.56.1"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 16312641561,
+      "name": "m2-resource-measurements",
+      "digest": "sha256:ffc37856c011efb3cd0ac7a06b4339d80db63c26cf3e6669243da150811b11d9",
+      "expired": false
+    },
+    {
+      "id": 16312111192,
+      "name": "m2-ubuntu-latest-python-3.14",
+      "digest": "sha256:fefae0dcef1aedab11d104cbb5993f2dc75ee3e0b6c804c7ff727d16d5731ba6",
+      "expired": false
+    },
+    {
+      "id": 16311862173,
+      "name": "m2-ubuntu-latest-python-3.13",
+      "digest": "sha256:88ee7a51f39cf694da3a3f7d3be643bafd204616c70a18a18f5d8bc938afa024",
+      "expired": false
+    },
+    {
+      "id": 16311807213,
+      "name": "m2-ubuntu-latest-python-3.11",
+      "digest": "sha256:271f23f389b3a2c5d22a715ab8719f9a5ac1ea5f858e1a72a2f7c4afe3b65cc4",
+      "expired": false
+    },
+    {
+      "id": 16311472294,
+      "name": "m2-byte-comparison",
+      "digest": "sha256:7a0509869de38e4bbf6be6f872d9439584f896815b9a3ffa8ef2675213ba9c16",
+      "expired": false
+    },
+    {
+      "id": 16311007914,
+      "name": "m2-ubuntu-latest-python-3.12",
+      "digest": "sha256:9ca7cefcdbf95873f7d0e452dcf76afacf2d7135d7a834583dfdc9b286c72712",
+      "expired": false
+    },
+    {
+      "id": 16309279083,
+      "name": "m2-windows-latest-python-3.14",
+      "digest": "sha256:3aa9bb5153f8512e9c73c70bdc1cbb1b8725703c7b845ce599b563920d0e7783",
+      "expired": false
+    },
+    {
+      "id": 16309184060,
+      "name": "m2-windows-latest-python-3.11",
+      "digest": "sha256:e500270e2b7da1d6bceb60acfa00bd182d2083c7d170eaff9eaf257674e236ae",
+      "expired": false
+    }
+  ]
+}
