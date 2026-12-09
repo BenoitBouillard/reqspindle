@@ -51,6 +51,7 @@ jobs:
           fi
           "$python_exe" -m pip install "$RUNNER_TEMP"/rsp-wheel/*.whl 'pytest>=8.4,<10'
           mkdir -p "$RUNNER_TEMP/rsp-results"
+          cp "$RUNNER_TEMP"/rsp-wheel/*.whl "$RUNNER_TEMP/rsp-results/"
           "$python_exe" -m pytest -ra --junitxml="$RUNNER_TEMP/rsp-results/pytest.xml"
           cd "$RUNNER_TEMP"
           "$cli" validate --project "$GITHUB_WORKSPACE" --format json > rsp-results/self-validation.json

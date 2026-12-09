@@ -122,7 +122,8 @@ def generate(root, case):
                    GIT_COMMITTER_DATE="2026-01-01T00:00:00Z")
 
     def git(*args):
-        return subprocess.check_output(["git", "-C", str(root), *args], env=git_env, text=True).strip()
+        return subprocess.check_output(["git", "-c", "maintenance.auto=false", "-c", "gc.auto=0",
+                                        "-C", str(root), *args], env=git_env, text=True).strip()
 
     git("init", "--quiet")
     git("config", "core.autocrlf", "false")
@@ -169,6 +170,38 @@ def measure(root, output):
     }
 
 
+def cpu_model():
+    proc = Path("/proc/cpuinfo")
+    if proc.is_file():
+        for line in proc.read_text().splitlines():
+            if line.startswith("model name"):
+                return line.partition(":")[2].strip()
+    return platform.processor()
+
+
+def check_result(fixture, result):
+    case = fixture["case"]
+    expected = {
+        "cycle": "DECOMPOSITION_CYCLE", "groups": "DECOMPOSITION_CYCLE",
+        "file-over": "INPUT_FILE_LIMIT", "total-over": "INPUT_TOTAL_LIMIT",
+        "count-over": "INPUT_COUNT_LIMIT", "depth-over": "INPUT_DEPTH_LIMIT",
+        "depth-exact": "ARTIFACT_SCHEMA_INVALID",
+    }.get(case)
+    assert result["exit"] == int(expected is not None)
+    if expected:
+        assert result["diagnostic_codes"] == [expected]
+    else:
+        assert result["exported_edges"] == fixture["edges"]
+        assert result["observed_artifacts"] == fixture["artifacts"]
+        assert result["integrity"] == "valid"
+    assert result["provenance"][0]["commit"] == fixture["fixture_git_commit"]
+    assert result["stderr_bytes"] == 0
+    if case == "groups":
+        assert result["diagnostic_counts"] == {"detected": 1001, "exported": 1000, "omitted": 1}
+    if case == "count-over":
+        assert result["observed_artifacts"] == 0
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("case")
@@ -186,6 +219,7 @@ def main():
         "wheel_sha256": hashlib.sha256(args.wheel.read_bytes()).hexdigest(),
         "platform": platform.platform(), "architecture": platform.machine(),
         "logical_cpu_count": os.cpu_count(),
+        "cpu": cpu_model(),
         "physical_ram_bytes": os.sysconf("SC_PHYS_PAGES") * os.sysconf("SC_PAGE_SIZE"),
         "python": sys.version, "git": subprocess.check_output(["git", "--version"], text=True).strip(),
         "tool": version("reqspindle"),
@@ -194,6 +228,7 @@ def main():
     for index in range(args.repeat):
         result = measure(root, args.work / "stdout.json")
         print(json.dumps({**metadata, **fixture, **result, "run": index + 1}, sort_keys=True), flush=True)
+        check_result(fixture, result)
 
 
 if __name__ == "__main__":
