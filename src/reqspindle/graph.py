@@ -1,0 +1,127 @@
+"""Index structural declarations and resolve the M1 relationship vocabulary."""
+
+from collections import Counter, defaultdict
+from dataclasses import dataclass
+import re
+
+from .report import Problem
+from .schema import ARTIFACT, ARTIFACT_ID, TYPES
+
+# Version 0.1, docs/architecture/traceability.md.
+ENDPOINTS = {
+    "involves": ("use_case", {"actor"}),
+    "addresses": ("requirement", {"use_case"}),
+    "derives_from": ("requirement", {"requirement"}),
+    "allocated_to": ("requirement", {"component", "interface"}),
+    "connects": ("interface", {"component"}),
+    "verifies": ("test_case", {"requirement"}),
+    "executes": ("test_execution", {"test_case"}),
+    "documents": ("decision", {"requirement", "component", "interface"}),
+    "mitigates": ("requirement", {"risk"}),
+}
+
+
+def envelope(document):
+    if not isinstance(document, dict) or not isinstance(document.get("schema_version"), str):
+        raise Problem("ARTIFACT_SCHEMA_INVALID")
+    if document["schema_version"] != "0.1":
+        raise Problem("ARTIFACT_VERSION_UNSUPPORTED")
+    records = document.get("artifacts")
+    if set(document) != {"schema_version", "artifacts"} or not isinstance(records, list) or not records:
+        raise Problem("ARTIFACT_SCHEMA_INVALID")
+    return records
+
+
+def structural_error(record, namespaces):
+    if not isinstance(record, dict) or not isinstance(record.get("type"), str):
+        return "ARTIFACT_SCHEMA_INVALID"
+    kind = record["type"]
+    if kind not in TYPES:
+        return "ARTIFACT_TYPE_UNKNOWN"
+    identity = record.get("id")
+    if not isinstance(identity, str) or not re.fullmatch(TYPES[kind], identity):
+        return "ARTIFACT_ID_INVALID"
+    if identity.split("-", 1)[0] not in namespaces:
+        return "NAMESPACE_NOT_ALLOWED"
+    if not ARTIFACT.is_valid(record):
+        return "ARTIFACT_SCHEMA_INVALID"
+    return None
+
+
+@dataclass
+class Declaration:
+    record: dict
+    location: dict
+    valid: bool
+
+
+class Collection:
+    def __init__(self, report, namespaces):
+        self.report = report
+        self.namespaces = set(namespaces)
+        self.index = defaultdict(list)
+
+    def add(self, records, loc):
+        for record in records:
+            identity = record.get("id") if isinstance(record, dict) else None
+            if not isinstance(identity, str) or not re.fullmatch(ARTIFACT_ID, identity):
+                identity = None
+            error = structural_error(record, self.namespaces)
+            if identity is not None:
+                self.index[identity].append(Declaration(record, loc, error is None))
+            if error:
+                self.report.add(error, loc, identity)
+            else:
+                self.report.artifacts += 1
+
+    def edge_error(self, identity, kind, relation, target):
+        if relation not in ENDPOINTS:
+            return "RELATION_TYPE_UNKNOWN"
+        source_kind, target_kinds = ENDPOINTS[relation]
+        if kind != source_kind:
+            return "RELATION_ENDPOINT_INVALID"
+        if target == identity:
+            return "RELATION_SELF_LINK"
+        declarations = self.index.get(target, [])
+        if not declarations:
+            return "RELATION_TARGET_MISSING"
+        if len(declarations) > 1:
+            return "RELATION_TARGET_AMBIGUOUS"
+        if not declarations[0].valid:
+            return "RELATION_TARGET_INVALID"
+        if declarations[0].record["type"] not in target_kinds:
+            return "RELATION_ENDPOINT_INVALID"
+        return None
+
+    def resolve(self):
+        artifacts = []
+        incoming = {identity: [] for identity in sorted(self.index)}
+        for identity in sorted(self.index):
+            declarations = self.index[identity]
+            decl = declarations[0]
+            if len(declarations) > 1:
+                self.report.add("DUPLICATE_ID", decl.location, identity,
+                                (other.location for other in declarations[1:]))
+                continue
+            if not decl.valid:
+                continue
+            record = decl.record
+            edges = Counter((edge["type"], edge["target"]) for edge in record.get("relationships", []))
+            for index, (relation, target) in enumerate(sorted(edges)):
+                if edges[relation, target] > 1:
+                    self.report.add("RELATION_DUPLICATE", decl.location, identity)
+                error = self.edge_error(identity, record["type"], relation, target)
+                if error:
+                    self.report.add(error, decl.location, identity)
+                else:
+                    incoming[target].append({"source": identity, "edge_index": index})
+            kind = record["type"]
+            if ((kind == "test_case" and not any(rel == "verifies" for rel, _ in edges))
+                or (kind == "test_execution" and sum(rel == "executes" for rel, _ in edges) != 1)):
+                self.report.add("RELATION_CARDINALITY_INVALID", decl.location, identity)
+            if "relationships" in record:
+                record = {**record, "relationships": [
+                    {"type": relation, "target": target} for relation, target in sorted(edges)
+                ]}
+            artifacts.append({"location": decl.location, "record": record})
+        return {"artifacts": artifacts, "incoming": incoming}
