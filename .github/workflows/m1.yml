@@ -1,0 +1,101 @@
+name: M1 verification
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: m1-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-latest, python: '3.11'}
+          - {os: ubuntu-latest, python: '3.12'}
+          - {os: ubuntu-latest, python: '3.13'}
+          - {os: ubuntu-latest, python: '3.14'}
+          - {os: windows-latest, python: '3.11'}
+          - {os: windows-latest, python: '3.14'}
+          - {os: macos-latest, python: '3.11'}
+          - {os: macos-latest, python: '3.14'}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Build the wheel and prepare an isolated installation
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install 'build>=1.2,<2'
+          python -m build --wheel --outdir "$RUNNER_TEMP/reqspindle-wheel"
+          python -m venv "$RUNNER_TEMP/reqspindle-install"
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            tools="$RUNNER_TEMP/reqspindle-install/Scripts"
+            python_exe="$tools/python.exe"
+          else
+            tools="$RUNNER_TEMP/reqspindle-install/bin"
+            python_exe="$tools/python"
+          fi
+          "$python_exe" -m pip install "$RUNNER_TEMP"/reqspindle-wheel/*.whl 'pytest>=8.4,<10'
+          printf 'RSP_WHEEL_BIN=%s\nRSP_WHEEL_PYTHON=%s\n' "$tools" "$python_exe" >> "$GITHUB_ENV"
+      - name: Verify the installed wheel
+        id: installed
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/reqspindle-results"
+          xml="$RUNNER_TEMP/reqspindle-results/pytest.xml"
+          status=0
+          "$RSP_WHEEL_PYTHON" -m pytest -q -ra --junitxml="$xml" || status=$?
+          if [[ -f "$xml" ]]; then
+            "$RSP_WHEEL_PYTHON" - "$xml" <<'PY' >> "$GITHUB_OUTPUT"
+          import re
+          import sys
+          import xml.etree.ElementTree as ET
+
+          tests = list(ET.parse(sys.argv[1]).iter("testcase"))
+          failed = [case for case in tests if case.find("failure") is not None or case.find("error") is not None]
+          skipped = sum(case.find("skipped") is not None for case in tests)
+          summary = f"{len(tests) - len(failed) - skipped} passed, {len(failed)} failed, {skipped} skipped"
+          if failed:
+              names = [re.sub(r"[^a-zA-Z0-9_\[\]-]", "", case.get("name", "")) for case in failed]
+              summary += "; failed checks " + ", ".join(dict.fromkeys(names[:4]))
+              codes = sorted(set(re.findall(
+                  r"\b(?:GIT|CONFIG|INPUT|INTERNAL|PROJECT|PATH)_[A-Z_]+\b",
+                  " ".join((item.text or "") for case in failed for item in case if item.tag in {"failure", "error"}),
+              )))
+              if codes:
+                  summary += "; " + ", ".join(codes)
+          print("summary=" + summary)
+          PY
+          fi
+          exit "$status"
+      - name: Installed tests (${{ steps.installed.outputs.summary }})
+        if: always() && steps.installed.outputs.summary != ''
+        shell: bash
+        run: ':'
+      - name: Validate the complete repository using the installed wheel
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          cli="$RSP_WHEEL_BIN/reqspindle"
+          if [[ "$RUNNER_OS" == Windows ]]; then cli="$cli.exe"; fi
+          "$cli" validate --project "$GITHUB_WORKSPACE" --format json > reqspindle-results/self-validation.json
+          "$RSP_WHEEL_PYTHON" -c 'import json,sys; from reqspindle.schema import SCHEMAS,validator; validator(SCHEMAS["report"]).validate(json.load(open(sys.argv[1], encoding="utf-8")))' reqspindle-results/self-validation.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: m1-${{ matrix.os }}-python-${{ matrix.python }}
+          path: ${{ runner.temp }}/reqspindle-results/

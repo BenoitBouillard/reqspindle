@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reqspindle"
+version = "0.1.0"
+description = "Local engineering artifact validation"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+dependencies = [
+  "PyYAML>=6.0.3,<7",
+  "jsonschema>=4.26,<5",
+  "referencing>=0.35,<1",
+  "rfc3339-validator>=0.1.4,<1",
+  "rfc3986-validator>=0.1.1,<1",
+]
+
+[project.optional-dependencies]
+dev = ["build>=1.2,<2", "pytest>=8.4,<10"]
+
+[project.scripts]
+reqspindle = "reqspindle.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

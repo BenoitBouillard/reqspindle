@@ -2,8 +2,8 @@
 
 - Read the applicable requirements, architecture and decision records before changing implementation. Use the README to locate the engineering baseline.
 - Identify affected requirement and test IDs before implementing a change. Associate new functionality with an existing or proposed requirement and keep the work within the agreed scope.
-- Record explicit human approval in Git before changing a requirement to `approved` or an ADR to `approved` and `accepted`. Do not infer approval from a commit, push or passing check.
-- Propose changes to approved artifacts as reviewable revisions and record the human disposition. Keep deferred artifacts in draft until explicitly approved.
+- Only the project owner and explicitly designated maintainers approve requirements and architecture decisions. AI coding agents may propose changes and must record explicit human approval in Git before changing a requirement to `approved` or an ADR to `approved` and `accepted`. Do not infer approval from a commit, push or passing check.
+- Propose changes to approved artifacts as reviewable revisions. Normative changes to approved requirements require renewed human approval. Keep deferred artifacts in draft until explicitly approved.
 - Begin M1 implementation only after human review and integration of the approval commit into `main`. Keep that checkpoint separate from implementation.
 - Never reuse an artifact ID. Preserve IDs and relevant references through relocation and obsolescence.
 - Maintain typed requirement-to-test traceability whenever you create, change or retire tests. Keep test definitions and execution evidence distinct.

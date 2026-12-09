@@ -1,0 +1,224 @@
+"""Confined file reads and case-sensitive, segment-based discovery."""
+
+from contextlib import contextmanager
+from fnmatch import fnmatchcase
+import os
+from pathlib import Path
+import re
+import stat
+
+from .report import Problem
+
+FILE_LIMIT = 5 * 1024 * 1024
+TOTAL_LIMIT = 100 * 1024 * 1024
+FILE_COUNT = 10_000
+DEVICE = re.compile(r"(?:CON|PRN|AUX|NUL|COM[1-9¹²³]|LPT[1-9¹²³])", re.IGNORECASE)
+
+
+def safe_windows_entry(name):
+    """Reject names that Win32 could interpret as devices or alternate streams."""
+    return (
+        name not in ("", ".", "..") and not name.endswith((" ", "."))
+        and not any(ch in '\\/:<>|"*?' or ord(ch) < 32 or ord(ch) == 127 for ch in name)
+        and not DEVICE.fullmatch(name.split(".", 1)[0].rstrip(" "))
+        and name.split(".", 1)[0].rstrip(" ").upper() not in {"CONIN$", "CONOUT$"}
+    )
+
+
+def unsafe_stat(info):
+    return stat.S_ISLNK(info.st_mode) or bool(getattr(info, "st_file_attributes", 0) & 0x400)
+
+
+if os.name == "nt":
+    import ctypes
+    from ctypes import wintypes
+    import msvcrt
+
+    _kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+    _create = _kernel.CreateFileW
+    _create.argtypes = (wintypes.LPCWSTR, wintypes.DWORD, wintypes.DWORD, wintypes.LPVOID,
+                        wintypes.DWORD, wintypes.DWORD, wintypes.HANDLE)
+    _create.restype = wintypes.HANDLE
+    _close = _kernel.CloseHandle
+    _close.argtypes = (wintypes.HANDLE,)
+    _invalid = ctypes.c_void_p(-1).value
+
+    def windows_handle(path, directory):
+        # Open the final entry itself. Denying share-delete pins the name
+        # while callers inspect it and open descendants.
+        flags = 0x00200000 | (0x02000000 if directory else 0)
+        handle = _create(str(path), 0x80 if directory else 0x80000000, 3, None, 3, flags, None)
+        if handle == _invalid:
+            raise ctypes.WinError(ctypes.get_last_error())
+        try:
+            info = path.lstat()
+            if unsafe_stat(info) or not (stat.S_ISDIR(info.st_mode) if directory else stat.S_ISREG(info.st_mode)):
+                raise Problem("PATH_UNSAFE")
+            return handle
+        except BaseException:
+            _close(handle)
+            raise
+
+
+class Directory:
+    def __init__(self, path, descriptor):
+        self.path = path
+        self.descriptor = descriptor
+
+    def names(self):
+        return os.listdir(self.path if os.name == "nt" else self.descriptor)
+
+    def stat(self, name):
+        if os.name == "nt":
+            if not safe_windows_entry(name):
+                raise Problem("PATH_UNSAFE")
+            return (self.path / name).lstat()
+        return os.stat(name, dir_fd=self.descriptor, follow_symlinks=False)
+
+    def contains(self, name):
+        try:
+            self.stat(name)
+        except FileNotFoundError:
+            return False
+        return True
+
+    @contextmanager
+    def directory(self, name):
+        info = self.stat(name)
+        if not stat.S_ISDIR(info.st_mode) or unsafe_stat(info):
+            raise Problem("PATH_UNSAFE")
+        with open_directory(self.path / name, self.descriptor) as child:
+            opened = (self.path / name).lstat() if os.name == "nt" else os.fstat(child.descriptor)
+            if not os.path.samestat(info, opened):
+                raise Problem("PATH_UNSAFE")
+            yield child
+
+    @contextmanager
+    def file(self, name):
+        initial = self.stat(name)
+        if unsafe_stat(initial) or not stat.S_ISREG(initial.st_mode):
+            raise Problem("PATH_UNSAFE")
+        if os.name == "nt":
+            handle = windows_handle(self.path / name, directory=False)
+            try:
+                descriptor = msvcrt.open_osfhandle(handle, os.O_RDONLY | os.O_BINARY)
+            except BaseException:
+                _close(handle)
+                raise
+        else:
+            descriptor = os.open(name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK,
+                                 dir_fd=self.descriptor)
+        with os.fdopen(descriptor, "rb") as stream:
+            actual = os.fstat(stream.fileno())
+            if not stat.S_ISREG(actual.st_mode) or not os.path.samestat(initial, actual):
+                raise Problem("PATH_UNSAFE")
+            yield stream, actual
+
+
+@contextmanager
+def open_directory(path, parent=None):
+    if os.name == "nt":
+        descriptor = windows_handle(path, directory=True)
+        close = _close
+    else:
+        if not hasattr(os, "O_NOFOLLOW") or os.open not in os.supports_dir_fd:
+            raise Problem("PATH_UNSAFE")
+        descriptor = os.open(path if parent is None else path.name,
+                             os.O_RDONLY | os.O_NOFOLLOW | os.O_DIRECTORY, dir_fd=parent)
+        close = os.close
+    try:
+        yield Directory(path, descriptor)
+    finally:
+        close(descriptor)
+
+
+def safe_segment(name, pattern=False):
+    illegal = '\\:[]?<>|"'
+    return (
+        name not in ("", ".", "..") and not name.endswith((" ", "."))
+        and not any(ch in illegal or ord(ch) < 32 or ord(ch) == 127 for ch in name)
+        and not DEVICE.fullmatch(name.split(".", 1)[0].rstrip(" "))
+        and ("**" not in name if pattern else "*" not in name)
+        and not any(0xD800 <= ord(ch) <= 0xDFFF for ch in name)
+    )
+
+
+def patterns(includes):
+    result = []
+    for pattern in includes:
+        parts = pattern.split("/")
+        if not all(safe_segment(part, pattern=True) for part in parts):
+            raise Problem("CONFIG_INVALID")
+        result.append(parts)
+    return result
+
+
+def discover(root, includes, eligible, forbidden, on_error):
+    """Visit matching paths only. Git eligibility gates regular artifact files."""
+    selected = set()
+
+    def visit(directory, prefix, pending):
+        for name in sorted(directory.names()):
+            if name.casefold() == ".git":
+                continue
+            matching = [parts[1:] for parts in pending if fnmatchcase(name, parts[0])]
+            if not matching:
+                continue
+            logical = "/".join((*prefix, name))
+            final = [] in matching and name.endswith((".yaml", ".md"))
+            continuations = [parts for parts in matching if parts]
+            if not final and not continuations:
+                continue
+            try:
+                info = directory.stat(name)
+                if (not safe_segment(name) or unsafe_stat(info) or logical in forbidden):
+                    raise Problem("PATH_UNSAFE")
+                if stat.S_ISDIR(info.st_mode) and continuations:
+                    with directory.directory(name) as subdir:
+                        if subdir.contains(".git"):
+                            raise Problem("PATH_UNSAFE")
+                        visit(subdir, (*prefix, name), continuations)
+                elif final:
+                    if not stat.S_ISREG(info.st_mode):
+                        raise Problem("PATH_UNSAFE")
+                    if logical in eligible:
+                        selected.add(logical)
+                        if len(selected) > FILE_COUNT:
+                            raise Problem("INPUT_COUNT_LIMIT")
+            except Problem as exc:
+                if str(exc) != "PATH_UNSAFE":
+                    raise
+                on_error("PATH_UNSAFE", logical if safe_segment(name) else None)
+            except OSError as exc:
+                raise Problem("INPUT_UNREADABLE") from exc
+
+    visit(root, (), includes)
+    return sorted(selected)
+
+
+def read_input(root, logical, remaining):
+    parts = logical.split("/")
+
+    def read(directory, index):
+        name = parts[index]
+        if index < len(parts) - 1:
+            with directory.directory(name) as child:
+                if child.contains(".git"):
+                    raise Problem("PATH_UNSAFE")
+                return read(child, index + 1)
+        with directory.file(name) as (stream, info):
+            if info.st_size > FILE_LIMIT:
+                raise Problem("INPUT_FILE_LIMIT")
+            if info.st_size > remaining:
+                raise Problem("INPUT_TOTAL_LIMIT")
+            raw = stream.read(min(FILE_LIMIT, remaining) + 1)
+            final = os.fstat(stream.fileno())
+            if (final.st_size, final.st_mtime_ns) != (info.st_size, info.st_mtime_ns):
+                raise Problem("INPUT_UNREADABLE")
+            if len(raw) > FILE_LIMIT:
+                raise Problem("INPUT_FILE_LIMIT")
+            if len(raw) > remaining:
+                raise Problem("INPUT_TOTAL_LIMIT")
+            return raw
+
+    return read(root, 0)
