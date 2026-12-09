@@ -71,9 +71,13 @@ class Directory:
 
     @contextmanager
     def directory(self, name):
-        if not stat.S_ISDIR(self.stat(name).st_mode) or unsafe_stat(self.stat(name)):
+        info = self.stat(name)
+        if not stat.S_ISDIR(info.st_mode) or unsafe_stat(info):
             raise Problem("PATH_UNSAFE")
         with open_directory(self.path / name, self.descriptor) as child:
+            opened = (self.path / name).lstat() if os.name == "nt" else os.fstat(child.descriptor)
+            if not os.path.samestat(info, opened):
+                raise Problem("PATH_UNSAFE")
             yield child
 
     @contextmanager
@@ -113,11 +117,6 @@ def open_directory(path, parent=None):
         yield Directory(path, descriptor)
     finally:
         close(descriptor)
-
-
-@contextmanager
-def borrow_directory(directory):
-    yield directory
 
 
 def safe_segment(name, pattern=False):
@@ -202,6 +201,9 @@ def read_input(root, logical, remaining):
             if info.st_size > remaining:
                 raise Problem("INPUT_TOTAL_LIMIT")
             raw = stream.read(min(FILE_LIMIT, remaining) + 1)
+            final = os.fstat(stream.fileno())
+            if (final.st_size, final.st_mtime_ns) != (info.st_size, info.st_mtime_ns):
+                raise Problem("INPUT_UNREADABLE")
             if len(raw) > FILE_LIMIT:
                 raise Problem("INPUT_FILE_LIMIT")
             if len(raw) > remaining:

@@ -64,6 +64,9 @@ def copy_regular(directory, name, target):
     with directory.file(name) as (source, info):
         with target.open("wb") as stream:
             shutil.copyfileobj(source, stream, length=1024 * 1024)
+        current = os.fstat(source.fileno())
+        if (info.st_size, info.st_mtime_ns) != (current.st_size, current.st_mtime_ns):
+            raise Problem("GIT_INSPECTION_FAILED")
         return info
 
 
@@ -189,7 +192,7 @@ def inspect(root):
             mirror = temporary / "tree"
             mirror.mkdir()
             with root.directory(".git") as metadata:
-                if any(metadata.contains(name) for name in ("commondir", "gitdir", "worktrees")):
+                if any(metadata.contains(name) for name in ("commondir", "gitdir")):
                     raise Problem("GIT_ROOT_INVALID")
                 settings, symlinks = inspect_config(git, metadata, temporary)
                 for name in ("HEAD", "index", "packed-refs", "shallow"):

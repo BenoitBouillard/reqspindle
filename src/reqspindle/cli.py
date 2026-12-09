@@ -32,5 +32,5 @@ def main(argv=None):
     if options.format == "json":
         sys.stdout.buffer.write(render_json(payload))
     else:
-        sys.stdout.write(render_text(payload))
+        sys.stdout.buffer.write(render_text(payload).encode("utf-8"))
     return code
