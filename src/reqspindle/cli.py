@@ -1,10 +1,13 @@
-"""Public command line for local validation."""
+"""Public command line for local validation and configuration discovery."""
 
 import argparse
+from functools import partial
+import os
 from pathlib import Path
 import sys
 
-from .report import Report, render_json, render_text
+from .report import render_json
+from .transport import deliver
 
 
 class Once(argparse.Action):
@@ -14,23 +17,46 @@ class Once(argparse.Action):
         setattr(namespace, self.dest, values)
 
 
+def raw_stdout(data):
+    descriptor = sys.stdout.fileno()
+    if os.name == "nt":
+        import msvcrt
+        msvcrt.setmode(descriptor, os.O_BINARY)
+    return os.write(descriptor, data)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="reqspindle", allow_abbrev=False)
     commands = parser.add_subparsers(dest="command", required=True)
-    validate = commands.add_parser("validate", allow_abbrev=False)
-    validate.add_argument("--project", action=Once, type=Path)
-    validate.add_argument("--format", action=Once, choices=("text", "json"))
+    for name in ("validate", "rules", "policies"):
+        command = commands.add_parser(name, allow_abbrev=False)
+        if name != "rules":
+            command.add_argument("--project", action=Once, type=Path)
+        command.add_argument("--format", action=Once, choices=("text", "json"))
     options = parser.parse_args(argv)
-    try:
+
+    from .evaluation import Evaluation
+    from .restitution import discovery_report, render_m2_text, validation_report
+
+    encode = render_json if options.format == "json" else render_m2_text
+    if options.command == "validate":
         from .engine import validate_project
 
-        report = validate_project(options.project or Path("."))
-    except Exception:
-        report = Report()
-        report.add("INTERNAL_FAILURE")
-    code, payload = report.finish()
-    if options.format == "json":
-        sys.stdout.buffer.write(render_json(payload))
+        snapshot, cleanup_failed = validate_project(options.project or Path("."))
+        build = partial(validation_report, snapshot, recovery=cleanup_failed)
+        recover = partial(validation_report, snapshot, recovery=True)
+        if cleanup_failed:
+            return deliver(build, None, encode, raw_stdout)
+    elif options.command == "policies":
+        from .engine import inspect_policies
+
+        snapshot = inspect_policies(options.project or Path("."))
+        build = partial(discovery_report, "policies", snapshot)
+        recover = partial(discovery_report, "policies", snapshot, recovery=True)
     else:
-        sys.stdout.buffer.write(render_text(payload).encode("utf-8"))
-    return code
+        from .rules import catalogue
+
+        snapshot = Evaluation().snapshot()
+        build = lambda: discovery_report("rules", snapshot, catalogue())
+        recover = partial(discovery_report, "rules", snapshot, recovery=True)
+    return deliver(build, recover, encode, raw_stdout)

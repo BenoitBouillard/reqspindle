@@ -1,8 +1,5 @@
 """Report models and deterministic rendering."""
 
-from dataclasses import dataclass, field
-import heapq
-from importlib.metadata import version
 import json
 
 OPERATIONAL = frozenset({
@@ -13,7 +10,7 @@ MESSAGES = {
     "CONFIG_MISSING": "The project configuration is missing.",
     "CONFIG_INVALID": "The project configuration is invalid.",
     "CONFIG_VERSION_UNSUPPORTED": "The configuration version is unsupported.",
-    "SOURCE_COUNT_UNSUPPORTED": "M1 supports exactly one source.",
+    "SOURCE_COUNT_UNSUPPORTED": "Exactly one source is supported.",
     "PATH_UNSAFE": "A selected path is unsafe.",
     "NO_ARTIFACTS": "No eligible artifacts were found.",
     "INPUT_ENCODING_INVALID": "Input is not valid UTF-8 without a BOM.",
@@ -37,7 +34,6 @@ MESSAGES = {
     "INPUT_COUNT_LIMIT": "The collection exceeds the file count limit.",
     "INPUT_TOTAL_LIMIT": "The collection exceeds the total byte limit.",
     "INPUT_DEPTH_LIMIT": "The document exceeds the YAML depth limit.",
-    "DIAGNOSTIC_LIMIT": "The report exceeds the diagnostic limit.",
     "PROJECT_UNAVAILABLE": "The project directory is unavailable.",
     "INPUT_UNREADABLE": "A project input could not be read.",
     "GIT_UNAVAILABLE": "A trusted Git executable is unavailable.",
@@ -69,64 +65,6 @@ def diagnostic_key(item):
     )
 
 
-@dataclass
-class Report:
-    project: str | None = None
-    sources: list = field(default_factory=list)
-    files: int = 0
-    artifacts: int = 0
-    graph: dict | None = None
-    _diagnostics: list = field(default_factory=list)
-    _operational: bool = False
-    _overflow: bool = False
-
-    def add(self, code, loc=None, artifact_id=None, related=(), *, severity="error"):
-        item = {
-            "code": code, "severity": severity, "message": MESSAGES[code],
-            "artifact_id": artifact_id, "location": loc, "related_locations": list(related),
-        }
-        self._operational |= code in OPERATIONAL
-        self._diagnostics.append(item)
-        if len(self._diagnostics) > 1000:
-            self._overflow = True
-            self._diagnostics = heapq.nsmallest(999, self._diagnostics, key=diagnostic_key)
-
-    def finish(self):
-        diagnostics = sorted(self._diagnostics, key=diagnostic_key)
-        if self._overflow:
-            diagnostics = diagnostics[:999]
-            diagnostics.append({
-                "code": "DIAGNOSTIC_LIMIT", "severity": "error",
-                "message": MESSAGES["DIAGNOSTIC_LIMIT"], "artifact_id": None,
-                "location": None, "related_locations": [],
-            })
-        code = 2 if self._operational else int(any(d["severity"] == "error" for d in diagnostics))
-        return code, {
-            "report_version": "0.1", "tool_version": version("reqspindle"),
-            "status": ("success", "invalid", "failure")[code], "project": self.project,
-            "sources": self.sources, "graph": self.graph if code == 0 else None,
-            "summary": {
-                "files": self.files, "artifacts": self.artifacts,
-                "errors": sum(d["severity"] == "error" for d in diagnostics),
-                "warnings": sum(d["severity"] == "warning" for d in diagnostics),
-            },
-            "diagnostics": diagnostics,
-        }
-
-
 def render_json(report):
     return (json.dumps(report, ensure_ascii=False, allow_nan=False, sort_keys=True,
                        separators=(",", ":")) + "\n").encode("utf-8")
-
-
-def render_text(report):
-    count = report["summary"]
-    lines = [report["status"].capitalize() + " — "
-             + f'{count["files"]} files, {count["artifacts"]} artifacts, '
-             + f'{count["errors"]} errors, {count["warnings"]} warnings']
-    for item in report["diagnostics"]:
-        loc = item["location"] or {}
-        place = loc.get("path") or loc.get("source")
-        prefix = f"{place}: " if place else ""
-        lines.append(f'{prefix}{item["code"]}: {item["message"]}')
-    return "\n".join(lines) + "\n"

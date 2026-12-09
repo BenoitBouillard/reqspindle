@@ -23,7 +23,7 @@ def deliver(build, recover, encode, write, flush=lambda: None):
     try:
         return attempt(build)
     except Exception:
-        if committed == 0:
+        if committed == 0 and recover is not None:
             try:
                 return attempt(recover)
             except Exception:
