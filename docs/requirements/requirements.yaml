@@ -209,7 +209,7 @@ artifacts:
     type: requirement
     title: "Decomposition cycle detection"
     status: draft
-    description: "ReqSpindle shall reject every cyclic strongly connected component of derives_from relationships after successful M1 integrity checks, reporting one diagnostic per component with its members, internal edges and a deterministic witness."
+    description: "ReqSpindle shall reject every cyclic strongly connected component of derives_from relationships after successful M1 integrity checks, detecting one diagnostic per component with exact counts and canonical details subject to documented restitution budgets."
     milestone: M2
     relationships:
       - {type: addresses, target: RSP-UC-004}
@@ -597,7 +597,7 @@ artifacts:
     type: requirement
     title: "Effective policy inspection"
     status: draft
-    description: "ReqSpindle shall expose resolved policy settings, their origins, contextual conditions and declared waivers without collecting artifact files."
+    description: "ReqSpindle shall expose resolved policy settings, their origins, contextual conditions and declared waivers without collecting artifact files or accessing Git."
     milestone: M2
     relationships:
       - {type: addresses, target: RSP-UC-014}
@@ -747,7 +747,7 @@ artifacts:
     type: requirement
     title: "Diagnostic truncation"
     status: draft
-    description: "ReqSpindle shall select at most 1000 individual diagnostics using documented priorities, report exact omission counts for completed stages, and preserve the outcome computed before truncation."
+    description: "ReqSpindle shall apply the documented count and byte budgets to diagnostics and their details, report exact detected and omitted counts, and preserve the outcome computed before truncation."
     milestone: M2
     relationships:
       - {type: addresses, target: RSP-UC-007}
@@ -757,7 +757,7 @@ artifacts:
     type: requirement
     title: "Incomplete evaluation"
     status: draft
-    description: "ReqSpindle shall distinguish interrupted evaluation from diagnostic truncation and shall not report successful validation or complete policy counts after an interruption."
+    description: "ReqSpindle shall distinguish engineering evaluation completeness from diagnostic restitution and retain established complete results according to the report state matrix, without claiming success after operational failure."
     milestone: M2
     relationships:
       - {type: addresses, target: RSP-UC-001}
@@ -778,7 +778,7 @@ artifacts:
     type: requirement
     title: "Bounded local policy processing"
     status: draft
-    description: "ReqSpindle shall enforce the trusted input and processing limits in the M2 contracts without network access, execution of repository content or project modification."
+    description: "ReqSpindle shall preserve M1 input limits without additional artifact, edge or waiver count ceilings and enforce the M2 diagnostic restitution budgets without network access, execution of repository content or project modification."
     milestone: M2
     relationships:
       - {type: addresses, target: RSP-UC-001}

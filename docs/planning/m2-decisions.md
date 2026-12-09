@@ -21,7 +21,11 @@ Human choices recorded during functional definition on 9 December 2026; this is 
 | M2-D15 | One diagnostic per cyclic strongly connected component |
 | M2-D16 | Intrinsic applicability, severity, context, evaluation, waiver |
 | M2-D17 | Truncation independent of validation outcome |
+| M2-D18 | Explicit milestone-specific supersession of approved obligations |
+| M2-D19 | Full engineering evaluation completeness independent of restitution; retain established facts |
+| M2-D20 | Preserve M1 input limits; 1000 diagnostics, 64 KiB each, 16 MiB array; no full-report cap |
+| M2-D21 | Git-independent configuration-only policies command; no Git provenance |
 
 See [rule catalogue](../architecture/m2-rules.md), [policy contract](../architecture/m2-policies.md), [CLI](../architecture/m2-cli.md), [report](../architecture/m2-report.md). M4 coverage and test authoring, M5 multi-source, M7 evidence and M8 impact remain deferred. BR-015 remains open pending authoring feedback and M4. M3 publication gating is separate from availability of an integrity-valid graph.
 
-Draft choices requiring independent review: witness tie-break, limits for graph size and waivers, exact schema cross-field constraints, unused waiver reason precedence, discovery command provenance, report completion semantics, M1 contract supersession. No implementation authorized.
+The owner selected B for D18–D21 after independent review at 1c1119e42c90ad2cd6e1c3a5ba10d3dcb65e775e. See [review resolution](../reviews/m2-specification-review-resolution.md) and [transition](../architecture/m2-transition.md). These decisions authorize drafting, not implementation or baseline approval.

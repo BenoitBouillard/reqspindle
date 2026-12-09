@@ -4,7 +4,7 @@ Applies after M1 parsing, schema, identity and edge checks succeed. M1 structura
 
 ## Decomposition invariant
 
-DECOMPOSITION_CYCLE is an error, never configurable or waivable. Consider all requirements and resolved derives_from edges, including obsolete records. Multiple parents and shared ancestors are legal. Report one diagnostic for each maximal strongly connected component of size greater than one. Direct self-links remain M1 RELATION_SELF_LINK; skip cycle analysis on structurally invalid input. List all members in ID order, all internal edges in source/type/target order, and member logical locations. Witness: start at the least member ID and choose a shortest nonempty directed return path, breaking ties by lexicographic ID sequence. No enumeration of elementary cycles. Outside dependents are excluded. A cycle prevents policy evaluation and graph export.
+DECOMPOSITION_CYCLE is an error, never configurable or waivable. Consider all requirements and resolved derives_from edges, including obsolete records. Multiple parents and shared ancestors are legal. Detect one diagnostic for each maximal strongly connected component of size greater than one. Direct self-links remain M1 RELATION_SELF_LINK; skip cycle analysis on structurally invalid input. Before restitution limits, list all members in ID order, all internal edges in source/type/target order, and member logical locations in member-ID order. Primary artifact/location are those of the least member ID; related locations follow remaining member IDs (not path order). See report contract for counted omission. Witness: start at the least member ID and choose a shortest nonempty directed return path, breaking ties by lexicographic ID sequence. No enumeration of elementary cycles. Outside dependents are excluded. A cycle prevents policy evaluation and graph export.
 
 ## Completeness
 
@@ -40,4 +40,12 @@ WAIVER_UNUSED has one candidate per declared waiver, no lifecycle or context gat
 
 ## Catalogue discovery
 
-Each rule entry identifies code, title, explanation, category, candidate unit, intrinsic applicability, contextual activation, default settings, allowed configuration and waiver capabilities. Include all existing integrity check codes (not operational failures) and the sixteen new rules above. Rules are built into the installed tool. Documentation and CLI must agree. No qualitative language checks, custom rules, coverage assessment, evidence applicability or historical approval enforcement in M2.
+Each rule entry identifies code, title, explanation, category, candidate unit, intrinsic applicability, contextual activation, default settings, allowed configuration and waiver capabilities. The exact catalogue consists of the sixteen new rules and the following 27 inherited mandatory checks (configuration/input checks are classified as integrity for discovery, not necessarily as evaluated graph integrity):
+
+- Project/configuration: CONFIG_MISSING, CONFIG_INVALID, CONFIG_VERSION_UNSUPPORTED, SOURCE_COUNT_UNSUPPORTED, PATH_UNSAFE, NO_ARTIFACTS.
+- File/document: INPUT_ENCODING_INVALID, YAML_INVALID, MARKDOWN_INVALID, ARTIFACT_VERSION_UNSUPPORTED.
+- Artifact: ARTIFACT_SCHEMA_INVALID, ARTIFACT_TYPE_UNKNOWN, ARTIFACT_ID_INVALID, NAMESPACE_NOT_ALLOWED, DUPLICATE_ID.
+- Relationship: RELATION_TYPE_UNKNOWN, RELATION_ENDPOINT_INVALID, RELATION_TARGET_MISSING, RELATION_TARGET_AMBIGUOUS, RELATION_TARGET_INVALID, RELATION_SELF_LINK, RELATION_DUPLICATE, RELATION_CARDINALITY_INVALID.
+- Input bounds: INPUT_FILE_LIMIT, INPUT_COUNT_LIMIT, INPUT_TOTAL_LIMIT, INPUT_DEPTH_LIMIT.
+
+This explicit list contains 27 inherited codes (total catalogue size is 43). Project/file/artifact/relationship units follow the groups above; input bounds use file for file/depth and project for count/total. DUPLICATE_ID uses artifact, DECOMPOSITION_CYCLE group. All integrity entries have global error default, no context, no overrides or waivers. Operational codes and retired DIAGNOSTIC_LIMIT are excluded. Rules are built into the installed tool. Documentation and CLI must agree. No qualitative language checks, custom rules, coverage assessment, evidence applicability or historical approval enforcement in M2.
