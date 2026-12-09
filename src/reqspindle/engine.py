@@ -57,7 +57,7 @@ def collect(root, report):
         report.sources.append({"key": key, "commit": git.commit, "workspace": git.workspace})
         selected = discover(root, includes, git.eligible, git.nested, path_error)
     except Problem as exc:
-        report.add(str(exc), location(key))
+        report.add(str(exc), location(key, exc.path))
         return
     except OSError:
         report.add("INPUT_UNREADABLE", location(key))

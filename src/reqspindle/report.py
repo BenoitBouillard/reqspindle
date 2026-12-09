@@ -51,6 +51,10 @@ MESSAGES = {
 class Problem(Exception):
     """A validation or operational issue with a safe diagnostic code."""
 
+    def __init__(self, code, path=None):
+        super().__init__(code)
+        self.path = path
+
 
 def location(source, path=None):
     return {"source": source, "path": path} if source is not None or path is not None else None
@@ -76,9 +80,9 @@ class Report:
     _operational: bool = False
     _overflow: bool = False
 
-    def add(self, code, loc=None, artifact_id=None, related=()):
+    def add(self, code, loc=None, artifact_id=None, related=(), *, severity="error"):
         item = {
-            "code": code, "severity": "error", "message": MESSAGES[code],
+            "code": code, "severity": severity, "message": MESSAGES[code],
             "artifact_id": artifact_id, "location": loc, "related_locations": list(related),
         }
         self._operational |= code in OPERATIONAL

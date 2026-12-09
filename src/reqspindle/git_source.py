@@ -160,7 +160,10 @@ def populate_index_snapshot(root, mirror, tracked, symlinks):
                         visit(child, destination, (*prefix, name))
             elif stat.S_ISREG(info.st_mode):
                 if mode or name in {".gitignore", ".gitattributes"}:
-                    copied = copy_regular(directory, name, destination)
+                    try:
+                        copied = copy_regular(directory, name, destination)
+                    except OSError as exc:
+                        raise Problem("INPUT_UNREADABLE", logical) from exc
                     destination.chmod(0o755 if copied.st_mode & stat.S_IXUSR else 0o644)
                     if mode == b"120000" and symlinks:
                         changed = True
