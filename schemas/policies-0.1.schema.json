@@ -2799,6 +2799,1727 @@
                     }
                   }
                 }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "rule": {
+                      "const": "ACTOR_UNUSED"
+                    }
+                  },
+                  "required": [
+                    "rule"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "settings": {
+                      "items": {
+                        "allOf": [
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "const": "draft"
+                                },
+                                "origin": {
+                                  "const": "built_in"
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "origin"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "severity": {
+                                  "const": "off"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "const": "in_review"
+                                },
+                                "origin": {
+                                  "const": "built_in"
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "origin"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "severity": {
+                                  "const": "warning"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "const": "approved"
+                                },
+                                "origin": {
+                                  "const": "built_in"
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "origin"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "severity": {
+                                  "const": "warning"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "const": "obsolete"
+                                },
+                                "origin": {
+                                  "const": "built_in"
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "origin"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "severity": {
+                                  "const": "off"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "properties": {
+                                "origin": {
+                                  "enum": [
+                                    "global",
+                                    "status"
+                                  ]
+                                },
+                                "severity": {
+                                  "enum": [
+                                    "error",
+                                    "warning",
+                                    "info"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "origin",
+                                "severity"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "bypass_context": {
+                                  "const": true
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "rule": {
+                      "const": "USE_CASE_WITHOUT_ACTOR"
+                    }
+                  },
+                  "required": [
+                    "rule"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "settings": {
+                      "items": {
+                        "allOf": [
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "const": "draft"
+                                },
+                                "origin": {
+                                  "const": "built_in"
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "origin"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "severity": {
+                                  "const": "off"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "const": "in_review"
+                                },
+                                "origin": {
+                                  "const": "built_in"
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "origin"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "severity": {
+                                  "const": "warning"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "const": "approved"
+                                },
+                                "origin": {
+                                  "const": "built_in"
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "origin"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "severity": {
+                                  "const": "warning"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "const": "obsolete"
+                                },
+                                "origin": {
+                                  "const": "built_in"
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "origin"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "severity": {
+                                  "const": "off"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "properties": {
+                                "origin": {
+                                  "enum": [
+                                    "global",
+                                    "status"
+                                  ]
+                                },
+                                "severity": {
+                                  "enum": [
+                                    "error",
+                                    "warning",
+                                    "info"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "origin",
+                                "severity"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "bypass_context": {
+                                  "const": true
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "rule": {
+                      "const": "USE_CASE_WITHOUT_REQUIREMENT"
+                    }
+                  },
+                  "required": [
+                    "rule"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "settings": {
+                      "items": {
+                        "allOf": [
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "const": "draft"
+                                },
+                                "origin": {
+                                  "const": "built_in"
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "origin"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "severity": {
+                                  "const": "off"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "const": "in_review"
+                                },
+                                "origin": {
+                                  "const": "built_in"
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "origin"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "severity": {
+                                  "const": "warning"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "const": "approved"
+                                },
+                                "origin": {
+                                  "const": "built_in"
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "origin"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "severity": {
+                                  "const": "warning"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "const": "obsolete"
+                                },
+                                "origin": {
+                                  "const": "built_in"
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "origin"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "severity": {
+                                  "const": "off"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "properties": {
+                                "origin": {
+                                  "enum": [
+                                    "global",
+                                    "status"
+                                  ]
+                                },
+                                "severity": {
+                                  "enum": [
+                                    "error",
+                                    "warning",
+                                    "info"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "origin",
+                                "severity"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "bypass_context": {
+                                  "const": true
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "rule": {
+                      "const": "REQUIREMENT_WITHOUT_ORIGIN"
+                    }
+                  },
+                  "required": [
+                    "rule"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "settings": {
+                      "items": {
+                        "allOf": [
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "const": "draft"
+                                },
+                                "origin": {
+                                  "const": "built_in"
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "origin"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "severity": {
+                                  "const": "off"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "const": "in_review"
+                                },
+                                "origin": {
+                                  "const": "built_in"
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "origin"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "severity": {
+                                  "const": "warning"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "const": "approved"
+                                },
+                                "origin": {
+                                  "const": "built_in"
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "origin"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "severity": {
+                                  "const": "warning"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "const": "obsolete"
+                                },
+                                "origin": {
+                                  "const": "built_in"
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "origin"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "severity": {
+                                  "const": "off"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "properties": {
+                                "origin": {
+                                  "enum": [
+                                    "global",
+                                    "status"
+                                  ]
+                                },
+                                "severity": {
+                                  "enum": [
+                                    "error",
+                                    "warning",
+                                    "info"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "origin",
+                                "severity"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "bypass_context": {
+                                  "const": true
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "rule": {
+                      "const": "REQUIREMENT_WITHOUT_ALLOCATION"
+                    }
+                  },
+                  "required": [
+                    "rule"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "settings": {
+                      "items": {
+                        "allOf": [
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "const": "draft"
+                                },
+                                "origin": {
+                                  "const": "built_in"
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "origin"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "severity": {
+                                  "const": "off"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "const": "in_review"
+                                },
+                                "origin": {
+                                  "const": "built_in"
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "origin"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "severity": {
+                                  "const": "warning"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "const": "approved"
+                                },
+                                "origin": {
+                                  "const": "built_in"
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "origin"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "severity": {
+                                  "const": "warning"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "const": "obsolete"
+                                },
+                                "origin": {
+                                  "const": "built_in"
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "origin"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "severity": {
+                                  "const": "off"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "properties": {
+                                "origin": {
+                                  "enum": [
+                                    "global",
+                                    "status"
+                                  ]
+                                },
+                                "severity": {
+                                  "enum": [
+                                    "error",
+                                    "warning",
+                                    "info"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "origin",
+                                "severity"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "bypass_context": {
+                                  "const": true
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "rule": {
+                      "const": "COMPONENT_UNUSED"
+                    }
+                  },
+                  "required": [
+                    "rule"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "settings": {
+                      "items": {
+                        "allOf": [
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "const": "draft"
+                                },
+                                "origin": {
+                                  "const": "built_in"
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "origin"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "severity": {
+                                  "const": "off"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "const": "in_review"
+                                },
+                                "origin": {
+                                  "const": "built_in"
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "origin"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "severity": {
+                                  "const": "off"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "const": "approved"
+                                },
+                                "origin": {
+                                  "const": "built_in"
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "origin"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "severity": {
+                                  "const": "off"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "const": "obsolete"
+                                },
+                                "origin": {
+                                  "const": "built_in"
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "origin"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "severity": {
+                                  "const": "off"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "properties": {
+                                "origin": {
+                                  "enum": [
+                                    "global",
+                                    "status"
+                                  ]
+                                },
+                                "severity": {
+                                  "enum": [
+                                    "error",
+                                    "warning",
+                                    "info"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "origin",
+                                "severity"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "bypass_context": {
+                                  "const": true
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "rule": {
+                      "const": "INTERFACE_WITHOUT_COMPONENT"
+                    }
+                  },
+                  "required": [
+                    "rule"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "settings": {
+                      "items": {
+                        "allOf": [
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "const": "draft"
+                                },
+                                "origin": {
+                                  "const": "built_in"
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "origin"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "severity": {
+                                  "const": "off"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "const": "in_review"
+                                },
+                                "origin": {
+                                  "const": "built_in"
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "origin"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "severity": {
+                                  "const": "warning"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "const": "approved"
+                                },
+                                "origin": {
+                                  "const": "built_in"
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "origin"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "severity": {
+                                  "const": "warning"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "const": "obsolete"
+                                },
+                                "origin": {
+                                  "const": "built_in"
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "origin"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "severity": {
+                                  "const": "off"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "properties": {
+                                "origin": {
+                                  "enum": [
+                                    "global",
+                                    "status"
+                                  ]
+                                },
+                                "severity": {
+                                  "enum": [
+                                    "error",
+                                    "warning",
+                                    "info"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "origin",
+                                "severity"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "bypass_context": {
+                                  "const": true
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "rule": {
+                      "const": "INTERFACE_WITHOUT_REQUIREMENT"
+                    }
+                  },
+                  "required": [
+                    "rule"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "settings": {
+                      "items": {
+                        "allOf": [
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "const": "draft"
+                                },
+                                "origin": {
+                                  "const": "built_in"
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "origin"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "severity": {
+                                  "const": "off"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "const": "in_review"
+                                },
+                                "origin": {
+                                  "const": "built_in"
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "origin"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "severity": {
+                                  "const": "off"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "const": "approved"
+                                },
+                                "origin": {
+                                  "const": "built_in"
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "origin"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "severity": {
+                                  "const": "off"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "const": "obsolete"
+                                },
+                                "origin": {
+                                  "const": "built_in"
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "origin"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "severity": {
+                                  "const": "off"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "properties": {
+                                "origin": {
+                                  "enum": [
+                                    "global",
+                                    "status"
+                                  ]
+                                },
+                                "severity": {
+                                  "enum": [
+                                    "error",
+                                    "warning",
+                                    "info"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "origin",
+                                "severity"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "bypass_context": {
+                                  "const": true
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "rule": {
+                      "const": "RISK_WITHOUT_MITIGATION"
+                    }
+                  },
+                  "required": [
+                    "rule"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "settings": {
+                      "items": {
+                        "allOf": [
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "const": "draft"
+                                },
+                                "origin": {
+                                  "const": "built_in"
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "origin"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "severity": {
+                                  "const": "off"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "const": "in_review"
+                                },
+                                "origin": {
+                                  "const": "built_in"
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "origin"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "severity": {
+                                  "const": "off"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "const": "approved"
+                                },
+                                "origin": {
+                                  "const": "built_in"
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "origin"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "severity": {
+                                  "const": "off"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "const": "obsolete"
+                                },
+                                "origin": {
+                                  "const": "built_in"
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "origin"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "severity": {
+                                  "const": "off"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "properties": {
+                                "origin": {
+                                  "enum": [
+                                    "global",
+                                    "status"
+                                  ]
+                                },
+                                "severity": {
+                                  "enum": [
+                                    "error",
+                                    "warning",
+                                    "info"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "origin",
+                                "severity"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "bypass_context": {
+                                  "const": true
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "rule": {
+                      "const": "DECISION_WITHOUT_SUBJECT"
+                    }
+                  },
+                  "required": [
+                    "rule"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "settings": {
+                      "items": {
+                        "allOf": [
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "const": "draft"
+                                },
+                                "origin": {
+                                  "const": "built_in"
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "origin"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "severity": {
+                                  "const": "off"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "const": "in_review"
+                                },
+                                "origin": {
+                                  "const": "built_in"
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "origin"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "severity": {
+                                  "const": "off"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "const": "approved"
+                                },
+                                "origin": {
+                                  "const": "built_in"
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "origin"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "severity": {
+                                  "const": "off"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "const": "obsolete"
+                                },
+                                "origin": {
+                                  "const": "built_in"
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "origin"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "severity": {
+                                  "const": "off"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "properties": {
+                                "origin": {
+                                  "enum": [
+                                    "global",
+                                    "status"
+                                  ]
+                                },
+                                "severity": {
+                                  "enum": [
+                                    "error",
+                                    "warning",
+                                    "info"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "origin",
+                                "severity"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "bypass_context": {
+                                  "const": true
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "rule": {
+                      "const": "ACTIVE_ARTIFACT_REFERENCES_OBSOLETE"
+                    }
+                  },
+                  "required": [
+                    "rule"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "settings": {
+                      "items": {
+                        "allOf": [
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "const": "draft"
+                                },
+                                "origin": {
+                                  "const": "built_in"
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "origin"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "severity": {
+                                  "const": "warning"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "const": "in_review"
+                                },
+                                "origin": {
+                                  "const": "built_in"
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "origin"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "severity": {
+                                  "const": "warning"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "const": "approved"
+                                },
+                                "origin": {
+                                  "const": "built_in"
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "origin"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "severity": {
+                                  "const": "warning"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "rule": {
+                      "const": "APPROVED_REQUIREMENT_FROM_UNAPPROVED"
+                    }
+                  },
+                  "required": [
+                    "rule"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "settings": {
+                      "items": {
+                        "allOf": [
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "const": "approved"
+                                },
+                                "origin": {
+                                  "const": "built_in"
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "origin"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "severity": {
+                                  "const": "warning"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "rule": {
+                      "const": "APPROVED_REQUIREMENT_UNAPPROVED_ALLOCATION"
+                    }
+                  },
+                  "required": [
+                    "rule"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "settings": {
+                      "items": {
+                        "allOf": [
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "const": "approved"
+                                },
+                                "origin": {
+                                  "const": "built_in"
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "origin"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "severity": {
+                                  "const": "off"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "rule": {
+                      "const": "APPROVED_REQUIREMENT_UNAPPROVED_USE_CASE"
+                    }
+                  },
+                  "required": [
+                    "rule"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "settings": {
+                      "items": {
+                        "allOf": [
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "const": "approved"
+                                },
+                                "origin": {
+                                  "const": "built_in"
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "origin"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "severity": {
+                                  "const": "warning"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "rule": {
+                      "const": "WAIVER_UNUSED"
+                    }
+                  },
+                  "required": [
+                    "rule"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "settings": {
+                      "items": {
+                        "allOf": [
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "const": null
+                                },
+                                "origin": {
+                                  "const": "built_in"
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "origin"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "severity": {
+                                  "const": "warning"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "properties": {
+                              "origin": {
+                                "enum": [
+                                  "built_in",
+                                  "global"
+                                ]
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
               }
             ]
           },
