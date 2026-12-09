@@ -4,8 +4,8 @@ artifacts:
   - id: RSP-ADR-005
     type: decision
     title: Validate one authorized local Git project
-    status: draft
-    disposition: proposed
+    status: approved
+    disposition: accepted
     description: Define the default local command, versioned report interface and trusted input boundary.
     relationships:
       - {type: documents, target: RSP-CMP-001}

@@ -31,6 +31,8 @@ In the table, `REQ`, `UC`, `TST` and `ADR` IDs use the `RSP-` prefix. **Resolved
 
 ## Approval and implementation gate
 
+This section records the pre-approval checkpoint. See the [subsequent human approval record](m1-baseline-approval.md) for the current gate.
+
 Review the draft decisions as a set. The proposed minimum is Python 3.11. The trust boundary deliberately limits M1 to one ordinary local Git worktree and a read-only offline run. The accepted format and report version are each exactly 0.1 in the specification. The 18 procedures define verification work for implementation.
 
 Remaining human decisions are approval of the draft requirements and ADRs, reviewer authority and lifecycle governance, the supported Python testing window and OS runner availability, and software licensing before distribution. The [open questions](../planning/open-questions.md) and finding table retain the later architectural decisions.

@@ -2,7 +2,7 @@
 
 ReqSpindle is a lightweight, Git-native requirements engineering, documentation and traceability toolkit for human developers and AI coding agents. It is designed to collect engineering artifacts from Git repositories, validate their structure and relationships, and generate an interactive static engineering portal.
 
-The repository contains the draft M1 engineering baseline for review. M1 defines one offline local validator packaged for Python 3.11 or later. The acceptance cases describe future checks and remain unexecuted. [Roadmap](docs/planning/roadmap.md) · [Bootstrap review disposition](docs/reviews/bootstrap-resolution.md)
+The M1 engineering baseline has human approval. Implementation is gated on review and integration of the approval commit into `main`. [Approval record](docs/reviews/m1-baseline-approval.md) M1 defines one offline local validator packaged for Python 3.11 or later. The acceptance cases describe future checks and remain unexecuted. [Roadmap](docs/planning/roadmap.md) · [Bootstrap review disposition](docs/reviews/bootstrap-resolution.md)
 
 ## Review the baseline
 

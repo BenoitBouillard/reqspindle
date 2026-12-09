@@ -4,8 +4,8 @@ artifacts:
   - id: RSP-ADR-002
     type: decision
     title: Store typed outgoing relationships and derive incoming links
-    status: draft
-    disposition: proposed
+    status: approved
+    disposition: accepted
     description: Use collection-wide stable IDs for edge targets and derive incoming adjacency during collection.
     relationships:
       - type: documents

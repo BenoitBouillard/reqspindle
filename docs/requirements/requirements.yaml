@@ -3,7 +3,7 @@ artifacts:
   - id: RSP-REQ-001
     type: requirement
     title: Local command line
-    status: draft
+    status: approved
     description: ReqSpindle shall validate a local project through the installed validate command,
       accepting a project directory and text or JSON output, with the working directory and text as
       defaults.
@@ -18,7 +18,7 @@ artifacts:
   - id: RSP-REQ-002
     type: requirement
     title: Installable Python package
-    status: draft
+    status: approved
     description: ReqSpindle shall provide one installable Python wheel with a working CLI for Python
       3.11 or later on Windows, macOS and Linux.
     milestone: M1
@@ -32,7 +32,7 @@ artifacts:
   - id: RSP-REQ-003
     type: requirement
     title: Versioned configuration and artifact locations
-    status: draft
+    status: approved
     description: ReqSpindle shall discover eligible artifacts for one authorized Git root using the
       supported project configuration version and the documented include rules.
     milestone: M1
@@ -46,7 +46,7 @@ artifacts:
   - id: RSP-REQ-004
     type: requirement
     title: YAML and Markdown ingestion
-    status: draft
+    status: approved
     description: ReqSpindle shall normalize YAML bundles and Markdown front matter and bodies to one
       model using the documented strict UTF-8 input profile.
     milestone: M1
@@ -60,7 +60,7 @@ artifacts:
   - id: RSP-REQ-005
     type: requirement
     title: Versioned artifact schema validation
-    status: draft
+    status: approved
     description: ReqSpindle shall structurally validate all ten artifact kinds using bundled local
       schemas for recognized versions and report unsupported versions, unknown kinds and format
       violations.
@@ -75,7 +75,7 @@ artifacts:
   - id: RSP-REQ-006
     type: requirement
     title: Unique artifact identifiers
-    status: draft
+    status: approved
     description: ReqSpindle shall reject noncanonical IDs and undeclared namespaces and report each
       duplicated canonical identifier once with all declaration locations.
     milestone: M1
@@ -91,7 +91,7 @@ artifacts:
   - id: RSP-REQ-007
     type: requirement
     title: Relationship validation
-    status: draft
+    status: approved
     description: ReqSpindle shall validate edges using the versioned endpoint table, cardinalities and
       diagnostic precedence, reporting unknown types, invalid endpoints, missing, ambiguous or invalid
       targets, self-links and duplicates.
@@ -108,7 +108,7 @@ artifacts:
   - id: RSP-REQ-008
     type: requirement
     title: Validation diagnostics
-    status: draft
+    status: approved
     description: ReqSpindle shall emit a versioned JSON report conforming to report schema 0.1, with
       one document on stdout after successful validation-argument parsing.
     milestone: M1
@@ -124,7 +124,7 @@ artifacts:
   - id: RSP-REQ-009
     type: requirement
     title: Validation exit codes
-    status: draft
+    status: approved
     description: ReqSpindle shall return the documented exit codes 0 for successful or warning-only
       validation, 1 for invalid project data and 2 for invocation or operational failure.
     milestone: M1
@@ -138,7 +138,7 @@ artifacts:
   - id: RSP-REQ-010
     type: requirement
     title: Computed reverse relationships
-    status: draft
+    status: approved
     description: ReqSpindle shall expose a normalized graph only on successful validation, retaining
       each authored edge once and deriving incoming references to the original edge.
     milestone: M1
@@ -154,7 +154,7 @@ artifacts:
   - id: RSP-REQ-011
     type: requirement
     title: Source provenance
-    status: draft
+    status: approved
     description: ReqSpindle shall identify collected artifacts by source key and repository-relative
       path and report the full Git HEAD and clean or dirty state for a safely inspected source.
     milestone: M1
@@ -170,7 +170,7 @@ artifacts:
   - id: RSP-REQ-012
     type: requirement
     title: Deterministic local reports
-    status: draft
+    status: approved
     description: ReqSpindle shall produce byte-identical JSON from identical normalized inputs,
       effective options, tool version and Git state using the documented ordering and encoding.
     milestone: M1
@@ -561,7 +561,7 @@ artifacts:
   - id: RSP-REQ-041
     type: requirement
     title: Confine reads to the authorized project root
-    status: draft
+    status: approved
     description: ReqSpindle shall reject unsafe configuration and artifact paths and filesystem redirection
       before opening content outside the explicitly authorized project root.
     milestone: M1
@@ -572,7 +572,7 @@ artifacts:
   - id: RSP-REQ-042
     type: requirement
     title: Bound validation resources
-    status: draft
+    status: approved
     description: ReqSpindle shall enforce fixed file, collection, byte, YAML depth and diagnostic limits
       using the documented limit outcomes.
     milestone: M1
@@ -582,7 +582,7 @@ artifacts:
   - id: RSP-REQ-043
     type: requirement
     title: Validate locally without executing project content
-    status: draft
+    status: approved
     description: ReqSpindle shall validate without network access, project-code execution or project-file
       modification, using noninteractive local Git inspection that cannot invoke repository-controlled
       executables.

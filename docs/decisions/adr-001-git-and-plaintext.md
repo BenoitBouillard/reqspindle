@@ -4,8 +4,8 @@ artifacts:
   - id: RSP-ADR-001
     type: decision
     title: Use Git and structured plaintext as the source of truth
-    status: draft
-    disposition: proposed
+    status: approved
+    disposition: accepted
     description: Store versioned artifact metadata in YAML and allow Markdown for long-form records.
     relationships:
       - type: documents

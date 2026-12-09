@@ -2,7 +2,9 @@
 
 - Read the applicable requirements, architecture and decision records before changing implementation. Use the README to locate the engineering baseline.
 - Identify affected requirement and test IDs before implementing a change. Associate new functionality with an existing or proposed requirement and keep the work within the agreed scope.
-- Never silently change an approved requirement to match the implementation. Propose a reviewable revision and record the disposition.
+- Record explicit human approval in Git before changing a requirement to `approved` or an ADR to `approved` and `accepted`. Do not infer approval from a commit, push or passing check.
+- Propose changes to approved artifacts as reviewable revisions and record the human disposition. Keep deferred artifacts in draft until explicitly approved.
+- Begin M1 implementation only after human review and integration of the approval commit into `main`. Keep that checkpoint separate from implementation.
 - Never reuse an artifact ID. Preserve IDs and relevant references through relocation and obsolescence.
 - Maintain typed requirement-to-test traceability whenever you create, change or retire tests. Keep test definitions and execution evidence distinct.
 - Never weaken acceptance criteria solely to make a failing test pass. Never report that a test passed unless you actually ran it and observed that outcome.
