@@ -5,24 +5,24 @@ artifacts:
     title: Command interface
     status: draft
     description: Orchestrates local commands and converts validation completion to documented process exit
-      codes.
+      codes. In M2 owns command-specific preconditions and outcome-to-exit mapping.
   - id: RSP-CMP-002
     type: component
     title: Source collection
     status: draft
     description: Discovers selected files within local Git checkouts and records source identity, revision
-      and workspace state.
+      and workspace state. In M2 owns confined config loading, version dispatch and validate-only Git/collection.
   - id: RSP-CMP-003
     type: component
     title: Artifact validation and graph
     status: draft
     description: Checks normalized records and typed edges and computes incoming adjacency and traceability
-      views.
+      views. In M2 owns shared rule catalogue, declaration validation, effective settings, SCCs and policy evaluation.
   - id: RSP-CMP-004
     type: component
     title: Report and portal generation
     status: draft
-    description: Writes deterministic machine-readable data and renders static views from the collection.
+    description: Writes deterministic machine-readable data and renders static views from the collection. In M2 owns canonical output, exact count handoff and bounded restitution.
   - id: RSP-CMP-005
     type: component
     title: Verification assessment
@@ -39,7 +39,7 @@ artifacts:
     title: Collection and diagnostic exchange
     status: draft
     description: Exchanges normalized records with canonical authored edges, incoming references, provenance and
-      diagnostics. The M1 serializer publishes one versioned report with a graph only on success.
+      diagnostics. The M1 serializer publishes one versioned report with a graph only on success. M2 exchanges established stage facts, resolved settings, declared waivers, detected counts and a complete integrity-valid graph on normal completed evaluation; report generation never recomputes policy semantics.
     relationships:
       - type: connects
         target: RSP-CMP-001

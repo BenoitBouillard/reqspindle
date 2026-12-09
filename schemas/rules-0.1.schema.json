@@ -1,0 +1,2912 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reqspindle.invalid/schema/rules-0.1.schema.json",
+  "type": "object",
+  "properties": {
+    "rules_version": {
+      "const": "0.1"
+    },
+    "tool_version": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "status": {
+      "enum": [
+        "success",
+        "failure"
+      ]
+    },
+    "rules": {
+      "oneOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "enum": [
+                  "CONFIG_MISSING",
+                  "CONFIG_INVALID",
+                  "CONFIG_VERSION_UNSUPPORTED",
+                  "SOURCE_COUNT_UNSUPPORTED",
+                  "PATH_UNSAFE",
+                  "NO_ARTIFACTS",
+                  "INPUT_ENCODING_INVALID",
+                  "YAML_INVALID",
+                  "MARKDOWN_INVALID",
+                  "ARTIFACT_VERSION_UNSUPPORTED",
+                  "ARTIFACT_SCHEMA_INVALID",
+                  "ARTIFACT_TYPE_UNKNOWN",
+                  "ARTIFACT_ID_INVALID",
+                  "NAMESPACE_NOT_ALLOWED",
+                  "DUPLICATE_ID",
+                  "RELATION_TYPE_UNKNOWN",
+                  "RELATION_ENDPOINT_INVALID",
+                  "RELATION_TARGET_MISSING",
+                  "RELATION_TARGET_AMBIGUOUS",
+                  "RELATION_TARGET_INVALID",
+                  "RELATION_SELF_LINK",
+                  "RELATION_DUPLICATE",
+                  "RELATION_CARDINALITY_INVALID",
+                  "INPUT_FILE_LIMIT",
+                  "INPUT_COUNT_LIMIT",
+                  "INPUT_TOTAL_LIMIT",
+                  "INPUT_DEPTH_LIMIT",
+                  "DECOMPOSITION_CYCLE",
+                  "ACTOR_UNUSED",
+                  "USE_CASE_WITHOUT_ACTOR",
+                  "USE_CASE_WITHOUT_REQUIREMENT",
+                  "REQUIREMENT_WITHOUT_ORIGIN",
+                  "REQUIREMENT_WITHOUT_ALLOCATION",
+                  "COMPONENT_UNUSED",
+                  "INTERFACE_WITHOUT_COMPONENT",
+                  "INTERFACE_WITHOUT_REQUIREMENT",
+                  "RISK_WITHOUT_MITIGATION",
+                  "DECISION_WITHOUT_SUBJECT",
+                  "ACTIVE_ARTIFACT_REFERENCES_OBSOLETE",
+                  "APPROVED_REQUIREMENT_FROM_UNAPPROVED",
+                  "APPROVED_REQUIREMENT_UNAPPROVED_ALLOCATION",
+                  "APPROVED_REQUIREMENT_UNAPPROVED_USE_CASE",
+                  "WAIVER_UNUSED"
+                ]
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "category": {
+                "enum": [
+                  "integrity",
+                  "completeness",
+                  "lifecycle",
+                  "waiver"
+                ]
+              },
+              "unit": {
+                "enum": [
+                  "project",
+                  "file",
+                  "artifact",
+                  "relationship",
+                  "group",
+                  "waiver"
+                ]
+              },
+              "intrinsic_applicability": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "contextual_activation": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "defaults": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "oneOf": [
+                        {
+                          "enum": [
+                            "draft",
+                            "in_review",
+                            "approved",
+                            "obsolete"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "severity": {
+                      "enum": [
+                        "error",
+                        "warning",
+                        "info",
+                        "off"
+                      ]
+                    },
+                    "origin": {
+                      "enum": [
+                        "built_in",
+                        "global",
+                        "status"
+                      ]
+                    },
+                    "bypass_context": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "severity",
+                    "origin",
+                    "bypass_context"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "configurable": {
+                "type": "boolean"
+              },
+              "by_status": {
+                "type": "boolean"
+              },
+              "waivable": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "code",
+              "title",
+              "description",
+              "category",
+              "unit",
+              "intrinsic_applicability",
+              "contextual_activation",
+              "defaults",
+              "configurable",
+              "by_status",
+              "waivable"
+            ],
+            "additionalProperties": false,
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "code": {
+                      "const": "CONFIG_MISSING"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "category": {
+                      "const": "integrity"
+                    },
+                    "unit": {
+                      "const": "project"
+                    },
+                    "configurable": {
+                      "const": false
+                    },
+                    "by_status": {
+                      "const": false
+                    },
+                    "waivable": {
+                      "const": false
+                    },
+                    "defaults": {
+                      "const": [
+                        {
+                          "status": null,
+                          "severity": "error",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "code": {
+                      "const": "CONFIG_INVALID"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "category": {
+                      "const": "integrity"
+                    },
+                    "unit": {
+                      "const": "project"
+                    },
+                    "configurable": {
+                      "const": false
+                    },
+                    "by_status": {
+                      "const": false
+                    },
+                    "waivable": {
+                      "const": false
+                    },
+                    "defaults": {
+                      "const": [
+                        {
+                          "status": null,
+                          "severity": "error",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "code": {
+                      "const": "CONFIG_VERSION_UNSUPPORTED"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "category": {
+                      "const": "integrity"
+                    },
+                    "unit": {
+                      "const": "project"
+                    },
+                    "configurable": {
+                      "const": false
+                    },
+                    "by_status": {
+                      "const": false
+                    },
+                    "waivable": {
+                      "const": false
+                    },
+                    "defaults": {
+                      "const": [
+                        {
+                          "status": null,
+                          "severity": "error",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "code": {
+                      "const": "SOURCE_COUNT_UNSUPPORTED"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "category": {
+                      "const": "integrity"
+                    },
+                    "unit": {
+                      "const": "project"
+                    },
+                    "configurable": {
+                      "const": false
+                    },
+                    "by_status": {
+                      "const": false
+                    },
+                    "waivable": {
+                      "const": false
+                    },
+                    "defaults": {
+                      "const": [
+                        {
+                          "status": null,
+                          "severity": "error",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "code": {
+                      "const": "PATH_UNSAFE"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "category": {
+                      "const": "integrity"
+                    },
+                    "unit": {
+                      "const": "project"
+                    },
+                    "configurable": {
+                      "const": false
+                    },
+                    "by_status": {
+                      "const": false
+                    },
+                    "waivable": {
+                      "const": false
+                    },
+                    "defaults": {
+                      "const": [
+                        {
+                          "status": null,
+                          "severity": "error",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "code": {
+                      "const": "NO_ARTIFACTS"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "category": {
+                      "const": "integrity"
+                    },
+                    "unit": {
+                      "const": "project"
+                    },
+                    "configurable": {
+                      "const": false
+                    },
+                    "by_status": {
+                      "const": false
+                    },
+                    "waivable": {
+                      "const": false
+                    },
+                    "defaults": {
+                      "const": [
+                        {
+                          "status": null,
+                          "severity": "error",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "code": {
+                      "const": "INPUT_ENCODING_INVALID"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "category": {
+                      "const": "integrity"
+                    },
+                    "unit": {
+                      "const": "file"
+                    },
+                    "configurable": {
+                      "const": false
+                    },
+                    "by_status": {
+                      "const": false
+                    },
+                    "waivable": {
+                      "const": false
+                    },
+                    "defaults": {
+                      "const": [
+                        {
+                          "status": null,
+                          "severity": "error",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "code": {
+                      "const": "YAML_INVALID"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "category": {
+                      "const": "integrity"
+                    },
+                    "unit": {
+                      "const": "file"
+                    },
+                    "configurable": {
+                      "const": false
+                    },
+                    "by_status": {
+                      "const": false
+                    },
+                    "waivable": {
+                      "const": false
+                    },
+                    "defaults": {
+                      "const": [
+                        {
+                          "status": null,
+                          "severity": "error",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "code": {
+                      "const": "MARKDOWN_INVALID"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "category": {
+                      "const": "integrity"
+                    },
+                    "unit": {
+                      "const": "file"
+                    },
+                    "configurable": {
+                      "const": false
+                    },
+                    "by_status": {
+                      "const": false
+                    },
+                    "waivable": {
+                      "const": false
+                    },
+                    "defaults": {
+                      "const": [
+                        {
+                          "status": null,
+                          "severity": "error",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "code": {
+                      "const": "ARTIFACT_VERSION_UNSUPPORTED"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "category": {
+                      "const": "integrity"
+                    },
+                    "unit": {
+                      "const": "file"
+                    },
+                    "configurable": {
+                      "const": false
+                    },
+                    "by_status": {
+                      "const": false
+                    },
+                    "waivable": {
+                      "const": false
+                    },
+                    "defaults": {
+                      "const": [
+                        {
+                          "status": null,
+                          "severity": "error",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "code": {
+                      "const": "ARTIFACT_SCHEMA_INVALID"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "category": {
+                      "const": "integrity"
+                    },
+                    "unit": {
+                      "const": "artifact"
+                    },
+                    "configurable": {
+                      "const": false
+                    },
+                    "by_status": {
+                      "const": false
+                    },
+                    "waivable": {
+                      "const": false
+                    },
+                    "defaults": {
+                      "const": [
+                        {
+                          "status": null,
+                          "severity": "error",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "code": {
+                      "const": "ARTIFACT_TYPE_UNKNOWN"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "category": {
+                      "const": "integrity"
+                    },
+                    "unit": {
+                      "const": "artifact"
+                    },
+                    "configurable": {
+                      "const": false
+                    },
+                    "by_status": {
+                      "const": false
+                    },
+                    "waivable": {
+                      "const": false
+                    },
+                    "defaults": {
+                      "const": [
+                        {
+                          "status": null,
+                          "severity": "error",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "code": {
+                      "const": "ARTIFACT_ID_INVALID"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "category": {
+                      "const": "integrity"
+                    },
+                    "unit": {
+                      "const": "artifact"
+                    },
+                    "configurable": {
+                      "const": false
+                    },
+                    "by_status": {
+                      "const": false
+                    },
+                    "waivable": {
+                      "const": false
+                    },
+                    "defaults": {
+                      "const": [
+                        {
+                          "status": null,
+                          "severity": "error",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "code": {
+                      "const": "NAMESPACE_NOT_ALLOWED"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "category": {
+                      "const": "integrity"
+                    },
+                    "unit": {
+                      "const": "artifact"
+                    },
+                    "configurable": {
+                      "const": false
+                    },
+                    "by_status": {
+                      "const": false
+                    },
+                    "waivable": {
+                      "const": false
+                    },
+                    "defaults": {
+                      "const": [
+                        {
+                          "status": null,
+                          "severity": "error",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "code": {
+                      "const": "DUPLICATE_ID"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "category": {
+                      "const": "integrity"
+                    },
+                    "unit": {
+                      "const": "artifact"
+                    },
+                    "configurable": {
+                      "const": false
+                    },
+                    "by_status": {
+                      "const": false
+                    },
+                    "waivable": {
+                      "const": false
+                    },
+                    "defaults": {
+                      "const": [
+                        {
+                          "status": null,
+                          "severity": "error",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "code": {
+                      "const": "RELATION_TYPE_UNKNOWN"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "category": {
+                      "const": "integrity"
+                    },
+                    "unit": {
+                      "const": "relationship"
+                    },
+                    "configurable": {
+                      "const": false
+                    },
+                    "by_status": {
+                      "const": false
+                    },
+                    "waivable": {
+                      "const": false
+                    },
+                    "defaults": {
+                      "const": [
+                        {
+                          "status": null,
+                          "severity": "error",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "code": {
+                      "const": "RELATION_ENDPOINT_INVALID"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "category": {
+                      "const": "integrity"
+                    },
+                    "unit": {
+                      "const": "relationship"
+                    },
+                    "configurable": {
+                      "const": false
+                    },
+                    "by_status": {
+                      "const": false
+                    },
+                    "waivable": {
+                      "const": false
+                    },
+                    "defaults": {
+                      "const": [
+                        {
+                          "status": null,
+                          "severity": "error",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "code": {
+                      "const": "RELATION_TARGET_MISSING"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "category": {
+                      "const": "integrity"
+                    },
+                    "unit": {
+                      "const": "relationship"
+                    },
+                    "configurable": {
+                      "const": false
+                    },
+                    "by_status": {
+                      "const": false
+                    },
+                    "waivable": {
+                      "const": false
+                    },
+                    "defaults": {
+                      "const": [
+                        {
+                          "status": null,
+                          "severity": "error",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "code": {
+                      "const": "RELATION_TARGET_AMBIGUOUS"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "category": {
+                      "const": "integrity"
+                    },
+                    "unit": {
+                      "const": "relationship"
+                    },
+                    "configurable": {
+                      "const": false
+                    },
+                    "by_status": {
+                      "const": false
+                    },
+                    "waivable": {
+                      "const": false
+                    },
+                    "defaults": {
+                      "const": [
+                        {
+                          "status": null,
+                          "severity": "error",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "code": {
+                      "const": "RELATION_TARGET_INVALID"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "category": {
+                      "const": "integrity"
+                    },
+                    "unit": {
+                      "const": "relationship"
+                    },
+                    "configurable": {
+                      "const": false
+                    },
+                    "by_status": {
+                      "const": false
+                    },
+                    "waivable": {
+                      "const": false
+                    },
+                    "defaults": {
+                      "const": [
+                        {
+                          "status": null,
+                          "severity": "error",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "code": {
+                      "const": "RELATION_SELF_LINK"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "category": {
+                      "const": "integrity"
+                    },
+                    "unit": {
+                      "const": "relationship"
+                    },
+                    "configurable": {
+                      "const": false
+                    },
+                    "by_status": {
+                      "const": false
+                    },
+                    "waivable": {
+                      "const": false
+                    },
+                    "defaults": {
+                      "const": [
+                        {
+                          "status": null,
+                          "severity": "error",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "code": {
+                      "const": "RELATION_DUPLICATE"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "category": {
+                      "const": "integrity"
+                    },
+                    "unit": {
+                      "const": "relationship"
+                    },
+                    "configurable": {
+                      "const": false
+                    },
+                    "by_status": {
+                      "const": false
+                    },
+                    "waivable": {
+                      "const": false
+                    },
+                    "defaults": {
+                      "const": [
+                        {
+                          "status": null,
+                          "severity": "error",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "code": {
+                      "const": "RELATION_CARDINALITY_INVALID"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "category": {
+                      "const": "integrity"
+                    },
+                    "unit": {
+                      "const": "relationship"
+                    },
+                    "configurable": {
+                      "const": false
+                    },
+                    "by_status": {
+                      "const": false
+                    },
+                    "waivable": {
+                      "const": false
+                    },
+                    "defaults": {
+                      "const": [
+                        {
+                          "status": null,
+                          "severity": "error",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "code": {
+                      "const": "INPUT_FILE_LIMIT"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "category": {
+                      "const": "integrity"
+                    },
+                    "unit": {
+                      "const": "file"
+                    },
+                    "configurable": {
+                      "const": false
+                    },
+                    "by_status": {
+                      "const": false
+                    },
+                    "waivable": {
+                      "const": false
+                    },
+                    "defaults": {
+                      "const": [
+                        {
+                          "status": null,
+                          "severity": "error",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "code": {
+                      "const": "INPUT_COUNT_LIMIT"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "category": {
+                      "const": "integrity"
+                    },
+                    "unit": {
+                      "const": "project"
+                    },
+                    "configurable": {
+                      "const": false
+                    },
+                    "by_status": {
+                      "const": false
+                    },
+                    "waivable": {
+                      "const": false
+                    },
+                    "defaults": {
+                      "const": [
+                        {
+                          "status": null,
+                          "severity": "error",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "code": {
+                      "const": "INPUT_TOTAL_LIMIT"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "category": {
+                      "const": "integrity"
+                    },
+                    "unit": {
+                      "const": "project"
+                    },
+                    "configurable": {
+                      "const": false
+                    },
+                    "by_status": {
+                      "const": false
+                    },
+                    "waivable": {
+                      "const": false
+                    },
+                    "defaults": {
+                      "const": [
+                        {
+                          "status": null,
+                          "severity": "error",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "code": {
+                      "const": "INPUT_DEPTH_LIMIT"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "category": {
+                      "const": "integrity"
+                    },
+                    "unit": {
+                      "const": "file"
+                    },
+                    "configurable": {
+                      "const": false
+                    },
+                    "by_status": {
+                      "const": false
+                    },
+                    "waivable": {
+                      "const": false
+                    },
+                    "defaults": {
+                      "const": [
+                        {
+                          "status": null,
+                          "severity": "error",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "code": {
+                      "const": "DECOMPOSITION_CYCLE"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "category": {
+                      "const": "integrity"
+                    },
+                    "unit": {
+                      "const": "group"
+                    },
+                    "configurable": {
+                      "const": false
+                    },
+                    "by_status": {
+                      "const": false
+                    },
+                    "waivable": {
+                      "const": false
+                    },
+                    "defaults": {
+                      "const": [
+                        {
+                          "status": null,
+                          "severity": "error",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "code": {
+                      "const": "ACTOR_UNUSED"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "category": {
+                      "const": "completeness"
+                    },
+                    "unit": {
+                      "const": "artifact"
+                    },
+                    "configurable": {
+                      "const": true
+                    },
+                    "by_status": {
+                      "const": true
+                    },
+                    "waivable": {
+                      "const": true
+                    },
+                    "defaults": {
+                      "const": [
+                        {
+                          "status": "draft",
+                          "severity": "off",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        },
+                        {
+                          "status": "in_review",
+                          "severity": "warning",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        },
+                        {
+                          "status": "approved",
+                          "severity": "warning",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        },
+                        {
+                          "status": "obsolete",
+                          "severity": "off",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "code": {
+                      "const": "USE_CASE_WITHOUT_ACTOR"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "category": {
+                      "const": "completeness"
+                    },
+                    "unit": {
+                      "const": "artifact"
+                    },
+                    "configurable": {
+                      "const": true
+                    },
+                    "by_status": {
+                      "const": true
+                    },
+                    "waivable": {
+                      "const": true
+                    },
+                    "defaults": {
+                      "const": [
+                        {
+                          "status": "draft",
+                          "severity": "off",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        },
+                        {
+                          "status": "in_review",
+                          "severity": "warning",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        },
+                        {
+                          "status": "approved",
+                          "severity": "warning",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        },
+                        {
+                          "status": "obsolete",
+                          "severity": "off",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "code": {
+                      "const": "USE_CASE_WITHOUT_REQUIREMENT"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "category": {
+                      "const": "completeness"
+                    },
+                    "unit": {
+                      "const": "artifact"
+                    },
+                    "configurable": {
+                      "const": true
+                    },
+                    "by_status": {
+                      "const": true
+                    },
+                    "waivable": {
+                      "const": true
+                    },
+                    "defaults": {
+                      "const": [
+                        {
+                          "status": "draft",
+                          "severity": "off",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        },
+                        {
+                          "status": "in_review",
+                          "severity": "warning",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        },
+                        {
+                          "status": "approved",
+                          "severity": "warning",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        },
+                        {
+                          "status": "obsolete",
+                          "severity": "off",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "code": {
+                      "const": "REQUIREMENT_WITHOUT_ORIGIN"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "category": {
+                      "const": "completeness"
+                    },
+                    "unit": {
+                      "const": "artifact"
+                    },
+                    "configurable": {
+                      "const": true
+                    },
+                    "by_status": {
+                      "const": true
+                    },
+                    "waivable": {
+                      "const": true
+                    },
+                    "defaults": {
+                      "const": [
+                        {
+                          "status": "draft",
+                          "severity": "off",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        },
+                        {
+                          "status": "in_review",
+                          "severity": "warning",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        },
+                        {
+                          "status": "approved",
+                          "severity": "warning",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        },
+                        {
+                          "status": "obsolete",
+                          "severity": "off",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "code": {
+                      "const": "REQUIREMENT_WITHOUT_ALLOCATION"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "category": {
+                      "const": "completeness"
+                    },
+                    "unit": {
+                      "const": "artifact"
+                    },
+                    "configurable": {
+                      "const": true
+                    },
+                    "by_status": {
+                      "const": true
+                    },
+                    "waivable": {
+                      "const": true
+                    },
+                    "defaults": {
+                      "const": [
+                        {
+                          "status": "draft",
+                          "severity": "off",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        },
+                        {
+                          "status": "in_review",
+                          "severity": "warning",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        },
+                        {
+                          "status": "approved",
+                          "severity": "warning",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        },
+                        {
+                          "status": "obsolete",
+                          "severity": "off",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "code": {
+                      "const": "COMPONENT_UNUSED"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "category": {
+                      "const": "completeness"
+                    },
+                    "unit": {
+                      "const": "artifact"
+                    },
+                    "configurable": {
+                      "const": true
+                    },
+                    "by_status": {
+                      "const": true
+                    },
+                    "waivable": {
+                      "const": true
+                    },
+                    "defaults": {
+                      "const": [
+                        {
+                          "status": "draft",
+                          "severity": "off",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        },
+                        {
+                          "status": "in_review",
+                          "severity": "off",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        },
+                        {
+                          "status": "approved",
+                          "severity": "off",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        },
+                        {
+                          "status": "obsolete",
+                          "severity": "off",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "code": {
+                      "const": "INTERFACE_WITHOUT_COMPONENT"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "category": {
+                      "const": "completeness"
+                    },
+                    "unit": {
+                      "const": "artifact"
+                    },
+                    "configurable": {
+                      "const": true
+                    },
+                    "by_status": {
+                      "const": true
+                    },
+                    "waivable": {
+                      "const": true
+                    },
+                    "defaults": {
+                      "const": [
+                        {
+                          "status": "draft",
+                          "severity": "off",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        },
+                        {
+                          "status": "in_review",
+                          "severity": "warning",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        },
+                        {
+                          "status": "approved",
+                          "severity": "warning",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        },
+                        {
+                          "status": "obsolete",
+                          "severity": "off",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "code": {
+                      "const": "INTERFACE_WITHOUT_REQUIREMENT"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "category": {
+                      "const": "completeness"
+                    },
+                    "unit": {
+                      "const": "artifact"
+                    },
+                    "configurable": {
+                      "const": true
+                    },
+                    "by_status": {
+                      "const": true
+                    },
+                    "waivable": {
+                      "const": true
+                    },
+                    "defaults": {
+                      "const": [
+                        {
+                          "status": "draft",
+                          "severity": "off",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        },
+                        {
+                          "status": "in_review",
+                          "severity": "off",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        },
+                        {
+                          "status": "approved",
+                          "severity": "off",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        },
+                        {
+                          "status": "obsolete",
+                          "severity": "off",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "code": {
+                      "const": "RISK_WITHOUT_MITIGATION"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "category": {
+                      "const": "completeness"
+                    },
+                    "unit": {
+                      "const": "artifact"
+                    },
+                    "configurable": {
+                      "const": true
+                    },
+                    "by_status": {
+                      "const": true
+                    },
+                    "waivable": {
+                      "const": true
+                    },
+                    "defaults": {
+                      "const": [
+                        {
+                          "status": "draft",
+                          "severity": "off",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        },
+                        {
+                          "status": "in_review",
+                          "severity": "off",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        },
+                        {
+                          "status": "approved",
+                          "severity": "off",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        },
+                        {
+                          "status": "obsolete",
+                          "severity": "off",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "code": {
+                      "const": "DECISION_WITHOUT_SUBJECT"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "category": {
+                      "const": "completeness"
+                    },
+                    "unit": {
+                      "const": "artifact"
+                    },
+                    "configurable": {
+                      "const": true
+                    },
+                    "by_status": {
+                      "const": true
+                    },
+                    "waivable": {
+                      "const": true
+                    },
+                    "defaults": {
+                      "const": [
+                        {
+                          "status": "draft",
+                          "severity": "off",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        },
+                        {
+                          "status": "in_review",
+                          "severity": "off",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        },
+                        {
+                          "status": "approved",
+                          "severity": "off",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        },
+                        {
+                          "status": "obsolete",
+                          "severity": "off",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "code": {
+                      "const": "ACTIVE_ARTIFACT_REFERENCES_OBSOLETE"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "category": {
+                      "const": "lifecycle"
+                    },
+                    "unit": {
+                      "const": "relationship"
+                    },
+                    "configurable": {
+                      "const": true
+                    },
+                    "by_status": {
+                      "const": true
+                    },
+                    "waivable": {
+                      "const": true
+                    },
+                    "defaults": {
+                      "const": [
+                        {
+                          "status": "draft",
+                          "severity": "warning",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        },
+                        {
+                          "status": "in_review",
+                          "severity": "warning",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        },
+                        {
+                          "status": "approved",
+                          "severity": "warning",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "code": {
+                      "const": "APPROVED_REQUIREMENT_FROM_UNAPPROVED"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "category": {
+                      "const": "lifecycle"
+                    },
+                    "unit": {
+                      "const": "relationship"
+                    },
+                    "configurable": {
+                      "const": true
+                    },
+                    "by_status": {
+                      "const": true
+                    },
+                    "waivable": {
+                      "const": true
+                    },
+                    "defaults": {
+                      "const": [
+                        {
+                          "status": "approved",
+                          "severity": "warning",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "code": {
+                      "const": "APPROVED_REQUIREMENT_UNAPPROVED_ALLOCATION"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "category": {
+                      "const": "lifecycle"
+                    },
+                    "unit": {
+                      "const": "relationship"
+                    },
+                    "configurable": {
+                      "const": true
+                    },
+                    "by_status": {
+                      "const": true
+                    },
+                    "waivable": {
+                      "const": true
+                    },
+                    "defaults": {
+                      "const": [
+                        {
+                          "status": "approved",
+                          "severity": "off",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "code": {
+                      "const": "APPROVED_REQUIREMENT_UNAPPROVED_USE_CASE"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "category": {
+                      "const": "lifecycle"
+                    },
+                    "unit": {
+                      "const": "relationship"
+                    },
+                    "configurable": {
+                      "const": true
+                    },
+                    "by_status": {
+                      "const": true
+                    },
+                    "waivable": {
+                      "const": true
+                    },
+                    "defaults": {
+                      "const": [
+                        {
+                          "status": "approved",
+                          "severity": "warning",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "code": {
+                      "const": "WAIVER_UNUSED"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "category": {
+                      "const": "waiver"
+                    },
+                    "unit": {
+                      "const": "waiver"
+                    },
+                    "configurable": {
+                      "const": true
+                    },
+                    "by_status": {
+                      "const": false
+                    },
+                    "waivable": {
+                      "const": false
+                    },
+                    "defaults": {
+                      "const": [
+                        {
+                          "status": null,
+                          "severity": "warning",
+                          "origin": "built_in",
+                          "bypass_context": false
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "minItems": 43,
+          "maxItems": 43,
+          "allOf": [
+            {
+              "contains": {
+                "properties": {
+                  "code": {
+                    "const": "CONFIG_MISSING"
+                  }
+                },
+                "required": [
+                  "code"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "code": {
+                    "const": "CONFIG_INVALID"
+                  }
+                },
+                "required": [
+                  "code"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "code": {
+                    "const": "CONFIG_VERSION_UNSUPPORTED"
+                  }
+                },
+                "required": [
+                  "code"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "code": {
+                    "const": "SOURCE_COUNT_UNSUPPORTED"
+                  }
+                },
+                "required": [
+                  "code"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "code": {
+                    "const": "PATH_UNSAFE"
+                  }
+                },
+                "required": [
+                  "code"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "code": {
+                    "const": "NO_ARTIFACTS"
+                  }
+                },
+                "required": [
+                  "code"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "code": {
+                    "const": "INPUT_ENCODING_INVALID"
+                  }
+                },
+                "required": [
+                  "code"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "code": {
+                    "const": "YAML_INVALID"
+                  }
+                },
+                "required": [
+                  "code"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "code": {
+                    "const": "MARKDOWN_INVALID"
+                  }
+                },
+                "required": [
+                  "code"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "code": {
+                    "const": "ARTIFACT_VERSION_UNSUPPORTED"
+                  }
+                },
+                "required": [
+                  "code"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "code": {
+                    "const": "ARTIFACT_SCHEMA_INVALID"
+                  }
+                },
+                "required": [
+                  "code"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "code": {
+                    "const": "ARTIFACT_TYPE_UNKNOWN"
+                  }
+                },
+                "required": [
+                  "code"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "code": {
+                    "const": "ARTIFACT_ID_INVALID"
+                  }
+                },
+                "required": [
+                  "code"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "code": {
+                    "const": "NAMESPACE_NOT_ALLOWED"
+                  }
+                },
+                "required": [
+                  "code"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "code": {
+                    "const": "DUPLICATE_ID"
+                  }
+                },
+                "required": [
+                  "code"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "code": {
+                    "const": "RELATION_TYPE_UNKNOWN"
+                  }
+                },
+                "required": [
+                  "code"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "code": {
+                    "const": "RELATION_ENDPOINT_INVALID"
+                  }
+                },
+                "required": [
+                  "code"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "code": {
+                    "const": "RELATION_TARGET_MISSING"
+                  }
+                },
+                "required": [
+                  "code"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "code": {
+                    "const": "RELATION_TARGET_AMBIGUOUS"
+                  }
+                },
+                "required": [
+                  "code"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "code": {
+                    "const": "RELATION_TARGET_INVALID"
+                  }
+                },
+                "required": [
+                  "code"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "code": {
+                    "const": "RELATION_SELF_LINK"
+                  }
+                },
+                "required": [
+                  "code"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "code": {
+                    "const": "RELATION_DUPLICATE"
+                  }
+                },
+                "required": [
+                  "code"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "code": {
+                    "const": "RELATION_CARDINALITY_INVALID"
+                  }
+                },
+                "required": [
+                  "code"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "code": {
+                    "const": "INPUT_FILE_LIMIT"
+                  }
+                },
+                "required": [
+                  "code"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "code": {
+                    "const": "INPUT_COUNT_LIMIT"
+                  }
+                },
+                "required": [
+                  "code"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "code": {
+                    "const": "INPUT_TOTAL_LIMIT"
+                  }
+                },
+                "required": [
+                  "code"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "code": {
+                    "const": "INPUT_DEPTH_LIMIT"
+                  }
+                },
+                "required": [
+                  "code"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "code": {
+                    "const": "DECOMPOSITION_CYCLE"
+                  }
+                },
+                "required": [
+                  "code"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "code": {
+                    "const": "ACTOR_UNUSED"
+                  }
+                },
+                "required": [
+                  "code"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "code": {
+                    "const": "USE_CASE_WITHOUT_ACTOR"
+                  }
+                },
+                "required": [
+                  "code"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "code": {
+                    "const": "USE_CASE_WITHOUT_REQUIREMENT"
+                  }
+                },
+                "required": [
+                  "code"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "code": {
+                    "const": "REQUIREMENT_WITHOUT_ORIGIN"
+                  }
+                },
+                "required": [
+                  "code"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "code": {
+                    "const": "REQUIREMENT_WITHOUT_ALLOCATION"
+                  }
+                },
+                "required": [
+                  "code"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "code": {
+                    "const": "COMPONENT_UNUSED"
+                  }
+                },
+                "required": [
+                  "code"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "code": {
+                    "const": "INTERFACE_WITHOUT_COMPONENT"
+                  }
+                },
+                "required": [
+                  "code"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "code": {
+                    "const": "INTERFACE_WITHOUT_REQUIREMENT"
+                  }
+                },
+                "required": [
+                  "code"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "code": {
+                    "const": "RISK_WITHOUT_MITIGATION"
+                  }
+                },
+                "required": [
+                  "code"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "code": {
+                    "const": "DECISION_WITHOUT_SUBJECT"
+                  }
+                },
+                "required": [
+                  "code"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "code": {
+                    "const": "ACTIVE_ARTIFACT_REFERENCES_OBSOLETE"
+                  }
+                },
+                "required": [
+                  "code"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "code": {
+                    "const": "APPROVED_REQUIREMENT_FROM_UNAPPROVED"
+                  }
+                },
+                "required": [
+                  "code"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "code": {
+                    "const": "APPROVED_REQUIREMENT_UNAPPROVED_ALLOCATION"
+                  }
+                },
+                "required": [
+                  "code"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "code": {
+                    "const": "APPROVED_REQUIREMENT_UNAPPROVED_USE_CASE"
+                  }
+                },
+                "required": [
+                  "code"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "code": {
+                    "const": "WAIVER_UNUSED"
+                  }
+                },
+                "required": [
+                  "code"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/diagnostic"
+      },
+      "maxItems": 1000
+    }
+  },
+  "required": [
+    "rules_version",
+    "tool_version",
+    "status",
+    "rules",
+    "diagnostics"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "location": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "oneOf": [
+            {
+              "$ref": "https://reqspindle.invalid/schema/artifacts-0.1.schema.json#/$defs/sourceKey"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "path": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/path"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "source",
+        "path"
+      ],
+      "additionalProperties": false,
+      "not": {
+        "properties": {
+          "source": {
+            "type": "null"
+          },
+          "path": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    "path": {
+      "type": "string",
+      "pattern": "^(?!(?:\\.{1,2})(?:/|(?![\\s\\S])))(?!.*\\/\\.{1,2}(?:/|(?![\\s\\S])))[^/:\\\\\\x00-\\x1f]+(?:/[^/:\\\\\\x00-\\x1f]+)*(?![\\s\\S])"
+    },
+    "diagnostic": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "enum": [
+            "INTERNAL_FAILURE"
+          ]
+        },
+        "severity": {
+          "const": "error"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "artifact_id": {
+          "oneOf": [
+            {
+              "$ref": "https://reqspindle.invalid/schema/artifacts-0.1.schema.json#/$defs/artifactId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "location": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/location"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "related_locations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/location"
+          }
+        },
+        "details_complete": {
+          "type": "boolean"
+        },
+        "related_location_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "code",
+        "severity",
+        "message",
+        "artifact_id",
+        "location",
+        "related_locations",
+        "details_complete",
+        "related_location_count"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "success"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "rules": {
+            "type": "array"
+          },
+          "diagnostics": {
+            "maxItems": 0
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "rules": {
+            "type": "null"
+          },
+          "diagnostics": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ]
+}

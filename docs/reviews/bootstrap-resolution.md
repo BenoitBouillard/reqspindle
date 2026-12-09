@@ -51,3 +51,7 @@ Refined REQ-001–013, 015 and 024, and added REQ-041–043 for confinement, res
 ## Static review evidence
 
 A one-off static check validated four project configurations structurally and 120 artifacts across them. It resolved 234 authored edges, including four across the future ApiScale sources, and checked that the all-types fixture represents all twelve allowed endpoint combinations. It validated three normative report fixtures using the bundled schema registry with URI and date-time checks enabled, compared canonical bytes and verified the success graph's reverse references. Identifier and report mutations were checked for rejection. The project still needs product execution evidence for the eighteen M1 procedures.
+
+## M2 draft follow-up
+
+BR-001, BR-006, BR-008 and BR-014: proposed M2 contracts specify semantic integrity, cycles, lifecycle policies, configurable severity and version boundaries. BR-015: retain artifact schema 0.1; revisit common metadata with actual authoring evidence and test steps in M4. BR-018: generic self-hosting is an acceptance demonstration; portal publication remains M3. See [M2 decisions](../planning/m2-decisions.md). No finding is verified or closed by this draft.

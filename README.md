@@ -2,7 +2,9 @@
 
 ReqSpindle is a lightweight, Git-native requirements engineering, documentation and traceability toolkit for human developers and AI coding agents. It is designed to collect engineering artifacts from Git repositories, validate their structure and relationships, and generate an interactive static engineering portal.
 
-M1 implements offline validation of a single local Git project, including YAML and Markdown artifacts, typed relationships and deterministic JSON reports. The approved input and report formats are both version 0.1. Later milestones cover richer policy validation, multiple repositories, test evidence interpretation and portal generation. [Approval record](docs/reviews/m1-baseline-approval.md) · [Roadmap](docs/planning/roadmap.md)
+M1 implements offline validation of a single local Git project, including YAML and Markdown artifacts, typed relationships and deterministic JSON reports. The approved input and report formats are both version 0.1. The project owner accepted M1, released as `v0.1.0`. Later milestones cover multiple repositories, test evidence interpretation and portal generation. [Approval record](docs/reviews/m1-baseline-approval.md) · [Roadmap](docs/planning/roadmap.md)
+
+This baseline combines the M1 executable with the approved M2 specification for engineering consistency and configurable policies. M2 implementation acceptance is pending. [M1 acceptance](docs/reviews/m1-acceptance.md) · [M2 approval](docs/reviews/m2-baseline-approval.md)
 
 ## Install and validate
 
@@ -43,6 +45,7 @@ For a clean-install check, install the wheel in a separate fresh virtual environ
 | Artifact format and authoring rules | [Data model](docs/architecture/data-model.md), [conventions](docs/architecture/conventions.md), [JSON Schemas](schemas/) |
 | Traceability and architecture | [Traceability](docs/architecture/traceability.md), [architecture](docs/architecture/architecture.md), [decision records](docs/decisions/) |
 | M1 public contract | [Local input and Git](docs/architecture/m1-local-input.md), [CLI and reports](docs/architecture/m1-report.md), [report examples](examples/reports/) |
+| M2 specification | [Functional decisions](docs/planning/m2-decisions.md), [M1-to-M2 transition](docs/architecture/m2-transition.md), [M2 acceptance definitions](tests/acceptance/m2.yaml) |
 | Verification and M1 acceptance | [Verification strategy](docs/verification/strategy.md), [acceptance cases](tests/acceptance/m1.yaml) |
 | Milestones, risks and review | [Roadmap](docs/planning/roadmap.md), [risks](docs/risks/risks.yaml), [open questions](docs/planning/open-questions.md) |
 | Baselines | [Baseline definitions](releases/baselines.yaml) |
