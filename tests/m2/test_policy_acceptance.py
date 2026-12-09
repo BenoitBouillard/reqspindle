@@ -2,9 +2,12 @@
 
 from copy import deepcopy
 from itertools import product
+import json
 
 import pytest
 
+from conftest import cli
+from harness import payload
 from test_policies import execute
 
 STATUSES = ("draft", "in_review", "approved", "obsolete")
@@ -32,6 +35,8 @@ ENDPOINTS = (
     ("connects", "interface", "component"), ("verifies", "test_case", "requirement"),
     ("executes", "test_execution", "test_case"), ("documents", "decision", "requirement"),
     ("mitigates", "requirement", "risk"),
+    ("allocated_to", "requirement", "interface"),
+    ("documents", "decision", "component"), ("documents", "decision", "interface"),
 )
 APPROVAL_RULES = {
     "addresses": ("APPROVED_REQUIREMENT_UNAPPROVED_USE_CASE", "warning"),
@@ -94,7 +99,7 @@ def test_completeness_table(code, kind, direction, edge_kind, other_kind, warns,
 
 @pytest.mark.parametrize(("edge_kind", "source_kind", "target_kind"), ENDPOINTS)
 @pytest.mark.parametrize(("source_status", "target_status"), list(product(STATUSES, repeat=2)))
-@pytest.mark.parametrize("override", [None, "error"])
+@pytest.mark.parametrize("override", [None, "error", "off"])
 def test_lifecycle_table(edge_kind, source_kind, target_kind, source_status, target_status, override):
     source, target = item(source_kind, 1, source_status), item(target_kind, 2, target_status)
     graph = as_graph([source, target], [(source["id"], edge_kind, target["id"])])
@@ -104,6 +109,7 @@ def test_lifecycle_table(edge_kind, source_kind, target_kind, source_status, tar
         overrides[approval[0]] = {"severity": override, "by_status": {"draft": "info"}}
     run = execute(graph, overrides, [])
     outcome = ("not_applicable" if source_status == "obsolete" else
+               "disabled" if override == "off" else
                "violated" if target_status == "obsolete" else "passed")
     assert_population(run, REFERENCE, **{outcome: 1})
     if outcome == "violated":
@@ -114,6 +120,8 @@ def test_lifecycle_table(edge_kind, source_kind, target_kind, source_status, tar
                    "disabled" if (override or default) == "off" else
                    "passed" if target_status == "approved" else "violated")
         assert_population(run, rule, **{outcome: 1})
+        if outcome == "violated":
+            assert result_for(run, rule)["violations_by_severity"][override or default] == 1
 
 
 def test_origin_activation_and_lifecycle_independence():
@@ -192,3 +200,85 @@ def test_waiver_fix_and_recurrence():
     assert phases[1].diagnostics[0]["reason"] == "violation_absent"
     context = execute(as_graph([candidate]), {}, [waiver])
     assert context.diagnostics[0]["reason"] == "rule_not_applicable"
+
+
+@pytest.mark.parametrize(("code", "kind", "direction", "relation", "other_kind"), [
+    ("REQUIREMENT_WITHOUT_ORIGIN", "requirement", "outgoing", "derives_from", "requirement"),
+    ("REQUIREMENT_WITHOUT_ALLOCATION", "requirement", "outgoing", "allocated_to", "interface"),
+    ("COMPONENT_UNUSED", "component", "incoming", "connects", "interface"),
+    ("DECISION_WITHOUT_SUBJECT", "decision", "outgoing", "documents", "component"),
+    ("DECISION_WITHOUT_SUBJECT", "decision", "outgoing", "documents", "interface"),
+])
+@pytest.mark.parametrize("scenario", ["mixed", "obsolete_only", "explicit_off"])
+def test_alternative_completeness_edges(code, kind, direction, relation, other_kind, scenario):
+    candidate = item(kind, 1, "approved")
+    eligible = item(other_kind, 2, "approved")
+    obsolete = item(other_kind, 3, "obsolete")
+    settings = {code: {"severity": "info",
+                       "by_status": {"approved": "off"} if scenario == "explicit_off" else {"draft": "off"}}}
+
+    def edge(other):
+        return ((candidate["id"], relation, other["id"]) if direction == "outgoing"
+                else (other["id"], relation, candidate["id"]))
+
+    edges = [edge(obsolete)]
+    if scenario != "obsolete_only":
+        edges.append(edge(eligible))
+    result = execute(as_graph([candidate, eligible, obsolete], edges), settings, [])
+    row = result_for(result, code)["summary"]
+    if scenario == "explicit_off":
+        assert row["disabled"] == (2 if kind == other_kind else 1)
+    elif scenario == "mixed":
+        assert row["passed"] == 1
+    else:
+        matches = [d for d in result.diagnostics if d["code"] == code]
+        assert candidate["id"] in [d["artifact_id"] for d in matches]
+        assert row["passed"] == 0
+
+
+def test_installed_mixed_policy_results(project_factory):
+    project = project_factory()
+    for path in (project / "artifacts").iterdir():
+        path.unlink()
+    config = {"config_version": "0.2", "project": "Mixed", "sources": [
+        {"key": "src", "path": ".", "namespaces": ["SYS"], "include": ["artifacts/*.yaml"]}]}
+    (project / "reqspindle.yaml").write_text(json.dumps(config), encoding="utf-8")
+    req, parent = item("requirement", 1, "approved"), item("requirement", 2, "draft")
+    interface = item("interface", 1, "obsolete")
+    component = item("component", 1, "approved")
+    req["relationships"] = [{"type": "allocated_to", "target": interface["id"]},
+                            {"type": "derives_from", "target": parent["id"]}]
+    parent["relationships"] = [{"type": "allocated_to", "target": component["id"]}]
+    records = [req, parent, interface, component]
+    for record in records:
+        record.update(title="Fixture", description="Mixed direct and indirect links.")
+    (project / "artifacts" / "mixed.yaml").write_text(
+        json.dumps({"schema_version": "0.1", "artifacts": records}), encoding="utf-8")
+    report = payload(cli(project), "validate", 0)
+    assert {(d["code"], d["artifact_id"], d["severity"]) for d in report["diagnostics"]} == {
+        ("ACTIVE_ARTIFACT_REFERENCES_OBSOLETE", req["id"], "warning"),
+        ("APPROVED_REQUIREMENT_FROM_UNAPPROVED", req["id"], "warning"),
+        ("REQUIREMENT_WITHOUT_ALLOCATION", req["id"], "warning"),
+    }
+    rows = {r["rule"]: {k: v for k, v in r["summary"].items() if v}
+            for r in report["policy_results"]}
+    assert rows == {
+        "ACTIVE_ARTIFACT_REFERENCES_OBSOLETE": {"passed": 2, "violated": 1},
+        "ACTOR_UNUSED": {}, "APPROVED_REQUIREMENT_FROM_UNAPPROVED": {"violated": 1},
+        "APPROVED_REQUIREMENT_UNAPPROVED_ALLOCATION": {"not_applicable": 2},
+        "APPROVED_REQUIREMENT_UNAPPROVED_USE_CASE": {}, "COMPONENT_UNUSED": {"disabled": 1},
+        "DECISION_WITHOUT_SUBJECT": {}, "INTERFACE_WITHOUT_COMPONENT": {"disabled": 1},
+        "INTERFACE_WITHOUT_REQUIREMENT": {"disabled": 1},
+        "REQUIREMENT_WITHOUT_ALLOCATION": {"disabled": 1, "violated": 1},
+        "REQUIREMENT_WITHOUT_ORIGIN": {"disabled": 1, "not_applicable": 1},
+        "RISK_WITHOUT_MITIGATION": {}, "USE_CASE_WITHOUT_ACTOR": {},
+        "USE_CASE_WITHOUT_REQUIREMENT": {}, "WAIVER_UNUSED": {},
+    }
+
+
+def test_interface_only_context_activates_default_allocation():
+    req = item("requirement", 1, "approved")
+    interface = item("interface", 1, "approved")
+    result = execute(as_graph([req, interface]), {}, [])
+    assert_population(result, "REQUIREMENT_WITHOUT_ALLOCATION", violated=1)
+    assert result_for(result, "REQUIREMENT_WITHOUT_ALLOCATION")["violations_by_severity"]["warning"] == 1

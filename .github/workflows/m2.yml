@@ -85,6 +85,7 @@ jobs:
           expected = int(os.environ["EXPECTED_TARGETS"])
           assert len(paths) == expected, f"Expected {expected} environments, found {len(paths)}"
           reference = None
+          native_groups = {}
           for path in paths:
               evidence = json.loads(path.read_bytes())
               assert evidence["revision"] == os.environ["GITHUB_SHA"]
@@ -95,9 +96,18 @@ jobs:
               if reference is None:
                   reference = normalized
               assert normalized == reference, path
+              native = evidence["native"]
+              native_hashes = {name: hashlib.sha256((path.parent / name).read_bytes()).hexdigest()
+                               for name in native["hashes"]}
+              assert native_hashes == native["hashes"]
+              assert len(set(native_hashes.values())) == 1
+              key = json.dumps([native["logical_path"], native["sources"]], sort_keys=True)
+              group = native_groups.setdefault(key, {"targets": [], "hashes": native_hashes})
+              assert native_hashes == group["hashes"], path
+              group["targets"].append(str(path))
           Path("byte-comparison.json").write_text(json.dumps({"revision": os.environ["GITHUB_SHA"],
               "targets": [str(path) for path in paths], "fixture_commit": reference[0],
-              "hashes": reference[1]}, sort_keys=True) + "\n")
+              "hashes": reference[1], "native_groups": native_groups}, sort_keys=True) + "\n")
       - uses: actions/upload-artifact@v4
         with:
           name: m2-byte-comparison

@@ -98,3 +98,43 @@ def test_foreign_waiver_identity_resolves_without_existence_check(tmp_path):
     ]
     run = resolve(tmp_path, {**config("0.2"), "waivers": list(reversed(waivers))})
     assert run.configuration.waivers == waivers
+
+
+@pytest.mark.parametrize(("code", "field", "value"), [
+    ("DUPLICATE_ID", "configurable", True), ("DUPLICATE_ID", "by_status", True),
+    ("DUPLICATE_ID", "waivable", True), ("DUPLICATE_ID", "unit", "project"),
+    ("DUPLICATE_ID", "category", "waiver"), ("DUPLICATE_ID", "defaults", []),
+    ("WAIVER_UNUSED", "by_status", True), ("WAIVER_UNUSED", "waivable", True),
+    ("ACTOR_UNUSED", "configurable", False), ("ACTOR_UNUSED", "by_status", False),
+    ("ACTOR_UNUSED", "waivable", False), ("ACTOR_UNUSED", "unit", "relationship"),
+    ("ACTIVE_ARTIFACT_REFERENCES_OBSOLETE", "category", "completeness"),
+])
+def test_rule_catalogue_schema_rejects_incorrect_metadata(code, field, value):
+    data = {"rules_version": "0.1", "tool_version": "0.2.0", "status": "success",
+            "rules": catalogue(), "diagnostics": []}
+    schema = validator(VERSIONED_SCHEMAS["rules", "0.1"])
+    schema.validate(data)
+    next(row for row in data["rules"] if row["code"] == code)[field] = value
+    assert not schema.is_valid(data)
+
+
+@pytest.mark.parametrize("waivers", [
+    [{"rule": "WAIVER_UNUSED", "artifact": "DEMO-REQ-001", "rationale": "Forbidden."}],
+    [{"rule": "ACTOR_UNUSED", "artifact": "DEMO-REQ-001", "rationale": "Wrong type."}],
+    [{"rule": "ACTOR_UNUSED", "artifact": "DEMO-ACT-001", "rationale": " "}],
+    [{"rule": "ACTOR_UNUSED", "artifact": "DEMO-ACT-001", "rationale": "Duplicate."}] * 2,
+])
+def test_invalid_waivers_are_atomic_at_both_public_entry_points(project_factory, waivers):
+    from harness import payload
+    from test_cli_m2 import command
+
+    project = project_factory()
+    file = project / "reqspindle.yaml"
+    text = file.read_text(encoding="utf-8").replace("0.1", "0.2")
+    file.write_text(text + "\nwaivers: " + json.dumps(waivers) + "\n", encoding="utf-8")
+    for name in ("policies", "validate"):
+        data = payload(command(name, project, "--format", "json"), name, 1)
+        assert [row["code"] for row in data["diagnostics"]] == ["CONFIG_INVALID"]
+        assert [data[key] for key in ("project", "effective_policies", "waivers")] == [None] * 3
+        if name == "validate":
+            assert data["sources"] == [] and data["summary"]["files"] == 0

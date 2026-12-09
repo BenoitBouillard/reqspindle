@@ -1,6 +1,8 @@
 """Semantic joins, schema mutations and fault boundaries for TST-028–032."""
 
+from collections import Counter
 from copy import deepcopy
+import json
 import os
 from pathlib import Path
 import subprocess
@@ -34,8 +36,9 @@ def verify_normal(data):
             edge_count += 1
             edge_types[edge["type"]] = edge_types.get(edge["type"], 0) + 1
     assert incoming == graph["incoming"]
-    assert sorted(row["rule"] for row in data["effective_policies"]) == [
-        row["rule"] for row in data["policy_results"]]
+    settings = {row["rule"]: row["settings"] for row in data["effective_policies"]}
+    assert list(settings) == sorted(settings) == [row["rule"] for row in data["policy_results"]]
+    assert len(settings) == len(data["effective_policies"]) == 15
     codes = {
         "ACTOR_UNUSED": kind_counts.get("actor", 0),
         "USE_CASE_WITHOUT_ACTOR": kind_counts.get("use_case", 0),
@@ -67,16 +70,70 @@ def verify_normal(data):
         summary[key] for key in ("errors", "warnings", "infos", "waived"))
     assert counts["exported"] == len(data["diagnostics"])
     assert data["diagnostics_complete"] == (counts["omitted"] == 0)
+    lifecycle = {
+        "ACTIVE_ARTIFACT_REFERENCES_OBSOLETE": None,
+        "APPROVED_REQUIREMENT_FROM_UNAPPROVED": "derives_from",
+        "APPROVED_REQUIREMENT_UNAPPROVED_ALLOCATION": "allocated_to",
+        "APPROVED_REQUIREMENT_UNAPPROVED_USE_CASE": "addresses",
+    }
+    statuses = ["draft", "in_review", "approved", "obsolete"]
+    for rule, rows in settings.items():
+        expected = statuses
+        if rule == "WAIVER_UNUSED":
+            expected = [None]
+            assert rows[0]["origin"] in {"built_in", "global"} and not rows[0]["bypass_context"]
+        elif rule in lifecycle:
+            expected = statuses[:3] if lifecycle[rule] is None else ["approved"]
+        assert [row["status"] for row in rows] == expected
+    seen = set()
+    exported = Counter()
     for diag in data["diagnostics"]:
         identity = diag["identity"]
-        assert diag["artifact_id"] == identity["artifact"]
-        assert diag["code"] == identity["rule"]
-        if diag["outcome"] == "waived":
+        artifact = identity["artifact"]
+        rule = identity["rule"]
+        edge = identity.get("relationship")
+        hygiene = rule == "WAIVER_UNUSED"
+        original_rule = identity["waiver_rule"] if hygiene else rule
+        entry = records.get(artifact)
+        assert diag["artifact_id"] == artifact and diag["code"] == rule
+        if hygiene:
+            assert (entry is None) == (diag["reason"] == "artifact_missing")
+        else:
+            assert entry is not None
+        assert diag["location"] == (entry["location"] if entry else None)
+        assert (edge is not None) == (original_rule in lifecycle)
+        if edge:
+            if lifecycle[original_rule]:
+                assert edge["type"] == lifecycle[original_rule]
+            present = entry is not None and edge in entry["record"].get("relationships", ())
+            assert present == (not hygiene or diag["reason"] not in {"artifact_missing", "relationship_missing"})
+        key = (rule, original_rule, artifact, edge["type"] if edge else None, edge["target"] if edge else None)
+        assert key not in seen
+        seen.add(key)
+        status = None if hygiene else entry["record"]["status"]
+        assert diag["severity"] == next(row["severity"] for row in settings[rule] if row["status"] == status)
+        exported[rule, diag["outcome"], diag["severity"]] += 1
+        if hygiene or diag["outcome"] == "waived":
             matches = [waiver for waiver in data["waivers"]
-                       if all(waiver.get(key) == identity.get(key)
-                              for key in ("rule", "artifact", "relationship"))]
+                       if (waiver["rule"], waiver["artifact"], waiver.get("relationship"))
+                       == (original_rule, artifact, edge)]
             assert len(matches) == 1
-            assert diag.get("rationale", matches[0]["rationale"]) == matches[0]["rationale"]
+            if diag["outcome"] == "waived":
+                if "rationale" in diag:
+                    assert diag["rationale"] == matches[0]["rationale"]
+                else:
+                    assert not diag["details_complete"]
+    for row in data["policy_results"]:
+        rule = row["rule"]
+        for severity, total in row["violations_by_severity"].items():
+            observed = exported[rule, "violated", severity]
+            assert observed <= total
+            if data["diagnostics_complete"]:
+                assert observed == total
+        waived = sum(exported[rule, "waived", severity] for severity in ("error", "warning", "info"))
+        assert waived <= row["summary"]["waived"]
+        if data["diagnostics_complete"]:
+            assert waived == row["summary"]["waived"]
 
 
 def test_semantic_joins_and_schema_mutations(project_factory):
@@ -178,3 +235,117 @@ def test_cycle_full_and_clipped_schema_and_retained_fact(project_factory, monkey
     assert report["evaluation_complete"] is False
     assert [item["code"] for item in report["diagnostics"]] == ["INTERNAL_FAILURE"]
     assert report["summary"]["artifacts"] == 11
+
+
+def test_fixture_rejects_schema_valid_diagnostic_join_mutations(project_factory):
+    project = project_factory()
+    for path in (project / "artifacts").iterdir():
+        path.unlink()
+    rule = "ACTIVE_ARTIFACT_REFERENCES_OBSOLETE"
+    origin = "DEMO-REQ-001"
+    edge = {"type": "allocated_to", "target": "DEMO-CMP-001"}
+    records = [
+        {"id": origin, "type": "requirement", "status": "approved",
+         "relationships": [edge, {"type": "allocated_to", "target": "DEMO-CMP-002"}]},
+        {"id": edge["target"], "type": "component", "status": "obsolete"},
+        {"id": "DEMO-CMP-002", "type": "component", "status": "approved"},
+    ]
+    for record in records:
+        record.update(title="Fixture", description="Fixed ownership.")
+        (project / "artifacts" / f'{record["id"]}.yaml').write_text(
+            json.dumps({"schema_version": "0.1", "artifacts": [record]}), encoding="utf-8")
+    config = project / "reqspindle.yaml"
+    config.write_text(config.read_text(encoding="utf-8").replace("0.1", "0.2") +
+                      f'\nwaivers: [{{rule: {rule}, artifact: {origin}, rationale: Preserve., '
+                      'relationship: {type: allocated_to, target: DEMO-CMP-001}}]\n', encoding="utf-8")
+    data = payload(cli(project), "validate", 0)
+    verify_normal(data)
+    [finding] = data["diagnostics"]
+    assert finding["location"] == {"source": data["sources"][0]["key"],
+                                   "path": "artifacts/DEMO-REQ-001.yaml"}
+    assert finding["identity"] == {"rule": rule, "artifact": origin, "relationship": edge}
+    assert finding["outcome"] == "waived" and finding["rationale"] == "Preserve."
+
+    schema = validator(VERSIONED_SCHEMAS["report", "0.2"])
+    for field, value in (
+        ("location", {"source": finding["location"]["source"], "path": "docs/absent.yaml"}),
+        ("identity", {**finding["identity"], "relationship": {**edge, "target": "DEMO-CMP-003"}}),
+        ("rationale", "A different rationale."),
+    ):
+        wrong = deepcopy(data)
+        wrong["diagnostics"][0][field] = value
+        schema.validate(wrong)
+        with pytest.raises(AssertionError):
+            verify_normal(wrong)
+    for field in ("policy_results", "effective_policies"):
+        for duplicate in (True, False):
+            wrong = deepcopy(data)
+            wrong[field].pop()
+            if duplicate:
+                wrong[field].append(wrong[field][0])
+            with pytest.raises(AssertionError):
+                verify_normal(wrong)
+    wrong = deepcopy(data)
+    entries = next(r["settings"] for r in wrong["effective_policies"] if r["rule"] == rule)
+    entries.reverse()
+    with pytest.raises(AssertionError):
+        verify_normal(wrong)
+
+
+@pytest.mark.parametrize("status", ["success", "invalid"])
+def test_operational_diagnostics_forbidden_in_normal_reports(project_factory, status):
+    project = project_factory()
+    if status == "invalid":
+        (project / "artifacts" / "bad.yaml").write_bytes(b"bad: [")
+    data = payload(cli(project), "validate", int(status == "invalid"))
+    schema = validator(VERSIONED_SCHEMAS["report", "0.2"])
+    for code in ("PROJECT_UNAVAILABLE", "INPUT_UNREADABLE", "GIT_UNAVAILABLE", "GIT_ROOT_INVALID",
+                 "GIT_HEAD_UNRESOLVED", "GIT_INSPECTION_FAILED", "INTERNAL_FAILURE"):
+        wrong = deepcopy(data)
+        wrong["diagnostics"].append({
+            "code": code, "severity": "error", "message": "Operational failure.",
+            "artifact_id": None, "location": None, "related_locations": [],
+            "related_location_count": 0, "details_complete": True,
+        })
+        assert not schema.is_valid(wrong), code
+
+
+def test_second_cycle_detail_fault_preserves_first_cycle(project_factory, monkeypatch):
+    from reqspindle import decomposition
+
+    project = project_factory()
+    for path in (project / "artifacts").iterdir():
+        path.unlink()
+    ids = [f"DEMO-REQ-{number:03}" for number in range(1, 5)]
+    for index, artifact in enumerate(ids):
+        record = {"id": artifact, "type": "requirement", "title": "Cycle", "description": "Fixture.",
+                  "status": "approved",
+                  "relationships": [{"type": "derives_from", "target": ids[index ^ 1]}]}
+        (project / "artifacts" / f"{artifact}.yaml").write_text(
+            json.dumps({"schema_version": "0.1", "artifacts": [record]}), encoding="utf-8")
+    complete = payload(cli(project), "validate", 1)
+    groups = {item["artifact_id"]: item for item in complete["diagnostics"]}
+    assert set(groups) == {ids[0], ids[2]}
+    originals = decomposition.cycle_details
+    started = []
+
+    def interrupted(group, members, *args):
+        started.append(members[0])
+        if len(started) == 2:
+            raise OSError("second-group fixture fault")
+        return originals(group, members, *args)
+
+    monkeypatch.setattr(decomposition, "cycle_details", interrupted)
+    snapshot, cleanup_failed = engine.validate_project(project)
+    assert not cleanup_failed
+    code, report = restitution.validation_report(snapshot)
+    validator(VERSIONED_SCHEMAS["report", "0.2"]).validate(report)
+    assert code == 2 and report["integrity"] == "invalid" and len(started) == 2
+    assert report["evaluation_complete"] is False
+    assert report["graph"] is None and report["policy_results"] is None
+    assert report["diagnostic_counts"] == {"detected": 2, "exported": 2, "omitted": 0}
+    assert report["diagnostics"][0]["code"] == "INTERNAL_FAILURE"
+    assert report["diagnostics"][1] == groups[started[0]]
+    assert report["summary"] == {**complete["summary"], "errors": 2}
+    for key in ("project", "effective_policies", "waivers", "sources"):
+        assert report[key] == complete[key]

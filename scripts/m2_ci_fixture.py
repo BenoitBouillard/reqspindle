@@ -86,13 +86,41 @@ def main():
     invoke("validate", "validate-clipped", 1, "dirty")
     clipped = json.loads((output / "validate-clipped.json").read_bytes())["diagnostics"][0]
     assert clipped["details"]["member_count"] == 700 and not clipped["details_complete"]
+    artifacts.unlink()
+    artifacts = fixture / "data" / "café.yaml"
+    records[:] = [
+        {"id": "SYS-REQ-001", "type": "requirement", "title": "Café", "status": "approved",
+         "description": "Ligne", "relationships": [
+             {"type": "allocated_to", "target": "SYS-CMP-002"},
+             {"type": "allocated_to", "target": "SYS-CMP-001"},
+         ]},
+        *({"id": f"SYS-CMP-{n:03}", "type": "component", "title": "Composant",
+           "status": "obsolete", "description": "Historique"} for n in (1, 2)),
+    ]
+    write_records()
+    observed = next((fixture / "data").iterdir()).relative_to(fixture).as_posix()
+    invoke("validate", "native-unicode", 0, "dirty")
+    native_bytes = (output / "native-unicode.json").read_bytes()
+    native = json.loads(native_bytes)
+    assert {row["location"]["path"] for row in native["graph"]["artifacts"]} == {observed}
+    tied = [row for row in native["diagnostics"] if row["code"] == "ACTIVE_ARTIFACT_REFERENCES_OBSOLETE"]
+    assert [row["identity"]["relationship"]["target"] for row in tied] == ["SYS-CMP-001", "SYS-CMP-002"]
+    assert tied[0]["location"] == tied[1]["location"] == {"source": "fixture", "path": observed}
+    records.reverse()
+    next(record for record in records if record["type"] == "requirement")["relationships"].reverse()
+    write_records()
+    invoke("validate", "native-permuted", 0, "dirty")
+    assert (output / "native-permuted.json").read_bytes() == native_bytes
+    native_evidence = {"logical_path": observed, "sources": native["sources"],
+                       "hashes": {name: hashlib.sha256(native_bytes).hexdigest()
+                                  for name in ("native-unicode.json", "native-permuted.json")}}
     (fixture / ".git" / "HEAD").write_bytes(b"ref: refs/heads/not-created\n")
     invoke("validate", "validate-failure", 2)
     hashes = {path.name: hashlib.sha256(path.read_bytes()).hexdigest()
-              for path in sorted(output.glob("*.json"))}
+              for path in sorted(output.glob("*.json")) if not path.name.startswith("native-")}
     metadata = {"revision": os.environ.get("GITHUB_SHA"), "fixture_commit": commit,
                 "python": sys.version, "git": git("--version"), "platform": platform.platform(),
-                "runner_image": os.environ.get("ImageVersion"), "hashes": hashes}
+                "runner_image": os.environ.get("ImageVersion"), "hashes": hashes, "native": native_evidence}
     (output / "evidence.json").write_text(json.dumps(metadata, sort_keys=True) + "\n", encoding="utf-8")
 
 
