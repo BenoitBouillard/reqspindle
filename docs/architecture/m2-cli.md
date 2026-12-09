@@ -1,4 +1,4 @@
-# M2 CLI contract (draft)
+# M2 CLI contract (approved specification)
 
 ```text
 reqspindle rules [--format text|json]

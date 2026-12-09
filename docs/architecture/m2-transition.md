@@ -1,4 +1,4 @@
-# M1 to M2 transition (draft, D18)
+# M1 to M2 transition (approved specification)
 
 The approved M1 baseline d8f3142b5dfd02ff438dda97a3a7fc47fa9879c7 and its historical requirements, ADRs, schemas and tests remain unchanged. After explicit approval of the M2 baseline, the following specific obligations are superseded for the M2 executable only. No dual runtime mode. All unlisted M1 obligations remain in force.
 

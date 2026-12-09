@@ -1,6 +1,6 @@
 # M2 functional decision register
 
-Human choices recorded during functional definition on 9 December 2026; this is not approval of the drafted requirements or schemas. Base: d8f3142b5dfd02ff438dda97a3a7fc47fa9879c7.
+Human choices recorded during functional definition on 9 December 2026; the initial choices were not themselves approval of the drafted requirements or schemas. Base: d8f3142b5dfd02ff438dda97a3a7fc47fa9879c7.
 
 | Decision | Choice |
 |---|---|
@@ -28,4 +28,4 @@ Human choices recorded during functional definition on 9 December 2026; this is 
 
 See [rule catalogue](../architecture/m2-rules.md), [policy contract](../architecture/m2-policies.md), [CLI](../architecture/m2-cli.md), [report](../architecture/m2-report.md). M4 coverage and test authoring, M5 multi-source, M7 evidence and M8 impact remain deferred. BR-015 remains open pending authoring feedback and M4. M3 publication gating is separate from availability of an integrity-valid graph.
 
-The owner selected B for D18–D21 after independent review at 1c1119e42c90ad2cd6e1c3a5ba10d3dcb65e775e. See [review resolution](../reviews/m2-specification-review-resolution.md) and [transition](../architecture/m2-transition.md). These decisions authorize drafting, not implementation or baseline approval.
+The owner selected B for D18–D21 after independent review at 1c1119e42c90ad2cd6e1c3a5ba10d3dcb65e775e. See [review resolution](../reviews/m2-specification-review-resolution.md) and [transition](../architecture/m2-transition.md). The owner subsequently approved the final reviewed specification on 9 December 2026; see [M2 baseline approval](../reviews/m2-baseline-approval.md). Implementation acceptance remains pending.

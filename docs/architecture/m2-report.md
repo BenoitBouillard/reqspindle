@@ -1,4 +1,4 @@
-# M2 output contracts (draft)
+# M2 output contracts (approved specification)
 
 ## Validation report 0.2
 

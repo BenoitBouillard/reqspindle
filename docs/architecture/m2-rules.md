@@ -1,4 +1,4 @@
-# M2 rule catalogue (draft normative contract)
+# M2 rule catalogue (approved specification)
 
 Applies after M1 parsing, schema, identity and edge checks succeed. M1 structural invariants remain mandatory; operational diagnostics are not policies. Rule codes are case-sensitive. Built-in policies are data-independent definitions, not executable repository extensions.
 

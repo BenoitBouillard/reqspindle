@@ -1,4 +1,4 @@
-# M2 policy configuration and evaluation (draft normative contract)
+# M2 policy configuration and evaluation (approved specification)
 
 Configuration 0.1 remains accepted with no explicit policies or waivers. Configuration 0.2 adds optional mappings policies and array waivers to the unchanged M1 root configuration. Reject unknown keys, duplicate YAML keys, unknown rules, invalid severities or statuses, forbidden overrides and invalid waiver shapes. Existing root authorization and input limits remain mandatory. No migration or writes.
 

@@ -3,7 +3,7 @@ artifacts:
   - id: RSP-TST-019
     type: test_case
     title: "Generic self-hosting and minimal project"
-    status: draft
+    status: approved
     description: "Generic self-hosting and minimal project acceptance scenario."
     method: automated
     level: acceptance
@@ -20,7 +20,7 @@ artifacts:
   - id: RSP-TST-020
     type: test_case
     title: "Discover catalogue offline"
-    status: draft
+    status: approved
     description: "Discover catalogue offline acceptance scenario."
     method: automated
     level: acceptance
@@ -39,7 +39,7 @@ artifacts:
   - id: RSP-TST-021
     type: test_case
     title: "Resolve policy settings without artifacts"
-    status: draft
+    status: approved
     description: "Resolve policy settings without artifacts acceptance scenario."
     method: automated
     level: acceptance
@@ -60,7 +60,7 @@ artifacts:
   - id: RSP-TST-022
     type: test_case
     title: "Context and eligibility matrix"
-    status: draft
+    status: approved
     description: "Context and eligibility matrix acceptance scenario."
     method: automated
     level: acceptance
@@ -79,7 +79,7 @@ artifacts:
   - id: RSP-TST-023
     type: test_case
     title: "Lifecycle rule matrix"
-    status: draft
+    status: approved
     description: "Lifecycle rule matrix acceptance scenario."
     method: automated
     level: acceptance
@@ -95,7 +95,7 @@ artifacts:
   - id: RSP-TST-024
     type: test_case
     title: "Decomposition groups"
-    status: draft
+    status: approved
     description: "Decomposition groups acceptance scenario."
     method: automated
     level: acceptance
@@ -114,7 +114,7 @@ artifacts:
   - id: RSP-TST-025
     type: test_case
     title: "Exact and persistent waivers"
-    status: draft
+    status: approved
     description: "Exact and persistent waivers acceptance scenario."
     method: automated
     level: acceptance
@@ -133,7 +133,7 @@ artifacts:
   - id: RSP-TST-026
     type: test_case
     title: "Invalid waiver declarations"
-    status: draft
+    status: approved
     description: "Invalid waiver declarations acceptance scenario."
     method: automated
     level: acceptance
@@ -149,7 +149,7 @@ artifacts:
   - id: RSP-TST-027
     type: test_case
     title: "Unused waiver reasons"
-    status: draft
+    status: approved
     description: "Unused waiver reasons acceptance scenario."
     method: automated
     level: acceptance
@@ -167,7 +167,7 @@ artifacts:
   - id: RSP-TST-028
     type: test_case
     title: "Compliance and exit matrix"
-    status: draft
+    status: approved
     description: "Compliance and exit matrix acceptance scenario."
     method: automated
     level: acceptance
@@ -189,7 +189,7 @@ artifacts:
   - id: RSP-TST-029
     type: test_case
     title: "Aggregate counts and identity"
-    status: draft
+    status: approved
     description: "Aggregate counts and identity acceptance scenario."
     method: automated
     level: acceptance
@@ -209,7 +209,7 @@ artifacts:
   - id: RSP-TST-030
     type: test_case
     title: "Output schemas and compatibility"
-    status: draft
+    status: approved
     description: "Output schemas and compatibility acceptance scenario."
     method: automated
     level: acceptance
@@ -230,7 +230,7 @@ artifacts:
   - id: RSP-TST-031
     type: test_case
     title: "Truncation and prioritization"
-    status: draft
+    status: approved
     description: "Truncation and prioritization acceptance scenario."
     method: automated
     level: acceptance
@@ -250,7 +250,7 @@ artifacts:
   - id: RSP-TST-032
     type: test_case
     title: "Incomplete evaluation and resource limits"
-    status: draft
+    status: approved
     description: "Incomplete evaluation and resource limits acceptance scenario."
     method: automated
     level: acceptance
@@ -269,7 +269,7 @@ artifacts:
   - id: RSP-TST-033
     type: test_case
     title: "Deterministic M2 reports"
-    status: draft
+    status: approved
     description: "Deterministic M2 reports acceptance scenario."
     method: automated
     level: acceptance

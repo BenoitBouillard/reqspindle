@@ -15,6 +15,6 @@ The requirement ranges below use the `RSP-REQ-` prefix. Every milestone has a de
 
 Initialize implementation directories such as `src/reqspindle/`, `tests/unit/`, `tests/integration/`, and `tests/fixtures/` as M1 adds code and test fixtures. Add CI and publication configuration as those workflows are implemented and approved.
 
-The [bootstrap resolution record](../reviews/bootstrap-resolution.md) tracks specification decisions and deferred review work. The [M1 baseline approval](../reviews/m1-baseline-approval.md) awaits human review and integration into `main` before implementation. Later requirements and ADRs remain drafts.
+The [bootstrap resolution record](../reviews/bootstrap-resolution.md) tracks specification decisions and deferred review work. The [M1 baseline approval](../reviews/m1-baseline-approval.md) awaits human review and integration into `main` before implementation. M2 specification approval is recorded separately below; requirements and ADRs beyond M2 remain drafts.
 
-M2 draft contracts and decisions: [decision register](m2-decisions.md). M1 requirements and historical contracts remain unchanged; M2 explicitly supersedes the applicable runtime output and diagnostic behavior only after approval.
+M2 approved specification contracts and decisions: [decision register](m2-decisions.md). M1 requirements and historical contracts remain unchanged; M2 explicitly supersedes the applicable runtime output and diagnostic behavior in the M2 executable, as mapped in the approved transition contract. See [M2 baseline approval](../reviews/m2-baseline-approval.md); implementation acceptance remains pending.

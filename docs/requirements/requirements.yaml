@@ -188,7 +188,7 @@ artifacts:
   - id: RSP-REQ-013
     type: requirement
     title: "Generic self-hosting"
-    status: draft
+    status: approved
     description: "ReqSpindle shall validate its engineering catalogue through the same public commands, input contracts and policies available to unrelated projects."
     milestone: M2
     relationships:
@@ -198,7 +198,7 @@ artifacts:
   - id: RSP-REQ-014
     type: requirement
     title: "Configurable policy severity"
-    status: draft
+    status: approved
     description: "ReqSpindle shall resolve policy severity by explicit lifecycle override, then explicit global setting, then built-in default, as specified in the M2 policy contract."
     milestone: M2
     relationships:
@@ -208,7 +208,7 @@ artifacts:
   - id: RSP-REQ-015
     type: requirement
     title: "Decomposition cycle detection"
-    status: draft
+    status: approved
     description: "ReqSpindle shall reject every cyclic strongly connected component of derives_from relationships after successful M1 integrity checks, detecting one diagnostic per component with exact counts and canonical details subject to documented restitution budgets."
     milestone: M2
     relationships:
@@ -586,7 +586,7 @@ artifacts:
   - id: RSP-REQ-044
     type: requirement
     title: "Rule discovery"
-    status: draft
+    status: approved
     description: "ReqSpindle shall expose the installed invariant and policy catalogue independently of a project in text and versioned JSON."
     milestone: M2
     relationships:
@@ -596,7 +596,7 @@ artifacts:
   - id: RSP-REQ-045
     type: requirement
     title: "Effective policy inspection"
-    status: draft
+    status: approved
     description: "ReqSpindle shall expose resolved policy settings, their origins, contextual conditions and declared waivers without collecting artifact files or accessing Git."
     milestone: M2
     relationships:
@@ -606,7 +606,7 @@ artifacts:
   - id: RSP-REQ-046
     type: requirement
     title: "Strict policy configuration"
-    status: draft
+    status: approved
     description: "ReqSpindle shall reject configuration that violates the M2 configuration contract, including unknown rules, invalid overrides and attempts to configure invariants."
     milestone: M2
     relationships:
@@ -615,7 +615,7 @@ artifacts:
   - id: RSP-REQ-047
     type: requirement
     title: "Contextual activation"
-    status: draft
+    status: approved
     description: "ReqSpindle shall evaluate policies using intrinsic applicability, severity, contextual activation and explicit overrides in the order specified by the M2 policy contract."
     milestone: M2
     relationships:
@@ -626,7 +626,7 @@ artifacts:
   - id: RSP-REQ-048
     type: requirement
     title: "Completeness policies"
-    status: draft
+    status: approved
     description: "ReqSpindle shall evaluate the ten completeness policies in the normative M2 catalogue using direct typed edges and non-obsolete linked artifacts."
     milestone: M2
     relationships:
@@ -636,7 +636,7 @@ artifacts:
   - id: RSP-REQ-049
     type: requirement
     title: "Lifecycle policies"
-    status: draft
+    status: approved
     description: "ReqSpindle shall evaluate the four lifecycle policies in the normative M2 catalogue per candidate relationship."
     milestone: M2
     relationships:
@@ -646,7 +646,7 @@ artifacts:
   - id: RSP-REQ-050
     type: requirement
     title: "Exact waiver matching"
-    status: draft
+    status: approved
     description: "ReqSpindle shall classify a policy violation as waived only when a valid waiver matches its stable rule and unit identity."
     milestone: M2
     relationships:
@@ -656,7 +656,7 @@ artifacts:
   - id: RSP-REQ-051
     type: requirement
     title: "Waiver configuration validation"
-    status: draft
+    status: approved
     description: "ReqSpindle shall reject malformed, duplicate or prohibited waiver declarations according to the M2 policy contract."
     milestone: M2
     relationships:
@@ -665,7 +665,7 @@ artifacts:
   - id: RSP-REQ-052
     type: requirement
     title: "Unused waiver detection"
-    status: draft
+    status: approved
     description: "ReqSpindle shall evaluate WAIVER_UNUSED for each declared waiver after evaluating the other policies and report the specified unused reason."
     milestone: M2
     relationships:
@@ -675,7 +675,7 @@ artifacts:
   - id: RSP-REQ-053
     type: requirement
     title: "Policy outcome summaries"
-    status: draft
+    status: approved
     description: "ReqSpindle shall report exact counts of passed, violated, waived, disabled and not_applicable candidate units per policy for a complete evaluation."
     milestone: M2
     relationships:
@@ -685,7 +685,7 @@ artifacts:
   - id: RSP-REQ-054
     type: requirement
     title: "Stable policy diagnostics"
-    status: draft
+    status: approved
     description: "ReqSpindle shall identify each reported policy violation and waiver using stable rule and unit identity independent of severity, path and message."
     milestone: M2
     relationships:
@@ -695,7 +695,7 @@ artifacts:
   - id: RSP-REQ-055
     type: requirement
     title: "Policy compliance classification"
-    status: draft
+    status: approved
     description: "ReqSpindle shall classify policy compliance independently of violation severity according to the M2 report contract."
     milestone: M2
     relationships:
@@ -705,7 +705,7 @@ artifacts:
   - id: RSP-REQ-056
     type: requirement
     title: "Validation exit semantics"
-    status: draft
+    status: approved
     description: "ReqSpindle shall return the documented exit code based on operational failures, integrity and non-waived error-severity policy violations."
     milestone: M2
     relationships:
@@ -715,7 +715,7 @@ artifacts:
   - id: RSP-REQ-057
     type: requirement
     title: "Integrity-based graph availability"
-    status: draft
+    status: approved
     description: "ReqSpindle shall export the complete normalized graph after successful integrity and completed validation even when a blocking policy is violated, and shall never export a partial graph."
     milestone: M2
     relationships:
@@ -725,7 +725,7 @@ artifacts:
   - id: RSP-REQ-058
     type: requirement
     title: "Input compatibility"
-    status: draft
+    status: approved
     description: "ReqSpindle shall accept valid M1 artifact and project configuration formats without migration, applying M2 defaults to configuration 0.1."
     milestone: M2
     relationships:
@@ -735,7 +735,7 @@ artifacts:
   - id: RSP-REQ-059
     type: requirement
     title: "Versioned output contracts"
-    status: draft
+    status: approved
     description: "ReqSpindle shall emit the M2 versioned JSON contracts for rules, policies and validation, without a legacy report output mode."
     milestone: M2
     relationships:
@@ -746,7 +746,7 @@ artifacts:
   - id: RSP-REQ-060
     type: requirement
     title: "Diagnostic truncation"
-    status: draft
+    status: approved
     description: "ReqSpindle shall apply the documented count and byte budgets to diagnostics and their details, report exact detected and omitted counts, and preserve the outcome computed before truncation."
     milestone: M2
     relationships:
@@ -756,7 +756,7 @@ artifacts:
   - id: RSP-REQ-061
     type: requirement
     title: "Incomplete evaluation"
-    status: draft
+    status: approved
     description: "ReqSpindle shall distinguish engineering evaluation completeness from diagnostic restitution and retain established complete results according to the report state matrix, without claiming success after operational failure."
     milestone: M2
     relationships:
@@ -767,7 +767,7 @@ artifacts:
   - id: RSP-REQ-062
     type: requirement
     title: "Deterministic M2 outputs"
-    status: draft
+    status: approved
     description: "ReqSpindle shall produce byte-identical JSON outputs for identical normalized inputs, effective options, installed version and observed Git state."
     milestone: M2
     relationships:
@@ -777,7 +777,7 @@ artifacts:
   - id: RSP-REQ-063
     type: requirement
     title: "Bounded local policy processing"
-    status: draft
+    status: approved
     description: "ReqSpindle shall preserve M1 input limits without additional artifact, edge or waiver count ceilings and enforce the M2 diagnostic restitution budgets without network access, execution of repository content or project modification."
     milestone: M2
     relationships:
@@ -787,7 +787,7 @@ artifacts:
   - id: RSP-REQ-064
     type: requirement
     title: "Effective settings in validation"
-    status: draft
+    status: approved
     description: "ReqSpindle shall include resolved policy settings and declared waivers in a completed validation report using the same definitions as the policies command."
     milestone: M2
     relationships:
