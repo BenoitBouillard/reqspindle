@@ -1,0 +1,58 @@
+name: M1 verification
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-latest, python: '3.11'}
+          - {os: ubuntu-latest, python: '3.12'}
+          - {os: ubuntu-latest, python: '3.13'}
+          - {os: ubuntu-latest, python: '3.14'}
+          - {os: windows-latest, python: '3.11'}
+          - {os: windows-latest, python: '3.14'}
+          - {os: macos-latest, python: '3.11'}
+          - {os: macos-latest, python: '3.14'}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Build and verify the installed wheel
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install 'build>=1.2,<2'
+          python -m build --wheel --outdir "$RUNNER_TEMP/reqspindle-wheel"
+          python -m venv "$RUNNER_TEMP/reqspindle-install"
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            tools="$RUNNER_TEMP/reqspindle-install/Scripts"
+            python_exe="$tools/python.exe"
+            cli="$tools/reqspindle.exe"
+          else
+            tools="$RUNNER_TEMP/reqspindle-install/bin"
+            python_exe="$tools/python"
+            cli="$tools/reqspindle"
+          fi
+          "$python_exe" -m pip install "$RUNNER_TEMP"/reqspindle-wheel/*.whl 'pytest>=8.4,<10'
+          mkdir -p "$RUNNER_TEMP/reqspindle-results"
+          "$python_exe" -m pytest -q -ra --junitxml="$RUNNER_TEMP/reqspindle-results/pytest.xml"
+          cd "$RUNNER_TEMP"
+          "$cli" validate --project "$GITHUB_WORKSPACE" --format json > reqspindle-results/self-validation.json
+          "$python_exe" -c 'import json,sys; from reqspindle.schema import SCHEMAS,validator; validator(SCHEMAS["report"]).validate(json.load(open(sys.argv[1], encoding="utf-8")))' reqspindle-results/self-validation.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: m1-${{ matrix.os }}-python-${{ matrix.python }}
+          path: ${{ runner.temp }}/reqspindle-results/
