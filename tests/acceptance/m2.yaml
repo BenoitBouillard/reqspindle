@@ -1,0 +1,228 @@
+schema_version: '0.1'
+artifacts:
+  - id: RSP-TST-019
+    type: test_case
+    title: "Generic self-hosting and minimal project"
+    status: draft
+    description: "Generic self-hosting and minimal project acceptance scenario."
+    method: automated
+    level: acceptance
+    milestone: M2
+    steps:
+      - "Validate ReqSpindle and an unrelated requirement-only project with configuration 0.1; repeat with equivalent 0.2."
+    expected:
+      - "Both collect using the public interface; unrelated requirement-only project has no default policy warning; equivalent settings produce equivalent policy results."
+    relationships:
+      - {type: verifies, target: RSP-REQ-013}
+      - {type: verifies, target: RSP-REQ-058}
+  - id: RSP-TST-020
+    type: test_case
+    title: "Discover catalogue offline"
+    status: draft
+    description: "Discover catalogue offline acceptance scenario."
+    method: automated
+    level: acceptance
+    milestone: M2
+    steps:
+      - "Run rules outside any project in both formats; compare with the normative catalogue; try --project."
+    expected:
+      - "All invariant codes and 16 new rules appear with correct metadata; no project access; unsupported option exits 2."
+    relationships:
+      - {type: verifies, target: RSP-REQ-044}
+      - {type: verifies, target: RSP-REQ-059}
+  - id: RSP-TST-021
+    type: test_case
+    title: "Resolve policy settings without artifacts"
+    status: draft
+    description: "Resolve policy settings without artifacts acceptance scenario."
+    method: automated
+    level: acceptance
+    milestone: M2
+    steps:
+      - "Run policies on a project with malformed artifacts and valid config; vary status overrides, global settings and defaults; test unknown rules/keys/status/severity and invariant override."
+    expected:
+      - "Settings resolve status then global then built-in; artifact files are not parsed; malformed configuration exits 1; valid validation report settings agree."
+    relationships:
+      - {type: verifies, target: RSP-REQ-014}
+      - {type: verifies, target: RSP-REQ-045}
+      - {type: verifies, target: RSP-REQ-046}
+      - {type: verifies, target: RSP-REQ-064}
+  - id: RSP-TST-022
+    type: test_case
+    title: "Context and eligibility matrix"
+    status: draft
+    description: "Context and eligibility matrix acceptance scenario."
+    method: automated
+    level: acceptance
+    milestone: M2
+    steps:
+      - "For each completeness rule create candidate with no context, active context, only obsolete context, eligible direct edge and obsolete-only edge; test explicit override and each status."
+    expected:
+      - "Default context, disabled priority, direct-edge eligibility and explicit activation follow the rule table; counts reflect one outcome per candidate."
+    relationships:
+      - {type: verifies, target: RSP-REQ-047}
+      - {type: verifies, target: RSP-REQ-048}
+  - id: RSP-TST-023
+    type: test_case
+    title: "Lifecycle rule matrix"
+    status: draft
+    description: "Lifecycle rule matrix acceptance scenario."
+    method: automated
+    level: acceptance
+    milestone: M2
+    steps:
+      - "Exercise every lifecycle policy across source and target statuses and supported edge types; vary explicit settings."
+    expected:
+      - "Intrinsic applicability cannot be overridden; obsolete target triggers only obsolete-reference lifecycle rule; approved-to-draft/in_review checks match catalogue."
+    relationships:
+      - {type: verifies, target: RSP-REQ-049}
+  - id: RSP-TST-024
+    type: test_case
+    title: "Decomposition groups"
+    status: draft
+    description: "Decomposition groups acceptance scenario."
+    method: automated
+    level: acceptance
+    milestone: M2
+    steps:
+      - "Validate DAG with shared parents, simple cycle, disjoint cycles, overlapping cycles, external dependent, obsolete cycle and self-link; shuffle input order."
+    expected:
+      - "DAG accepted; one diagnostic per cyclic SCC, complete members and internal edges and deterministic witness; self-link uses M1 code; graph null for invalid integrity."
+    relationships:
+      - {type: verifies, target: RSP-REQ-015}
+      - {type: verifies, target: RSP-REQ-057}
+  - id: RSP-TST-025
+    type: test_case
+    title: "Exact and persistent waivers"
+    status: draft
+    description: "Exact and persistent waivers acceptance scenario."
+    method: automated
+    level: acceptance
+    milestone: M2
+    steps:
+      - "Waive one artifact violation and one of two edge violations; change title/path/severity; remove and restore violation."
+    expected:
+      - "Only exact identities waived; unrelated violation unchanged; identity persists through edits and recurrence; rationale visible."
+    relationships:
+      - {type: verifies, target: RSP-REQ-050}
+      - {type: verifies, target: RSP-REQ-054}
+  - id: RSP-TST-026
+    type: test_case
+    title: "Invalid waiver declarations"
+    status: draft
+    description: "Invalid waiver declarations acceptance scenario."
+    method: automated
+    level: acceptance
+    milestone: M2
+    steps:
+      - "Try missing rationale, duplicate identity, unknown/invariant/hygiene rule, invalid ID, wrong relationship shape/type and unknown key."
+    expected:
+      - "Each is invalid configuration; no graph or policy results."
+    relationships:
+      - {type: verifies, target: RSP-REQ-051}
+  - id: RSP-TST-027
+    type: test_case
+    title: "Unused waiver reasons"
+    status: draft
+    description: "Unused waiver reasons acceptance scenario."
+    method: automated
+    level: acceptance
+    milestone: M2
+    steps:
+      - "Exercise missing artifact, missing edge, disabled rule, inapplicable rule, satisfied rule, matched violation; set WAIVER_UNUSED error and off."
+    expected:
+      - "Each reason is correct; matched waiver passes hygiene; error blocks, off disables; no recursive waiver."
+    relationships:
+      - {type: verifies, target: RSP-REQ-052}
+  - id: RSP-TST-028
+    type: test_case
+    title: "Compliance and exit matrix"
+    status: draft
+    description: "Compliance and exit matrix acceptance scenario."
+    method: automated
+    level: acceptance
+    milestone: M2
+    steps:
+      - "Exercise zero violations, warning/info only, all waived, mixed, blocking error, invalid integrity, invalid config and operational error."
+    expected:
+      - "Status, exit, compliance and graph match M2 report table; no partial graph."
+    relationships:
+      - {type: verifies, target: RSP-REQ-055}
+      - {type: verifies, target: RSP-REQ-056}
+      - {type: verifies, target: RSP-REQ-057}
+  - id: RSP-TST-029
+    type: test_case
+    title: "Aggregate counts and identity"
+    status: draft
+    description: "Aggregate counts and identity acceptance scenario."
+    method: automated
+    level: acceptance
+    milestone: M2
+    steps:
+      - "Use mixed candidate statuses, valid and obsolete endpoints, multiple edge violations and waivers; compare runs after path move."
+    expected:
+      - "Five outcomes partition candidate set; unwaived severity counts exact; identities stable; resolved settings included."
+    relationships:
+      - {type: verifies, target: RSP-REQ-053}
+      - {type: verifies, target: RSP-REQ-054}
+      - {type: verifies, target: RSP-REQ-064}
+  - id: RSP-TST-030
+    type: test_case
+    title: "Output schemas and compatibility"
+    status: draft
+    description: "Output schemas and compatibility acceptance scenario."
+    method: automated
+    level: acceptance
+    milestone: M2
+    steps:
+      - "Validate M1 inputs and M2 config; request all JSON commands; test unknown input versions and attempt legacy output option."
+    expected:
+      - "Inputs accepted as specified; JSON outputs validate against their declared versions; unsupported input versions and output options rejected."
+    relationships:
+      - {type: verifies, target: RSP-REQ-058}
+      - {type: verifies, target: RSP-REQ-059}
+  - id: RSP-TST-031
+    type: test_case
+    title: "Truncation and prioritization"
+    status: draft
+    description: "Truncation and prioritization acceptance scenario."
+    method: automated
+    level: acceptance
+    milestone: M2
+    steps:
+      - "Generate exactly 1000 then 1500 warnings, then mix errors and waived violations; vary discovery order."
+    expected:
+      - "At most 1000 diagnostics, errors prioritized, exact detected/exported/omitted counts, warning-only exit 0, blocking error exit 1 even if omitted; no DIAGNOSTIC_LIMIT error."
+    relationships:
+      - {type: verifies, target: RSP-REQ-060}
+      - {type: verifies, target: RSP-REQ-053}
+      - {type: verifies, target: RSP-REQ-056}
+  - id: RSP-TST-032
+    type: test_case
+    title: "Incomplete evaluation and resource limits"
+    status: draft
+    description: "Incomplete evaluation and resource limits acceptance scenario."
+    method: automated
+    level: acceptance
+    milestone: M2
+    steps:
+      - "Exercise M1 input boundaries, proposed M2 graph/waiver limits, operational failure during evaluation and invalid integrity; monitor network and writes."
+    expected:
+      - "No success or complete policy counts after interruption; proper exit, graph null, no network or repository writes; exact boundary accepted."
+    relationships:
+      - {type: verifies, target: RSP-REQ-061}
+      - {type: verifies, target: RSP-REQ-063}
+  - id: RSP-TST-033
+    type: test_case
+    title: "Deterministic M2 reports"
+    status: draft
+    description: "Deterministic M2 reports acceptance scenario."
+    method: automated
+    level: acceptance
+    milestone: M2
+    steps:
+      - "Repeat each JSON command across equivalent checkout roots and shuffled normalized input ordering with equal Git state; include cyclic and truncated reports."
+    expected:
+      - "Byte-identical JSON for equivalent effective inputs; no host paths or generated timestamp."
+    relationships:
+      - {type: verifies, target: RSP-REQ-062}

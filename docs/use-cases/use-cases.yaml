@@ -149,3 +149,64 @@ artifacts:
         target: RSP-ACT-005
       - type: involves
         target: RSP-ACT-007
+  - id: RSP-UC-012
+    type: use_case
+    title: "Discover engineering rules"
+    status: draft
+    description: "An engineer or agent requests the installed rule catalogue without a project. The command returns rule identifiers, semantics, applicability, defaults and configuration capabilities in text or JSON."
+    relationships:
+      - {type: involves, target: RSP-ACT-001}
+      - {type: involves, target: RSP-ACT-002}
+      - {type: involves, target: RSP-ACT-003}
+      - {type: involves, target: RSP-ACT-004}
+      - {type: involves, target: RSP-ACT-005}
+      - {type: involves, target: RSP-ACT-006}
+      - {type: involves, target: RSP-ACT-007}
+  - id: RSP-UC-013
+    type: use_case
+    title: "Configure engineering policies"
+    status: draft
+    description: "An engineer edits the versioned project configuration to choose rule severities globally or by lifecycle. Invalid configuration is rejected; absent settings inherit built-in defaults. Git review authorizes changes."
+    relationships:
+      - {type: involves, target: RSP-ACT-001}
+      - {type: involves, target: RSP-ACT-002}
+      - {type: involves, target: RSP-ACT-005}
+      - {type: involves, target: RSP-ACT-006}
+  - id: RSP-UC-014
+    type: use_case
+    title: "Inspect effective policies"
+    status: draft
+    description: "An engineer or agent selects a project and requests resolved policy settings and declared waivers without reading artifact files. The command identifies explicit overrides and contextual conditions; invalid configuration is diagnosed."
+    relationships:
+      - {type: involves, target: RSP-ACT-001}
+      - {type: involves, target: RSP-ACT-002}
+      - {type: involves, target: RSP-ACT-003}
+      - {type: involves, target: RSP-ACT-004}
+      - {type: involves, target: RSP-ACT-005}
+      - {type: involves, target: RSP-ACT-006}
+      - {type: involves, target: RSP-ACT-007}
+  - id: RSP-UC-015
+    type: use_case
+    title: "Review policy compliance"
+    status: draft
+    description: "A reviewer validates a project and examines integrity, compliance, individual violations, waivers and aggregate counts. A policy error blocks integration but does not hide an intrinsically valid graph. An agent can compare stable violation identities across runs."
+    relationships:
+      - {type: involves, target: RSP-ACT-001}
+      - {type: involves, target: RSP-ACT-002}
+      - {type: involves, target: RSP-ACT-003}
+      - {type: involves, target: RSP-ACT-004}
+      - {type: involves, target: RSP-ACT-005}
+      - {type: involves, target: RSP-ACT-006}
+      - {type: involves, target: RSP-ACT-007}
+  - id: RSP-UC-016
+    type: use_case
+    title: "Manage policy waivers"
+    status: draft
+    description: "An engineer proposes an exact rule and artifact or edge exception with a nonblank rationale for Git review. Validation matches the exception to an actual violation and reports unused exceptions. Invariants cannot be waived."
+    relationships:
+      - {type: involves, target: RSP-ACT-001}
+      - {type: involves, target: RSP-ACT-002}
+      - {type: involves, target: RSP-ACT-004}
+      - {type: involves, target: RSP-ACT-005}
+      - {type: involves, target: RSP-ACT-006}
+      - {type: involves, target: RSP-ACT-007}

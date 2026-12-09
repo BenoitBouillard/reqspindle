@@ -1,0 +1,937 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reqspindle.invalid/schema/config-0.2.schema.json",
+  "type": "object",
+  "properties": {
+    "config_version": {
+      "const": "0.2"
+    },
+    "project": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "namespaces": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9]*(?![\\s\\S])"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "include": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "key",
+          "path",
+          "namespaces",
+          "include"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "policies": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ACTOR_UNUSED": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": false,
+          "properties": {
+            "severity": {
+              "enum": [
+                "error",
+                "warning",
+                "info",
+                "off"
+              ]
+            },
+            "by_status": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": false,
+              "properties": {
+                "draft": {
+                  "enum": [
+                    "error",
+                    "warning",
+                    "info",
+                    "off"
+                  ]
+                },
+                "in_review": {
+                  "enum": [
+                    "error",
+                    "warning",
+                    "info",
+                    "off"
+                  ]
+                },
+                "approved": {
+                  "enum": [
+                    "error",
+                    "warning",
+                    "info",
+                    "off"
+                  ]
+                },
+                "obsolete": {
+                  "enum": [
+                    "error",
+                    "warning",
+                    "info",
+                    "off"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "USE_CASE_WITHOUT_ACTOR": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": false,
+          "properties": {
+            "severity": {
+              "enum": [
+                "error",
+                "warning",
+                "info",
+                "off"
+              ]
+            },
+            "by_status": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": false,
+              "properties": {
+                "draft": {
+                  "enum": [
+                    "error",
+                    "warning",
+                    "info",
+                    "off"
+                  ]
+                },
+                "in_review": {
+                  "enum": [
+                    "error",
+                    "warning",
+                    "info",
+                    "off"
+                  ]
+                },
+                "approved": {
+                  "enum": [
+                    "error",
+                    "warning",
+                    "info",
+                    "off"
+                  ]
+                },
+                "obsolete": {
+                  "enum": [
+                    "error",
+                    "warning",
+                    "info",
+                    "off"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "USE_CASE_WITHOUT_REQUIREMENT": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": false,
+          "properties": {
+            "severity": {
+              "enum": [
+                "error",
+                "warning",
+                "info",
+                "off"
+              ]
+            },
+            "by_status": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": false,
+              "properties": {
+                "draft": {
+                  "enum": [
+                    "error",
+                    "warning",
+                    "info",
+                    "off"
+                  ]
+                },
+                "in_review": {
+                  "enum": [
+                    "error",
+                    "warning",
+                    "info",
+                    "off"
+                  ]
+                },
+                "approved": {
+                  "enum": [
+                    "error",
+                    "warning",
+                    "info",
+                    "off"
+                  ]
+                },
+                "obsolete": {
+                  "enum": [
+                    "error",
+                    "warning",
+                    "info",
+                    "off"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "REQUIREMENT_WITHOUT_ORIGIN": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": false,
+          "properties": {
+            "severity": {
+              "enum": [
+                "error",
+                "warning",
+                "info",
+                "off"
+              ]
+            },
+            "by_status": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": false,
+              "properties": {
+                "draft": {
+                  "enum": [
+                    "error",
+                    "warning",
+                    "info",
+                    "off"
+                  ]
+                },
+                "in_review": {
+                  "enum": [
+                    "error",
+                    "warning",
+                    "info",
+                    "off"
+                  ]
+                },
+                "approved": {
+                  "enum": [
+                    "error",
+                    "warning",
+                    "info",
+                    "off"
+                  ]
+                },
+                "obsolete": {
+                  "enum": [
+                    "error",
+                    "warning",
+                    "info",
+                    "off"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "REQUIREMENT_WITHOUT_ALLOCATION": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": false,
+          "properties": {
+            "severity": {
+              "enum": [
+                "error",
+                "warning",
+                "info",
+                "off"
+              ]
+            },
+            "by_status": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": false,
+              "properties": {
+                "draft": {
+                  "enum": [
+                    "error",
+                    "warning",
+                    "info",
+                    "off"
+                  ]
+                },
+                "in_review": {
+                  "enum": [
+                    "error",
+                    "warning",
+                    "info",
+                    "off"
+                  ]
+                },
+                "approved": {
+                  "enum": [
+                    "error",
+                    "warning",
+                    "info",
+                    "off"
+                  ]
+                },
+                "obsolete": {
+                  "enum": [
+                    "error",
+                    "warning",
+                    "info",
+                    "off"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "COMPONENT_UNUSED": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": false,
+          "properties": {
+            "severity": {
+              "enum": [
+                "error",
+                "warning",
+                "info",
+                "off"
+              ]
+            },
+            "by_status": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": false,
+              "properties": {
+                "draft": {
+                  "enum": [
+                    "error",
+                    "warning",
+                    "info",
+                    "off"
+                  ]
+                },
+                "in_review": {
+                  "enum": [
+                    "error",
+                    "warning",
+                    "info",
+                    "off"
+                  ]
+                },
+                "approved": {
+                  "enum": [
+                    "error",
+                    "warning",
+                    "info",
+                    "off"
+                  ]
+                },
+                "obsolete": {
+                  "enum": [
+                    "error",
+                    "warning",
+                    "info",
+                    "off"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "INTERFACE_WITHOUT_COMPONENT": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": false,
+          "properties": {
+            "severity": {
+              "enum": [
+                "error",
+                "warning",
+                "info",
+                "off"
+              ]
+            },
+            "by_status": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": false,
+              "properties": {
+                "draft": {
+                  "enum": [
+                    "error",
+                    "warning",
+                    "info",
+                    "off"
+                  ]
+                },
+                "in_review": {
+                  "enum": [
+                    "error",
+                    "warning",
+                    "info",
+                    "off"
+                  ]
+                },
+                "approved": {
+                  "enum": [
+                    "error",
+                    "warning",
+                    "info",
+                    "off"
+                  ]
+                },
+                "obsolete": {
+                  "enum": [
+                    "error",
+                    "warning",
+                    "info",
+                    "off"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "INTERFACE_WITHOUT_REQUIREMENT": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": false,
+          "properties": {
+            "severity": {
+              "enum": [
+                "error",
+                "warning",
+                "info",
+                "off"
+              ]
+            },
+            "by_status": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": false,
+              "properties": {
+                "draft": {
+                  "enum": [
+                    "error",
+                    "warning",
+                    "info",
+                    "off"
+                  ]
+                },
+                "in_review": {
+                  "enum": [
+                    "error",
+                    "warning",
+                    "info",
+                    "off"
+                  ]
+                },
+                "approved": {
+                  "enum": [
+                    "error",
+                    "warning",
+                    "info",
+                    "off"
+                  ]
+                },
+                "obsolete": {
+                  "enum": [
+                    "error",
+                    "warning",
+                    "info",
+                    "off"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "RISK_WITHOUT_MITIGATION": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": false,
+          "properties": {
+            "severity": {
+              "enum": [
+                "error",
+                "warning",
+                "info",
+                "off"
+              ]
+            },
+            "by_status": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": false,
+              "properties": {
+                "draft": {
+                  "enum": [
+                    "error",
+                    "warning",
+                    "info",
+                    "off"
+                  ]
+                },
+                "in_review": {
+                  "enum": [
+                    "error",
+                    "warning",
+                    "info",
+                    "off"
+                  ]
+                },
+                "approved": {
+                  "enum": [
+                    "error",
+                    "warning",
+                    "info",
+                    "off"
+                  ]
+                },
+                "obsolete": {
+                  "enum": [
+                    "error",
+                    "warning",
+                    "info",
+                    "off"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "DECISION_WITHOUT_SUBJECT": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": false,
+          "properties": {
+            "severity": {
+              "enum": [
+                "error",
+                "warning",
+                "info",
+                "off"
+              ]
+            },
+            "by_status": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": false,
+              "properties": {
+                "draft": {
+                  "enum": [
+                    "error",
+                    "warning",
+                    "info",
+                    "off"
+                  ]
+                },
+                "in_review": {
+                  "enum": [
+                    "error",
+                    "warning",
+                    "info",
+                    "off"
+                  ]
+                },
+                "approved": {
+                  "enum": [
+                    "error",
+                    "warning",
+                    "info",
+                    "off"
+                  ]
+                },
+                "obsolete": {
+                  "enum": [
+                    "error",
+                    "warning",
+                    "info",
+                    "off"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "ACTIVE_ARTIFACT_REFERENCES_OBSOLETE": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": false,
+          "properties": {
+            "severity": {
+              "enum": [
+                "error",
+                "warning",
+                "info",
+                "off"
+              ]
+            },
+            "by_status": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": false,
+              "properties": {
+                "draft": {
+                  "enum": [
+                    "error",
+                    "warning",
+                    "info",
+                    "off"
+                  ]
+                },
+                "in_review": {
+                  "enum": [
+                    "error",
+                    "warning",
+                    "info",
+                    "off"
+                  ]
+                },
+                "approved": {
+                  "enum": [
+                    "error",
+                    "warning",
+                    "info",
+                    "off"
+                  ]
+                },
+                "obsolete": {
+                  "enum": [
+                    "error",
+                    "warning",
+                    "info",
+                    "off"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "APPROVED_REQUIREMENT_FROM_UNAPPROVED": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": false,
+          "properties": {
+            "severity": {
+              "enum": [
+                "error",
+                "warning",
+                "info",
+                "off"
+              ]
+            },
+            "by_status": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": false,
+              "properties": {
+                "draft": {
+                  "enum": [
+                    "error",
+                    "warning",
+                    "info",
+                    "off"
+                  ]
+                },
+                "in_review": {
+                  "enum": [
+                    "error",
+                    "warning",
+                    "info",
+                    "off"
+                  ]
+                },
+                "approved": {
+                  "enum": [
+                    "error",
+                    "warning",
+                    "info",
+                    "off"
+                  ]
+                },
+                "obsolete": {
+                  "enum": [
+                    "error",
+                    "warning",
+                    "info",
+                    "off"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "APPROVED_REQUIREMENT_UNAPPROVED_ALLOCATION": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": false,
+          "properties": {
+            "severity": {
+              "enum": [
+                "error",
+                "warning",
+                "info",
+                "off"
+              ]
+            },
+            "by_status": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": false,
+              "properties": {
+                "draft": {
+                  "enum": [
+                    "error",
+                    "warning",
+                    "info",
+                    "off"
+                  ]
+                },
+                "in_review": {
+                  "enum": [
+                    "error",
+                    "warning",
+                    "info",
+                    "off"
+                  ]
+                },
+                "approved": {
+                  "enum": [
+                    "error",
+                    "warning",
+                    "info",
+                    "off"
+                  ]
+                },
+                "obsolete": {
+                  "enum": [
+                    "error",
+                    "warning",
+                    "info",
+                    "off"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "APPROVED_REQUIREMENT_UNAPPROVED_USE_CASE": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": false,
+          "properties": {
+            "severity": {
+              "enum": [
+                "error",
+                "warning",
+                "info",
+                "off"
+              ]
+            },
+            "by_status": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": false,
+              "properties": {
+                "draft": {
+                  "enum": [
+                    "error",
+                    "warning",
+                    "info",
+                    "off"
+                  ]
+                },
+                "in_review": {
+                  "enum": [
+                    "error",
+                    "warning",
+                    "info",
+                    "off"
+                  ]
+                },
+                "approved": {
+                  "enum": [
+                    "error",
+                    "warning",
+                    "info",
+                    "off"
+                  ]
+                },
+                "obsolete": {
+                  "enum": [
+                    "error",
+                    "warning",
+                    "info",
+                    "off"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "WAIVER_UNUSED": {
+          "type": "object",
+          "required": [
+            "severity"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "severity": {
+              "enum": [
+                "error",
+                "warning",
+                "info",
+                "off"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "waivers": {
+      "type": "array",
+      "maxItems": 100000,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "rule",
+          "artifact",
+          "rationale"
+        ],
+        "properties": {
+          "rule": {
+            "enum": [
+              "ACTOR_UNUSED",
+              "USE_CASE_WITHOUT_ACTOR",
+              "USE_CASE_WITHOUT_REQUIREMENT",
+              "REQUIREMENT_WITHOUT_ORIGIN",
+              "REQUIREMENT_WITHOUT_ALLOCATION",
+              "COMPONENT_UNUSED",
+              "INTERFACE_WITHOUT_COMPONENT",
+              "INTERFACE_WITHOUT_REQUIREMENT",
+              "RISK_WITHOUT_MITIGATION",
+              "DECISION_WITHOUT_SUBJECT",
+              "ACTIVE_ARTIFACT_REFERENCES_OBSOLETE",
+              "APPROVED_REQUIREMENT_FROM_UNAPPROVED",
+              "APPROVED_REQUIREMENT_UNAPPROVED_ALLOCATION",
+              "APPROVED_REQUIREMENT_UNAPPROVED_USE_CASE"
+            ]
+          },
+          "artifact": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9]*-[A-Z]+-(?:00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})(?![\\s\\S])"
+          },
+          "rationale": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "relationship": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "target"
+            ],
+            "properties": {
+              "type": {
+                "enum": [
+                  "involves",
+                  "addresses",
+                  "derives_from",
+                  "allocated_to",
+                  "connects",
+                  "verifies",
+                  "executes",
+                  "documents",
+                  "mitigates"
+                ]
+              },
+              "target": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9]*-[A-Z]+-(?:00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})(?![\\s\\S])"
+              }
+            }
+          }
+        },
+        "if": {
+          "properties": {
+            "rule": {
+              "enum": [
+                "ACTIVE_ARTIFACT_REFERENCES_OBSOLETE",
+                "APPROVED_REQUIREMENT_FROM_UNAPPROVED",
+                "APPROVED_REQUIREMENT_UNAPPROVED_ALLOCATION",
+                "APPROVED_REQUIREMENT_UNAPPROVED_USE_CASE"
+              ]
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "relationship"
+          ]
+        },
+        "else": {
+          "not": {
+            "required": [
+              "relationship"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "config_version",
+    "project",
+    "sources"
+  ],
+  "additionalProperties": false,
+  "title": "ReqSpindle project configuration 0.2"
+}

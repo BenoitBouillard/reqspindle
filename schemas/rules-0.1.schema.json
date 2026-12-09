@@ -1,0 +1,438 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reqspindle.invalid/schema/rules-0.1.schema.json",
+  "type": "object",
+  "properties": {
+    "rules_version": {
+      "const": "0.1"
+    },
+    "tool_version": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "status": {
+      "enum": [
+        "success",
+        "failure"
+      ]
+    },
+    "rules": {
+      "oneOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "category": {
+                "enum": [
+                  "integrity",
+                  "completeness",
+                  "lifecycle",
+                  "waiver"
+                ]
+              },
+              "unit": {
+                "enum": [
+                  "project",
+                  "file",
+                  "artifact",
+                  "relationship",
+                  "group",
+                  "waiver"
+                ]
+              },
+              "intrinsic_applicability": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "contextual_activation": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "defaults": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "oneOf": [
+                        {
+                          "enum": [
+                            "draft",
+                            "in_review",
+                            "approved",
+                            "obsolete"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "severity": {
+                      "enum": [
+                        "error",
+                        "warning",
+                        "info",
+                        "off"
+                      ]
+                    },
+                    "origin": {
+                      "enum": [
+                        "built_in",
+                        "global",
+                        "status"
+                      ]
+                    },
+                    "bypass_context": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "severity",
+                    "origin",
+                    "bypass_context"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "configurable": {
+                "type": "boolean"
+              },
+              "by_status": {
+                "type": "boolean"
+              },
+              "waivable": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "code",
+              "title",
+              "description",
+              "category",
+              "unit",
+              "intrinsic_applicability",
+              "contextual_activation",
+              "defaults",
+              "configurable",
+              "by_status",
+              "waivable"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/diagnostic"
+      }
+    }
+  },
+  "required": [
+    "rules_version",
+    "tool_version",
+    "status",
+    "rules",
+    "diagnostics"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "location": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "oneOf": [
+            {
+              "$ref": "https://reqspindle.invalid/schema/artifacts-0.1.schema.json#/$defs/sourceKey"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "path": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/path"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "source",
+        "path"
+      ],
+      "additionalProperties": false,
+      "not": {
+        "properties": {
+          "source": {
+            "type": "null"
+          },
+          "path": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    "path": {
+      "type": "string",
+      "pattern": "^(?!(?:\\.{1,2})(?:/|(?![\\s\\S])))(?!.*\\/\\.{1,2}(?:/|(?![\\s\\S])))[^/:\\\\\\x00-\\x1f]+(?:/[^/:\\\\\\x00-\\x1f]+)*(?![\\s\\S])"
+    },
+    "diagnostic": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "enum": [
+            "CONFIG_MISSING",
+            "CONFIG_INVALID",
+            "CONFIG_VERSION_UNSUPPORTED",
+            "SOURCE_COUNT_UNSUPPORTED",
+            "PATH_UNSAFE",
+            "NO_ARTIFACTS",
+            "INPUT_ENCODING_INVALID",
+            "YAML_INVALID",
+            "MARKDOWN_INVALID",
+            "ARTIFACT_VERSION_UNSUPPORTED",
+            "ARTIFACT_SCHEMA_INVALID",
+            "ARTIFACT_TYPE_UNKNOWN",
+            "ARTIFACT_ID_INVALID",
+            "NAMESPACE_NOT_ALLOWED",
+            "DUPLICATE_ID",
+            "RELATION_TYPE_UNKNOWN",
+            "RELATION_ENDPOINT_INVALID",
+            "RELATION_TARGET_MISSING",
+            "RELATION_TARGET_AMBIGUOUS",
+            "RELATION_TARGET_INVALID",
+            "RELATION_SELF_LINK",
+            "RELATION_DUPLICATE",
+            "RELATION_CARDINALITY_INVALID",
+            "INPUT_FILE_LIMIT",
+            "INPUT_COUNT_LIMIT",
+            "INPUT_TOTAL_LIMIT",
+            "INPUT_DEPTH_LIMIT",
+            "PROJECT_UNAVAILABLE",
+            "INPUT_UNREADABLE",
+            "GIT_UNAVAILABLE",
+            "GIT_ROOT_INVALID",
+            "GIT_HEAD_UNRESOLVED",
+            "GIT_INSPECTION_FAILED",
+            "INTERNAL_FAILURE",
+            "DECOMPOSITION_CYCLE",
+            "RESOURCE_LIMIT",
+            "ACTOR_UNUSED",
+            "USE_CASE_WITHOUT_ACTOR",
+            "USE_CASE_WITHOUT_REQUIREMENT",
+            "REQUIREMENT_WITHOUT_ORIGIN",
+            "REQUIREMENT_WITHOUT_ALLOCATION",
+            "COMPONENT_UNUSED",
+            "INTERFACE_WITHOUT_COMPONENT",
+            "INTERFACE_WITHOUT_REQUIREMENT",
+            "RISK_WITHOUT_MITIGATION",
+            "DECISION_WITHOUT_SUBJECT",
+            "ACTIVE_ARTIFACT_REFERENCES_OBSOLETE",
+            "APPROVED_REQUIREMENT_FROM_UNAPPROVED",
+            "APPROVED_REQUIREMENT_UNAPPROVED_ALLOCATION",
+            "APPROVED_REQUIREMENT_UNAPPROVED_USE_CASE",
+            "WAIVER_UNUSED"
+          ]
+        },
+        "severity": {
+          "enum": [
+            "error",
+            "warning",
+            "info"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "artifact_id": {
+          "oneOf": [
+            {
+              "$ref": "https://reqspindle.invalid/schema/artifacts-0.1.schema.json#/$defs/artifactId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "location": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/location"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "related_locations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/location"
+          }
+        },
+        "identity": {
+          "type": "object",
+          "properties": {
+            "rule": {
+              "enum": [
+                "ACTOR_UNUSED",
+                "USE_CASE_WITHOUT_ACTOR",
+                "USE_CASE_WITHOUT_REQUIREMENT",
+                "REQUIREMENT_WITHOUT_ORIGIN",
+                "REQUIREMENT_WITHOUT_ALLOCATION",
+                "COMPONENT_UNUSED",
+                "INTERFACE_WITHOUT_COMPONENT",
+                "INTERFACE_WITHOUT_REQUIREMENT",
+                "RISK_WITHOUT_MITIGATION",
+                "DECISION_WITHOUT_SUBJECT",
+                "ACTIVE_ARTIFACT_REFERENCES_OBSOLETE",
+                "APPROVED_REQUIREMENT_FROM_UNAPPROVED",
+                "APPROVED_REQUIREMENT_UNAPPROVED_ALLOCATION",
+                "APPROVED_REQUIREMENT_UNAPPROVED_USE_CASE",
+                "WAIVER_UNUSED"
+              ]
+            },
+            "artifact": {
+              "$ref": "https://reqspindle.invalid/schema/artifacts-0.1.schema.json#/$defs/artifactId"
+            },
+            "relationship": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "enum": [
+                    "involves",
+                    "addresses",
+                    "derives_from",
+                    "allocated_to",
+                    "connects",
+                    "verifies",
+                    "executes",
+                    "documents",
+                    "mitigates"
+                  ]
+                },
+                "target": {
+                  "$ref": "https://reqspindle.invalid/schema/artifacts-0.1.schema.json#/$defs/artifactId"
+                }
+              },
+              "required": [
+                "type",
+                "target"
+              ],
+              "additionalProperties": false
+            },
+            "waiver_rule": {
+              "enum": [
+                "ACTOR_UNUSED",
+                "USE_CASE_WITHOUT_ACTOR",
+                "USE_CASE_WITHOUT_REQUIREMENT",
+                "REQUIREMENT_WITHOUT_ORIGIN",
+                "REQUIREMENT_WITHOUT_ALLOCATION",
+                "COMPONENT_UNUSED",
+                "INTERFACE_WITHOUT_COMPONENT",
+                "INTERFACE_WITHOUT_REQUIREMENT",
+                "RISK_WITHOUT_MITIGATION",
+                "DECISION_WITHOUT_SUBJECT",
+                "ACTIVE_ARTIFACT_REFERENCES_OBSOLETE",
+                "APPROVED_REQUIREMENT_FROM_UNAPPROVED",
+                "APPROVED_REQUIREMENT_UNAPPROVED_ALLOCATION",
+                "APPROVED_REQUIREMENT_UNAPPROVED_USE_CASE"
+              ]
+            }
+          },
+          "required": [
+            "rule",
+            "artifact"
+          ],
+          "additionalProperties": false
+        },
+        "outcome": {
+          "enum": [
+            "violated",
+            "waived"
+          ]
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "reason": {
+          "enum": [
+            "artifact_missing",
+            "relationship_missing",
+            "rule_disabled",
+            "rule_not_applicable",
+            "violation_absent"
+          ]
+        }
+      },
+      "required": [
+        "code",
+        "severity",
+        "message",
+        "artifact_id",
+        "location",
+        "related_locations"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "success"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "rules": {
+            "type": "array"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "rules": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ]
+}
