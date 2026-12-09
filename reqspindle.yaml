@@ -1,0 +1,15 @@
+config_version: "0.1"
+project: ReqSpindle
+sources:
+  - key: reqspindle
+    path: .
+    namespaces: [RSP]
+    include:
+      - docs/actors/*.yaml
+      - docs/use-cases/*.yaml
+      - docs/requirements/*.yaml
+      - docs/architecture/components.yaml
+      - docs/decisions/*.md
+      - docs/risks/*.yaml
+      - tests/acceptance/*.yaml
+      - releases/*.yaml

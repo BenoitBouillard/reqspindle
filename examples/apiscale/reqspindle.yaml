@@ -1,0 +1,15 @@
+config_version: "0.1"
+project: ApiScale reference example
+sources:
+  - key: system
+    path: system
+    namespaces: [APS]
+    include: [artifacts/*.yaml]
+  - key: server
+    path: server
+    namespaces: [APSV]
+    include: [artifacts/*.yaml]
+  - key: firmware
+    path: firmware
+    namespaces: [APFW]
+    include: [artifacts/*.yaml]

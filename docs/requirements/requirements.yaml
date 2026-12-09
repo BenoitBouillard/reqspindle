@@ -1,0 +1,594 @@
+schema_version: '0.1'
+artifacts:
+  - id: RSP-REQ-001
+    type: requirement
+    title: Local command line
+    status: draft
+    description: ReqSpindle shall validate a local project through the installed validate command,
+      accepting a project directory and text or JSON output, with the working directory and text as
+      defaults.
+    milestone: M1
+    relationships:
+      - type: addresses
+        target: RSP-UC-001
+      - type: addresses
+        target: RSP-UC-007
+      - type: allocated_to
+        target: RSP-CMP-001
+  - id: RSP-REQ-002
+    type: requirement
+    title: Installable Python package
+    status: draft
+    description: ReqSpindle shall provide one installable Python wheel with a working CLI for Python
+      3.11 or later on Windows, macOS and Linux.
+    milestone: M1
+    relationships:
+      - type: addresses
+        target: RSP-UC-001
+      - type: addresses
+        target: RSP-UC-007
+      - type: allocated_to
+        target: RSP-CMP-001
+  - id: RSP-REQ-003
+    type: requirement
+    title: Versioned configuration and artifact locations
+    status: draft
+    description: ReqSpindle shall discover eligible artifacts for one authorized Git root using the
+      supported project configuration version and the documented include rules.
+    milestone: M1
+    relationships:
+      - type: addresses
+        target: RSP-UC-001
+      - type: addresses
+        target: RSP-UC-002
+      - type: allocated_to
+        target: RSP-CMP-002
+  - id: RSP-REQ-004
+    type: requirement
+    title: YAML and Markdown ingestion
+    status: draft
+    description: ReqSpindle shall normalize YAML bundles and Markdown front matter and bodies to one
+      model using the documented strict UTF-8 input profile.
+    milestone: M1
+    relationships:
+      - type: addresses
+        target: RSP-UC-001
+      - type: addresses
+        target: RSP-UC-002
+      - type: allocated_to
+        target: RSP-CMP-002
+  - id: RSP-REQ-005
+    type: requirement
+    title: Versioned artifact schema validation
+    status: draft
+    description: ReqSpindle shall structurally validate all ten artifact kinds using bundled local
+      schemas for recognized versions and report unsupported versions, unknown kinds and format
+      violations.
+    milestone: M1
+    relationships:
+      - type: addresses
+        target: RSP-UC-001
+      - type: addresses
+        target: RSP-UC-002
+      - type: allocated_to
+        target: RSP-CMP-003
+  - id: RSP-REQ-006
+    type: requirement
+    title: Unique artifact identifiers
+    status: draft
+    description: ReqSpindle shall reject noncanonical IDs and undeclared namespaces and report each
+      duplicated canonical identifier once with all declaration locations.
+    milestone: M1
+    relationships:
+      - type: addresses
+        target: RSP-UC-001
+      - type: addresses
+        target: RSP-UC-002
+      - type: allocated_to
+        target: RSP-CMP-003
+      - type: mitigates
+        target: RSP-RSK-001
+  - id: RSP-REQ-007
+    type: requirement
+    title: Relationship validation
+    status: draft
+    description: ReqSpindle shall validate edges using the versioned endpoint table, cardinalities and
+      diagnostic precedence, reporting unknown types, invalid endpoints, missing, ambiguous or invalid
+      targets, self-links and duplicates.
+    milestone: M1
+    relationships:
+      - type: addresses
+        target: RSP-UC-001
+      - type: addresses
+        target: RSP-UC-002
+      - type: addresses
+        target: RSP-UC-004
+      - type: allocated_to
+        target: RSP-CMP-003
+  - id: RSP-REQ-008
+    type: requirement
+    title: Validation diagnostics
+    status: draft
+    description: ReqSpindle shall emit a versioned JSON report conforming to report schema 0.1, with
+      one document on stdout after successful validation-argument parsing.
+    milestone: M1
+    relationships:
+      - type: addresses
+        target: RSP-UC-001
+      - type: addresses
+        target: RSP-UC-011
+      - type: allocated_to
+        target: RSP-CMP-001
+      - type: allocated_to
+        target: RSP-IFC-001
+  - id: RSP-REQ-009
+    type: requirement
+    title: Validation exit codes
+    status: draft
+    description: ReqSpindle shall return the documented exit codes 0 for successful or warning-only
+      validation, 1 for invalid project data and 2 for invocation or operational failure.
+    milestone: M1
+    relationships:
+      - type: addresses
+        target: RSP-UC-001
+      - type: addresses
+        target: RSP-UC-007
+      - type: allocated_to
+        target: RSP-CMP-001
+  - id: RSP-REQ-010
+    type: requirement
+    title: Computed reverse relationships
+    status: draft
+    description: ReqSpindle shall expose a normalized graph only on successful validation, retaining
+      each authored edge once and deriving incoming references to the original edge.
+    milestone: M1
+    relationships:
+      - type: addresses
+        target: RSP-UC-002
+      - type: addresses
+        target: RSP-UC-004
+      - type: addresses
+        target: RSP-UC-011
+      - type: allocated_to
+        target: RSP-CMP-003
+  - id: RSP-REQ-011
+    type: requirement
+    title: Source provenance
+    status: draft
+    description: ReqSpindle shall identify collected artifacts by source key and repository-relative
+      path and report the full Git HEAD and clean or dirty state for a safely inspected source.
+    milestone: M1
+    relationships:
+      - type: addresses
+        target: RSP-UC-001
+      - type: addresses
+        target: RSP-UC-002
+      - type: addresses
+        target: RSP-UC-011
+      - type: allocated_to
+        target: RSP-CMP-002
+  - id: RSP-REQ-012
+    type: requirement
+    title: Deterministic local reports
+    status: draft
+    description: ReqSpindle shall produce byte-identical JSON from identical normalized inputs,
+      effective options, tool version and Git state using the documented ordering and encoding.
+    milestone: M1
+    relationships:
+      - type: addresses
+        target: RSP-UC-001
+      - type: addresses
+        target: RSP-UC-007
+      - type: addresses
+        target: RSP-UC-011
+      - type: allocated_to
+        target: RSP-CMP-004
+      - type: mitigates
+        target: RSP-RSK-004
+  - id: RSP-REQ-013
+    type: requirement
+    title: Self-hosted engineering catalogue
+    status: draft
+    description: ReqSpindle shall validate its full engineering catalogue using the same project
+      configuration, schemas and policy checks available to other projects.
+    milestone: M2
+    relationships:
+      - type: addresses
+        target: RSP-UC-002
+      - type: allocated_to
+        target: RSP-CMP-003
+  - id: RSP-REQ-014
+    type: requirement
+    title: Configurable severity
+    status: draft
+    description: ReqSpindle shall allow configurable policy diagnostics to be assigned documented severities
+      while retaining errors for failures that invalidate the collection.
+    milestone: M2
+    relationships:
+      - type: addresses
+        target: RSP-UC-001
+      - type: addresses
+        target: RSP-UC-007
+      - type: allocated_to
+        target: RSP-CMP-003
+  - id: RSP-REQ-015
+    type: requirement
+    title: Decomposition cycle detection
+    status: draft
+    description: ReqSpindle shall report a cycle formed by requirement decomposition relationships.
+    milestone: M2
+    relationships:
+      - type: addresses
+        target: RSP-UC-002
+      - type: addresses
+        target: RSP-UC-004
+      - type: allocated_to
+        target: RSP-CMP-003
+  - id: RSP-REQ-016
+    type: requirement
+    title: Static portal
+    status: draft
+    description: ReqSpindle shall generate a browsable static engineering portal that can be served without
+      an application backend.
+    milestone: M3
+    relationships:
+      - type: addresses
+        target: RSP-UC-003
+      - type: addresses
+        target: RSP-UC-007
+      - type: allocated_to
+        target: RSP-CMP-004
+  - id: RSP-REQ-017
+    type: requirement
+    title: Project dashboard
+    status: draft
+    description: ReqSpindle shall show artifact counts and available validation and verification summaries
+      on a project dashboard.
+    milestone: M3
+    relationships:
+      - type: addresses
+        target: RSP-UC-003
+      - type: allocated_to
+        target: RSP-CMP-004
+  - id: RSP-REQ-018
+    type: requirement
+    title: Artifact catalogues, search and filters
+    status: draft
+    description: ReqSpindle shall provide catalogues that can be searched by ID or title and filtered by
+      artifact type and lifecycle status.
+    milestone: M3
+    relationships:
+      - type: addresses
+        target: RSP-UC-003
+      - type: allocated_to
+        target: RSP-CMP-004
+  - id: RSP-REQ-019
+    type: requirement
+    title: Artifact detail and relationship navigation
+    status: draft
+    description: ReqSpindle shall generate addressable artifact pages that show metadata and allow navigation
+      to outgoing and incoming related artifacts.
+    milestone: M3
+    relationships:
+      - type: addresses
+        target: RSP-UC-003
+      - type: addresses
+        target: RSP-UC-004
+      - type: allocated_to
+        target: RSP-CMP-004
+  - id: RSP-REQ-020
+    type: requirement
+    title: Portal provenance
+    status: draft
+    description: ReqSpindle shall display source keys, Git revisions and workspace state for the collection
+      and source locations on artifact pages.
+    milestone: M3
+    relationships:
+      - type: addresses
+        target: RSP-UC-003
+      - type: addresses
+        target: RSP-UC-006
+      - type: allocated_to
+        target: RSP-CMP-004
+  - id: RSP-REQ-021
+    type: requirement
+    title: Portal validation issues
+    status: draft
+    description: ReqSpindle shall present validation issues carried into a generated portal with severity
+      and the affected artifact or file when available.
+    milestone: M3
+    relationships:
+      - type: addresses
+        target: RSP-UC-003
+      - type: allocated_to
+        target: RSP-CMP-004
+  - id: RSP-REQ-022
+    type: requirement
+    title: Interactive relationship graphs
+    status: draft
+    description: ReqSpindle shall let portal readers explore a focused subgraph by moving between adjacent
+      artifacts and filtering by relationship type.
+    milestone: M3
+    relationships:
+      - type: addresses
+        target: RSP-UC-003
+      - type: addresses
+        target: RSP-UC-004
+      - type: allocated_to
+        target: RSP-CMP-004
+  - id: RSP-REQ-023
+    type: requirement
+    title: CI and hosting compatibility
+    status: draft
+    description: ReqSpindle shall support noninteractive validation and builds in CI and document GitHub
+      Actions and GitHub Pages as compatible examples of its generic CI and static-hosting workflow.
+    milestone: M3
+    relationships:
+      - type: addresses
+        target: RSP-UC-007
+      - type: allocated_to
+        target: RSP-CMP-004
+  - id: RSP-REQ-024
+    type: requirement
+    title: Requirement-to-test traceability
+    status: draft
+    description: ReqSpindle shall expose planned requirement-to-test traceability for both manual and
+      automated test definitions.
+    milestone: M4
+    relationships:
+      - type: addresses
+        target: RSP-UC-005
+      - type: addresses
+        target: RSP-UC-008
+      - type: allocated_to
+        target: RSP-CMP-003
+  - id: RSP-REQ-025
+    type: requirement
+    title: Missing verification coverage
+    status: draft
+    description: ReqSpindle shall report approved requirements with no eligible verification case as missing
+      coverage under the configured policy.
+    milestone: M4
+    relationships:
+      - type: addresses
+        target: RSP-UC-005
+      - type: allocated_to
+        target: RSP-CMP-003
+  - id: RSP-REQ-026
+    type: requirement
+    title: Traceability matrices
+    status: draft
+    description: ReqSpindle shall generate requirement-to-test and requirement-to-allocation matrices from
+      typed relationships.
+    milestone: M4
+    relationships:
+      - type: addresses
+        target: RSP-UC-004
+      - type: addresses
+        target: RSP-UC-005
+      - type: allocated_to
+        target: RSP-CMP-003
+  - id: RSP-REQ-027
+    type: requirement
+    title: Coverage indicators
+    status: draft
+    description: ReqSpindle shall report requirement test coverage independently of execution-based verification
+      status.
+    milestone: M4
+    relationships:
+      - type: addresses
+        target: RSP-UC-003
+      - type: addresses
+        target: RSP-UC-005
+      - type: addresses
+        target: RSP-UC-008
+      - type: allocated_to
+        target: RSP-CMP-004
+  - id: RSP-REQ-028
+    type: requirement
+    title: Multi-repository collection
+    status: draft
+    description: ReqSpindle shall combine artifacts from multiple independently versioned local Git checkouts
+      selected by project configuration.
+    milestone: M5
+    relationships:
+      - type: addresses
+        target: RSP-UC-006
+      - type: allocated_to
+        target: RSP-CMP-002
+  - id: RSP-REQ-029
+    type: requirement
+    title: Cross-repository resolution
+    status: draft
+    description: ReqSpindle shall resolve typed links across sources using artifact identifiers and detect
+      identifier collisions across the complete collection.
+    milestone: M5
+    relationships:
+      - type: addresses
+        target: RSP-UC-004
+      - type: addresses
+        target: RSP-UC-006
+      - type: allocated_to
+        target: RSP-CMP-002
+  - id: RSP-REQ-030
+    type: requirement
+    title: Per-repository revision identification
+    status: draft
+    description: ReqSpindle shall record the resolved commit and workspace state independently for each repository
+      in a unified collection.
+    milestone: M5
+    relationships:
+      - type: addresses
+        target: RSP-UC-006
+      - type: addresses
+        target: RSP-UC-010
+      - type: allocated_to
+        target: RSP-CMP-002
+      - type: derives_from
+        target: RSP-REQ-011
+  - id: RSP-REQ-031
+    type: requirement
+    title: Provider-neutral external project configuration
+    status: draft
+    description: ReqSpindle shall process a three-repository system, server and firmware layout through the
+      same configuration, validation and portal generation used for other projects.
+    milestone: M6
+    relationships:
+      - type: addresses
+        target: RSP-UC-006
+      - type: addresses
+        target: RSP-UC-007
+      - type: allocated_to
+        target: RSP-CMP-002
+  - id: RSP-REQ-032
+    type: requirement
+    title: Execution evidence model
+    status: draft
+    description: ReqSpindle shall represent an execution independently from its test case and record its
+      outcome, execution time, tested configuration and evidence reference.
+    milestone: M7
+    relationships:
+      - type: addresses
+        target: RSP-UC-008
+      - type: allocated_to
+        target: RSP-CMP-005
+  - id: RSP-REQ-033
+    type: requirement
+    title: Automated result import
+    status: draft
+    description: ReqSpindle shall import automated test results using explicit mappings to stable test case
+      identifiers and report unknown or ambiguous mappings.
+    milestone: M7
+    relationships:
+      - type: addresses
+        target: RSP-UC-008
+      - type: allocated_to
+        target: RSP-CMP-005
+  - id: RSP-REQ-034
+    type: requirement
+    title: Manual evidence and hardware identity
+    status: draft
+    description: ReqSpindle shall accept manually collected test executions with evidence references and
+      identify tested software and, when applicable, hardware configurations.
+    milestone: M7
+    relationships:
+      - type: addresses
+        target: RSP-UC-008
+      - type: allocated_to
+        target: RSP-CMP-005
+  - id: RSP-REQ-035
+    type: requirement
+    title: Requirement verification status
+    status: draft
+    description: ReqSpindle shall assess requirement verification using applicable executions of its eligible
+      test cases and expose the basis for the resulting status.
+    milestone: M7
+    relationships:
+      - type: addresses
+        target: RSP-UC-005
+      - type: addresses
+        target: RSP-UC-008
+      - type: allocated_to
+        target: RSP-CMP-005
+  - id: RSP-REQ-036
+    type: requirement
+    title: Evidence quality
+    status: draft
+    description: ReqSpindle shall identify missing, outdated and invalid evidence using explicit rules for
+      tested configurations, test definition revisions and evidence validity.
+    milestone: M7
+    relationships:
+      - type: addresses
+        target: RSP-UC-008
+      - type: addresses
+        target: RSP-UC-009
+      - type: allocated_to
+        target: RSP-CMP-005
+      - type: mitigates
+        target: RSP-RSK-002
+  - id: RSP-REQ-037
+    type: requirement
+    title: Impact analysis
+    status: draft
+    description: ReqSpindle shall let a reviewer traverse incoming and outgoing dependencies from a selected
+      artifact with visible relationship types and traversal limits.
+    milestone: M8
+    relationships:
+      - type: addresses
+        target: RSP-UC-004
+      - type: addresses
+        target: RSP-UC-009
+      - type: allocated_to
+        target: RSP-CMP-003
+  - id: RSP-REQ-038
+    type: requirement
+    title: Suspect relationships
+    status: draft
+    description: ReqSpindle shall flag affected relationships when verification-relevant endpoint content
+      changes since the reviewed baseline and expose the reason.
+    milestone: M8
+    relationships:
+      - type: addresses
+        target: RSP-UC-009
+      - type: allocated_to
+        target: RSP-CMP-003
+  - id: RSP-REQ-039
+    type: requirement
+    title: Released baseline definitions
+    status: draft
+    description: ReqSpindle shall resolve each released baseline to exact source commits and reject a release
+      build when any required source fails to match its declared commit or is dirty.
+    milestone: M8
+    relationships:
+      - type: addresses
+        target: RSP-UC-010
+      - type: allocated_to
+        target: RSP-CMP-006
+  - id: RSP-REQ-040
+    type: requirement
+    title: Baseline generation and navigation
+    status: draft
+    description: ReqSpindle shall generate identifiable static outputs for released and development baselines
+      and allow navigation between available baselines.
+    milestone: M8
+    relationships:
+      - type: addresses
+        target: RSP-UC-003
+      - type: addresses
+        target: RSP-UC-010
+      - type: allocated_to
+        target: RSP-CMP-004
+  - id: RSP-REQ-041
+    type: requirement
+    title: Confine reads to the authorized project root
+    status: draft
+    description: ReqSpindle shall reject unsafe configuration and artifact paths and filesystem redirection
+      before opening content outside the explicitly authorized project root.
+    milestone: M1
+    relationships:
+      - {type: addresses, target: RSP-UC-001}
+      - {type: allocated_to, target: RSP-CMP-002}
+      - {type: mitigates, target: RSP-RSK-003}
+  - id: RSP-REQ-042
+    type: requirement
+    title: Bound validation resources
+    status: draft
+    description: ReqSpindle shall enforce fixed file, collection, byte, YAML depth and diagnostic limits
+      using the documented limit outcomes.
+    milestone: M1
+    relationships:
+      - {type: addresses, target: RSP-UC-001}
+      - {type: allocated_to, target: RSP-CMP-002}
+  - id: RSP-REQ-043
+    type: requirement
+    title: Validate locally without executing project content
+    status: draft
+    description: ReqSpindle shall validate without network access, project-code execution or project-file
+      modification, using noninteractive local Git inspection that cannot invoke repository-controlled
+      executables.
+    milestone: M1
+    relationships:
+      - {type: addresses, target: RSP-UC-001}
+      - {type: addresses, target: RSP-UC-007}
+      - {type: allocated_to, target: RSP-CMP-002}
+      - {type: mitigates, target: RSP-RSK-003}

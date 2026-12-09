@@ -1,0 +1,51 @@
+schema_version: '0.1'
+artifacts:
+  - id: RSP-CMP-001
+    type: component
+    title: Command interface
+    status: draft
+    description: Orchestrates local commands and converts validation completion to documented process exit
+      codes.
+  - id: RSP-CMP-002
+    type: component
+    title: Source collection
+    status: draft
+    description: Discovers selected files within local Git checkouts and records source identity, revision
+      and workspace state.
+  - id: RSP-CMP-003
+    type: component
+    title: Artifact validation and graph
+    status: draft
+    description: Checks normalized records and typed edges and computes incoming adjacency and traceability
+      views.
+  - id: RSP-CMP-004
+    type: component
+    title: Report and portal generation
+    status: draft
+    description: Writes deterministic machine-readable data and renders static views from the collection.
+  - id: RSP-CMP-005
+    type: component
+    title: Verification assessment
+    status: draft
+    description: Models executions, imports results and calculates evidence applicability and requirement
+      verification.
+  - id: RSP-CMP-006
+    type: component
+    title: Baseline resolution
+    status: draft
+    description: Resolves release manifests against exact Git commits and determines which artifacts to collect.
+  - id: RSP-IFC-001
+    type: interface
+    title: Collection and diagnostic exchange
+    status: draft
+    description: Exchanges normalized records with canonical authored edges, incoming references, provenance and
+      diagnostics. The M1 serializer publishes one versioned report with a graph only on success.
+    relationships:
+      - type: connects
+        target: RSP-CMP-001
+      - type: connects
+        target: RSP-CMP-002
+      - type: connects
+        target: RSP-CMP-003
+      - type: connects
+        target: RSP-CMP-004

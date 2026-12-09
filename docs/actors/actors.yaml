@@ -1,0 +1,37 @@
+schema_version: '0.1'
+artifacts:
+  - id: RSP-ACT-001
+    type: actor
+    title: Requirements author
+    status: draft
+    description: Defines, reviews and maintains engineering requirements and their intended behavior.
+  - id: RSP-ACT-002
+    type: actor
+    title: System architect
+    status: draft
+    description: Allocates requirements, describes interfaces and evaluates the impact of design changes.
+  - id: RSP-ACT-003
+    type: actor
+    title: Developer
+    status: draft
+    description: Implements requirements and uses traceability to locate related specifications and tests.
+  - id: RSP-ACT-004
+    type: actor
+    title: Verification engineer
+    status: draft
+    description: Defines cases, records test evidence and reviews coverage and verification status.
+  - id: RSP-ACT-005
+    type: actor
+    title: Release engineer
+    status: draft
+    description: Automates validation and publication and records released source baselines.
+  - id: RSP-ACT-006
+    type: actor
+    title: Engineering reviewer
+    status: draft
+    description: Reviews artifact changes and navigates generated views to assess engineering status.
+  - id: RSP-ACT-007
+    type: actor
+    title: AI coding agent
+    status: draft
+    description: Reads machine-readable artifacts and diagnostics to carry out scoped development work.

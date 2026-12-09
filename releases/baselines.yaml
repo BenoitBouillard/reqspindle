@@ -1,0 +1,11 @@
+schema_version: "0.1"
+artifacts:
+  - id: RSP-REL-001
+    type: release
+    title: Development baseline
+    status: draft
+    kind: development
+    description: Collect the current ReqSpindle checkout for local review. Record the observed Git revision and workspace state in each generated report.
+    sources:
+      - key: reqspindle
+        revision_policy: checkout
