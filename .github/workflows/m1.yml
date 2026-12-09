@@ -2,6 +2,7 @@ name: M1 verification
 
 on:
   push:
+    branches-ignore: [implementation/m2]
   pull_request:
 
 permissions:
