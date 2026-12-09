@@ -65,7 +65,7 @@ jobs:
           skipped = sum(case.find("skipped") is not None for case in tests)
           summary = f"{len(tests) - len(failed) - skipped} passed, {len(failed)} failed, {skipped} skipped"
           if failed:
-              names = [re.sub(r"[^a-zA-Z0-9_]", "", case.get("name", "").split("[")[0]) for case in failed]
+              names = [re.sub(r"[^a-zA-Z0-9_\[\]-]", "", case.get("name", "")) for case in failed]
               summary += "; failed checks " + ", ".join(dict.fromkeys(names[:4]))
               codes = sorted(set(re.findall(
                   r"\b(?:GIT|CONFIG|INPUT|INTERNAL|PROJECT|PATH)_[A-Z_]+\b",
