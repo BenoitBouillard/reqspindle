@@ -1,5 +1,7 @@
 # ReqSpindle M2 implementation report
 
+This report records the original implementation candidate. The independent review and subsequent verification updates are recorded separately. [Review follow-up](m2-implementation-review-follow-up.md)
+
 The installed M2 implementation was verified at **4853cda2ebc1bcd4709155afc560a7766eb4a025** on implementation/m2. The branch starts at the human approval commit **89abf536445519a42f1953e254b08b60292765bb**. The branch head adds evidence and changes the manual CI dispatch default to exclude macOS. Its executable and automatic Linux/Windows matrix match the tested candidate. Implementation review and owner acceptance remain separate decisions.
 
 Package 0.2.0 accepts artifacts 0.1 and configurations 0.1 and 0.2. It emits validation report 0.2 and rules and policies discovery reports 0.1. The local candidate wheel has SHA-256 **c7051adf962ec8e99151e0d0ce873cad8774036261541dbb85ca47df078bd133**. The local test environment was Linux 6.18.64 x86-64, CPython 3.12.14, Git 2.56.1 and pytest 9.2.0. [Local JUnit](../verification/m2/evidence/linux-4853cda.junit.xml) · [CI wheels and evidence](https://github.com/BenoitBouillard/reqspindle/actions/runs/48358216846)
