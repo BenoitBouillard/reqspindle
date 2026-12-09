@@ -1,0 +1,151 @@
+schema_version: '0.1'
+artifacts:
+  - id: RSP-UC-001
+    type: use_case
+    title: Validate a local project
+    status: draft
+    description: The developer runs the installed CLI in a local project or selects its root explicitly.
+      The command returns a text or JSON report and an exit status. The developer can fix invalid inputs
+      identified by the report or restore unavailable local prerequisites before retrying.
+    relationships:
+      - type: involves
+        target: RSP-ACT-003
+      - type: involves
+        target: RSP-ACT-005
+      - type: involves
+        target: RSP-ACT-007
+  - id: RSP-UC-002
+    type: use_case
+    title: Maintain engineering artifacts in Git
+    status: draft
+    description: The author creates stable IDs and typed links, checks the affected artifacts and submits
+      the changes for Git review. An authorized human reviewer approves revisions explicitly. Retired IDs
+      remain visible through complete obsolete records.
+    relationships:
+      - type: involves
+        target: RSP-ACT-001
+      - type: involves
+        target: RSP-ACT-002
+      - type: involves
+        target: RSP-ACT-003
+      - type: involves
+        target: RSP-ACT-006
+      - type: involves
+        target: RSP-ACT-007
+  - id: RSP-UC-003
+    type: use_case
+    title: Read a generated engineering portal
+    status: draft
+    description: The reviewer opens the site, searches or filters catalogues, inspects an artifact and follows
+      its relationships and provenance.
+    relationships:
+      - type: involves
+        target: RSP-ACT-002
+      - type: involves
+        target: RSP-ACT-003
+      - type: involves
+        target: RSP-ACT-006
+      - type: involves
+        target: RSP-ACT-007
+  - id: RSP-UC-004
+    type: use_case
+    title: Review decomposition and allocation
+    status: draft
+    description: The architect follows child requirements and allocated components or interfaces and reviews
+      the effect of a proposed change.
+    relationships:
+      - type: involves
+        target: RSP-ACT-001
+      - type: involves
+        target: RSP-ACT-002
+      - type: involves
+        target: RSP-ACT-006
+  - id: RSP-UC-005
+    type: use_case
+    title: Review verification coverage
+    status: draft
+    description: The verification engineer links manual and automated cases, examines the matrix and identifies
+      requirements without eligible test cases.
+    relationships:
+      - type: involves
+        target: RSP-ACT-001
+      - type: involves
+        target: RSP-ACT-004
+      - type: involves
+        target: RSP-ACT-006
+  - id: RSP-UC-006
+    type: use_case
+    title: Collect independently versioned repositories
+    status: draft
+    description: The release engineer configures source checkouts and generates a unified collection with
+      cross-repository navigation and revision information.
+    relationships:
+      - type: involves
+        target: RSP-ACT-002
+      - type: involves
+        target: RSP-ACT-005
+      - type: involves
+        target: RSP-ACT-006
+  - id: RSP-UC-007
+    type: use_case
+    title: Validate and publish through CI
+    status: draft
+    description: The release engineer uses validation exit codes and JSON diagnostics as a CI gate. Later portal
+      milestones add a build and publication step after the gate succeeds.
+    relationships:
+      - type: involves
+        target: RSP-ACT-005
+      - type: involves
+        target: RSP-ACT-007
+  - id: RSP-UC-008
+    type: use_case
+    title: Collect and assess test evidence
+    status: draft
+    description: The verification engineer imports automated outcomes or records manual evidence, identifies
+      the tested configuration and assesses requirements against applicable evidence.
+    relationships:
+      - type: involves
+        target: RSP-ACT-004
+      - type: involves
+        target: RSP-ACT-005
+      - type: involves
+        target: RSP-ACT-006
+  - id: RSP-UC-009
+    type: use_case
+    title: Review links affected by changes
+    status: draft
+    description: The architect compares a baseline and a later collection, reviews suspect links and records
+      dispositions for changes affecting traceability.
+    relationships:
+      - type: involves
+        target: RSP-ACT-001
+      - type: involves
+        target: RSP-ACT-002
+      - type: involves
+        target: RSP-ACT-004
+      - type: involves
+        target: RSP-ACT-006
+  - id: RSP-UC-010
+    type: use_case
+    title: Publish and browse baselines
+    status: draft
+    description: The release engineer records exact source commits for a released product version and publishes
+      navigation to released and development baselines.
+    relationships:
+      - type: involves
+        target: RSP-ACT-005
+      - type: involves
+        target: RSP-ACT-006
+  - id: RSP-UC-011
+    type: use_case
+    title: Consume engineering data in automation
+    status: draft
+    description: An AI coding agent consumes the exported validation report and collection graph with stable
+      IDs, typed edges and source references. It handles invalid and operational reports with no graph.
+    relationships:
+      - type: involves
+        target: RSP-ACT-003
+      - type: involves
+        target: RSP-ACT-005
+      - type: involves
+        target: RSP-ACT-007

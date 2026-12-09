@@ -1,0 +1,480 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reqspindle.invalid/schema/artifacts-0.1.schema.json",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/artifact"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "artifacts"
+  ],
+  "additionalProperties": false,
+  "title": "ReqSpindle normalized artifact bundle 0.1",
+  "$defs": {
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "sourceKey": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
+    },
+    "gitCommit": {
+      "type": "string",
+      "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})(?![\\s\\S])"
+    },
+    "artifactId": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9]*-[A-Z]+-(?:00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})(?![\\s\\S])"
+    },
+    "relationship": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*(?![\\s\\S])"
+        },
+        "target": {
+          "$ref": "#/$defs/artifactId"
+        }
+      },
+      "required": [
+        "type",
+        "target"
+      ],
+      "additionalProperties": false
+    },
+    "releaseSource": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/sourceKey"
+        },
+        "revision_policy": {
+          "enum": [
+            "checkout",
+            "pinned"
+          ]
+        },
+        "commit": {
+          "$ref": "#/$defs/gitCommit"
+        }
+      },
+      "required": [
+        "key",
+        "revision_policy"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "properties": {
+            "revision_policy": {
+              "const": "pinned"
+            }
+          },
+          "required": [
+            "commit"
+          ]
+        },
+        {
+          "properties": {
+            "revision_policy": {
+              "const": "checkout"
+            }
+          },
+          "not": {
+            "required": [
+              "commit"
+            ]
+          }
+        }
+      ]
+    },
+    "testedConfiguration": {
+      "type": "object",
+      "properties": {
+        "software": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "$ref": "#/$defs/sourceKey"
+              },
+              "commit": {
+                "$ref": "#/$defs/gitCommit"
+              }
+            },
+            "required": [
+              "key",
+              "commit"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "hardware": {
+          "type": "object",
+          "properties": {
+            "identity": {
+              "$ref": "#/$defs/label"
+            },
+            "revision": {
+              "$ref": "#/$defs/label"
+            }
+          },
+          "required": [
+            "identity",
+            "revision"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "software"
+      ],
+      "additionalProperties": false
+    },
+    "artifact": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/artifactId"
+        },
+        "type": {
+          "type": "string"
+        },
+        "title": {
+          "$ref": "#/$defs/label"
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "in_review",
+            "approved",
+            "obsolete"
+          ]
+        },
+        "description": {
+          "$ref": "#/$defs/label"
+        },
+        "body": {
+          "type": "string"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/label"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "relationships": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/relationship"
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "title",
+        "status",
+        "description"
+      ],
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "actor"
+            },
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9]*-ACT-(?:00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})(?![\\s\\S])"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "use_case"
+            },
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9]*-UC-(?:00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})(?![\\s\\S])"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "requirement"
+            },
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9]*-REQ-(?:00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})(?![\\s\\S])"
+            },
+            "milestone": {
+              "type": "string",
+              "pattern": "^M[1-9][0-9]*(?![\\s\\S])"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "component"
+            },
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9]*-CMP-(?:00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})(?![\\s\\S])"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "interface"
+            },
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9]*-IFC-(?:00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})(?![\\s\\S])"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "test_case"
+            },
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9]*-TST-(?:00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})(?![\\s\\S])"
+            },
+            "method": {
+              "enum": [
+                "automated",
+                "manual"
+              ]
+            },
+            "level": {
+              "enum": [
+                "unit",
+                "integration",
+                "system",
+                "acceptance",
+                "production"
+              ]
+            },
+            "milestone": {
+              "type": "string",
+              "pattern": "^M[1-9][0-9]*(?![\\s\\S])"
+            },
+            "steps": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/label"
+              },
+              "minItems": 1
+            },
+            "expected": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/label"
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "method",
+            "level",
+            "steps",
+            "expected",
+            "relationships"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "test_execution"
+            },
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9]*-EXE-(?:00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})(?![\\s\\S])"
+            },
+            "outcome": {
+              "enum": [
+                "pass",
+                "fail",
+                "skipped",
+                "error"
+              ]
+            },
+            "executed_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "configuration": {
+              "$ref": "#/$defs/testedConfiguration"
+            },
+            "test_definition_commit": {
+              "$ref": "#/$defs/gitCommit"
+            },
+            "evidence": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "required": [
+            "outcome",
+            "executed_at",
+            "configuration",
+            "test_definition_commit",
+            "evidence",
+            "relationships"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "risk"
+            },
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9]*-RSK-(?:00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})(?![\\s\\S])"
+            },
+            "severity": {
+              "enum": [
+                "low",
+                "medium",
+                "high"
+              ]
+            }
+          },
+          "required": [
+            "severity"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "decision"
+            },
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9]*-ADR-(?:00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})(?![\\s\\S])"
+            },
+            "disposition": {
+              "enum": [
+                "proposed",
+                "accepted",
+                "rejected",
+                "superseded"
+              ]
+            }
+          },
+          "required": [
+            "disposition"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "release"
+            },
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9]*-REL-(?:00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})(?![\\s\\S])"
+            },
+            "kind": {
+              "enum": [
+                "development",
+                "released"
+              ]
+            },
+            "product_version": {
+              "$ref": "#/$defs/label"
+            },
+            "sources": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/releaseSource"
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "kind",
+            "sources"
+          ],
+          "oneOf": [
+            {
+              "properties": {
+                "kind": {
+                  "const": "development"
+                },
+                "sources": {
+                  "items": {
+                    "properties": {
+                      "revision_policy": {
+                        "const": "checkout"
+                      }
+                    }
+                  }
+                }
+              },
+              "not": {
+                "required": [
+                  "product_version"
+                ]
+              }
+            },
+            {
+              "properties": {
+                "kind": {
+                  "const": "released"
+                },
+                "sources": {
+                  "items": {
+                    "properties": {
+                      "revision_policy": {
+                        "const": "pinned"
+                      }
+                    }
+                  }
+                }
+              },
+              "required": [
+                "product_version"
+              ]
+            }
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    }
+  }
+}

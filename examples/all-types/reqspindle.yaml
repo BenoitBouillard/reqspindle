@@ -1,0 +1,7 @@
+config_version: "0.1"
+project: All supported artifact types
+sources:
+  - key: all-types
+    path: .
+    namespaces: [ALL]
+    include: [artifacts/*.yaml]

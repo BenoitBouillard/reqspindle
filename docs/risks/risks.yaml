@@ -1,0 +1,37 @@
+schema_version: '0.1'
+artifacts:
+  - id: RSP-RSK-001
+    type: risk
+    title: Cross-repository identifier collisions
+    status: draft
+    description: Independent teams may allocate the same ID. Assign namespace ownership before collection
+      and reject duplicates with both source locations.
+    severity: high
+  - id: RSP-RSK-002
+    type: risk
+    title: Stale verification evidence
+    status: draft
+    description: Evidence can look current after a requirement, test or target changes. Check evidence applicability
+      against the selected baseline and surface unresolved cases.
+    severity: high
+  - id: RSP-RSK-003
+    type: risk
+    title: Unsafe artifact content in generated output
+    status: draft
+    description: Markdown and metadata may contain active content or malicious links. Escape templates, define
+      a Markdown safety policy and test rendering with untrusted input.
+    severity: high
+  - id: RSP-RSK-004
+    type: risk
+    title: Portal output drift
+    status: draft
+    description: Absolute paths, timestamps and unordered data can make repeated builds differ. Specify canonical
+      output and check reproducibility on representative inputs.
+    severity: medium
+  - id: RSP-RSK-005
+    type: risk
+    title: Excessive initial scope
+    status: draft
+    description: Graph visualization and evidence evaluation could delay a usable validator. Keep M1 limited
+      to local collection, validation and machine-readable output.
+    severity: medium

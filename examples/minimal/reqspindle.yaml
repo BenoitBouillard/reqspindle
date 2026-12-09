@@ -1,0 +1,9 @@
+config_version: "0.1"
+project: Minimal example
+sources:
+  - key: minimal
+    path: .
+    namespaces: [DEMO]
+    include:
+      - artifacts/*.yaml
+      - artifacts/*.md

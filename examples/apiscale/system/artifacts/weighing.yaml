@@ -1,0 +1,35 @@
+schema_version: "0.1"
+artifacts:
+  - id: APS-ACT-001
+    type: actor
+    title: Scale operator
+    status: draft
+    description: Observes and records the result of a weighing operation.
+  - id: APS-UC-001
+    type: use_case
+    title: Read a measured mass
+    status: draft
+    description: The operator requests the latest valid measurement from the scale.
+    relationships:
+      - type: involves
+        target: APS-ACT-001
+  - id: APS-REQ-001
+    type: requirement
+    title: Provide the latest valid mass
+    status: draft
+    description: The system shall expose the latest valid mass measurement in grams.
+    relationships:
+      - type: addresses
+        target: APS-UC-001
+      - type: allocated_to
+        target: APS-IFC-001
+  - id: APS-IFC-001
+    type: interface
+    title: Measurement handoff
+    status: draft
+    description: The firmware publishes mass in grams and the server consumes it.
+    relationships:
+      - type: connects
+        target: APSV-CMP-001
+      - type: connects
+        target: APFW-CMP-001

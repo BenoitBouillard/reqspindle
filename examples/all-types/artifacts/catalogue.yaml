@@ -1,0 +1,96 @@
+schema_version: "0.1"
+artifacts:
+  - id: ALL-ACT-001
+    type: actor
+    title: Operator
+    status: draft
+    description: Checks that the service is ready.
+  - id: ALL-UC-001
+    type: use_case
+    title: Check readiness
+    status: draft
+    description: An operator requests service readiness.
+    relationships:
+      - {type: involves, target: ALL-ACT-001}
+  - id: ALL-REQ-001
+    type: requirement
+    title: Report readiness
+    status: draft
+    description: The project shall report service readiness.
+    relationships:
+      - {type: addresses, target: ALL-UC-001}
+      - {type: allocated_to, target: ALL-CMP-001}
+      - {type: allocated_to, target: ALL-IFC-001}
+      - {type: mitigates, target: ALL-RSK-001}
+  - id: ALL-REQ-002
+    type: requirement
+    title: Report readiness over HTTP
+    status: draft
+    description: The service shall report readiness over HTTP.
+    relationships:
+      - {type: derives_from, target: ALL-REQ-001}
+  - id: ALL-CMP-001
+    type: component
+    title: Service
+    status: draft
+    description: Produces a readiness response.
+  - id: ALL-IFC-001
+    type: interface
+    title: Readiness interface
+    status: draft
+    description: Provides a readiness response over HTTP.
+    relationships:
+      - {type: connects, target: ALL-CMP-001}
+  - id: ALL-TST-001
+    type: test_case
+    title: Observe a readiness response
+    status: draft
+    description: Check readiness with a running service.
+    method: manual
+    level: acceptance
+    steps: [Request readiness.]
+    expected: [The readiness response is successful.]
+    relationships:
+      - {type: verifies, target: ALL-REQ-001}
+  - id: ALL-EXE-001
+    type: test_execution
+    title: Illustrative readiness run
+    status: draft
+    description: Contains synthetic evidence metadata for structural validation.
+    outcome: pass
+    executed_at: "2026-01-01T10:00:00Z"
+    configuration:
+      software:
+        - key: all-types
+          commit: "0123456789abcdef0123456789abcdef01234567"
+    test_definition_commit: "0123456789abcdef0123456789abcdef01234567"
+    evidence: https://example.invalid/synthetic-readiness-evidence
+    relationships:
+      - {type: executes, target: ALL-TST-001}
+  - id: ALL-RSK-001
+    type: risk
+    title: Readiness is ambiguous
+    status: obsolete
+    description: Retired after the readiness workflow changed. Kept for historical traceability.
+    severity: low
+  - id: ALL-ADR-001
+    type: decision
+    title: Use an HTTP readiness response
+    status: draft
+    description: Records proposed readiness behavior and allocation.
+    disposition: proposed
+    relationships:
+      - {type: documents, target: ALL-REQ-002}
+      - {type: documents, target: ALL-CMP-001}
+      - {type: documents, target: ALL-IFC-001}
+  - id: ALL-REL-001
+    type: release
+    title: Illustrative pinned release
+    status: draft
+    description: Contains a synthetic source pin for structural validation.
+    kind: released
+    product_version: "1.0.0"
+    sources:
+      - key: all-types
+        revision_policy: pinned
+        commit: "0123456789abcdef0123456789abcdef01234567"

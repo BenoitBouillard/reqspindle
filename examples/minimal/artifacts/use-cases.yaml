@@ -1,0 +1,7 @@
+schema_version: "0.1"
+artifacts:
+  - id: DEMO-UC-001
+    type: use_case
+    title: Check the service
+    status: draft
+    description: An operator checks that the service can answer requests.

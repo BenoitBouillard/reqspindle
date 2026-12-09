@@ -1,0 +1,51 @@
+schema_version: "0.1"
+artifacts:
+  - id: APFW-CMP-001
+    type: component
+    title: Load cell firmware
+    status: draft
+    description: Converts sensor readings to mass measurements.
+  - id: APFW-REQ-001
+    type: requirement
+    title: Publish the mass in grams
+    status: draft
+    description: The firmware shall publish each valid calibrated mass measurement in grams.
+    relationships:
+      - type: derives_from
+        target: APS-REQ-001
+      - type: allocated_to
+        target: APFW-CMP-001
+  - id: APFW-TST-001
+    type: test_case
+    title: Observe the published measurement on the bench
+    status: draft
+    description: Inspect the firmware measurement with a calibrated mass applied.
+    method: manual
+    level: production
+    steps:
+      - Apply a calibrated 100 g reference mass to the device.
+      - Observe the first stable measurement on the bench interface.
+    expected:
+      - The published measurement uses grams and lies between 99 g and 101 g inclusive.
+    relationships:
+      - type: verifies
+        target: APFW-REQ-001
+  - id: APFW-EXE-001
+    type: test_execution
+    title: Illustrative bench execution
+    status: draft
+    description: Synthetic example showing where an observed bench outcome would be recorded.
+    outcome: pass
+    executed_at: "2026-01-01T10:00:00Z"
+    test_definition_commit: "0123456789abcdef0123456789abcdef01234567"
+    configuration:
+      software:
+        - key: firmware
+          commit: "0123456789abcdef0123456789abcdef01234567"
+      hardware:
+        identity: Example bench and load cell
+        revision: "A"
+    evidence: https://example.invalid/synthetic-bench-record
+    relationships:
+      - type: executes
+        target: APFW-TST-001

@@ -1,0 +1,17 @@
+schema_version: "0.1"
+artifacts:
+  - id: APSV-CMP-001
+    type: component
+    title: Measurement API
+    status: draft
+    description: Exposes the latest validated measurement to clients.
+  - id: APSV-REQ-001
+    type: requirement
+    title: Serve the valid mass
+    status: draft
+    description: The server shall include the latest valid mass in grams in the measurement API response.
+    relationships:
+      - type: derives_from
+        target: APS-REQ-001
+      - type: allocated_to
+        target: APSV-CMP-001

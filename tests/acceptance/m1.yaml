@@ -1,0 +1,415 @@
+schema_version: '0.1'
+artifacts:
+  - id: RSP-TST-001
+    type: test_case
+    title: Install and invoke from a clean environment
+    status: draft
+    description: Exercise the wheel and packaged schemas from outside the source tree.
+    method: automated
+    level: acceptance
+    milestone: M1
+    steps:
+      - Build one wheel and install it into fresh environments with Python 3.11 and a current supported Python
+        across Windows, macOS and Linux.
+      - From outside the package checkout, validate a committed copy of the minimal fixture with an explicit
+        project path and JSON format.
+      - From within the fixture root invoke validate without options.
+    expected:
+      - The installed command validates the fixture and emits DEMO-UC-001 and DEMO-REQ-001 in JSON with exit
+        0.
+      - With no options the command exits 0 and prints a human-readable success report using the current
+        directory.
+    relationships:
+      - type: verifies
+        target: RSP-REQ-001
+      - type: verifies
+        target: RSP-REQ-002
+  - id: RSP-TST-002
+    type: test_case
+    title: Discover only configured files
+    status: draft
+    description: Check portable include matching and one read per logical path.
+    method: automated
+    level: integration
+    milestone: M1
+    steps:
+      - Add an overlapping include, an unmatched include, a file with mismatched case, an ignored untracked
+        artifact and malformed YAML outside the includes.
+      - Run from another directory with the explicit fixture path and inspect JSON.
+      - Remove all eligible matches and repeat.
+    expected:
+      - The first run lists just the intended records once and records forward-slash relative paths with
+        exact on-disk spellings.
+      - An individual unmatched pattern is allowed and the no-match run exits 1 with NO_ARTIFACTS.
+    relationships:
+      - type: verifies
+        target: RSP-REQ-003
+      - type: verifies
+        target: RSP-REQ-011
+  - id: RSP-TST-003
+    type: test_case
+    title: Normalize YAML and Markdown inputs
+    status: draft
+    description: Compare equivalent normalized content across accepted file formats and line endings.
+    method: automated
+    level: unit
+    milestone: M1
+    steps:
+      - Normalize one Markdown requirement in both LF and CRLF form and load its equivalent YAML record with
+        an explicit body.
+      - Load a Markdown record without a body.
+    expected:
+      - The same record and LF body result from all three equivalent inputs, including the final LF.
+      - A bodyless Markdown artifact normalizes to an empty body string.
+    relationships:
+      - type: verifies
+        target: RSP-REQ-004
+  - id: RSP-TST-004
+    type: test_case
+    title: Reject invalid records and unsupported versions
+    status: draft
+    description: Exercise structural, type and version validation independently.
+    method: automated
+    level: unit
+    milestone: M1
+    steps:
+      - Test separate fixtures with a missing title, an unknown string artifact type and an unsupported artifact
+        schema version.
+      - Mutate an execution timestamp and an evidence URI to syntactically invalid values in separate cases.
+      - Use an unsupported version envelope containing otherwise invalid metadata.
+    expected:
+      - The first three fixtures yield ARTIFACT_SCHEMA_INVALID, ARTIFACT_TYPE_UNKNOWN and ARTIFACT_VERSION_UNSUPPORTED
+        respectively.
+      - Both format mutations fail structural validation, demonstrating that date-time and URI checking is
+        active.
+      - The unsupported envelope emits the version diagnostic without validating its records.
+    relationships:
+      - type: verifies
+        target: RSP-REQ-005
+  - id: RSP-TST-005
+    type: test_case
+    title: Report duplicate IDs with all locations
+    status: draft
+    description: Check declaration grouping independently of discovery and edge validation.
+    method: automated
+    level: integration
+    milestone: M1
+    steps:
+      - Copy the Markdown requirement to another selected path and add a third declaration of its ID with
+        invalid metadata.
+      - Repeat with two declarations in a single bundle.
+    expected:
+      - Exactly one DUPLICATE_ID appears per canonical identifier, with the primary location first in logical
+        path and bundle order and all others as related locations.
+      - Declarations sharing one path still yield a repeated logical location. A duplicate group never yields
+        a resolved graph.
+    relationships:
+      - type: verifies
+        target: RSP-REQ-006
+      - type: verifies
+        target: RSP-REQ-008
+  - id: RSP-TST-006
+    type: test_case
+    title: Apply relationship precedence and cardinality
+    status: draft
+    description: Exercise semantic failures including combined failures.
+    method: automated
+    level: unit
+    milestone: M1
+    steps:
+      - Test a well-spelled unknown edge with a missing target, a known edge with a disallowed source and
+        missing target, and a known edge with a disallowed target type.
+      - Test missing, ambiguous and structurally invalid target declarations, a derivation self-link and
+        a repeated pair.
+      - Test a case without verifies edges and an execution with two distinct executes targets.
+    expected:
+      - The combined failures use RELATION_TYPE_UNKNOWN and RELATION_ENDPOINT_INVALID before resolving targets.
+        A disallowed target also yields RELATION_ENDPOINT_INVALID.
+      - The lookup cases produce RELATION_TARGET_MISSING, RELATION_TARGET_AMBIGUOUS and RELATION_TARGET_INVALID;
+        the self-link and repeated pair produce RELATION_SELF_LINK and RELATION_DUPLICATE.
+      - Each offending test or execution has one RELATION_CARDINALITY_INVALID diagnostic.
+    relationships:
+      - type: verifies
+        target: RSP-REQ-007
+  - id: RSP-TST-007
+    type: test_case
+    title: Compute incoming references to authored edges
+    status: draft
+    description: Verify incoming and outgoing navigation with fan-in and an isolated artifact.
+    method: automated
+    level: integration
+    milestone: M1
+    steps:
+      - In a committed fixture add a second requirement addressing the same use case and an unrelated actor.
+      - Validate and dereference every incoming entry by its owner ID and edge index.
+    expected:
+      - Every incoming reference resolves to the canonical authored pair and the addressed use case lists
+        both incoming references in source and index order.
+      - The isolated actor has an empty list. No source edge occurs as redundant reverse metadata.
+    relationships:
+      - type: verifies
+        target: RSP-REQ-010
+  - id: RSP-TST-008
+    type: test_case
+    title: Identify clean and dirty checkout states
+    status: draft
+    description: Verify provenance with staged, unstaged, ignored and untracked inputs.
+    method: automated
+    level: integration
+    milestone: M1
+    steps:
+      - Validate a clean committed fixture and then each of a selected unstaged edit, a staged edit, an ignored
+        untracked file and an unignored untracked file outside selection in independent copies.
+      - Check the clean fixture again on detached HEAD at the same commit.
+    expected:
+      - The reports identify the same source key, exact HEAD and normalized artifact paths.
+      - Clean and detached runs are clean. Staged, unstaged and unignored untracked cases are dirty. The
+        ignored untracked file alone leaves the checkout clean.
+    relationships:
+      - type: verifies
+        target: RSP-REQ-011
+  - id: RSP-TST-009
+    type: test_case
+    title: Honor process exit codes and strict JSON output
+    status: draft
+    description: Compare all process outcome shapes with the normative report examples.
+    method: automated
+    level: acceptance
+    milestone: M1
+    steps:
+      - Run the installed command in JSON mode against the committed minimal fixture, the fixture with the
+        duplicate copy and a valid configuration in an unborn repository.
+      - Compare the complete reports with the normative examples after substituting actual tool version and
+        Git revision.
+      - Invoke with an invalid format or missing project value. Exercise the warning-only exit mapping in
+        a focused formatter or exit-status check.
+    expected:
+      - The three validation invocations exit 0, 1 and 2, emit exactly one schema-conforming JSON document
+        on stdout and leave stderr empty.
+      - The success report contains a graph. Both failures contain a null graph; the operational example
+        has empty sources and zero input counters.
+      - Usage errors exit 2 with stderr usage and empty stdout; warning-only reports map to exit 0.
+    relationships:
+      - type: verifies
+        target: RSP-REQ-001
+      - type: verifies
+        target: RSP-REQ-008
+      - type: verifies
+        target: RSP-REQ-009
+      - type: verifies
+        target: RSP-REQ-010
+  - id: RSP-TST-010
+    type: test_case
+    title: Emit deterministic success and failure reports
+    status: draft
+    description: Compare bytes across checkout paths and discovery orders.
+    method: automated
+    level: acceptance
+    milestone: M1
+    steps:
+      - Prepare two checkouts at the same commit in different absolute directories and collect successful
+        output twice per checkout.
+      - Apply the same several invalid-input mutations in the two checkouts, creating files in opposite orders.
+      - Compare stdout bytes within each outcome, including logical paths, Unicode, diagnostic order and
+        final LF.
+    expected:
+      - Equivalent success reports match and equivalent invalid reports match byte for byte.
+      - Reports conform to compact sorted-key UTF-8 serialization and generated metadata omits host paths
+        and run timestamps.
+    relationships:
+      - type: verifies
+        target: RSP-REQ-008
+      - type: verifies
+        target: RSP-REQ-012
+  - id: RSP-TST-011
+    type: test_case
+    title: Reject unsafe paths before reading content
+    status: draft
+    description: Exercise confinement for config, discovery and filesystem redirects.
+    method: automated
+    level: integration
+    milestone: M1
+    steps:
+      - Try config source redirection, absolute and parent-traversing includes and Windows drive, device
+        and alternate separator forms.
+      - Select a file symlink, a redirected directory, a nested Git root and a non-regular file in independent
+        fixtures where each primitive is supported.
+      - Point a fixed project configuration symlink outside its root in a separate fixture.
+    expected:
+      - Invalid source and include forms exit 1 with CONFIG_INVALID. Unsafe selected paths and a redirected
+        config exit 1 with PATH_UNSAFE.
+      - Forbidden targets are never read and the report contains no external content or host paths.
+      - Exercise junctions on Windows and special files on compatible Unix runners; record platform omissions
+        explicitly.
+    relationships:
+      - type: verifies
+        target: RSP-REQ-003
+      - type: verifies
+        target: RSP-REQ-009
+      - type: verifies
+        target: RSP-REQ-041
+  - id: RSP-TST-012
+    type: test_case
+    title: Reject invalid encoding, YAML and Markdown
+    status: draft
+    description: Exercise syntax and strict-profile rules without spawning the CLI repeatedly.
+    method: automated
+    level: unit
+    milestone: M1
+    steps:
+      - Test invalid UTF-8, BOM, duplicate or non-string mapping keys, implicit empty scalar, explicit tag,
+        multiple documents, anchor, alias, merge key and non-finite scalar.
+      - Test a missing or malformed Markdown delimiter, more than one front-matter artifact, and a declared
+        front-matter body.
+      - Check that unquoted on and date-like values stay strings while true, null and JSON numbers use their
+        corresponding JSON types.
+    expected:
+      - Bad encoding yields INPUT_ENCODING_INVALID. YAML profile violations yield YAML_INVALID and malformed
+        Markdown envelopes yield MARKDOWN_INVALID.
+      - A syntactically invalid YAML payload inside a valid Markdown frame yields YAML_INVALID.
+      - Accepted scalars resolve according to the documented profile without loader-dependent coercion.
+    relationships:
+      - type: verifies
+        target: RSP-REQ-004
+      - type: verifies
+        target: RSP-REQ-005
+  - id: RSP-TST-013
+    type: test_case
+    title: Collect the full M1 vocabulary without later interpretation
+    status: draft
+    description: Exercise all ten artifact types and every allowed endpoint pair in one installed-command
+      run.
+    method: automated
+    level: acceptance
+    milestone: M1
+    steps:
+      - Commit the all-types fixture in a temporary Git repository and validate it with the installed command.
+      - Add a reverse derives_from edge between its two requirements, creating a two-node decomposition cycle,
+        and repeat.
+    expected:
+      - Both runs exit 0. The first graph has eleven artifacts, ten types and twelve valid authored edges
+        with incoming references. The complete obsolete risk and its incoming link are retained.
+      - The second graph keeps both derivation edges. The synthetic release pin and evidence are not fetched
+        or interpreted and the report has no verification, coverage or portal results.
+    relationships:
+      - type: verifies
+        target: RSP-REQ-005
+      - type: verifies
+        target: RSP-REQ-007
+      - type: verifies
+        target: RSP-REQ-010
+      - type: verifies
+        target: RSP-REQ-043
+  - id: RSP-TST-014
+    type: test_case
+    title: Require canonical IDs and admitted namespaces
+    status: draft
+    description: Check exact input spelling and namespace membership.
+    method: automated
+    level: unit
+    milestone: M1
+    steps:
+      - Check IDs ending in 001, 999 and 1000, and separate cases with 01, 000, 0001, a trailing newline,
+        trailing space, lowercase spelling or a mismatched type code.
+      - Provide a canonical ID in an undeclared namespace and try a noncanonical edge target.
+    expected:
+      - Canonical positive suffixes pass and invalid IDs receive ARTIFACT_ID_INVALID without normalization.
+      - The undeclared namespace receives NAMESPACE_NOT_ALLOWED and a malformed relationship target is an
+        ARTIFACT_SCHEMA_INVALID shape error.
+    relationships:
+      - type: verifies
+        target: RSP-REQ-006
+  - id: RSP-TST-015
+    type: test_case
+    title: Bound inputs and emitted diagnostics
+    status: draft
+    description: Verify exact limits and deterministic overflow handling.
+    method: automated
+    level: integration
+    milestone: M1
+    steps:
+      - Check inputs at and one past the byte, file-count, cumulative and nesting limits. Confirm that file
+        count excludes the root configuration and cumulative bytes include it.
+      - Generate 1,000 then more than 1,000 distinguishable errors and repeat with different discovery order.
+      - Attempt to override a limit from project configuration.
+    expected:
+      - Each overflow reports the corresponding INPUT limit with exit 1. A value at the exact boundary
+        does not trigger a limit diagnostic.
+      - At 1,000 errors no marker appears. Above the limit the report keeps the first 999 canonically ordered
+        diagnostics followed by DIAGNOSTIC_LIMIT and the summary reflects the emitted output.
+      - Repository configuration cannot change the limits and an unknown override field is invalid.
+    relationships:
+      - type: verifies
+        target: RSP-REQ-009
+      - type: verifies
+        target: RSP-REQ-042
+  - id: RSP-TST-016
+    type: test_case
+    title: Classify invalid project configuration
+    status: draft
+    description: Check missing, malformed, unsupported and unreadable configuration cases.
+    method: automated
+    level: acceptance
+    milestone: M1
+    steps:
+      - Using an accessible project, test a missing config, malformed YAML, an unsupported config version,
+        valid-shaped multiple sources and an unreadable existing config using a supported permission fixture.
+      - Use a config with an unsupported or malformed field and check the report location.
+    expected:
+      - The first four exit 1 with CONFIG_MISSING, YAML_INVALID, CONFIG_VERSION_UNSUPPORTED and SOURCE_COUNT_UNSUPPORTED
+        respectively.
+      - An unreadable existing config exits 2 with INPUT_UNREADABLE. Structural config errors use CONFIG_INVALID
+        and the logical reqspindle.yaml path without host paths.
+    relationships:
+      - type: verifies
+        target: RSP-REQ-003
+      - type: verifies
+        target: RSP-REQ-008
+      - type: verifies
+        target: RSP-REQ-009
+  - id: RSP-TST-017
+    type: test_case
+    title: Classify unavailable Git and unsupported checkout state
+    status: draft
+    description: Exercise operational provenance failures before artifact parsing.
+    method: automated
+    level: acceptance
+    milestone: M1
+    steps:
+      - Validate valid configurations with Git unavailable, at a root that is not a supported Git worktree,
+        and in an unborn worktree.
+      - Where supported, make a selected file unreadable in an otherwise valid committed project.
+    expected:
+      - The first three exit 2 with GIT_UNAVAILABLE, GIT_ROOT_INVALID and GIT_HEAD_UNRESOLVED. Provenance
+        is absent and graph is null.
+      - The unreadable artifact exits 2 with INPUT_UNREADABLE. Complete provenance survives if Git inspection
+        finished. No raw Git or I/O error is printed.
+    relationships:
+      - type: verifies
+        target: RSP-REQ-009
+      - type: verifies
+        target: RSP-REQ-011
+      - type: verifies
+        target: RSP-REQ-043
+  - id: RSP-TST-018
+    type: test_case
+    title: Keep validation offline, inert and read-only
+    status: draft
+    description: Observe validation side effects across success or a fail-closed Git inspection.
+    method: automated
+    level: integration
+    milestone: M1
+    steps:
+      - Validate with a monitored network boundary and a read-only project tree. Include executable-looking
+        strings, an evidence URI and Git settings referencing inert sentinel helpers.
+      - Check for process execution and repository changes, and compare diagnostics with the public contract.
+    expected:
+      - No repository Python, hooks, helpers, filters or other repository-specified code executes. No network
+        request or project write occurs.
+      - If safe inspection is unavailable the command fails closed with GIT_INSPECTION_FAILED and publishes
+        no graph.
+    relationships:
+      - type: verifies
+        target: RSP-REQ-041
+      - type: verifies
+        target: RSP-REQ-043

@@ -1,0 +1,394 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reqspindle.invalid/schema/report-0.1.schema.json",
+  "title": "ReqSpindle validation report 0.1",
+  "type": "object",
+  "properties": {
+    "report_version": {
+      "const": "0.1"
+    },
+    "tool_version": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "status": {
+      "enum": [
+        "success",
+        "invalid",
+        "failure"
+      ]
+    },
+    "project": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source"
+      },
+      "maxItems": 1
+    },
+    "summary": {
+      "type": "object",
+      "properties": {
+        "files": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "artifacts": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "errors": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "warnings": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "files",
+        "artifacts",
+        "errors",
+        "warnings"
+      ],
+      "additionalProperties": false
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/diagnostic"
+      },
+      "maxItems": 1000
+    },
+    "graph": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/graph"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "report_version",
+    "tool_version",
+    "status",
+    "project",
+    "sources",
+    "summary",
+    "diagnostics",
+    "graph"
+  ],
+  "additionalProperties": false,
+  "if": {
+    "properties": {
+      "status": {
+        "const": "success"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "project": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "sources": {
+        "minItems": 1
+      },
+      "summary": {
+        "properties": {
+          "errors": {
+            "const": 0
+          },
+          "artifacts": {
+            "minimum": 1
+          },
+          "files": {
+            "minimum": 1
+          }
+        }
+      },
+      "diagnostics": {
+        "items": {
+          "properties": {
+            "severity": {
+              "const": "warning"
+            }
+          }
+        }
+      },
+      "graph": {
+        "type": "object"
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "graph": {
+        "type": "null"
+      },
+      "summary": {
+        "properties": {
+          "errors": {
+            "minimum": 1
+          }
+        }
+      },
+      "diagnostics": {
+        "contains": {
+          "properties": {
+            "severity": {
+              "const": "error"
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "$ref": "https://reqspindle.invalid/schema/artifacts-0.1.schema.json#/$defs/sourceKey"
+        },
+        "commit": {
+          "$ref": "https://reqspindle.invalid/schema/artifacts-0.1.schema.json#/$defs/gitCommit"
+        },
+        "workspace": {
+          "enum": [
+            "clean",
+            "dirty"
+          ]
+        }
+      },
+      "required": [
+        "key",
+        "commit",
+        "workspace"
+      ],
+      "additionalProperties": false
+    },
+    "path": {
+      "type": "string",
+      "pattern": "^(?!(?:\\.{1,2})(?:/|(?![\\s\\S])))(?!.*\\/\\.{1,2}(?:/|(?![\\s\\S])))[^/:\\\\\\x00-\\x1f]+(?:/[^/:\\\\\\x00-\\x1f]+)*(?![\\s\\S])"
+    },
+    "location": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "oneOf": [
+            {
+              "$ref": "https://reqspindle.invalid/schema/artifacts-0.1.schema.json#/$defs/sourceKey"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "path": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/path"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "source",
+        "path"
+      ],
+      "additionalProperties": false,
+      "not": {
+        "properties": {
+          "source": {
+            "type": "null"
+          },
+          "path": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    "diagnostic": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "enum": [
+            "CONFIG_MISSING",
+            "CONFIG_INVALID",
+            "CONFIG_VERSION_UNSUPPORTED",
+            "SOURCE_COUNT_UNSUPPORTED",
+            "PATH_UNSAFE",
+            "NO_ARTIFACTS",
+            "INPUT_ENCODING_INVALID",
+            "YAML_INVALID",
+            "MARKDOWN_INVALID",
+            "ARTIFACT_VERSION_UNSUPPORTED",
+            "ARTIFACT_SCHEMA_INVALID",
+            "ARTIFACT_TYPE_UNKNOWN",
+            "ARTIFACT_ID_INVALID",
+            "NAMESPACE_NOT_ALLOWED",
+            "DUPLICATE_ID",
+            "RELATION_TYPE_UNKNOWN",
+            "RELATION_ENDPOINT_INVALID",
+            "RELATION_TARGET_MISSING",
+            "RELATION_TARGET_AMBIGUOUS",
+            "RELATION_TARGET_INVALID",
+            "RELATION_SELF_LINK",
+            "RELATION_DUPLICATE",
+            "RELATION_CARDINALITY_INVALID",
+            "INPUT_FILE_LIMIT",
+            "INPUT_COUNT_LIMIT",
+            "INPUT_TOTAL_LIMIT",
+            "INPUT_DEPTH_LIMIT",
+            "DIAGNOSTIC_LIMIT",
+            "PROJECT_UNAVAILABLE",
+            "INPUT_UNREADABLE",
+            "GIT_UNAVAILABLE",
+            "GIT_ROOT_INVALID",
+            "GIT_HEAD_UNRESOLVED",
+            "GIT_INSPECTION_FAILED",
+            "INTERNAL_FAILURE"
+          ]
+        },
+        "severity": {
+          "enum": [
+            "error",
+            "warning"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "artifact_id": {
+          "oneOf": [
+            {
+              "$ref": "https://reqspindle.invalid/schema/artifacts-0.1.schema.json#/$defs/artifactId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "location": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/location"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "related_locations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/location"
+          }
+        }
+      },
+      "required": [
+        "code",
+        "severity",
+        "message",
+        "artifact_id",
+        "location",
+        "related_locations"
+      ],
+      "additionalProperties": false
+    },
+    "graph": {
+      "type": "object",
+      "properties": {
+        "artifacts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "location": {
+                "type": "object",
+                "properties": {
+                  "source": {
+                    "$ref": "https://reqspindle.invalid/schema/artifacts-0.1.schema.json#/$defs/sourceKey"
+                  },
+                  "path": {
+                    "$ref": "#/$defs/path"
+                  }
+                },
+                "required": [
+                  "source",
+                  "path"
+                ],
+                "additionalProperties": false
+              },
+              "record": {
+                "$ref": "https://reqspindle.invalid/schema/artifacts-0.1.schema.json#/$defs/artifact"
+              }
+            },
+            "required": [
+              "location",
+              "record"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "incoming": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "https://reqspindle.invalid/schema/artifacts-0.1.schema.json#/$defs/artifactId"
+          },
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "$ref": "https://reqspindle.invalid/schema/artifacts-0.1.schema.json#/$defs/artifactId"
+                },
+                "edge_index": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "source",
+                "edge_index"
+              ],
+              "additionalProperties": false
+            },
+            "uniqueItems": true
+          }
+        }
+      },
+      "required": [
+        "artifacts",
+        "incoming"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
