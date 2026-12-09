@@ -87,10 +87,11 @@ def evaluate_stages(run, root, resolve_configuration, inspect_source, discover_p
         run.configuration = resolve_configuration(root, run)
         if run.configuration is None:
             return
-        run.provenance = inspect_source(root, run)
-        if run.provenance is None:
+        inspection = inspect_source(root, run)
+        if inspection is None:
             return
-        discovery = discover_paths(root, run)
+        run.provenance, git = inspection
+        discovery = discover_paths(root, run, git)
         if discovery.status != "usable":
             return
         graph = collect_graph(root, discovery.paths, run)

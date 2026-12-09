@@ -61,6 +61,9 @@ class Collection:
         self.namespaces = set(namespaces)
         self.index = defaultdict(list)
 
+    def finding(self, code, loc, artifact_id, related=()):
+        self.report.add(code, loc, artifact_id, related)
+
     def add(self, records, loc):
         for record in records:
             identity = record.get("id") if isinstance(record, dict) else None
@@ -70,7 +73,7 @@ class Collection:
             if identity is not None:
                 self.index[identity].append(Declaration(record, loc, error is None))
             if error:
-                self.report.add(error, loc, identity)
+                self.finding(error, loc, identity)
             else:
                 self.report.artifacts += 1
 
@@ -100,7 +103,7 @@ class Collection:
             declarations = self.index[identity]
             decl = declarations[0]
             if len(declarations) > 1:
-                self.report.add("DUPLICATE_ID", decl.location, identity,
+                self.finding("DUPLICATE_ID", decl.location, identity,
                                 (other.location for other in declarations[1:]))
                 continue
             if not decl.valid:
@@ -109,16 +112,16 @@ class Collection:
             edges = Counter((edge["type"], edge["target"]) for edge in record.get("relationships", []))
             for index, (relation, target) in enumerate(sorted(edges)):
                 if edges[relation, target] > 1:
-                    self.report.add("RELATION_DUPLICATE", decl.location, identity)
+                    self.finding("RELATION_DUPLICATE", decl.location, identity)
                 error = self.edge_error(identity, record["type"], relation, target)
                 if error:
-                    self.report.add(error, decl.location, identity)
+                    self.finding(error, decl.location, identity)
                 else:
                     incoming[target].append({"source": identity, "edge_index": index})
             kind = record["type"]
             if ((kind == "test_case" and not any(rel == "verifies" for rel, _ in edges))
                 or (kind == "test_execution" and sum(rel == "executes" for rel, _ in edges) != 1)):
-                self.report.add("RELATION_CARDINALITY_INVALID", decl.location, identity)
+                self.finding("RELATION_CARDINALITY_INVALID", decl.location, identity)
             if "relationships" in record:
                 record = {**record, "relationships": [
                     {"type": relation, "target": target} for relation, target in sorted(edges)

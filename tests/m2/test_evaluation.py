@@ -27,9 +27,9 @@ def test_stage_commits(fault, integrity, files, codes):
         return ResolvedConfiguration("Example", {}, [], 0, [], [])
 
     def git(root, state):
-        return {"key": "test", "commit": "a" * 40, "workspace": "clean"}
+        return {"key": "test", "commit": "a" * 40, "workspace": "clean"}, object()
 
-    def discover(root, state):
+    def discover(root, state, git):
         if fault in ("discovery", "discovery_io"):
             state.add("PATH_UNSAFE")
             if fault == "discovery_io":
