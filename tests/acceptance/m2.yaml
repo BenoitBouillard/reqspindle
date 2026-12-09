@@ -103,9 +103,11 @@ artifacts:
     steps:
       - "Validate DAG with shared parents, simple cycle, disjoint cycles, overlapping cycles, external dependent, obsolete cycle and self-link; shuffle input order."
       - "Use inverted path/ID order, tied shortest witnesses, >1000 SCCs, large SCC and deep chain."
+      - "Check primary location of every exported SCC, including clipped arrays with zero member locations."
     expected:
       - "DAG accepted; one detected diagnostic per cyclic SCC; on fixtures within all budgets export every diagnostic with complete members, internal edges, locations and deterministic witness; self-link uses M1 code; graph null for invalid integrity."
       - "Primary least ID and location, canonical full member/edge/location arrays and shortest lexicographic closed witness; in large cases use exact report reduction/selection oracle, compare retained prefixes, null witness if omitted, exact detected/omitted group counts; no graph."
+      - "Primary location always contains non-null source key and logical path of least member ID; exact producer-side join, even when clipped."
     relationships:
       - {type: verifies, target: RSP-REQ-015}
       - {type: verifies, target: RSP-REQ-057}
@@ -174,10 +176,12 @@ artifacts:
       - "Exercise zero violations, warning/info only, all waived, mixed, blocking error, invalid integrity, invalid config and operational error."
       - "Exercise every report matrix row including failure after evaluation and mixed waived/error/info; compare graph to same valid unblocked run."
       - "Inject failures before integrity, after confirmed violation, after valid integrity, and during restitution after both zero-error and blocking runs; test NO_ARTIFACTS, PATH_UNSAFE, malformed artifact YAML, later limit/read after confirmed violation."
+      - "Combine confirmed structural invalidity and a later operational read failure; mutate resulting failure envelope to invalid while preserving operational diagnostic."
     expected:
       - "Status, exit, compliance and graph match M2 report table; no partial graph."
       - "Exact status, exit, integrity, completeness, nullability and counters per matrix; full graph identical for policy-only error; transport failure never interpreted as success."
       - "Pre-integrity rejections not_evaluated; malformed artifact invalid; later limit retains invalid; later read failure exit 2 retains invalid. Complete restitution recovery retains 15 rows, derived compliance, config and Git, graph null, one fixed INTERNAL_FAILURE, errors prior+1, detected prior+1, exported=1, omitted prior; failure exit 2. If transport already committed bytes or recovery fails, no second envelope; never success."
+      - "Actual run exits 2 with status failure and established invalid integrity; schema rejects invalid or success containing any operational code."
     relationships:
       - {type: verifies, target: RSP-REQ-055}
       - {type: verifies, target: RSP-REQ-056}
@@ -214,10 +218,12 @@ artifacts:
       - "Validate M1 inputs and M2 config; request all JSON commands; test unknown input versions and attempt legacy output option."
       - "Check offline meta-schema and refs, positive/negative output instances, unsupported version before other fields, historical M1 fixtures and successor envelopes."
       - "Probe full cycle with null witness, empty lists or non-requirement IDs; clipped cycle with empty lists and null witness; mutate complete failure recovery shape and catalogue capabilities."
+      - "Probe historical M1 and M2 using the existing ApiScale multi-source configuration. Mutate only location to null or null source/path in full and clipped SCC diagnostics. Mutate only status to invalid in a consistent incomplete failure envelope containing INTERNAL_FAILURE; exercise every operational code under success/invalid."
     expected:
       - "Inputs accepted as specified; JSON outputs validate against their declared versions; unsupported input versions and output options rejected."
       - "Schema rejects impossible success/incomplete/graph combinations; semantic checker rejects arithmetic and join violations; M1 historical tests unchanged."
       - "Schema rejects malformed full cycles, typed ID violations, impossible report states and illegal capabilities; clipped shape accepted. Semantic fixture oracle verifies actual SCC counts, paths, primary ID, witness closure/edges and exact selection."
+      - "M1 exits 1 with SOURCE_COUNT_UNSUPPORTED, project ApiScale reference example, sources empty; M2 validate exits 1 with same code, project/settings/waivers null and sources empty; policies exits 1 with project/settings/waivers null and no sources field. Schema rejects null or incomplete cycle primary location and operational codes under success/invalid; accepts otherwise valid full/clipped cycles and failure envelopes."
     relationships:
       - {type: verifies, target: RSP-REQ-058}
       - {type: verifies, target: RSP-REQ-059}

@@ -8457,6 +8457,33 @@
               ]
             }
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "code": {
+                "const": "DECOMPOSITION_CYCLE"
+              }
+            },
+            "required": [
+              "code"
+            ]
+          },
+          "then": {
+            "properties": {
+              "location": {
+                "type": "object",
+                "properties": {
+                  "source": {
+                    "type": "string"
+                  },
+                  "path": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
         }
       ]
     },
@@ -9037,6 +9064,47 @@
           },
           "waivers": {
             "type": "array"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "success",
+              "invalid"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "diagnostics": {
+            "items": {
+              "not": {
+                "properties": {
+                  "code": {
+                    "enum": [
+                      "PROJECT_UNAVAILABLE",
+                      "INPUT_UNREADABLE",
+                      "GIT_UNAVAILABLE",
+                      "GIT_ROOT_INVALID",
+                      "GIT_HEAD_UNRESOLVED",
+                      "GIT_INSPECTION_FAILED",
+                      "INTERNAL_FAILURE"
+                    ]
+                  }
+                },
+                "required": [
+                  "code"
+                ]
+              }
+            }
           }
         }
       }
