@@ -1,0 +1,73 @@
+"""WP2 contract checks for RSP-TST-020, RSP-TST-021 and RSP-TST-026."""
+
+import json
+
+import pytest
+
+from reqspindle.configuration import resolve_configuration
+from reqspindle.evaluation import Evaluation
+from reqspindle.filesystem import open_directory
+from reqspindle.rules import catalogue
+from reqspindle.schema import VERSIONED_SCHEMAS, validator
+
+
+def test_catalogue_agrees_with_normative_metadata():
+    data = {"rules_version": "0.1", "tool_version": "0.1.0", "status": "success",
+            "rules": catalogue(), "diagnostics": []}
+    schema = VERSIONED_SCHEMAS["rules", "0.1"]
+    validator(schema).validate(data)
+    expected = schema["properties"]["rules"]["oneOf"][0]["items"]["properties"]["code"]["enum"]
+    assert [row["code"] for row in data["rules"]] == sorted(expected)
+
+
+def resolve(path, document):
+    (path / "reqspindle.yaml").write_text(json.dumps(document), encoding="utf-8")
+    run = Evaluation()
+    with open_directory(path) as root:
+        run.configuration = resolve_configuration(root, run)
+    return run
+
+
+def config(revision):
+    return {"config_version": revision, "project": "Example",
+            "sources": [{"key": "test", "path": ".", "namespaces": ["SYS"], "include": ["absent/*.yaml"]}]}
+
+
+def test_resolution_without_git_or_artifacts(tmp_path):
+    old = resolve(tmp_path, config("0.1")).configuration
+    new = resolve(tmp_path, config("0.2")).configuration
+    assert old.settings == new.settings
+    assert old.waivers == new.waivers == []
+    document = config("0.2")
+    document["policies"] = {
+        "ACTOR_UNUSED": {"severity": "info", "by_status": {"approved": "off"}},
+        "APPROVED_REQUIREMENT_FROM_UNAPPROVED": {"by_status": {"draft": "error"}},
+    }
+    resolved = resolve(tmp_path, document).configuration
+    settings = {row["rule"]: row["settings"] for row in resolved.settings}
+    assert settings["ACTOR_UNUSED"][0] == {
+        "status": "draft", "origin": "global", "severity": "info", "bypass_context": True,
+    }
+    assert settings["ACTOR_UNUSED"][2] == {
+        "status": "approved", "origin": "status", "severity": "off", "bypass_context": False,
+    }
+    assert settings["APPROVED_REQUIREMENT_FROM_UNAPPROVED"] == [{
+        "status": "approved", "origin": "built_in", "severity": "warning", "bypass_context": False,
+    }]
+    validator(VERSIONED_SCHEMAS["policies", "0.1"]).validate({
+        "policies_version": "0.1", "tool_version": "0.1.0", "status": "success",
+        "project": resolved.project, "effective_policies": resolved.settings,
+        "waivers": resolved.waivers, "diagnostics": [],
+    })
+
+
+@pytest.mark.parametrize(("changes", "code"), [
+    ({"config_version": "9", "sources": None}, "CONFIG_VERSION_UNSUPPORTED"),
+    ({"policies": {"WAIVER_UNUSED": {"by_status": {"draft": "off"}}}}, "CONFIG_INVALID"),
+    ({"waivers": [{"rule": "ACTOR_UNUSED", "artifact": "SYS-REQ-001", "rationale": "x"}]}, "CONFIG_INVALID"),
+    ({"waivers": [{"rule": "ACTOR_UNUSED", "artifact": "SYS-ACT-001", "rationale": "x"}] * 2}, "CONFIG_INVALID"),
+])
+def test_config_rejection_is_atomic(tmp_path, changes, code):
+    run = resolve(tmp_path, {**config("0.2"), **changes})
+    assert run.configuration is None
+    assert [item["code"] for item in run.diagnostics] == [code]
