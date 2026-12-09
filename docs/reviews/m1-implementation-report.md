@@ -2,7 +2,7 @@
 
 ## Verdict
 
-**M1 incomplete.** The 15 approved requirements are implemented and the installed-wheel suite passed on Linux with Python 3.11–3.14. Both Windows jobs passed. The two macOS jobs were still queued at the verification checkpoint, so macOS results remain outstanding. Product acceptance remains a human decision.
+**M1 ready for human acceptance.** The 15 approved requirements are implemented. The installed-wheel suite and repository self-validation passed across the required Linux, Windows and macOS matrix. Product acceptance remains a human decision.
 
 ## Implementation
 
@@ -37,12 +37,12 @@ Evidence was collected against implementation commit `18bc60c83dcdc1c3d7427ea4d1
 
 All four runs skipped only the Windows junction procedure. They passed the Linux symlink, FIFO, non-root unreadable input, nested Git, executable canary and loopback evidence checks. Both successful and invalid JSON results were byte-identical across equivalent project roots. Clean self-validation was run from outside the source checkout. It validated 12 files and 97 artifacts without errors or warnings on all four interpreters. All four reports conformed to the report schema and had SHA-256 `1ac1de3c26f51bd64840d15935ba6988d0bef3b7a3d213d2701a074a8b352dbb`. The minimal and all-types examples passed via the installed command. ApiScale returned exit 1 with `SOURCE_COUNT_UNSUPPORTED`.
 
-Reproduce with a clean wheel installation, `python -m pytest -q -ra --junitxml=/tmp/reqspindle-tests.xml` and `reqspindle validate --project PATH --format json`. This report records the local outcomes, while CI retains its own reports. The [GitHub Actions matrix](https://github.com/BenoitBouillard/reqspindle/actions/runs/48282234362) built fresh wheels and ran the installed tests against the same implementation revision. Earlier runs exposed a nonportable invalid-root fixture; the revised case constructs a directory without initializing Git. The API supplied job and step results. JUnit and self-validation reports are preserved as workflow artifacts.
+Reproduce with a clean wheel installation, `python -m pytest -q -ra --junitxml=/tmp/reqspindle-tests.xml` and `reqspindle validate --project PATH --format json`. This report records the local outcomes, while CI retains its own reports. The [GitHub Actions matrix](https://github.com/BenoitBouillard/reqspindle/actions/runs/48282234362) built fresh wheels and ran the installed tests against the same implementation revision. Earlier runs exposed a nonportable invalid-root fixture; the revised case constructs a directory without initializing Git. The second attempt completed successfully after the requester manually reran the failed macOS work. Both macOS jobs passed their installed-wheel tests and self-validation. JUnit and self-validation reports are preserved as workflow artifacts.
 
 | Runner and Python | Installed suite | Self-validation | Job |
 | --- | --- | --- | --- |
-| macos-latest, 3.11 | No completed suite result | pending | queued |
-| macos-latest, 3.14 | No completed suite result | pending | queued |
+| macos-latest, 3.11 | 79 passed, 0 failed, 1 skipped | success | success |
+| macos-latest, 3.14 | 79 passed, 0 failed, 1 skipped | success | success |
 | ubuntu-latest, 3.11 | 79 passed, 0 failed, 1 skipped | success | success |
 | ubuntu-latest, 3.12 | 79 passed, 0 failed, 1 skipped | success | success |
 | ubuntu-latest, 3.13 | 79 passed, 0 failed, 1 skipped | success | success |
@@ -52,12 +52,12 @@ Reproduce with a clean wheel installation, `python -m pytest -q -ra --junitxml=/
 
 ## Requirement implementation matrix
 
-All IDs below use the `RSP-` prefix. A Linux pass refers to the tested revision and four environments above. Cross-platform verification is pending.
+All IDs below use the `RSP-` prefix. A Linux pass refers to the tested revision and four environments above. The CI matrix above records the corresponding cross-platform results.
 
 | Requirement | Implementation | Source modules | Catalogue cases | Verification and limitations |
 | --- | --- | --- | --- | --- |
 | REQ-001 | Implemented | cli, engine | TST-001, TST-009 | Linux pass. |
-| REQ-002 | Implemented | pyproject.toml, setup.py, CLI | TST-001 | Wheel and installation passed on Linux; Windows CI passed; macOS pending. |
+| REQ-002 | Implemented | pyproject.toml, setup.py, CLI | TST-001 | Wheel builds and clean installations passed across the hosted matrix. |
 | REQ-003 | Implemented | engine, filesystem, git_source | TST-002, TST-011, TST-016 | Linux pass. |
 | REQ-004 | Implemented | parsing | TST-003, TST-012 | Linux pass. |
 | REQ-005 | Implemented | schema, graph, parsing | TST-004, TST-012, TST-013 | Linux pass. |
@@ -70,7 +70,7 @@ All IDs below use the `RSP-` prefix. A Linux pass refers to the tested revision 
 | REQ-012 | Implemented | report, graph, engine | TST-010 | Linux pass. |
 | REQ-041 | Implemented | filesystem, git_source | TST-011, TST-018 | Linux confinement checks passed; Both Windows jobs passed their applicable confinement checks. |
 | REQ-042 | Implemented | filesystem, parsing, report | TST-015 | Limit logic passed in scaled integration fixtures and exact-boundary guarded I/O probes. |
-| REQ-043 | Implemented | git_source, engine, filesystem | TST-013, TST-017, TST-018 | Linux canaries passed; Windows CI passed; macOS pending. |
+| REQ-043 | Implemented | git_source, engine, filesystem | TST-013, TST-017, TST-018 | Local Linux canaries and the full hosted matrix passed. |
 
 ## Acceptance execution matrix
 
@@ -78,7 +78,7 @@ Each row refers to revision `18bc60c83dcdc1c3d7427ea4d1824112cf8f59e9` and the L
 
 | Case | Requirements | Execution method | Actual result | Evidence and omissions |
 | --- | --- | --- | --- | --- |
-| TST-001 | REQ-001, REQ-002 | Wheel build and installed process | Passed on Linux and Windows; macOS queued | Installed normative reports, default CLI and wheel build above. |
+| TST-001 | REQ-001, REQ-002 | Wheel build and installed process | Passed in the full hosted matrix | Installed normative reports, default CLI and wheel build above. |
 | TST-002 | REQ-003, REQ-011 | Isolated filesystem fixture | Passed on Linux | Discovery eligibility and unique paths. |
 | TST-003 | REQ-004 | Focused parser check | Passed on Linux | Markdown/YAML equivalence, empty body and CRLF. |
 | TST-004 | REQ-005 | Focused schema and version checks | Passed on Linux | Structural precedence, version dispatch and RFC formats. |
@@ -88,7 +88,7 @@ Each row refers to revision `18bc60c83dcdc1c3d7427ea4d1824112cf8f59e9` and the L
 | TST-008 | REQ-011 | Isolated Git state fixtures | Passed on Linux | Clean detached HEAD, ignored, untracked, staged and unstaged states. |
 | TST-009 | REQ-001, REQ-008, REQ-009, REQ-010 | Installed process and warning-only check | Passed on Linux | Three normative reports, strict JSON, usage errors and warning-only exit mapping. |
 | TST-010 | REQ-008, REQ-012 | Installed process in equivalent checkouts | Passed on Linux | Byte-identical successful and unsuccessful reports. |
-| TST-011 | REQ-003, REQ-009, REQ-041 | Filesystem confinement and redirect checks | Passed on Linux and Windows; macOS queued | Symlinks, unsafe path syntax, nested Git and FIFO cases passed. Windows CI passed. The Windows junction case is inapplicable on Linux. |
+| TST-011 | REQ-003, REQ-009, REQ-041 | Filesystem confinement and redirect checks | Passed in the full hosted matrix | Symlinks, unsafe path syntax, nested Git and FIFO cases passed. Windows CI passed. The Windows junction case is inapplicable on Linux. |
 | TST-012 | REQ-004, REQ-005 | Focused parser checks | Passed on Linux | Encoding, tags, scalar rules, malformed front matter and bounded nesting. |
 | TST-013 | REQ-005, REQ-007, REQ-010, REQ-043 | Installed all-types validation | Passed on Linux | All ten types and endpoint combinations; cycle left uninterpreted. |
 | TST-014 | REQ-006 | Focused identifier tests | Passed on Linux | Canonical numeric suffixes, exact case and namespace admission. |
@@ -101,7 +101,7 @@ Each row refers to revision `18bc60c83dcdc1c3d7427ea4d1824112cf8f59e9` and the L
 
 ## Remaining verification
 
-Observe both required macOS jobs before accepting M1. Linux skips the Windows-only junction test. Windows skips the POSIX FIFO and two POSIX mode-bit fixtures. The exact file-count and cumulative thresholds passed focused guarded I/O checks. End-to-end limit tests use scaled fixtures. No changes to the approved requirement text or new architecture approvals are proposed. M2 work, release tagging and package publication are outside this checkpoint.
+All eight hosted jobs completed with zero failures. Linux and macOS skip the Windows-only junction test. Windows skips the POSIX FIFO and two POSIX mode-bit fixtures. The exact file-count and cumulative thresholds passed focused guarded I/O checks. End-to-end limit tests use scaled fixtures. No changes to the approved requirement text or new architecture approvals are proposed. M2 work, release tagging and package publication are outside this checkpoint.
 
 ## Git checkpoint
 
