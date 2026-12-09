@@ -76,6 +76,18 @@ def main():
     invoke("validate", "validate-cycle", 1, "dirty")
     artifacts.write_bytes(b"bad: [")
     invoke("validate", "validate-invalid", 1, "dirty")
+    records[:] = [
+        {"id": f"SYS-REQ-{number:03}", "type": "requirement", "title": "Café",
+         "status": "approved", "description": "Ligne",
+         "relationships": [{"type": "derives_from", "target": f"SYS-REQ-{number % 700 + 1:03}"}]}
+        for number in range(1, 701)
+    ]
+    write_records()
+    invoke("validate", "validate-clipped", 1, "dirty")
+    clipped = json.loads((output / "validate-clipped.json").read_bytes())["diagnostics"][0]
+    assert clipped["details"]["member_count"] == 700 and not clipped["details_complete"]
+    (fixture / ".git" / "HEAD").write_bytes(b"ref: refs/heads/not-created\n")
+    invoke("validate", "validate-failure", 2)
     hashes = {path.name: hashlib.sha256(path.read_bytes()).hexdigest()
               for path in sorted(output.glob("*.json"))}
     metadata = {"revision": os.environ.get("GITHUB_SHA"), "fixture_commit": commit,

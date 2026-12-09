@@ -4,7 +4,7 @@ ReqSpindle is a lightweight, Git-native requirements engineering, documentation 
 
 M1 implements offline validation of a single local Git project, including YAML and Markdown artifacts, typed relationships and deterministic JSON reports. The approved input and report formats are both version 0.1. The project owner accepted M1, released as `v0.1.0`. Later milestones cover multiple repositories, test evidence interpretation and portal generation. [Approval record](docs/reviews/m1-baseline-approval.md) · [Roadmap](docs/planning/roadmap.md)
 
-This baseline combines the M1 executable with the approved M2 specification for engineering consistency and configurable policies. M2 implementation acceptance is pending. [M1 acceptance](docs/reviews/m1-acceptance.md) · [M2 approval](docs/reviews/m2-baseline-approval.md)
+M2 adds decomposition-cycle checks, configurable completeness and lifecycle policies, and exact waivers. The M2 executable accepts artifacts 0.1 and configurations 0.1 and 0.2. It emits validation report 0.2 and discovery reports 0.1. Independent review and explicit owner acceptance are separate from implementation. [M1 acceptance](docs/reviews/m1-acceptance.md) · [M2 specification approval](docs/reviews/m2-baseline-approval.md)
 
 ## Install and validate
 
@@ -15,9 +15,11 @@ python -m pip install .
 reqspindle validate
 reqspindle validate --project .
 reqspindle validate --project . --format json
+reqspindle rules --format json
+reqspindle policies --project . --format json
 ```
 
-The project directory must be the top level of an ordinary Git worktree with a resolvable HEAD and a root `reqspindle.yaml`. The current directory and text output are the defaults. Exit 0 means success, 1 means invalid project data, and 2 means invocation or operational failure. The project root and its artifacts are read-only to the validator. File links, nested repositories and external Git metadata are outside the authorized source layout. Git is inspected in a disposable, local projection with sanitized settings. Use a temporary location outside the project with enough room for the Git metadata and tracked content. [Local input contract](docs/architecture/m1-local-input.md) · [Report contract](docs/architecture/m1-report.md)
+The project directory must be the top level of an ordinary Git worktree with a resolvable HEAD and a root `reqspindle.yaml`. The current directory and text output are the defaults. Exit 0 means success, 1 means invalid project data or an unwaived policy error, and 2 means invocation or operational failure. Rules discovery works outside a project. Policy inspection reads the root configuration without using Git or opening artifacts. The project root and its artifacts are read-only to the validator. File links, nested repositories and external Git metadata are outside the authorized source layout. Git is inspected in a disposable, local projection with sanitized settings. Use a temporary location outside the project with enough room for the Git metadata and tracked content. [Local input contract](docs/architecture/m1-local-input.md) · [M2 report contract](docs/architecture/m2-report.md)
 
 ## Develop and verify
 
@@ -26,14 +28,12 @@ To work against the same packaged schemas as users, build and install the wheel 
 ```bash
 python -m pip install build pytest
 python -m build --wheel
-python -m pip install --force-reinstall dist/reqspindle-0.1.0-py3-none-any.whl
-python -m pytest -q tests/unit
-python -m pytest -q tests/integration
-python -m pytest -q tests/acceptance
+python -m pip install --force-reinstall dist/reqspindle-0.2.0-py3-none-any.whl
+python -m pytest -q
 reqspindle validate --project . --format json
 ```
 
-For a clean-install check, install the wheel in a separate fresh virtual environment and invoke its `reqspindle` entry point from outside the source checkout. The tests commit isolated copies of the example layouts before validating them. Direct self-validation uses the ordinary configured worktree. Keep redirected reports outside it so they do not affect its Git state. The [implementation report](docs/reviews/m1-implementation-report.md) records observed platform results and remaining verification.
+For a clean-install check, install the wheel in a separate fresh virtual environment and invoke its `reqspindle` entry point from outside the source checkout. The tests commit isolated copies of the example layouts before validating them. Direct self-validation uses the ordinary configured worktree. Keep redirected reports outside it so they do not affect its Git state. The M2 suite reuses applicable M1 assertions through the current output contract. Run the historical suite with its installed wheel and checkout at `v0.1.0`. The [M2 verification records](docs/verification/m2/) identify the exact tested revisions.
 
 ## Review the baseline
 

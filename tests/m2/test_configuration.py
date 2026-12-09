@@ -71,3 +71,30 @@ def test_config_rejection_is_atomic(tmp_path, changes, code):
     run = resolve(tmp_path, {**config("0.2"), **changes})
     assert run.configuration is None
     assert [item["code"] for item in run.diagnostics] == [code]
+
+
+@pytest.mark.parametrize("waiver", [
+    {"rule": "WAIVER_UNUSED", "artifact": "SYS-REQ-001", "rationale": "Temporary."},
+    {"rule": "DECOMPOSITION_CYCLE", "artifact": "SYS-REQ-001", "rationale": "Temporary."},
+    {"rule": "ACTOR_UNUSED", "artifact": "SYS-ACT-001", "rationale": " \t"},
+    {"rule": "ACTOR_UNUSED", "artifact": "SYS-ACT-001", "rationale": "Justified.", "expiry": "tomorrow"},
+    {"rule": "ACTOR_UNUSED", "artifact": "SYS-ACT-001", "rationale": "Justified.",
+     "relationship": {"type": "involves", "target": "SYS-ACT-002"}},
+    {"rule": "APPROVED_REQUIREMENT_FROM_UNAPPROVED", "artifact": "SYS-REQ-001", "rationale": "Justified."},
+    {"rule": "ACTIVE_ARTIFACT_REFERENCES_OBSOLETE", "artifact": "SYS-REQ-001", "rationale": "Justified.",
+     "relationship": {"type": "derives_from", "target": "SYS-ACT-002"}},
+])
+def test_forbidden_waiver_forms(tmp_path, waiver):
+    run = resolve(tmp_path, {**config("0.2"), "waivers": [waiver]})
+    assert run.configuration is None
+    assert [item["code"] for item in run.diagnostics] == ["CONFIG_INVALID"]
+
+
+def test_foreign_waiver_identity_resolves_without_existence_check(tmp_path):
+    waivers = [
+        {"rule": "ACTIVE_ARTIFACT_REFERENCES_OBSOLETE", "artifact": "OTHER-REQ-001",
+         "relationship": {"type": "allocated_to", "target": "OTHER-CMP-002"}, "rationale": "Preserve."},
+        {"rule": "ACTOR_UNUSED", "artifact": "OTHER-ACT-001", "rationale": "Also preserve."},
+    ]
+    run = resolve(tmp_path, {**config("0.2"), "waivers": list(reversed(waivers))})
+    assert run.configuration.waivers == waivers

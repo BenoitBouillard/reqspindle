@@ -177,3 +177,18 @@ def test_edge_waiver_is_exact_persistent_and_path_independent():
             waived = next(diag for diag in snapshot.diagnostics if diag["outcome"] == "waived")
             assert waived["identity"]["relationship"] == waiver["relationship"]
             assert waived["severity"] == severity and waived["rationale"] == waiver["rationale"]
+
+
+def test_waiver_fix_and_recurrence():
+    candidate = item("requirement", 1, "approved")
+    component = item("component", 1, "approved")
+    waiver = {"rule": "REQUIREMENT_WITHOUT_ALLOCATION", "artifact": candidate["id"],
+              "rationale": "Applies across components."}
+    overrides = {waiver["rule"]: {"severity": "error"}}
+    absent = as_graph([candidate, component])
+    implemented = as_graph([candidate, component], [(candidate["id"], "allocated_to", component["id"])])
+    phases = [execute(graph, overrides, [waiver]) for graph in (absent, implemented, absent)]
+    assert [phase.waived for phase in phases] == [1, 0, 1]
+    assert phases[1].diagnostics[0]["reason"] == "violation_absent"
+    context = execute(as_graph([candidate]), {}, [waiver])
+    assert context.diagnostics[0]["reason"] == "rule_not_applicable"

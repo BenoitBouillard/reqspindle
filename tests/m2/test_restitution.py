@@ -128,3 +128,17 @@ def test_order_budget_stops_even_when_later_item_fits(monkeypatch):
     b["message"] += "é" * 100
     monkeypatch.setattr(restitution, "ARRAY_LIMIT", len(render_json([a, c])) - 1)
     assert restitution.select_diagnostics((c, b, a)) == [a]
+
+
+def test_incomplete_text_recovery_retains_counts(monkeypatch):
+    snapshot = Evaluation()
+    snapshot.add("CONFIG_INVALID")
+    output, write = collector()
+
+    def fail_selection(items):
+        raise RuntimeError
+
+    monkeypatch.setattr(restitution, "select_diagnostics", fail_selection)
+    assert assembled(snapshot.snapshot(), write, encode=restitution.render_m2_text) == 2
+    assert b"Failure" in output and b"2 errors" in output
+    assert b"1 diagnostics omitted." in output and b"Report restitution failed." in output
