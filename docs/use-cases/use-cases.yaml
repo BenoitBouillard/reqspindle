@@ -141,7 +141,7 @@ artifacts:
     title: Consume engineering data in automation
     status: draft
     description: An AI coding agent consumes the exported validation report and collection graph with stable
-      IDs, typed edges and source references. It handles invalid and operational reports with no graph.
+      IDs, typed edges and source references. In M1 it handles invalid and operational reports with no graph. In M2 it uses the report version and distinguishes policy-error graphs from absent graphs; missing issues in clipped or incomplete reports are unknown, not fixed.
     relationships:
       - type: involves
         target: RSP-ACT-003
@@ -149,3 +149,64 @@ artifacts:
         target: RSP-ACT-005
       - type: involves
         target: RSP-ACT-007
+  - id: RSP-UC-012
+    type: use_case
+    title: "Discover engineering rules"
+    status: approved
+    description: "An engineer or agent requests the installed rule catalogue without a project. The command returns rule identifiers, semantics, applicability, defaults and configuration capabilities in text or JSON."
+    relationships:
+      - {type: involves, target: RSP-ACT-001}
+      - {type: involves, target: RSP-ACT-002}
+      - {type: involves, target: RSP-ACT-003}
+      - {type: involves, target: RSP-ACT-004}
+      - {type: involves, target: RSP-ACT-005}
+      - {type: involves, target: RSP-ACT-006}
+      - {type: involves, target: RSP-ACT-007}
+  - id: RSP-UC-013
+    type: use_case
+    title: "Configure engineering policies"
+    status: approved
+    description: "An engineer edits the versioned project configuration to choose rule severities globally or by lifecycle. Invalid configuration is rejected; absent settings inherit built-in defaults. Before Git initialization the engineer may inspect a valid configuration; subsequent Git review authorizes changes. As artifact families are introduced, review newly applicable guidance or explicitly adjust severity."
+    relationships:
+      - {type: involves, target: RSP-ACT-001}
+      - {type: involves, target: RSP-ACT-002}
+      - {type: involves, target: RSP-ACT-005}
+      - {type: involves, target: RSP-ACT-006}
+  - id: RSP-UC-014
+    type: use_case
+    title: "Inspect effective policies"
+    status: approved
+    description: "An engineer or agent selects a project and requests resolved policy settings and declared waivers without reading artifact files or inspecting Git, even before the first commit. The command identifies explicit overrides and contextual conditions; invalid configuration is diagnosed without partial settings."
+    relationships:
+      - {type: involves, target: RSP-ACT-001}
+      - {type: involves, target: RSP-ACT-002}
+      - {type: involves, target: RSP-ACT-003}
+      - {type: involves, target: RSP-ACT-004}
+      - {type: involves, target: RSP-ACT-005}
+      - {type: involves, target: RSP-ACT-006}
+      - {type: involves, target: RSP-ACT-007}
+  - id: RSP-UC-015
+    type: use_case
+    title: "Review policy compliance"
+    status: approved
+    description: "A reviewer validates a project and examines integrity, compliance, individual violations, waivers and aggregate counts. A policy error blocks integration but does not hide an intrinsically valid graph. An agent compares stable identities across runs; an absent item in an incomplete or truncated report is unknown, not resolved. A complete report distinguishes warnings from blocking errors. CI uses exit status; portal publication is deferred."
+    relationships:
+      - {type: involves, target: RSP-ACT-001}
+      - {type: involves, target: RSP-ACT-002}
+      - {type: involves, target: RSP-ACT-003}
+      - {type: involves, target: RSP-ACT-004}
+      - {type: involves, target: RSP-ACT-005}
+      - {type: involves, target: RSP-ACT-006}
+      - {type: involves, target: RSP-ACT-007}
+  - id: RSP-UC-016
+    type: use_case
+    title: "Manage policy waivers"
+    status: approved
+    description: "An engineer proposes an exact rule and artifact or edge exception with a nonblank rationale for Git review. Validation matches the exception to an actual violation and reports unused exceptions. Invariants cannot be waived. The reviewer removes unused declarations or updates stale rationale through Git; retained declarations can match recurrent violations. An omitted diagnostic does not establish that a waiver is unused."
+    relationships:
+      - {type: involves, target: RSP-ACT-001}
+      - {type: involves, target: RSP-ACT-002}
+      - {type: involves, target: RSP-ACT-004}
+      - {type: involves, target: RSP-ACT-005}
+      - {type: involves, target: RSP-ACT-006}
+      - {type: involves, target: RSP-ACT-007}

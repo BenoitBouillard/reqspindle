@@ -1,0 +1,188 @@
+"""Canonical diagnostic selection and report assembly."""
+
+from importlib.metadata import version
+from itertools import groupby
+
+from .report import OPERATIONAL, diagnostic_key, render_json
+
+ITEM_LIMIT = 65_536
+ARRAY_LIMIT = 16_777_216
+COUNT_LIMIT = 1000
+STATUS = ("success", "invalid", "failure")
+RECOVERY = {
+    "code": "INTERNAL_FAILURE", "severity": "error", "message": "Report restitution failed.",
+    "artifact_id": None, "location": None, "related_locations": [],
+    "related_location_count": 0, "details_complete": True,
+}
+
+
+def byte_size(value):
+    return len(render_json(value)) - 1
+
+
+def ordering(item):
+    identity = item.get("identity", {})
+    edge = identity.get("relationship", {})
+    if item["code"] in OPERATIONAL:
+        priority = 0
+    elif item.get("outcome") == "waived":
+        priority = 5
+    elif item["severity"] == "error":
+        priority = 2 if identity else 1
+    else:
+        priority = 3 if item["severity"] == "warning" else 4
+    stable = (identity.get("rule"), identity.get("artifact"), identity.get("waiver_rule"),
+              edge.get("type"), edge.get("target"))
+    return priority, diagnostic_key(item), tuple(value or "" for value in stable)
+
+
+def full_order(diagnostics):
+    for _, group in groupby(sorted(diagnostics, key=ordering), key=ordering):
+        tied = list(group)
+        if len(tied) > 1:
+            tied.sort(key=render_json)
+        yield from tied
+
+
+def best_prefix(item, owner, name, dependent=None):
+    original = owner[name]
+    extra = owner[dependent] if dependent else ()
+    owner[name] = []
+    if dependent:
+        owner[dependent] = []
+    size = byte_size(item)
+    if size > ITEM_LIMIT:
+        return None
+    length = 0
+    for index, value in enumerate(original):
+        increase = byte_size(value) + bool(index)
+        if index < len(extra):
+            increase += byte_size(extra[index]) + bool(index)
+        if size + increase > ITEM_LIMIT:
+            break
+        size += increase
+        length += 1
+    owner[name] = original[:length]
+    if dependent:
+        owner[dependent] = extra[:length]
+    return size
+
+
+def reduce_item(item):
+    size = byte_size(item)
+    if size <= ITEM_LIMIT:
+        return item, size
+    reduced = {**item, "details_complete": False}
+    if "rationale" in reduced:
+        del reduced["rationale"]
+        size = byte_size(reduced)
+        if size <= ITEM_LIMIT:
+            return reduced, size
+
+    cycle = reduced.get("details")
+    if cycle is not None:
+        cycle = reduced["details"] = cycle.copy()
+        if cycle["cycle_example"] is not None:
+            cycle["cycle_example"] = None
+            size = byte_size(reduced)
+            if size <= ITEM_LIMIT:
+                return reduced, size
+    lists = [(reduced, "related_locations", None)]
+    if cycle is not None:
+        lists += [(cycle, "member_locations", None), (cycle, "relationships", None),
+                  (cycle, "members", "member_locations")]
+    for owner, name, dependent in lists:
+        size = best_prefix(reduced, owner, name, dependent)
+        if size is not None:
+            return reduced, size
+    return None
+
+
+def select_diagnostics(diagnostics):
+    selected, size = [], 2
+    for item in full_order(diagnostics):
+        choice = reduce_item(item)
+        if choice is None:
+            continue
+        reduced, length = choice
+        next_size = size + length + bool(selected)
+        if len(selected) == COUNT_LIMIT or next_size > ARRAY_LIMIT:
+            break
+        selected.append(reduced)
+        size = next_size
+    return selected
+
+
+def configuration_fields(config):
+    return {
+        "project": config.project if config else None,
+        "effective_policies": config.settings if config else None,
+        "waivers": config.waivers if config else None,
+    }
+
+
+def validation_report(snapshot, recovery=False):
+    diagnostics = [RECOVERY] if recovery else select_diagnostics(snapshot.diagnostics)
+    errors = snapshot.errors + int(recovery)
+    detected = len(snapshot.diagnostics) + int(recovery)
+    omitted = detected - len(diagnostics)
+    complete = snapshot.policy_results is not None
+    compliance = "not_evaluated"
+    if complete:
+        if errors - int(recovery) or snapshot.warnings or snapshot.infos:
+            compliance = "non_compliant"
+        else:
+            compliance = "compliant_with_waivers" if snapshot.waived else "compliant"
+    code = 2 if recovery or snapshot.operational else int(bool(errors))
+    return code, {
+        "report_version": "0.2", "tool_version": version("reqspindle"), "status": STATUS[code],
+        **configuration_fields(snapshot.configuration),
+        "sources": [snapshot.provenance] if snapshot.provenance is not None else [],
+        "integrity": snapshot.integrity, "evaluation_complete": complete,
+        "policy_compliance": compliance, "policy_results": snapshot.policy_results,
+        "graph": snapshot.graph if code != 2 and complete else None,
+        "summary": {
+            "files": snapshot.files, "artifacts": snapshot.artifacts, "errors": errors,
+            "warnings": snapshot.warnings, "infos": snapshot.infos, "waived": snapshot.waived,
+        },
+        "diagnostics_complete": omitted == 0,
+        "diagnostic_counts": {"detected": detected, "exported": len(diagnostics), "omitted": omitted},
+        "diagnostics": diagnostics,
+    }
+
+
+def discovery_report(command, snapshot, catalogue=None, recovery=False):
+    diagnostics = [RECOVERY] if recovery else select_diagnostics(snapshot.diagnostics)
+    code = 2 if recovery or snapshot.operational else int(bool(snapshot.errors))
+    fields = configuration_fields(snapshot.configuration if not code else None)
+    if command == "rules":
+        fields = {"rules": catalogue if not code else None}
+    return code, {
+        f"{command}_version": "0.1", "tool_version": version("reqspindle"),
+        "status": STATUS[code], "diagnostics": diagnostics, **fields,
+    }
+
+
+def render_m2_text(payload):
+    lines = [payload["status"].capitalize()]
+    if "project" in payload and payload["project"] is not None:
+        lines.append(payload["project"])
+    if "summary" in payload:
+        summary = payload["summary"]
+        lines.append(", ".join(f"{value} {name}" for name, value in summary.items()))
+        lines.append(f'Integrity {payload["integrity"]}, compliance {payload["policy_compliance"]}.')
+        if payload["diagnostic_counts"]["omitted"]:
+            lines.append(f'{payload["diagnostic_counts"]["omitted"]} diagnostics omitted.')
+    for entry in payload.get("rules") or []:
+        lines.append(f'{entry["code"]}: {entry["description"]}')
+    for entry in payload.get("effective_policies") or []:
+        settings = ", ".join(
+            f'{item["status"] or "all"}={item["severity"]} ({item["origin"]})'
+            for item in entry["settings"])
+        lines.append(f'{entry["rule"]}: {settings}')
+    for item in payload["diagnostics"]:
+        loc = item["location"] or {}
+        place = loc.get("path") or loc.get("source")
+        prefix = f"{place}: " if place else ""
+        lines.append(f'{prefix}{item["code"]} ({item.get("outcome", item["severity"])}): {item["message"]}')
+    return ("\n".join(lines) + "\n").encode("utf-8")

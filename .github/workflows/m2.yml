@@ -1,0 +1,142 @@
+name: M2 verification
+
+on:
+  push:
+    branches: [implementation/m2]
+  workflow_dispatch:
+    inputs:
+      run_macos:
+        type: boolean
+        description: Include the two macOS targets
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(inputs.run_macos && '["ubuntu-latest","windows-latest","macos-latest"]' || '["ubuntu-latest","windows-latest"]') }}
+        python: ['3.11', '3.12', '3.13', '3.14']
+        exclude:
+          - {os: windows-latest, python: '3.12'}
+          - {os: windows-latest, python: '3.13'}
+          - {os: macos-latest, python: '3.12'}
+          - {os: macos-latest, python: '3.13'}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Build and verify the installed wheel
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install 'build>=1.2,<2'
+          python -m build --wheel --outdir "$RUNNER_TEMP/rsp-wheel"
+          python -m venv "$RUNNER_TEMP/rsp-install"
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            tools="$RUNNER_TEMP/rsp-install/Scripts"
+            python_exe="$tools/python.exe"
+            cli="$tools/reqspindle.exe"
+          else
+            tools="$RUNNER_TEMP/rsp-install/bin"
+            python_exe="$tools/python"
+            cli="$tools/reqspindle"
+          fi
+          "$python_exe" -m pip install "$RUNNER_TEMP"/rsp-wheel/*.whl 'pytest>=8.4,<10'
+          mkdir -p "$RUNNER_TEMP/rsp-results"
+          cp "$RUNNER_TEMP"/rsp-wheel/*.whl "$RUNNER_TEMP/rsp-results/"
+          "$python_exe" -m pytest -ra --junitxml="$RUNNER_TEMP/rsp-results/pytest.xml"
+          cd "$RUNNER_TEMP"
+          "$cli" validate --project "$GITHUB_WORKSPACE" --format json > rsp-results/self-validation.json
+          "$python_exe" -c 'import json,sys; from reqspindle.schema import VERSIONED_SCHEMAS,validator; validator(VERSIONED_SCHEMAS["report","0.2"]).validate(json.load(open(sys.argv[1], encoding="utf-8")))' rsp-results/self-validation.json
+          "$python_exe" "$GITHUB_WORKSPACE/scripts/m2_ci_fixture.py" "$RUNNER_TEMP/rsp-results/bytes"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: m2-${{ matrix.os }}-python-${{ matrix.python }}
+          path: ${{ runner.temp }}/rsp-results/
+  compare:
+    needs: verify
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: m2-*-python-*
+          path: comparison
+      - name: Compare verified equivalent fixtures
+        shell: python
+        env:
+          EXPECTED_TARGETS: ${{ inputs.run_macos && '8' || '6' }}
+        run: |
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+
+          paths = sorted(Path("comparison").glob("*/bytes/evidence.json"))
+          expected = int(os.environ["EXPECTED_TARGETS"])
+          assert len(paths) == expected, f"Expected {expected} environments, found {len(paths)}"
+          reference = None
+          native_groups = {}
+          for path in paths:
+              evidence = json.loads(path.read_bytes())
+              assert evidence["revision"] == os.environ["GITHUB_SHA"]
+              hashes = {name: hashlib.sha256((path.parent / name).read_bytes()).hexdigest()
+                        for name in evidence["hashes"]}
+              assert hashes == evidence["hashes"]
+              normalized = (evidence["fixture_commit"], hashes)
+              if reference is None:
+                  reference = normalized
+              assert normalized == reference, path
+              native = evidence["native"]
+              native_hashes = {name: hashlib.sha256((path.parent / name).read_bytes()).hexdigest()
+                               for name in native["hashes"]}
+              assert native_hashes == native["hashes"]
+              assert len(set(native_hashes.values())) == 1
+              key = json.dumps([native["logical_path"], native["sources"]], sort_keys=True)
+              group = native_groups.setdefault(key, {"targets": [], "hashes": native_hashes})
+              assert native_hashes == group["hashes"], path
+              group["targets"].append(str(path))
+          Path("byte-comparison.json").write_text(json.dumps({"revision": os.environ["GITHUB_SHA"],
+              "targets": [str(path) for path in paths], "fixture_commit": reference[0],
+              "hashes": reference[1], "native_groups": native_groups}, sort_keys=True) + "\n")
+      - uses: actions/upload-artifact@v4
+        with:
+          name: m2-byte-comparison
+          path: byte-comparison.json
+
+  resource:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Measure the installed wheel
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install 'build>=1.2,<2'
+          python -m build --wheel --outdir "$RUNNER_TEMP/rsp-wheel"
+          python -m venv "$RUNNER_TEMP/rsp-resource-install"
+          installed="$RUNNER_TEMP/rsp-resource-install/bin/python"
+          "$installed" -m pip install "$RUNNER_TEMP"/rsp-wheel/*.whl
+          mkdir -p "$RUNNER_TEMP/rsp-resource-results"
+          for case in dense deep cycle groups long-config file-exact file-over total-exact total-over count-exact count-over depth-exact depth-over; do
+            "$installed" scripts/m2_resources.py "$case" "$RUNNER_TEMP/rsp-resource-$case" "$GITHUB_SHA" "$RUNNER_TEMP"/rsp-wheel/*.whl > "$RUNNER_TEMP/rsp-resource-results/$case.jsonl"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: m2-resource-measurements
+          path: ${{ runner.temp }}/rsp-resource-results/

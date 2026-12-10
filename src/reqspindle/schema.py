@@ -8,12 +8,18 @@ from referencing import Registry, Resource
 from rfc3339_validator import validate_rfc3339
 from rfc3986_validator import validate_rfc3986
 
-SCHEMAS = {
-    kind: json.loads(files("reqspindle").joinpath("schemas", f"{kind}-0.1.schema.json").read_bytes())
-    for kind in ("artifacts", "config", "report")
+VERSIONED_SCHEMAS = {
+    (kind, revision): json.loads(
+        files("reqspindle").joinpath("schemas", f"{kind}-{revision}.schema.json").read_bytes()
+    )
+    for kind, revision in (
+        ("artifacts", "0.1"), ("config", "0.1"), ("config", "0.2"),
+        ("report", "0.1"), ("report", "0.2"), ("rules", "0.1"), ("policies", "0.1"),
+    )
 }
+SCHEMAS = {kind: VERSIONED_SCHEMAS[kind, "0.1"] for kind in ("artifacts", "config", "report")}
 REGISTRY = Registry().with_resources(
-    (schema["$id"], Resource.from_contents(schema)) for schema in SCHEMAS.values()
+    (schema["$id"], Resource.from_contents(schema)) for schema in VERSIONED_SCHEMAS.values()
 )
 FORMATS = FormatChecker()
 

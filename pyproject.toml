@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "reqspindle"
-version = "0.1.0"
+version = "0.2.0"
 description = "Local engineering artifact validation"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -27,4 +27,4 @@ reqspindle = "reqspindle.cli:main"
 where = ["src"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests/m2"]

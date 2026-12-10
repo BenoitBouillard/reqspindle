@@ -1,0 +1,1 @@
+{"note": "The reverse-reference uniqueItems keyword used equality-equivalent sets for typed (string, integer) pairs.", "oracle_environment_revision": "4853cda2ebc1bcd4709155afc560a7766eb4a025", "producer_revision": "2c042cd7bc9d85ce8c5b4b3a5337e69d6185134d", "reverse_reference_uniqueness": "exact tuple set", "schema_valid": true}

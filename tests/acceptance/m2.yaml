@@ -1,0 +1,286 @@
+schema_version: '0.1'
+artifacts:
+  - id: RSP-TST-019
+    type: test_case
+    title: "Generic self-hosting and minimal project"
+    status: approved
+    description: "Generic self-hosting and minimal project acceptance scenario."
+    method: automated
+    level: acceptance
+    milestone: M2
+    steps:
+      - "Validate ReqSpindle and an unrelated requirement-only project with configuration 0.1; repeat with equivalent 0.2."
+      - "Compare standalone approved requirement, approved child to draft parent, active child to obsolete parent, in config 0.1 and 0.2."
+    expected:
+      - "Both collect using the public interface; unrelated standalone approved requirement with no edges has no default policy warning; equivalent settings produce equivalent policy results."
+      - "Standalone has zero warnings; latter two each have one corresponding lifecycle warning, no completeness warning, exit 0; no project-specific exception."
+    relationships:
+      - {type: verifies, target: RSP-REQ-013}
+      - {type: verifies, target: RSP-REQ-058}
+  - id: RSP-TST-020
+    type: test_case
+    title: "Discover catalogue offline"
+    status: approved
+    description: "Discover catalogue offline acceptance scenario."
+    method: automated
+    level: acceptance
+    milestone: M2
+    steps:
+      - "Run rules outside any project in both formats; compare with the normative catalogue; try --project."
+      - "Check exact 43 codes, no project/Git probing, help and repeated options."
+      - "Mutate invariant capability/category/unit/default metadata and hygiene capabilities; compare exact metadata per rule."
+    expected:
+      - "All invariant codes and 16 new rules appear with correct metadata; no project access; unsupported option exits 2."
+      - "All 27 inherited mandatory codes plus 16 new codes appear once; no operational or retired code; help 0 and repeated option 2."
+      - "Schema rejects each mutation; all built-in rows match catalogue exactly, including order and applicable statuses."
+    relationships:
+      - {type: verifies, target: RSP-REQ-044}
+      - {type: verifies, target: RSP-REQ-059}
+  - id: RSP-TST-021
+    type: test_case
+    title: "Resolve policy settings without artifacts"
+    status: approved
+    description: "Resolve policy settings without artifacts acceptance scenario."
+    method: automated
+    level: acceptance
+    milestone: M2
+    steps:
+      - "Run policies on a project with malformed artifacts and valid config; vary status overrides, global settings and defaults; test unknown rules/keys/status/severity and invariant override."
+      - "Test non-Git directory, unborn Git, missing Git executable, malformed artifacts, missing/unreadable config, unsafe symlink, duplicate YAML keys, unknown/null/empty settings; compare normalized settings."
+      - "Monitor Git metadata opens and processes; configure draft severity for approved-source policy; mutate hygiene origin to status and context-bypass bit."
+    expected:
+      - "Settings resolve status then global then built-in; artifact files are not parsed; malformed configuration exits 1; valid validation report settings agree."
+      - "Valid config succeeds independent of Git and artifacts; no artifact access or Git execution; failure classes per CLI; per-status override wins over global and built-in; policies has no sources."
+      - "No Git metadata opens or processes; draft override accepted but inert and absent from rows; schema rejects illegal hygiene origin or bypass; built-in rows match defaults."
+    relationships:
+      - {type: verifies, target: RSP-REQ-014}
+      - {type: verifies, target: RSP-REQ-045}
+      - {type: verifies, target: RSP-REQ-046}
+      - {type: verifies, target: RSP-REQ-064}
+  - id: RSP-TST-022
+    type: test_case
+    title: "Context and eligibility matrix"
+    status: approved
+    description: "Context and eligibility matrix acceptance scenario."
+    method: automated
+    level: acceptance
+    milestone: M2
+    steps:
+      - "For each completeness rule create candidate with no context, active context, only obsolete context, eligible direct edge and obsolete-only edge; test explicit override and each status."
+      - "For each rule use intrinsic/context/off/explicit override truth table, mixed eligible and obsolete edges, irrelevant and indirect edges, zero candidates."
+      - "For a single approved candidate of each context-gated rule start with no context, add one eligible context artifact without edge, add eligible direct edge; use unrelated artifact as negative population."
+    expected:
+      - "Default context, disabled priority, direct-edge eligibility and explicit activation follow the rule table; counts reflect one outcome per candidate."
+      - "Exactly one outcome per candidate, direct typed edges only; intrinsic exclusion before off, off before context; explicit non-off bypasses context only."
+      - "Candidate transitions not_applicable -> violated -> passed for built-in warning rules; off rules remain disabled unless enabled; unrelated types never counted. Assert per-rule counts including other known candidates."
+    relationships:
+      - {type: verifies, target: RSP-REQ-047}
+      - {type: verifies, target: RSP-REQ-048}
+  - id: RSP-TST-023
+    type: test_case
+    title: "Lifecycle rule matrix"
+    status: approved
+    description: "Lifecycle rule matrix acceptance scenario."
+    method: automated
+    level: acceptance
+    milestone: M2
+    steps:
+      - "Exercise every lifecycle policy across source and target statuses and supported edge types; vary explicit settings."
+      - "Cross product source and target statuses for each edge kind; include unrelated edge and obsolete target with separate completeness issue."
+    expected:
+      - "Intrinsic applicability cannot be overridden; obsolete target triggers only obsolete-reference lifecycle rule; approved-to-draft/in_review checks match catalogue."
+      - "Only specified edges counted; source status controls override; obsolete target excluded from three maturity checks but active reference warning and independent completeness may coexist."
+    relationships:
+      - {type: verifies, target: RSP-REQ-049}
+  - id: RSP-TST-024
+    type: test_case
+    title: "Decomposition groups"
+    status: approved
+    description: "Decomposition groups acceptance scenario."
+    method: automated
+    level: acceptance
+    milestone: M2
+    steps:
+      - "Validate DAG with shared parents, simple cycle, disjoint cycles, overlapping cycles, external dependent, obsolete cycle and self-link; shuffle input order."
+      - "Use inverted path/ID order, tied shortest witnesses, >1000 SCCs, large SCC and deep chain."
+      - "Check primary location of every exported SCC, including clipped arrays with zero member locations."
+    expected:
+      - "DAG accepted; one detected diagnostic per cyclic SCC; on fixtures within all budgets export every diagnostic with complete members, internal edges, locations and deterministic witness; self-link uses M1 code; graph null for invalid integrity."
+      - "Primary least ID and location, canonical full member/edge/location arrays and shortest lexicographic closed witness; in large cases use exact report reduction/selection oracle, compare retained prefixes, null witness if omitted, exact detected/omitted group counts; no graph."
+      - "Primary location always contains non-null source key and logical path of least member ID; exact producer-side join, even when clipped."
+    relationships:
+      - {type: verifies, target: RSP-REQ-015}
+      - {type: verifies, target: RSP-REQ-057}
+  - id: RSP-TST-025
+    type: test_case
+    title: "Exact and persistent waivers"
+    status: approved
+    description: "Exact and persistent waivers acceptance scenario."
+    method: automated
+    level: acceptance
+    milestone: M2
+    steps:
+      - "Waive one artifact violation and one of two edge violations; change title/path/severity; remove and restore violation."
+      - "Change waived artifact content and severity error/off/error; fix then recur; two edges differ by kind/target."
+      - "Use a waived error with rationale exceeding individual diagnostic budget but within configuration limits."
+    expected:
+      - "Only exact identities waived; unrelated violation unchanged; identity persists through edits and recurrence; rationale visible."
+      - "Exact identity only; original severity retained; off yields unused; recurrence matches retained waiver; no effect on other rules."
+      - "Original error severity and waived outcome survive when representable; rationale exact or absent, recoverable by matching full declaration; details_complete=false if absent."
+    relationships:
+      - {type: verifies, target: RSP-REQ-050}
+      - {type: verifies, target: RSP-REQ-054}
+  - id: RSP-TST-026
+    type: test_case
+    title: "Invalid waiver declarations"
+    status: approved
+    description: "Invalid waiver declarations acceptance scenario."
+    method: automated
+    level: acceptance
+    milestone: M2
+    steps:
+      - "Try missing rationale, duplicate identity, unknown/invariant/hygiene rule, invalid ID, wrong relationship shape/type and unknown key."
+      - "Test mismatched typed IDs, wrong edge kind, duplicate identity with different rationale, blank rationale, namespace not collected, missing artifacts in both commands."
+    expected:
+      - "Each malformed declaration in the first step is invalid configuration; no graph or policy results. In the second step wrong typed IDs, wrong edge kinds, duplicates and blank rationale are invalid; syntactically valid declarations with missing or foreign IDs are accepted and evaluated by hygiene only during validate."
+      - "Wrong type and duplicates invalid before collection; syntactically valid absent IDs accepted in declarations; both commands agree."
+    relationships:
+      - {type: verifies, target: RSP-REQ-051}
+  - id: RSP-TST-027
+    type: test_case
+    title: "Unused waiver reasons"
+    status: approved
+    description: "Unused waiver reasons acceptance scenario."
+    method: automated
+    level: acceptance
+    milestone: M2
+    steps:
+      - "Exercise missing artifact, missing edge, disabled rule, inapplicable rule, satisfied rule, matched violation; set WAIVER_UNUSED error and off."
+      - "Combine missing source and disabled, missing edge and disabled, intrinsic exclusion and off, context missing and satisfied candidate."
+      - "Use a present source with absent target, then present endpoints with disabled rule, then actual matched violation."
+    expected:
+      - "Each reason is correct; matched waiver passes hygiene; error blocks, off disables; no recursive waiver."
+      - "Reason precedence is source missing, edge missing, intrinsic, disabled, context, absent violation; hygiene never waived."
+      - "Reasons relationship_missing and rule_disabled respectively; matched waiver passes hygiene; each declaration contributes exactly one outcome."
+    relationships:
+      - {type: verifies, target: RSP-REQ-052}
+  - id: RSP-TST-028
+    type: test_case
+    title: "Compliance and exit matrix"
+    status: approved
+    description: "Compliance and exit matrix acceptance scenario."
+    method: automated
+    level: acceptance
+    milestone: M2
+    steps:
+      - "Exercise zero violations, warning/info only, all waived, mixed, blocking error, invalid integrity, invalid config and operational error."
+      - "Exercise every report matrix row including failure after evaluation and mixed waived/error/info; compare graph to same valid unblocked run."
+      - "Inject failures before integrity, after confirmed violation, after valid integrity, and during restitution after both zero-error and blocking runs; test NO_ARTIFACTS, PATH_UNSAFE, malformed artifact YAML, later limit/read after confirmed violation."
+      - "Combine confirmed structural invalidity and a later operational read failure; mutate resulting failure envelope to invalid while preserving operational diagnostic."
+    expected:
+      - "Status, exit, compliance and graph match M2 report table; no partial graph."
+      - "Exact status, exit, integrity, completeness, nullability and counters per matrix; full graph identical for policy-only error; transport failure never interpreted as success."
+      - "Pre-integrity rejections not_evaluated; malformed artifact invalid; later limit retains invalid; later read failure exit 2 retains invalid. Complete restitution recovery retains 15 rows, derived compliance, config and Git, graph null, one fixed INTERNAL_FAILURE, errors prior+1, detected prior+1, exported=1, omitted prior; failure exit 2. If transport already committed bytes or recovery fails, no second envelope; never success."
+      - "Actual run exits 2 with status failure and established invalid integrity; schema rejects invalid or success containing any operational code."
+    relationships:
+      - {type: verifies, target: RSP-REQ-055}
+      - {type: verifies, target: RSP-REQ-056}
+      - {type: verifies, target: RSP-REQ-057}
+  - id: RSP-TST-029
+    type: test_case
+    title: "Aggregate counts and identity"
+    status: approved
+    description: "Aggregate counts and identity acceptance scenario."
+    method: automated
+    level: acceptance
+    milestone: M2
+    steps:
+      - "Use mixed candidate statuses, valid and obsolete endpoints, multiple edge violations and waivers; compare runs after path move."
+      - "Mutate result arrays to duplicate or omit rule, change counts, reorder status rows, mismatch waiver identity and artifact_id."
+      - "Mutate success to positive policy error with zero summary errors; complete invalid to warning-only with false summary error; complete failure to no recovery diagnostic or wrong error difference; compare effective settings and waivers."
+    expected:
+      - "Five outcomes partition candidate set; unwaived severity counts exact; identities stable; resolved settings included."
+      - "Semantic checker rejects contradictory keys/counts; all 15 results including zero population; five outcomes partition population; severity totals exact."
+      - "Schema rejects positive error on success, missing positive policy error on complete invalid and invalid recovery shape; semantic oracle rejects mismatched arithmetic including failure errors not equal E+1; normalized settings/waivers exactly equal."
+    relationships:
+      - {type: verifies, target: RSP-REQ-053}
+      - {type: verifies, target: RSP-REQ-054}
+      - {type: verifies, target: RSP-REQ-064}
+  - id: RSP-TST-030
+    type: test_case
+    title: "Output schemas and compatibility"
+    status: approved
+    description: "Output schemas and compatibility acceptance scenario."
+    method: automated
+    level: acceptance
+    milestone: M2
+    steps:
+      - "Validate M1 inputs and M2 config; request all JSON commands; test unknown input versions and attempt legacy output option."
+      - "Check offline meta-schema and refs, positive/negative output instances, unsupported version before other fields, historical M1 fixtures and successor envelopes."
+      - "Probe full cycle with null witness, empty lists or non-requirement IDs; clipped cycle with empty lists and null witness; mutate complete failure recovery shape and catalogue capabilities."
+      - "Probe historical M1 and M2 using the existing ApiScale multi-source configuration. Mutate only location to null or null source/path in full and clipped SCC diagnostics. Mutate only status to invalid in a consistent incomplete failure envelope containing INTERNAL_FAILURE; exercise every operational code under success/invalid."
+    expected:
+      - "Inputs accepted as specified; JSON outputs validate against their declared versions; unsupported input versions and output options rejected."
+      - "Schema rejects impossible success/incomplete/graph combinations; semantic checker rejects arithmetic and join violations; M1 historical tests unchanged."
+      - "Schema rejects malformed full cycles, typed ID violations, impossible report states and illegal capabilities; clipped shape accepted. Semantic fixture oracle verifies actual SCC counts, paths, primary ID, witness closure/edges and exact selection."
+      - "M1 exits 1 with SOURCE_COUNT_UNSUPPORTED, project ApiScale reference example, sources empty; M2 validate exits 1 with same code, project/settings/waivers null and sources empty; policies exits 1 with project/settings/waivers null and no sources field. Schema rejects null or incomplete cycle primary location and operational codes under success/invalid; accepts otherwise valid full/clipped cycles and failure envelopes."
+    relationships:
+      - {type: verifies, target: RSP-REQ-058}
+      - {type: verifies, target: RSP-REQ-059}
+  - id: RSP-TST-031
+    type: test_case
+    title: "Truncation and prioritization"
+    status: approved
+    description: "Truncation and prioritization acceptance scenario."
+    method: automated
+    level: acceptance
+    milestone: M2
+    steps:
+      - "Generate exactly 1000 then 1500 warnings, then mix errors and waived violations; vary discovery order."
+      - "Generate 999/1000/1001 warnings and >1000 errors; construct 64 KiB diagnostic and 16 MiB array boundary, oversized rationale, duplicate locations and SCC details; shuffle discovery."
+      - "Construct canonical item and array sizes one byte below/at/above bounds with escaped/multibyte text; create two independently oversized detail lists, oversized core first and later, array-overflow item followed by smaller item, duplicate declarations sharing logical paths."
+    expected:
+      - "At most 1000 diagnostics, errors prioritized, exact detected/exported/omitted counts, warning-only exit 0, blocking error exit 1 even if omitted; no DIAGNOSTIC_LIMIT error."
+      - "Exact inclusive byte/count boundaries; canonical priority prefix; details_complete and counts reflect omissions; all detected errors count even if omitted; no DIAGNOSTIC_LIMIT."
+      - "Compare exact reduced bytes: empty unfittable earlier list, no refill, longest fitting prefix at first success; full-or-absent rationale and witness; mandatory skip unrepresentable core then continue, stop at first representable cumulative overflow even if later smaller. Duplicate primary first logical path/bundle declaration, repeats preserved under budget, related_location_count exact before clipping; omissions never alter detected errors or graph gate."
+    relationships:
+      - {type: verifies, target: RSP-REQ-060}
+      - {type: verifies, target: RSP-REQ-053}
+      - {type: verifies, target: RSP-REQ-056}
+  - id: RSP-TST-032
+    type: test_case
+    title: "Incomplete evaluation and resource limits"
+    status: approved
+    description: "Incomplete evaluation and resource limits acceptance scenario."
+    method: automated
+    level: acceptance
+    milestone: M2
+    steps:
+      - "Exercise M1 input boundaries, M1-valid dense DAG beyond former proposed edge limit, operational failure during evaluation and invalid integrity; monitor network and writes."
+      - "Construct dense acyclic 2,002,225-edge fixture within old byte limits; measure elapsed time, RSS, output bytes; exercise deep chain, large SCC and config bounds; inject failures by phase including serialization."
+      - "Inject selection and normal serialization failures after complete compliant and blocking evaluations, then failure constructing/writing recovery; observe stdout and exit. Measure elapsed/CPU time, RSS, total output and max item/array bytes with pinned fixture dimensions and OS/tool/Git state."
+    expected:
+      - "No success or complete policy counts after engineering evaluation interruption; after recoverable restitution failure following complete evaluation retain all 15 policy rows and derived compliance, graph null, exit 2; no network or repository writes; exact input boundary accepted."
+      - "No new count rejection; no partial graph; report retained facts per matrix; actual resource measurements recorded, not asserted as passed until executed."
+      - "Recovery matches TST-028 exactly; no append after committed bytes, no repeated recovery, exit 2 where possible. Record measured resources without asserting unmeasured capacity; dense DAG not rejected by count, no partial essential arrays."
+    relationships:
+      - {type: verifies, target: RSP-REQ-061}
+      - {type: verifies, target: RSP-REQ-063}
+  - id: RSP-TST-033
+    type: test_case
+    title: "Deterministic M2 reports"
+    status: approved
+    description: "Deterministic M2 reports acceptance scenario."
+    method: automated
+    level: acceptance
+    milestone: M2
+    steps:
+      - "Repeat each JSON command across equivalent checkout roots and shuffled normalized input ordering with equal Git state; include cyclic and truncated reports."
+      - "Compare exact JSON across supported OSs with equal normalized inputs/Git state; permute config maps, Unicode authored text and logical paths, non-ASCII ID rejection, tied diagnostic locations, failure and clipped reports."
+      - "Check historical M1 encoding invariants on M2, exact bytes with observed equivalent Git state, and separate filesystem scenarios when equivalence unavailable."
+    expected:
+      - "Byte-identical JSON for equivalent effective inputs; no host paths or generated timestamp."
+      - "Canonical ordering and bytes match; policies independent of Git; no host paths or generated timestamps."
+      - "Unicode authored text/path order deterministic, non-ASCII IDs rejected; no unsupported claim of equivalent cross-platform Git state."
+    relationships:
+      - {type: verifies, target: RSP-REQ-062}
