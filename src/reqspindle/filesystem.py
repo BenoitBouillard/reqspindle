@@ -196,7 +196,7 @@ def discover(root, includes, eligible, forbidden, on_error):
     return sorted(selected)
 
 
-def read_input(root, logical, remaining):
+def read_input(root, logical, remaining, *, file_limit=FILE_LIMIT):
     parts = logical.split("/")
 
     def read(directory, index):
@@ -207,15 +207,15 @@ def read_input(root, logical, remaining):
                     raise Problem("PATH_UNSAFE")
                 return read(child, index + 1)
         with directory.file(name) as (stream, info):
-            if info.st_size > FILE_LIMIT:
+            if info.st_size > file_limit:
                 raise Problem("INPUT_FILE_LIMIT")
             if info.st_size > remaining:
                 raise Problem("INPUT_TOTAL_LIMIT")
-            raw = stream.read(min(FILE_LIMIT, remaining) + 1)
+            raw = stream.read(min(file_limit, remaining) + 1)
             final = os.fstat(stream.fileno())
             if (final.st_size, final.st_mtime_ns) != (info.st_size, info.st_mtime_ns):
                 raise Problem("INPUT_UNREADABLE")
-            if len(raw) > FILE_LIMIT:
+            if len(raw) > file_limit:
                 raise Problem("INPUT_FILE_LIMIT")
             if len(raw) > remaining:
                 raise Problem("INPUT_TOTAL_LIMIT")
