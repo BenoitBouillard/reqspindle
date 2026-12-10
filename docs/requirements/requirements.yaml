@@ -228,7 +228,7 @@ artifacts:
       - type: addresses
         target: RSP-UC-007
       - type: allocated_to
-        target: RSP-CMP-004
+        target: RSP-CMP-007
   - id: RSP-REQ-017
     type: requirement
     title: Project dashboard
@@ -240,7 +240,9 @@ artifacts:
       - type: addresses
         target: RSP-UC-003
       - type: allocated_to
-        target: RSP-CMP-004
+        target: RSP-CMP-007
+      - type: allocated_to
+        target: RSP-CMP-008
   - id: RSP-REQ-018
     type: requirement
     title: Artifact catalogues, search and filters
@@ -252,7 +254,9 @@ artifacts:
       - type: addresses
         target: RSP-UC-003
       - type: allocated_to
-        target: RSP-CMP-004
+        target: RSP-CMP-007
+      - type: allocated_to
+        target: RSP-CMP-008
   - id: RSP-REQ-019
     type: requirement
     title: Artifact detail and relationship navigation
@@ -266,7 +270,9 @@ artifacts:
       - type: addresses
         target: RSP-UC-004
       - type: allocated_to
-        target: RSP-CMP-004
+        target: RSP-CMP-007
+      - type: allocated_to
+        target: RSP-CMP-008
   - id: RSP-REQ-020
     type: requirement
     title: Portal provenance
@@ -278,9 +284,11 @@ artifacts:
       - type: addresses
         target: RSP-UC-003
       - type: addresses
-        target: RSP-UC-006
+        target: RSP-UC-018
       - type: allocated_to
-        target: RSP-CMP-004
+        target: RSP-CMP-002
+      - type: allocated_to
+        target: RSP-CMP-007
   - id: RSP-REQ-021
     type: requirement
     title: Portal validation issues
@@ -293,6 +301,10 @@ artifacts:
         target: RSP-UC-003
       - type: allocated_to
         target: RSP-CMP-004
+      - type: allocated_to
+        target: RSP-CMP-007
+      - type: allocated_to
+        target: RSP-CMP-008
   - id: RSP-REQ-022
     type: requirement
     title: Interactive relationship graphs
@@ -306,7 +318,7 @@ artifacts:
       - type: addresses
         target: RSP-UC-004
       - type: allocated_to
-        target: RSP-CMP-004
+        target: RSP-CMP-008
   - id: RSP-REQ-023
     type: requirement
     title: CI and hosting compatibility
@@ -318,7 +330,11 @@ artifacts:
       - type: addresses
         target: RSP-UC-007
       - type: allocated_to
-        target: RSP-CMP-004
+        target: RSP-CMP-001
+      - type: allocated_to
+        target: RSP-CMP-007
+      - type: allocated_to
+        target: RSP-CMP-010
   - id: RSP-REQ-024
     type: requirement
     title: Requirement-to-test traceability
