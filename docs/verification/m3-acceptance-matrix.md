@@ -1,6 +1,6 @@
 # M3 independent acceptance matrix — draft
 
-All rows are independently identified acceptance criteria; their source contracts define mandatory behaviors, fixtures and expected oracles. The original 39 test IDs are retained as umbrella procedures, not evidence. Manual procedures are separate. All criteria unexecuted. Numeric budgets and exact executable fixture files remain planning deliverables; independent re-review must check obligation-level completeness rather than infer coverage from links.
+All rows are independently identified acceptance criteria; their source contracts define mandatory behaviors, fixtures and expected oracles. The original 39 test IDs are retained as umbrella procedures, not evidence. The 46 additional atomic refinements R2-01–46, their own requirement/test identities and decision/owner traces are in [m3-second-correction-criteria.md](m3-second-correction-criteria.md). Both indexes are required; 140 criterion IDs total. Manual procedures are separate. All criteria unexecuted. Numeric budgets and exact executable fixture files remain planning deliverables; independent re-review must check obligation-level completeness rather than infer coverage from links.
 
 ## Criterion index
 
@@ -129,6 +129,8 @@ All rows are independently identified acceptance criteria; their source contract
 | M3-D48 | QA-01–07 |
 | M3-D49 | WS-03–09 |
 | M3-D50 | CT-01–06 |
-| M3-D51 | FB-01–05 |
+| M3-D51 | FB-01–05; R2-43/44 |
+| M3-D52 | R2-01–03 |
+| M3-D53 | R2-41–43 |
 
-D01–D39 retain their original requirement/test mapping in m3-traceability.md. Each criterion has independent expected results, and is separately dispositioned in acceptance evidence. An umbrella test passes only when every applicable linked criterion passes and required manual evidence exists; missing/failed/skipped criteria are not passes. Review shall identify any unallocated obligation or criterion before approval.
+All second-correction refinements have their own independently observable expected result and typed requirement/test links; neither an umbrella pass nor an index alone substitutes for these results. D01–D39 retain their original requirement/test mapping in m3-traceability.md. Each criterion has independent expected results, and is separately dispositioned in acceptance evidence. An umbrella test passes only when every applicable linked criterion passes and required manual evidence exists; missing/failed/skipped criteria are not passes. Review shall identify any unallocated obligation or criterion before approval.
