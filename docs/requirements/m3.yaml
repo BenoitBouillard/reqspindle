@@ -379,3 +379,505 @@ artifacts:
     relationships:
       - {type: addresses, target: RSP-UC-024}
       - {type: allocated_to, target: RSP-CMP-009}
+  - id: RSP-REQ-104
+    type: requirement
+    title: "Diagnostic build from independently valid envelope"
+    status: draft
+    milestone: M3
+    description: "When a trustworthy common envelope and independently validated portal settings coexist with normal engineering configuration rejection, the build shall activate a diagnostic-only portal without dependent Git, source, resource or policy evaluation."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-080}
+      - {type: addresses, target: RSP-UC-017}
+      - {type: allocated_to, target: RSP-CMP-001}
+      - {type: allocated_to, target: RSP-CMP-003}
+      - {type: allocated_to, target: RSP-CMP-004}
+      - {type: allocated_to, target: RSP-CMP-007}
+  - id: RSP-REQ-105
+    type: requirement
+    title: "Reject untrustworthy common configuration"
+    status: draft
+    milestone: M3
+    description: "Build shall prevent generation from a missing, malformed, ambiguous, unsupported-version or structurally untrustworthy common envelope, retaining released terminal validation facts."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-080}
+      - {type: addresses, target: RSP-UC-017}
+      - {type: allocated_to, target: RSP-CMP-001}
+      - {type: allocated_to, target: RSP-CMP-002}
+      - {type: allocated_to, target: RSP-CMP-004}
+  - id: RSP-REQ-106
+    type: requirement
+    title: "Reject invalid portal options before evaluation"
+    status: draft
+    milestone: M3
+    description: "Build shall classify invalid applicable portal options as build configuration failure without invoking engineering resolution."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-082}
+      - {type: addresses, target: RSP-UC-017}
+      - {type: allocated_to, target: RSP-CMP-001}
+      - {type: allocated_to, target: RSP-CMP-004}
+      - {type: allocated_to, target: RSP-CMP-007}
+  - id: RSP-REQ-107
+    type: requirement
+    title: "Failed build never eligible"
+    status: draft
+    milestone: M3
+    description: "Every terminal failure shall be publication-ineligible even when a new verified generation remains active."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-081}
+      - {type: addresses, target: RSP-UC-021}
+      - {type: allocated_to, target: RSP-CMP-001}
+      - {type: allocated_to, target: RSP-CMP-007}
+      - {type: allocated_to, target: RSP-CMP-010}
+  - id: RSP-REQ-108
+    type: requirement
+    title: "Transport failure cannot authorize publication"
+    status: draft
+    milestone: M3
+    description: "Failed or incomplete delivery shall not create a trustworthy deployable decision or undo verified activation."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-082}
+      - {type: addresses, target: RSP-UC-017}
+      - {type: allocated_to, target: RSP-CMP-001}
+      - {type: allocated_to, target: RSP-CMP-004}
+      - {type: allocated_to, target: RSP-CMP-007}
+  - id: RSP-REQ-109
+    type: requirement
+    title: "Managed destination project compatibility"
+    status: draft
+    milestone: M3
+    description: "A structurally valid managed tree shall be replaceable only when its established ownership matches the authorized project under the managed destination compatibility rule."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-090}
+      - {type: addresses, target: RSP-UC-017}
+      - {type: allocated_to, target: RSP-CMP-007}
+  - id: RSP-REQ-110
+    type: requirement
+    title: "Recovery before new transaction"
+    status: draft
+    milestone: M3
+    description: "Prior interrupted transaction recovery shall be verified and completed under overlap-aware exclusion before a new transaction can stage or activate."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-090}
+      - {type: addresses, target: RSP-UC-017}
+      - {type: allocated_to, target: RSP-CMP-007}
+  - id: RSP-REQ-111
+    type: requirement
+    title: "Complete selected diagnostic projection"
+    status: draft
+    milestone: M3
+    description: "Every selected M2 diagnostic and every released field present in it shall remain available in successful portal output."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-089}
+      - {type: addresses, target: RSP-UC-017}
+      - {type: allocated_to, target: RSP-CMP-004}
+      - {type: allocated_to, target: RSP-CMP-007}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-112
+    type: requirement
+    title: "Authored values versus incidental data"
+    status: draft
+    milestone: M3
+    description: "All authorized authored values shall retain fidelity even when resembling credentials or absolute paths; only incidental operational data outside explicit projections shall be excluded."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-089}
+      - {type: addresses, target: RSP-UC-017}
+      - {type: allocated_to, target: RSP-CMP-007}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-113
+    type: requirement
+    title: "Separate disclosure authority"
+    status: draft
+    milestone: M3
+    description: "Technical eligibility shall never authorize dissemination of the exact generated content."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-089}
+      - {type: addresses, target: RSP-UC-021}
+      - {type: allocated_to, target: RSP-CMP-007}
+      - {type: allocated_to, target: RSP-CMP-010}
+  - id: RSP-REQ-114
+    type: requirement
+    title: "Exact authorized raster bytes"
+    status: draft
+    milestone: M3
+    description: "Only confined explicitly authorized valid referenced raster bytes shall be emitted, without transcoding or metadata removal."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-088}
+      - {type: addresses, target: RSP-UC-017}
+      - {type: allocated_to, target: RSP-CMP-002}
+      - {type: allocated_to, target: RSP-CMP-007}
+      - {type: allocated_to, target: RSP-CMP-008}
+      - {type: allocated_to, target: RSP-CMP-009}
+  - id: RSP-REQ-115
+    type: requirement
+    title: "Committed source link encoding"
+    status: draft
+    milestone: M3
+    description: "Configured source links shall encode logical components without changing scheme/authority or implying dirty content correspondence."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-079}
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-002}
+      - {type: allocated_to, target: RSP-CMP-007}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-116
+    type: requirement
+    title: "Independent media provenance"
+    status: draft
+    milestone: M3
+    description: "Official release reproduction shall bind committed-matching resources or independently pinned supplemental bytes without changing local D43 eligibility."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-096}
+      - {type: addresses, target: RSP-UC-021}
+      - {type: allocated_to, target: RSP-CMP-002}
+      - {type: allocated_to, target: RSP-CMP-007}
+      - {type: allocated_to, target: RSP-CMP-010}
+  - id: RSP-REQ-117
+    type: requirement
+    title: "Hybrid domain navigation"
+    status: draft
+    milestone: M3
+    description: "Engineering domain/type navigation and unified catalogue shall coexist with a distinct personal workspace entry."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-067}
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-007}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-118
+    type: requirement
+    title: "Dashboard descriptive widget counts"
+    status: draft
+    milestone: M3
+    description: "Optional dashboard widgets shall display descriptive counts from authoritative populations without assessment inference."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-068}
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-007}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-119
+    type: requirement
+    title: "Specialized catalogue metadata and columns"
+    status: draft
+    milestone: M3
+    description: "Specialized catalogues shall show applicable type-specific authored metadata and persist column preferences in the active workspace."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-069}
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-007}
+      - {type: allocated_to, target: RSP-CMP-008}
+      - {type: allocated_to, target: RSP-CMP-009}
+  - id: RSP-REQ-120
+    type: requirement
+    title: "Catalogue personal actions"
+    status: draft
+    milestone: M3
+    description: "Catalogue actions shall modify only personal favorite/list/annotation state for canonical identity."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-069}
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-008}
+      - {type: allocated_to, target: RSP-CMP-009}
+  - id: RSP-REQ-121
+    type: requirement
+    title: "Deterministic authored text search"
+    status: draft
+    milestone: M3
+    description: "Global and catalogue search shall apply documented normalization, field inclusion, term conjunction, ranking and deterministic ties."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-070}
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-122
+    type: requirement
+    title: "Five-state filter algebra"
+    status: draft
+    milestone: M3
+    description: "Combined predicates shall evaluate the complete documented OR/AND/NOT five-state algebra without vacuous negatives."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-070}
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-123
+    type: requirement
+    title: "Scoped diagnostic negatives"
+    status: draft
+    milestone: M3
+    description: "A negative diagnostic filter shall confirm absence only for a complete applicable scoped population."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-070}
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-124
+    type: requirement
+    title: "Saved and shared search state"
+    status: draft
+    milestone: M3
+    description: "Search state shall support reset, saved-view reevaluation and explicitly previewed nonpersonal URL sharing."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-070}
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-008}
+      - {type: allocated_to, target: RSP-CMP-009}
+  - id: RSP-REQ-125
+    type: requirement
+    title: "Detail field availability and lossless copy"
+    status: draft
+    milestone: M3
+    description: "Canonical detail shall distinguish absent optional fields from type-inapplicable fields and preserve exact normalized values in copy."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-071}
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-007}
+      - {type: allocated_to, target: RSP-CMP-008}
+      - {type: allocated_to, target: RSP-CMP-009}
+  - id: RSP-REQ-126
+    type: requirement
+    title: "Semantic direct-edge grouping"
+    status: draft
+    milestone: M3
+    description: "Direct relationships shall be grouped by exact type and semantic direction with related identity metadata."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-073}
+      - {type: addresses, target: RSP-UC-019}
+      - {type: allocated_to, target: RSP-CMP-007}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-127
+    type: requirement
+    title: "Direct edge filtering and catalogue jump"
+    status: draft
+    milestone: M3
+    description: "Relationship filters and sorts shall preserve exact direct tuples and jump to exact filtered related-ID set."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-073}
+      - {type: addresses, target: RSP-UC-019}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-128
+    type: requirement
+    title: "Shared-node collapse and recenter"
+    status: draft
+    milestone: M3
+    description: "Collapsing a graph traversal branch shall retain vertices reachable through another enabled branch."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-074}
+      - {type: addresses, target: RSP-UC-019}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-129
+    type: requirement
+    title: "Graph settings save and share"
+    status: draft
+    milestone: M3
+    description: "Graph settings shall be persistable and shareable without personal identifiers."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-074}
+      - {type: addresses, target: RSP-UC-019}
+      - {type: allocated_to, target: RSP-CMP-008}
+      - {type: allocated_to, target: RSP-CMP-009}
+  - id: RSP-REQ-130
+    type: requirement
+    title: "Coordinated decomposition views"
+    status: draft
+    milestone: M3
+    description: "Hierarchy, graph and catalogue shall coordinate on canonical identities without path enumeration or assessment propagation."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-075}
+      - {type: addresses, target: RSP-UC-019}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-131
+    type: requirement
+    title: "Diagnostic explorer dimensions"
+    status: draft
+    milestone: M3
+    description: "Diagnostic explorer shall search, filter, sort and group by each required dimension including artifactless records."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-076}
+      - {type: addresses, target: RSP-UC-020}
+      - {type: allocated_to, target: RSP-CMP-004}
+      - {type: allocated_to, target: RSP-CMP-007}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-132
+    type: requirement
+    title: "Diagnostic contextual navigation and export"
+    status: draft
+    milestone: M3
+    description: "Selected diagnostic export and contextual actions shall preserve exact records and scope completeness."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-076}
+      - {type: addresses, target: RSP-UC-020}
+      - {type: allocated_to, target: RSP-CMP-007}
+      - {type: allocated_to, target: RSP-CMP-008}
+      - {type: allocated_to, target: RSP-CMP-009}
+  - id: RSP-REQ-133
+    type: requirement
+    title: "Exact rule and policy explorer"
+    status: draft
+    milestone: M3
+    description: "Rule/policy explorer shall expose installed membership, effective settings origins and exact aggregate outcome rows without reevaluation."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-077}
+      - {type: addresses, target: RSP-UC-020}
+      - {type: allocated_to, target: RSP-CMP-003}
+      - {type: allocated_to, target: RSP-CMP-007}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-134
+    type: requirement
+    title: "Waiver explorer search and drill-down"
+    status: draft
+    milestone: M3
+    description: "Waiver explorer shall distinguish declared usage, hygiene and matching waived diagnostics and support search/filter/navigation."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-078}
+      - {type: addresses, target: RSP-UC-020}
+      - {type: allocated_to, target: RSP-CMP-003}
+      - {type: allocated_to, target: RSP-CMP-007}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-135
+    type: requirement
+    title: "Workspace preference and reference continuity"
+    status: draft
+    milestone: M3
+    description: "Personal preferences, favorites and explicit lists shall retain canonical references across graph absence and valid identity regeneration."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-099}
+      - {type: addresses, target: RSP-UC-022}
+      - {type: allocated_to, target: RSP-CMP-009}
+  - id: RSP-REQ-136
+    type: requirement
+    title: "Annotation targets and proposal fields"
+    status: draft
+    milestone: M3
+    description: "Annotations shall preserve exact structured target identity and optional authored proposal fields without allocating engineering IDs."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-100}
+      - {type: addresses, target: RSP-UC-023}
+      - {type: allocated_to, target: RSP-CMP-009}
+  - id: RSP-REQ-137
+    type: requirement
+    title: "Immutable revision equality"
+    status: draft
+    milestone: M3
+    description: "Immutable contribution equality shall include all canonical immutable fields, not package or local receipt data."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-101}
+      - {type: addresses, target: RSP-UC-023}
+      - {type: allocated_to, target: RSP-CMP-009}
+  - id: RSP-REQ-138
+    type: requirement
+    title: "All-ingress deletion protection"
+    status: draft
+    milestone: M3
+    description: "Deleted immutable content shall not silently reappear through direct import or backup merge."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-101}
+      - {type: addresses, target: RSP-UC-023}
+      - {type: allocated_to, target: RSP-CMP-009}
+  - id: RSP-REQ-139
+    type: requirement
+    title: "Reference-preserving merge conflict resolution"
+    status: draft
+    milestone: M3
+    description: "Preserve-both conflict resolution shall create a fresh mutable identity without remapping immutable original references."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-101}
+      - {type: addresses, target: RSP-UC-023}
+      - {type: allocated_to, target: RSP-CMP-009}
+  - id: RSP-REQ-140
+    type: requirement
+    title: "Durable handoff groups and receipts"
+    status: draft
+    milestone: M3
+    description: "Package receipt membership and personal handoff groups shall persist separately from immutable originals."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-103}
+      - {type: addresses, target: RSP-UC-024}
+      - {type: allocated_to, target: RSP-CMP-009}
+  - id: RSP-REQ-141
+    type: requirement
+    title: "Target existence before fingerprint comparison"
+    status: draft
+    milestone: M3
+    description: "A compatible exact target established absent in a complete applicable population shall compare missing before requiring a current fingerprint."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-102}
+      - {type: addresses, target: RSP-UC-023}
+      - {type: allocated_to, target: RSP-CMP-009}
+  - id: RSP-REQ-142
+    type: requirement
+    title: "Diagnostic comparison applicability"
+    status: draft
+    milestone: M3
+    description: "Diagnostic comparison shall distinguish known disabled scope, incomplete absence and complete absence."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-102}
+      - {type: addresses, target: RSP-UC-023}
+      - {type: allocated_to, target: RSP-CMP-009}
+  - id: RSP-REQ-143
+    type: requirement
+    title: "Independent artifact and field fingerprints"
+    status: draft
+    milestone: M3
+    description: "Artifact and specific target comparisons shall remain independent of unrelated revisions and location."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-102}
+      - {type: addresses, target: RSP-UC-023}
+      - {type: allocated_to, target: RSP-CMP-009}
+  - id: RSP-REQ-144
+    type: requirement
+    title: "Complete original versus attributed projection"
+    status: draft
+    milestone: M3
+    description: "Downstream handoff shall export exact immutable original or distinct projection retaining mandatory original fields and omission states."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-103}
+      - {type: addresses, target: RSP-UC-024}
+      - {type: allocated_to, target: RSP-CMP-009}
+  - id: RSP-REQ-145
+    type: requirement
+    title: "Projection disclosure and authority"
+    status: draft
+    milestone: M3
+    description: "Projection export shall reject removal of mandatory content and separate reviewer text and private information."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-103}
+      - {type: addresses, target: RSP-UC-024}
+      - {type: allocated_to, target: RSP-CMP-009}
+  - id: RSP-REQ-146
+    type: requirement
+    title: "Response correlation through disclosure projection"
+    status: draft
+    milestone: M3
+    description: "Response based on a projection shall retain exact original revision correlation and partial-context provenance."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-103}
+      - {type: addresses, target: RSP-UC-024}
+      - {type: allocated_to, target: RSP-CMP-009}
+  - id: RSP-REQ-147
+    type: requirement
+    title: "Received feedback organization"
+    status: draft
+    milestone: M3
+    description: "Received feedback view shall support independent filter/sort/group controls and reviewer records without altering originals."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-103}
+      - {type: addresses, target: RSP-UC-024}
+      - {type: allocated_to, target: RSP-CMP-009}
+  - id: RSP-REQ-148
+    type: requirement
+    title: "Installed-wheel self-hosting and scope boundary"
+    status: draft
+    milestone: M3
+    description: "Installed candidate wheel shall generate and consult the own-project baseline without inferred future-milestone assessments."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-096}
+      - {type: addresses, target: RSP-UC-025}
+      - {type: allocated_to, target: RSP-CMP-007}
+      - {type: allocated_to, target: RSP-CMP-008}
+      - {type: allocated_to, target: RSP-CMP-010}
+  - id: RSP-REQ-149
+    type: requirement
+    title: "Separate manual and automated evidence"
+    status: draft
+    milestone: M3
+    description: "Automated rehearsal results and manual permission/accessibility/dependency reviews shall be separately dispositioned."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-098}
+      - {type: addresses, target: RSP-UC-025}
+      - {type: allocated_to, target: RSP-CMP-010}
