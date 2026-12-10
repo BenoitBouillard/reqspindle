@@ -41,3 +41,15 @@ Human decisions D01–D51 completed on 2026-12-10; [decision register](../planni
 5. Prepare implementation plan, independent plan review and explicit human authorization before product implementation. Independent implementation verification and human acceptance precede release. Official publication requires separately authorized exact content and destination.
 
 This tracker records correction work still required; it is not a corrected normative baseline, approval record, or verification report.
+
+## Correction lot 1 — architecture and responsibility
+
+Proposed corrections for SR-001, SR-004 and SR-023; findings remain OPEN pending independent verification.
+
+| Finding | Changed normative draft sections | Remaining closure evidence |
+| --- | --- | --- |
+| SR-001 | architecture/components.yaml; architecture/architecture.md; ADR-009; requirements/requirements.yaml (only draft M3 entries); requirements/m3.yaml; verification/m3-traceability.md ownership reconciliation; architecture/m3-normalized-input.md ownership table | Lot 9 full obligation/test trace and independent review of component responsibilities and historical output preservation |
+| SR-004 | architecture/m3-normalized-input.md: record, waiver usage, resources, consistency and NI-01–07; architecture/m3-portal.md authority flow | Exact resource/rendering details in lot 3; build outcomes in lot 2; verify internal handoff and independent test oracles, then runtime evidence after authorization |
+| SR-023 | architecture/architecture.md and components.yaml future allocations; requirements/requirements.yaml REQ-020; risks/risks.yaml RSK-006–009; verification/m3-traceability.md negative boundary criteria | Complete cross-check of use cases and roadmap at lot 9; independent review |
+
+The architecture changes are specification-only. No M3 runtime implementation, executed acceptance cases or formal finding closure is claimed.
