@@ -17,4 +17,4 @@ The [bootstrap resolution record](../reviews/bootstrap-resolution.md) tracks spe
 
 M2 approved specification contracts and decisions: [decision register](m2-decisions.md). M1 requirements and historical contracts remain unchanged; M2 explicitly supersedes the applicable runtime output and diagnostic behavior in the M2 executable, as mapped in the approved transition contract. See [M2 baseline approval](../reviews/m2-baseline-approval.md); the project owner [accepted the verified M2 implementation](../reviews/m2-acceptance.md). The accepted M2 implementation was integrated into `main` for release `v0.2.0`.
 
-M3 human functional choices are consolidated in the [M3 decision register](m3-decisions.md). Formal specification and implementation authorization are pending.
+M3 human functional choices D01–D51 are complete and consolidated in the [M3 decision register](m3-decisions.md). The first independent review identified 25 findings; [specification correction and independent re-review](../reviews/m3-specification-resolution.md) are pending. Formal specification approval and implementation authorization have not been granted.
