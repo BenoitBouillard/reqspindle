@@ -1,11 +1,11 @@
 # M3 remaining technical and verification deliverables
 
-All 51 human functional decisions are recorded. The corrected normative drafts propose detailed contracts for all 25 findings; formal specification approval and implementation authorization remain absent. Independent re-review may identify gaps or human decisions still required.
+All 53 human functional decisions are recorded. The second independent review resolved 14 original findings, left 11 partial and added two Major findings. Six targeted correction lots propose resolutions for the remaining 12 blockers and one nonblocking partial finding. Formal specification approval and implementation authorization remain absent. Independent re-review may identify residual gaps.
 
 ## Before specification approval
 
 - Validate the exact corrected checkout with installed released M2 v0.2.0, record actual report, revision and comparison with pinned historical fixture.
-- Independent second review of all 25 findings, 51 decisions, 47 M3 draft requirements and 94 criterion IDs, including cross-contract consistency, exact obligation allocation, independent oracles and protected M1/M2 behavior.
+- Independent third review of 27 findings (focus on 12 remaining blockers and one partial nonblocking finding, check resolved findings for regressions), 53 decisions, 93 M3 draft requirements and 140 criterion IDs, including cross-contract consistency, obligation-level trace, independent oracles and protected M1/M2 behavior. Reassess coverage, not just counts.
 - Resolve blocking findings and obtain explicit human approval of the corrected specification revision.
 
 ## Before implementation authorization
@@ -22,4 +22,4 @@ All 51 human functional decisions are recorded. The corrected normative drafts p
 
 Owner/designated authority explicitly authorizes exact accepted release, generator/wheel, payload inventory/digests, audience and destination. GitHub Pages permissions and official target must be verified; no deployment attempted.
 
-No implementation or verification execution claimed by this record.
+The prior second-review evidence applies only to 591f376. No implementation or new validation execution claimed by this record.
