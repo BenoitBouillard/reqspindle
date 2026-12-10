@@ -1,6 +1,6 @@
 # M3 verification — draft, unexecuted
 
-Each decision maps to a draft requirement and draft test case; see [decision register](../planning/m3-decisions.md). This is an initial coverage map, not a claim of atomic completeness or passing evidence. Split compound requirements and test steps in independent specification review where necessary.
+Each decision maps to a draft requirement and draft test case; see [decision register](../planning/m3-decisions.md). The original requirement/test pairs are umbrella references. Independently identified observable criteria are indexed in [m3-acceptance-matrix.md](m3-acceptance-matrix.md); review obligation completeness, not only links. No passing evidence claimed.
 
 | Decision | Requirement | Test | Level |
 |---|---|---|---|
@@ -44,7 +44,7 @@ Each decision maps to a draft requirement and draft test case; see [decision reg
 | M3-D38 | RSP-REQ-102 | RSP-TST-071 | Acceptance (layered supporting tests required) |
 | M3-D39 | RSP-REQ-103 | RSP-TST-072 | Acceptance (layered supporting tests required) |
 
-Preserve all M1/M2 tests and public contracts. Use isolated PortalInput fixtures, static output checks, installed-wheel CLI tests, browser component/integration/E2E, manual accessibility and independent review. Risk-based Linux/Windows/macOS Python 3.11–3.14 and Chromium/Firefox/WebKit matrix; actual Safari/iOS/Android representative checks, no claim of equivalence to emulation. Reference datasets candidate 100/300, 1000/5000, 10000/50000, 50000/250000 artifacts/edges, within existing input limits for end-to-end; stress isolated generator where needed. Establish measured thresholds and reference environment before implementation acceptance; no arbitrary validity limits. Verify malformed/untrusted data, disclosure, storage failures, filesystem recovery, mixed generations, deterministic bytes and CI authorization. Record actual commit, environment, results and unresolved findings. No test executed yet. Independent specification review → human baseline approval → plan review → explicit implementation authorization → implementation verification → independent final review → human acceptance → release/publication.
+Preserve all M1/M2 tests and public contracts. Use isolated PortalInput fixtures, static output checks, installed-wheel CLI tests, browser component/integration/E2E, manual accessibility and independent review. Risk-based Linux/Windows/macOS Python 3.11–3.14 and Chromium/Firefox/WebKit matrix; actual Safari/iOS/Android representative checks, no claim of equivalence to emulation. Reference datasets candidate 100/300, 1000/5000, 10000/50000, 50000/250000 artifacts/edges, within existing input limits for end-to-end; stress isolated generator where needed. Establish measured thresholds and reference environment before implementation authorization; no arbitrary validity limits. Verify malformed/untrusted data, disclosure, storage failures, filesystem recovery, mixed generations, deterministic bytes and CI authorization. Record actual commit, environment, results and unresolved findings. No test executed yet. Independent specification review → human baseline approval → plan review → explicit implementation authorization → implementation verification → independent final review → human acceptance → release/publication.
 
 ## Ownership reconciliation — correction lot 1
 
@@ -66,3 +66,9 @@ The [normalized input contract](../architecture/m3-normalized-input.md) assigns 
 ## Lot 2 — independently identified configuration, build and status criteria
 
 The [configuration contract](../architecture/m3-configuration.md) defines CFG-A01–09, the [build contract](../architecture/m3-build.md) defines BLD-A01–08, and the [engineering status contract](../architecture/m3-status.md) defines ST-A01–08. Each row specifies inputs, independently expected facts and existing requirement, use case and test references. They are draft acceptance criteria, not executed results. Lot 9 shall reconcile each with atomic requirement obligations and add exact fixture references. Historical warning-only noncompliance must not be changed by modifying historical lifecycle records. Compare equivalent released M2 and candidate M3 engineering inputs; only the explicitly authorized additional config version and new build command differ.
+
+## Lots 3–10 reconciliation
+
+The independent acceptance matrix indexes 94 criteria across the ten detailed contracts and supplemental cases. Existing TST-034–072 reference criterion-level expected oracles; TST-073–075 provide explicit manual dependency/hosting, accessibility/device, and publication/permissions evidence. TST-067 is manual governance review. All remain draft. Complementary D40–D51 trace to the specific criterion groups in the matrix; original D01–D39 remain mapped above. No new authoritative assessment semantics. The independent reviewer must verify completeness against each decision and original finding; the matrix is not a claim that every atomic obligation is independently satisfied.
+
+Verification and approval gates are in [strategy.md](strategy.md). Preserve the pinned warning-only M2 fixture; corrected spec validation results must be recorded separately and may differ in draft artifact counts. No test execution in this correction.
