@@ -1,0 +1,26 @@
+{
+  "content_fingerprint": "1111111111111111111111111111111111111111111111111111111111111111",
+  "generation_id": "0000000000000000000000000000000000000000000000000000000000000000",
+  "generation_proof": "generation.json",
+  "generator_version": "0.3.0",
+  "inventory": [
+    {
+      "path": "index.html",
+      "sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+      "size": 1
+    }
+  ],
+  "kind": "reqspindle_portal",
+  "manifest_version": "0.1",
+  "ownership": {
+    "project_id": "12345678-0000-4000-8000-000000000001"
+  },
+  "provenance": {
+    "cleanliness": "unknown",
+    "project": null,
+    "project_id": "12345678-0000-4000-8000-000000000001",
+    "sources": []
+  },
+  "resources": [],
+  "unexpected": true
+}

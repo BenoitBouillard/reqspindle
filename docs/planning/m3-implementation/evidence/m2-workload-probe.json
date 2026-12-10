@@ -1,0 +1,299 @@
+{
+  "python": "3.12.14",
+  "kernel": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cgroup_cpu": "200000 100000",
+  "cgroup_memory": "8589934592",
+  "scope": "released M2 only; wall time calibration sanity check",
+  "runs": [
+    {
+      "fixture": "approved",
+      "command": [
+        "/tmp/reqspindle-m3-planning/venv/bin/reqspindle",
+        "validate",
+        "--project",
+        "/tmp/reqspindle-m3-planning/approved",
+        "--format",
+        "json"
+      ],
+      "observations": [
+        {
+          "wall_ns": 913812277,
+          "warmup": true,
+          "summary": {
+            "artifacts": 339,
+            "errors": 0,
+            "files": 23,
+            "infos": 0,
+            "waived": 0,
+            "warnings": 68
+          },
+          "edges": 797,
+          "sha256": "bed12821866775160bc3802ce94bd193eafa57ad7044d21c3b982c3e6c6568c5",
+          "provenance": [
+            {
+              "commit": "1e3fbd4fefce746599a01daf8f05da36a8228124",
+              "key": "reqspindle",
+              "workspace": "clean"
+            }
+          ],
+          "exit": 0
+        },
+        {
+          "wall_ns": 942854529,
+          "warmup": false,
+          "summary": {
+            "artifacts": 339,
+            "errors": 0,
+            "files": 23,
+            "infos": 0,
+            "waived": 0,
+            "warnings": 68
+          },
+          "edges": 797,
+          "sha256": "bed12821866775160bc3802ce94bd193eafa57ad7044d21c3b982c3e6c6568c5",
+          "provenance": [
+            {
+              "commit": "1e3fbd4fefce746599a01daf8f05da36a8228124",
+              "key": "reqspindle",
+              "workspace": "clean"
+            }
+          ],
+          "exit": 0
+        },
+        {
+          "wall_ns": 935357404,
+          "warmup": false,
+          "summary": {
+            "artifacts": 339,
+            "errors": 0,
+            "files": 23,
+            "infos": 0,
+            "waived": 0,
+            "warnings": 68
+          },
+          "edges": 797,
+          "sha256": "bed12821866775160bc3802ce94bd193eafa57ad7044d21c3b982c3e6c6568c5",
+          "provenance": [
+            {
+              "commit": "1e3fbd4fefce746599a01daf8f05da36a8228124",
+              "key": "reqspindle",
+              "workspace": "clean"
+            }
+          ],
+          "exit": 0
+        },
+        {
+          "wall_ns": 859797204,
+          "warmup": false,
+          "summary": {
+            "artifacts": 339,
+            "errors": 0,
+            "files": 23,
+            "infos": 0,
+            "waived": 0,
+            "warnings": 68
+          },
+          "edges": 797,
+          "sha256": "bed12821866775160bc3802ce94bd193eafa57ad7044d21c3b982c3e6c6568c5",
+          "provenance": [
+            {
+              "commit": "1e3fbd4fefce746599a01daf8f05da36a8228124",
+              "key": "reqspindle",
+              "workspace": "clean"
+            }
+          ],
+          "exit": 0
+        },
+        {
+          "wall_ns": 883221329,
+          "warmup": false,
+          "summary": {
+            "artifacts": 339,
+            "errors": 0,
+            "files": 23,
+            "infos": 0,
+            "waived": 0,
+            "warnings": 68
+          },
+          "edges": 797,
+          "sha256": "bed12821866775160bc3802ce94bd193eafa57ad7044d21c3b982c3e6c6568c5",
+          "provenance": [
+            {
+              "commit": "1e3fbd4fefce746599a01daf8f05da36a8228124",
+              "key": "reqspindle",
+              "workspace": "clean"
+            }
+          ],
+          "exit": 0
+        },
+        {
+          "wall_ns": 871356755,
+          "warmup": false,
+          "summary": {
+            "artifacts": 339,
+            "errors": 0,
+            "files": 23,
+            "infos": 0,
+            "waived": 0,
+            "warnings": 68
+          },
+          "edges": 797,
+          "sha256": "bed12821866775160bc3802ce94bd193eafa57ad7044d21c3b982c3e6c6568c5",
+          "provenance": [
+            {
+              "commit": "1e3fbd4fefce746599a01daf8f05da36a8228124",
+              "key": "reqspindle",
+              "workspace": "clean"
+            }
+          ],
+          "exit": 0
+        }
+      ]
+    },
+    {
+      "fixture": "workload-M",
+      "command": [
+        "/tmp/reqspindle-m3-planning/venv/bin/reqspindle",
+        "validate",
+        "--project",
+        "/tmp/reqspindle-m3-planning/workload-M",
+        "--format",
+        "json"
+      ],
+      "observations": [
+        {
+          "wall_ns": 2156878436,
+          "warmup": true,
+          "summary": {
+            "artifacts": 1000,
+            "errors": 0,
+            "files": 10,
+            "infos": 0,
+            "waived": 0,
+            "warnings": 0
+          },
+          "edges": 5000,
+          "sha256": "fa45c2465287d98e9c9c1a739f3573d277ff45ce6e03cddedb208e87c935b751",
+          "provenance": [
+            {
+              "commit": "3606d974a17eddb6b30a0115a262a5021030d57c",
+              "key": "workload",
+              "workspace": "clean"
+            }
+          ],
+          "exit": 0
+        },
+        {
+          "wall_ns": 2120094104,
+          "warmup": false,
+          "summary": {
+            "artifacts": 1000,
+            "errors": 0,
+            "files": 10,
+            "infos": 0,
+            "waived": 0,
+            "warnings": 0
+          },
+          "edges": 5000,
+          "sha256": "fa45c2465287d98e9c9c1a739f3573d277ff45ce6e03cddedb208e87c935b751",
+          "provenance": [
+            {
+              "commit": "3606d974a17eddb6b30a0115a262a5021030d57c",
+              "key": "workload",
+              "workspace": "clean"
+            }
+          ],
+          "exit": 0
+        },
+        {
+          "wall_ns": 2085445184,
+          "warmup": false,
+          "summary": {
+            "artifacts": 1000,
+            "errors": 0,
+            "files": 10,
+            "infos": 0,
+            "waived": 0,
+            "warnings": 0
+          },
+          "edges": 5000,
+          "sha256": "fa45c2465287d98e9c9c1a739f3573d277ff45ce6e03cddedb208e87c935b751",
+          "provenance": [
+            {
+              "commit": "3606d974a17eddb6b30a0115a262a5021030d57c",
+              "key": "workload",
+              "workspace": "clean"
+            }
+          ],
+          "exit": 0
+        },
+        {
+          "wall_ns": 2087125128,
+          "warmup": false,
+          "summary": {
+            "artifacts": 1000,
+            "errors": 0,
+            "files": 10,
+            "infos": 0,
+            "waived": 0,
+            "warnings": 0
+          },
+          "edges": 5000,
+          "sha256": "fa45c2465287d98e9c9c1a739f3573d277ff45ce6e03cddedb208e87c935b751",
+          "provenance": [
+            {
+              "commit": "3606d974a17eddb6b30a0115a262a5021030d57c",
+              "key": "workload",
+              "workspace": "clean"
+            }
+          ],
+          "exit": 0
+        },
+        {
+          "wall_ns": 2069960911,
+          "warmup": false,
+          "summary": {
+            "artifacts": 1000,
+            "errors": 0,
+            "files": 10,
+            "infos": 0,
+            "waived": 0,
+            "warnings": 0
+          },
+          "edges": 5000,
+          "sha256": "fa45c2465287d98e9c9c1a739f3573d277ff45ce6e03cddedb208e87c935b751",
+          "provenance": [
+            {
+              "commit": "3606d974a17eddb6b30a0115a262a5021030d57c",
+              "key": "workload",
+              "workspace": "clean"
+            }
+          ],
+          "exit": 0
+        },
+        {
+          "wall_ns": 2126937489,
+          "warmup": false,
+          "summary": {
+            "artifacts": 1000,
+            "errors": 0,
+            "files": 10,
+            "infos": 0,
+            "waived": 0,
+            "warnings": 0
+          },
+          "edges": 5000,
+          "sha256": "fa45c2465287d98e9c9c1a739f3573d277ff45ce6e03cddedb208e87c935b751",
+          "provenance": [
+            {
+              "commit": "3606d974a17eddb6b30a0115a262a5021030d57c",
+              "key": "workload",
+              "workspace": "clean"
+            }
+          ],
+          "exit": 0
+        }
+      ]
+    }
+  ]
+}

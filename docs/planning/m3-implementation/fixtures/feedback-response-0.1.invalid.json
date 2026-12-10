@@ -1,0 +1,22 @@
+{
+  "package_id": "12345678-0000-4000-8000-000000000006",
+  "package_kind": "feedback_response",
+  "payload": {
+    "responses": [
+      {
+        "disposition": "clarification_required",
+        "message": "Which tolerance applies?",
+        "original": {
+          "annotation_id": "12345678-0000-4000-8000-000000000002",
+          "contribution_revision_id": "12345678-0000-4000-8000-000000000003",
+          "project_id": "12345678-0000-4000-8000-000000000001"
+        },
+        "response_id": "12345678-0000-4000-8000-000000000004",
+        "reviewer": "Reviewer 1"
+      }
+    ]
+  },
+  "project_id": "12345678-0000-4000-8000-000000000001",
+  "schema_version": "0.1",
+  "unexpected": true
+}

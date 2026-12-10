@@ -1,0 +1,12 @@
+{
+  "facets": [],
+  "query": "motor speed",
+  "scope": "all",
+  "sort": {
+    "direction": "desc",
+    "field": "relevance"
+  },
+  "unexpected": true,
+  "v": 1,
+  "view": "catalogue"
+}

@@ -1,0 +1,296 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reqspindle.invalid/planning/m3/engineering-handoff-0.1.schema.json",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "package_id": {
+      "type": "string",
+      "maxLength": 36,
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+    },
+    "project_id": {
+      "type": "string",
+      "maxLength": 36,
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+    },
+    "package_kind": {
+      "const": "engineering_handoff"
+    },
+    "payload": {
+      "type": "object",
+      "properties": {
+        "originals": {
+          "type": "array",
+          "items": {
+            "$ref": "https://reqspindle.invalid/planning/m3/workspace-0.1.schema.json#/$defs/contribution"
+          },
+          "maxItems": 4096
+        },
+        "disclosure_projections": {
+          "type": "array",
+          "items": {
+            "$ref": "https://reqspindle.invalid/planning/m3/disclosure-projection-0.1.schema.json"
+          },
+          "maxItems": 4096
+        },
+        "review_recommendations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "review_id": {
+                "type": "string",
+                "maxLength": 36,
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+              },
+              "original": {
+                "type": "object",
+                "properties": {
+                  "project_id": {
+                    "type": "string",
+                    "maxLength": 36,
+                    "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+                  },
+                  "annotation_id": {
+                    "type": "string",
+                    "maxLength": 36,
+                    "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+                  },
+                  "contribution_revision_id": {
+                    "type": "string",
+                    "maxLength": 36,
+                    "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+                  }
+                },
+                "required": [
+                  "project_id",
+                  "annotation_id",
+                  "contribution_revision_id"
+                ],
+                "additionalProperties": false
+              },
+              "reviewer": {
+                "minLength": 1,
+                "type": "string",
+                "maxLength": 1024,
+                "pattern": "\\S"
+              },
+              "progress": {
+                "enum": [
+                  "pending",
+                  "in_review",
+                  "reviewed"
+                ]
+              },
+              "disposition": {
+                "enum": [
+                  "undecided",
+                  "recommend_acceptance",
+                  "recommend_partial_acceptance",
+                  "recommend_rejection",
+                  "clarification_required",
+                  "already_addressed",
+                  "defer",
+                  "out_of_scope"
+                ]
+              },
+              "rationale": {
+                "minLength": 1,
+                "type": "string",
+                "maxLength": 65536,
+                "pattern": "\\S"
+              },
+              "actions": {
+                "type": "array",
+                "items": {
+                  "minLength": 1,
+                  "type": "string",
+                  "maxLength": 4096,
+                  "pattern": "\\S"
+                },
+                "maxItems": 128
+              },
+              "external_refs": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "enum": [
+                        "issue",
+                        "commit",
+                        "pr",
+                        "decision",
+                        "release",
+                        "artifact"
+                      ]
+                    },
+                    "value": {
+                      "minLength": 1,
+                      "type": "string",
+                      "maxLength": 4096,
+                      "pattern": "\\S"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "value"
+                  ],
+                  "additionalProperties": false
+                },
+                "maxItems": 128,
+                "uniqueItems": true
+              },
+              "summary": {
+                "minLength": 1,
+                "type": "string",
+                "maxLength": 65536,
+                "pattern": "\\S"
+              },
+              "additional_context": {
+                "type": "object",
+                "properties": {
+                  "project_id": {
+                    "type": "string",
+                    "maxLength": 36,
+                    "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+                  },
+                  "target": {
+                    "$ref": "https://reqspindle.invalid/planning/m3/context-profiles-1.schema.json#/$defs/target"
+                  },
+                  "generation_id": {
+                    "type": "string",
+                    "maxLength": 64,
+                    "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+                  },
+                  "diagnostic_scope": {
+                    "$ref": "https://reqspindle.invalid/planning/m3/shared.schema.json#/$defs/diagnostic_scope"
+                  },
+                  "source": {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
+                      },
+                      "head": {
+                        "type": "string",
+                        "maxLength": 64,
+                        "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})(?![\\s\\S])"
+                      },
+                      "cleanliness": {
+                        "enum": [
+                          "clean",
+                          "dirty",
+                          "unknown"
+                        ]
+                      },
+                      "path": {
+                        "type": "string",
+                        "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))[^\\\\/\\x00-\\x1f]+(?:/[^\\\\/\\x00-\\x1f]+)*(?![\\s\\S])"
+                      },
+                      "location": {
+                        "$ref": "https://reqspindle.invalid/planning/m3/shared.schema.json#/$defs/m2_location"
+                      }
+                    },
+                    "required": [
+                      "source",
+                      "head",
+                      "cleanliness"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "fingerprints": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "https://reqspindle.invalid/planning/m3/context-profiles-1.schema.json#/$defs/fingerprint"
+                    },
+                    "maxItems": 9
+                  },
+                  "snapshot": {
+                    "type": "object",
+                    "properties": {
+                      "fields": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "selector": {
+                              "type": "string",
+                              "maxLength": 1024
+                            },
+                            "value": {}
+                          },
+                          "required": [
+                            "selector",
+                            "value"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "maxItems": 128
+                      },
+                      "omitted": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "maxLength": 1024
+                        },
+                        "maxItems": 128,
+                        "uniqueItems": true
+                      },
+                      "complete": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "fields",
+                      "omitted",
+                      "complete"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "project_id",
+                  "target",
+                  "generation_id"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "review_id",
+              "original",
+              "reviewer",
+              "progress",
+              "disposition"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 4096
+        },
+        "authority_notice": {
+          "const": "untrusted stakeholder content and non-authoritative reviewer recommendations; no engineering implementation authorization"
+        }
+      },
+      "required": [
+        "originals",
+        "disclosure_projections",
+        "review_recommendations",
+        "authority_notice"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "package_id",
+    "project_id",
+    "package_kind",
+    "payload"
+  ],
+  "additionalProperties": false
+}

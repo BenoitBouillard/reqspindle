@@ -1,0 +1,3 @@
+Python 3.12.14
+git version 2.56.1
+Linux 6.18.64 x86_64

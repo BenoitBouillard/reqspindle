@@ -1,0 +1,1161 @@
+{
+  "catalogue": [
+    {
+      "by_status": true,
+      "category": "lifecycle",
+      "code": "ACTIVE_ARTIFACT_REFERENCES_OBSOLETE",
+      "configurable": true,
+      "contextual_activation": "None.",
+      "defaults": [
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "warning",
+          "status": "draft"
+        },
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "warning",
+          "status": "in_review"
+        },
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "warning",
+          "status": "approved"
+        }
+      ],
+      "description": "A non-obsolete artifact references an obsolete artifact.",
+      "intrinsic_applicability": "Any edge from a non-obsolete source.",
+      "title": "Active artifact references obsolete",
+      "unit": "relationship",
+      "waivable": true
+    },
+    {
+      "by_status": true,
+      "category": "completeness",
+      "code": "ACTOR_UNUSED",
+      "configurable": true,
+      "contextual_activation": "At least one non-obsolete artifact of these types: use_case",
+      "defaults": [
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "off",
+          "status": "draft"
+        },
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "warning",
+          "status": "in_review"
+        },
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "warning",
+          "status": "approved"
+        },
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "off",
+          "status": "obsolete"
+        }
+      ],
+      "description": "A actor needs a direct incoming link (involves) to a non-obsolete artifact.",
+      "intrinsic_applicability": "All actor artifacts.",
+      "title": "Actor unused",
+      "unit": "artifact",
+      "waivable": true
+    },
+    {
+      "by_status": true,
+      "category": "lifecycle",
+      "code": "APPROVED_REQUIREMENT_FROM_UNAPPROVED",
+      "configurable": true,
+      "contextual_activation": "None.",
+      "defaults": [
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "warning",
+          "status": "approved"
+        }
+      ],
+      "description": "An approved requirement has a derives_from edge to a draft or in-review artifact.",
+      "intrinsic_applicability": "A derives_from edge from an approved requirement to a non-obsolete target.",
+      "title": "Approved requirement from unapproved",
+      "unit": "relationship",
+      "waivable": true
+    },
+    {
+      "by_status": true,
+      "category": "lifecycle",
+      "code": "APPROVED_REQUIREMENT_UNAPPROVED_ALLOCATION",
+      "configurable": true,
+      "contextual_activation": "None.",
+      "defaults": [
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "off",
+          "status": "approved"
+        }
+      ],
+      "description": "An approved requirement has a allocated_to edge to a draft or in-review artifact.",
+      "intrinsic_applicability": "A allocated_to edge from an approved requirement to a non-obsolete target.",
+      "title": "Approved requirement unapproved allocation",
+      "unit": "relationship",
+      "waivable": true
+    },
+    {
+      "by_status": true,
+      "category": "lifecycle",
+      "code": "APPROVED_REQUIREMENT_UNAPPROVED_USE_CASE",
+      "configurable": true,
+      "contextual_activation": "None.",
+      "defaults": [
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "warning",
+          "status": "approved"
+        }
+      ],
+      "description": "An approved requirement has a addresses edge to a draft or in-review artifact.",
+      "intrinsic_applicability": "A addresses edge from an approved requirement to a non-obsolete target.",
+      "title": "Approved requirement unapproved use case",
+      "unit": "relationship",
+      "waivable": true
+    },
+    {
+      "by_status": false,
+      "category": "integrity",
+      "code": "ARTIFACT_ID_INVALID",
+      "configurable": false,
+      "contextual_activation": "None.",
+      "defaults": [
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "error",
+          "status": null
+        }
+      ],
+      "description": "Artifact identifier is invalid for its type.",
+      "intrinsic_applicability": "Mandatory artifact integrity check.",
+      "title": "Artifact id invalid",
+      "unit": "artifact",
+      "waivable": false
+    },
+    {
+      "by_status": false,
+      "category": "integrity",
+      "code": "ARTIFACT_SCHEMA_INVALID",
+      "configurable": false,
+      "contextual_activation": "None.",
+      "defaults": [
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "error",
+          "status": null
+        }
+      ],
+      "description": "Artifact data does not conform to its schema.",
+      "intrinsic_applicability": "Mandatory artifact integrity check.",
+      "title": "Artifact schema invalid",
+      "unit": "artifact",
+      "waivable": false
+    },
+    {
+      "by_status": false,
+      "category": "integrity",
+      "code": "ARTIFACT_TYPE_UNKNOWN",
+      "configurable": false,
+      "contextual_activation": "None.",
+      "defaults": [
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "error",
+          "status": null
+        }
+      ],
+      "description": "Artifact type is unknown.",
+      "intrinsic_applicability": "Mandatory artifact integrity check.",
+      "title": "Artifact type unknown",
+      "unit": "artifact",
+      "waivable": false
+    },
+    {
+      "by_status": false,
+      "category": "integrity",
+      "code": "ARTIFACT_VERSION_UNSUPPORTED",
+      "configurable": false,
+      "contextual_activation": "None.",
+      "defaults": [
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "error",
+          "status": null
+        }
+      ],
+      "description": "The artifact schema version is unsupported.",
+      "intrinsic_applicability": "Mandatory file integrity check.",
+      "title": "Artifact version unsupported",
+      "unit": "file",
+      "waivable": false
+    },
+    {
+      "by_status": true,
+      "category": "completeness",
+      "code": "COMPONENT_UNUSED",
+      "configurable": true,
+      "contextual_activation": "At least one non-obsolete artifact of these types: requirement, interface",
+      "defaults": [
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "off",
+          "status": "draft"
+        },
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "off",
+          "status": "in_review"
+        },
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "off",
+          "status": "approved"
+        },
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "off",
+          "status": "obsolete"
+        }
+      ],
+      "description": "A component needs a direct incoming link (allocated_to, connects) to a non-obsolete artifact.",
+      "intrinsic_applicability": "All component artifacts.",
+      "title": "Component unused",
+      "unit": "artifact",
+      "waivable": true
+    },
+    {
+      "by_status": false,
+      "category": "integrity",
+      "code": "CONFIG_INVALID",
+      "configurable": false,
+      "contextual_activation": "None.",
+      "defaults": [
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "error",
+          "status": null
+        }
+      ],
+      "description": "The project configuration is invalid.",
+      "intrinsic_applicability": "Mandatory project integrity check.",
+      "title": "Config invalid",
+      "unit": "project",
+      "waivable": false
+    },
+    {
+      "by_status": false,
+      "category": "integrity",
+      "code": "CONFIG_MISSING",
+      "configurable": false,
+      "contextual_activation": "None.",
+      "defaults": [
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "error",
+          "status": null
+        }
+      ],
+      "description": "The project configuration is missing.",
+      "intrinsic_applicability": "Mandatory project integrity check.",
+      "title": "Config missing",
+      "unit": "project",
+      "waivable": false
+    },
+    {
+      "by_status": false,
+      "category": "integrity",
+      "code": "CONFIG_VERSION_UNSUPPORTED",
+      "configurable": false,
+      "contextual_activation": "None.",
+      "defaults": [
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "error",
+          "status": null
+        }
+      ],
+      "description": "The configuration version is unsupported.",
+      "intrinsic_applicability": "Mandatory project integrity check.",
+      "title": "Config version unsupported",
+      "unit": "project",
+      "waivable": false
+    },
+    {
+      "by_status": true,
+      "category": "completeness",
+      "code": "DECISION_WITHOUT_SUBJECT",
+      "configurable": true,
+      "contextual_activation": "At least one non-obsolete artifact of these types: requirement, component, interface",
+      "defaults": [
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "off",
+          "status": "draft"
+        },
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "off",
+          "status": "in_review"
+        },
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "off",
+          "status": "approved"
+        },
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "off",
+          "status": "obsolete"
+        }
+      ],
+      "description": "A decision needs a direct outgoing link (documents) to a non-obsolete artifact.",
+      "intrinsic_applicability": "All decision artifacts.",
+      "title": "Decision without subject",
+      "unit": "artifact",
+      "waivable": true
+    },
+    {
+      "by_status": false,
+      "category": "integrity",
+      "code": "DECOMPOSITION_CYCLE",
+      "configurable": false,
+      "contextual_activation": "None.",
+      "defaults": [
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "error",
+          "status": null
+        }
+      ],
+      "description": "Requirements form a decomposition cycle.",
+      "intrinsic_applicability": "Maximal cyclic groups of requirements connected by derives_from.",
+      "title": "Decomposition cycle",
+      "unit": "group",
+      "waivable": false
+    },
+    {
+      "by_status": false,
+      "category": "integrity",
+      "code": "DUPLICATE_ID",
+      "configurable": false,
+      "contextual_activation": "None.",
+      "defaults": [
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "error",
+          "status": null
+        }
+      ],
+      "description": "Artifact identifier has multiple declarations.",
+      "intrinsic_applicability": "Mandatory artifact integrity check.",
+      "title": "Duplicate id",
+      "unit": "artifact",
+      "waivable": false
+    },
+    {
+      "by_status": false,
+      "category": "integrity",
+      "code": "INPUT_COUNT_LIMIT",
+      "configurable": false,
+      "contextual_activation": "None.",
+      "defaults": [
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "error",
+          "status": null
+        }
+      ],
+      "description": "The collection exceeds the file count limit.",
+      "intrinsic_applicability": "Mandatory project integrity check.",
+      "title": "Input count limit",
+      "unit": "project",
+      "waivable": false
+    },
+    {
+      "by_status": false,
+      "category": "integrity",
+      "code": "INPUT_DEPTH_LIMIT",
+      "configurable": false,
+      "contextual_activation": "None.",
+      "defaults": [
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "error",
+          "status": null
+        }
+      ],
+      "description": "The document exceeds the YAML depth limit.",
+      "intrinsic_applicability": "Mandatory file integrity check.",
+      "title": "Input depth limit",
+      "unit": "file",
+      "waivable": false
+    },
+    {
+      "by_status": false,
+      "category": "integrity",
+      "code": "INPUT_ENCODING_INVALID",
+      "configurable": false,
+      "contextual_activation": "None.",
+      "defaults": [
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "error",
+          "status": null
+        }
+      ],
+      "description": "Input is not valid UTF-8 without a BOM.",
+      "intrinsic_applicability": "Mandatory file integrity check.",
+      "title": "Input encoding invalid",
+      "unit": "file",
+      "waivable": false
+    },
+    {
+      "by_status": false,
+      "category": "integrity",
+      "code": "INPUT_FILE_LIMIT",
+      "configurable": false,
+      "contextual_activation": "None.",
+      "defaults": [
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "error",
+          "status": null
+        }
+      ],
+      "description": "An input file exceeds the byte limit.",
+      "intrinsic_applicability": "Mandatory file integrity check.",
+      "title": "Input file limit",
+      "unit": "file",
+      "waivable": false
+    },
+    {
+      "by_status": false,
+      "category": "integrity",
+      "code": "INPUT_TOTAL_LIMIT",
+      "configurable": false,
+      "contextual_activation": "None.",
+      "defaults": [
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "error",
+          "status": null
+        }
+      ],
+      "description": "The collection exceeds the total byte limit.",
+      "intrinsic_applicability": "Mandatory project integrity check.",
+      "title": "Input total limit",
+      "unit": "project",
+      "waivable": false
+    },
+    {
+      "by_status": true,
+      "category": "completeness",
+      "code": "INTERFACE_WITHOUT_COMPONENT",
+      "configurable": true,
+      "contextual_activation": "At least one non-obsolete artifact of these types: component",
+      "defaults": [
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "off",
+          "status": "draft"
+        },
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "warning",
+          "status": "in_review"
+        },
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "warning",
+          "status": "approved"
+        },
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "off",
+          "status": "obsolete"
+        }
+      ],
+      "description": "A interface needs a direct outgoing link (connects) to a non-obsolete artifact.",
+      "intrinsic_applicability": "All interface artifacts.",
+      "title": "Interface without component",
+      "unit": "artifact",
+      "waivable": true
+    },
+    {
+      "by_status": true,
+      "category": "completeness",
+      "code": "INTERFACE_WITHOUT_REQUIREMENT",
+      "configurable": true,
+      "contextual_activation": "At least one non-obsolete artifact of these types: requirement",
+      "defaults": [
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "off",
+          "status": "draft"
+        },
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "off",
+          "status": "in_review"
+        },
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "off",
+          "status": "approved"
+        },
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "off",
+          "status": "obsolete"
+        }
+      ],
+      "description": "A interface needs a direct incoming link (allocated_to) to a non-obsolete artifact.",
+      "intrinsic_applicability": "All interface artifacts.",
+      "title": "Interface without requirement",
+      "unit": "artifact",
+      "waivable": true
+    },
+    {
+      "by_status": false,
+      "category": "integrity",
+      "code": "MARKDOWN_INVALID",
+      "configurable": false,
+      "contextual_activation": "None.",
+      "defaults": [
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "error",
+          "status": null
+        }
+      ],
+      "description": "Markdown front matter is invalid.",
+      "intrinsic_applicability": "Mandatory file integrity check.",
+      "title": "Markdown invalid",
+      "unit": "file",
+      "waivable": false
+    },
+    {
+      "by_status": false,
+      "category": "integrity",
+      "code": "NAMESPACE_NOT_ALLOWED",
+      "configurable": false,
+      "contextual_activation": "None.",
+      "defaults": [
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "error",
+          "status": null
+        }
+      ],
+      "description": "Artifact namespace is not admitted.",
+      "intrinsic_applicability": "Mandatory artifact integrity check.",
+      "title": "Namespace not allowed",
+      "unit": "artifact",
+      "waivable": false
+    },
+    {
+      "by_status": false,
+      "category": "integrity",
+      "code": "NO_ARTIFACTS",
+      "configurable": false,
+      "contextual_activation": "None.",
+      "defaults": [
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "error",
+          "status": null
+        }
+      ],
+      "description": "No eligible artifacts were found.",
+      "intrinsic_applicability": "Mandatory project integrity check.",
+      "title": "No artifacts",
+      "unit": "project",
+      "waivable": false
+    },
+    {
+      "by_status": false,
+      "category": "integrity",
+      "code": "PATH_UNSAFE",
+      "configurable": false,
+      "contextual_activation": "None.",
+      "defaults": [
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "error",
+          "status": null
+        }
+      ],
+      "description": "A selected path is unsafe.",
+      "intrinsic_applicability": "Mandatory project integrity check.",
+      "title": "Path unsafe",
+      "unit": "project",
+      "waivable": false
+    },
+    {
+      "by_status": false,
+      "category": "integrity",
+      "code": "RELATION_CARDINALITY_INVALID",
+      "configurable": false,
+      "contextual_activation": "None.",
+      "defaults": [
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "error",
+          "status": null
+        }
+      ],
+      "description": "The artifact has an invalid number of required relationships.",
+      "intrinsic_applicability": "Mandatory relationship integrity check.",
+      "title": "Relation cardinality invalid",
+      "unit": "relationship",
+      "waivable": false
+    },
+    {
+      "by_status": false,
+      "category": "integrity",
+      "code": "RELATION_DUPLICATE",
+      "configurable": false,
+      "contextual_activation": "None.",
+      "defaults": [
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "error",
+          "status": null
+        }
+      ],
+      "description": "The relationship is authored more than once.",
+      "intrinsic_applicability": "Mandatory relationship integrity check.",
+      "title": "Relation duplicate",
+      "unit": "relationship",
+      "waivable": false
+    },
+    {
+      "by_status": false,
+      "category": "integrity",
+      "code": "RELATION_ENDPOINT_INVALID",
+      "configurable": false,
+      "contextual_activation": "None.",
+      "defaults": [
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "error",
+          "status": null
+        }
+      ],
+      "description": "Relationship endpoint type is not allowed.",
+      "intrinsic_applicability": "Mandatory relationship integrity check.",
+      "title": "Relation endpoint invalid",
+      "unit": "relationship",
+      "waivable": false
+    },
+    {
+      "by_status": false,
+      "category": "integrity",
+      "code": "RELATION_SELF_LINK",
+      "configurable": false,
+      "contextual_activation": "None.",
+      "defaults": [
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "error",
+          "status": null
+        }
+      ],
+      "description": "A relationship cannot target its own artifact.",
+      "intrinsic_applicability": "Mandatory relationship integrity check.",
+      "title": "Relation self link",
+      "unit": "relationship",
+      "waivable": false
+    },
+    {
+      "by_status": false,
+      "category": "integrity",
+      "code": "RELATION_TARGET_AMBIGUOUS",
+      "configurable": false,
+      "contextual_activation": "None.",
+      "defaults": [
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "error",
+          "status": null
+        }
+      ],
+      "description": "Relationship target has multiple declarations.",
+      "intrinsic_applicability": "Mandatory relationship integrity check.",
+      "title": "Relation target ambiguous",
+      "unit": "relationship",
+      "waivable": false
+    },
+    {
+      "by_status": false,
+      "category": "integrity",
+      "code": "RELATION_TARGET_INVALID",
+      "configurable": false,
+      "contextual_activation": "None.",
+      "defaults": [
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "error",
+          "status": null
+        }
+      ],
+      "description": "Relationship target is invalid.",
+      "intrinsic_applicability": "Mandatory relationship integrity check.",
+      "title": "Relation target invalid",
+      "unit": "relationship",
+      "waivable": false
+    },
+    {
+      "by_status": false,
+      "category": "integrity",
+      "code": "RELATION_TARGET_MISSING",
+      "configurable": false,
+      "contextual_activation": "None.",
+      "defaults": [
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "error",
+          "status": null
+        }
+      ],
+      "description": "Relationship target is missing.",
+      "intrinsic_applicability": "Mandatory relationship integrity check.",
+      "title": "Relation target missing",
+      "unit": "relationship",
+      "waivable": false
+    },
+    {
+      "by_status": false,
+      "category": "integrity",
+      "code": "RELATION_TYPE_UNKNOWN",
+      "configurable": false,
+      "contextual_activation": "None.",
+      "defaults": [
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "error",
+          "status": null
+        }
+      ],
+      "description": "Relationship type is unknown.",
+      "intrinsic_applicability": "Mandatory relationship integrity check.",
+      "title": "Relation type unknown",
+      "unit": "relationship",
+      "waivable": false
+    },
+    {
+      "by_status": true,
+      "category": "completeness",
+      "code": "REQUIREMENT_WITHOUT_ALLOCATION",
+      "configurable": true,
+      "contextual_activation": "At least one non-obsolete artifact of these types: component, interface",
+      "defaults": [
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "off",
+          "status": "draft"
+        },
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "warning",
+          "status": "in_review"
+        },
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "warning",
+          "status": "approved"
+        },
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "off",
+          "status": "obsolete"
+        }
+      ],
+      "description": "A requirement needs a direct outgoing link (allocated_to) to a non-obsolete artifact.",
+      "intrinsic_applicability": "All requirement artifacts.",
+      "title": "Requirement without allocation",
+      "unit": "artifact",
+      "waivable": true
+    },
+    {
+      "by_status": true,
+      "category": "completeness",
+      "code": "REQUIREMENT_WITHOUT_ORIGIN",
+      "configurable": true,
+      "contextual_activation": "At least one non-obsolete artifact of these types: use_case",
+      "defaults": [
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "off",
+          "status": "draft"
+        },
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "warning",
+          "status": "in_review"
+        },
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "warning",
+          "status": "approved"
+        },
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "off",
+          "status": "obsolete"
+        }
+      ],
+      "description": "A requirement needs a direct outgoing link (addresses, derives_from) to a non-obsolete artifact.",
+      "intrinsic_applicability": "All requirement artifacts.",
+      "title": "Requirement without origin",
+      "unit": "artifact",
+      "waivable": true
+    },
+    {
+      "by_status": true,
+      "category": "completeness",
+      "code": "RISK_WITHOUT_MITIGATION",
+      "configurable": true,
+      "contextual_activation": "At least one non-obsolete artifact of these types: requirement",
+      "defaults": [
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "off",
+          "status": "draft"
+        },
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "off",
+          "status": "in_review"
+        },
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "off",
+          "status": "approved"
+        },
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "off",
+          "status": "obsolete"
+        }
+      ],
+      "description": "A risk needs a direct incoming link (mitigates) to a non-obsolete artifact.",
+      "intrinsic_applicability": "All risk artifacts.",
+      "title": "Risk without mitigation",
+      "unit": "artifact",
+      "waivable": true
+    },
+    {
+      "by_status": false,
+      "category": "integrity",
+      "code": "SOURCE_COUNT_UNSUPPORTED",
+      "configurable": false,
+      "contextual_activation": "None.",
+      "defaults": [
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "error",
+          "status": null
+        }
+      ],
+      "description": "Exactly one source is supported.",
+      "intrinsic_applicability": "Mandatory project integrity check.",
+      "title": "Source count unsupported",
+      "unit": "project",
+      "waivable": false
+    },
+    {
+      "by_status": true,
+      "category": "completeness",
+      "code": "USE_CASE_WITHOUT_ACTOR",
+      "configurable": true,
+      "contextual_activation": "At least one non-obsolete artifact of these types: actor",
+      "defaults": [
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "off",
+          "status": "draft"
+        },
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "warning",
+          "status": "in_review"
+        },
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "warning",
+          "status": "approved"
+        },
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "off",
+          "status": "obsolete"
+        }
+      ],
+      "description": "A use_case needs a direct outgoing link (involves) to a non-obsolete artifact.",
+      "intrinsic_applicability": "All use_case artifacts.",
+      "title": "Use case without actor",
+      "unit": "artifact",
+      "waivable": true
+    },
+    {
+      "by_status": true,
+      "category": "completeness",
+      "code": "USE_CASE_WITHOUT_REQUIREMENT",
+      "configurable": true,
+      "contextual_activation": "At least one non-obsolete artifact of these types: requirement",
+      "defaults": [
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "off",
+          "status": "draft"
+        },
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "warning",
+          "status": "in_review"
+        },
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "warning",
+          "status": "approved"
+        },
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "off",
+          "status": "obsolete"
+        }
+      ],
+      "description": "A use_case needs a direct incoming link (addresses) to a non-obsolete artifact.",
+      "intrinsic_applicability": "All use_case artifacts.",
+      "title": "Use case without requirement",
+      "unit": "artifact",
+      "waivable": true
+    },
+    {
+      "by_status": false,
+      "category": "waiver",
+      "code": "WAIVER_UNUSED",
+      "configurable": true,
+      "contextual_activation": "None.",
+      "defaults": [
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "warning",
+          "status": null
+        }
+      ],
+      "description": "The declared waiver did not match a violation.",
+      "intrinsic_applicability": "All declared waivers.",
+      "title": "Waiver unused",
+      "unit": "waiver",
+      "waivable": false
+    },
+    {
+      "by_status": false,
+      "category": "integrity",
+      "code": "YAML_INVALID",
+      "configurable": false,
+      "contextual_activation": "None.",
+      "defaults": [
+        {
+          "bypass_context": false,
+          "origin": "built_in",
+          "severity": "error",
+          "status": null
+        }
+      ],
+      "description": "Input does not conform to the strict YAML profile.",
+      "intrinsic_applicability": "Mandatory file integrity check.",
+      "title": "Yaml invalid",
+      "unit": "file",
+      "waivable": false
+    }
+  ],
+  "diagnostic_scope": [
+    {
+      "availability": "unavailable"
+    }
+  ],
+  "diagnostics": [
+    {
+      "artifact_id": null,
+      "code": "CONFIG_INVALID",
+      "details_complete": true,
+      "location": {
+        "path": "reqspindle.yaml",
+        "source": null
+      },
+      "message": "Project configuration does not satisfy the supported schema.",
+      "related_location_count": 0,
+      "related_locations": [],
+      "severity": "error"
+    }
+  ],
+  "evaluation": {
+    "evaluation_complete": false,
+    "exit_code": 1,
+    "graph_available": false,
+    "integrity": "not_evaluated",
+    "policy_compliance": "not_evaluated",
+    "restitution": {
+      "diagnostic_counts": {
+        "detected": 1,
+        "exported": 1,
+        "omitted": 0
+      },
+      "diagnostics_complete": true
+    },
+    "status": "invalid",
+    "summary": {
+      "artifacts": 0,
+      "errors": 1,
+      "files": 0,
+      "infos": 0,
+      "waived": 0,
+      "warnings": 0
+    }
+  },
+  "graph": null,
+  "input_version": 1,
+  "mode": "diagnostic_only",
+  "portal_options": {
+    "output_dir": {
+      "origin": "built_in",
+      "value": "build/portal"
+    },
+    "presentation.graph_edges": {
+      "origin": "built_in",
+      "value": 250
+    },
+    "presentation.graph_nodes": {
+      "origin": "built_in",
+      "value": 100
+    },
+    "presentation.page_size": {
+      "origin": "built_in",
+      "value": 50
+    },
+    "presentation.theme": {
+      "origin": "built_in",
+      "value": "system"
+    },
+    "project_id": {
+      "origin": "project",
+      "value": "12345678-0000-4000-8000-000000000001"
+    },
+    "publication.policy": {
+      "origin": "project",
+      "value": "diagnostic_allowed"
+    },
+    "publication.require_clean": {
+      "origin": "project",
+      "value": false
+    },
+    "resources.include": {
+      "origin": "built_in",
+      "value": []
+    },
+    "source_links.file_url": {
+      "origin": "built_in",
+      "value": null
+    },
+    "source_links.revision_url": {
+      "origin": "built_in",
+      "value": null
+    }
+  },
+  "provenance": {
+    "cleanliness": "unknown",
+    "project": null,
+    "project_id": "12345678-0000-4000-8000-000000000001",
+    "sources": []
+  },
+  "qualified_restitution": true,
+  "resources": [],
+  "results": null,
+  "settings": null,
+  "waiver_usage": null,
+  "waivers": null
+}

@@ -1,0 +1,26 @@
+{
+  "active": {
+    "birth_ns": "1796860800000000000",
+    "device": "2049",
+    "inode": "1026",
+    "platform": "linux"
+  },
+  "association_version": 1,
+  "leaf": "portal",
+  "manifest_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+  "parent": {
+    "birth_ns": "1796860800000000000",
+    "device": "2049",
+    "inode": "1025",
+    "platform": "linux"
+  },
+  "project": "Example",
+  "root": {
+    "birth_ns": "1796860800000000000",
+    "device": "2049",
+    "inode": "1024",
+    "platform": "linux"
+  },
+  "source": "example",
+  "unexpected": true
+}

@@ -1,0 +1,108 @@
+{
+  "annotations": [],
+  "contributions": [
+    {
+      "annotation_id": "12345678-0000-4000-8000-000000000002",
+      "annotation_type": "comment",
+      "body": "Authored text",
+      "contribution_revision_id": "12345678-0000-4000-8000-000000000003",
+      "contributor": "Contributor 1",
+      "original_context": {
+        "omissions": {
+          "diagnostic_scope": "unavailable_in_original",
+          "fingerprints": "unavailable_in_original",
+          "generation_id": "unavailable_in_original",
+          "snapshot": "unavailable_in_original",
+          "source": "unavailable_in_original"
+        }
+      },
+      "project_id": "12345678-0000-4000-8000-000000000001",
+      "selected_context": {
+        "omissions": {
+          "diagnostic_scope": "unavailable_in_original",
+          "fingerprints": "unavailable_in_original",
+          "generation_id": "unavailable_in_original",
+          "snapshot": "unavailable_in_original",
+          "source": "unavailable_in_original"
+        }
+      },
+      "target": {
+        "artifact_id": "EX-REQ-001",
+        "project_id": "12345678-0000-4000-8000-000000000001",
+        "type": "artifact"
+      }
+    }
+  ],
+  "deletion_refs": [],
+  "disclosure_projections": [
+    {
+      "annotation_type": "comment",
+      "body": "Authored text",
+      "contributor": "Contributor 1",
+      "kind": "disclosure_projection",
+      "omissions": {
+        "cleanliness": "unavailable_in_original",
+        "created_at": "unavailable_in_original",
+        "diagnostic_scope": "unavailable_in_original",
+        "fingerprints": "unavailable_in_original",
+        "generation_id": "unavailable_in_original",
+        "head": "unavailable_in_original",
+        "location": "unavailable_in_original",
+        "original_contribution_digest": "unavailable_in_original",
+        "path": "unavailable_in_original",
+        "previous_revision_id": "unavailable_in_original",
+        "priority": "unavailable_in_original",
+        "proposed_content": "unavailable_in_original",
+        "rationale": "unavailable_in_original",
+        "secondary_refs": "unavailable_in_original",
+        "snapshot": "unavailable_in_original",
+        "source_key": "unavailable_in_original",
+        "title": "unavailable_in_original",
+        "updated_at": "unavailable_in_original"
+      },
+      "original": {
+        "annotation_id": "12345678-0000-4000-8000-000000000002",
+        "contribution_revision_id": "12345678-0000-4000-8000-000000000003",
+        "project_id": "12345678-0000-4000-8000-000000000001"
+      },
+      "projecting_reviewer": "Reviewer 1",
+      "projection_fingerprint": "0000000000000000000000000000000000000000000000000000000000000000",
+      "projection_id": "12345678-0000-4000-8000-000000000005",
+      "schema_version": "0.1",
+      "selected": {},
+      "target": {
+        "artifact_id": "EX-REQ-001",
+        "project_id": "12345678-0000-4000-8000-000000000001",
+        "type": "artifact"
+      }
+    }
+  ],
+  "favorites": [],
+  "handoff_groups": [],
+  "preferences": [],
+  "project_id": "12345678-0000-4000-8000-000000000001",
+  "projection_retention_exceptions": [],
+  "receipt_associations": {
+    "entries": [],
+    "packages": []
+  },
+  "responses": [
+    {
+      "disposition": "clarification_required",
+      "message": "Which tolerance applies?",
+      "original": {
+        "annotation_id": "12345678-0000-4000-8000-000000000002",
+        "contribution_revision_id": "12345678-0000-4000-8000-000000000003",
+        "project_id": "12345678-0000-4000-8000-000000000001"
+      },
+      "response_id": "12345678-0000-4000-8000-000000000004",
+      "reviewer": "Reviewer 1"
+    }
+  ],
+  "review_lists": [],
+  "review_records": [],
+  "saved_views": [],
+  "schema_version": "0.1",
+  "workspace_id": "12345678-0000-4000-8000-000000000002",
+  "workspace_revision": "12345678-0000-4000-8000-000000000006"
+}

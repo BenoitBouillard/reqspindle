@@ -1,0 +1,42 @@
+{
+  "package_id": "12345678-0000-4000-8000-000000000006",
+  "package_kind": "feedback",
+  "payload": {
+    "contributions": [
+      {
+        "annotation_id": "12345678-0000-4000-8000-000000000002",
+        "annotation_type": "comment",
+        "body": "Authored text",
+        "contribution_revision_id": "12345678-0000-4000-8000-000000000003",
+        "contributor": "Contributor 1",
+        "original_context": {
+          "omissions": {
+            "diagnostic_scope": "unavailable_in_original",
+            "fingerprints": "unavailable_in_original",
+            "generation_id": "unavailable_in_original",
+            "snapshot": "unavailable_in_original",
+            "source": "unavailable_in_original"
+          }
+        },
+        "project_id": "12345678-0000-4000-8000-000000000001",
+        "selected_context": {
+          "omissions": {
+            "diagnostic_scope": "unavailable_in_original",
+            "fingerprints": "unavailable_in_original",
+            "generation_id": "unavailable_in_original",
+            "snapshot": "unavailable_in_original",
+            "source": "unavailable_in_original"
+          }
+        },
+        "target": {
+          "artifact_id": "EX-REQ-001",
+          "project_id": "12345678-0000-4000-8000-000000000001",
+          "type": "artifact"
+        }
+      }
+    ]
+  },
+  "project_id": "12345678-0000-4000-8000-000000000001",
+  "schema_version": "0.1",
+  "unexpected": true
+}

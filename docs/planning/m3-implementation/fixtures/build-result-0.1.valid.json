@@ -1,0 +1,129 @@
+{
+  "build_version": "0.1",
+  "destination": {
+    "active_generation_verified": true,
+    "state": "activated"
+  },
+  "diagnostics": {
+    "engineering": [
+      {
+        "artifact_id": null,
+        "code": "CONFIG_INVALID",
+        "details_complete": true,
+        "location": {
+          "path": "reqspindle.yaml",
+          "source": null
+        },
+        "message": "Project configuration does not satisfy the supported schema.",
+        "related_location_count": 0,
+        "related_locations": [],
+        "severity": "error"
+      }
+    ],
+    "portal": []
+  },
+  "exit_code": 0,
+  "generation": {
+    "content_fingerprint": "0000000000000000000000000000000000000000000000000000000000000000",
+    "manifest_digest": "1111111111111111111111111111111111111111111111111111111111111111",
+    "mode": "diagnostic_only",
+    "status": "verified"
+  },
+  "provenance": {
+    "cleanliness": "unknown",
+    "project": null,
+    "project_id": "12345678-0000-4000-8000-000000000001",
+    "sources": []
+  },
+  "publication": {
+    "eligible": true,
+    "gate_requested": false,
+    "policy": "diagnostic_allowed",
+    "reasons": [],
+    "require_clean": false
+  },
+  "settings": {
+    "output_dir": {
+      "origin": "built_in",
+      "value": "build/portal"
+    },
+    "presentation.graph_edges": {
+      "origin": "built_in",
+      "value": 250
+    },
+    "presentation.graph_nodes": {
+      "origin": "built_in",
+      "value": 100
+    },
+    "presentation.page_size": {
+      "origin": "built_in",
+      "value": 50
+    },
+    "presentation.theme": {
+      "origin": "built_in",
+      "value": "system"
+    },
+    "project_id": {
+      "origin": "project",
+      "value": "12345678-0000-4000-8000-000000000001"
+    },
+    "publication.policy": {
+      "origin": "project",
+      "value": "diagnostic_allowed"
+    },
+    "publication.require_clean": {
+      "origin": "project",
+      "value": false
+    },
+    "resources.include": {
+      "origin": "built_in",
+      "value": []
+    },
+    "source_links.file_url": {
+      "origin": "built_in",
+      "value": null
+    },
+    "source_links.revision_url": {
+      "origin": "built_in",
+      "value": null
+    }
+  },
+  "stages": {
+    "activation": "completed",
+    "configuration": "completed",
+    "destination_authorization": "completed",
+    "eligibility": "completed",
+    "engineering_configuration": "rejected",
+    "evaluation": "not_run",
+    "portal_options": "completed",
+    "resources": "not_run",
+    "restitution": "completed",
+    "staging": "completed"
+  },
+  "status": "success",
+  "tool_version": "0.3.0",
+  "validation": {
+    "evaluation_complete": false,
+    "exit_code": 1,
+    "graph_available": false,
+    "integrity": "not_evaluated",
+    "policy_compliance": "not_evaluated",
+    "restitution": {
+      "diagnostic_counts": {
+        "detected": 1,
+        "exported": 1,
+        "omitted": 0
+      },
+      "diagnostics_complete": true
+    },
+    "status": "invalid",
+    "summary": {
+      "artifacts": 0,
+      "errors": 1,
+      "files": 0,
+      "infos": 0,
+      "waived": 0,
+      "warnings": 0
+    }
+  }
+}

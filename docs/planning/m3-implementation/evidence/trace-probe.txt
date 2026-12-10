@@ -1,0 +1,1 @@
+93 approved requirements; 88 approved cases; 140 criteria; 53 decisions; 8 components; 5 interfaces; 10 acyclic work packages

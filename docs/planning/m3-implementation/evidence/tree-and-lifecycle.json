@@ -1,0 +1,718 @@
+{
+  "identities": {
+    "1e3fbd4fefce746599a01daf8f05da36a8228124": "1e3fbd4fefce746599a01daf8f05da36a8228124 6046347029e8cbfedd2fba1387680340c7e2810d 175e122941c319aa4d2f89b176bdf0f1fb8bf1ea",
+    "175e122941c319aa4d2f89b176bdf0f1fb8bf1ea": "175e122941c319aa4d2f89b176bdf0f1fb8bf1ea aca96adc5065085e1323ed5c52e251696833013c 521479988f10245a13a397a59eac1de31ef17e52",
+    "521479988f10245a13a397a59eac1de31ef17e52": "521479988f10245a13a397a59eac1de31ef17e52 94058b8db2682616db85bf2cc6a5f8faada2a83a f923f8579c185fb8707a454774b288882520c8c9 6690094cf2fef4420d362c045dc8123aa7267106",
+    "6690094cf2fef4420d362c045dc8123aa7267106": "6690094cf2fef4420d362c045dc8123aa7267106 d441c853843c4d61d82d56c302f44c6097adf952 606f369ac8792c2a94de9543c3805995f8b9bacb",
+    "f923f8579c185fb8707a454774b288882520c8c9": "f923f8579c185fb8707a454774b288882520c8c9 ea4259a2556dad71f1e9546dbba83b2cf0c5bc66 58fbf01004027c4e67a869c969200481729d951f",
+    "v0.2.0^{}": "51f4ea1c5afc25bf4b76c7aa85d80220eb5b5ee3 20130531896c00fc6a56fb0d85d5b87fa0fa315e d485e520a518e823708023ca224fc887b304ddbf",
+    "v0.1.0^{}": "2951b8b4fb3fc594e91dedef84fec1ca6606ba3f 03ec5ba935052a9805b079d1464912df69ea8d4e dc482319ba15b8b33ac70d81ab5e30877a8c5c3b 414253e72a55f7d7ba7905ea617222c8b9fe7fa6"
+  },
+  "unchanged_at_merge": 158,
+  "archived_files": 90,
+  "promotions": {
+    "docs/requirements/m3.yaml": [
+      "RSP-REQ-065",
+      "RSP-REQ-066",
+      "RSP-REQ-067",
+      "RSP-REQ-068",
+      "RSP-REQ-069",
+      "RSP-REQ-070",
+      "RSP-REQ-071",
+      "RSP-REQ-072",
+      "RSP-REQ-073",
+      "RSP-REQ-074",
+      "RSP-REQ-075",
+      "RSP-REQ-076",
+      "RSP-REQ-077",
+      "RSP-REQ-078",
+      "RSP-REQ-079",
+      "RSP-REQ-080",
+      "RSP-REQ-081",
+      "RSP-REQ-082",
+      "RSP-REQ-083",
+      "RSP-REQ-084",
+      "RSP-REQ-085",
+      "RSP-REQ-086",
+      "RSP-REQ-087",
+      "RSP-REQ-088",
+      "RSP-REQ-089",
+      "RSP-REQ-090",
+      "RSP-REQ-091",
+      "RSP-REQ-092",
+      "RSP-REQ-093",
+      "RSP-REQ-094",
+      "RSP-REQ-095",
+      "RSP-REQ-096",
+      "RSP-REQ-097",
+      "RSP-REQ-098",
+      "RSP-REQ-099",
+      "RSP-REQ-100",
+      "RSP-REQ-101",
+      "RSP-REQ-102",
+      "RSP-REQ-103",
+      "RSP-REQ-104",
+      "RSP-REQ-105",
+      "RSP-REQ-106",
+      "RSP-REQ-107",
+      "RSP-REQ-108",
+      "RSP-REQ-109",
+      "RSP-REQ-110",
+      "RSP-REQ-111",
+      "RSP-REQ-112",
+      "RSP-REQ-113",
+      "RSP-REQ-114",
+      "RSP-REQ-115",
+      "RSP-REQ-116",
+      "RSP-REQ-117",
+      "RSP-REQ-118",
+      "RSP-REQ-119",
+      "RSP-REQ-120",
+      "RSP-REQ-121",
+      "RSP-REQ-122",
+      "RSP-REQ-123",
+      "RSP-REQ-124",
+      "RSP-REQ-125",
+      "RSP-REQ-126",
+      "RSP-REQ-127",
+      "RSP-REQ-128",
+      "RSP-REQ-129",
+      "RSP-REQ-130",
+      "RSP-REQ-131",
+      "RSP-REQ-132",
+      "RSP-REQ-133",
+      "RSP-REQ-134",
+      "RSP-REQ-135",
+      "RSP-REQ-136",
+      "RSP-REQ-137",
+      "RSP-REQ-138",
+      "RSP-REQ-139",
+      "RSP-REQ-140",
+      "RSP-REQ-141",
+      "RSP-REQ-142",
+      "RSP-REQ-143",
+      "RSP-REQ-144",
+      "RSP-REQ-145",
+      "RSP-REQ-146",
+      "RSP-REQ-147",
+      "RSP-REQ-148",
+      "RSP-REQ-149"
+    ],
+    "docs/requirements/requirements.yaml": [
+      "RSP-REQ-016",
+      "RSP-REQ-017",
+      "RSP-REQ-018",
+      "RSP-REQ-019",
+      "RSP-REQ-020",
+      "RSP-REQ-021",
+      "RSP-REQ-022",
+      "RSP-REQ-023"
+    ],
+    "docs/use-cases/m3.yaml": [
+      "RSP-UC-017",
+      "RSP-UC-018",
+      "RSP-UC-019",
+      "RSP-UC-020",
+      "RSP-UC-021",
+      "RSP-UC-022",
+      "RSP-UC-023",
+      "RSP-UC-024",
+      "RSP-UC-025"
+    ],
+    "tests/acceptance/m3.yaml": [
+      "RSP-TST-034",
+      "RSP-TST-035",
+      "RSP-TST-036",
+      "RSP-TST-037",
+      "RSP-TST-038",
+      "RSP-TST-039",
+      "RSP-TST-040",
+      "RSP-TST-041",
+      "RSP-TST-042",
+      "RSP-TST-043",
+      "RSP-TST-044",
+      "RSP-TST-045",
+      "RSP-TST-046",
+      "RSP-TST-047",
+      "RSP-TST-048",
+      "RSP-TST-049",
+      "RSP-TST-050",
+      "RSP-TST-051",
+      "RSP-TST-052",
+      "RSP-TST-053",
+      "RSP-TST-054",
+      "RSP-TST-055",
+      "RSP-TST-056",
+      "RSP-TST-057",
+      "RSP-TST-058",
+      "RSP-TST-059",
+      "RSP-TST-060",
+      "RSP-TST-061",
+      "RSP-TST-062",
+      "RSP-TST-063",
+      "RSP-TST-064",
+      "RSP-TST-065",
+      "RSP-TST-066",
+      "RSP-TST-067",
+      "RSP-TST-068",
+      "RSP-TST-069",
+      "RSP-TST-070",
+      "RSP-TST-071",
+      "RSP-TST-072",
+      "RSP-TST-073",
+      "RSP-TST-074",
+      "RSP-TST-075",
+      "RSP-TST-076",
+      "RSP-TST-077",
+      "RSP-TST-078",
+      "RSP-TST-079",
+      "RSP-TST-080",
+      "RSP-TST-081",
+      "RSP-TST-082",
+      "RSP-TST-083",
+      "RSP-TST-084",
+      "RSP-TST-085",
+      "RSP-TST-086",
+      "RSP-TST-087",
+      "RSP-TST-088",
+      "RSP-TST-089",
+      "RSP-TST-090",
+      "RSP-TST-091",
+      "RSP-TST-092",
+      "RSP-TST-093",
+      "RSP-TST-094",
+      "RSP-TST-095",
+      "RSP-TST-096",
+      "RSP-TST-097",
+      "RSP-TST-098",
+      "RSP-TST-099",
+      "RSP-TST-100",
+      "RSP-TST-101",
+      "RSP-TST-102",
+      "RSP-TST-103",
+      "RSP-TST-104",
+      "RSP-TST-105",
+      "RSP-TST-106",
+      "RSP-TST-107",
+      "RSP-TST-108",
+      "RSP-TST-109",
+      "RSP-TST-110",
+      "RSP-TST-111",
+      "RSP-TST-112",
+      "RSP-TST-113",
+      "RSP-TST-114",
+      "RSP-TST-115",
+      "RSP-TST-116",
+      "RSP-TST-117",
+      "RSP-TST-118",
+      "RSP-TST-119",
+      "RSP-TST-120",
+      "RSP-TST-121"
+    ]
+  },
+  "planning_review_files": [
+    "docs/planning/m3-open-questions.md",
+    "docs/planning/roadmap.md",
+    "docs/reviews/m3-specification-resolution.md"
+  ],
+  "summary": {
+    "artifacts": 339,
+    "errors": 0,
+    "files": 23,
+    "infos": 0,
+    "waived": 0,
+    "warnings": 57
+  },
+  "approved_summary": {
+    "artifacts": 339,
+    "errors": 0,
+    "files": 23,
+    "infos": 0,
+    "waived": 0,
+    "warnings": 68
+  },
+  "added_diagnostics": [
+    {
+      "artifact_id": "RSP-REQ-016",
+      "code": "APPROVED_REQUIREMENT_UNAPPROVED_USE_CASE",
+      "details_complete": true,
+      "identity": {
+        "artifact": "RSP-REQ-016",
+        "relationship": {
+          "target": "RSP-UC-003",
+          "type": "addresses"
+        },
+        "rule": "APPROVED_REQUIREMENT_UNAPPROVED_USE_CASE"
+      },
+      "location": {
+        "path": "docs/requirements/requirements.yaml",
+        "source": "reqspindle"
+      },
+      "message": "An approved requirement has a addresses edge to a draft or in-review artifact.",
+      "outcome": "violated",
+      "related_location_count": 0,
+      "related_locations": [],
+      "severity": "warning"
+    },
+    {
+      "artifact_id": "RSP-REQ-016",
+      "code": "APPROVED_REQUIREMENT_UNAPPROVED_USE_CASE",
+      "details_complete": true,
+      "identity": {
+        "artifact": "RSP-REQ-016",
+        "relationship": {
+          "target": "RSP-UC-007",
+          "type": "addresses"
+        },
+        "rule": "APPROVED_REQUIREMENT_UNAPPROVED_USE_CASE"
+      },
+      "location": {
+        "path": "docs/requirements/requirements.yaml",
+        "source": "reqspindle"
+      },
+      "message": "An approved requirement has a addresses edge to a draft or in-review artifact.",
+      "outcome": "violated",
+      "related_location_count": 0,
+      "related_locations": [],
+      "severity": "warning"
+    },
+    {
+      "artifact_id": "RSP-REQ-017",
+      "code": "APPROVED_REQUIREMENT_UNAPPROVED_USE_CASE",
+      "details_complete": true,
+      "identity": {
+        "artifact": "RSP-REQ-017",
+        "relationship": {
+          "target": "RSP-UC-003",
+          "type": "addresses"
+        },
+        "rule": "APPROVED_REQUIREMENT_UNAPPROVED_USE_CASE"
+      },
+      "location": {
+        "path": "docs/requirements/requirements.yaml",
+        "source": "reqspindle"
+      },
+      "message": "An approved requirement has a addresses edge to a draft or in-review artifact.",
+      "outcome": "violated",
+      "related_location_count": 0,
+      "related_locations": [],
+      "severity": "warning"
+    },
+    {
+      "artifact_id": "RSP-REQ-018",
+      "code": "APPROVED_REQUIREMENT_UNAPPROVED_USE_CASE",
+      "details_complete": true,
+      "identity": {
+        "artifact": "RSP-REQ-018",
+        "relationship": {
+          "target": "RSP-UC-003",
+          "type": "addresses"
+        },
+        "rule": "APPROVED_REQUIREMENT_UNAPPROVED_USE_CASE"
+      },
+      "location": {
+        "path": "docs/requirements/requirements.yaml",
+        "source": "reqspindle"
+      },
+      "message": "An approved requirement has a addresses edge to a draft or in-review artifact.",
+      "outcome": "violated",
+      "related_location_count": 0,
+      "related_locations": [],
+      "severity": "warning"
+    },
+    {
+      "artifact_id": "RSP-REQ-019",
+      "code": "APPROVED_REQUIREMENT_UNAPPROVED_USE_CASE",
+      "details_complete": true,
+      "identity": {
+        "artifact": "RSP-REQ-019",
+        "relationship": {
+          "target": "RSP-UC-003",
+          "type": "addresses"
+        },
+        "rule": "APPROVED_REQUIREMENT_UNAPPROVED_USE_CASE"
+      },
+      "location": {
+        "path": "docs/requirements/requirements.yaml",
+        "source": "reqspindle"
+      },
+      "message": "An approved requirement has a addresses edge to a draft or in-review artifact.",
+      "outcome": "violated",
+      "related_location_count": 0,
+      "related_locations": [],
+      "severity": "warning"
+    },
+    {
+      "artifact_id": "RSP-REQ-019",
+      "code": "APPROVED_REQUIREMENT_UNAPPROVED_USE_CASE",
+      "details_complete": true,
+      "identity": {
+        "artifact": "RSP-REQ-019",
+        "relationship": {
+          "target": "RSP-UC-004",
+          "type": "addresses"
+        },
+        "rule": "APPROVED_REQUIREMENT_UNAPPROVED_USE_CASE"
+      },
+      "location": {
+        "path": "docs/requirements/requirements.yaml",
+        "source": "reqspindle"
+      },
+      "message": "An approved requirement has a addresses edge to a draft or in-review artifact.",
+      "outcome": "violated",
+      "related_location_count": 0,
+      "related_locations": [],
+      "severity": "warning"
+    },
+    {
+      "artifact_id": "RSP-REQ-020",
+      "code": "APPROVED_REQUIREMENT_UNAPPROVED_USE_CASE",
+      "details_complete": true,
+      "identity": {
+        "artifact": "RSP-REQ-020",
+        "relationship": {
+          "target": "RSP-UC-003",
+          "type": "addresses"
+        },
+        "rule": "APPROVED_REQUIREMENT_UNAPPROVED_USE_CASE"
+      },
+      "location": {
+        "path": "docs/requirements/requirements.yaml",
+        "source": "reqspindle"
+      },
+      "message": "An approved requirement has a addresses edge to a draft or in-review artifact.",
+      "outcome": "violated",
+      "related_location_count": 0,
+      "related_locations": [],
+      "severity": "warning"
+    },
+    {
+      "artifact_id": "RSP-REQ-021",
+      "code": "APPROVED_REQUIREMENT_UNAPPROVED_USE_CASE",
+      "details_complete": true,
+      "identity": {
+        "artifact": "RSP-REQ-021",
+        "relationship": {
+          "target": "RSP-UC-003",
+          "type": "addresses"
+        },
+        "rule": "APPROVED_REQUIREMENT_UNAPPROVED_USE_CASE"
+      },
+      "location": {
+        "path": "docs/requirements/requirements.yaml",
+        "source": "reqspindle"
+      },
+      "message": "An approved requirement has a addresses edge to a draft or in-review artifact.",
+      "outcome": "violated",
+      "related_location_count": 0,
+      "related_locations": [],
+      "severity": "warning"
+    },
+    {
+      "artifact_id": "RSP-REQ-022",
+      "code": "APPROVED_REQUIREMENT_UNAPPROVED_USE_CASE",
+      "details_complete": true,
+      "identity": {
+        "artifact": "RSP-REQ-022",
+        "relationship": {
+          "target": "RSP-UC-003",
+          "type": "addresses"
+        },
+        "rule": "APPROVED_REQUIREMENT_UNAPPROVED_USE_CASE"
+      },
+      "location": {
+        "path": "docs/requirements/requirements.yaml",
+        "source": "reqspindle"
+      },
+      "message": "An approved requirement has a addresses edge to a draft or in-review artifact.",
+      "outcome": "violated",
+      "related_location_count": 0,
+      "related_locations": [],
+      "severity": "warning"
+    },
+    {
+      "artifact_id": "RSP-REQ-022",
+      "code": "APPROVED_REQUIREMENT_UNAPPROVED_USE_CASE",
+      "details_complete": true,
+      "identity": {
+        "artifact": "RSP-REQ-022",
+        "relationship": {
+          "target": "RSP-UC-004",
+          "type": "addresses"
+        },
+        "rule": "APPROVED_REQUIREMENT_UNAPPROVED_USE_CASE"
+      },
+      "location": {
+        "path": "docs/requirements/requirements.yaml",
+        "source": "reqspindle"
+      },
+      "message": "An approved requirement has a addresses edge to a draft or in-review artifact.",
+      "outcome": "violated",
+      "related_location_count": 0,
+      "related_locations": [],
+      "severity": "warning"
+    },
+    {
+      "artifact_id": "RSP-REQ-023",
+      "code": "APPROVED_REQUIREMENT_UNAPPROVED_USE_CASE",
+      "details_complete": true,
+      "identity": {
+        "artifact": "RSP-REQ-023",
+        "relationship": {
+          "target": "RSP-UC-007",
+          "type": "addresses"
+        },
+        "rule": "APPROVED_REQUIREMENT_UNAPPROVED_USE_CASE"
+      },
+      "location": {
+        "path": "docs/requirements/requirements.yaml",
+        "source": "reqspindle"
+      },
+      "message": "An approved requirement has a addresses edge to a draft or in-review artifact.",
+      "outcome": "violated",
+      "related_location_count": 0,
+      "related_locations": [],
+      "severity": "warning"
+    }
+  ],
+  "changed_policy_rows": [
+    {
+      "reviewed": {
+        "rule": "APPROVED_REQUIREMENT_FROM_UNAPPROVED",
+        "summary": {
+          "disabled": 0,
+          "not_applicable": 47,
+          "passed": 0,
+          "violated": 0,
+          "waived": 0
+        },
+        "unit": "relationship",
+        "violations_by_severity": {
+          "error": 0,
+          "info": 0,
+          "warning": 0
+        }
+      },
+      "approved": {
+        "rule": "APPROVED_REQUIREMENT_FROM_UNAPPROVED",
+        "summary": {
+          "disabled": 0,
+          "not_applicable": 1,
+          "passed": 46,
+          "violated": 0,
+          "waived": 0
+        },
+        "unit": "relationship",
+        "violations_by_severity": {
+          "error": 0,
+          "info": 0,
+          "warning": 0
+        }
+      }
+    },
+    {
+      "reviewed": {
+        "rule": "APPROVED_REQUIREMENT_UNAPPROVED_ALLOCATION",
+        "summary": {
+          "disabled": 40,
+          "not_applicable": 187,
+          "passed": 0,
+          "violated": 0,
+          "waived": 0
+        },
+        "unit": "relationship",
+        "violations_by_severity": {
+          "error": 0,
+          "info": 0,
+          "warning": 0
+        }
+      },
+      "approved": {
+        "rule": "APPROVED_REQUIREMENT_UNAPPROVED_ALLOCATION",
+        "summary": {
+          "disabled": 210,
+          "not_applicable": 17,
+          "passed": 0,
+          "violated": 0,
+          "waived": 0
+        },
+        "unit": "relationship",
+        "violations_by_severity": {
+          "error": 0,
+          "info": 0,
+          "warning": 0
+        }
+      }
+    },
+    {
+      "reviewed": {
+        "rule": "APPROVED_REQUIREMENT_UNAPPROVED_USE_CASE",
+        "summary": {
+          "disabled": 0,
+          "not_applicable": 126,
+          "passed": 25,
+          "violated": 57,
+          "waived": 0
+        },
+        "unit": "relationship",
+        "violations_by_severity": {
+          "error": 0,
+          "info": 0,
+          "warning": 57
+        }
+      },
+      "approved": {
+        "rule": "APPROVED_REQUIREMENT_UNAPPROVED_USE_CASE",
+        "summary": {
+          "disabled": 0,
+          "not_applicable": 28,
+          "passed": 112,
+          "violated": 68,
+          "waived": 0
+        },
+        "unit": "relationship",
+        "violations_by_severity": {
+          "error": 0,
+          "info": 0,
+          "warning": 68
+        }
+      }
+    },
+    {
+      "reviewed": {
+        "rule": "REQUIREMENT_WITHOUT_ALLOCATION",
+        "summary": {
+          "disabled": 110,
+          "not_applicable": 0,
+          "passed": 39,
+          "violated": 0,
+          "waived": 0
+        },
+        "unit": "artifact",
+        "violations_by_severity": {
+          "error": 0,
+          "info": 0,
+          "warning": 0
+        }
+      },
+      "approved": {
+        "rule": "REQUIREMENT_WITHOUT_ALLOCATION",
+        "summary": {
+          "disabled": 17,
+          "not_applicable": 0,
+          "passed": 132,
+          "violated": 0,
+          "waived": 0
+        },
+        "unit": "artifact",
+        "violations_by_severity": {
+          "error": 0,
+          "info": 0,
+          "warning": 0
+        }
+      }
+    },
+    {
+      "reviewed": {
+        "rule": "REQUIREMENT_WITHOUT_ORIGIN",
+        "summary": {
+          "disabled": 110,
+          "not_applicable": 0,
+          "passed": 39,
+          "violated": 0,
+          "waived": 0
+        },
+        "unit": "artifact",
+        "violations_by_severity": {
+          "error": 0,
+          "info": 0,
+          "warning": 0
+        }
+      },
+      "approved": {
+        "rule": "REQUIREMENT_WITHOUT_ORIGIN",
+        "summary": {
+          "disabled": 17,
+          "not_applicable": 0,
+          "passed": 132,
+          "violated": 0,
+          "waived": 0
+        },
+        "unit": "artifact",
+        "violations_by_severity": {
+          "error": 0,
+          "info": 0,
+          "warning": 0
+        }
+      }
+    },
+    {
+      "reviewed": {
+        "rule": "USE_CASE_WITHOUT_ACTOR",
+        "summary": {
+          "disabled": 20,
+          "not_applicable": 0,
+          "passed": 5,
+          "violated": 0,
+          "waived": 0
+        },
+        "unit": "artifact",
+        "violations_by_severity": {
+          "error": 0,
+          "info": 0,
+          "warning": 0
+        }
+      },
+      "approved": {
+        "rule": "USE_CASE_WITHOUT_ACTOR",
+        "summary": {
+          "disabled": 11,
+          "not_applicable": 0,
+          "passed": 14,
+          "violated": 0,
+          "waived": 0
+        },
+        "unit": "artifact",
+        "violations_by_severity": {
+          "error": 0,
+          "info": 0,
+          "warning": 0
+        }
+      }
+    },
+    {
+      "reviewed": {
+        "rule": "USE_CASE_WITHOUT_REQUIREMENT",
+        "summary": {
+          "disabled": 20,
+          "not_applicable": 0,
+          "passed": 5,
+          "violated": 0,
+          "waived": 0
+        },
+        "unit": "artifact",
+        "violations_by_severity": {
+          "error": 0,
+          "info": 0,
+          "warning": 0
+        }
+      },
+      "approved": {
+        "rule": "USE_CASE_WITHOUT_REQUIREMENT",
+        "summary": {
+          "disabled": 11,
+          "not_applicable": 0,
+          "passed": 14,
+          "violated": 0,
+          "waived": 0
+        },
+        "unit": "artifact",
+        "violations_by_severity": {
+          "error": 0,
+          "info": 0,
+          "warning": 0
+        }
+      }
+    }
+  ]
+}
