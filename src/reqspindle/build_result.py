@@ -149,5 +149,120 @@ def make_result(facts: BuildFacts, recovery=False):
         "diagnostics": {"engineering": facts.engineering, "portal": portal},
         "publication": publication,
     }
-    RESULT_SCHEMA.validate(result)
+    validate_result(result, exit_code)
     return exit_code, result
+
+
+def validate_result(result, process_exit):
+    """Replay terminal consistency before transport or consumer eligibility checks."""
+    RESULT_SCHEMA.validate(result)
+    stages = result["stages"]
+    validation = result["validation"]
+    provenance = result["provenance"]
+    generation = result["generation"]
+    destination = result["destination"]
+    publication = result["publication"]
+    settings = result["settings"]
+    diagnostics = result["diagnostics"]
+    active = destination["active_generation_verified"] is True
+    failed = result["status"] == "failure"
+
+    def need(condition, reason):
+        if not condition:
+            raise ValueError(f"Inconsistent build result: {reason}")
+
+    prerequisites = (
+        ("portal_options", "configuration"),
+        ("engineering_configuration", "portal_options"),
+        ("destination_authorization", "portal_options"),
+        ("evaluation", "destination_authorization"),
+        ("evaluation", "engineering_configuration"),
+        ("resources", "evaluation"), ("resources", "restitution"),
+        ("staging", "destination_authorization"), ("staging", "restitution"),
+        ("activation", "staging"),
+    )
+    for stage, required in prerequisites:
+        need(stages[stage] == "not_run" or stages[required] == "completed", f"{stage} prerequisites")
+    if stages["destination_authorization"] != "not_run":
+        need(stages["engineering_configuration"] in {"completed", "rejected"},
+             "destination needs settled engineering configuration")
+    if stages["restitution"] != "not_run":
+        need(stages["evaluation"] != "not_run" or stages["configuration"] in {"failed", "rejected"}
+             or stages["engineering_configuration"] in {"failed", "rejected"},
+             "restitution needs an established outcome")
+
+    need((settings is not None) == (stages["portal_options"] == "completed"), "option availability")
+    if settings is not None:
+        need(publication["policy"] == settings["publication.policy"]["value"]
+             and publication["require_clean"] == settings["publication.require_clean"]["value"]
+             and provenance["project_id"] == settings["project_id"]["value"], "option projection")
+    else:
+        need(publication["policy"] is None and publication["require_clean"] is None
+             and provenance["project_id"] is None, "unestablished settings")
+
+    exits = {"not_run": None, "success": 0, "invalid": 1, "failure": 2}
+    need(validation["exit_code"] == exits[validation["status"]], "validation exit and status")
+    if validation["status"] == "not_run":
+        need(all(validation[key] is None for key in VALIDATION_KEYS), "unestablished validation")
+    if validation["restitution"] is None:
+        need(diagnostics["engineering"] is None, "unestablished diagnostic records")
+    else:
+        counts = validation["restitution"]["diagnostic_counts"]
+        need(diagnostics["engineering"] is not None
+             and counts["exported"] == len(diagnostics["engineering"])
+             and counts["detected"] == counts["exported"] + counts["omitted"]
+             and validation["restitution"]["diagnostics_complete"] == (counts["omitted"] == 0),
+             "diagnostic restitution counts")
+
+    if stages["resources"] != "not_run":
+        need(validation["evaluation_complete"] is True and validation["graph_available"] is True
+             and validation["integrity"] == "valid", "resource admission needs engineering data")
+    if stages["staging"] != "not_run":
+        need(validation["status"] in {"success", "invalid"} and (
+             stages["evaluation"] == "completed" or stages["engineering_configuration"] == "rejected"
+        ), "staging needs normal validation or D52")
+        need(not validation["evaluation_complete"] or stages["resources"] == "completed",
+             "engineering staging needs settled resources")
+
+    staged = generation["status"] == "verified"
+    need(staged == (stages["staging"] == "completed"), "staging identity availability")
+    identity_keys = ("mode", "content_fingerprint", "manifest_digest")
+    engineering = validation["evaluation_complete"] is True and validation["graph_available"] is True
+    if staged:
+        need(all(generation[key] is not None for key in identity_keys)
+             and (generation["mode"] == "engineering") == engineering,
+             "generation identity and mode")
+    else:
+        need(all(generation[key] is None for key in identity_keys), "unverified identity")
+    if active:
+        need(staged and stages["activation"] != "not_run"
+             and destination["state"] in {"activated", "recovery_required"}, "active generation")
+    if stages["activation"] == "completed" or destination["state"] == "activated":
+        need(active and destination["state"] == "activated", "completed activation")
+
+    if stages["engineering_configuration"] == "rejected":
+        expected = {
+            "status": "invalid", "exit_code": 1, "integrity": "not_evaluated",
+            "policy_compliance": "not_evaluated", "evaluation_complete": False,
+            "graph_available": False,
+        }
+        need(all(validation[key] == value for key, value in expected.items())
+             and provenance["sources"] == [] and provenance["project"] is None
+             and provenance["cleanliness"] == "unknown"
+             and stages["evaluation"] == stages["resources"] == "not_run", "D52 validation facts")
+    if not failed:
+        terminal = {stage for stage, status in stages.items() if status in {"failed", "rejected"}}
+        need(stages["activation"] == stages["eligibility"] == "completed"
+             and terminal in (set(), {"engineering_configuration"}), "normal terminal lanes")
+    elif stages["activation"] == "completed":
+        need(any(row["code"] == "BUILD_RESULT_FAILED" for row in diagnostics["portal"]),
+             "post-activation result failure")
+
+    expected_exit, expected_publication = publication_decision(
+        policy=publication["policy"], require_clean=publication["require_clean"],
+        gate_requested=publication["gate_requested"], validation=validation,
+        mode=generation["mode"], cleanliness=provenance["cleanliness"], active=active, failed=failed,
+    )
+    need(expected_exit == process_exit == result["exit_code"]
+         and result["status"] == ("success", "gate_rejected", "failure")[expected_exit]
+         and publication == expected_publication, "publication and process exit")

@@ -127,3 +127,22 @@ def test_transport_recovery_does_not_run_stages_twice(project_factory):
     assert report["publication"]["reasons"] == ["BUILD_FAILURE"]
     assert [row["code"] for row in report["diagnostics"]["portal"]] == ["BUILD_RESULT_FAILED"]
     assert backend.calls == ["authorize", "resources", "stage", "activate"]
+
+
+@pytest.mark.parametrize(("section", "key", "value"), [
+    ("validation", "integrity", "invalid"),
+    ("validation", "policy_compliance", "non_compliant"),
+    ("stages", "evaluation", "completed"),
+    ("stages", "configuration", "not_run"),
+    ("stages", "staging", "not_run"),
+    ("destination", "active_generation_verified", False),
+    ("publication", "eligible", False),
+])
+def test_consumer_rejects_rebound_d52_facts(section, key, value):
+    from reqspindle.build_result import validate_result
+
+    payload = json.loads((PLAN / "fixtures" / "build-result-0.1.valid.json").read_bytes())
+    validate_result(payload, 0)
+    payload[section][key] = value
+    with pytest.raises(ValueError):
+        validate_result(payload, 0)
