@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: m3-checkpoint-${{ github.ref }}
+  group: m3-checkpoint-${{ github.sha }}
   cancel-in-progress: false
 
 jobs:
