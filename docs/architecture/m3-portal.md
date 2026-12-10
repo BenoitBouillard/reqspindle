@@ -4,7 +4,7 @@ Base: v0.2.0. See [decision register](../planning/m3-decisions.md). No runtime c
 
 ## Authority and flow
 
-CLI → existing M1/M2 pipeline → immutable PortalInput → publication projection → staged static files → verification → managed replacement → structured build result. Browser reads projections and stores personal information separately. No partial graph, no client evaluation, no Git writes. Existing report 0.2 and rules/policies 0.1 unchanged. Internal adapters must capture authoritative facts before presentation, without bypassing M2 restitution or recomputing policy.
+CLI (CMP-001) → confined collection (CMP-002) → existing M1/M2 evaluation (CMP-003) → qualified restitution (CMP-004) → immutable PortalInput → portal projections, staging, verification and activation (CMP-007) → structured build result (CMP-001). CMP-008 reads only compatible projections; CMP-009 owns separate personal information; CMP-010 owns external CI integration. No partial graph, no client evaluation, no Git writes. Existing report 0.2 and rules/policies 0.1 unchanged. The normative draft [normalized input contract](m3-normalized-input.md) defines committed facts, waiver usage and the sanctioned resource handoff.
 
 ## Build contract candidate
 
