@@ -1,3 +1,5 @@
+> **Historical original M3 verification — not the reduced M3 acceptance gate.** Use the [active acceptance cases](../../tests/acceptance/m3.yaml) marked `milestone: M3` and the [scope reduction](../planning/m3-scope-reduction.md). The following original content is preserved for reference.
+
 # M3 quality and resource acceptance — normative draft
 
 D27, D28, D34, D48; SR-014/018. Quality acceptance requires explicit reproducible evidence, not an external certification. No new engineering validity ceilings. All procedures below are unexecuted.

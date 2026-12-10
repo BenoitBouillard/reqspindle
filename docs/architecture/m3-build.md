@@ -1,3 +1,5 @@
+> **Historical original M3 contract — not an active requirement for reduced M3.** See the [reduced portal contract](m3-portal.md) and [scope decision](../planning/m3-scope-reduction.md). The following original content is retained for reference.
+
 # M3 build command and result — normative draft
 
 D16–D18, D26, D31, D42–D44. This is the proposed public build 0.1 contract; existing validate, rules and policies contracts retain their output versions and semantics, with the explicit configuration version extension in [configuration](m3-configuration.md).

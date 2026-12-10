@@ -1,6 +1,6 @@
-# ReqSpindle M3 implementation plan
+# Original M3 implementation plan — suspended for scope reduction
 
-**Planning status** `M3_IMPLEMENTATION_PLAN_REVISED_FOR_INDEPENDENT_FOLLOW_UP`
+**Historical approved plan; not authorized for further implementation.** The owner has approved a [reduced scope](m3-scope-reduction.md). Codex must revise this plan against the [new portal contract](../architecture/m3-portal.md) before the combined review and renewed authorization. The original plan and supporting documents, including budgets and the observation registry, remain historical evidence at `96ca23abf2041f3f399cff5704f09b2245487e7e`. The following content describes the original scope only.
 
 ## Basis and scope
 

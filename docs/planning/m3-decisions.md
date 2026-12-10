@@ -1,6 +1,6 @@
 # M3 functional decision register
 
-Status: human choices approved in design discussion; formal specification remains draft pending independent review and human baseline approval. Base: v0.2.0 / 51f4ea1c5afc25bf4b76c7aa85d80220eb5b5ee3.
+Historical original M3 decision register (approved at f923f8579c185fb8707a454774b288882520c8c9). The owner's [scope reduction](m3-scope-reduction.md) and [reduced portal contract](../architecture/m3-portal.md) supersede these obligations for the current review candidate. Retained behavior is defined by the active requirements; deferred decisions do not impose delivery obligations.
 
 The following is a consolidated paraphrase, not a verbatim transcript. The approved conversation is the source of the choices; discrepancies require explicit review, not silent scope reduction.
 

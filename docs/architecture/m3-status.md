@@ -1,3 +1,5 @@
+> **Historical original M3 contract — not an active requirement for reduced M3.** See the [reduced portal contract](m3-portal.md) and [scope decision](../planning/m3-scope-reduction.md). The following original content is retained for reference.
+
 # M3 engineering status and completeness — normative draft
 
 D04, D07, D12–D14, D16–D18, D25, D40, D43, D46 and D47. Use only committed [normalized input](m3-normalized-input.md) and [build results](m3-build.md). This is a presentation contract, not a new engineering assessment.

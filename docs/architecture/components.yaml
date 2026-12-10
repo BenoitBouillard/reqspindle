@@ -53,7 +53,7 @@ artifacts:
     type: component
     title: "Static portal generator"
     status: draft
-    description: "Consumes one immutable normalized evaluation input; owns portal projections, static rendering, resource output, inventory, staging and activation. CLI owns command dispatch and result; collection owns confined inputs."
+    description: "Consumes one immutable normalized evaluation input; owns portal projections, static rendering, safe new-directory output and generation completeness. CLI owns command dispatch and result; collection owns confined inputs."
 
   - id: RSP-CMP-008
     type: component
@@ -65,7 +65,7 @@ artifacts:
     type: component
     title: "Personal workspace runtime"
     status: draft
-    description: "Owns independent versioned personal model, persistence, exchange, annotations, provenance comparison and recipient review."
+    description: "Deferred beyond reduced M3: independent versioned personal model, persistence, exchange, annotations, provenance comparison and recipient review."
 
   - id: RSP-CMP-010
     type: component
@@ -77,7 +77,7 @@ artifacts:
     type: interface
     title: "Normalized portal input"
     status: draft
-    description: "Evaluator-owned immutable single-run handoff; report restitution qualification, exact waiver usage, diagnostic completeness and separately authorized resource bytes. Contract: m3-normalized-input.md."
+    description: "Evaluator-owned immutable single-run handoff; report restitution qualification, exact waiver usage, diagnostic completeness and authoritative provenance. Contract: m3-normalized-input.md."
     relationships:
       - {type: connects, target: RSP-CMP-001}
       - {type: connects, target: RSP-CMP-002}
@@ -98,7 +98,7 @@ artifacts:
     type: interface
     title: "Personal workspace boundary"
     status: draft
-    description: "Canonical references and bounded contextual fingerprints; personal data never enters authoritative output."
+    description: "Deferred beyond reduced M3: canonical references and bounded contextual fingerprints; personal data never enters authoritative output."
     relationships:
       - {type: connects, target: RSP-CMP-008}
       - {type: connects, target: RSP-CMP-009}

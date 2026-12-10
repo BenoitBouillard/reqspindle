@@ -4,18 +4,18 @@ artifacts:
   - id: RSP-ADR-011
     type: decision
     title: "Controlled portable publication and verification"
-    status: approved
-    disposition: accepted
+    status: in_review
+    disposition: proposed
     description: "Keep CI provider neutral and publish only authorized static outputs."
     relationships:
       - {type: documents, target: RSP-CMP-010}
       - {type: documents, target: RSP-IFC-005}
 ---
 
-## Proposal
-Use provider-independent CLI results, reference workflows, controlled projection, portable relative URLs and release-wheel self-hosting. Public portal only after authorization; development review artifacts retained separately. See M3-D17, D25, D29–D34.
+Original approved decision preserved at `f923f8579c185fb8707a454774b288882520c8c9`. Revised under the [scope reduction](../planning/m3-scope-reduction.md), pending combined review and approval.
 
-## Alternatives and consequences
-Reject provider-specific generator profiles and automatic deployment from untrusted contributions. Requires documented reproducibility, security and independent acceptance evidence.
+## Revised proposal
+Use independent validation, generation and publication eligibility results and a simple provider-neutral CI workflow. Publish an accepted release only after explicit human authorization; no remote deployment from the core. Preserve prior official publication when failed or unauthorized.
 
-D40, D43 and D44 establish authored disclosure responsibility, exact payload authorization and verified managed replacement. See [output and publication contract](../architecture/m3-output-publication.md). Technical eligibility and isolated deployment rehearsal never grant official publication authority.
+## Consequences
+Relative static files, local assets, installed-wheel self-hosting and recorded acceptance evidence remain required. The former managed replacement and trusted receipt framework are outside the reduced M3 scope. See the [reduced portal contract](../architecture/m3-portal.md).

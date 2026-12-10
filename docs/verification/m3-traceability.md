@@ -1,3 +1,5 @@
+> **Historical original M3 verification — not the reduced M3 acceptance gate.** Use the [active acceptance cases](../../tests/acceptance/m3.yaml) marked `milestone: M3` and the [scope reduction](../planning/m3-scope-reduction.md). The following original content is preserved for reference.
+
 # M3 verification — draft, unexecuted
 
 Each decision maps to a draft requirement and draft test case; see [decision register](../planning/m3-decisions.md). The original requirement/test pairs are umbrella references. Independently identified observable criteria are indexed in [m3-acceptance-matrix.md](m3-acceptance-matrix.md); review obligation completeness, not only links. No passing evidence claimed.

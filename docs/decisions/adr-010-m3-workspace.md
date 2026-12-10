@@ -4,13 +4,15 @@ artifacts:
   - id: RSP-ADR-010
     type: decision
     title: "Independent local personal workspace"
-    status: approved
-    disposition: accepted
+    status: draft
+    disposition: proposed
     description: "Keep personal review and exchange outside engineering authority."
     relationships:
       - {type: documents, target: RSP-CMP-009}
       - {type: documents, target: RSP-IFC-004}
 ---
+
+> **Deferred — outside reduced M3.** Original approved decision preserved at `f923f8579c185fb8707a454774b288882520c8c9`. See [scope reduction](../planning/m3-scope-reduction.md). The following original proposal remains for possible future reconsideration.
 
 ## Context
 Stakeholders without Git access need to contribute.

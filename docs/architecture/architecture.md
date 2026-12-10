@@ -1,6 +1,6 @@
 # Proposed software architecture
 
-One installable Python package, targeting Python 3.11 or later on Windows, macOS and Linux, coordinates a local, provider-neutral engineering data pipeline. Git supplies checkout identity. JSON Schema validates document structure. The normalized collection and typed-edge model are independent of any renderer.
+One installable Python package, targeting Python 3.11 or later on Windows, macOS and Linux for M1/M2; new M3 verification prioritizes Linux and macOS, coordinates a local, provider-neutral engineering data pipeline. Git supplies checkout identity. JSON Schema validates document structure. The normalized collection and typed-edge model are independent of any renderer.
 
 1. The **command interface** reads options and invokes the requested workflow. Validation and generation share a collection pipeline. The interface maps structured outcomes to CLI exit codes.
 2. **Source collection** reads project configuration, discovers selected files inside each checkout, and parses YAML or Markdown metadata. It annotates records with source keys and logical paths and the collection with Git provenance.
@@ -8,14 +8,14 @@ One installable Python package, targeting Python 3.11 or later on Windows, macOS
 4. **Engineering report generation (CMP-004)** owns the existing M1/M2 machine-readable reports and bounded restitution. M3 uses committed facts from that stage; it does not add a public engineering graph report or render through CMP-004.
 5. **Verification assessment (CMP-005)** is a future M7 capability. M4 owns test traceability and coverage. Neither is required or computed by M3.
 6. **Baseline resolution (CMP-006)** is a future M8 capability; M5 owns multi-repository collection. M3 uses the single local checkout and its observed provenance.
-7. **Static portal generator (CMP-007)** consumes the immutable single-run handoff, creates explicit safe projections, generates static HTML and local assets, stages, verifies and activates output.
+7. **Static portal generator (CMP-007)** consumes the immutable single-run handoff, creates explicit safe projections, generates static HTML and local assets into a safe new or empty destination.
 8. **Portal client (CMP-008)** provides interactive consultation over compatible generated projections, not evaluation.
-9. **Personal workspace (CMP-009)** owns independent browser-local personal state, context comparisons and exchange.
-10. **Publication and verification integration (CMP-010)** owns reference CI, trusted release workflow contracts and acceptance evidence. It does not grant authorization or deploy from the core.
+9. **Personal workspace (CMP-009)** is deferred beyond reduced M3; no browser-local personal state or exchange in the current portal.
+10. **Publication and verification integration (CMP-010)** owns simple reference CI, external publication conditions and acceptance evidence. It does not grant authorization or deploy from the core.
 
-The [component catalogue](components.yaml) gives stable IDs and the [requirement catalogue](../requirements/requirements.yaml) records allocation. M1 uses one in-process collection and can use ordinary Python mappings and adjacency indexes. Keep the normalized model independent of YAML and Markdown loaders so future test adapters can yield equivalent records and remain the sole author of their verification links. M3 adds personal annotations only, static portal generation and consultation. Authoritative test traceability/coverage belong to M4, multiple repositories to M5, ApiScale application to M6, evidence applicability to M7, suspect links, impact analysis and release reconstruction to M8. None is a prerequisite or implied outcome of M3. No generalized or executable plugin infrastructure is needed. Keep parsing, schema validation and graph semantics independently testable. Use pathlib and invoke Git with an argument list. Keep runtime dependencies lean.
+The [component catalogue](components.yaml) gives stable IDs and the [requirement catalogue](../requirements/requirements.yaml) records allocation. M1 uses one in-process collection and can use ordinary Python mappings and adjacency indexes. Keep the normalized model independent of YAML and Markdown loaders so future test adapters can yield equivalent records and remain the sole author of their verification links. M3 adds only static portal generation and interactive read-only consultation. Authoritative test traceability/coverage belong to M4, multiple repositories to M5, ApiScale application to M6, evidence applicability to M7, suspect links, impact analysis and release reconstruction to M8. None is a prerequisite or implied outcome of M3. No generalized or executable plugin infrastructure is needed. Keep parsing, schema validation and graph semantics independently testable. Use pathlib and invoke Git with an argument list. Keep runtime dependencies lean.
 
-The [M3 normalized input contract](m3-normalized-input.md) assigns producers and consumers for the portal boundary. See [M3 portal](m3-portal.md) and [personal workspace](m3-workspace.md) for draft contracts.
+The [reduced M3 portal contract](m3-portal.md) defines the active proposed portal architecture and interfaces. The [scope reduction](../planning/m3-scope-reduction.md) supersedes the earlier detailed contracts.
 
 ## Initial dependency evaluation
 

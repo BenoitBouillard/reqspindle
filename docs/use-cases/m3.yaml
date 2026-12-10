@@ -3,8 +3,8 @@ artifacts:
   - id: RSP-UC-017
     type: use_case
     title: "Build and inspect a portal"
-    status: approved
-    description: "Developer selects a project and output; builds once and inspects independent validation, generation and eligibility results. Invalid inputs may yield diagnostic-only portal; operational failure preserves old output."
+    status: in_review
+    description: "Developer builds into a new or empty destination and inspects independent validation, generation and eligibility results. Normal invalid data with valid configuration may yield diagnostic-only output; invalid configuration or operational failure prevents successful generation."
     relationships:
       - {type: involves, target: RSP-ACT-003}
       - {type: involves, target: RSP-ACT-005}
@@ -52,7 +52,7 @@ artifacts:
   - id: RSP-UC-022
     type: use_case
     title: "Organize personal review"
-    status: approved
+    status: draft
     description: "Reader creates favorites, views and explicit review lists, tracks personal progress and reopens after regeneration; storage failure is visible."
     relationships:
       - {type: involves, target: RSP-ACT-001}
@@ -62,7 +62,7 @@ artifacts:
   - id: RSP-UC-023
     type: use_case
     title: "Create and exchange stakeholder annotations"
-    status: approved
+    status: draft
     description: "Stakeholder without Git access annotates project or target, selects context and exports; recipient validates and imports; duplicates/conflicts handled without silent loss."
     relationships:
       - {type: involves, target: RSP-ACT-001}
@@ -71,7 +71,7 @@ artifacts:
   - id: RSP-UC-024
     type: use_case
     title: "Review received feedback and prepare handoff"
-    status: approved
+    status: draft
     description: "Reviewer examines original contributions and current context, records recommendations, groups and exports handoff and response; contributor imports response; external Git process decides changes."
     relationships:
       - {type: involves, target: RSP-ACT-001}
@@ -81,8 +81,8 @@ artifacts:
   - id: RSP-UC-025
     type: use_case
     title: "Verify the M3 release"
-    status: approved
-    description: "Verification engineer verifies installed package, fixtures, cross-platform bytes, browser/security/resource behavior and self-hosting; independent reviewers and owner approve exact revisions before release."
+    status: in_review
+    description: "Verification engineer checks the installed package, representative fixtures, essential security, repeat generation, browser usability and self-hosting; independent review and human acceptance precede release."
     relationships:
       - {type: involves, target: RSP-ACT-004}
       - {type: involves, target: RSP-ACT-005}

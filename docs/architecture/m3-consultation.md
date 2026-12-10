@@ -1,3 +1,5 @@
+> **Historical original M3 contract — not an active requirement for reduced M3.** See the [reduced portal contract](m3-portal.md) and [scope decision](../planning/m3-scope-reduction.md). The following original content is retained for reference.
+
 # M3 static consultation and interactions — normative draft
 
 D03–D11, D20, D27–D30, D46–D47; SR-009/010/011/013. See m3-status.md for mandatory independent indicators.
