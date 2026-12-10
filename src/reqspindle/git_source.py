@@ -1,5 +1,6 @@
 """Inspect a confined snapshot with local, noninteractive Git plumbing."""
 
+from contextlib import ExitStack, contextmanager
 from dataclasses import dataclass
 import os
 from pathlib import Path
@@ -176,7 +177,8 @@ def populate_index_snapshot(root, mirror, tracked, symlinks):
     return nested, changed
 
 
-def inspect(root):
+@contextmanager
+def _isolated_git(root):
     if not root.contains(".git"):
         raise Problem("GIT_ROOT_INVALID")
     info = root.stat(".git")
@@ -211,23 +213,72 @@ def inspect(root):
             head = git(*args, "rev-parse", "--verify", "HEAD^{commit}", accepts=(0, 1, 128))
             if head.returncode or not OID.fullmatch(head.stdout.strip()):
                 raise Problem("GIT_HEAD_UNRESOLVED")
-            flags = git(*args, "ls-files", "-v", "-z").stdout.split(b"\0")
-            if any(entry and (entry[:1] == b"S" or entry[:1].islower()) for entry in flags):
-                raise Problem("GIT_INSPECTION_FAILED")
-            tracked = {}
-            for entry in git(*args, "ls-files", "--stage", "-z").stdout.split(b"\0"):
-                if entry:
-                    metadata, name = entry.split(b"\t", 1)
-                    tracked[os.fsdecode(name)] = metadata.split()[0]
-            nested, changed = populate_index_snapshot(root, mirror, tracked, symlinks)
-            untracked = git(*args, "ls-files", "-z", "--others", "--exclude-standard").stdout
-            eligible = {*tracked, *(os.fsdecode(p) for p in untracked.split(b"\0") if p)}
-            status = git(*args, "status", "--porcelain=v1", "-z", "--untracked-files=all").stdout
-            return Source(head.stdout.strip().decode("ascii"),
-                          "dirty" if status or changed else "clean", eligible, nested)
+            yield git, args, mirror, head.stdout.strip().decode("ascii"), symlinks
     except Problem as exc:
         if str(exc) != "PATH_UNSAFE":
             raise
         raise Problem("GIT_INSPECTION_FAILED") from exc
     except (OSError, ValueError, UnicodeError) as exc:
         raise Problem("GIT_INSPECTION_FAILED") from exc
+
+
+def inspect(root):
+    with _isolated_git(root) as (git, args, mirror, commit, symlinks):
+        flags = git(*args, "ls-files", "-v", "-z").stdout.split(b"\0")
+        if any(entry and (entry[:1] == b"S" or entry[:1].islower()) for entry in flags):
+            raise Problem("GIT_INSPECTION_FAILED")
+        tracked = {}
+        for entry in git(*args, "ls-files", "--stage", "-z").stdout.split(b"\0"):
+            if entry:
+                metadata, name = entry.split(b"\t", 1)
+                tracked[os.fsdecode(name)] = metadata.split()[0]
+        nested, changed = populate_index_snapshot(root, mirror, tracked, symlinks)
+        untracked = git(*args, "ls-files", "-z", "--others", "--exclude-standard").stdout
+        eligible = {*tracked, *(os.fsdecode(p) for p in untracked.split(b"\0") if p)}
+        status = git(*args, "status", "--porcelain=v1", "-z", "--untracked-files=all").stdout
+        return Source(commit,
+                      "dirty" if status or changed else "clean", eligible, nested)
+
+
+@contextmanager
+def committed_media_classifier(root, expected_commit):
+    """Compare emitted bytes to exact local blobs without checkout filters or fetching."""
+    def unknown(*_):
+        return "unknown"
+
+    try:
+        # Keep setup distinct from the caller's resource-collection failures.
+        stack = ExitStack()
+        git, args, _, commit, _ = stack.enter_context(_isolated_git(root))
+    except (OSError, Problem):
+        yield unknown
+        return
+
+    with stack:
+        if commit != expected_commit:
+            yield unknown
+            return
+
+        def classify(source, path, raw, digest):
+            try:
+                result = git(*args, "--literal-pathspecs", "ls-tree", "-z", "--full-tree", commit,
+                             "--", path).stdout
+                if not result:
+                    return "supplemental"
+                entry, terminal = result.split(b"\0")
+                info, logical = entry.split(b"\t", 1)
+                mode, kind, oid = info.split()
+                if terminal or os.fsdecode(logical) != path or not OID.fullmatch(oid):
+                    return "unknown"
+                if kind != b"blob" or mode not in {b"100644", b"100755"}:
+                    return "supplemental"
+                revision = oid.decode("ascii")
+                size = int(git(*args, "cat-file", "-s", revision).stdout)
+                if size != len(raw):
+                    return "supplemental"
+                committed = git(*args, "cat-file", "blob", revision).stdout
+                return "committed_match" if committed == raw else "supplemental"
+            except (OSError, Problem, ValueError):
+                return "unknown"
+
+        yield classify

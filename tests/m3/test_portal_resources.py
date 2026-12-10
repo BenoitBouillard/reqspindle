@@ -112,3 +112,23 @@ def test_generation_proof_excludes_only_operational_output_path():
     assert manifest["inventory"][0]["sha256"] == digest
     with pytest.raises(ValueError):
         manifest_for_proof(proof, ())
+
+
+def test_committed_media_provenance_compares_exact_unfiltered_blob(project_factory):
+    from conftest import commit, git
+
+    from reqspindle.git_source import committed_media_classifier
+
+    project = project_factory()
+    media = project / "artifacts" / "asset.png"
+    media.write_bytes(b"trusted bytes")
+    (project / ".gitattributes").write_text("*.png text eol=crlf\n", encoding="utf-8")
+    commit(project)
+    head = git(project, "rev-parse", "HEAD")
+    with open_directory(project) as directory:
+        with committed_media_classifier(directory, head) as classify:
+            assert classify("repo", "artifacts/asset.png", b"trusted bytes", None) == "committed_match"
+            assert classify("repo", "artifacts/asset.png", b"changed bytes", None) == "supplemental"
+            assert classify("repo", "artifacts/wildcard*.png", b"untracked", None) == "supplemental"
+        with committed_media_classifier(directory, "0" * 40) as classify:
+            assert classify("repo", "artifacts/asset.png", b"trusted bytes", None) == "unknown"

@@ -13,6 +13,7 @@ from markdown_it import MarkdownIt
 from PIL import Image, UnidentifiedImageError
 
 from ..filesystem import patterns, read_input, safe_segment
+from ..git_source import committed_media_classifier
 from ..report import Problem
 
 MEDIA_LIMIT = 8 * 1024 * 1024
@@ -164,6 +165,15 @@ def collect_resources(root, references, allowlist, classify):
             resources.append({"status": "omitted", "source": source, "path": path, "reason": reason})
     return resources
 
+
+
+def collect_project_media(root, graph, allowlist, provenance):
+    """Use the admitted graph and exact same-run commit for resource provenance."""
+    references = image_references(graph)
+    if not references:
+        return []
+    with committed_media_classifier(root, provenance["commit"]) as classify:
+        return collect_resources(root, references, allowlist, classify)
 
 def media_route(record):
     return f'media/{record["sha256"]}.{MEDIA_EXTENSIONS[record["media_type"]]}'
