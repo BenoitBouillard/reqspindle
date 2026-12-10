@@ -35,3 +35,27 @@ artifacts:
     description: Graph visualization and evidence evaluation could delay a usable validator. Keep M1 limited
       to local collection, validation and machine-readable output.
     severity: medium
+  - id: RSP-RSK-006
+    type: risk
+    title: Personal workspace disclosure or loss
+    status: draft
+    severity: high
+    description: Owner CMP-009. Same-origin applications share storage authority; identity mismatch, failed migrations and conflicting imports can disclose or lose personal information. Apply D41, D48 and D49; verify isolation assumptions, explicit transfer and transactional recovery.
+  - id: RSP-RSK-007
+    type: risk
+    title: Destructive or interrupted output replacement
+    status: draft
+    severity: high
+    description: Owner CMP-007. Staging and replacement can affect unrelated files or expose incomplete generations. Apply D44 verified inventory, confined output, overlap protection and recovery; verify injected failures on every supported OS.
+  - id: RSP-RSK-008
+    type: risk
+    title: Unauthorized or stale official publication
+    status: draft
+    severity: high
+    description: Owner CMP-010. Technical eligibility may be mistaken for disclosure authority or outdated payload may overwrite an authorized release. Apply D40 and D43 exact payload authorization, distinct trust boundaries and ordered publication; test negative cases on isolated host.
+  - id: RSP-RSK-009
+    type: risk
+    title: Misleading incomplete engineering information
+    status: draft
+    severity: high
+    description: Owners CMP-003, CMP-004, CMP-007 and CMP-008. Missing diagnostics, unknown waiver usage or incompatible generation resources can be mistaken for established facts. Preserve independent completeness and exact authoritative populations; verify clipped, interrupted and mixed-generation cases.
