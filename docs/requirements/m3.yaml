@@ -16,8 +16,9 @@ artifacts:
     milestone: M3
     description: "ReqSpindle shall provide independent local personal review data, annotations and explicit feedback exchange without backend or repository access; changes require external Git review."
     relationships:
-      - {type: addresses, target: RSP-UC-018}
-      - {type: allocated_to, target: RSP-CMP-008}
+      - {type: addresses, target: RSP-UC-022}
+      - {type: addresses, target: RSP-UC-023}
+      - {type: allocated_to, target: RSP-CMP-009}
   - id: RSP-REQ-067
     type: requirement
     title: "Hybrid navigation"
@@ -35,6 +36,7 @@ artifacts:
     description: "ReqSpindle shall display integrity, compliance, provenance, blocking validation and evaluation completeness independently; provide descriptive counts and configurable widgets, never infer coverage or implementation progress."
     relationships:
       - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-007}
       - {type: allocated_to, target: RSP-CMP-008}
   - id: RSP-REQ-069
     type: requirement
@@ -44,6 +46,7 @@ artifacts:
     description: "ReqSpindle shall provide unified and specialized catalogues with common and type-specific metadata, resolved relationships, customizable columns and personal actions; support subsets of types."
     relationships:
       - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-007}
       - {type: allocated_to, target: RSP-CMP-008}
   - id: RSP-REQ-070
     type: requirement
@@ -62,7 +65,9 @@ artifacts:
     description: "ReqSpindle shall generate common canonical pages with contextual sections, all authored fields, resolved relationships, available diagnostics and provenance; allow inspection and copying of normalized representation and separate personal actions. Distinguish absent, unavailable and nonapplicable."
     relationships:
       - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-007}
       - {type: allocated_to, target: RSP-CMP-008}
+      - {type: allocated_to, target: RSP-CMP-009}
   - id: RSP-REQ-072
     type: requirement
     title: "Identity-based URLs"
@@ -71,7 +76,7 @@ artifacts:
     description: "ReqSpindle shall derive unique canonical artifact URLs solely from canonical IDs; preserve URLs across title, content, status, relation and file moves; stable section fragments, relative links, no rewrite. Exclude aliases and historical revision URLs."
     relationships:
       - {type: addresses, target: RSP-UC-018}
-      - {type: allocated_to, target: RSP-CMP-008}
+      - {type: allocated_to, target: RSP-CMP-007}
   - id: RSP-REQ-073
     type: requirement
     title: "Semantic navigation with technical traceability"
@@ -80,6 +85,7 @@ artifacts:
     description: "ReqSpindle shall present all resolved direct edges in contextual semantic groups with exact authored type, source and target; show related IDs, titles, types and lifecycle; filter, sort and link to applicable catalogue; keep every edge accessible despite pagination. No inferred edges or satisfaction."
     relationships:
       - {type: addresses, target: RSP-UC-019}
+      - {type: allocated_to, target: RSP-CMP-007}
       - {type: allocated_to, target: RSP-CMP-008}
   - id: RSP-REQ-074
     type: requirement
@@ -107,6 +113,8 @@ artifacts:
     description: "ReqSpindle shall search, filter, sort and group available diagnostics by rule, category, severity, outcome, artifact and source location; expose available structured details, related references and completeness; distinguish evaluation, restitution and detail completeness; show artifactless diagnostics, integrate contextual views, copy/export selected diagnostics and personal actions. Never infer resolution."
     relationships:
       - {type: addresses, target: RSP-UC-020}
+      - {type: allocated_to, target: RSP-CMP-004}
+      - {type: allocated_to, target: RSP-CMP-007}
       - {type: allocated_to, target: RSP-CMP-008}
   - id: RSP-REQ-077
     type: requirement
@@ -116,6 +124,8 @@ artifacts:
     description: "ReqSpindle shall expose installed catalogue, invariant versus policy distinction, definitions, applicability, activation, defaults, configuration and waiver capabilities; show effective severity and origins; retain exact aggregate populations passed/violated/waived/disabled/not_applicable; link available diagnostics. Do not invent per-candidate results, reevaluate or score quality."
     relationships:
       - {type: addresses, target: RSP-UC-020}
+      - {type: allocated_to, target: RSP-CMP-003}
+      - {type: allocated_to, target: RSP-CMP-007}
       - {type: allocated_to, target: RSP-CMP-008}
   - id: RSP-REQ-078
     type: requirement
@@ -125,6 +135,8 @@ artifacts:
     description: "ReqSpindle shall expose all available declared waivers, exact identities, rule and target references, complete rationale and known used/unused/unknown usage; retain waived diagnostic severity, distinguish hygiene and unwaived violations; search/filter and navigate. Never infer unused from missing diagnostics or change waiver declarations."
     relationships:
       - {type: addresses, target: RSP-UC-020}
+      - {type: allocated_to, target: RSP-CMP-003}
+      - {type: allocated_to, target: RSP-CMP-007}
       - {type: allocated_to, target: RSP-CMP-008}
   - id: RSP-REQ-079
     type: requirement
@@ -134,6 +146,8 @@ artifacts:
     description: "ReqSpindle shall expose and copy logical source identity, full HEAD, cleanliness, canonical artifact references, relative paths and available locations; optional explicitly configured provider-neutral links to committed sources; warn that dirty HEAD does not identify collected content; no remote discovery, credentials or absolute paths. Exclude Git history."
     relationships:
       - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-002}
+      - {type: allocated_to, target: RSP-CMP-007}
       - {type: allocated_to, target: RSP-CMP-008}
   - id: RSP-REQ-080
     type: requirement
@@ -152,6 +166,7 @@ artifacts:
     description: "ReqSpindle shall support validated, integrity_valid and diagnostic_allowed policies with independent clean requirement; default validated plus clean. Operational/generation failure always blocks. Expose structured eligibility and reasons; external deployment only, preserve previous publication when blocked; no disclosure authorization implied."
     relationships:
       - {type: addresses, target: RSP-UC-021}
+      - {type: allocated_to, target: RSP-CMP-001}
       - {type: allocated_to, target: RSP-CMP-007}
   - id: RSP-REQ-082
     type: requirement
@@ -161,6 +176,7 @@ artifacts:
     description: "ReqSpindle shall provide noninteractive offline build reusing one evaluation pipeline, configurable destination, default generation success even when validation fails, explicit eligibility gate with distinct exit and preserved local portal; operational failure distinct. Preserve M1/M2 commands, reports and exits."
     relationships:
       - {type: addresses, target: RSP-UC-017}
+      - {type: allocated_to, target: RSP-CMP-001}
       - {type: allocated_to, target: RSP-CMP-007}
   - id: RSP-REQ-083
     type: requirement
@@ -170,6 +186,9 @@ artifacts:
     description: "ReqSpindle shall consume documented read-only normalized input from same evaluation: graph or unavailable, outcomes, diagnostics, catalogue, settings, waivers, provenance and generation options; keep projections separate; no independent source collection/resolution/evaluation, no required intermediate serialization or external report import."
     relationships:
       - {type: addresses, target: RSP-UC-017}
+      - {type: allocated_to, target: RSP-CMP-002}
+      - {type: allocated_to, target: RSP-CMP-003}
+      - {type: allocated_to, target: RSP-CMP-004}
       - {type: allocated_to, target: RSP-CMP-007}
   - id: RSP-REQ-084
     type: requirement
@@ -206,6 +225,8 @@ artifacts:
     description: "ReqSpindle shall support optional versioned portal section and defaults without migration of config 0.1/0.2; CLI overrides without writes; expose effective settings/origins subject to publication safety; validate portal settings separately; preferences independent; no scripts, arbitrary templates/CSS/plugins; mandatory indicators and security not removable."
     relationships:
       - {type: addresses, target: RSP-UC-017}
+      - {type: allocated_to, target: RSP-CMP-001}
+      - {type: allocated_to, target: RSP-CMP-002}
       - {type: allocated_to, target: RSP-CMP-007}
   - id: RSP-REQ-088
     type: requirement
@@ -216,6 +237,8 @@ artifacts:
     relationships:
       - {type: addresses, target: RSP-UC-017}
       - {type: allocated_to, target: RSP-CMP-007}
+      - {type: allocated_to, target: RSP-CMP-008}
+      - {type: allocated_to, target: RSP-CMP-009}
   - id: RSP-REQ-089
     type: requirement
     title: "Complete engineering data with controlled technical exposure"
@@ -242,7 +265,9 @@ artifacts:
     description: "ReqSpindle shall adapt screen layouts without unnecessary information loss; mobile search, artifact/relationship/diagnostic consultation and annotations; textual graph/decomposition alternatives; target WCAG 2.2 AA, keyboard/focus/semantic labels, status not color-only; static content without JS; light/dark/system themes; modern Chromium/Firefox/WebKit; English UI, preserve original content language."
     relationships:
       - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-007}
       - {type: allocated_to, target: RSP-CMP-008}
+      - {type: allocated_to, target: RSP-CMP-009}
   - id: RSP-REQ-092
     type: requirement
     title: "Progressive loading with bounded interactions"
@@ -251,6 +276,7 @@ artifacts:
     description: "ReqSpindle shall preserve M1/M2 collection/evaluation limits; no added artifact/edge validity ceilings; selective loading, no full dataset for basic pages; bounded exhaustive catalogue/search presentation, graph/decomposition limits and explicit omissions; responsive operations, separate configurable presentation from security limits; controlled resource failures; measured benchmarks and regression tests; operational metrics separate."
     relationships:
       - {type: addresses, target: RSP-UC-019}
+      - {type: allocated_to, target: RSP-CMP-007}
       - {type: allocated_to, target: RSP-CMP-008}
   - id: RSP-REQ-093
     type: requirement
@@ -260,7 +286,7 @@ artifacts:
     description: "ReqSpindle shall generate identical paths/bytes/indexes/manifests across OS for equivalent inputs, provenance, settings, versions and dependencies; exclude unrelated environment and timestamps, preserve meaningful ordering; documented canonical serialization and content inventory/fingerprint; exclude personal and operational data; deterministic semantic interactions, not pixel layout; both modes."
     relationships:
       - {type: addresses, target: RSP-UC-017}
-      - {type: allocated_to, target: RSP-CMP-008}
+      - {type: allocated_to, target: RSP-CMP-007}
   - id: RSP-REQ-094
     type: requirement
     title: "Hosting-independent relocatable portal"
@@ -269,6 +295,8 @@ artifacts:
     description: "ReqSpindle shall deploy unchanged files on HTTP(S) root or arbitrary nested paths; no host/protocol/port/base knowledge or rewrites; direct canonical/shareable views, independent colocated portals and logical project/origin separation; detect mixed generations; document minimal hosting and examples; hosting access/security/deployment external."
     relationships:
       - {type: addresses, target: RSP-UC-021}
+      - {type: allocated_to, target: RSP-CMP-007}
+      - {type: allocated_to, target: RSP-CMP-008}
       - {type: allocated_to, target: RSP-CMP-010}
   - id: RSP-REQ-095
     type: requirement
