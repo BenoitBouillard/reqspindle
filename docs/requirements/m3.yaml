@@ -445,7 +445,7 @@ artifacts:
     title: "Managed destination project compatibility"
     status: draft
     milestone: M3
-    description: "A structurally valid managed tree shall be replaceable only when its established ownership matches the authorized project under the managed destination compatibility rule."
+    description: "A structurally valid managed tree shall be replaceable only with matching established explicit project IDs or verified original local physical root/destination/active manifest association for both no-ID trees; equal legacy logical keys alone shall never authorize replacement."
     relationships:
       - {type: derives_from, target: RSP-REQ-090}
       - {type: addresses, target: RSP-UC-017}
@@ -655,7 +655,7 @@ artifacts:
     title: "Shared-node collapse and recenter"
     status: draft
     milestone: M3
-    description: "Collapsing a graph traversal branch shall retain vertices reachable through another enabled branch."
+    description: "Collapsing a canonical graph traversal branch shall retain vertices reachable through another enabled graph branch; collapsing an independently displayed hierarchy occurrence shall affect only that occurrence, not another occurrence of the same edge or canonical graph settings."
     relationships:
       - {type: derives_from, target: RSP-REQ-074}
       - {type: addresses, target: RSP-UC-019}
@@ -764,7 +764,7 @@ artifacts:
     title: "All-ingress deletion protection"
     status: draft
     milestone: M3
-    description: "Deleted immutable content shall not silently reappear through direct import or backup merge."
+    description: "Deleted immutable content, including locally retained projection bodies unless explicitly retained at original deletion, shall not silently reappear through any ingress or backup merge; reference metadata shall not recreate deleted content."
     relationships:
       - {type: derives_from, target: RSP-REQ-101}
       - {type: addresses, target: RSP-UC-023}
@@ -804,7 +804,7 @@ artifacts:
     title: "Diagnostic comparison applicability"
     status: draft
     milestone: M3
-    description: "Diagnostic comparison shall distinguish known disabled scope, incomplete absence and complete absence."
+    description: "Diagnostic comparison shall distinguish known disabled scope, incomplete absence and complete absence using established exact original scope, current retained facts and complete applicable population evidence, never client policy reevaluation."
     relationships:
       - {type: derives_from, target: RSP-REQ-102}
       - {type: addresses, target: RSP-UC-023}
@@ -824,7 +824,7 @@ artifacts:
     title: "Complete original versus attributed projection"
     status: draft
     milestone: M3
-    description: "Downstream handoff shall export exact immutable original or distinct projection retaining mandatory original fields and omission states."
+    description: "Downstream handoff shall export exact immutable original or distinct projection retaining only the D53 mandatory original fields unconditionally; all other original fields and context shall be explicitly selectable with omission states."
     relationships:
       - {type: derives_from, target: RSP-REQ-103}
       - {type: addresses, target: RSP-UC-024}
@@ -834,7 +834,7 @@ artifacts:
     title: "Projection disclosure and authority"
     status: draft
     milestone: M3
-    description: "Projection export shall reject removal of mandatory content and separate reviewer text and private information."
+    description: "Projection export shall reject removal of D53 mandatory content, exclude unselected optional values and their implicit fingerprints across every export surface, and separate reviewer text and private information."
     relationships:
       - {type: derives_from, target: RSP-REQ-103}
       - {type: addresses, target: RSP-UC-024}
@@ -864,7 +864,7 @@ artifacts:
     title: "Installed-wheel self-hosting and scope boundary"
     status: draft
     milestone: M3
-    description: "Installed candidate wheel shall generate and consult the own-project baseline without inferred future-milestone assessments."
+    description: "Installed candidate wheel shall generate and consult the own-project baseline and a separate valid execution-bearing fixture, preserving authored execution fields and links without inferred future-milestone assessments."
     relationships:
       - {type: derives_from, target: RSP-REQ-096}
       - {type: addresses, target: RSP-UC-025}
