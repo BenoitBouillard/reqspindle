@@ -1,15 +1,31 @@
 {
-  "mandatory_results": {
-    "missing":"NOT_RUN",
-    "wrong_candidate":"NOT_RUN",
-    "wrong_fixture_or_cell":"NOT_RUN",
-    "duplicate_conflicting_receipts":"ERROR",
-    "pass":"PASS",
-    "fail":"FAIL",
-    "error":"ERROR",
-    "unapproved_skip":"SKIP",
-    "approved_inapplicable":"INAPPLICABLE"
+  "binding": {
+    "observation_id": "Exact semantic observation ID",
+    "candidate_commit": "40-lowercase-hex Git object ID",
+    "candidate_tree": "40-lowercase-hex Git object ID",
+    "wheel_sha256": "SHA-256 of exact installed wheel bytes",
+    "fixture_sha256": "SHA-256 of the fixed input artifact or canonical fixture manifest",
+    "environment_sha256": "SHA-256 of the canonical environment record including exact axis, platform, toolchain and methodology",
+    "oracle_sha256": "SHA-256 of the canonical independent expected result for the selected observation"
   },
-  "pass_gate": "Every mandatory applicable semantic observation has one conforming candidate + tree + fixture hash + environment receipt and PASS; each excluded observation has an independently reviewed applicability disposition for this exact revision.",
+  "observed_result": {
+    "actual": "Typed observation readback compared to the exact expected result",
+    "actual_sha256": "SHA-256 of canonical actual, including LF",
+    "evidence_bytes": "Read exact persisted canonical actual bytes using the content digest. Validate identity and compare before using the status label."
+  },
+  "mandatory_results": {
+    "missing_or_misbound": "NOT_RUN",
+    "wrong_wheel_or_oracle": "NOT_RUN",
+    "missing_or_invalid_observed_result_evidence": "ERROR",
+    "duplicate_conflicting_status_or_actual": "ERROR",
+    "identical_receipt_replay": "Idempotent",
+    "pass_label_with_unexpected_actual": "FAIL",
+    "validated_pass": "PASS",
+    "fail": "FAIL",
+    "error": "ERROR",
+    "unapproved_skip": "SKIP",
+    "approved_inapplicable": "INAPPLICABLE"
+  },
+  "pass_gate": "Each mandatory applicable observation has one consistent conforming receipt with verified actual evidence and PASS. An excluded observation requires an independently reviewed applicability disposition for the exact revision and wheel.",
   "separate_authority": "Plan and budget approval, runtime acceptance, and publication require separate authorized records."
 }

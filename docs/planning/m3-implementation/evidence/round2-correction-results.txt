@@ -1,0 +1,105 @@
+Author planning probes only. M3 runtime acceptance is NOT_RUN.
+89562994655addf4c3f79c020fd12c4b1db773da b5ba7db6e368bc72ecf1130782a8d25140fca378 6da6de9e728a9456b3212043db1c0437f7ff20f3
+Round-two findings supplied by owner in chat; separate review checkout unavailable in this executor.
+
+$ /tmp/reqspindle-m3-planning/venv/bin/python docs/planning/m3-implementation/evidence/round2_d52_probe.py
+integrity='invalid' rejected by D52 semantic lane with all artifacts and digests rebound
+integrity='valid' rejected by D52 semantic lane with all artifacts and digests rebound
+integrity=None rejected by D52 semantic lane with all artifacts and digests rebound
+policy_compliance='compliant' rejected by D52 semantic lane with all artifacts and digests rebound
+policy_compliance='compliant_with_waivers' rejected by D52 semantic lane with all artifacts and digests rebound
+policy_compliance='non_compliant' rejected by D52 semantic lane with all artifacts and digests rebound
+policy_compliance=None rejected by D52 semantic lane with all artifacts and digests rebound
+Known D52 control and post-staging rollback control accepted; eight impossible fact cases rejected
+exit 0
+
+$ /tmp/reqspindle-m3-planning/venv/bin/python docs/planning/m3-implementation/evidence/build_policy_matrix.py
+470 deterministic policy/cleanliness/activation/gate rows matched BLD-02 and BLD-04
+D52 only permits unknown cleanliness; denied destination/common configuration lanes never reach activation
+exit 0
+
+$ /tmp/reqspindle-m3-planning/venv/bin/python docs/planning/m3-implementation/evidence/receipt_binding.py
+45 receipt negatives matched, including wrong wheel and independent contradictory PASS receipts
+Exact matching evidence and byte-identical receipt replay passed; all receipts are synthetic planning controls
+exit 0
+
+$ /tmp/reqspindle-m3-planning/venv/bin/python docs/planning/m3-implementation/evidence/trace_audit.py
+2686 uniquely addressed proposed observations, all runtime observations NOT_RUN
+93 approved requirements; 88 approved cases; 140 criteria; 53 decisions; 8 components; 5 interfaces; 10 acyclic work packages
+exit 0
+
+$ /tmp/reqspindle-m3-planning/venv/bin/python docs/planning/m3-implementation/evidence/validate_contracts.py
+build-result-0.1 valid: accepted
+build-result-0.1 invalid: rejected by additionalProperties
+context-profiles-1 valid: accepted
+context-profiles-1 invalid: rejected by oneOf
+disclosure-projection-0.1 valid: accepted
+disclosure-projection-0.1 invalid: rejected by additionalProperties
+engineering-handoff-0.1 valid: accepted
+engineering-handoff-0.1 invalid: rejected by additionalProperties
+feedback-0.1 valid: accepted
+feedback-0.1 invalid: rejected by additionalProperties
+feedback-response-0.1 valid: accepted
+feedback-response-0.1 invalid: rejected by additionalProperties
+identities-1 valid: accepted
+identities-1 invalid: rejected by oneOf
+managed-transaction-1 valid: accepted
+managed-transaction-1 invalid: rejected by oneOf
+normalized-input-1 valid: accepted
+normalized-input-1 invalid: rejected by additionalProperties
+portal-data-0.1 valid: accepted
+portal-data-0.1 invalid: rejected by oneOf
+portal-manifest-0.1 valid: accepted
+portal-manifest-0.1 invalid: rejected by additionalProperties
+project-config-0.3 valid: accepted
+project-config-0.3 invalid: rejected by additionalProperties
+supplemental-resources-0.1 valid: accepted
+supplemental-resources-0.1 invalid: rejected by additionalProperties
+url-state-1 valid: accepted
+url-state-1 invalid: rejected by oneOf
+workspace-0.1 valid: accepted
+workspace-0.1 invalid: rejected by additionalProperties
+workspace-backup-0.1 valid: accepted
+workspace-backup-0.1 invalid: rejected by additionalProperties
+exit 0
+
+$ /tmp/reqspindle-m3-planning/venv/bin/python docs/planning/m3-implementation/evidence/semantic_contracts.py
+project-config-0.3: valid accepted, shape-valid semantic mutant rejected (pattern-confinement)
+build-result-0.1: valid accepted, shape-valid semantic mutant rejected (publication-decision)
+normalized-input-1: valid accepted, shape-valid semantic mutant rejected (scope-cardinality)
+portal-manifest-0.1: valid accepted, shape-valid semantic mutant rejected (manifest-content)
+portal-data-0.1: valid accepted, shape-valid semantic mutant rejected (generation-provenance)
+identities-1: valid accepted, shape-valid semantic mutant rejected (inventory-unique)
+url-state-1: valid accepted, shape-valid semantic mutant rejected (relevance-without-query)
+workspace-0.1: valid accepted, shape-valid semantic mutant rejected (revision-unique)
+workspace-backup-0.1: valid accepted, shape-valid semantic mutant rejected (project-binding)
+feedback-0.1: valid accepted, shape-valid semantic mutant rejected (empty-feedback)
+engineering-handoff-0.1: valid accepted, shape-valid semantic mutant rejected (empty-handoff)
+feedback-response-0.1: valid accepted, shape-valid semantic mutant rejected (empty-response)
+disclosure-projection-0.1: valid accepted, shape-valid semantic mutant rejected (projection-digest)
+context-profiles-1: valid accepted, shape-valid semantic mutant rejected (field-selector)
+supplemental-resources-0.1: valid accepted, shape-valid semantic mutant rejected (resource-content)
+managed-transaction-1: valid accepted, shape-valid semantic mutant rejected (ownership-birth)
+full original forwarding exact, 7 independently rejected mandatory omissions and mixed omitted-state fixture
+16 root pairs, linked portal proof, original contribution and 20 projection selections
+exit 0
+
+$ /tmp/reqspindle-m3-planning/venv/bin/python docs/planning/m3-implementation/evidence/round1_contracts.py
+56 terminal, repeated result and transport/payload controls
+Selected ordinal/digest, forge, changed detail, lifecycle and hygiene controls matched
+Private wrapper, exact share URL, response identity and late contradictions matched
+exit 0
+
+$ /tmp/reqspindle-m3-planning/venv/bin/python docs/planning/m3-implementation/evidence/revised_acceptance_probe.py /tmp/reqspindle-m3-planning/venv/bin/reqspindle
+54 identical fixture files across two materializations; six corrected M2 roots accepted
+R2-44 combined filter and exact reviewer-selected X, Y and cleared sets verified
+45 receipt negatives matched, including wrong wheel and independent contradictory PASS receipts
+Exact matching evidence and byte-identical receipt replay passed; all receipts are synthetic planning controls
+exit 0
+
+Final serialization round-trip with explicit JSON reason arrays
+470 deterministic policy/cleanliness/activation/gate rows matched BLD-02 and BLD-04
+D52 only permits unknown cleanliness; denied destination/common configuration lanes never reach activation
+2686 uniquely addressed proposed observations, all runtime observations NOT_RUN
+93 approved requirements; 88 approved cases; 140 criteria; 53 decisions; 8 components; 5 interfaces; 10 acyclic work packages
+Both commands exit 0.

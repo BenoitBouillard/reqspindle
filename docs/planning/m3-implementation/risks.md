@@ -15,3 +15,5 @@
 | P11 IMPLEMENTATION_DETAIL | CMP-002/007/WP02/03, REQ-090/104/109. In-root D52 may be unable to prove safe ignored output without dependent Git access. | External authorized destinations have independent proof path; use controlled failure where in-root exclusion cannot be proven. Confirm independent reviewer disposition, never bypass D52 or mutate ignore. |
 
 The audit found no established conflict requiring a new owner functional decision. Independent review can identify required arbitration if technical mechanisms cannot satisfy an approved contract on a required platform. Numerical limits, acceptance procedures and subsequent implementation authorization still require the separately prescribed owner approvals.
+
+Round-two follow-up leaves M3-PLAN-002 under P09 and M3-PLAN-007 under P10 open. The new revision addresses the specific D52 fact, decision-table coverage and evidence-binding counterexamples for independent disposition. All runtime observations remain NOT_RUN.

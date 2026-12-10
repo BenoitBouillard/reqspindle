@@ -46,3 +46,12 @@ The independent review of `2ac40db37e6d0c2fa39b161428a4bebba7ab9973` (tree `db10
 | M3-PLAN-009 | Real frontend and workspace bundles required at the final relocated offline wheel gate. [Work packages](m3-implementation/work-packages.md) |
 
 P09 and P10 remain open pending independent follow-up disposition. This revision proposes corrections for review. Review the [correction probe evidence](m3-implementation/evidence/round1-correction-results.txt) with the intact independent archive. All proposed M3 runtime observations remain NOT_RUN. The numerical limits and acceptance procedures require the existing human gates after independent follow-up. No additional owner functional decision was identified.
+
+## Round-two follow-up corrections
+
+The owner-reported independent follow-up reviewed `89562994655addf4c3f79c020fd12c4b1db773da`, tree `b5ba7db6e368bc72ecf1130782a8d25140fca378`. It closed six Major findings and the Minor wheel-gate finding at the planning level. P09 remains open on M3-PLAN-002 and P10 remains open on M3-PLAN-007 pending independent verification of this revision.
+
+- The trusted-consumer planning verifier checks exact D52 validation values before deciding technical eligibility. The author probe rebuilds the portal, bootstrap, inventory and manifest around each independently false field and confirms semantic rejection despite consistent hashes.
+- The expanded BLD-A04 matrix pins 470 expected outcomes. It covers each applicable policy, cleanliness, cleanliness requirement, gate and activation combination, plus rejection before evaluation. The receipt gate binds the observation to the exact wheel and oracle and checks canonical observed-result evidence against the expected result. Missing or misbound receipts, conflicting actual results and unsupported PASS labels block aggregation.
+
+[Round-two author probes](m3-implementation/evidence/round2-correction-results.txt) · [Policy matrix](m3-implementation/fixtures/build-policy-matrix.tsv) · [Receipt disposition contract](m3-implementation/fixtures/evidence-disposition.json)

@@ -163,10 +163,13 @@ def build(data):
     if expected_exit in (0,1):
         need(active and data['destination']['state']=='activated','success-activation')
         need((expected_exit==1)==(publication['gate_requested'] and not publication['eligible']),'gate-exit')
-    if active and data['stages']['engineering_configuration']=='rejected':
-        need(mode=='diagnostic_only' and validation['status']=='invalid' and validation['exit_code']==1
-             and validation['graph_available'] is False and not validation['evaluation_complete']
+    if verified and data['stages']['engineering_configuration']=='rejected':
+        d52_facts = ('invalid', 1, 'not_evaluated', 'not_evaluated', False, False)
+        actual = tuple(validation[key] for key in ('status', 'exit_code', 'integrity',
+                       'policy_compliance', 'evaluation_complete', 'graph_available'))
+        need(mode=='diagnostic_only' and actual==d52_facts
              and data['provenance']['sources']==[] and data['provenance']['project'] is None
+             and data['provenance']['cleanliness']=='unknown'
              and data['stages']['evaluation']==data['stages']['resources']=='not_run','d52-lanes')
 
 def settings(data):
@@ -217,10 +220,11 @@ def inventory(rows):
     need(all(not any(s in ('','.','..') for s in path.split('/')) for path in paths),'inventory-path')
     need(sum(row['size'] for row in rows)<=1073741824,'inventory-budget')
 
-def proof_fixture():
+def proof_fixture(validation_changes=None):
     n=load('normalized-input-1.valid.json')
     b=load('portal-data-0.1.valid.json')
     m=load('portal-manifest-0.1.valid.json')
+    b['facts']['validation'].update(validation_changes or {})
     pref = {k:v for k,v in n['portal_options'].items() if k!='output_dir'}
     source = {'mode':n['mode'],'facts':b['facts'],'graph':n['graph'],'catalogue':n['catalogue'],
               'settings':n['settings'],'waivers':n['waivers'],'results':n['results'],'diagnostics':n['diagnostics'],

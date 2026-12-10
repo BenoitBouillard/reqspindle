@@ -77,7 +77,39 @@ def expand(criteria):
                 group.append(record(case['id'],'exact',case['exact_recipe'],
                                     'Accept measure '+case['measure']+' at '+case['maximum']+' when independently valid.'))
                 group.append(record(case['id'],'over',case['plus_one_recipe'],case['expected_overage']))
-        if key in {'BLD-A04','ST-A08','CI-01'}:
+        if key=='BLD-A04':
+            for case in rows('build-policy-matrix.tsv'):
+                facts = (f"Seed {case['lane']} at the evaluator/staging seam with "
+                         f"cleanliness={case['cleanliness']}, disposition={case['disposition']}, "
+                         f"policy={case['policy']}, require_clean={case['require_clean']}, "
+                         f"gate_requested={case['gate_requested']}.")
+                outcome = {k:case[k] for k in ('validation_status','validation_exit','integrity',
+                           'policy_compliance','evaluation_complete','generation_mode',
+                           'active_generation_verified','expected_status','expected_exit','eligible')}
+                for field,value in outcome.items():
+                    try:
+                        outcome[field]=json.loads(value)
+                    except ValueError:
+                        pass
+                outcome['reasons']=json.loads(case['reasons'])
+                row=record(case['id'],'exact-outcome',facts,json.dumps(outcome,sort_keys=True))
+                row['fixture_source']='fixtures/build-policy-matrix.tsv'
+                group.append(row)
+        if key=='BLD-A08':
+            for field,values in {'integrity':['invalid','valid','null'], 'policy_compliance':[
+                    'compliant','compliant_with_waivers','non_compliant','null']}.items():
+                for value in values:
+                    group.append(record('d52-rebound',f'{field}-{value}',
+                        'Set only '+field+' to '+value+' in the D52 result and linked portal, recompute every byte hash, then deliver.',
+                        'D52 semantic rejection, no deploy authorization.'))
+        if key in {'QA-07','R2-46'}:
+            for name,expected in [('wrong-wheel','NOT_RUN'),('wrong-oracle','NOT_RUN'),
+                                  ('conflicting-pass-actuals','ERROR'),('unsubstantiated-pass','FAIL'),
+                                  ('damaged-readback','ERROR')]:
+                group.append(record('receipt-binding',name,
+                    'Replay the round-two '+name+' receipt with all unaffected observations passing.',
+                    'Affected observation '+expected+'; mandatory rollup blocked.'))
+        if key in {'ST-A08','CI-01'}:
             for case in rows('build-cases.tsv'):
                 if key=='ST-A08' and case['id'] not in {'B-D52-CLEAN','B-DIRTY','B-VALID'}:
                     continue
