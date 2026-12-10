@@ -10,6 +10,7 @@ from ..report import render_json
 from .canonical import json_value, read_json
 from .identity import PROOF_SCHEMA, manifest_for_proof
 from .inventory import MANIFEST, MAX_TREE_BYTES, InventoryEntry, path_parts, verify_inventory
+from .projection_verification import verify_projection
 from .resources import media_route
 
 _CHUNK = 1024 * 1024
@@ -62,7 +63,8 @@ def verify_staged_inventory(root: Directory, expected_proof: bytes,
 
     The caller supplies the canonical projection and planned output digests
     before any readback. A changed file and a rehashed manifest cannot establish
-    new expected bytes. Consultation and activation have separate gates.
+    new expected bytes. Reconstruct the staged data projection against the
+    proof before releasing the inventory; activation remains a separate gate.
     """
     proof = json_value(read_json(expected_proof))
     PROOF_SCHEMA.validate(proof)
@@ -138,4 +140,5 @@ def verify_staged_inventory(root: Directory, expected_proof: bytes,
     if not manifest_seen:
         raise ValueError("Staged manifest is missing")
     verified = verify_inventory(record["inventory"], entries, directories)
+    verify_projection(root, proof, verified)
     return VerifiedInventory(verified, manifest_identity[1], record["content_fingerprint"])

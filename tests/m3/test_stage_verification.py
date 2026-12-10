@@ -68,3 +68,21 @@ def test_staged_inventory_fails_closed(stage, modification, tmp_path_factory):
         (root / "manifest.json").write_bytes(render_json(record))
     with open_directory(root) as directory, pytest.raises(ValueError):
         verify_staged_inventory(directory, proof, entries)
+
+
+def test_rehashed_portal_data_cannot_invent_a_bootstrap_fact(stage):
+    from reqspindle.portal.inventory import InventoryEntry
+
+    root, proof, _, entries = stage
+    bootstrap = root / "portal.json"
+    document = json.loads(bootstrap.read_bytes())
+    document["facts"]["qualification"]["conditional_eligible"] = False
+    mutated = render_json(document)
+    bootstrap.write_bytes(mutated)
+    forged_entries = tuple(
+        InventoryEntry(row.path, len(mutated), sha256(mutated).hexdigest()) if row.path == "portal.json" else row
+        for row in entries
+    )
+    (root / "manifest.json").write_bytes(render_json(manifest_for_proof(json.loads(proof), forged_entries)))
+    with open_directory(root) as directory, pytest.raises(ValueError, match="Bootstrap differs"):
+        verify_staged_inventory(directory, proof, forged_entries)
