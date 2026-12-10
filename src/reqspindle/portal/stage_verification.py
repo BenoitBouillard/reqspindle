@@ -1,0 +1,130 @@
+"""Read back staged bytes through pinned directory handles."""
+
+from dataclasses import dataclass
+from hashlib import sha256
+import os
+import stat
+
+from ..filesystem import Directory, unsafe_stat
+from ..report import render_json
+from .canonical import json_value, read_json
+from .identity import PROOF_SCHEMA, manifest_for_proof
+from .inventory import MANIFEST, MAX_TREE_BYTES, InventoryEntry, path_parts, verify_inventory
+
+_CHUNK = 1024 * 1024
+
+
+@dataclass(frozen=True)
+class VerifiedInventory:
+    entries: tuple[InventoryEntry, ...]
+    manifest_digest: str
+    content_fingerprint: str
+
+
+def _directory_info(directory):
+    if os.name == "nt":
+        return directory.path.lstat()
+    return os.fstat(directory.descriptor)
+
+
+def _signature(info):
+    return (info.st_dev, info.st_ino, info.st_mode, info.st_nlink, info.st_size,
+            info.st_mtime_ns, info.st_ctime_ns)
+
+
+def _read(directory, name, observed, remaining):
+    with directory.file(name) as (stream, opened):
+        if opened.st_nlink != 1 or _signature(opened) != _signature(observed):
+            raise ValueError("Staged regular file changed or is hard-linked")
+        if opened.st_size > remaining:
+            raise ValueError("Staged tree exceeds byte budget")
+        digest = sha256()
+        size = 0
+        while chunk := stream.read(min(_CHUNK, opened.st_size - size + 1)):
+            size += len(chunk)
+            if size > opened.st_size:
+                raise ValueError("Staged file grew during verification")
+            digest.update(chunk)
+        if (size != opened.st_size or _signature(os.fstat(stream.fileno())) != _signature(opened)
+                or _signature(directory.stat(name)) != _signature(opened)):
+            raise ValueError("Staged file changed during verification")
+    return size, digest.hexdigest()
+
+
+def verify_staged_inventory(root: Directory, expected_proof: bytes,
+                            expected_entries: tuple[InventoryEntry, ...]) -> VerifiedInventory:
+    """Check exact staged bytes independently of sink accounting.
+
+    The caller supplies the canonical projection and planned output digests
+    before any readback. A changed file and a rehashed manifest cannot establish
+    new expected bytes. Consultation and activation have separate gates.
+    """
+    proof = json_value(read_json(expected_proof))
+    PROOF_SCHEMA.validate(proof)
+    if render_json(proof) != expected_proof:
+        raise ValueError("Expected generation proof is not canonical")
+    record = manifest_for_proof(proof, expected_entries)
+    manifest_bytes = render_json(record)
+    manifest_identity = (len(manifest_bytes), sha256(manifest_bytes).hexdigest())
+    indexed = {entry.path: entry for entry in expected_entries}
+    authorized_directories = set()
+    for entry in expected_entries:
+        parts = path_parts(entry.path)
+        authorized_directories.update("/".join(parts[:index]) for index in range(1, len(parts)))
+    verify_inventory(record["inventory"], expected_entries, authorized_directories)
+    for asset in proof["input"]["assets"]:
+        entry = indexed.get(asset["path"])
+        if entry is None or entry.wire() != asset:
+            raise ValueError("Staged asset differs from the generation proof")
+    root_info = _directory_info(root)
+    if unsafe_stat(root_info) or not stat.S_ISDIR(root_info.st_mode):
+        raise ValueError("Stage root is not a trusted directory")
+    entries = []
+    directories = set()
+    remaining = MAX_TREE_BYTES
+    manifest_seen = False
+
+    def scan(directory, prefix, observed):
+        nonlocal remaining, manifest_seen
+        if _signature(_directory_info(directory)) != _signature(observed):
+            raise ValueError("Staged directory changed before verification")
+        for name in sorted(directory.names()):
+            path = prefix + name
+            path_parts(path)
+            info = directory.stat(name)
+            if unsafe_stat(info) or info.st_dev != root_info.st_dev:
+                raise ValueError("Staged tree contains a redirected entry")
+            if stat.S_ISDIR(info.st_mode):
+                if path not in authorized_directories:
+                    raise ValueError("Unexpected staged directory")
+                directories.add(path)
+                with directory.directory(name) as child:
+                    scan(child, path + "/", info)
+                if _signature(directory.stat(name)) != _signature(info):
+                    raise ValueError("Staged directory changed during verification")
+            elif stat.S_ISREG(info.st_mode):
+                is_manifest = path == MANIFEST
+                expected = indexed.get(path)
+                if not is_manifest and expected is None:
+                    raise ValueError("Unexpected staged file")
+                required = manifest_identity if is_manifest else (expected.size, expected.sha256)
+                if info.st_size != required[0]:
+                    raise ValueError("Staged file length differs from its expected length")
+                size, digest = _read(directory, name, info, remaining)
+                if (size, digest) != required:
+                    raise ValueError("Staged file bytes differ from expected bytes")
+                remaining -= size
+                if is_manifest:
+                    manifest_seen = True
+                else:
+                    entries.append(InventoryEntry(path, size, digest))
+            else:
+                raise ValueError("Staged tree contains a special file")
+        if _signature(_directory_info(directory)) != _signature(observed):
+            raise ValueError("Staged directory changed during verification")
+
+    scan(root, "", root_info)
+    if not manifest_seen:
+        raise ValueError("Staged manifest is missing")
+    verified = verify_inventory(record["inventory"], entries, directories)
+    return VerifiedInventory(verified, manifest_identity[1], record["content_fingerprint"])
