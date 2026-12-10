@@ -1,0 +1,6 @@
+Nominal rebound D52 independently accepted.
+Rebound D52 independently refused: {'integrity': 'invalid'}
+Rebound D52 independently refused: {'policy_compliance': 'compliant'}
+470 independent product rows and normative policy outcomes verified. {'valid': 72, 'warning': 72, 'waived': 72, 'blocking': 72, 'structural': 72, 'unsafe': 72, 'd52': 24, 'denied': 12, 'common': 2}
+470 distinct matrix evidence addresses; 2,686 unique NOT_RUN observations across 140 criteria.
+Receipt required the exact wheel and correct actual; conflicting PASS receipts blocked in both orders.
