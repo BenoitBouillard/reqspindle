@@ -1,6 +1,6 @@
 """Read only explicitly admitted, referenced, bounded static media."""
 
-from base64 import b64encode
+from base64 import b64decode, b64encode
 from fnmatch import fnmatchcase
 from hashlib import sha256
 from io import BytesIO
@@ -22,6 +22,7 @@ PIXEL_LIMIT = 16_777_216
 TOTAL_PIXELS = 134_217_728
 MAX_DIMENSION = 8192
 MEDIA_TYPES = {"PNG": "image/png", "JPEG": "image/jpeg", "WEBP": "image/webp"}
+MEDIA_EXTENSIONS = {"image/png": "png", "image/jpeg": "jpg", "image/webp": "webp"}
 OMISSION_FROM_READ = {
     "PATH_UNSAFE": "RESOURCE_UNAUTHORIZED",
     "INPUT_FILE_LIMIT": "RESOURCE_LIMIT",
@@ -162,3 +163,45 @@ def collect_resources(root, references, allowlist, classify):
         if reason is not None:
             resources.append({"status": "omitted", "source": source, "path": path, "reason": reason})
     return resources
+
+
+def media_route(record):
+    return f'media/{record["sha256"]}.{MEDIA_EXTENSIONS[record["media_type"]]}'
+
+
+def emit_media(resources, sink):
+    """Emit the exact authorized bytes under content-addressed paths."""
+    routes = {}
+    seen = set()
+    emitted = set()
+    remaining = TOTAL_MEDIA_LIMIT
+    accepted = 0
+    for item in resources:
+        if item["status"] == "omitted":
+            key = item["source"], item["path"]
+            target = None, item["reason"]
+        else:
+            record = item["resource"]
+            key = record["source"], record["path"]
+            size = record["size"]
+            if not 0 < size <= min(remaining, MEDIA_LIMIT) or accepted >= MEDIA_COUNT_LIMIT:
+                raise ValueError("Media snapshot exceeds the approved budget")
+            encoded = item["bytes_base64"]
+            if len(encoded) != 4 * ((size + 2) // 3):
+                raise ValueError("Media snapshot size does not match the authorized size")
+            raw = b64decode(encoded, validate=True)
+            if (len(raw) != size or sha256(raw).hexdigest() != record["sha256"]
+                    or b64encode(raw).decode("ascii") != encoded):
+                raise ValueError("Media snapshot does not match its authorized digest")
+            accepted += 1
+            remaining -= size
+            path = media_route(record)
+            target = path, None
+            if path not in emitted:
+                sink.write(path, raw)
+                emitted.add(path)
+        if key in seen:
+            raise ValueError("Duplicate logical media reference")
+        seen.add(key)
+        routes[key] = target
+    return routes

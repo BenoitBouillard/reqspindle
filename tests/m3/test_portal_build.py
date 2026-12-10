@@ -146,3 +146,78 @@ def test_consumer_rejects_rebound_d52_facts(section, key, value):
     payload[section][key] = value
     with pytest.raises(ValueError):
         validate_result(payload, 0)
+
+
+@pytest.mark.parametrize("diagnostic_only", [False, True])
+def test_installed_orchestration_and_real_disk_stage(project_factory, tmp_path, diagnostic_only):
+    from posixpath import normpath, join, dirname
+    from html.parser import HTMLParser
+
+    from reqspindle.filesystem import open_directory
+    from reqspindle.portal.identity import manifest_for_proof
+    from reqspindle.portal.inventory import StageSink
+    from reqspindle.portal.stage_verification import verify_staged_inventory
+    from reqspindle.portal.static import render_status_pages
+    from reqspindle.report import render_json
+
+    project = project_factory()
+    if diagnostic_only:
+        (project / "reqspindle.yaml").write_text(
+            'config_version: "0.3"\nproject: Demo\nsources: []\n', encoding="utf-8",
+        )
+    root = tmp_path / "stage"
+    root.mkdir()
+
+    class DiskStage(RecordStages):
+        def stage(self, normalized):
+            def write(path, data):
+                target = root / path
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(data)
+
+            sink = StageSink(write)
+            render_status_pages(normalized, sink, generator_version="0.3.0")
+            proof = (root / "generation.json").read_bytes()
+            write("manifest.json", render_json(manifest_for_proof(json.loads(proof), sink.entries())))
+            with open_directory(root) as directory:
+                inventory = verify_staged_inventory(directory, proof, sink.entries())
+            return VerifiedStage(normalized["mode"], inventory.content_fingerprint, inventory.manifest_digest)
+
+        def activate(self, stage):
+            raise build.DestinationProblem("ACTIVATION_FAILED", DestinationResult("unchanged", False))
+
+    buffer, write = output()
+    outcome = build.build_project(build.BuildRequest(project), DiskStage(), write)
+    assert outcome == 2, bytes(buffer)
+    report = json.loads(buffer)
+    assert report["stages"]["staging"] == "completed", report
+    assert report["generation"]["mode"] == ("diagnostic_only" if diagnostic_only else "engineering")
+    assert report["stages"]["activation"] == "failed"
+    assert not report["publication"]["eligible"]
+
+    class Links(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.targets = []
+
+        def handle_starttag(self, tag, attributes):
+            value = dict(attributes).get("href")
+            if tag in {"a", "link"} and value:
+                self.targets.append(value)
+
+    for file in root.rglob("*.html"):
+        parser = Links()
+        parser.feed(file.read_text(encoding="utf-8"))
+        relative = file.relative_to(root).as_posix()
+        for target in parser.targets:
+            route = target.partition("#")[0]
+            if route:
+                destination = normpath(join(dirname(relative), route))
+                assert (root / destination).is_file(), (relative, target, destination)
+    artifact_pages = list(root.glob("artifacts/*.html"))
+    assert bool(artifact_pages) != diagnostic_only
+    for page in artifact_pages:
+        markup = page.read_text(encoding="utf-8")
+        assert all(f'id="{anchor}"' in markup for anchor in (
+            "overview", "authored", "relationships", "diagnostics", "provenance", "normalized",
+        ))
