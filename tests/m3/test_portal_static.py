@@ -1,11 +1,13 @@
 """RSP-TST-037/045/053 static status and selected-diagnostic slices."""
 
+from hashlib import sha256
 import json
 from pathlib import Path
 
-from reqspindle.portal.canonical import freeze
+from reqspindle.portal.input import freeze_input
 from reqspindle.portal.inventory import StageSink
 from reqspindle.portal.static import render_status_pages
+from reqspindle.report import render_json
 
 FIXTURES = (Path(__file__).resolve().parents[2] /
             "docs/planning/m3-implementation/fixtures")
@@ -16,9 +18,16 @@ def test_status_pages_preserve_exact_selected_records_and_relative_routes():
     original = data["diagnostics"][0]
     data["diagnostics"] = [{**original, "message": f"Case {ordinal} <script>literal</script>"}
                            for ordinal in range(13)]
+    data["diagnostic_scope"] = [
+        {"ordinal": ordinal, "record_sha256": sha256(render_json(record)).hexdigest(),
+         "fact": {"availability": "unavailable"}}
+        for ordinal, record in enumerate(data["diagnostics"])
+    ]
+    data["evaluation"]["summary"]["errors"] = 13
+    data["evaluation"]["restitution"]["diagnostic_counts"].update(detected=13, exported=13)
     data["portal_options"]["presentation.page_size"]["value"] = 10
     files = {}
-    render_status_pages(freeze(data), StageSink(files.__setitem__), generator_version="0.3.0")
+    render_status_pages(freeze_input(data), StageSink(files.__setitem__), generator_version="0.3.0")
     proof = json.loads(files["generation.json"])
     assert proof["input"]["diagnostics"] == data["diagnostics"]
     assert "output_dir" not in proof["input"]["options"]
