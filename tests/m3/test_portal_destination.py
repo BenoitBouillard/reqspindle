@@ -81,3 +81,46 @@ def test_two_candidate_anchors_preserve_both(tmp_path):
         with lock_journal_anchor(child / "portal"):
             pytest.fail("ambiguous state acquired an anchor")
     assert all(journal.read_bytes() == b"possible intent" for journal in journals)
+
+
+def test_stage_writes_below_reserved_handle_and_preserves_foreign_files(tmp_path):
+    import os
+
+    from reqspindle.filesystem import open_directory
+    from reqspindle.portal.stage_writer import PosixStageWriter
+
+    stage_path = tmp_path / "stage"
+    stage_path.mkdir(mode=0o700)
+    with open_directory(stage_path) as directory:
+        writer = PosixStageWriter(directory)
+        writer.write("a/b/index.html", b"page")
+        with pytest.raises(OSError):
+            writer.write("a/b/index.html/child", b"must not replace file")
+        (stage_path / "foreign").mkdir()
+        with pytest.raises(FileExistsError):
+            writer.write("foreign/index.html", b"must not adopt directory")
+        writer.seal(b"{}\n")
+        with pytest.raises(UnsafeDestination):
+            writer.write("late.html", b"must retain sealed stage")
+    assert (stage_path / "a/b/index.html").read_bytes() == b"page"
+    assert (stage_path / "manifest.json").read_bytes() == b"{}\n"
+    assert not list((stage_path / "foreign").iterdir())
+    assert os.stat(stage_path / "a/b/index.html").st_mode & 0o077 == 0
+
+
+def test_pinned_native_identity_survives_no_clobber_rename(tmp_path):
+    from reqspindle.filesystem import open_directory
+    from reqspindle.portal.native_identity import identity_for_handle
+
+    child = tmp_path / "before"
+    child.mkdir()
+    with open_directory(tmp_path) as directory:
+        with directory.directory("before") as opened:
+            identity = identity_for_handle(opened.descriptor)
+        rename_exclusive(directory, "before", "after")
+        with directory.directory("after") as opened:
+            assert identity_for_handle(opened.descriptor) == identity
+        child.mkdir()
+        with directory.directory("before") as opened:
+            assert identity_for_handle(opened.descriptor) != identity
+    assert identity.wire()["inode"].isdigit()
