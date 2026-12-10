@@ -770,9 +770,9 @@ artifacts:
     level: acceptance
     description: "Criterion R2-01; D52; SR-005. Record actual revision, environment and result independently."
     steps:
-      - "Use config 0.3 with valid project/sources outer shape and portal diagnostic_allowed/allow dirty, policies UNKNOWN_POLICY severity error; instrument dependent stages."
+      - "A. Use config 0.3 with valid project/sources outer shape and portal diagnostic_allowed/allow dirty, policies UNKNOWN_POLICY severity error; instrument dependent stages. B. Repeat with require_clean=true and --require-publishable."
     expected:
-      - "Validation invalid/1 CONFIG_INVALID, integrity and compliance not_evaluated, evaluation_complete=false, graph unavailable, project/settings/waivers unavailable, sources empty; no Git/resource/policy calls; build success/0, diagnostic_only, eligible=true after verified activation; valid independent portal UUID retained."
+      - "A: Validation invalid/1 CONFIG_INVALID, integrity and compliance not_evaluated, evaluation_complete=false, graph unavailable, project/settings/waivers unavailable, sources empty; no Git/resource/policy calls or dependent reads authorized by rejected engineering identity; build success/0, diagnostic_only, eligible=true after verified activation; valid independent portal UUID retained. B: same engineering facts and verified active diagnostic tree, eligibility=false CLEAN_REQUIRED_UNKNOWN, gate_rejected/1; no new engineering reads."
     relationships:
       - {type: verifies, target: RSP-REQ-104}
   - id: RSP-TST-077
@@ -784,9 +784,9 @@ artifacts:
     level: acceptance
     description: "Criterion R2-02; D52; SR-005. Record actual revision, environment and result independently."
     steps:
-      - "Separately supply malformed YAML, duplicate root key, unsupported 0.4, absent required project key, nonarray sources, nonmapping portal, absent config; run build JSON against a verified existing destination."
+      - "Run separate common-envelope negatives: malformed YAML; duplicate root key; unsupported 0.4; absent project; scalar sources; nonmapping 0.3 portal; absent config. Use a verified existing destination."
     expected:
-      - "Each normal rejection has M2 invalid/1 with applicable CONFIG_MISSING, CONFIG_VERSION_UNSUPPORTED or CONFIG_INVALID/YAML_INVALID as released; build failure/2, portal and dependent stages not_run, destination unchanged, no eligible payload. No fallback defaults authorize output."
+      - "Respectively YAML_INVALID, YAML_INVALID, CONFIG_VERSION_UNSUPPORTED, CONFIG_INVALID, CONFIG_INVALID, CONFIG_INVALID, CONFIG_MISSING, all normal invalid/1; build failure/2, portal and dependent stages not_run, destination unchanged, no eligible payload. No fallback defaults authorize output."
     relationships:
       - {type: verifies, target: RSP-REQ-105}
   - id: RSP-TST-078
@@ -812,9 +812,9 @@ artifacts:
     level: acceptance
     description: "Criterion R2-04; D43; SR-005. Record actual revision, environment and result independently."
     steps:
-      - "Clean valid fixture, validated policy; inject cleanup failure after verifying new active tree, then separately inject recoverable result-construction failure before delivery."
+      - "A. Clean valid fixture, validated policy; inject cleanup failure after verifying new active tree. B. Independently inject recoverable result-construction failure before delivery."
     expected:
-      - "Both return failure/2, retain verified active new bytes and established validation success/0, eligible=false; reason BUILD_FAILURE, no NO_VERIFIED_ACTIVATION if current active generation verified. CI denies deployment; previous official site unchanged."
+      - "A: activation/cleanup failed, recovery_required if unresolved transaction, active_generation_verified=true. B: activation completed, destination activated and active_generation_verified=true; transport not trusted until valid recovery envelope delivered. Both failure/2, retain verified active new bytes and established validation success/0, eligible=false, BUILD_FAILURE and no NO_VERIFIED_ACTIVATION. CI denies deployment; previous official site unchanged."
     relationships:
       - {type: verifies, target: RSP-REQ-107}
   - id: RSP-TST-080
@@ -840,9 +840,9 @@ artifacts:
     level: acceptance
     description: "Criterion R2-06; D44; SR-012. Record actual revision, environment and result independently."
     steps:
-      - "Build P1 and P2 with different explicit UUIDs but identical names/source keys; point P2 at P1's verified output; separately try unidentified D52 build at occupied output."
+      - "A. Build P1/P2 with different UUIDs but identical names/source keys; target P1 output from P2, then P1. B. Build independent no-ID roots L1/L2 with identical logical keys; target L1 output from L2 by explicit path and copy L1 output into L2 default destination. C. Repeat L1 original destination with verified local association, then remove/tamper association and attempt replacement. D. Move L1 tree to a new destination; attempt legacy replacement. E. Attempt no-ID-to-UUID and UUID-to-no-ID at occupied output. F. D52 engineering rejection with matching UUID, then absent UUID, at occupied output and empty destination."
     expected:
-      - "Both reject without modifying prior tree; matching P1 UUID succeeds; unidentified D52 can build to authorized empty destination. No implicit adoption."
+      - "A: P2 rejected, P1 accepted. B: both L2 attempts rejected. C: original L1 succeeds only with verified association; missing/tampered association rejects. D: moved tree remains consultable, replacement rejected. E: both mismatches rejected. F: matching UUID may replace, unidentified D52 occupied rejected, empty succeeds without creating unidentified replacement entitlement. Every rejected attempt preserves prior bytes and unrelated paths; no association data in portal; no implicit adoption."
     relationships:
       - {type: verifies, target: RSP-REQ-109}
   - id: RSP-TST-082
@@ -868,9 +868,9 @@ artifacts:
     level: acceptance
     description: "Criterion R2-08; D25/D40; SR-006/007. Record actual revision, environment and result independently."
     steps:
-      - "Supply independently constructed M2 facts D=1500 E=1000 O=500 with one record details_complete=false; private nonreport field contains sentinel."
+      - "A. Supply independently constructed M2 facts D=1500 E=1000 O=500 with one record details_complete=false, record exact canonical selected array and private nonreport sentinel. B. Independently damage one selected released record."
     expected:
-      - "Exactly 1000 visible selected records; 500 omitted by M2, zero additional omissions, detail flag/related count retained; private field absent. Inconsistent released record fails generation instead of disappearing."
+      - "A: exact identity set, order and every present released field equal the recorded 1000 selected records; 500 omitted by M2, zero additional omissions, detail flag/related count retained; private field absent. B: generation fails rather than suppressing record."
     relationships:
       - {type: verifies, target: RSP-REQ-111}
   - id: RSP-TST-084
@@ -882,9 +882,9 @@ artifacts:
     level: acceptance
     description: "Criterion R2-09; D40; SR-007. Record actual revision, environment and result independently."
     steps:
-      - "Put literal credential-like AUTHORED_CANARY and absolute path in ADR body; put OPERATIONAL_CANARY in environment, discovered remote and checkout path; inspect generated surfaces and copy/export."
+      - "Plant authored credential-like AUTHORED_CANARY and absolute path in ADR body; plant OPERATIONAL_CANARY in environment, discovered remote and checkout path. Separately inspect normalized data, HTML, search, manifest/filenames, authorized resource handling, diagnostic export/copy and operational result's projected fields."
     expected:
-      - "Authored values preserved exactly in normalized data, safe rendered text, search and copy; incidental sentinel absent from all generated HTML/JSON/index/manifest/paths; no auto redaction or repository copy."
+      - "Authored sentinel exact in normalized data, safe rendered text, search and copy; selected released diagnostics preserved, no private incidental sentinel in generated output or diagnostic copy/export, no operational raw secret or raw subprocess output in result. Authorized media bytes retained only by explicit authorization, no incidental resource collection. No automatic redaction or repository copy."
     relationships:
       - {type: verifies, target: RSP-REQ-112}
   - id: RSP-TST-085
@@ -938,9 +938,9 @@ artifacts:
     level: acceptance
     description: "Criterion R2-13; D29/D32/D43/D45; SR2-002. Record actual revision, environment and result independently."
     steps:
-      - "Use tracked PNG and allowed ignored PNG; change ignored bytes only; rehearse official path without, then with exact separately authorized supplemental package."
+      - "A. Build tracked PNG plus authorized ignored PNG; change ignored bytes only; rehearse official path without, then with exact separately authorized supplemental package. B. With same resource bytes, force safe Git comparison unavailable in a local reference; establish and pin that resource as supplemental for official reference; repeat independent rebuild with same pinned input and classification. C. Attempt reuse of old unknown-class authorization, or alter one pinned byte or claimed class in rebuild."
     expected:
-      - "M2 validation and clean observation identical; resource classification supplemental, digest and generation/content IDs differ; no Git-only reproduction claim; official rehearsal rejects unpinned input, accepts only exact pinned and authorized set with byte-identical rebuild."
+      - "A: M2 validation and clean observation identical; ignored resource supplemental, digest and generation/content IDs differ after byte change; no Git-only reproduction claim; unpinned official input rejected; identical final pinned rebuild accepted only with authorization. B: original resource digest unchanged, class unknown becomes supplemental, generation/content/manifest identity changes; new reference reviewed and newly authorized; both final reference and isolated rebuild use exact class and digest, every tree byte identical. C: reject stale authorization or mismatching input/class; previous official site unchanged; D43 local eligibility unchanged."
     relationships:
       - {type: verifies, target: RSP-REQ-116}
   - id: RSP-TST-089
@@ -980,9 +980,9 @@ artifacts:
     level: acceptance
     description: "Criterion R2-16; D05; SR-002. Record actual revision, environment and result independently."
     steps:
-      - "Create two test cases with method manual/automated and two requirements; choose test-case method column, hide title, reload active workspace, open requirement catalogue."
+      - "A. Fixture with two test cases (T1 manual, T2 automated), requirement A with tags motor, B with tags power, component C with authored description Controller, and test execution X referencing T1 with authored result. Inspect common and specialized catalogues. B. Choose method column and hide title for test-case catalogue, reload; choose result column for execution catalogue; return to requirements and components. C. Apply test-case method manual AND title query on matching T1; requirement tags motor OR power AND status approved with A approved/B draft."
     expected:
-      - "Test-case rows show exact method values, chosen columns restored only for that catalogue; requirement view does not invent method; mandatory status remains visible."
+      - "A: common IDs/types/titles/status exact, T1 manual/T2 automated, X result exact, A tags motor/B power, C description Controller available; nonapplicable fields not invented. B: each catalogue retains its own selected columns after reload, requirement/component columns unaffected, mandatory status visible. C: T1 only; A only; clear facets restores applicable population. Use released-schema-valid execution fixture as specified in R2-45B."
     relationships:
       - {type: verifies, target: RSP-REQ-119}
   - id: RSP-TST-092
@@ -1008,9 +1008,9 @@ artifacts:
     level: acceptance
     description: "Criterion R2-18; D06/D47; SR-013. Record actual revision, environment and result independently."
     steps:
-      - "Three IDs 001/002/003 titles Motor speed/Motor speed/Speed; unrelated connected description contains rareword; query motor speed, exact ID002, quoted phrase, STRASSE vs Straße."
+      - "A. Three requirements 001/002/003 titles Motor speed/Motor speed/Speed; unrelated connected description contains rareword. Query motor speed, exact ID002, quoted phrase, STRASSE vs Straße. B. Add component titled Motor speed, requirement 004 title Sensor tags motor body speed, and requirement 005 description motor but no speed. Query within requirement catalogue; test title, tags, description/body and connected/personal-text exclusions."
     expected:
-      - "Hits 001,002 in order for motor speed and quoted phrase; exact ID002 first; Unicode match; rareword does not match artifact through relationship or personal note."
+      - "A: hits 001,002 in order for motor speed and quoted phrase; exact ID002 first; Unicode match; rareword does not match artifact through relationship or personal note. B: requirement query motor speed yields 001,002,004 (score ordering title/title before tags/body), component excluded; quoted motor speed yields 001,002 only; sensor matches 004 title, motor matches 004 tags, speed matches 004 body, description-only motor matches 005 but not combined query; global query includes component."
     relationships:
       - {type: verifies, target: RSP-REQ-121}
   - id: RSP-TST-094
@@ -1022,9 +1022,9 @@ artifacts:
     level: acceptance
     description: "Criterion R2-19; D47; SR-013. Record actual revision, environment and result independently."
     steps:
-      - "Enumerate all 25 ordered pairs of M,N,U,X,A for OR and AND and each unary NOT; compute expected by precedence table independently of implementation."
+      - "Enumerate all 25 ordered pairs of M,N,U,X,A for OR and AND and each unary NOT; compute expected by precedence table independently of implementation. Save/share expression NOT(OR(A,N)) and compare with AND(NOT(A),NOT(N))."
     expected:
-      - "Exact table results; specifically OR(A,A)=A, OR(N,A)=N, OR(N,U)=U, AND(M,A)=A, AND(N,X)=N, NOT(U/X/A) unchanged; only M confirmed, counts per state exact."
+      - "Exact table results; specifically OR(A,A)=A, OR(N,A)=N, OR(N,U)=U, AND(M,A)=A, AND(N,X)=N, NOT(U/X/A) unchanged; only M confirmed, counts per state exact. Saved/shared expression preserves original operator structure: first M, second A; never substitute classical De Morgan rewrite."
     relationships:
       - {type: verifies, target: RSP-REQ-122}
   - id: RSP-TST-095
@@ -1106,9 +1106,9 @@ artifacts:
     level: acceptance
     description: "Criterion R2-25; D10/D47; SR-013. Record actual revision, environment and result independently."
     steps:
-      - "Diamond A→B,C; B,C→D, root A depth2; collapse branch A→B, then A→C; recenter D."
+      - "A. Diamond A→B,C; B,C→D, root A depth2; collapse branch A→B, then A→C; recenter D. B. Extended graph R→B,R→C,B→D,C→D,D→E; expand displayed hierarchy D→E under B and C; collapse D→E only under B, then C, reexpand B."
     expected:
-      - "After first collapse A,C,D remain, B hidden; after second A remains; recenter roots={D}, configured depth/filters retained, canonical D focus; graph source unchanged."
+      - "A: after first collapse A,C,D remain, B hidden; after second A remains; recenter roots={D}, configured depth/filters retained, canonical D focus; graph source unchanged. B: E under C survives first collapse; E absent from displayed hierarchy after second; reexpand B restores only B occurrence; graph/text canonical traversal still has unique D,E and exact D→E throughout; hierarchy textual view mirrors occurrence state, no inferred edges or all-path enumeration."
     relationships:
       - {type: verifies, target: RSP-REQ-128}
   - id: RSP-TST-101
@@ -1134,9 +1134,9 @@ artifacts:
     level: acceptance
     description: "Criterion R2-27; D11/D47; SR-013. Record actual revision, environment and result independently."
     steps:
-      - "Diamond D derives_from B,C; B,C derives_from A; select D in one hierarchy occurrence, collapse B branch, jump selected D catalogue."
+      - "Use decomposition E derives_from D, D derives_from B,C, B,C derive_from R. Select D under B; collapse E child branch only under B; jump displayed hierarchy subset and selected D to catalogue."
     expected:
-      - "D focused in graph and exact catalogue D row; other reachable D occurrence survives collapse; root A, descendants B,C,D unique count3; no D→A authored edge or status rollup."
+      - "D focused in graph and exact catalogue D row; E occurrence under C remains, hierarchy unique displayed IDs R,B,C,D,E; after also collapsing E under C hierarchy subset R,B,C,D, catalogue jump matches that set and labels bounded subset if applicable; canonical graph settings unchanged; root R, descendants B,C,D,E count4, no E→R or D→R authored edge or status rollup."
     relationships:
       - {type: verifies, target: RSP-REQ-130}
   - id: RSP-TST-103
@@ -1148,9 +1148,9 @@ artifacts:
     level: acceptance
     description: "Criterion R2-28; D12; SR-002. Record actual revision, environment and result independently."
     steps:
-      - "Create selected records d1 warning rule R1 artifact A source p, d2 error R2 artifact B source q, d3 info R1 artifactless source p; test each dimension separately."
+      - "Use released-valid selected diagnostics: d1 APPROVED_REQUIREMENT_UNAPPROVED_USE_CASE warning violated artifact A location p (message containing approved), d2 APPROVED_REQUIREMENT_UNAPPROVED_USE_CASE error violated artifact B location q (same standard message), d3 CONFIG_INVALID error artifactless location p (no outcome, message containing configuration). Use separate complete policy and configuration-rejection portal fixtures if required by report-state constraints; for combined explorer unit use validated presentation projection only, not a purported complete M2 report. Test each dimension, query, sort and grouping independently; include stable selected order d3,d2,d1 for unit fixture."
     expected:
-      - "Rule R1→{d1,d3}, severity error→{d2}, artifact A→{d1}, artifactless→{d3}, location p→{d1,d3}; category/outcome predicates match fixture labels; sort/group exact memberships and deterministic ties."
+      - "Rule APPROVED_REQUIREMENT_UNAPPROVED_USE_CASE→{d1,d2}, CONFIG_INVALID→{d3}; severity warning→{d1}, error→{d2,d3}; artifact A→{d1}, artifactless→{d3}; location p→{d1,d3}; configurable policy category→{d1,d2}, mandatory/configuration category→{d3}; outcome violated→{d1,d2}, not_applicable→{d3}; query approved→{d1,d2}, configuration→{d3}, absent token→empty complete unit selection; sort logical path ascending p before q, p tie retains d3,d1 so d3,d1,d2; group by rule policy:{d2,d1}, config:{d3}; group by outcome violated:{d2,d1}, not_applicable:{d3}. Integration fixtures independently assert only valid released populations and actual completeness; no invented diagnostic."
     relationships:
       - {type: verifies, target: RSP-REQ-131}
   - id: RSP-TST-104
@@ -1190,9 +1190,9 @@ artifacts:
     level: acceptance
     description: "Criterion R2-31; D14; SR-002. Record actual revision, environment and result independently."
     steps:
-      - "Two declarations A used/B unused, rationale alpha/beta, one waived error for A, hygiene warning for B; repeat with waived record clipped."
+      - "Use two declarations A used/B unused for same eligible rule with exact canonical artifact keys A<B, rationale alpha/beta, one waived error for A, hygiene warning for B; repeat with waived record clipped. Sort by declaration key ascending/descending and rationale ascending/descending; navigate rule, artifact and matching diagnostic."
     expected:
-      - "Search alpha→A, usage unused→B, exact rule/artifact/relationship links; waived severity error retained, hygiene distinct; A still used when matching diagnostic absent; no invented diagnostic or waiver modification."
+      - "Search alpha→A, usage unused→B, key ascending A,B and descending B,A; rationale ascending A,B and descending B,A; exact rule/target links show both declarations for rule and one per target; matching waived diagnostics A only, hygiene warning B only, original error severity retained; A still used when matching diagnostic absent, scoped absence explicitly incomplete, no invented diagnostic or waiver modification."
     relationships:
       - {type: verifies, target: RSP-REQ-134}
   - id: RSP-TST-107
@@ -1204,9 +1204,9 @@ artifacts:
     level: acceptance
     description: "Criterion R2-32; D35/D41; SR-002. Record actual revision, environment and result independently."
     steps:
-      - "Activate valid project after trust notice, favorite A, set theme and list L; regenerate changed A then diagnostic-only with same ID, then graph without A."
+      - "A. Activate valid project after trust notice, favorite A, set theme and list L; regenerate changed A then diagnostic-only with same ID, then graph without A. B. Instrument all private workspace storage accesses; reopen same origin/project with durable activation disabled, inspect portal and choose temporary mode; reload without activating durable workspace."
     expected:
-      - "Same personal preferences and membership persist; graph unavailable then missing labeled, no deletion; disabled/temporary choice prevents private durable access before activation."
+      - "A: same preferences/membership persist, graph unavailable then missing labeled, no deletion. B: no private durable workspace reads/writes before explicit activation, disabled view does not display saved notes; temporary actions remain session-only and disappear on reload, existing durable bytes unchanged. This tests application behavior, not security isolation against same-origin scripts."
     relationships:
       - {type: verifies, target: RSP-REQ-135}
   - id: RSP-TST-108
@@ -1232,9 +1232,9 @@ artifacts:
     level: acceptance
     description: "Criterion R2-34; D49; SR-019. Record actual revision, environment and result independently."
     steps:
-      - "Export R1 twice unchanged in P1/P2; modify optional selected context for contributor R2; import R1 with same ID but changed predecessor or semantic timestamp separately."
+      - "Export R1 twice unchanged in P1/P2; modify optional selected context for contributor R2; change back to initial semantic content as new edit R3; import R1 with same ID but changed predecessor, semantic timestamp, or omitted-versus-absent marker separately."
     expected:
-      - "Equivalent R1 deduplicated; R2 distinct revision; altered immutable R1 rejected, no overwrite or timestamp ordering; P1/P2 receipts separate."
+      - "Equivalent repeat of current revision R1 deduplicated; R2 distinct revision and R3 distinct successor of R2 (not overwrite/reuse historical R1 on A→B→A transition); each altered immutable R1 rejected, no overwrite or timestamp ordering; P1/P2 receipts separate."
     relationships:
       - {type: verifies, target: RSP-REQ-137}
   - id: RSP-TST-110
@@ -1246,9 +1246,9 @@ artifacts:
     level: acceptance
     description: "Criterion R2-35; D49; SR-019. Record actual revision, environment and result independently."
     steps:
-      - "Delete received R1 and response S1; replay original feedback and response, merge old backup; then explicitly restore old backup after preview."
+      - "A. Create local projection P1 and P2 of R1, responses S1 referencing P1, backup, delete R1 using default preview; reopen and replay feedback/response/old backup merge. B. Repeat choosing explicit retention of P2, then explicitly delete P2 and replay. C. Merge incoming original tombstone with live R1 and projections; cancel then confirm default. D. Explicit full restore old backup after preview; complete erase."
     expected:
-      - "All replay/merge paths suppress or explicitly conflict with tombstones, no original content recreated; preview flags resurrection on explicit restore; confirmed full restore may restore old state; full erase clears tombstones."
+      - "A: original and both projection bodies/caches gone, exact tombstones, response may retain refs only, projection availability deleted; no replay/merge silently restores text. B: P2 remains separately labeled limited representation with original deleted, P1 removed; only exact live retained P2 may deduplicate; after explicit P2 deletion no replay restores it. C: cancel unchanged, confirm atomically removes affected content and records tombstones; no new retention exception by merge. D: preview lists resurrection, confirmed restore may restore old state, erase clears all; external exported copies unaffected."
     relationships:
       - {type: verifies, target: RSP-REQ-138}
   - id: RSP-TST-111
@@ -1260,9 +1260,9 @@ artifacts:
     level: acceptance
     description: "Criterion R2-36; D49; SR-019. Record actual revision, environment and result independently."
     steps:
-      - "Two workspaces contain same mutable group G with different memberships R1/R2 and same working annotation A edited differently, existing immutable R1 and response S1; choose preserve both."
+      - "Two workspaces contain same mutable group G with different memberships R1/R2 and same working annotation A edited differently, existing immutable R1 and response S1; choose preserve both. Separately import wrong-project references and unresolved predecessor later proven to belong to another annotation."
     expected:
-      - "Fresh group and working annotation IDs with origin references; exact original R1/S1 identities and correlation unchanged; selected mutable references remapped only as previewed; cancel yields unchanged state."
+      - "Fresh group and working annotation IDs with origin references; exact original R1/S1 identities and correlation unchanged; selected mutable references remapped only as previewed; cancel yields unchanged state. Wrong project rejected atomically; later predecessor contradiction rejected/explicit conflict without altering original or inventing correlation."
     relationships:
       - {type: verifies, target: RSP-REQ-139}
   - id: RSP-TST-112
@@ -1274,9 +1274,9 @@ artifacts:
     level: acceptance
     description: "Criterion R2-37; D35/D39/D49/D51; SR2-001. Record actual revision, environment and result independently."
     steps:
-      - "Import R1 via P1/P2 twice, group G contains R1,R2; close/reopen, backup restore to another context, merge; export only R1."
+      - "Import R1 via P1 then P2 twice and in separate workspace P2 then P1; group G contains R1,R2; close/reopen, backup restore, merge, select only R1 export; delete R1 and replay both packages."
     expected:
-      - "One immutable R1, both package filters find R1, one G with two exact refs after restore/merge, selective export excludes unrelated receipts/groups; deleting R1 leaves explicit deleted refs without text."
+      - "Each order yields one R1, two exact receipt memberships (first imported, other duplicate, repeats no extra association), one G with two exact refs after restore/merge, selective export excludes unrelated receipts/groups. After deletion both receipt associations show deleted/suppressed content availability and replay suppression regardless of order, group refs remain without text."
     relationships:
       - {type: verifies, target: RSP-REQ-140}
   - id: RSP-TST-113
@@ -1302,9 +1302,9 @@ artifacts:
     level: acceptance
     description: "Criterion R2-39; D50; SR-020. Record actual revision, environment and result independently."
     steps:
-      - "For stable policy identity at exact candidate/context, use retained match, complete absence, clipped absence, established off context, unavailable settings, unsupported identity."
+      - "Use exact stable APPROVED_REQUIREMENT_UNAPPROVED_USE_CASE identity for A and evaluator-established original approved candidate/context discriminator. A. Retain exact current match with equal core; repeat with omitted original scope but intact core fingerprint. B. Current same candidate/context, explicit matching effective setting off, complete graph status unchanged, no selected match. C. Current lifecycle draft, no match, off setting only for other context; no evaluator-established current nonapplicable fact. D. Same known scope enabled, complete relevant evaluated population with no match; repeat clipped. E. Original scope omitted or required settings unavailable with absent match; F. unsupported identity; G. A absent from complete graph and exact complete diagnostic population with no retained match."
     expected:
-      - "Core equal→unchanged; complete absence→missing; clipped absence→unavailable; known off→not_applicable; unavailable scope→unavailable; unsupported identity→incompatible. No removal or resolution implied."
+      - "A: unchanged in both cases; B: not_applicable from exact retained setting plus known same scope, not client evaluation; C: unavailable, no lifecycle-based inference; D: missing then unavailable; E: unavailable; F: incompatible; G: missing without current hash. All original scope/fingerprint values preserved, no removal/resolution inference or policy reevaluation."
     relationships:
       - {type: verifies, target: RSP-REQ-142}
   - id: RSP-TST-115
@@ -1330,9 +1330,9 @@ artifacts:
     level: acceptance
     description: "Criterion R2-41; D53; SR-021. Record actual revision, environment and result independently."
     steps:
-      - "Receive R1 with original body, target, attribution, optional snapshot and location; export complete and projection excluding snapshot, then re-export same selection and different selection."
+      - "Receive R1 with body/target/attribution, title, proposed content, rationale, priority, secondary reference, original generation, scope, fingerprint bundle and snapshot/location; one optional field absent and one withheld in original. Export complete and minimal projection selecting no optional original fields; repeat identical selection, then select snapshot only."
     expected:
-      - "Complete equals R1; P1 distinct identity/digest, same original reference/body, snapshot omitted_by_exporter; same selection reuses P1, different selection P2; R1 unchanged; original unavailable field distinguished."
+      - "Complete exactly R1; P1 distinct ID/digest, same mandatory key/body/target/type/attribution; each unselected present optional value including original hash/profile/generation marked omitted_by_exporter, absent unavailable_in_original, previously withheld omitted_in_original; no hidden original digest. Same selection reuses P1, different P2; original unchanged."
     relationships:
       - {type: verifies, target: RSP-REQ-144}
   - id: RSP-TST-117
@@ -1344,9 +1344,9 @@ artifacts:
     level: acceptance
     description: "Criterion R2-42; D53; SR-021. Record actual revision, environment and result independently."
     steps:
-      - "Attempt omit original body/target; then select valid projection with reviewer summary and exclude private note; inspect JSON and Markdown."
+      - "Attempt omission of each mandatory original field separately; export minimal valid projection with distinct reviewer summary, optional context omitted, and unrelated private note excluded. Plant distinct sentinel in every omitted optional field and optional digest; inspect exact export preview, JSON, Markdown, filename, metadata and indexes."
     expected:
-      - "Invalid mandatory omission prevents export; summary explicitly reviewer-attributed, original body unchanged, private note absent, limited representation/omission labels and no-authorization notice present; no Git writes."
+      - "Each invalid mandatory omission prevents export; original body unchanged, summary reviewer-attributed, selected mandatory fields and labels exact; every omitted sentinel and hidden original digest absent across all export surfaces, private note absent; optional fields selectable without forcing entire contribution exclusion; projection digest only disclosed representation/labels; no authorization or Git writes."
     relationships:
       - {type: verifies, target: RSP-REQ-145}
   - id: RSP-TST-118
@@ -1372,9 +1372,9 @@ artifacts:
     level: acceptance
     description: "Criterion R2-44; D39/D51; SR-002. Record actual revision, environment and result independently."
     steps:
-      - "Import two contributors with different target/type/priority/package/context; create two independent reviewers with contrasting dispositions; filter each dimension and group selected R1."
+      - "Three immutable revisions: R1 contributor Ada package P1 target A type question priority high progress pending comparison changed; R2 contributor Bea P2 target B type issue priority low progress reviewed comparison unchanged; R3 Ada P2 target A type comment priority high progress in_review comparison unavailable. Add independent reviewers X/Y with contrasting dispositions to R1. Filter each named value, combine Ada AND high AND target A, sort contributor ascending then ID, group selected R1 only."
     expected:
-      - "Each filter returns exactly matching fixture IDs, sort ties deterministic, group contains only selected R1; independent dispositions retained, original bytes unchanged, no authoritative decision."
+      - "Contributor Ada={R1,R3}, package P2={R2,R3}, target A={R1,R3}, type issue={R2}, priority high={R1,R3}, progress pending={R1}, reviewed={R2}, in_review={R3}, comparison changed={R1}, unchanged={R2}, unavailable={R3}; combined={R1,R3}; contributor sort R1,R3,R2 with ID tie; group exactly R1, originals byte-identical, two reviewer records remain separate, no authoritative decision."
     relationships:
       - {type: verifies, target: RSP-REQ-147}
   - id: RSP-TST-120
@@ -1386,9 +1386,9 @@ artifacts:
     level: acceptance
     description: "Criterion R2-45; D32/D33/D34; SR-002/024. Record actual revision, environment and result independently."
     steps:
-      - "Install candidate wheel in isolated environment, build exact ReqSpindle project, inspect authored test executions, requirements, edges, source and all static/interactive data."
+      - "A. Install candidate wheel in isolated environment and build exact ReqSpindle project; compare canonical records/edges to released M2 report for same input, inspect static/interactive data offline. B. Separate released-schema-valid fixture containing requirement EX-REQ-001, test EX-TST-001 verifies it, execution EX-EXE-001 executes that test, with actual authored result and all required execution fields (choose values from released schema; pin exact normalized reference record before generation). Verify M2 accepts fixture and execution exists, then inspect execution detail and incoming/outgoing relations."
     expected:
-      - "Own-project canonical records match released validator graph for same input, authored execution fields visible but no computed coverage/evidence verdict/impact/history or multi-source selection; verified portal reachable offline."
+      - "A: exact own-project graph membership and authored fields, offline portal reachable; current own baseline has zero execution records, no invented ones. B: exactly one authored execution detail and exact normalized record including result and all authored fields equals fixture; exact executes tuple EX-EXE-001→EX-TST-001 and reverse navigation, verifies tuple to requirement available; no computed coverage, verification verdict, evidence applicability, impact, history or multi-source selection in either portal. No inferred results from authored execution."
     relationships:
       - {type: verifies, target: RSP-REQ-148}
   - id: RSP-TST-121
