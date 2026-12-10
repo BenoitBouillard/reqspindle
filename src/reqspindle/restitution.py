@@ -1,8 +1,10 @@
 """Canonical diagnostic selection and report assembly."""
 
+from hashlib import sha256
 from importlib.metadata import version
 from itertools import groupby
 
+from .configuration import identity_key
 from .report import OPERATIONAL, diagnostic_key, render_json
 
 ITEM_LIMIT = 65_536
@@ -37,10 +39,14 @@ def ordering(item):
 
 
 def full_order(diagnostics):
-    for _, group in groupby(sorted(diagnostics, key=ordering), key=ordering):
+    def key(emission):
+        return ordering(emission[1])
+
+    # The emission index keeps the original stable ordering for identical rows.
+    for _, group in groupby(sorted(enumerate(diagnostics), key=key), key=key):
         tied = list(group)
         if len(tied) > 1:
-            tied.sort(key=render_json)
+            tied.sort(key=lambda emission: render_json(emission[1]))
         yield from tied
 
 
@@ -98,9 +104,9 @@ def reduce_item(item):
     return None
 
 
-def select_diagnostics(diagnostics):
+def _selected_emissions(diagnostics):
     selected, size = [], 2
-    for item in full_order(diagnostics):
+    for emission, item in full_order(diagnostics):
         choice = reduce_item(item)
         if choice is None:
             continue
@@ -108,9 +114,48 @@ def select_diagnostics(diagnostics):
         next_size = size + length + bool(selected)
         if len(selected) == COUNT_LIMIT or next_size > ARRAY_LIMIT:
             break
-        selected.append(reduced)
+        selected.append((emission, reduced))
         size = next_size
     return selected
+
+
+def select_diagnostics(diagnostics):
+    return [record for _, record in _selected_emissions(diagnostics)]
+
+
+def qualify_portal(snapshot):
+    """Restitute once and bind authoritative scope to exact selected rows."""
+    selection = _selected_emissions(snapshot.diagnostics)
+    diagnostics = [record for _, record in selection]
+    code, report = _validation_report(snapshot, diagnostics, recovery=False)
+    contexts = dict(snapshot.diagnostic_contexts)
+    scope = []
+    for ordinal, (emission, record) in enumerate(selection):
+        fact = {"availability": "unavailable"}
+        if emission in contexts:
+            status = contexts[emission]
+            fact = {
+                "availability": "established",
+                "origin": "same_run_policy_adjudicator",
+                "kind": "lifecycle_policy" if status is not None else "waiver_hygiene",
+                "candidate": record["identity"],
+                "context_key": status,
+                "original_lifecycle": status,
+            }
+        scope.append({"ordinal": ordinal, "record_sha256": sha256(render_json(record)).hexdigest(),
+                      "fact": fact})
+    usage = None
+    if snapshot.configuration is not None:
+        usage = []
+        for declaration in snapshot.configuration.waivers:
+            key = {name: declaration[name] for name in ("rule", "artifact", "relationship")
+                   if name in declaration}
+            if identity_key(declaration) in snapshot.matched_waivers:
+                state = "used"
+            else:
+                state = "unused" if report["evaluation_complete"] else "unknown"
+            usage.append({"key": key, "usage": state})
+    return code, report, scope, usage
 
 
 def configuration_fields(config):
@@ -123,6 +168,10 @@ def configuration_fields(config):
 
 def validation_report(snapshot, recovery=False):
     diagnostics = [RECOVERY] if recovery else select_diagnostics(snapshot.diagnostics)
+    return _validation_report(snapshot, diagnostics, recovery)
+
+
+def _validation_report(snapshot, diagnostics, recovery):
     errors = snapshot.errors + int(recovery)
     detected = len(snapshot.diagnostics) + int(recovery)
     omitted = detected - len(diagnostics)

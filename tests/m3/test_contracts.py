@@ -9,7 +9,7 @@ from jsonschema import Draft202012Validator
 import pytest
 
 from reqspindle.portal.canonical import canonical_json, freeze, read_json
-from reqspindle.schema import PORTAL_SCHEMAS, validator
+from reqspindle.schema import PORTAL_SCHEMA_NAMES, portal_schema, validator
 
 PLAN = Path(__file__).resolve().parents[2] / "docs" / "planning" / "m3-implementation"
 
@@ -18,13 +18,13 @@ def fixture(name):
     return json.loads((PLAN / "fixtures" / f"{name}.json").read_bytes())
 
 
-@pytest.mark.parametrize("name", sorted(PORTAL_SCHEMAS))
+@pytest.mark.parametrize("name", sorted(PORTAL_SCHEMA_NAMES))
 def test_approved_schema_is_packaged_with_offline_references(name):
     filename = f"{name}.schema.json"
     assert files("reqspindle").joinpath("schemas", filename).read_bytes() == (
         PLAN / "schemas" / filename
     ).read_bytes()
-    schema = PORTAL_SCHEMAS[name]
+    schema = portal_schema(name)
     Draft202012Validator.check_schema(schema)
     if name != "shared":
         check = validator(schema)

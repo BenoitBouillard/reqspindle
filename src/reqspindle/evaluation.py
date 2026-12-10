@@ -5,6 +5,8 @@ from typing import Literal
 
 from .report import MESSAGES, OPERATIONAL, render_json
 
+WaiverKey = tuple[str, str, str | None, str | None]
+
 
 @dataclass(frozen=True)
 class ResolvedConfiguration:
@@ -37,6 +39,8 @@ class EvaluationSnapshot:
     infos: int
     waived: int
     operational: bool
+    diagnostic_contexts: tuple[tuple[int, str | None], ...] = ()
+    matched_waivers: frozenset[WaiverKey] = frozenset()
 
 
 @dataclass
@@ -49,6 +53,9 @@ class Evaluation:
     graph: dict | None = None
     policy_results: list | None = None
     diagnostics: list = field(default_factory=list)
+    capture_portal: bool = False
+    diagnostic_contexts: dict[int, str | None] = field(default_factory=dict)
+    matched_waivers: set[WaiverKey] = field(default_factory=set)
 
     def add(self, code, loc=None, artifact_id=None, related=(), *,
             severity="error", **details):
@@ -76,7 +83,7 @@ class Evaluation:
             self.configuration, self.provenance, self.files, self.artifacts,
             self.integrity, self.graph, self.policy_results, tuple(self.diagnostics),
             counts["error"], counts["warning"], counts["info"], counts["waived"],
-            operational,
+            operational, tuple(self.diagnostic_contexts.items()), frozenset(self.matched_waivers),
         )
 
 
@@ -85,8 +92,18 @@ def evaluate_stages(run, root, resolve_configuration, inspect_source, discover_p
     """Advance the run only through successfully completed prerequisites."""
     try:
         run.configuration = resolve_configuration(root, run)
-        if run.configuration is None:
-            return
+    except Exception:
+        run.add("INTERNAL_FAILURE")
+        return
+    if run.configuration is not None:
+        evaluate_resolved_stages(run, root, inspect_source, discover_paths,
+                                 collect_graph, check_cycles, evaluate_policies)
+
+
+def evaluate_resolved_stages(run, root, inspect_source, discover_paths,
+                             collect_graph, check_cycles, evaluate_policies):
+    """Run the engineering pipeline against already established settings."""
+    try:
         inspection = inspect_source(root, run)
         if inspection is None:
             return

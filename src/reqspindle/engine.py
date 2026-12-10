@@ -5,7 +5,7 @@ from pathlib import Path
 
 from .configuration import resolve_configuration
 from .decomposition import check_cycles
-from .evaluation import DiscoveryOutcome, Evaluation, evaluate_stages
+from .evaluation import DiscoveryOutcome, Evaluation, evaluate_resolved_stages, evaluate_stages
 from .filesystem import TOTAL_LIMIT, discover, open_directory, read_input
 from .git_source import inspect
 from .graph import Collection, envelope
@@ -130,3 +130,11 @@ def validate_project(project):
             return snapshot, True
         run.add("INTERNAL_FAILURE")
     return run.snapshot(), False
+
+
+def evaluate_resolved(root, resolved, run):
+    """Evaluate once against the build's pre-resolved engineering configuration."""
+    run.configuration = resolved
+    evaluate_resolved_stages(run, root, inspect_source, discover_paths,
+                             collect_graph, check_cycles, evaluate_policies)
+    return run.snapshot()

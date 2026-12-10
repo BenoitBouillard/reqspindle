@@ -10,13 +10,19 @@ def result(rule):
             "violations_by_severity": dict.fromkeys(("error", "warning", "info"), 0)}
 
 
-def record_outcome(run, row, outcome, severity=None, entry=None, identity=None, **details):
+def record_outcome(run, row, outcome, severity=None, entry=None, identity=None, *,
+                   source_status=None, **details):
     row["summary"][outcome] += 1
     if outcome == "violated":
         row["violations_by_severity"][severity] += 1
     if outcome in ("violated", "waived"):
+        emission = len(run.diagnostics)
         run.add(row["rule"], entry["location"] if entry else None, identity["artifact"],
                 severity=severity, identity=identity, outcome=outcome, **details)
+        if run.capture_portal:
+            run.diagnostic_contexts[emission] = source_status
+            if outcome == "waived":
+                run.matched_waivers.add(identity_key(identity))
 
 
 def evaluate_policies(graph, run):
@@ -34,10 +40,11 @@ def evaluate_policies(graph, run):
     def adjudicate(rule, source, applicable, condition, edge=None):
         code = rule.code
         severity = None
+        source_status = records[source]["status"]
         if not applicable:
             outcome, reason = "not_applicable", "rule_not_applicable"
         else:
-            setting = settings[code][records[source]["status"]]
+            setting = settings[code][source_status]
             severity = setting["severity"]
             if severity == "off":
                 outcome, reason = "disabled", "rule_disabled"
@@ -62,7 +69,8 @@ def evaluate_policies(graph, run):
             identity = {"rule": code, "artifact": source}
             if edge:
                 identity["relationship"] = edge
-        record_outcome(run, rows[code], outcome, severity, entries[source], identity, **details)
+        record_outcome(run, rows[code], outcome, severity, entries[source], identity,
+                       source_status=source_status, **details)
 
     def has_link(rule, identity):
         if rule.direction == "incoming":
