@@ -31,3 +31,6 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests/m2"]
+
+[tool.setuptools.package-data]
+"reqspindle.portal" = ["templates/*.html", "templates/*.css"]
