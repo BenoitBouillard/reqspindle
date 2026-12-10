@@ -93,3 +93,41 @@ All findings remain OPEN for independent review. The following locators identify
 | SR-022 | verification/strategy.md M3 phase gates; BASE-06 | Exact revision-bound validation and independent review, human approval separately |
 
 All ten correction lots have draft documentation and proposed criteria. Structural validation using released M2 has not been executed in this session. The independent reviewer must check whether the proposed criteria cover every mandatory obligation, resolve contradictions and decide which schema/fixture details must be fixed before specification approval rather than deferred. No finding closure, specification approval, implementation authorization, test pass or publication is claimed.
+
+## Second independent review — dispositions and evidence
+
+Reviewed exact commit 591f3761ec517b5bc0aff52cb609ad559a0a5e75, tree dcceff7fa2934b753d713ec3938edefd039e7bca. Owner supplied the complete report in the design discussion. Independent conclusion M3_SPECIFICATION_NOT_READY_FOR_APPROVAL. The following supersedes the earlier OPEN-only disposition for that reviewed revision; it is not an independent closure of the subsequent corrections.
+
+Observed by independent reviewer using isolated released M2 0.2.0 on Linux CPython 3.12.14: corrected checkout 247 artifacts, 571 typed edges, 23 files, 0 errors, 57 warnings (identical diagnostic objects to released M2), integrity valid, policy_compliance non_compliant, evaluation complete, exit 0. Repeated report bytes identical, SHA256 b2ff2fc8c6ecca2b8c72f59f0b28814efbe62ce8c7b9a99be347e5b52cc5a45f. Released wheel digest 86a4383656e7524b6809f2f5f553f07f55095c725f4ad893f03a47e8ea767639. M2 regressions 990 passed, 1 skipped; M1 79 passed, 1 skipped, both skips Windows-only junction fixtures. No M3 runtime evidence. Historical runtime, schemas, CI and approved artifacts preserved. These results belong to the reviewed SHA only. Full report was supplied externally; this is a summary, not a copy of the complete review.
+
+| Finding | Second independent disposition | Blocks at reviewed SHA | Proposed correction since review |
+| --- | --- | --- | --- |
+| SR-001 | RESOLVED | No | Preserve ownership and verify no regression |
+| SR-002 | PARTIALLY_RESOLVED | Yes | Lot F: REQ-104–149 and TST-076–121, R2-01–46; independently audit semantic coverage, not just IDs |
+| SR-003 | RESOLVED | No | D52 compatible with released validate/policies; recheck |
+| SR-004 | RESOLVED | No | Align normalized input with exact released diagnostics and authorized resource bytes |
+| SR-005 | PARTIALLY_RESOLVED | Yes | Lot A: configuration/build D52 stages and failed-build eligibility; R2-01–05 |
+| SR-006 | PARTIALLY_RESOLVED | Yes | Lot B/C: status and normalized input, no selected-record omissions, scoped filter logic; R2-08/20 |
+| SR-007 | PARTIALLY_RESOLVED (Critical) | Yes | Lot B: REQ-079/089 D40 qualifier, rendering disclosure, R2-09/10 |
+| SR-008 | PARTIALLY_RESOLVED | Yes | Lot B: exact media bytes, workspace inert origin, URL encoding; R2-11/12 |
+| SR-009 | RESOLVED | No | Preserve static completeness; extend oracle R2-14/23/28–31 |
+| SR-010 | RESOLVED | No | Preserve digest routes |
+| SR-011 | RESOLVED | No | Preserve generation compatibility |
+| SR-012 | PARTIALLY_RESOLVED | Yes | Lot A: project ownership compatibility and prior recovery; R2-06/07 |
+| SR-013 | PARTIALLY_RESOLVED | Yes | Lot C: five-state predicates, graph state/collapse, coordinated views; R2-18–22/24–27 |
+| SR-014 | RESOLVED | No | Preserve mandatory plan calibration gate |
+| SR-015 | RESOLVED | No | Preserve noncircular identities, resource provenance addition |
+| SR-016 | RESOLVED | No | Preserve authority and trusted release ordering, pin media inputs |
+| SR-017 | RESOLVED (Critical) | No | Preserve same-origin trust boundary; R2-32 |
+| SR-018 | RESOLVED | No | Preserve bounded ingestion and degraded persistence |
+| SR-019 | PARTIALLY_RESOLVED | Yes | Lot D: canonical immutable equality, all-ingress tombstones and reference-preserving merge; R2-34–36 |
+| SR-020 | PARTIALLY_RESOLVED | Yes | Lot E: per-target existence/applicability before fingerprint comparison; R2-38–40 |
+| SR-021 | PARTIALLY_RESOLVED | Yes | Lot D: D53 typed attributed disclosure projection, response correlation, authority; R2-41–43 |
+| SR-022 | RESOLVED | No | Preserve phase gates |
+| SR-023 | RESOLVED | No | Preserve future boundaries; R2-45 |
+| SR-024 | PARTIALLY_RESOLVED | No | Lot F: separate manual evidence and synchronize trace prose; R2-46 |
+| SR-025 | RESOLVED | No | Preserve historical warning-only behavior |
+| SR2-001 | NEW Major | Yes | Lot D: durable groups and receipt membership; R2-37 |
+| SR2-002 | NEW Major | Yes | Lot B: resource provenance, supplemental immutable inputs and separate release authorization; R2-13 |
+
+Totals at independently reviewed SHA: 14 resolved, 11 partial (10 blockers), two new Major blockers. D52 and D53 owner choices recorded in m3-decisions.md; all 53 human decisions complete. The six second-correction lots are recorded as proposed corrections, not verified dispositions. Third independent review must reassess the 12 blockers and nonblocking partial finding and check regressions in the 14 resolved findings. New candidate structural validation and independent assessment remain pending. No human specification approval, implementation authorization, runtime implementation or publication.
