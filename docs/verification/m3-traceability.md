@@ -62,3 +62,7 @@ Original draft umbrella requirements remain in place and are refined by the foll
 | REQ-023 | REQ-082, 094–096 | CMP-001/007/010 | TST-051, 063–065 |
 
 The [normalized input contract](../architecture/m3-normalized-input.md) assigns IFC-001–005 producers and consumers and identifies NI-01–07 with independent expected results. CMP-005/006 are future milestone responsibilities, not M3 dependencies. TST-066 shall explicitly reject M3 output that computes evidence applicability, coverage, multi-repository selection or impact conclusions. The final atomic acceptance matrix and complete trace reconciliation are pending lot 9.
+
+## Lot 2 — independently identified configuration, build and status criteria
+
+The [configuration contract](../architecture/m3-configuration.md) defines CFG-A01–09, the [build contract](../architecture/m3-build.md) defines BLD-A01–08, and the [engineering status contract](../architecture/m3-status.md) defines ST-A01–08. Each row specifies inputs, independently expected facts and existing requirement, use case and test references. They are draft acceptance criteria, not executed results. Lot 9 shall reconcile each with atomic requirement obligations and add exact fixture references. Historical warning-only noncompliance must not be changed by modifying historical lifecycle records. Compare equivalent released M2 and candidate M3 engineering inputs; only the explicitly authorized additional config version and new build command differ.
