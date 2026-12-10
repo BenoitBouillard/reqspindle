@@ -33,7 +33,7 @@ artifacts:
     title: "Context-aware and personalizable dashboard"
     status: draft
     milestone: M3
-    description: "ReqSpindle shall display integrity, compliance, provenance, blocking validation and evaluation completeness independently; provide descriptive counts and configurable widgets, never infer coverage or implementation progress."
+    description: "ReqSpindle shall display integrity, compliance, provenance, blocking validation and evaluation completeness independently; provide descriptive counts and configurable widgets without permitting mandatory status indicators to be hidden; never infer coverage or implementation progress."
     relationships:
       - {type: addresses, target: RSP-UC-018}
       - {type: allocated_to, target: RSP-CMP-007}
@@ -375,7 +375,7 @@ artifacts:
     title: "Structured feedback intake and controlled engineering handoff"
     status: draft
     milestone: M3
-    description: "ReqSpindle shall dedicated received feedback view; preserve originals and separate local progress/disposition/rationale/actions; group/select without loss; JSON/Markdown handoffs with context, recommendations and explicit nonauthorization; versioned structured response exchange referencing originals, preserve reviewer and conflicts; optional external references without remote access; change never implies resolution; untrusted content never executed; external Git review/validation/human approval only."
+    description: "ReqSpindle shall provide a dedicated received feedback view; preserve originals and separate local progress/disposition/rationale/actions; group/select without loss; JSON/Markdown handoffs with context, recommendations and explicit nonauthorization; versioned structured response exchange referencing originals, preserve reviewer and conflicts; optional external references without remote access; change never implies resolution; untrusted content never executed; external Git review/validation/human approval only."
     relationships:
       - {type: addresses, target: RSP-UC-024}
       - {type: allocated_to, target: RSP-CMP-009}
