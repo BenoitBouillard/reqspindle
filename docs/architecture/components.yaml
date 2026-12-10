@@ -20,20 +20,19 @@ artifacts:
       views. In M2 owns shared rule catalogue, declaration validation, effective settings, SCCs and policy evaluation.
   - id: RSP-CMP-004
     type: component
-    title: Report and portal generation
+    title: Engineering report generation
     status: draft
-    description: Writes deterministic machine-readable data and renders static views from the collection. In M2 owns canonical output, exact count handoff and bounded restitution.
+    description: Owns M1/M2 canonical public reports, exact count handoff and bounded restitution. M3 consumes committed restitution facts; static rendering belongs exclusively to CMP-007.
   - id: RSP-CMP-005
     type: component
     title: Verification assessment
     status: draft
-    description: Models executions, imports results and calculates evidence applicability and requirement
-      verification.
+    description: Future M7 evidence assessment; M4 test traceability is separately scoped. No M3 evidence applicability or requirement verification assessment.
   - id: RSP-CMP-006
     type: component
     title: Baseline resolution
     status: draft
-    description: Resolves release manifests against exact Git commits and determines which artifacts to collect.
+    description: Future M8 baseline reconstruction and M5 multi-repository selection. M3 uses existing single-checkout provenance only.
   - id: RSP-IFC-001
     type: interface
     title: Collection and diagnostic exchange
@@ -54,7 +53,7 @@ artifacts:
     type: component
     title: "Static portal generator"
     status: draft
-    description: "Consumes one normalized evaluation input; owns configuration, projections, templates, packaging, staging, manifest and eligibility."
+    description: "Consumes one immutable normalized evaluation input; owns portal projections, static rendering, resource output, inventory, staging and activation. CLI owns command dispatch and result; collection owns confined inputs."
 
   - id: RSP-CMP-008
     type: component
@@ -78,9 +77,10 @@ artifacts:
     type: interface
     title: "Normalized portal input"
     status: draft
-    description: "Read-only single-run evaluation handoff with graph availability, authoritative results, catalogue, settings, waivers, provenance and presentation options."
+    description: "Evaluator-owned immutable single-run handoff; report restitution qualification, exact waiver usage, diagnostic completeness and separately authorized resource bytes. Contract: m3-normalized-input.md."
     relationships:
       - {type: connects, target: RSP-CMP-001}
+      - {type: connects, target: RSP-CMP-002}
       - {type: connects, target: RSP-CMP-003}
       - {type: connects, target: RSP-CMP-004}
       - {type: connects, target: RSP-CMP-007}
