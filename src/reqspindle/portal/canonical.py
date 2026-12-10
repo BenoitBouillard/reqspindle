@@ -54,14 +54,15 @@ def read_json(raw: bytes) -> Value:
                              parse_constant=_reject_constant))
 
 
-def _plain(value: Value) -> object:
+def json_value(value: Value) -> object:
+    """Return ordinary JSON containers for a schema validator or encoder."""
     if isinstance(value, Mapping):
-        return {key: _plain(child) for key, child in value.items()}
+        return {key: json_value(child) for key, child in value.items()}
     if isinstance(value, tuple):
-        return [_plain(child) for child in value]
+        return [json_value(child) for child in value]
     return value
 
 
 def canonical_json(value: Value) -> bytes:
     """Serialize a frozen value using the existing M2 number and string encoding."""
-    return render_json(_plain(value))
+    return render_json(json_value(value))

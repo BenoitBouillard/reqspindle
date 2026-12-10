@@ -1,0 +1,106 @@
+"""Render only approved Markdown tokens into safe HTML fragments."""
+
+from collections.abc import Callable
+from dataclasses import dataclass
+from html import escape
+import re
+from urllib.parse import urlsplit
+
+from markupsafe import Markup
+
+from ..schema import uri
+from .resources import markdown_parser
+
+_TAGS = frozenset({
+    "p", "h1", "h2", "h3", "h4", "h5", "h6", "em", "strong", "s", "ul", "ol",
+    "li", "table", "thead", "tbody", "tr", "th", "td", "blockquote",
+})
+_UNSAFE_URL = re.compile(r"[\\\x00-\x20\x7f]|%(?:[01][0-9a-f]|7f|5c)", re.IGNORECASE)
+_LOCAL_ROUTE = re.compile(r"(?:\.\./)*(?:[a-z0-9_.-]+/)*[a-z0-9_.-]+(?:#[a-z0-9_-]+)?")
+
+
+@dataclass(frozen=True)
+class Media:
+    url: str | None = None
+    status: str | None = None
+
+
+def _remote_url(url):
+    if _UNSAFE_URL.search(url) or not uri(url):
+        return False
+    try:
+        split = urlsplit(url)
+        return split.scheme in {"http", "https"} and bool(split.hostname) and split.username is None
+    except ValueError:
+        return False
+
+
+def _local_url(url):
+    if url is None or not _LOCAL_ROUTE.fullmatch(url):
+        return False
+    parts = url.partition("#")[0].split("/")
+    while parts and parts[0] == "..":
+        parts.pop(0)
+    return bool(parts) and all(part not in {".", ".."} for part in parts)
+
+
+def render_markdown(body: str, *, resolve_link: Callable[[str], str | None],
+                    resolve_image: Callable[[str], Media]) -> Markup:
+    """Convert Markdown data through a closed tag and attribute allowlist."""
+    pieces = []
+    link_tags = []
+
+    def emit(token):
+        kind = token.type
+        if kind == "inline":
+            for child in token.children or ():
+                emit(child)
+        elif kind in {"text", "html_inline", "html_block", "text_special"}:
+            pieces.append(escape(token.content))
+        elif kind in {"fence", "code_block"}:
+            pieces.append("<pre><code>" + escape(token.content) + "</code></pre>\n")
+        elif kind == "code_inline":
+            pieces.append("<code>" + escape(token.content) + "</code>")
+        elif kind in {"hardbreak", "softbreak", "hr"}:
+            pieces.append({"hardbreak": "<br>\n", "softbreak": "\n", "hr": "<hr>\n"}[kind])
+        elif kind == "link_open":
+            href = token.attrGet("href") or ""
+            target = resolve_link(href)
+            if _local_url(target):
+                tag = "a"
+                pieces.append('<a href="' + escape(target) + '">')
+            elif _remote_url(href):
+                tag = "a"
+                pieces.append('<a href="' + escape(href) +
+                              '" target="_blank" rel="noopener noreferrer">')
+            else:
+                tag = "span"
+                pieces.append('<span class="unavailable-link">')
+            link_tags.append(tag)
+        elif kind == "link_close":
+            pieces.append("</" + link_tags.pop() + ">")
+        elif kind == "image":
+            src = token.attrGet("src") or ""
+            media = resolve_image(src)
+            description = escape(token.content)
+            if _local_url(media.url):
+                pieces.append('<img src="' + escape(media.url) + '" alt="' + description + '">')
+            else:
+                label = escape(media.status or "Image unavailable")
+                pieces.append('<span class="unavailable-image">' + description + " (" + label + ")</span>")
+        elif token.tag in _TAGS and token.nesting in {-1, 1}:
+            if token.hidden:
+                return
+            attributes = ""
+            if token.tag == "ol" and token.nesting == 1:
+                start = token.attrGet("start")
+                if isinstance(start, int) or (isinstance(start, str) and re.fullmatch(r"[0-9]+", start)):
+                    attributes = f' start="{start}"'
+            close = "/" if token.nesting == -1 else ""
+            pieces.append("<" + close + token.tag + attributes + ">")
+        elif token.content:
+            pieces.append(escape(token.content))
+
+    for token in markdown_parser().parse(body):
+        emit(token)
+    return Markup("".join(pieces))

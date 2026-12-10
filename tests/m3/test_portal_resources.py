@@ -64,3 +64,51 @@ def test_inventory_checks_exact_bytes_order_paths_and_directory_set():
         with pytest.raises(ValueError):
             sink.write(path, b"")
     assert set(emitted) == {"docs/index.html", "index.html"}
+
+
+def test_markdown_emits_only_inert_authored_values_and_admitted_urls():
+    from reqspindle.portal.render import Media, render_markdown
+
+    source = (
+        "# Title\n\n<script>alert(1)</script>\n\n"
+        "~~old~~ and **bold**. [safe](https://example.invalid/path) "
+        "[blocked](https://name:secret@example.invalid/path)\n\n"
+        "![pass](ok.png) ![blocked](https://example.invalid/remote.png)"
+    )
+    fragment = render_markdown(
+        source, resolve_link=lambda _: None,
+        resolve_image=lambda src: Media("../media/ok.png") if src == "ok.png" else Media(status="Denied"),
+    )
+    assert "<h1>Title</h1>" in fragment
+    assert "<s>old</s>" in fragment and "<strong>bold</strong>" in fragment
+    assert "&lt;script&gt;alert(1)&lt;/script&gt;" in fragment
+    assert "rel=\"noopener noreferrer\"" in fragment
+    assert "name:secret" not in fragment
+    assert "<img src=\"../media/ok.png\" alt=\"pass\">" in fragment
+    assert "blocked (Denied)" in fragment
+    assert "remote.png" not in fragment
+
+
+def test_generation_proof_excludes_only_operational_output_path():
+    import json
+    from pathlib import Path
+
+    from reqspindle.portal.canonical import freeze
+    from reqspindle.portal.identity import generation_proof, manifest_for_proof
+
+    path = (Path(__file__).resolve().parents[2] /
+            "docs/planning/m3-implementation/fixtures/normalized-input-1.valid.json")
+    data = json.loads(path.read_bytes())
+    proof, encoded, digest = generation_proof(freeze(data), generator_version="0.3.0")
+    data["portal_options"]["output_dir"]["value"] = "elsewhere"
+    assert generation_proof(freeze(data), generator_version="0.3.0")[1:] == (encoded, digest)
+    assert generation_proof(freeze(data), generator_version="0.3.1")[2] != digest
+
+    files = {}
+    sink = StageSink(files.__setitem__)
+    sink.write("generation.json", encoded)
+    manifest = manifest_for_proof(proof, sink.entries())
+    assert manifest["generation_id"] == digest
+    assert manifest["inventory"][0]["sha256"] == digest
+    with pytest.raises(ValueError):
+        manifest_for_proof(proof, ())

@@ -1,0 +1,97 @@
+"""Canonical publishable generation proof and noncircular manifest identity."""
+
+from hashlib import sha256
+
+from ..build_result import publication_decision
+from ..report import render_json
+from ..schema import portal_schema, validator
+from .canonical import json_value
+from .inventory import content_fingerprint
+
+GENERATION_FILE = "generation.json"
+GENERATION_DOMAIN = "reqspindle-generation-v1"
+PROOF_SCHEMA = validator(portal_schema("identities-1"))
+MANIFEST_SCHEMA = validator(portal_schema("portal-manifest-0.1"))
+
+
+def route_for_artifact(identity: str) -> str:
+    return f"artifacts/{sha256(identity.encode('utf-8')).hexdigest()}.html"
+
+
+def generation_proof(normalized, *, generator_version, assets=(), templates=()):
+    """Project only renderable facts and exact input digests into the proof."""
+    source = json_value(normalized)
+    options = {key: value for key, value in source["portal_options"].items() if key != "output_dir"}
+    mode = source["mode"]
+    policy = options["publication.policy"]["value"]
+    require_clean = options["publication.require_clean"]["value"]
+    _, conditional = publication_decision(
+        policy=policy, require_clean=require_clean, gate_requested=False,
+        validation=source["evaluation"], mode=mode, cleanliness=source["provenance"]["cleanliness"],
+        active=True, failed=False,
+    )
+    facts = {
+        "validation": source["evaluation"],
+        "provenance": source["provenance"],
+        "diagnostics_visible": len(source["diagnostics"]),
+        "projection_complete": True,
+        "qualification": {
+            "policy": policy, "require_clean": require_clean,
+            "conditional_eligible": conditional["eligible"],
+        },
+    }
+    resource_key = lambda record: (record["source"], record["path"])
+    included = [item["resource"] for item in source["resources"] if item["status"] == "included"]
+    omitted = [{key: value for key, value in item.items() if key != "status"}
+               for item in source["resources"] if item["status"] == "omitted"]
+    resource_keys = [resource_key(row) for row in [*included, *omitted]]
+    if len(resource_keys) != len(set(resource_keys)):
+        raise ValueError("Duplicate logical portal resource")
+    proof = {
+        "domain": GENERATION_DOMAIN,
+        "input": {
+            **{name: source[name] for name in (
+                "mode", "graph", "catalogue", "settings", "waivers", "results",
+                "diagnostics", "diagnostic_scope", "waiver_usage",
+            )},
+            "facts": facts,
+            "options": options,
+            "resources": sorted(included, key=resource_key),
+            "omissions": sorted(omitted, key=resource_key),
+            "generator_version": generator_version,
+            "assets": [file.wire() for file in sorted(assets, key=lambda row: row.path)],
+            "templates": [file.wire() for file in sorted(templates, key=lambda row: row.path)],
+        },
+    }
+    PROOF_SCHEMA.validate(proof)
+    raw = render_json(proof)
+    return proof, raw, sha256(raw).hexdigest()
+
+
+def manifest_for_proof(proof, entries):
+    """Describe the exact staged population without including the manifest itself."""
+    exact_proof = render_json(proof)
+    generation_id = sha256(exact_proof).hexdigest()
+    rows = tuple(sorted(entries, key=lambda row: row.path))
+    indexed_proof = next((entry for entry in rows if entry.path == GENERATION_FILE), None)
+    if indexed_proof is None or (indexed_proof.size, indexed_proof.sha256) != (
+        len(exact_proof), generation_id,
+    ):
+        raise ValueError("Canonical generation proof is missing from inventory")
+    semantic = proof["input"]
+    provenance = semantic["facts"]["provenance"]
+    ownership = {"project_id": provenance["project_id"]}
+    if ownership["project_id"] is None:
+        project, sources = provenance["project"], provenance["sources"]
+        ownership["project_key"] = {"project": project, "source": sources[0]["key"]} if (
+            project is not None and sources
+        ) else None
+    manifest = {
+        "manifest_version": "0.1", "kind": "reqspindle_portal",
+        "generator_version": semantic["generator_version"], "generation_id": generation_id,
+        "content_fingerprint": content_fingerprint(rows), "ownership": ownership,
+        "provenance": provenance, "inventory": [row.wire() for row in rows],
+        "generation_proof": GENERATION_FILE, "resources": semantic["resources"],
+    }
+    MANIFEST_SCHEMA.validate(manifest)
+    return manifest
