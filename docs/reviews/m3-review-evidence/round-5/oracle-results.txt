@@ -1,0 +1,14 @@
+D52 matching_UUID_occupied admitted
+D52 absent_UUID_occupied denied
+D52 absent_UUID_empty admitted
+D52 different_UUID_occupied denied
+D52 matching_UUID_invalid_inventory denied
+D52 matching_UUID_unauthorized denied
+D52 matching_UUID_unsafe_recovery denied
+R2-19A OR rows for MNUXA: MMMMM,MNUXN,MUUXU,MXXXX,MNUXA
+R2-19A AND rows for MNUXA: MNUXA,NNNNN,UNUXU,XNXXX,ANUXA
+R2-19B admissible product query/facets result: ['A2', 'A1']
+R2-28 no_outcome states: {'d1': 'N', 'd2': 'N', 'd3': 'M', 'waived-control': 'N', 'unknown': 'U', 'unavailable': 'X'} ordinary violated predicate on d3: A
+R2-44 X1 {'pending': ['R1'], 'reviewed': ['R2'], 'in_review': ['R3']} {'recommend_acceptance': ['R1'], 'recommend_rejection': []} R1 availability: available
+R2-44 Y1 {'pending': [], 'reviewed': ['R1', 'R2'], 'in_review': ['R3']} {'recommend_acceptance': [], 'recommend_rejection': ['R1']} R1 availability: available
+R2-44 cleared {'pending': [], 'reviewed': ['R2'], 'in_review': ['R3']} {'recommend_acceptance': [], 'recommend_rejection': []} R1 availability: unavailable; not a negative
