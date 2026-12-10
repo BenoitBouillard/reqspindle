@@ -143,7 +143,7 @@ artifacts:
     title: "Integrated provenance with configurable source links"
     status: draft
     milestone: M3
-    description: "ReqSpindle shall expose and copy logical source identity, full HEAD, cleanliness, canonical artifact references, relative paths and available locations; optional explicitly configured provider-neutral links to committed sources; warn that dirty HEAD does not identify collected content; no remote discovery, credentials or absolute paths. Exclude Git history."
+    description: "ReqSpindle shall expose and copy logical source identity, full HEAD, cleanliness, canonical artifact references, relative paths and available locations; optional explicitly configured provider-neutral links to committed sources; warn that dirty HEAD does not identify collected content; exclude automatically discovered remotes, credentials and absolute checkout paths from provenance; explicitly authored values remain faithful under D40. Exclude Git history."
     relationships:
       - {type: addresses, target: RSP-UC-018}
       - {type: allocated_to, target: RSP-CMP-002}
@@ -154,7 +154,7 @@ artifacts:
     title: "Adaptive engineering and diagnostic portal"
     status: draft
     milestone: M3
-    description: "ReqSpindle shall generate full engineering portal only from complete integrity-valid graph, including blocking policy failures; generate diagnostic-only portal for invalid data without authoritative graph, with available diagnostics/rules/config/provenance; never reconstruct partial graph. Operational failures prevent successful generation; dirty allowed; preserve workspace."
+    description: "ReqSpindle shall generate full engineering portal only from complete integrity-valid graph, including blocking policy failures; generate diagnostic-only portal for normal invalid data including D52 independently validated engineering configuration rejection, without authoritative graph, with available diagnostics/rules/config/provenance; never reconstruct partial graph. Operational failures prevent successful generation; dirty allowed; preserve workspace."
     relationships:
       - {type: addresses, target: RSP-UC-017}
       - {type: allocated_to, target: RSP-CMP-007}
@@ -244,7 +244,7 @@ artifacts:
     title: "Complete engineering data with controlled technical exposure"
     status: draft
     milestone: M3
-    description: "ReqSpindle shall preserve complete authoritative graph and authored fields when available plus authoritative results; exclude technical Git internals, remotes, environment, credentials, absolute paths and host metadata; no raw reports/repository copying; apply all files/indexes/manifests; mark diagnostic omissions; never publish personal data; project responsible for disclosure; no audience redaction/access control."
+    description: "ReqSpindle shall preserve complete authoritative graph and authored fields when available plus authoritative results; exclude incidental technical Git internals, automatically discovered remotes, environment, credentials, absolute checkout paths and host metadata; preserve explicitly authored values even when they resemble those excluded operational data; no raw reports/repository copying; apply all files/indexes/manifests; retain every M2-selected diagnostic and its released structured fields, with M2 clipping and detail completeness explicit; never include personal data in generated engineering output; project responsible for disclosure; no audience redaction/access control."
     relationships:
       - {type: addresses, target: RSP-UC-017}
       - {type: allocated_to, target: RSP-CMP-007}
@@ -366,7 +366,7 @@ artifacts:
     title: "Content-aware annotation provenance with contextual snapshots"
     status: draft
     milestone: M3
-    description: "ReqSpindle shall preserve original target/source/HEAD/cleanliness/portal identity, versioned deterministic artifact and applicable target fingerprints independent of unrelated revisions; bounded nonauthoritative snapshots with omissions and selective export; distinguish unchanged/changed/missing/unavailable/incompatible and artifact vs field; incomplete data never implies removal/resolution; preserve original and personal progress, explicit updated context separate; no authenticity claim or impact analysis."
+    description: "ReqSpindle shall preserve original target/source/HEAD/cleanliness/portal identity, versioned deterministic artifact and applicable target fingerprints independent of unrelated revisions; bounded nonauthoritative snapshots with omissions and selective export; distinguish unchanged/changed/missing/unavailable/incompatible/not_applicable and artifact vs field; incomplete data never implies removal/resolution; preserve original and personal progress, explicit updated context separate; no authenticity claim or impact analysis."
     relationships:
       - {type: addresses, target: RSP-UC-023}
       - {type: allocated_to, target: RSP-CMP-009}
@@ -375,7 +375,7 @@ artifacts:
     title: "Structured feedback intake and controlled engineering handoff"
     status: draft
     milestone: M3
-    description: "ReqSpindle shall provide a dedicated received feedback view; preserve originals and separate local progress/disposition/rationale/actions; group/select without loss; JSON/Markdown handoffs with context, recommendations and explicit nonauthorization; versioned structured response exchange referencing originals, preserve reviewer and conflicts; optional external references without remote access; change never implies resolution; untrusted content never executed; external Git review/validation/human approval only."
+    description: "ReqSpindle shall provide a dedicated received feedback view; preserve originals and separate local progress/disposition/rationale/actions; group/select without loss; JSON/Markdown handoffs with complete originals or distinct attributed disclosure projections per D53, selected context, separately attributed recommendations and explicit nonauthorization; versioned structured response exchange referencing originals, preserve reviewer and conflicts; optional external references without remote access; change never implies resolution; untrusted content never executed; external Git review/validation/human approval only."
     relationships:
       - {type: addresses, target: RSP-UC-024}
       - {type: allocated_to, target: RSP-CMP-009}
