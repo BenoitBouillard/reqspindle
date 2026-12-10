@@ -1,0 +1,43 @@
+# M3 specification review resolution tracker
+
+First independent review of `08950fbff7d5b6d9ef0e414fc5f161357aa9132e`: `M3_SPECIFICATION_NOT_READY_FOR_APPROVAL`. Report supplied by project owner in design discussion. This is a summarized tracker, not the original review report or closure evidence.
+
+Human decisions D01–D51 completed on 2026-12-10; [decision register](../planning/m3-decisions.md). 25 findings (2 critical, 20 major, 2 minor, 1 observation); 22 blocking. All remain OPEN pending specification correction and independent verification. No implementation authorized.
+
+| Finding | Severity | Subject | Required correction / verification direction | Status |
+| --- | --- | --- | --- | --- |
+| M3-SR-001 | Major | Component ownership and trace allocation | Clarify CMP-004/007–010 and ADR003/009, assign original requirements and use cases; internal handoff is not a new public graph contract. | OPEN |
+| M3-SR-002 | Major | Requirement atomicity and acceptance oracles | Split compound obligations or give independently identified acceptance criteria; positive, negative, boundary fixtures with independent expected results; trace every decision, UC and component. | OPEN |
+| M3-SR-003 | Major | Configuration compatibility | D42: specify 0.3 schema, command-specific validation, precedence and migration; legacy regression. | OPEN |
+| M3-SR-004 | Major | Single-run normalized handoff | Specify immutable handoff, authoritative waiver usage independent of clipped diagnostics/hygiene, authorized resources and restitution failure gate; preserve M2 public contracts. | OPEN |
+| M3-SR-005 | Major | Build outcome contract | D43: exact state matrix, schema, reason codes, exit/transport and destination outcomes. | OPEN |
+| M3-SR-006 | Major | Completeness and status semantics | Separate evaluation, restitution, detail completeness and established zero from absent; mandatory nonhideable indicators. | OPEN |
+| M3-SR-007 | Critical | Disclosure boundary | D40: explicit authored vs operational projection, confidentiality responsibility, exact publication authorization and canary tests. | OPEN |
+| M3-SR-008 | Major | Rendering and resource safety | D45: Markdown/URL allowlist, confinement, limits, dirty provenance links, all-surface tests and CSP assumptions. | OPEN |
+| M3-SR-009 | Major | Static consultation completeness | D46: exact static per-type sections, exhaustive pagination, status and no-JS acceptance. | OPEN |
+| M3-SR-010 | Major | Portable artifact routes | Define collision-safe identity-derived bounded path and fragment encoding for all valid IDs including 308-byte fixture; no new engineering validity ceiling. | OPEN |
+| M3-SR-011 | Major | Hosting and generation consistency | D46: compatible resources incl late loads, cache assumptions, static limitations, relocation and offline tests. | OPEN |
+| M3-SR-012 | Major | Managed output and recovery | D44: exact inventory, ownership, path overlap/alias locking, staging/recovery and ignored output behavior. | OPEN |
+| M3-SR-013 | Major | Search and traversal semantics | D47: exact normalization/ranking/filter/URL/traversal rules and independent fixtures. | OPEN |
+| M3-SR-014 | Major | Accessibility and performance | D48: applicable WCAG criteria, test matrix, workloads and measurement protocol; calibrate budgets before implementation authorization. | OPEN |
+| M3-SR-015 | Major | Deterministic serialization and identity | Define UTF-8/LF, canonical serialization/order, numeric-looking strings, hash domains and noncircular inventory/generation identities; asset reproducibility. | OPEN |
+| M3-SR-016 | Major | Trusted publication workflow | D43/D40: bind exact source/package/payload/audience/destination, separate privilege, stale concurrency, authorization and rehearsal tests. | OPEN |
+| M3-SR-017 | Critical | Browser origin and project identity | D41: stable ID, trust boundary, legacy/diagnostic identity modes, explicit transfers and negative tests. | OPEN |
+| M3-SR-018 | Major | Resource protection and persistence failures | D48: preparse bounds, ambiguity rejection, quota/denial/migration behavior, recovery and no mutation during preview. | OPEN |
+| M3-SR-019 | Major | Workspace identity and merge | D49: schemas, immutable revisions, equality, restore/merge, deletion references, migration and transaction CAS. | OPEN |
+| M3-SR-020 | Major | Target-specific comparison | D50: target identities, profile scope, completeness precedence, canonical vectors, immutable original context. | OPEN |
+| M3-SR-021 | Major | Feedback round trip and authority | D51: exact response correlation, independent reviewers, missing/older revisions, handoff disclosure and authority tests. | OPEN |
+| M3-SR-022 | Major | Phase gates and evidence | Define revision-bound review gates, independence, evidence, deviations/skips, human approval and separate publication authorization. | OPEN |
+| M3-SR-023 | Minor | Scope boundaries and risk ownership | Clarify legacy/future boundaries and risk owners. | OPEN |
+| M3-SR-024 | Minor | Editorial and verification corrections | Fix REQ-103 wording, TST-067 title, manual/automated distinction and historical qualifier. | OPEN |
+| M3-SR-025 | Observation | Warning-only regression | Keep historical lifecycle records unchanged; verify warning-only noncompliance fixture and validated policy. | OPEN |
+
+## Correction and acceptance gates
+
+1. Reconcile all 51 decisions with draft requirements, use cases, architecture and independently identifiable acceptance criteria; preserve M1/M2 approved artifacts and public contracts.
+2. Formalize functional contracts and state matrices, resolve every finding with exact file/section references and expected verification results. Track deferred implementation choices and their approval gates. Numerical budgets require calibration and approval before implementation authorization.
+3. Validate the corrected specification using an identified installed M2 baseline; record actual results and revision, never claim unexecuted tests. Do not edit historical lifecycle records to remove warnings.
+4. Independent second specification review checks each finding against corrected revision; no automatic closure. Human specification approval follows resolution of blockers and explicit disposition of remaining findings.
+5. Prepare implementation plan, independent plan review and explicit human authorization before product implementation. Independent implementation verification and human acceptance precede release. Official publication requires separately authorized exact content and destination.
+
+This tracker records correction work still required; it is not a corrected normative baseline, approval record, or verification report.
