@@ -18,7 +18,7 @@ artifacts:
 M3 adds static generation without changing evaluation semantics.
 
 ## Proposal
-Use one evaluation execution and a read-only adapter, Python generator, pre-generated HTML and bundled modular TypeScript. Stage and verify output, expose independent eligibility. See M3-D16–D31 and [portal contract](../architecture/m3-portal.md).
+Use one evaluation execution and a read-only adapter, Python generator, pre-generated HTML and bundled modular TypeScript. Stage and verify output, expose independent eligibility. See M3-D16–D31, D40–D48 and [portal contract](../architecture/m3-portal.md). ADR-003 remains the normalized engineering graph foundation; its machine-readable engineering output is realized by the released M1/M2 report contracts. M3 introduces no independent public engineering graph format. IFC-002 is an internal immutable handoff, and IFC-003 is a versioned presentation contract, not another authoritative engineering graph API. CMP-004 owns restitution and CMP-007 owns rendering. See [normalized input](../architecture/m3-normalized-input.md).
 
 ## Alternatives and consequences
 Reject duplicate evaluation, full SPA and backend; stronger packaging, safety and reproducibility obligations. Exact libraries and replacement mechanism remain open.
