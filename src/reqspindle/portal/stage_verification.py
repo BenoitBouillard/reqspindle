@@ -34,7 +34,11 @@ def _signature(info):
 
 def _read(directory, name, observed, remaining):
     with directory.file(name) as (stream, opened):
-        if opened.st_nlink != 1 or _signature(opened) != _signature(observed):
+        # On Windows the path and CRT handle views can represent timestamps
+        # differently. Compare native identity across views and independently
+        # require stability within each view before and after the read.
+        if (opened.st_nlink != 1 or observed.st_nlink != 1
+                or not os.path.samestat(opened, observed) or opened.st_size != observed.st_size):
             raise ValueError("Staged regular file changed or is hard-linked")
         if opened.st_size > remaining:
             raise ValueError("Staged tree exceeds byte budget")
@@ -46,7 +50,7 @@ def _read(directory, name, observed, remaining):
                 raise ValueError("Staged file grew during verification")
             digest.update(chunk)
         if (size != opened.st_size or _signature(os.fstat(stream.fileno())) != _signature(opened)
-                or _signature(directory.stat(name)) != _signature(opened)):
+                or _signature(directory.stat(name)) != _signature(observed)):
             raise ValueError("Staged file changed during verification")
     return size, digest.hexdigest()
 
