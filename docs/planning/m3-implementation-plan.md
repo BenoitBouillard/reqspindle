@@ -1,6 +1,6 @@
 # ReqSpindle M3 implementation plan
 
-**Planning status** `M3_IMPLEMENTATION_PLAN_INCOMPLETE`
+**Planning status** `M3_IMPLEMENTATION_PLAN_READY_FOR_INDEPENDENT_REVIEW`
 
 ## Basis and scope
 
@@ -24,18 +24,17 @@ Use Python, Jinja2, markdown-it-py with allowlisted tokens, the existing JSON Sc
 | Exact candidate structures and semantic constraints | [Contract semantics](m3-implementation/contracts.md), [schemas](m3-implementation/schemas/), [fixtures and vectors](m3-implementation/fixtures/) |
 | Dependencies, installed wheel and trust-bound CI | [Toolchain and CI](m3-implementation/toolchain.md) |
 | Numerical security/performance limits and workloads | [Budgets and protocol](m3-implementation/budgets.md) |
-| Bidirectional requirements/criteria/cases and observations | [Criterion index](m3-implementation/criterion-plan.json), [verification plan](m3-implementation/verification.md) |
+| Bidirectional requirements/criteria/cases and observations | [Criterion index](m3-implementation/criterion-plan.json), [observation registry](m3-implementation/observation-registry.json), [verification plan](m3-implementation/verification.md), [environment matrix](m3-implementation/environments.md) |
 | Dependency graph and integration checkpoints | [Work packages](m3-implementation/work-packages.md), [machine-readable DAG](m3-implementation/work-packages.json) |
 | Risks, limitations and authorization gates | [Risk register](m3-implementation/risks.md) |
 
 WP01 precedes WP02 single-run build, WP03 filesystem, WP04 generation and WP07 storage. WP04 feeds the static and interactive work WP05→WP06. WP06 and WP07 converge at WP08 exchange; WP02–04 converge at WP09 packaging/CI. WP10 integrates and verifies both branches. The authoritative budget table proposes 8 MiB/resource and 64 MiB total media, 1 GiB generated tree, 16 MiB exchange package, 12 MiB workspace, with separate browser presentation and native performance targets. Tests must distinguish bounded displays from engineering validity.
 
-## Planning verification and remaining work
+## Planning verification and review gate
 
-- Git and lifecycle audit and exact historical wheel probes are recorded against immutable revisions.
-- The criterion index covers 93 requirements, 88 cases, 140 criteria and 53 decisions; eight components and five interfaces have package owners. The work-package graph is acyclic.
-- The schema probe validates planning schemas and representative positive/negative shapes. The vector probe checks declared literal serialization/digest and facet vectors. These probes are planning evidence only.
-- Readiness still requires completing the executable fixture set and independent observation-by-observation oracle registry, including compound native faults, exact branded browser/device/assistive-technology cells, and semantic boundary vectors for workspace, build and rendering. Native confinement/durability feasibility and cross-language canonicalization need targeted confirmation before the corresponding choices are ready to approve. The numerical targets still need review and human approval.
-- The review of the proposed plan remains independent. No M3 runtime acceptance results exist. Publication qualification, privileged deployment and official audience/destination remain separate gates.
+The pre-completion checkpoint was `d2422ca417c873c8d0827390fa6ae9995a68a66e`, tree `aa7df64cdcd3a3d6dc9b9b42e3e0c0e5f3873120`. The completion change preserves its historical evidence and confines edits to planning material. Eight components and five interfaces retain their ownership across ten acyclic work packages.
 
-Complete the open planning evidence and consistency items in the risk register before requesting independent technical review and subsequent human authorization.
+- P09's technical design covers scoped native filesystem handles, no-clobber recovery and compound failure cases, exact typed number/Unicode canonicalization, selective disclosure and semantic invariants across contract roots. The evidence includes Linux overlayfs feasibility checks, CPython/Node golden vectors, 16 semantic root pairs, linked portal proof and disclosure cases. Native ext4/APFS/NTFS durability, product decoder and browser security remain implementation acceptance obligations.
+- P10 has a registry of separately addressable proposed observations across 93 requirements, 88 cases, 140 criteria and 53 decisions, with fixed fixture recipes, decision tables, manual workflows and proposed environment cells. The released M2 wheel validated eight generated fixture roots. Each future M3 result remains NOT_RUN. Mobile vendor package acquisition and branded device build readback are execution prerequisites with explicitly reviewed substitution if required.
+- The budget protocol reserves 173 UTF-8 bytes, 20 tokens and one container layer for a complete JSON backup. Candidate performance remains unmeasured; historical timing evidence is unchanged. The owner approves budgets and implementation in their separate gates.
+- No new owner functional decision was identified. Submit this exact committed revision for independent technical plan review, with the [recorded probe commands and results](m3-implementation/evidence/completion-probes.txt). The separate approval and authorization gates govern any implementation, acceptance or deployment.

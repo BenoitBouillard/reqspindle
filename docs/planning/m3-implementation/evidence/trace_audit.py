@@ -5,6 +5,7 @@ from pathlib import Path
 import re
 import sys
 
+from observation_registry import expand
 import yaml
 
 REPO = Path(__file__).resolve().parents[4]
@@ -74,11 +75,6 @@ def profile(cid):
     return {'BASE-01':('WP05','static_browser'),'BASE-02':('WP09','installed_wheel'),
             'BASE-07':('WP10','installed_wheel'),'BASE-08':('WP08','browser_exchange')}[cid]
 
-def observation_plan(content):
-    labels = sorted(set(re.findall(r'(?:^|\s)([A-F])\.(?=\s)',content)))
-    return [{'subcase':label,'evaluation':'Record every separately asserted expected result by observation ordinal.'}
-            for label in (labels or ['main'])]
-
 def approved_yaml(path):
     return yaml.safe_load(path.read_text())['artifacts']
 
@@ -142,7 +138,6 @@ def main():
             evidence_path=f'acceptance/<candidate>/<environment>/{c}/<subcase>/<observation>.json',
             completion='All applicable observations satisfy the approved independent oracle with recorded actual evidence.',
             fault_injection='Inject each failure named by the approved recipe separately.' if c in FAULT else None,
-            observation_plan=observation_plan(entry['fixture_recipe']),
             status='NOT_RUN')
     decisions = {}
     for line in (VERIFICATION/'m3-traceability.md').read_text().splitlines():
@@ -163,6 +158,31 @@ def main():
                     selected.update(first[:-2]+v for v in rest)
             decisions[d]=sorted(selected)
     assert len(decisions)==53 and all(ids and set(ids)<=mapping.keys() for ids in decisions.values())
+    observations=expand(mapping)
+    for c, group in observations.items():
+        mapping[c]['observation_ids']=[row['id'] for row in group]
+        mapping[c]['observation_plan']={'registry':'observation-registry.json','group':c}
+    observation_path=PLAN/'observation-registry.json'
+    # Store immutable group defaults once. Per-observation overrides are explicit.
+    shared=('fixture','fixture_class','fixture_source','preconditions','normative_input',
+            'work_package','method','environment','status')
+    rendered=[]
+    for c, group in sorted(observations.items()):
+        defaults={key:group[0][key] for key in shared}
+        stored_rows=[{key:value for key,value in row.items() if key not in defaults or defaults[key]!=value}
+              for row in group]
+        assert [defaults | row for row in stored_rows] == group
+        render=lambda value: json.dumps(value,ensure_ascii=False,sort_keys=True)
+        formatted_rows=',\n'.join('    '+render(row) for row in stored_rows)
+        rendered.append(f'  "{c}": {{\n    "defaults": {render(defaults)},\n    "observations": [\n'
+                        +formatted_rows+'\n    ]\n  }')
+    observation_serialized='{\n'+',\n'.join(rendered)+'\n}\n'
+    if '--write' in sys.argv:
+        observation_path.write_text(observation_serialized)
+    else:
+        assert observation_path.read_text()==observation_serialized
+    known={row['id'] for group in observations.values() for row in group}
+    assert len(known)==sum(len(group) for group in observations.values())
     result={'criteria':mapping,
          'by_requirement':{r:sorted(c for c,v in mapping.items() if r in v['requirements']) for r in requirements},
          'by_case':{t:sorted(c for c,v in mapping.items() if t in v['cases']) for t in tests},
@@ -174,6 +194,7 @@ def main():
         dest.write_text(serialized)
     else:
         assert dest.read_text()==serialized
+    print(f'{len(known)} uniquely addressed proposed observations, all runtime observations NOT_RUN')
     print('93 approved requirements; 88 approved cases; 140 criteria; 53 decisions; 8 components; 5 interfaces; 10 acyclic work packages')
 
 if __name__ == '__main__':

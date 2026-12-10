@@ -1,0 +1,154 @@
+Planning-only results. Candidate M3 runtime acceptance is NOT_RUN.
+Checkpoint commit and tree verified before changes: d2422ca417c873c8d0827390fa6ae9995a68a66e aa7df64cdcd3a3d6dc9b9b42e3e0c0e5f3873120
+Python 3.12.14
+v24.22.3
+git version 2.56.1
+
+$ /tmp/reqspindle-m3-planning/venv/bin/python docs/planning/m3-implementation/evidence/trace_audit.py
+2251 uniquely addressed proposed observations, all runtime observations NOT_RUN
+93 approved requirements; 88 approved cases; 140 criteria; 53 decisions; 8 components; 5 interfaces; 10 acyclic work packages
+exit 0
+
+$ /tmp/reqspindle-m3-planning/venv/bin/python docs/planning/m3-implementation/evidence/validate_contracts.py
+build-result-0.1 valid: accepted
+build-result-0.1 invalid: rejected by additionalProperties
+context-profiles-1 valid: accepted
+context-profiles-1 invalid: rejected by oneOf
+disclosure-projection-0.1 valid: accepted
+disclosure-projection-0.1 invalid: rejected by additionalProperties
+engineering-handoff-0.1 valid: accepted
+engineering-handoff-0.1 invalid: rejected by additionalProperties
+feedback-0.1 valid: accepted
+feedback-0.1 invalid: rejected by additionalProperties
+feedback-response-0.1 valid: accepted
+feedback-response-0.1 invalid: rejected by additionalProperties
+identities-1 valid: accepted
+identities-1 invalid: rejected by oneOf
+managed-transaction-1 valid: accepted
+managed-transaction-1 invalid: rejected by oneOf
+normalized-input-1 valid: accepted
+normalized-input-1 invalid: rejected by additionalProperties
+portal-data-0.1 valid: accepted
+portal-data-0.1 invalid: rejected by oneOf
+portal-manifest-0.1 valid: accepted
+portal-manifest-0.1 invalid: rejected by additionalProperties
+project-config-0.3 valid: accepted
+project-config-0.3 invalid: rejected by additionalProperties
+supplemental-resources-0.1 valid: accepted
+supplemental-resources-0.1 invalid: rejected by additionalProperties
+url-state-1 valid: accepted
+url-state-1 invalid: rejected by oneOf
+workspace-0.1 valid: accepted
+workspace-0.1 invalid: rejected by additionalProperties
+workspace-backup-0.1 valid: accepted
+workspace-backup-0.1 invalid: rejected by additionalProperties
+exit 0
+
+$ /tmp/reqspindle-m3-planning/venv/bin/python docs/planning/m3-implementation/evidence/semantic_contracts.py
+project-config-0.3: valid accepted, shape-valid semantic mutant rejected (pattern-confinement)
+build-result-0.1: valid accepted, shape-valid semantic mutant rejected (publication-decision)
+normalized-input-1: valid accepted, shape-valid semantic mutant rejected (scope-cardinality)
+portal-manifest-0.1: valid accepted, shape-valid semantic mutant rejected (manifest-content)
+portal-data-0.1: valid accepted, shape-valid semantic mutant rejected (generation-provenance)
+identities-1: valid accepted, shape-valid semantic mutant rejected (inventory-unique)
+url-state-1: valid accepted, shape-valid semantic mutant rejected (relevance-without-query)
+workspace-0.1: valid accepted, shape-valid semantic mutant rejected (revision-unique)
+workspace-backup-0.1: valid accepted, shape-valid semantic mutant rejected (project-binding)
+feedback-0.1: valid accepted, shape-valid semantic mutant rejected (empty-feedback)
+engineering-handoff-0.1: valid accepted, shape-valid semantic mutant rejected (empty-handoff)
+feedback-response-0.1: valid accepted, shape-valid semantic mutant rejected (empty-response)
+disclosure-projection-0.1: valid accepted, shape-valid semantic mutant rejected (projection-digest)
+context-profiles-1: valid accepted, shape-valid semantic mutant rejected (field-selector)
+supplemental-resources-0.1: valid accepted, shape-valid semantic mutant rejected (resource-content)
+managed-transaction-1: valid accepted, shape-valid semantic mutant rejected (ownership-birth)
+full original forwarding exact, 7 independently rejected mandatory omissions and mixed omitted-state fixture
+16 root pairs, linked portal proof, original contribution and 20 projection selections
+exit 0
+
+$ /tmp/reqspindle-m3-planning/venv/bin/python docs/planning/m3-implementation/evidence/canonical_lexemes.py
+2625 canonical lexeme, UTF-8 and rejection observations matched
+exit 0
+
+$ node docs/planning/m3-implementation/evidence/canonical_lexemes.mjs
+2625 canonical lexeme, UTF-8 and rejection observations matched
+exit 0
+
+$ /tmp/reqspindle-m3-planning/venv/bin/python docs/planning/m3-implementation/evidence/vector_probe.py
+json-simple dd2e47be57a9ee8fcd33c7ecdc8c9535f357bdd1db3a7bc4f9e6a239dac3dbe0
+json-unicode-order 0957ddd6ce563bd39cbe8f4ed852e1789b4e76b1e4f37c8452c3659e057ea505
+json-null 667b19b6384224d6173294a9c4e3cf58fa42e6b3fe9025fbf6990656cd67d306
+json-absent ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356
+number-string e78fd252c10bac5a6dc61d6c370f1d822f4caa40d4536bdfc6d1f02f610938e7
+number-int e346432021b04179518d9614f3560ccd71354a4ee101ddcb893d6959a9d6301c
+number-large 0b82bc4e1efeb1ba2c0aa76d40fd39205b6f3534878ad66042c86354e427d0aa
+ordered-forward 502a865675159ab180644474837adfdeed20f45462839e8c6dca7418a84c1ab5
+ordered-reverse 449631b14495ef83b8d5058523c496a5c070b19087afb9548351f569a5fcdc0d
+decomposed d51c3d218073c5f879021ad65220d6bc68d363f42462b4c527334c0ce27e62f0
+composed 5e0f7e82a2607a29d2c0362817309ea079b9d0e4766cc16899772a4e8d230848
+content 88836245b6d97df021b36005b4ed9a5a8071319d214638c87bd78506d171c3a3
+context d28014471aac312b6b1de26f83bd1933ad02f4f19b6c219ca54920263c1b755e
+projection b894b8acc59309810dc5185cfea5d5a5f263ef4613d996f5700bec1a4e4da49c
+package 317c500b86888367777f0b796e8489e4aa7b75b3c7da3f5537689bb151a48ac0
+original 3ffee1d389c1ded5c13179bfe0314686e99dc56b0ff28c9dc14dd2162ea8facd
+artifact-route c6a4bff0183bd678bb1aba64ec82c51614b5275127bbdd2850e13b7e06887389
+55 individual two-input OR, AND and NOT observations consistent
+exit 0
+
+$ node docs/planning/m3-implementation/evidence/vector_probe.mjs
+json-simple dd2e47be57a9ee8fcd33c7ecdc8c9535f357bdd1db3a7bc4f9e6a239dac3dbe0
+json-unicode-order 0957ddd6ce563bd39cbe8f4ed852e1789b4e76b1e4f37c8452c3659e057ea505
+json-null 667b19b6384224d6173294a9c4e3cf58fa42e6b3fe9025fbf6990656cd67d306
+json-absent ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356
+number-string e78fd252c10bac5a6dc61d6c370f1d822f4caa40d4536bdfc6d1f02f610938e7
+number-int e346432021b04179518d9614f3560ccd71354a4ee101ddcb893d6959a9d6301c
+number-large 0b82bc4e1efeb1ba2c0aa76d40fd39205b6f3534878ad66042c86354e427d0aa
+ordered-forward 502a865675159ab180644474837adfdeed20f45462839e8c6dca7418a84c1ab5
+ordered-reverse 449631b14495ef83b8d5058523c496a5c070b19087afb9548351f569a5fcdc0d
+decomposed d51c3d218073c5f879021ad65220d6bc68d363f42462b4c527334c0ce27e62f0
+composed 5e0f7e82a2607a29d2c0362817309ea079b9d0e4766cc16899772a4e8d230848
+content 88836245b6d97df021b36005b4ed9a5a8071319d214638c87bd78506d171c3a3
+context d28014471aac312b6b1de26f83bd1933ad02f4f19b6c219ca54920263c1b755e
+projection b894b8acc59309810dc5185cfea5d5a5f263ef4613d996f5700bec1a4e4da49c
+package 317c500b86888367777f0b796e8489e4aa7b75b3c7da3f5537689bb151a48ac0
+original 3ffee1d389c1ded5c13179bfe0314686e99dc56b0ff28c9dc14dd2162ea8facd
+artifact-route c6a4bff0183bd678bb1aba64ec82c51614b5275127bbdd2850e13b7e06887389
+exit 0
+
+$ /tmp/reqspindle-m3-planning/venv/bin/python docs/planning/m3-implementation/evidence/disclosure_probe.py
+20 projection selections, 7 output surfaces, 4 omission states
+5 future runtime replay/restore observation sequences specified
+exit 0
+
+$ /tmp/reqspindle-m3-planning/venv/bin/python docs/planning/m3-implementation/evidence/backup_limits.py
+workspace 12582912 bytes; backup 12583085 bytes; envelope +173 bytes, +20 tokens
+exact and next JSON token/byte values verified; browser quota and restore runtime unexecuted
+exit 0
+
+$ /tmp/reqspindle-m3-planning/venv/bin/python docs/planning/m3-implementation/evidence/companion_cases.py
+15 policy/result decisions, 20 recovery rows, 54 numeric boundaries structurally consistent
+exit 0
+
+$ /tmp/reqspindle-m3-planning/venv/bin/python docs/planning/m3-implementation/evidence/native_linux.py
+relative directory open rejects symlink
+exclusive ancestor lock blocks shared lock in another process
+no-replace rename preserves occupied target
+completed namespace sync and statx birth identity follows old inode
+inverse no-replace sequence restores prior inode
+{"scope": "disposable Linux filesystem only", "kernel": "6.18.64", "filesystem": "overlayfs"}
+exit 0
+
+$ /tmp/reqspindle-m3-planning/venv/bin/python docs/planning/m3-implementation/evidence/released_fixture_probe.py /tmp/reqspindle-m3-planning/venv/bin/reqspindle
+19 deterministic future acceptance fixture roots
+all-types 0 11 1 e7e16d37eeebf1aed5cc5812f078039b058fab56
+minimal 0 1 0 6ddcefccaeb422ec263ad8a17830c54eb317f9a1
+execution 0 3 0 155b2ab1103b5b5efd16d0da6c8b82142b5120f7
+catalogue 0 9 2 5f76d8c540348e007462f3d53fecd305a57655a4
+diamond 0 4 0 58136d43ffc47833a977d323fe245b0beba83ec5
+hierarchy 0 5 0 3f6461f3bc5b92daeeba33ca6fed8a15a8286db6
+config-0.1 0 1 0 3b4323ea47ae2315c97900db90bbb6dd0c11279d
+config-0.2 0 1 0 6ddcefccaeb422ec263ad8a17830c54eb317f9a1
+exit 0
+
+Planning limitations: no native macOS/Windows/physical mobile/AT/product run. No simulated product performance. The Android Chrome package target has desktop version metadata but still requires vendor-signed APK/version verification.
+
+Final compact registry round-trip and both canonical lexeme reruns: exit 0.
