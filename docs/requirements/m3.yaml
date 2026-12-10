@@ -1,0 +1,353 @@
+schema_version: '0.1'
+artifacts:
+  - id: RSP-REQ-065
+    type: requirement
+    title: "Read-only engineering workbench"
+    status: draft
+    milestone: M3
+    description: "ReqSpindle shall provide a read-only engineering workbench for human discovery, consultation and review; never replace Git authoring, approval or machine-readable automation."
+    relationships:
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-066
+    type: requirement
+    title: "Personal engineering workspace"
+    status: draft
+    milestone: M3
+    description: "ReqSpindle shall provide independent local personal review data, annotations and explicit feedback exchange without backend or repository access; changes require external Git review."
+    relationships:
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-067
+    type: requirement
+    title: "Hybrid navigation"
+    status: draft
+    milestone: M3
+    description: "ReqSpindle shall provide engineering domain navigation, a unified catalogue and global search; separate personal workspace and support any subset of artifact types."
+    relationships:
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-068
+    type: requirement
+    title: "Context-aware and personalizable dashboard"
+    status: draft
+    milestone: M3
+    description: "ReqSpindle shall display integrity, compliance, provenance, blocking validation and evaluation completeness independently; provide descriptive counts and configurable widgets, never infer coverage or implementation progress."
+    relationships:
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-069
+    type: requirement
+    title: "Unified catalogue engine with specialized views"
+    status: draft
+    milestone: M3
+    description: "ReqSpindle shall provide unified and specialized catalogues with common and type-specific metadata, resolved relationships, customizable columns and personal actions; support subsets of types."
+    relationships:
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-070
+    type: requirement
+    title: "Full-text search with faceted filtering"
+    status: draft
+    milestone: M3
+    description: "ReqSpindle shall search IDs, titles, descriptions, Markdown bodies, tags and applicable text metadata globally and within catalogues; support combinable common/type/relationship/diagnostic/personal filters, sorting, reset, saved searches and shareable nonpersonal URL criteria. Distinguish incomplete and absent information; exclude semantic, transitive and dedicated query languages."
+    relationships:
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-071
+    type: requirement
+    title: "Common artifact page with contextual sections"
+    status: draft
+    milestone: M3
+    description: "ReqSpindle shall generate common canonical pages with contextual sections, all authored fields, resolved relationships, available diagnostics and provenance; allow inspection and copying of normalized representation and separate personal actions. Distinguish absent, unavailable and nonapplicable."
+    relationships:
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-072
+    type: requirement
+    title: "Identity-based URLs"
+    status: draft
+    milestone: M3
+    description: "ReqSpindle shall derive unique canonical artifact URLs solely from canonical IDs; preserve URLs across title, content, status, relation and file moves; stable section fragments, relative links, no rewrite. Exclude aliases and historical revision URLs."
+    relationships:
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-073
+    type: requirement
+    title: "Semantic navigation with technical traceability"
+    status: draft
+    milestone: M3
+    description: "ReqSpindle shall present all resolved direct edges in contextual semantic groups with exact authored type, source and target; show related IDs, titles, types and lifecycle; filter, sort and link to applicable catalogue; keep every edge accessible despite pagination. No inferred edges or satisfaction."
+    relationships:
+      - {type: addresses, target: RSP-UC-019}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-074
+    type: requirement
+    title: "Progressive graph exploration"
+    status: draft
+    milestone: M3
+    description: "ReqSpindle shall support multiple roots, depth, expansion, collapse, recentering, type/edge/direction filters, canonical links and explicit omissions; save settings and share nonpersonal criteria; provide accessible textual equivalent. No impact or transitive satisfaction."
+    relationships:
+      - {type: addresses, target: RSP-UC-019}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-075
+    type: requirement
+    title: "Integrated hierarchy and decomposition graph"
+    status: draft
+    milestone: M3
+    description: "ReqSpindle shall provide coordinated hierarchy, graph and catalogue for derives_from roots, direct parents/children, ancestors and descendants; support multiple parents, unique-ID counts and progressive expansion without enumerating all paths; preserve structural context and personal identity; no assessment propagation."
+    relationships:
+      - {type: addresses, target: RSP-UC-019}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-076
+    type: requirement
+    title: "Integrated diagnostic explorer"
+    status: draft
+    milestone: M3
+    description: "ReqSpindle shall search, filter, sort and group available diagnostics by rule, category, severity, outcome, artifact and source location; expose available structured details, related references and completeness; distinguish evaluation, restitution and detail completeness; show artifactless diagnostics, integrate contextual views, copy/export selected diagnostics and personal actions. Never infer resolution."
+    relationships:
+      - {type: addresses, target: RSP-UC-020}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-077
+    type: requirement
+    title: "Integrated rule and policy explorer"
+    status: draft
+    milestone: M3
+    description: "ReqSpindle shall expose installed catalogue, invariant versus policy distinction, definitions, applicability, activation, defaults, configuration and waiver capabilities; show effective severity and origins; retain exact aggregate populations passed/violated/waived/disabled/not_applicable; link available diagnostics. Do not invent per-candidate results, reevaluate or score quality."
+    relationships:
+      - {type: addresses, target: RSP-UC-020}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-078
+    type: requirement
+    title: "Dedicated waiver explorer with contextual integration"
+    status: draft
+    milestone: M3
+    description: "ReqSpindle shall expose all available declared waivers, exact identities, rule and target references, complete rationale and known used/unused/unknown usage; retain waived diagnostic severity, distinguish hygiene and unwaived violations; search/filter and navigate. Never infer unused from missing diagnostics or change waiver declarations."
+    relationships:
+      - {type: addresses, target: RSP-UC-020}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-079
+    type: requirement
+    title: "Integrated provenance with configurable source links"
+    status: draft
+    milestone: M3
+    description: "ReqSpindle shall expose and copy logical source identity, full HEAD, cleanliness, canonical artifact references, relative paths and available locations; optional explicitly configured provider-neutral links to committed sources; warn that dirty HEAD does not identify collected content; no remote discovery, credentials or absolute paths. Exclude Git history."
+    relationships:
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-080
+    type: requirement
+    title: "Adaptive engineering and diagnostic portal"
+    status: draft
+    milestone: M3
+    description: "ReqSpindle shall generate full engineering portal only from complete integrity-valid graph, including blocking policy failures; generate diagnostic-only portal for invalid data without authoritative graph, with available diagnostics/rules/config/provenance; never reconstruct partial graph. Operational failures prevent successful generation; dirty allowed; preserve workspace."
+    relationships:
+      - {type: addresses, target: RSP-UC-017}
+      - {type: allocated_to, target: RSP-CMP-007}
+  - id: RSP-REQ-081
+    type: requirement
+    title: "Configurable publication policy"
+    status: draft
+    milestone: M3
+    description: "ReqSpindle shall support validated, integrity_valid and diagnostic_allowed policies with independent clean requirement; default validated plus clean. Operational/generation failure always blocks. Expose structured eligibility and reasons; external deployment only, preserve previous publication when blocked; no disclosure authorization implied."
+    relationships:
+      - {type: addresses, target: RSP-UC-021}
+      - {type: allocated_to, target: RSP-CMP-007}
+  - id: RSP-REQ-082
+    type: requirement
+    title: "Generation-oriented build with explicit publication gate"
+    status: draft
+    milestone: M3
+    description: "ReqSpindle shall provide noninteractive offline build reusing one evaluation pipeline, configurable destination, default generation success even when validation fails, explicit eligibility gate with distinct exit and preserved local portal; operational failure distinct. Preserve M1/M2 commands, reports and exits."
+    relationships:
+      - {type: addresses, target: RSP-UC-017}
+      - {type: allocated_to, target: RSP-CMP-007}
+  - id: RSP-REQ-083
+    type: requirement
+    title: "Dedicated normalized generator input model"
+    status: draft
+    milestone: M3
+    description: "ReqSpindle shall consume documented read-only normalized input from same evaluation: graph or unavailable, outcomes, diagnostics, catalogue, settings, waivers, provenance and generation options; keep projections separate; no independent source collection/resolution/evaluation, no required intermediate serialization or external report import."
+    relationships:
+      - {type: addresses, target: RSP-UC-017}
+      - {type: allocated_to, target: RSP-CMP-007}
+  - id: RSP-REQ-084
+    type: requirement
+    title: "Hybrid static portal with progressive enhancement"
+    status: draft
+    milestone: M3
+    description: "ReqSpindle shall pre-generate addressable HTML with fundamental content, direct relations and provenance without JS; bundle local runtime for interactive features, selective loading; no backend, database, external API/CDN or client engineering evaluation; share architecture across modes."
+    relationships:
+      - {type: addresses, target: RSP-UC-017}
+      - {type: allocated_to, target: RSP-CMP-007}
+  - id: RSP-REQ-085
+    type: requirement
+    title: "Lightweight modular stack with specialized libraries"
+    status: draft
+    milestone: M3
+    description: "ReqSpindle shall use Python and native HTML/CSS with modular TypeScript, no required general-purpose frontend framework; compile/bundle during development/release, distribute assets in wheel, no Node/npm for users; control dependency versions/build inputs, assess suitability/security/license/accessibility/reproducibility; no telemetry or remote retrieval."
+    relationships:
+      - {type: addresses, target: RSP-UC-017}
+      - {type: allocated_to, target: RSP-CMP-007}
+  - id: RSP-REQ-086
+    type: requirement
+    title: "Local HTTP server required"
+    status: draft
+    milestone: M3
+    description: "ReqSpindle shall support all applicable functionality through compatible static HTTP(S) without internet; document loopback local hosting; no file:// support, PWA, remote caching or automatic synchronization; storage subject to browser availability."
+    relationships:
+      - {type: addresses, target: RSP-UC-017}
+      - {type: allocated_to, target: RSP-CMP-007}
+  - id: RSP-REQ-087
+    type: requirement
+    title: "Integrated project configuration with CLI overrides"
+    status: draft
+    milestone: M3
+    description: "ReqSpindle shall support optional versioned portal section and defaults without migration of config 0.1/0.2; CLI overrides without writes; expose effective settings/origins subject to publication safety; validate portal settings separately; preferences independent; no scripts, arbitrary templates/CSS/plugins; mandatory indicators and security not removable."
+    relationships:
+      - {type: addresses, target: RSP-UC-017}
+      - {type: allocated_to, target: RSP-CMP-007}
+  - id: RSP-REQ-088
+    type: requirement
+    title: "Rich Markdown with controlled rendering"
+    status: draft
+    milestone: M3
+    description: "ReqSpindle shall render controlled rich Markdown using contextual encoding and allowlist sanitization; no executable scripts, arbitrary HTML/styles, executable schemes or active embeds; no automatic external retrieval; local resources explicitly authorized/bounded; validate external navigation and imports; CSP defense in depth; preserve authored data, apply all modes."
+    relationships:
+      - {type: addresses, target: RSP-UC-017}
+      - {type: allocated_to, target: RSP-CMP-007}
+  - id: RSP-REQ-089
+    type: requirement
+    title: "Complete engineering data with controlled technical exposure"
+    status: draft
+    milestone: M3
+    description: "ReqSpindle shall preserve complete authoritative graph and authored fields when available plus authoritative results; exclude technical Git internals, remotes, environment, credentials, absolute paths and host metadata; no raw reports/repository copying; apply all files/indexes/manifests; mark diagnostic omissions; never publish personal data; project responsible for disclosure; no audience redaction/access control."
+    relationships:
+      - {type: addresses, target: RSP-UC-017}
+      - {type: allocated_to, target: RSP-CMP-007}
+  - id: RSP-REQ-090
+    type: requirement
+    title: "Managed staged generation with safe replacement"
+    status: draft
+    milestone: M3
+    description: "ReqSpindle shall validate destination; support nonexistent/empty/compatible managed directories, reject unmanaged, incompatible or unexpected files; protect sources, config, Git and user files, traversal/symlinks/collisions; stage and verify before replacement, preserve prior portal before replacement failure and recover where possible; remove stale resources, prevent concurrent writes; gate rejection retains local portal; no destructive force."
+    relationships:
+      - {type: addresses, target: RSP-UC-017}
+      - {type: allocated_to, target: RSP-CMP-007}
+  - id: RSP-REQ-091
+    type: requirement
+    title: "Responsive engineering workbench with accessible alternatives"
+    status: draft
+    milestone: M3
+    description: "ReqSpindle shall adapt screen layouts without unnecessary information loss; mobile search, artifact/relationship/diagnostic consultation and annotations; textual graph/decomposition alternatives; target WCAG 2.2 AA, keyboard/focus/semantic labels, status not color-only; static content without JS; light/dark/system themes; modern Chromium/Firefox/WebKit; English UI, preserve original content language."
+    relationships:
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-092
+    type: requirement
+    title: "Progressive loading with bounded interactions"
+    status: draft
+    milestone: M3
+    description: "ReqSpindle shall preserve M1/M2 collection/evaluation limits; no added artifact/edge validity ceilings; selective loading, no full dataset for basic pages; bounded exhaustive catalogue/search presentation, graph/decomposition limits and explicit omissions; responsive operations, separate configurable presentation from security limits; controlled resource failures; measured benchmarks and regression tests; operational metrics separate."
+    relationships:
+      - {type: addresses, target: RSP-UC-019}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-093
+    type: requirement
+    title: "Cross-platform deterministic generation"
+    status: draft
+    milestone: M3
+    description: "ReqSpindle shall generate identical paths/bytes/indexes/manifests across OS for equivalent inputs, provenance, settings, versions and dependencies; exclude unrelated environment and timestamps, preserve meaningful ordering; documented canonical serialization and content inventory/fingerprint; exclude personal and operational data; deterministic semantic interactions, not pixel layout; both modes."
+    relationships:
+      - {type: addresses, target: RSP-UC-017}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-094
+    type: requirement
+    title: "Hosting-independent relocatable portal"
+    status: draft
+    milestone: M3
+    description: "ReqSpindle shall deploy unchanged files on HTTP(S) root or arbitrary nested paths; no host/protocol/port/base knowledge or rewrites; direct canonical/shareable views, independent colocated portals and logical project/origin separation; detect mixed generations; document minimal hosting and examples; hosting access/security/deployment external."
+    relationships:
+      - {type: addresses, target: RSP-UC-021}
+      - {type: allocated_to, target: RSP-CMP-010}
+  - id: RSP-REQ-095
+    type: requirement
+    title: "Provider-independent CI contract with reference workflows"
+    status: draft
+    milestone: M3
+    description: "ReqSpindle shall provide generic CLI/status/results for noninteractive offline evaluation/build; retain successful review portals independently of validation; documented verified reference workflows, preserve semantics and previous publication when blocked/unauthorized, separate operational artifacts, least privilege and no untrusted deployment credentials, controlled versions; no branch assumptions or proprietary plugins."
+    relationships:
+      - {type: addresses, target: RSP-UC-021}
+      - {type: allocated_to, target: RSP-CMP-010}
+  - id: RSP-REQ-096
+    type: requirement
+    title: "Stable public portal and development review artifacts"
+    status: draft
+    milestone: M3
+    description: "ReqSpindle shall generate and consult own project as mandatory evidence; retain development/review portals in CI; public GitHub Pages represents latest authorized successfully published release, generated with corresponding installable package; require eligibility and explicit authorization; expose provenance/version; generated files never source inputs; verify package/portability/determinism, retain independent fixtures/review; no historical archive."
+    relationships:
+      - {type: addresses, target: RSP-UC-021}
+      - {type: allocated_to, target: RSP-CMP-010}
+  - id: RSP-REQ-097
+    type: requirement
+    title: "Complete review workbench with strict engineering boundaries"
+    status: draft
+    milestone: M3
+    description: "ReqSpindle shall preserve M1/M2 semantics and collection; exclude coverage/verification assessment, multi-repository/federation, evidence assessment, general change/impact/baseline history, authoritative editing or collaborative approval; generic not ApiScale-specific; no silent scope reduction; optional choices not mandatory, increments allowed under one baseline; scope changes need human approval."
+    relationships:
+      - {type: addresses, target: RSP-UC-025}
+      - {type: allocated_to, target: RSP-CMP-010}
+  - id: RSP-REQ-098
+    type: requirement
+    title: "Layered verification with requirements-based acceptance"
+    status: draft
+    milestone: M3
+    description: "ReqSpindle shall trace mandatory requirements/use cases to explicit criteria and layered tests; preserve M1/M2 regression, verify semantic fidelity, security, accessibility, performance, portability, workspace, package and self-hosting; risk-based OS/Python/browser matrix; evidence tied to revisions; independent specification and plan reviews before authorization, independent implementation review and blocking findings resolution before human acceptance/release; document deviations."
+    relationships:
+      - {type: addresses, target: RSP-UC-025}
+      - {type: allocated_to, target: RSP-CMP-010}
+  - id: RSP-REQ-099
+    type: requirement
+    title: "Structured personal workspace with lightweight review organization"
+    status: draft
+    milestone: M3
+    description: "ReqSpindle shall support preferences, favorites, saved views, explicit ordered review lists and independent annotations; canonical references and stable identities; saved views reevaluate current data, lists change only by user, personal progress distinct; preserve references across modification/absence/unavailability; stable project identity independent of revision/path; one active workspace per browser storage context; no accounts/sync/approval."
+    relationships:
+      - {type: addresses, target: RSP-UC-022}
+      - {type: allocated_to, target: RSP-CMP-009}
+  - id: RSP-REQ-100
+    type: requirement
+    title: "Structured annotations with optional change proposals"
+    status: draft
+    milestone: M3
+    description: "ReqSpindle shall support comments/questions/issues/change/addition/removal proposals; project, artifact, field, relationship, rule, diagnostic and waiver targets using structured stable references; optional secondary artifact references, title/proposed content/rationale/priority, minimal required body; additions without official ID/schema; declarative author, controlled Markdown; create/edit/archive/restore/delete, searchable contextual views and selective export; no automatic changes or attachments."
+    relationships:
+      - {type: addresses, target: RSP-UC-023}
+      - {type: allocated_to, target: RSP-CMP-009}
+  - id: RSP-REQ-101
+    type: requirement
+    title: "Automatic local persistence with structured portable exchange"
+    status: draft
+    milestone: M3
+    description: "ReqSpindle shall automatically persist structured transactional workspace; versioned JSON backup restore/merge and selective feedback import/export, Markdown feedback export; validate/preview/confirm imports, atomic failure, idempotent identical imports and explicit conflicts; preserve original content/context/author; no unrelated changes; safe migrations, clear storage failure/temp mode, prevent tab conflicts; origin-aware transfer and resource/security controls; no remote sync/signing/encryption."
+    relationships:
+      - {type: addresses, target: RSP-UC-023}
+      - {type: allocated_to, target: RSP-CMP-009}
+  - id: RSP-REQ-102
+    type: requirement
+    title: "Content-aware annotation provenance with contextual snapshots"
+    status: draft
+    milestone: M3
+    description: "ReqSpindle shall preserve original target/source/HEAD/cleanliness/portal identity, versioned deterministic artifact and applicable target fingerprints independent of unrelated revisions; bounded nonauthoritative snapshots with omissions and selective export; distinguish unchanged/changed/missing/unavailable/incompatible and artifact vs field; incomplete data never implies removal/resolution; preserve original and personal progress, explicit updated context separate; no authenticity claim or impact analysis."
+    relationships:
+      - {type: addresses, target: RSP-UC-023}
+      - {type: allocated_to, target: RSP-CMP-009}
+  - id: RSP-REQ-103
+    type: requirement
+    title: "Structured feedback intake and controlled engineering handoff"
+    status: draft
+    milestone: M3
+    description: "ReqSpindle shall dedicated received feedback view; preserve originals and separate local progress/disposition/rationale/actions; group/select without loss; JSON/Markdown handoffs with context, recommendations and explicit nonauthorization; versioned structured response exchange referencing originals, preserve reviewer and conflicts; optional external references without remote access; change never implies resolution; untrusted content never executed; external Git review/validation/human approval only."
+    relationships:
+      - {type: addresses, target: RSP-UC-024}
+      - {type: allocated_to, target: RSP-CMP-009}

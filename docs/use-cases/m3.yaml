@@ -1,0 +1,89 @@
+schema_version: '0.1'
+artifacts:
+  - id: RSP-UC-017
+    type: use_case
+    title: "Build and inspect a portal"
+    status: draft
+    description: "Developer selects a project and output; builds once and inspects independent validation, generation and eligibility results. Invalid inputs may yield diagnostic-only portal; operational failure preserves old output."
+    relationships:
+      - {type: involves, target: RSP-ACT-003}
+      - {type: involves, target: RSP-ACT-005}
+      - {type: involves, target: RSP-ACT-007}
+  - id: RSP-UC-018
+    type: use_case
+    title: "Consult and search engineering information"
+    status: draft
+    description: "Reader opens hosted portal, inspects dashboard, searches and filters, opens canonical artifact and follows provenance. Absent or incomplete information is explicitly identified."
+    relationships:
+      - {type: involves, target: RSP-ACT-001}
+      - {type: involves, target: RSP-ACT-002}
+      - {type: involves, target: RSP-ACT-003}
+      - {type: involves, target: RSP-ACT-004}
+      - {type: involves, target: RSP-ACT-006}
+      - {type: involves, target: RSP-ACT-008}
+  - id: RSP-UC-019
+    type: use_case
+    title: "Explore relationships and decomposition"
+    status: draft
+    description: "Reader selects roots and explores directed edges or derives_from hierarchy, expands and filters; when limits reached uses textual navigation."
+    relationships:
+      - {type: involves, target: RSP-ACT-002}
+      - {type: involves, target: RSP-ACT-004}
+      - {type: involves, target: RSP-ACT-006}
+      - {type: involves, target: RSP-ACT-008}
+  - id: RSP-UC-020
+    type: use_case
+    title: "Investigate evaluation results"
+    status: draft
+    description: "Reviewer inspects diagnostics, effective rules, policy outcomes and waivers, including clipped and artifactless diagnostics; does not infer unavailable facts."
+    relationships:
+      - {type: involves, target: RSP-ACT-003}
+      - {type: involves, target: RSP-ACT-004}
+      - {type: involves, target: RSP-ACT-006}
+      - {type: involves, target: RSP-ACT-007}
+  - id: RSP-UC-021
+    type: use_case
+    title: "Publish a static portal through CI"
+    status: draft
+    description: "Release engineer retains CI review artifacts, checks eligibility and authorization and deploys only portal files; failures or disallowed publication preserve prior publication."
+    relationships:
+      - {type: involves, target: RSP-ACT-005}
+      - {type: involves, target: RSP-ACT-007}
+  - id: RSP-UC-022
+    type: use_case
+    title: "Organize personal review"
+    status: draft
+    description: "Reader creates favorites, views and explicit review lists, tracks personal progress and reopens after regeneration; storage failure is visible."
+    relationships:
+      - {type: involves, target: RSP-ACT-001}
+      - {type: involves, target: RSP-ACT-002}
+      - {type: involves, target: RSP-ACT-006}
+      - {type: involves, target: RSP-ACT-008}
+  - id: RSP-UC-023
+    type: use_case
+    title: "Create and exchange stakeholder annotations"
+    status: draft
+    description: "Stakeholder without Git access annotates project or target, selects context and exports; recipient validates and imports; duplicates/conflicts handled without silent loss."
+    relationships:
+      - {type: involves, target: RSP-ACT-001}
+      - {type: involves, target: RSP-ACT-006}
+      - {type: involves, target: RSP-ACT-008}
+  - id: RSP-UC-024
+    type: use_case
+    title: "Review received feedback and prepare handoff"
+    status: draft
+    description: "Reviewer examines original contributions and current context, records recommendations, groups and exports handoff and response; contributor imports response; external Git process decides changes."
+    relationships:
+      - {type: involves, target: RSP-ACT-001}
+      - {type: involves, target: RSP-ACT-006}
+      - {type: involves, target: RSP-ACT-007}
+      - {type: involves, target: RSP-ACT-008}
+  - id: RSP-UC-025
+    type: use_case
+    title: "Verify the M3 release"
+    status: draft
+    description: "Verification engineer verifies installed package, fixtures, cross-platform bytes, browser/security/resource behavior and self-hosting; independent reviewers and owner approve exact revisions before release."
+    relationships:
+      - {type: involves, target: RSP-ACT-004}
+      - {type: involves, target: RSP-ACT-005}
+      - {type: involves, target: RSP-ACT-006}

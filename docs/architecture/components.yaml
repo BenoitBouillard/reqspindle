@@ -49,3 +49,66 @@ artifacts:
         target: RSP-CMP-003
       - type: connects
         target: RSP-CMP-004
+
+  - id: RSP-CMP-007
+    type: component
+    title: "Static portal generator"
+    status: draft
+    description: "Consumes one normalized evaluation input; owns configuration, projections, templates, packaging, staging, manifest and eligibility."
+
+  - id: RSP-CMP-008
+    type: component
+    title: "Portal client runtime"
+    status: draft
+    description: "Owns local consultation, search, graph and decomposition presentation, bounded interaction and accessible navigation; does not evaluate engineering semantics."
+
+  - id: RSP-CMP-009
+    type: component
+    title: "Personal workspace runtime"
+    status: draft
+    description: "Owns independent versioned personal model, persistence, exchange, annotations, provenance comparison and recipient review."
+
+  - id: RSP-CMP-010
+    type: component
+    title: "Publication and verification integration"
+    status: draft
+    description: "Owns reference CI workflows, package/self-hosting verification and external deployment contract; never performs remote deployment in core."
+
+  - id: RSP-IFC-002
+    type: interface
+    title: "Normalized portal input"
+    status: draft
+    description: "Read-only single-run evaluation handoff with graph availability, authoritative results, catalogue, settings, waivers, provenance and presentation options."
+    relationships:
+      - {type: connects, target: RSP-CMP-001}
+      - {type: connects, target: RSP-CMP-003}
+      - {type: connects, target: RSP-CMP-004}
+      - {type: connects, target: RSP-CMP-007}
+
+  - id: RSP-IFC-003
+    type: interface
+    title: "Static presentation contract"
+    status: draft
+    description: "Relative HTML, versioned local projections and generation inventory; no client policy evaluation."
+    relationships:
+      - {type: connects, target: RSP-CMP-007}
+      - {type: connects, target: RSP-CMP-008}
+
+  - id: RSP-IFC-004
+    type: interface
+    title: "Personal workspace boundary"
+    status: draft
+    description: "Canonical references and bounded contextual fingerprints; personal data never enters authoritative output."
+    relationships:
+      - {type: connects, target: RSP-CMP-008}
+      - {type: connects, target: RSP-CMP-009}
+
+  - id: RSP-IFC-005
+    type: interface
+    title: "Build automation contract"
+    status: draft
+    description: "Independent validation, generation and eligibility results; operational artifacts separate from publishable tree."
+    relationships:
+      - {type: connects, target: RSP-CMP-001}
+      - {type: connects, target: RSP-CMP-007}
+      - {type: connects, target: RSP-CMP-010}

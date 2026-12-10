@@ -233,8 +233,8 @@ artifacts:
     type: requirement
     title: Project dashboard
     status: draft
-    description: ReqSpindle shall show artifact counts and available validation and verification summaries
-      on a project dashboard.
+    description: ReqSpindle shall show descriptive artifact counts and available authoritative M1/M2 evaluation summaries
+      on a project dashboard, without computing verification or coverage assessment.
     milestone: M3
     relationships:
       - type: addresses
@@ -245,8 +245,8 @@ artifacts:
     type: requirement
     title: Artifact catalogues, search and filters
     status: draft
-    description: ReqSpindle shall provide catalogues that can be searched by ID or title and filtered by
-      artifact type and lifecycle status.
+    description: ReqSpindle shall provide catalogues with full-text search and combinable filters across applicable metadata,
+      direct relationships and available evaluation information.
     milestone: M3
     relationships:
       - type: addresses
