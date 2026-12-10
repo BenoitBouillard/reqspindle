@@ -11,7 +11,7 @@ permissions:
 
 concurrency:
   group: m3-checkpoint-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   installed-wheel:
@@ -37,7 +37,7 @@ jobs:
           python -c 'import platform,sys; print(platform.platform()); print(sys.version)' > evidence/platform.txt
           case "$RUNNER_OS" in
             Linux) findmnt -rn -o FSTYPE -T "$RUNNER_TEMP" >> evidence/platform.txt ;;
-            macOS) df -T "$RUNNER_TEMP" >> evidence/platform.txt ;;
+            macOS) df "$RUNNER_TEMP" >> evidence/platform.txt; diskutil info / >> evidence/platform.txt ;;
             Windows) fsutil fsinfo volumeinfo "${RUNNER_TEMP:0:2}" >> evidence/platform.txt ;;
           esac
       - name: Build and verify installed checkpoint wheel
@@ -49,6 +49,26 @@ jobs:
           python -c 'import hashlib,pathlib,sys; p,=pathlib.Path(sys.argv[1]).glob("*.whl"); print(hashlib.sha256(p.read_bytes()).hexdigest(),p.name)' "$RUNNER_TEMP/m3-wheel" > evidence/wheel.sha256
           python -m pip install "$RUNNER_TEMP"/m3-wheel/*.whl
           python -m pytest -q tests/m2 tests/m3 --junitxml=evidence/junit.xml
+      - name: Expose failed test identities
+        if: failure()
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from xml.etree import ElementTree
+          report = Path("evidence/junit.xml")
+          if report.is_file():
+              items = ElementTree.parse(report).getroot().iter("testcase")
+              for item in items:
+                  problem = next((child for child in item if child.tag in {"failure", "error"}), None)
+                  if problem is not None:
+                      message = problem.get("message", "").splitlines()
+                      label = item.get("classname", "") + "." + item.get("name", "")
+                      diagnostic = label + " " + (message[0] if message else problem.tag)
+                      print("::error::" + diagnostic.replace("%", "%25"))
+          else:
+              print("::error::Installed wheel setup failed before pytest created JUnit evidence")
+          PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -90,6 +110,7 @@ jobs:
           ' | tee evidence/chromium-identity.txt
           npm --prefix frontend run typecheck
           npm --prefix frontend run test
+          node frontend/browser/indexeddb-checkpoint.mjs | tee evidence/indexeddb.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
