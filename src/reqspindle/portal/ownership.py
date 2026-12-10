@@ -1,7 +1,10 @@
 """Exact project ownership checks for verified managed destinations."""
 
+import os
+
+from ..report import render_json
 from ..schema import portal_schema, validator
-from .destination import UnsafeDestination
+from .destination import UnsafeDestination, _exact_lookup, check_bound_name
 
 _SCHEMA = portal_schema("managed-transaction-1")
 ASSOCIATION = validator({"$ref": _SCHEMA["$id"] + "#/$defs/association"})
@@ -48,3 +51,21 @@ def check_replacement_owner(*, prior_manifest, prior_association, project_id,
     )
     if implied is None or implied != prior_association:
         raise UnsafeDestination("Legacy managed destination lacks exact physical continuity")
+
+
+def read_protected_association(parent, leaf, old, new):
+    if not _exact_lookup(parent, leaf):
+        return None, None
+    alternatives = tuple(render_json(record) for record in (old, new) if record is not None)
+    if not alternatives:
+        raise UnsafeDestination("Unknown association occupies the reserved name")
+    limit = max(map(len, alternatives))
+    with parent.file(leaf) as (stream, info):
+        if (info.st_uid != os.geteuid() or info.st_mode & 0o7077 or info.st_nlink != 1
+                or info.st_size > limit):
+            raise UnsafeDestination("Association record is not a protected known file")
+        raw = stream.read(limit + 1)
+        if raw not in alternatives or os.fstat(stream.fileno()).st_ctime_ns != info.st_ctime_ns:
+            raise UnsafeDestination("Association bytes differ from the journal")
+    check_bound_name(parent, leaf, info)
+    return raw, info

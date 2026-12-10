@@ -109,12 +109,16 @@ def publish_initial_intent(plan, root, record):
 
 
 def _flush_intent(plan, record):
+    return flush_private_record(plan.anchor, record)
+
+
+def flush_private_record(directory, record):
     temporary = ".reqspindle-intent-" + secrets.token_hex(16)
     raw = render_json(record)
     if len(raw) > MAX_TREE_BYTES:
         raise UnsafeDestination("Canonical journal exceeds the maximum managed tree size")
     descriptor = os.open(temporary, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW,
-                         0o600, dir_fd=plan.anchor.descriptor)
+                         0o600, dir_fd=directory.descriptor)
     with os.fdopen(descriptor, "wb") as stream:
         stream.write(raw)
         stream.flush()

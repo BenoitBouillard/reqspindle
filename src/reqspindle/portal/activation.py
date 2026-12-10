@@ -3,11 +3,14 @@
 from dataclasses import dataclass
 import os
 
-from ..filesystem import unsafe_stat
-from .destination import UnsafeDestination, _exact_lookup, journal_leaf, rename_exclusive
+from ..report import render_json
+from .canonical import json_value, read_json
+from .destination import UnsafeDestination, _exact_lookup, check_bound_name, journal_leaf, rename_exclusive
+from .identity import manifest_for_proof
 from .inventory import InventoryEntry
 from .journal import advance_journal, read_bound_journal
 from .native_identity import identity_for_handle
+from .ownership import check_replacement_owner, read_protected_association
 from .stage_verification import verify_staged_inventory
 
 
@@ -24,15 +27,6 @@ def _namespaced_record(plan, root, expected):
     return record
 
 
-def _check_named(parent, leaf, observed):
-    if not _exact_lookup(parent, leaf):
-        raise UnsafeDestination("Verified tree disappeared")
-    current = parent.stat(leaf)
-    if (unsafe_stat(current) or not os.path.samestat(current, observed)
-            or current.st_ctime_ns != observed.st_ctime_ns or current.st_mtime_ns != observed.st_mtime_ns):
-        raise UnsafeDestination("Verified tree changed before its namespace transition")
-
-
 def _verify_tree(parent, leaf, expected_identity, manifest_digest, witness):
     if not _exact_lookup(parent, leaf):
         raise UnsafeDestination("Expected managed tree is missing")
@@ -47,7 +41,7 @@ def _verify_tree(parent, leaf, expected_identity, manifest_digest, witness):
             directory, witness.proof, witness.entries
         ).manifest_digest != manifest_digest:
             raise UnsafeDestination("Managed tree bytes differ from the journal")
-    _check_named(parent, leaf, before)
+    check_bound_name(parent, leaf, before)
     return before
 
 
@@ -62,7 +56,7 @@ def _verify_prior(parent, leaf, record, witness):
 
 def _move(plan, parent, source, target, observed):
     plan.recheck()
-    _check_named(parent, source, observed)
+    check_bound_name(parent, source, observed)
     rename_exclusive(parent, source, target)
     os.fsync(parent.descriptor)
 
@@ -82,6 +76,20 @@ def install_verified_stage(plan, root, expected, stage, prior=None):
         raise UnsafeDestination("Reserved backup is already occupied")
     new = _verify_tree(parent, stage_leaf, record["stage_identity"], record["new_manifest_digest"], stage)
     previous = _verify_prior(parent, active_leaf, record, prior)
+    old_association = record["old_association"]
+    observed, _ = read_protected_association(parent, record["association_leaf"], old_association, None)
+    if observed != (render_json(old_association) if old_association is not None else None):
+        raise UnsafeDestination("Prior active association changed before installation")
+    provenance = json_value(read_json(stage.proof))["input"]["facts"]["provenance"]
+    sources = provenance["sources"] or ()
+    previous_record = record["previous"]
+    check_replacement_owner(
+        prior_manifest=manifest_for_proof(json_value(read_json(prior.proof)), prior.entries) if prior else None,
+        prior_association=old_association, project_id=provenance["project_id"], project=provenance["project"],
+        source=sources[0]["key"] if sources else None, root=record["root"], parent=record["parent"],
+        active=previous_record.get("identity"), leaf=active_leaf,
+        manifest_digest=previous_record.get("manifest_digest"),
+    )
     if previous is not None:
         _move(plan, parent, active_leaf, backup_leaf, previous)
         _verify_prior(parent, backup_leaf, record, prior)

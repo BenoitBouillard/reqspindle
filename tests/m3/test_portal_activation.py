@@ -96,3 +96,38 @@ def test_install_and_recover_use_verified_no_clobber_moves(tmp_path, monkeypatch
             assert restored["phase"] == "restoring"
             assert not list(target.iterdir())
             assert (tmp_path / record["stage_leaf"] / "portal.json").is_file()
+
+
+def test_installed_tree_survives_cleanup_failure_and_journal_is_cleared_on_retry(tmp_path, monkeypatch):
+    from reqspindle.portal import completion
+
+    source = tmp_path / "source"
+    source.mkdir()
+    target = tmp_path / "portal"
+    target.mkdir()
+    with open_directory(source) as root:
+        with lock_journal_anchor(target) as (plan, _):
+            name, record, witness = prepared(plan, root)
+            installed = activation.install_verified_stage(plan, root, record, witness)
+            active_bytes = (target / "portal.json").read_bytes()
+            backup = tmp_path / record["backup_leaf"]
+
+            def interrupted(*args, **kwargs):
+                raise OSError("injected cleanup failure")
+
+            with monkeypatch.context() as patch:
+                patch.setattr(completion, "remove_verified_subset", interrupted)
+                with pytest.raises(OSError, match="cleanup failure"):
+                    completion.finish_verified_install(plan, root, installed, witness)
+            if record["previous"]["identity"]["birth_ns"] is None:
+                pytest.skip("This filesystem cannot establish exact prior directory continuity")
+            assert backup.is_dir()
+            assert (target / "portal.json").read_bytes() == active_bytes
+        with lock_journal_anchor(target) as (plan, found):
+            assert name == found
+            cleaning = read_bound_journal(plan, root, name)
+            assert cleaning["phase"] == "cleanup"
+            completion.finish_verified_install(plan, root, cleaning, witness)
+        assert not backup.exists()
+        assert not (tmp_path / name).exists()
+        assert (target / "portal.json").read_bytes() == active_bytes

@@ -31,6 +31,16 @@ def _exact_lookup(directory, name):
     return bool(names)
 
 
+
+def check_bound_name(parent, leaf, observed):
+    """Recheck a previously observed entry immediately before mutating its name."""
+    if not _exact_lookup(parent, leaf):
+        raise UnsafeDestination("Verified entry disappeared")
+    current = parent.stat(leaf)
+    if (unsafe_stat(current) or not os.path.samestat(current, observed)
+            or current.st_ctime_ns != observed.st_ctime_ns or current.st_mtime_ns != observed.st_mtime_ns):
+        raise UnsafeDestination("Verified entry changed before its namespace transition")
+
 def _stat(directory):
     return os.fstat(directory.descriptor)
 
