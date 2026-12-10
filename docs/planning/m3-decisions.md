@@ -493,3 +493,23 @@ Review: SR-021. Refines D39, D49–D50.
 ## Integration status
 
 Human functional decisions D01–D51 complete. This register is a consolidated paraphrase of explicit human choices, not a verbatim transcript. D40–D51 refine the earlier decisions; precise requirements, contracts and independent acceptance oracles still require correction and review. No formal specification approval, implementation authorization, or finding closure is implied. See [review resolution tracker](../reviews/m3-specification-resolution.md).
+
+## M3-D52 — Independently validated diagnostic generation
+
+**Human choice:** C — Independently validated diagnostic generation (2026-12-10).
+
+Permit diagnostic-only generation after normal engineering configuration rejection only when the common envelope is structurally trustworthy and applicable portal settings independently established and valid. Preserve authoritative M2 rejection and available diagnostics; never use rejected engineering settings to authorize discovery, resources or dependent evaluation. No reconstructed graph, settings, waivers, results or provenance. Independently established portal project identity may remain available without implying engineering validity. Unsupported version, malformed/ambiguous/unsafe common envelope, invalid portal settings or operational loading/evaluation/restitution failure prevent generation. Distinguish normal engineering rejection, build configuration rejection and operational failure. Managed destination, security, disclosure and activation obligations apply. D43 eligibility unchanged; unknown cleanliness cannot satisfy require_clean. Successful diagnostic-only output is not validation success or publication authorization. Independently verify positive, negative and boundary cases.
+
+Trace: SR-005; refines D16–D18, D42–D43.
+
+## M3-D53 — Immutable contributions with attributed disclosure projections
+
+**Human choice:** C — Immutable originals with attributed disclosure projections (2026-12-10).
+
+Preserve D49 immutable exchanged revisions. Downstream engineering handoff may select exact complete revisions or distinct typed limited disclosure projections. Preserve project, annotation and revision identity, original attribution, type, target, original contribution text and necessary correlation information. Define mandatory/optional fields; permit explicit exclusion of optional snapshots/provenance and independent review information, distinguishing omitted from originally unavailable. Projection is not original: independent versioned identity and content fingerprint, equivalent re-export may reuse identity; differing projections never conflict with original revision or allocate contributor revisions on their behalf. Reviewer summaries/reformulations/rationale/recommendations/actions separately attributed. Responses correlate exact original revision and may reference projection; partial-context basis explicit, no inference of complete access. No reconstruction of undisclosed data; applicable imports never promote projection to original. Handoff import not mandatory. Digests not authenticity or verification of undisclosed bytes. JSON and Markdown distinguish originals, projections, omissions and reviewer information; preserve D40/D49–D51 and external engineering authority boundary. Independently test disclosure, identity, immutability, response correlation and confidentiality.
+
+Trace: SR-021; refines D39, D49–D51.
+
+## Second review decision status
+
+D01–D53 human choices complete. The preceding summaries are consolidated normative decisions, not verbatim transcripts. Second independent review of 591f376 identified 14 resolved original findings, 11 partial (10 blocking), and two new Major blockers. No specification approval or implementation authorization.
