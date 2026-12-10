@@ -1,0 +1,14 @@
+[{'commit': '51f4ea1c5afc25bf4b76c7aa85d80220eb5b5ee3', 'key': 'reqspindle', 'workspace': 'clean'}] {'artifacts': 141, 'errors': 0, 'files': 16, 'infos': 0, 'waived': 0, 'warnings': 57} 349 {'detected': 57, 'exported': 57, 'omitted': 0} {'APPROVED_REQUIREMENT_UNAPPROVED_USE_CASE': 57}
+[{'commit': '8d2af07a3a29fe8d02dbd91cdfebcbdb84d79334', 'key': 'reqspindle', 'workspace': 'clean'}] {'artifacts': 339, 'errors': 0, 'files': 23, 'infos': 0, 'waived': 0, 'warnings': 57} 797 {'detected': 57, 'exported': 57, 'omitted': 0} {'APPROVED_REQUIREMENT_UNAPPROVED_USE_CASE': 57}
+[{'commit': '591f3761ec517b5bc0aff52cb609ad559a0a5e75', 'key': 'reqspindle', 'workspace': 'clean'}] {'artifacts': 247, 'errors': 0, 'files': 23, 'infos': 0, 'waived': 0, 'warnings': 57} 571 {'detected': 57, 'exported': 57, 'omitted': 0} {'APPROVED_REQUIREMENT_UNAPPROVED_USE_CASE': 57}
+Artifacts changed: ['RSP-CMP-004', 'RSP-CMP-005', 'RSP-CMP-006', 'RSP-REQ-016', 'RSP-REQ-017', 'RSP-REQ-018', 'RSP-REQ-019', 'RSP-REQ-020', 'RSP-REQ-021', 'RSP-REQ-022', 'RSP-REQ-023']
+New artifacts: Counter({'test_case': 88, 'requirement': 85, 'use_case': 9, 'component': 4, 'interface': 4, 'risk': 4, 'decision': 3, 'actor': 1})
+Verified M3 requirements/tests/typed verifies/linked origins/linked allocations: 93 88 101 98 170
+Test methods: Counter({'automated': 81, 'manual': 7})
+Unique criteria: 94 methods/references: 202 IDs per family: {'NI': 7, 'CFG': 9, 'BLD': 8, 'ST': 8, 'SEC': 7, 'UI': 9, 'FS': 4, 'DET': 3, 'CI': 3, 'QA': 7, 'WS': 10, 'CT': 6, 'FB': 5, 'BASE': 8}
+Protected paths and bidirectional case links verified
+All 53 decisions in order; old register verbatim prefix. All 46 refinement rows verified against exact parent, use case, owner, case and criterion. Derives_from DAG verified.
+Total criterion identity count: 140
+New-case methods: Counter({'automated': 45, 'manual': 1})
+M2 → revised files: 32
+Second → revised files: 18 commits: 22

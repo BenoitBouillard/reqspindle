@@ -1,0 +1,9 @@
+[{'commit': '51f4ea1c5afc25bf4b76c7aa85d80220eb5b5ee3', 'key': 'reqspindle', 'workspace': 'clean'}] {'artifacts': 141, 'errors': 0, 'files': 16, 'infos': 0, 'waived': 0, 'warnings': 57} 349 {'detected': 57, 'exported': 57, 'omitted': 0} {'APPROVED_REQUIREMENT_UNAPPROVED_USE_CASE': 57}
+[{'commit': '591f3761ec517b5bc0aff52cb609ad559a0a5e75', 'key': 'reqspindle', 'workspace': 'clean'}] {'artifacts': 247, 'errors': 0, 'files': 23, 'infos': 0, 'waived': 0, 'warnings': 57} 571 {'detected': 57, 'exported': 57, 'omitted': 0} {'APPROVED_REQUIREMENT_UNAPPROVED_USE_CASE': 57}
+Artifacts changed: ['RSP-CMP-004', 'RSP-CMP-005', 'RSP-CMP-006', 'RSP-REQ-016', 'RSP-REQ-017', 'RSP-REQ-018', 'RSP-REQ-019', 'RSP-REQ-020', 'RSP-REQ-021', 'RSP-REQ-022', 'RSP-REQ-023']
+New artifacts: Counter({'test_case': 42, 'requirement': 39, 'use_case': 9, 'risk': 4, 'interface': 4, 'component': 4, 'decision': 3, 'actor': 1})
+Verified M3 requirements/tests/typed verifies/linked origins/linked allocations: 47 42 55 52 82
+Test methods: Counter({'automated': 36, 'manual': 6})
+Unique criteria: 94 methods/references: 202 IDs per family: {'NI': 7, 'CFG': 9, 'BLD': 8, 'ST': 8, 'SEC': 7, 'UI': 9, 'FS': 4, 'DET': 3, 'CI': 3, 'QA': 7, 'WS': 10, 'CT': 6, 'FB': 5, 'BASE': 8}
+Protected paths and bidirectional case links verified
+51 decision IDs, register identical to approved decision baseline
