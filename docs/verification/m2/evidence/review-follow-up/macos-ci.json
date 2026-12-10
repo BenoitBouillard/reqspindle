@@ -1,0 +1,260 @@
+{
+  "runs": [
+    {
+      "run": 48340558587,
+      "artifacts": [
+        {
+          "id": 16360936858,
+          "name": "m1-macos-latest-python-3.11",
+          "digest": "sha256:2c19105257545942db08a4c42e1684ca0dcb5894b5606ac24e9aeeea91510634",
+          "workflow_run": {
+            "id": 48340558587,
+            "repository_id": 1489632126,
+            "head_repository_id": 1489632126,
+            "head_branch": "integration/m2",
+            "head_sha": "9ca1044127267f5a22b1f3f6b53bb98fd48f2374"
+          }
+        },
+        {
+          "id": 16359832828,
+          "name": "m1-macos-latest-python-3.14",
+          "digest": "sha256:5e6af7308381856e3a168d27093bf3fae8afe1328d13d2c5de17b118a1081660",
+          "workflow_run": {
+            "id": 48340558587,
+            "repository_id": 1489632126,
+            "head_repository_id": 1489632126,
+            "head_branch": "integration/m2",
+            "head_sha": "9ca1044127267f5a22b1f3f6b53bb98fd48f2374"
+          }
+        }
+      ],
+      "jobs": [
+        {
+          "id": 148856231821,
+          "name": "verify (windows-latest, 3.14)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 148856232188,
+          "name": "verify (macos-latest, 3.14)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 148856232225,
+          "name": "verify (ubuntu-latest, 3.13)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 148856232236,
+          "name": "verify (windows-latest, 3.11)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 148856232274,
+          "name": "verify (ubuntu-latest, 3.14)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 148856232282,
+          "name": "verify (ubuntu-latest, 3.11)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 148856232333,
+          "name": "verify (macos-latest, 3.11)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 148856232402,
+          "name": "verify (ubuntu-latest, 3.12)",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run": 48395300168,
+      "artifacts": [
+        {
+          "id": 16360073301,
+          "name": "m2-byte-comparison",
+          "digest": "sha256:4eb7189bb85cf961c9a0cdd09c13efa5c9e9d75619d16c2aa2b007605648394c",
+          "workflow_run": {
+            "id": 48395300168,
+            "repository_id": 1489632126,
+            "head_repository_id": 1489632126,
+            "head_branch": "implementation/m2",
+            "head_sha": "7798578993cdaca6fa4e5934c99b8f359029433b"
+          }
+        },
+        {
+          "id": 16359579799,
+          "name": "m2-macos-latest-python-3.11",
+          "digest": "sha256:4abdcae6aad308ac05bf95c015899555d7c4d05d7d3379eec1be55aad949da7c",
+          "workflow_run": {
+            "id": 48395300168,
+            "repository_id": 1489632126,
+            "head_repository_id": 1489632126,
+            "head_branch": "implementation/m2",
+            "head_sha": "7798578993cdaca6fa4e5934c99b8f359029433b"
+          }
+        },
+        {
+          "id": 16359123776,
+          "name": "m2-macos-latest-python-3.14",
+          "digest": "sha256:ad4c9ccd15a792b5f0be1d981223e97c0c735247fd9cec8dd3ba827685718f90",
+          "workflow_run": {
+            "id": 48395300168,
+            "repository_id": 1489632126,
+            "head_repository_id": 1489632126,
+            "head_branch": "implementation/m2",
+            "head_sha": "7798578993cdaca6fa4e5934c99b8f359029433b"
+          }
+        }
+      ],
+      "jobs": [
+        {
+          "id": 148851655687,
+          "name": "resource",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 148851656795,
+          "name": "verify (ubuntu-latest, 3.11)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 148851657547,
+          "name": "verify (macos-latest, 3.11)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 148851658939,
+          "name": "verify (macos-latest, 3.14)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 148851658984,
+          "name": "verify (windows-latest, 3.14)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 148851659040,
+          "name": "verify (ubuntu-latest, 3.13)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 148851659138,
+          "name": "verify (windows-latest, 3.11)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 148851659191,
+          "name": "verify (ubuntu-latest, 3.14)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 148851659312,
+          "name": "verify (ubuntu-latest, 3.12)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 148852049366,
+          "name": "compare",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "macos_log_excerpts": [
+    {
+      "id": 148856232188,
+      "lines": [
+        "2026-12-10T02:49:31.0095400Z Image: macos-26-arm64",
+        "2026-12-10T02:49:31.9458960Z [command]/opt/homebrew/bin/git version",
+        "2026-12-10T02:49:31.9652150Z git version 2.56.1",
+        "2026-12-10T02:49:33.0813130Z ##[group]Checking out the ref",
+        "2026-12-10T02:49:33.1107430Z [command]/opt/homebrew/bin/git log -1 --format=%H",
+        "2026-12-10T02:49:50.2423770Z 79 passed, 1 skipped in 10.71s",
+        "2026-12-10T02:49:51.8057720Z Artifact m1-macos-latest-python-3.14.zip successfully finalized. Artifact ID 16359832828",
+        "2026-12-10T02:49:51.8058460Z Artifact m1-macos-latest-python-3.14 has been successfully uploaded! Final size is 25470 bytes. Artifact ID is 16359832828",
+        "2026-12-10T02:49:52.0182110Z [command]/opt/homebrew/bin/git version",
+        "2026-12-10T02:49:52.0245950Z git version 2.56.1"
+      ]
+    },
+    {
+      "id": 148856232333,
+      "lines": [
+        "2026-12-10T02:49:30.6735990Z Image: macos-26-arm64",
+        "2026-12-10T02:49:31.5757140Z [command]/opt/homebrew/bin/git version",
+        "2026-12-10T02:49:31.5974210Z git version 2.56.1",
+        "2026-12-10T02:49:32.7321110Z ##[group]Checking out the ref",
+        "2026-12-10T02:49:32.8085360Z [command]/opt/homebrew/bin/git log -1 --format=%H",
+        "2026-12-10T02:49:50.7221220Z 79 passed, 1 skipped in 10.57s",
+        "2026-12-10T02:49:52.3677120Z Artifact m1-macos-latest-python-3.11.zip successfully finalized. Artifact ID 16360936858",
+        "2026-12-10T02:49:52.3677860Z Artifact m1-macos-latest-python-3.11 has been successfully uploaded! Final size is 25489 bytes. Artifact ID is 16360936858",
+        "2026-12-10T02:49:52.5696360Z [command]/opt/homebrew/bin/git version",
+        "2026-12-10T02:49:52.5751630Z git version 2.56.1"
+      ]
+    },
+    {
+      "id": 148851657547,
+      "lines": [
+        "2026-12-10T02:39:24.5825130Z Image: macos-26-arm64",
+        "2026-12-10T02:39:25.5750720Z ##[debug]Getting git version",
+        "2026-12-10T02:39:25.5751210Z [command]/opt/homebrew/bin/git version",
+        "2026-12-10T02:39:25.6518040Z git version 2.56.1",
+        "2026-12-10T02:39:25.6529960Z ##[debug]git version 2.56.1",
+        "2026-12-10T02:39:27.1562020Z ::group::Checking out the ref",
+        "2026-12-10T02:39:27.1562930Z ##[group]Checking out the ref",
+        "2026-12-10T02:39:27.2257480Z [command]/opt/homebrew/bin/git log -1 --format=%H",
+        "2026-12-10T02:39:36.3208530Z platform darwin -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0",
+        "2026-12-10T02:40:05.9521800Z ======================= 990 passed, 1 skipped in 29.87s ========================",
+        "2026-12-10T02:40:10.1905840Z Artifact m2-macos-latest-python-3.11.zip successfully finalized. Artifact ID 16359579799",
+        "2026-12-10T02:40:10.1906390Z Artifact m2-macos-latest-python-3.11 has been successfully uploaded! Final size is 113044 bytes. Artifact ID is 16359579799",
+        "2026-12-10T02:40:10.3720550Z ##[debug]Getting git version",
+        "2026-12-10T02:40:10.3728470Z [command]/opt/homebrew/bin/git version",
+        "2026-12-10T02:40:10.3783690Z git version 2.56.1",
+        "2026-12-10T02:40:10.3793290Z ##[debug]git version 2.56.1"
+      ]
+    },
+    {
+      "id": 148851658939,
+      "lines": [
+        "2026-12-10T02:38:22.3857480Z Image: macos-26-arm64",
+        "2026-12-10T02:38:23.2956090Z ##[debug]Getting git version",
+        "2026-12-10T02:38:23.2956540Z [command]/opt/homebrew/bin/git version",
+        "2026-12-10T02:38:23.3127680Z git version 2.56.1",
+        "2026-12-10T02:38:23.3138820Z ##[debug]git version 2.56.1",
+        "2026-12-10T02:38:24.5007300Z ::group::Checking out the ref",
+        "2026-12-10T02:38:24.5008340Z ##[group]Checking out the ref",
+        "2026-12-10T02:38:24.5878470Z [command]/opt/homebrew/bin/git log -1 --format=%H",
+        "2026-12-10T02:38:31.3834010Z platform darwin -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0",
+        "2026-12-10T02:38:54.7626530Z ======================= 990 passed, 1 skipped in 23.50s ========================",
+        "2026-12-10T02:38:58.8983500Z Artifact m2-macos-latest-python-3.14.zip successfully finalized. Artifact ID 16359123776",
+        "2026-12-10T02:38:58.8984190Z Artifact m2-macos-latest-python-3.14 has been successfully uploaded! Final size is 112942 bytes. Artifact ID is 16359123776",
+        "2026-12-10T02:38:59.1040500Z ##[debug]Getting git version",
+        "2026-12-10T02:38:59.1048300Z [command]/opt/homebrew/bin/git version",
+        "2026-12-10T02:38:59.1105280Z git version 2.56.1",
+        "2026-12-10T02:38:59.1114400Z ##[debug]git version 2.56.1"
+      ]
+    }
+  ]
+}
