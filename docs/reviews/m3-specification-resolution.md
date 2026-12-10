@@ -53,3 +53,15 @@ Proposed corrections for SR-001, SR-004 and SR-023; findings remain OPEN pending
 | SR-023 | architecture/architecture.md and components.yaml future allocations; requirements/requirements.yaml REQ-020; risks/risks.yaml RSK-006–009; verification/m3-traceability.md negative boundary criteria | Complete cross-check of use cases and roadmap at lot 9; independent review |
 
 The architecture changes are specification-only. No M3 runtime implementation, executed acceptance cases or formal finding closure is claimed.
+
+## Correction lot 2 — configuration, build and status
+
+Proposed corrections for SR-003, SR-005 and SR-006; findings remain OPEN pending independent verification.
+
+| Finding | Changed normative draft sections | Remaining closure evidence |
+| --- | --- | --- |
+| SR-003 | architecture/m3-configuration.md CFG-01–04, CFG-A01–09; architecture/m3-portal.md | Review exact 0.3 common/portal boundary, legacy behavior, invalid overridden options and migration; derive schema fixtures before authorization; reconcile resource/presentation options in lots 3/6 |
+| SR-005 | architecture/m3-build.md BLD-01–05, BLD-A01–08; architecture/m3-portal.md | Review every outcome/exit/transport/destination combination; finalize manifest and recovery in lot 5, structured schema and test fixture oracles before authorization |
+| SR-006 | architecture/m3-status.md ST-01–03, ST-A01–08; normalized-input.md from lot 1 | Verify completeness arithmetic and nonhideable indicators; reconcile projection exclusions with lot 3, static contract with lot 4, and atomic trace with lot 9 |
+
+Proposed technical decisions not separately approved: exact option names, UUID v4 syntax, build version 0.1 envelope, enumerated stage/reason names, default build/portal location subject to safe output authorization. No config migration, runtime code or released schemas changed. No validation or acceptance execution claimed.
