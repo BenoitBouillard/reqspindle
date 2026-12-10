@@ -1,0 +1,137 @@
+2ac40db37e6d0c2fa39b161428a4bebba7ab9973	refs/heads/spec/m3
+cdd4cfd6fa3a4299cc56f198792097842f55c338	refs/tags/v0.1.0
+2951b8b4fb3fc594e91dedef84fec1ca6606ba3f	refs/tags/v0.1.0^{}
+e29ac480eff7893b9b030b57395f0d87419b67ec	refs/tags/v0.2.0
+51f4ea1c5afc25bf4b76c7aa85d80220eb5b5ee3	refs/tags/v0.2.0^{}
+2951b8b4fb3fc594e91dedef84fec1ca6606ba3f 03ec5ba935052a9805b079d1464912df69ea8d4e dc482319ba15b8b33ac70d81ab5e30877a8c5c3b 414253e72a55f7d7ba7905ea617222c8b9fe7fa6 Merge pull request #2 from BenoitBouillard/work
+51f4ea1c5afc25bf4b76c7aa85d80220eb5b5ee3 20130531896c00fc6a56fb0d85d5b87fa0fa315e d485e520a518e823708023ca224fc887b304ddbf Record ReqSpindle v0.2.0 in the roadmap [skip ci]
+f923f8579c185fb8707a454774b288882520c8c9 ea4259a2556dad71f1e9546dbba83b2cf0c5bc66 58fbf01004027c4e67a869c969200481729d951f Resolve final M3 specification review gaps in D52 and acceptance oracles
+6690094cf2fef4420d362c045dc8123aa7267106 d441c853843c4d61d82d56c302f44c6097adf952 606f369ac8792c2a94de9543c3805995f8b9bacb Record M3 fifth independent specification review and validation evidence
+175e122941c319aa4d2f89b176bdf0f1fb8bf1ea aca96adc5065085e1323ed5c52e251696833013c 521479988f10245a13a397a59eac1de31ef17e52 Record explicit human approval of M3 specification baseline
+1e3fbd4fefce746599a01daf8f05da36a8228124 6046347029e8cbfedd2fba1387680340c7e2810d 175e122941c319aa4d2f89b176bdf0f1fb8bf1ea Establish approved M3 engineering baseline after explicit owner approval
+d2422ca417c873c8d0827390fa6ae9995a68a66e aa7df64cdcd3a3d6dc9b9b42e3e0c0e5f3873120 1e3fbd4fefce746599a01daf8f05da36a8228124 Define M3 implementation plan and technical verification contracts
+2ac40db37e6d0c2fa39b161428a4bebba7ab9973 db1092bbdbeb2ef463f0807645de75e8a8bc1893 d2422ca417c873c8d0827390fa6ae9995a68a66e Complete M3 implementation planning contracts and acceptance oracles
+v0.1.0^{commit} is ancestor of v0.2.0^{commit}
+v0.2.0^{commit} is ancestor of f923f85
+f923f85:175e122 ancestry exit 0
+6690094:175e122 ancestry exit 0
+175e122:1e3fbd4 ancestry exit 0
+1e3fbd4:d2422ca ancestry exit 0
+d2422ca:2ac40db ancestry exit 0
+Archive report and round-5 evidence are byte-identical to their source archive commit.
+A	docs/planning/m3-implementation-plan.md
+A	docs/planning/m3-implementation/architecture.md
+A	docs/planning/m3-implementation/baseline.md
+A	docs/planning/m3-implementation/budgets.md
+A	docs/planning/m3-implementation/consultation.md
+A	docs/planning/m3-implementation/contracts.md
+A	docs/planning/m3-implementation/criterion-plan.json
+A	docs/planning/m3-implementation/environments.md
+A	docs/planning/m3-implementation/evidence/README.md
+A	docs/planning/m3-implementation/evidence/acceptance_inputs.py
+A	docs/planning/m3-implementation/evidence/approved-policies-first.json
+A	docs/planning/m3-implementation/evidence/approved-validate-first.json
+A	docs/planning/m3-implementation/evidence/backup_limits.py
+A	docs/planning/m3-implementation/evidence/canonical_lexemes.mjs
+A	docs/planning/m3-implementation/evidence/canonical_lexemes.py
+A	docs/planning/m3-implementation/evidence/commands.txt
+A	docs/planning/m3-implementation/evidence/companion_cases.py
+A	docs/planning/m3-implementation/evidence/completion-probes.txt
+A	docs/planning/m3-implementation/evidence/diagnostic_inputs.py
+A	docs/planning/m3-implementation/evidence/disclosure_probe.py
+A	docs/planning/m3-implementation/evidence/engineering_workload.py
+A	docs/planning/m3-implementation/evidence/environment.txt
+A	docs/planning/m3-implementation/evidence/m2-pytest-retry.txt
+A	docs/planning/m3-implementation/evidence/m2-workload-probe.json
+A	docs/planning/m3-implementation/evidence/m2.junit.xml
+A	docs/planning/m3-implementation/evidence/m2_workload_probe.py
+A	docs/planning/m3-implementation/evidence/native_linux.py
+A	docs/planning/m3-implementation/evidence/observation_registry.py
+A	docs/planning/m3-implementation/evidence/packages.txt
+A	docs/planning/m3-implementation/evidence/playwright-browsers.json
+A	docs/planning/m3-implementation/evidence/released_fixture_probe.py
+A	docs/planning/m3-implementation/evidence/remote-refs.txt
+A	docs/planning/m3-implementation/evidence/rules-first.json
+A	docs/planning/m3-implementation/evidence/schema-probe.txt
+A	docs/planning/m3-implementation/evidence/semantic_contracts.py
+A	docs/planning/m3-implementation/evidence/sha256.txt
+A	docs/planning/m3-implementation/evidence/trace-probe.txt
+A	docs/planning/m3-implementation/evidence/trace_audit.py
+A	docs/planning/m3-implementation/evidence/tree-and-lifecycle.json
+A	docs/planning/m3-implementation/evidence/tree-audit.py
+A	docs/planning/m3-implementation/evidence/validate_contracts.py
+A	docs/planning/m3-implementation/evidence/vector-node-probe.txt
+A	docs/planning/m3-implementation/evidence/vector-probe.txt
+A	docs/planning/m3-implementation/evidence/vector_probe.mjs
+A	docs/planning/m3-implementation/evidence/vector_probe.py
+A	docs/planning/m3-implementation/evidence/version-lookups.txt
+A	docs/planning/m3-implementation/evidence/wheel-sha256.txt
+A	docs/planning/m3-implementation/filesystem.md
+A	docs/planning/m3-implementation/fixtures/boundary-cases.tsv
+A	docs/planning/m3-implementation/fixtures/build-cases.tsv
+A	docs/planning/m3-implementation/fixtures/build-result-0.1.invalid.json
+A	docs/planning/m3-implementation/fixtures/build-result-0.1.valid.json
+A	docs/planning/m3-implementation/fixtures/canonical-lexemes.json
+A	docs/planning/m3-implementation/fixtures/canonical-vectors.json
+A	docs/planning/m3-implementation/fixtures/context-profiles-1.invalid.json
+A	docs/planning/m3-implementation/fixtures/context-profiles-1.valid.json
+A	docs/planning/m3-implementation/fixtures/disclosure-cases.json
+A	docs/planning/m3-implementation/fixtures/disclosure-projection-0.1.invalid.json
+A	docs/planning/m3-implementation/fixtures/disclosure-projection-0.1.valid.json
+A	docs/planning/m3-implementation/fixtures/engineering-handoff-0.1.invalid.json
+A	docs/planning/m3-implementation/fixtures/engineering-handoff-0.1.valid.json
+A	docs/planning/m3-implementation/fixtures/facet-vectors.json
+A	docs/planning/m3-implementation/fixtures/feedback-0.1.invalid.json
+A	docs/planning/m3-implementation/fixtures/feedback-0.1.valid.json
+A	docs/planning/m3-implementation/fixtures/feedback-response-0.1.invalid.json
+A	docs/planning/m3-implementation/fixtures/feedback-response-0.1.valid.json
+A	docs/planning/m3-implementation/fixtures/fixture-catalogue.json
+A	docs/planning/m3-implementation/fixtures/identities-1.invalid.json
+A	docs/planning/m3-implementation/fixtures/identities-1.valid.json
+A	docs/planning/m3-implementation/fixtures/managed-transaction-1.invalid.json
+A	docs/planning/m3-implementation/fixtures/managed-transaction-1.valid.json
+A	docs/planning/m3-implementation/fixtures/manual-observations.tsv
+A	docs/planning/m3-implementation/fixtures/normalized-input-1.invalid.json
+A	docs/planning/m3-implementation/fixtures/normalized-input-1.valid.json
+A	docs/planning/m3-implementation/fixtures/observation-oracles.tsv
+A	docs/planning/m3-implementation/fixtures/portal-data-0.1.invalid.json
+A	docs/planning/m3-implementation/fixtures/portal-data-0.1.valid.json
+A	docs/planning/m3-implementation/fixtures/portal-manifest-0.1.invalid.json
+A	docs/planning/m3-implementation/fixtures/portal-manifest-0.1.valid.json
+A	docs/planning/m3-implementation/fixtures/portal-semantic-proof.json
+A	docs/planning/m3-implementation/fixtures/project-config-0.3.invalid.json
+A	docs/planning/m3-implementation/fixtures/project-config-0.3.valid.json
+A	docs/planning/m3-implementation/fixtures/recovery-cases.tsv
+A	docs/planning/m3-implementation/fixtures/supplemental-resources-0.1.invalid.json
+A	docs/planning/m3-implementation/fixtures/supplemental-resources-0.1.valid.json
+A	docs/planning/m3-implementation/fixtures/url-state-1.invalid.json
+A	docs/planning/m3-implementation/fixtures/url-state-1.valid.json
+A	docs/planning/m3-implementation/fixtures/workload-M.json
+A	docs/planning/m3-implementation/fixtures/workspace-0.1.invalid.json
+A	docs/planning/m3-implementation/fixtures/workspace-0.1.valid.json
+A	docs/planning/m3-implementation/fixtures/workspace-backup-0.1.invalid.json
+A	docs/planning/m3-implementation/fixtures/workspace-backup-0.1.valid.json
+A	docs/planning/m3-implementation/observation-registry.json
+A	docs/planning/m3-implementation/risks.md
+A	docs/planning/m3-implementation/schemas/build-result-0.1.schema.json
+A	docs/planning/m3-implementation/schemas/context-profiles-1.schema.json
+A	docs/planning/m3-implementation/schemas/disclosure-projection-0.1.schema.json
+A	docs/planning/m3-implementation/schemas/engineering-handoff-0.1.schema.json
+A	docs/planning/m3-implementation/schemas/feedback-0.1.schema.json
+A	docs/planning/m3-implementation/schemas/feedback-response-0.1.schema.json
+A	docs/planning/m3-implementation/schemas/identities-1.schema.json
+A	docs/planning/m3-implementation/schemas/managed-transaction-1.schema.json
+A	docs/planning/m3-implementation/schemas/normalized-input-1.schema.json
+A	docs/planning/m3-implementation/schemas/portal-data-0.1.schema.json
+A	docs/planning/m3-implementation/schemas/portal-manifest-0.1.schema.json
+A	docs/planning/m3-implementation/schemas/project-config-0.3.schema.json
+A	docs/planning/m3-implementation/schemas/shared.schema.json
+A	docs/planning/m3-implementation/schemas/supplemental-resources-0.1.schema.json
+A	docs/planning/m3-implementation/schemas/url-state-1.schema.json
+A	docs/planning/m3-implementation/schemas/workspace-0.1.schema.json
+A	docs/planning/m3-implementation/schemas/workspace-backup-0.1.schema.json
+A	docs/planning/m3-implementation/toolchain.md
+A	docs/planning/m3-implementation/verification.md
+A	docs/planning/m3-implementation/work-packages.json
+A	docs/planning/m3-implementation/work-packages.md
+A	docs/planning/m3-implementation/workspace.md

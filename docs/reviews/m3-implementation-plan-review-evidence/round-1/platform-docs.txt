@@ -1,0 +1,56 @@
+Renaming a file requires DELETE access to the file so that the directory entry can be removed from the current parent directory, as well as the appropriate access to create the new entry in the new parent directory file.
+
+The file name string in the **FileName** member must be specified in one of the following forms.
+
+* A simple file name. (The **RootDirectory** member is NULL.) In this case, the file is simply renamed within the same directory. That is, the rename operation changes the name of the file but not its location.
+
+* A fully qualified file name. (The **RootDirectory** member is NULL.) In this case, the rename operation changes the name and location of the file.
+
+* A relative file name. In this case, the **RootDirectory** member contains a handle to the target directory for the rename operation. The file name itself must be a simple file name.
+
+General rules for rename operations:
+
+* A file or directory can only be renamed within a volume. In other words, a rename operation cannot cause a file or directory to be moved to a different volume.
+
+* A volume's root directory cannot be renamed.
+
+* If **ReplaceIfExists** is set to FALSE, and the target exists, the rename operation will fail.
+
+* Even if **ReplaceIfExists** is set to TRUE, the rename operation will still fail if a file with the same name already exists and is a directory, a read-only file, or a currently executing file.
+
+* A volume's files and directories cannot be renamed if the volume is a read-only volume, such as a CDFS volume or a read-only NTFS volume.
+
+Special rules for renaming open files:
+
+* A file cannot be renamed if it has any open handles, unless it is only open because of a batch opportunistic lock (oplock) and the batch oplock can be broken immediately.
+
+* A file cannot be renamed if a file with the same name exists and has open handles (except in the batch-oplock case described earlier).
+
+* A directory cannot be renamed if it or any of its subdirectories contains a file that has open handles (except in the batch-oplock case described earlier).
+
+Special rules for renaming NTFS data streams:
+.Bl -tag -width VOL_CAP_INT_RENAME_EXCL
+.It Dv RENAME_SWAP
+On file systems that support it (see
+.Xr getattrlist 2
+.Dv VOL_CAP_INT_RENAME_SWAP Ns ),
+it will cause the source and target to be atomically swapped.  Source and target need not be of
+the same type, i.e. it is possible to swap a file with a directory.
+EINVAL is returned in case of bitwise-inclusive OR with
+.Dv RENAME_EXCL .
+.It Dv RENAME_EXCL
+On file systems that support it (see
+.Xr getattrlist 2
+.Dv VOL_CAP_INT_RENAME_EXCL Ns ),
+it will cause
+.Dv EEXIST
+to be returned if the destination already exists. EINVAL is returned in case of bitwise-inclusive OR with
+.Dv RENAME_SWAP .
+.It Dv RENAME_NOFOLLOW_ANY
+If any symbolic links are encountered during pathname resolution, an error is returned.
+.It Dv RENAME_RESOLVE_BENEATH
+[('3.14.0', 18), ('3.13.5', 18), ('3.12.10', 10), ('3.11.9', 10)]
+782fffaad9dff1ef00d55427dd993c27ad8decda	refs/tags/release-2025.3.2
+d9e5e051597ce824861b72a8a68cc1e56c13d0fb	refs/tags/release-2025.3.2^{}
+dd08003508e871f30ef2636dff74b7b581d6ea7b	refs/tags/release-2025.3.2rc1
+d9e5e051597ce824861b72a8a68cc1e56c13d0fb	refs/tags/release-2025.3.2rc1^{}

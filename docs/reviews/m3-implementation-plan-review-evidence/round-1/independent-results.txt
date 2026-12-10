@@ -1,0 +1,37 @@
+extra lifecycle warning RSP-REQ-016 RSP-UC-003
+extra lifecycle warning RSP-REQ-016 RSP-UC-007
+extra lifecycle warning RSP-REQ-017 RSP-UC-003
+extra lifecycle warning RSP-REQ-018 RSP-UC-003
+extra lifecycle warning RSP-REQ-019 RSP-UC-003
+extra lifecycle warning RSP-REQ-019 RSP-UC-004
+extra lifecycle warning RSP-REQ-020 RSP-UC-003
+extra lifecycle warning RSP-REQ-021 RSP-UC-003
+extra lifecycle warning RSP-REQ-022 RSP-UC-003
+extra lifecycle warning RSP-REQ-022 RSP-UC-004
+extra lifecycle warning RSP-REQ-023 RSP-UC-007
+release {'artifacts': 141, 'errors': 0, 'files': 16, 'infos': 0, 'waived': 0, 'warnings': 57} 349 valid non_compliant True
+specification {'artifacts': 339, 'errors': 0, 'files': 23, 'infos': 0, 'waived': 0, 'warnings': 57} 797 valid non_compliant True
+engineering {'artifacts': 339, 'errors': 0, 'files': 23, 'infos': 0, 'waived': 0, 'warnings': 68} 797 valid non_compliant True
+plan {'artifacts': 339, 'errors': 0, 'files': 23, 'infos': 0, 'waived': 0, 'warnings': 68} 797 valid non_compliant True
+Engineering/candidate validate differs only in source provenance (pinned commit HEAD).
+Coverage 93 88 53 140 2251
+Evidence methods [('axe', 3), ('browser_device', 3), ('browser_exchange', 1028), ('browser_storage', 29), ('canonical_vectors', 5), ('ci_rehearsal', 60), ('cross_platform_bytes', 6), ('evidence_gate', 3), ('filesystem_fault', 137), ('installed_wheel', 180), ('interactive_browser', 161), ('manual keyboard; WCAG 1.1.1', 4), ('manual keyboard; WCAG 1.3.1,1.3.2', 4), ('manual keyboard; WCAG 1.4.1', 4), ('manual keyboard; WCAG 1.4.3,1.4.11', 4), ('manual keyboard; WCAG 1.4.4,1.4.10,1.4.12', 4), ('manual keyboard; WCAG 2.1.1,2.1.2', 4), ('manual keyboard; WCAG 2.1.1,2.4.3,2.4.7', 4), ('manual keyboard; WCAG 2.1.2', 4), ('manual keyboard; WCAG 2.4.1,2.4.2,2.4.3', 4), ('manual keyboard; WCAG 2.4.4,2.4.6,3.1.1', 4), ('manual keyboard; WCAG 2.4.7,2.4.11', 4), ('manual keyboard; WCAG 2.5.3,2.5.8', 4), ('manual keyboard; WCAG 2.5.7', 4), ('manual keyboard; WCAG 3.2.1,3.2.2', 4), ('manual keyboard; WCAG 3.3.1,3.3.2,3.3.3', 4), ('manual keyboard; WCAG 3.3.4', 4), ('manual keyboard; WCAG 3.3.7', 4), ('manual keyboard; WCAG 4.1.2,4.1.3', 8), ('manual screen-reader; WCAG 1.1.1', 8), ('manual screen-reader; WCAG 1.3.1,1.3.2', 8), ('manual screen-reader; WCAG 1.4.1', 8), ('manual screen-reader; WCAG 1.4.3,1.4.11', 8), ('manual screen-reader; WCAG 1.4.4,1.4.10,1.4.12', 8), ('manual screen-reader; WCAG 2.1.1,2.1.2', 8), ('manual screen-reader; WCAG 2.1.1,2.4.3,2.4.7', 8), ('manual screen-reader; WCAG 2.1.2', 8), ('manual screen-reader; WCAG 2.4.1,2.4.2,2.4.3', 8), ('manual screen-reader; WCAG 2.4.4,2.4.6,3.1.1', 8), ('manual screen-reader; WCAG 2.4.7,2.4.11', 8), ('manual screen-reader; WCAG 2.5.3,2.5.8', 8), ('manual screen-reader; WCAG 2.5.7', 8), ('manual screen-reader; WCAG 3.2.1,3.2.2', 8), ('manual screen-reader; WCAG 3.3.1,3.3.2,3.3.3', 8), ('manual screen-reader; WCAG 3.3.4', 8), ('manual screen-reader; WCAG 3.3.7', 8), ('manual screen-reader; WCAG 4.1.2,4.1.3', 16), ('manual touch; WCAG 1.1.1', 4), ('manual touch; WCAG 1.3.1,1.3.2', 4), ('manual touch; WCAG 1.4.1', 4), ('manual touch; WCAG 1.4.3,1.4.11', 4), ('manual touch; WCAG 1.4.4,1.4.10,1.4.12', 4), ('manual touch; WCAG 2.1.1,2.1.2', 4), ('manual touch; WCAG 2.1.1,2.4.3,2.4.7', 4), ('manual touch; WCAG 2.1.2', 4), ('manual touch; WCAG 2.4.1,2.4.2,2.4.3', 4), ('manual touch; WCAG 2.4.4,2.4.6,3.1.1', 4), ('manual touch; WCAG 2.4.7,2.4.11', 4), ('manual touch; WCAG 2.5.3,2.5.8', 4), ('manual touch; WCAG 2.5.7', 4), ('manual touch; WCAG 3.2.1,3.2.2', 4), ('manual touch; WCAG 3.3.1,3.3.2,3.3.3', 4), ('manual touch; WCAG 3.3.4', 4), ('manual touch; WCAG 3.3.7', 4), ('manual touch; WCAG 4.1.2,4.1.3', 8), ('manual_accessibility', 6), ('manual_dependencies', 3), ('manual_governance', 8), ('manual_publication', 4), ('performance', 111), ('performance_fault', 45), ('renderer_security', 73), ('static_browser', 82)]
+19 deterministic future acceptance fixture roots
+19 deterministic future acceptance fixture roots
+Catalogue control using generated rows yields ['EX-REQ-001'] for the R2-19 query.
+diamond [('EX-REQ-002', 'EX-REQ-001'), ('EX-REQ-003', 'EX-REQ-001'), ('EX-REQ-004', 'EX-REQ-002'), ('EX-REQ-004', 'EX-REQ-003')]
+hierarchy [('EX-REQ-002', 'EX-REQ-007'), ('EX-REQ-003', 'EX-REQ-007'), ('EX-REQ-004', 'EX-REQ-002'), ('EX-REQ-004', 'EX-REQ-003'), ('EX-REQ-005', 'EX-REQ-004')]
+Fixture files match over two materializations: 40
+Contradictory successful build accepted by planning validators: staging not_run
+Contradictory successful build accepted by planning validators: activation not_run
+Contradictory successful build accepted by planning validators: destination_authorization rejected
+Mismatched selected diagnostic and scope accepted by planning validators.
+Workspace schema cannot use the share grammar to store a private favorite facet.
+Response self-predecessor accepted by planning validators.
+Independently derived wire bytes SHA-256 394343f2f96548be0bcdaeec7eaf1b1017d7dd5de85cbd61a92a5b67a105a59b 7b22666c6f6174223a3130302e302c22666c6f61745f7a65726f223a2d302e302c22696e7465676572223a393030373139393235343734303939332c22696e74656765725f7a65726f223a302c2271756f746564223a22316532227d0a
+Independently derived wire bytes SHA-256 f3012844b2e5dea8830b70ac1720fe630600beaebd626d8cd43625c23d253ca9 7b22656d707479223a5b5d2c226e756c6c223a6e756c6c2c226f726465726564223a5b322c315d2c22ee8080223a312c22f09f9880223a327d0a
+Released YAML normalizes redundant decimal spelling and integer negative zero by design.
+Workspace canonical backup adds fixed 173 bytes (dictionary splicing, no stringification).
+Independent mixed projection (title and fingerprint bundle selected): 035d1b42e6f0a5ca055ea241d9c764f44045da611cc8e27f207ab0cbe233090f
+Response pointing at a known projection of a different exact revision passes both planning validators.
+B45 lower bound: 61 tokens/annotation; at least 619999 at 10,000 before the workspace envelope.

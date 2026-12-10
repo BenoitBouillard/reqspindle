@@ -1,0 +1,23 @@
+https://registry.npmjs.org/playwright-core/-/playwright-core-1.58.2.tgz
+[('chromium', '1208', '145.0.7632.6'), ('firefox', '1509', '146.0.1'), ('webkit', '2248', '26.0')]
+[{'version': '145.0.7632.6', 'revision': '1568190'}, {'version': '145.0.7632.117', 'revision': '1568190'}]
+---
+title: "Crypto: subtle property"
+short-title: subtle
+slug: Web/API/Crypto/subtle
+page-type: web-api-instance-property
+browser-compat: api.Crypto.subtle
+---
+
+{{APIRef("Web Crypto API")}}{{SecureContext_header}}{{AvailableInWorkers}}
+
+The **`Crypto.subtle`** read-only property returns a
+{{domxref("SubtleCrypto")}} which can then be used to perform low-level
+cryptographic operations.
+
+## Value
+
+A {{domxref("SubtleCrypto")}} object you can use to interact with the Web Crypto API's
+low-level cryptography features.
+
+## Specifications
