@@ -48,3 +48,36 @@ def test_rechecks_held_ancestry_and_rejects_symlink(tmp_path):
         parent.symlink_to(target, target_is_directory=True)
         with pytest.raises(UnsafeDestination):
             plan.recheck()
+
+
+def test_discovers_earlier_anchor_after_destination_parents_appear(tmp_path):
+    from reqspindle.portal.destination import journal_leaf, lock_journal_anchor
+
+    path = tmp_path / "inner" / "portal"
+    anchor_leaf = journal_leaf(("inner", "portal"))
+    journal = tmp_path / anchor_leaf
+    journal.write_bytes(b"intent")
+    journal.chmod(0o600)
+    path.parent.mkdir()
+    with lock_journal_anchor(path) as (plan, name):
+        assert name == anchor_leaf
+        assert plan.anchor.path == tmp_path
+        assert plan.ancestors[-1].path == path.parent
+        with pytest.raises(BlockingIOError):
+            with lock_existing_parent(path):
+                pytest.fail("the old anchor was not held exclusively")
+
+
+def test_two_candidate_anchors_preserve_both(tmp_path):
+    from reqspindle.portal.destination import journal_leaf, lock_journal_anchor
+
+    child = tmp_path / "inner"
+    child.mkdir()
+    journals = (tmp_path / journal_leaf(("inner", "portal")), child / journal_leaf(("portal",)))
+    for journal in journals:
+        journal.write_bytes(b"possible intent")
+        journal.chmod(0o600)
+    with pytest.raises(UnsafeDestination, match="Multiple candidate journals"):
+        with lock_journal_anchor(child / "portal"):
+            pytest.fail("ambiguous state acquired an anchor")
+    assert all(journal.read_bytes() == b"possible intent" for journal in journals)

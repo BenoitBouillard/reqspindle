@@ -5,6 +5,7 @@ import ctypes
 from dataclasses import dataclass
 import errno
 import os
+from hashlib import sha256
 from pathlib import Path
 import stat
 import sys
@@ -61,8 +62,13 @@ class LockedParent:
                 raise UnsafeDestination("Destination ancestry changed")
 
 
+def _check_protected_parent(info):
+    if info.st_uid != os.geteuid() or info.st_mode & (stat.S_IWGRP | stat.S_IWOTH):
+        raise UnsafeDestination("Output requires an exclusively writable protected parent")
+
+
 @contextmanager
-def lock_existing_parent(path: Path):
+def lock_existing_parent(path: Path, *, _exclusive_at: int | None = None):
     """Pin ancestry and hold overlap-aware nonblocking exclusion."""
     if sys.platform not in {"linux", "darwin"}:
         raise UnsafeDestination("No POSIX destination adapter for this operating system")
@@ -78,12 +84,19 @@ def lock_existing_parent(path: Path):
         current = stack.enter_context(open_directory(Path("/")))
         ancestors = [current]
         device = _stat(current).st_dev
+        anchor = None
         for index, name in enumerate(components):
             if index == len(components) - 1 or not _exact_lookup(current, name):
                 remaining = components[index:]
                 break
             before = _stat(current)
-            fcntl.flock(current.descriptor, fcntl.LOCK_SH | fcntl.LOCK_NB)
+            if anchor is None:
+                exclusive = index == _exclusive_at
+                lock = fcntl.LOCK_EX if exclusive else fcntl.LOCK_SH
+                if exclusive:
+                    _check_protected_parent(before)
+                    anchor = current
+                fcntl.flock(current.descriptor, lock | fcntl.LOCK_NB)
             child = stack.enter_context(current.directory(name))
             child_info = _check_directory(child, device)
             if before.st_mode & stat.S_ISVTX and child_info.st_uid not in (
@@ -93,14 +106,58 @@ def lock_existing_parent(path: Path):
             ancestors.append(child)
             current = child
         observed = _check_directory(current, device)
-        if observed.st_uid != os.geteuid() or observed.st_mode & (stat.S_IWGRP | stat.S_IWOTH):
-            raise UnsafeDestination("Output requires an exclusively writable protected parent")
-        fcntl.flock(current.descriptor, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        parent = LockedParent(current, tuple(ancestors), remaining)
+        if anchor is None:
+            if _exclusive_at is not None and _exclusive_at != len(ancestors) - 1:
+                raise UnsafeDestination("Recorded journal anchor could not be reopened")
+            _check_protected_parent(observed)
+            fcntl.flock(current.descriptor, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            anchor = current
+        parent = LockedParent(anchor, tuple(ancestors), remaining)
         parent.recheck()
         _exact_lookup(current, remaining[0])
         yield parent
 
+
+
+def journal_leaf(suffix):
+    """Stable anchor name based on the exact remaining destination path."""
+    if not suffix:
+        raise UnsafeDestination("Journal suffix is empty")
+    for component in suffix:
+        _check_name(component)
+    return ".reqspindle-journal-" + sha256("/".join(suffix).encode("utf-8")).hexdigest()
+
+
+def _discover_journal(plan, components):
+    matches = []
+    for index, directory in enumerate(plan.ancestors):
+        name = journal_leaf(components[index:])
+        if not _exact_lookup(directory, name):
+            continue
+        info = directory.stat(name)
+        if (unsafe_stat(info) or not stat.S_ISREG(info.st_mode) or info.st_nlink != 1
+                or info.st_uid != os.geteuid() or info.st_mode & 0o077):
+            raise UnsafeDestination("Journal entry does not have protected ownership")
+        matches.append((index, name, info.st_dev, info.st_ino))
+    if len(matches) > 1:
+        raise UnsafeDestination("Multiple candidate journals bind the destination")
+    return matches[0] if matches else None
+
+
+@contextmanager
+def lock_journal_anchor(path: Path):
+    """Rediscover a fixed ancestor anchor and reacquire it exclusively."""
+    components = path.parts[1:]
+    with lock_existing_parent(path) as initial:
+        match = _discover_journal(initial, components)
+        if match is None or match[0] == len(initial.ancestors) - 1:
+            yield initial, match[1] if match else None
+            return
+    with lock_existing_parent(path, _exclusive_at=match[0]) as recovered:
+        if _discover_journal(recovered, components) != match:
+            raise UnsafeDestination("Journal changed while acquiring exclusive anchor")
+        recovered.recheck()
+        yield recovered, match[1]
 
 def rename_exclusive(parent: Directory, source: str, destination: str):
     """Perform a same-parent native rename that cannot clobber an existing entry."""
