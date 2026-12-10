@@ -24,7 +24,7 @@ Personal ingestion bounds bytes before parsing, structure depth before materiali
 
 | ID | Fixture / expected oracle | Trace |
 | --- | --- | --- |
-| QA-01 | Keyboard-only complete critical consultation/review/import workflows; every action reachable, focus visible/restored, no trap, status/error text announced; manual record plus automated checks. | REQ-091/098; UC-018/022–025; TST-060/067 |
+| QA-01 | Automated accessibility preliminary checks on critical consultation/review/import workflows: inspect semantic labels, focusable controls, status/error semantics and automated violations against the approved applicable checklist. Record automated results independently. Required real keyboard and assistive-technology observations are separate mandatory BASE-04/TST-074 evidence, never inferred from automated success. | REQ-091/098; UC-018/022–025; TST-060 |
 | QA-02 | 320/768/1280 CSS px, zoom and themes, actual representative desktop/mobile browsers; all mandatory data accessible, graph equivalent textual tuples; no color-only meaning. | REQ-084/091; UC-018/019; TST-053/060 |
 | QA-03 | Run each approved workload with fixed fixture digest/reference environment; compare measured metrics to approved budgets; initial basic page does not load complete graph; all static links accessible. | REQ-092/093/098; UC-019/025; TST-061/062/067 |
 | QA-04 | Inject build exhaustion and processing bound; build exit2 with old output preserved, interactive partial/unavailable explicit, engineering validity unchanged. | REQ-090/092; UC-017/019; TST-059/061 |
