@@ -161,3 +161,102 @@ def test_published_intent_reopens_with_exact_physical_binding(tmp_path):
                 with pytest.raises(UnsafeDestination, match="project root identity"):
                     read_bound_journal(plan, foreign_root, found)
     assert not target.exists()
+
+
+def test_journal_advances_atomically_and_preserves_prior_record_on_failed_replace(tmp_path, monkeypatch):
+    from reqspindle.filesystem import open_directory
+    from reqspindle.portal import journal
+    from reqspindle.portal.destination import lock_journal_anchor
+    from reqspindle.portal.native_identity import identity_for_handle
+
+    project = tmp_path / "source"
+    project.mkdir()
+    target = tmp_path / "portal"
+    nonce = "12345678-0000-4000-8000-000000000311"
+    with open_directory(project) as root, lock_journal_anchor(target) as (plan, _):
+        anchor = identity_for_handle(plan.anchor.descriptor).wire()
+        original = {
+            "journal_version": 1, "nonce": nonce, "phase": "staging",
+            "root": identity_for_handle(root.descriptor).wire(),
+            "anchor": anchor, "parent": anchor, "destination_suffix": ["portal"],
+            "active_leaf": "portal", **journal.control_leaves("portal", nonce),
+            "previous": {"state": "absent"}, "stage_identity": None, "new_manifest_digest": None,
+            "old_association": None, "new_association": None, "owned_stage_entries": [],
+            "cleanup_inventory": [], "created_parents": [], "allocations": [],
+        }
+        name = journal.publish_initial_intent(plan, root, original)
+        stage = tmp_path / original["stage_leaf"]
+        stage.mkdir(mode=0o700)
+        with open_directory(stage) as stage_dir:
+            identity = identity_for_handle(stage_dir.descriptor).wire()
+        prepared = {**original, "phase": "prepared", "stage_identity": identity,
+                    "new_manifest_digest": "a" * 64}
+        with pytest.raises(UnsafeDestination, match="skips a phase"):
+            journal.advance_journal(plan, root, original, {**prepared, "phase": "new_installed"})
+
+        def fail(*args, **kwargs):
+            raise OSError("injected replacement failure")
+
+        with monkeypatch.context() as patch:
+            patch.setattr(journal.os, "replace", fail)
+            with pytest.raises(OSError, match="injected replacement failure"):
+                journal.advance_journal(plan, root, original, prepared)
+        assert journal.read_bound_journal(plan, root, name) == original
+        journal.advance_journal(plan, root, original, prepared)
+        assert journal.read_bound_journal(plan, root, name) == prepared
+        with pytest.raises(UnsafeDestination, match="expected checkpoint"):
+            journal.advance_journal(plan, root, original, prepared)
+        assert journal.read_bound_journal(plan, root, name) == prepared
+
+
+@pytest.mark.parametrize("crash_after_rename", [False, True])
+def test_parent_and_stage_reservations_follow_bound_journal(tmp_path, monkeypatch, crash_after_rename):
+    from reqspindle.filesystem import open_directory
+    from reqspindle.portal import reservations
+    from reqspindle.portal.destination import lock_journal_anchor
+    from reqspindle.portal.journal import control_leaves, publish_initial_intent, read_bound_journal
+    from reqspindle.portal.native_identity import identity_for_handle
+
+    project = tmp_path / "source"
+    project.mkdir()
+    target = tmp_path / "missing" / "portal"
+    nonce = "12345678-0000-4000-8000-000000000311"
+    with open_directory(project) as root:
+        with lock_journal_anchor(target) as (plan, _):
+            record = {
+                "journal_version": 1, "nonce": nonce, "phase": "staging",
+                "root": identity_for_handle(root.descriptor).wire(),
+                "anchor": identity_for_handle(plan.anchor.descriptor).wire(),
+                "parent": None, "destination_suffix": ["missing", "portal"], "active_leaf": "portal",
+                **control_leaves("portal", nonce), "previous": {"state": "absent"},
+                "stage_identity": None, "new_manifest_digest": None,
+                "old_association": None, "new_association": None, "owned_stage_entries": [],
+                "cleanup_inventory": [], "created_parents": [], "allocations": [],
+            }
+            name = publish_initial_intent(plan, root, record)
+            if crash_after_rename:
+                real_rename = reservations.rename_exclusive
+
+                def interrupted(*args):
+                    real_rename(*args)
+                    raise OSError("injected post-rename interruption")
+
+                with monkeypatch.context() as patch:
+                    patch.setattr(reservations, "rename_exclusive", interrupted)
+                    with pytest.raises(OSError, match="post-rename"):
+                        reservations.reserve_next_directory(plan, root, record)
+                record = read_bound_journal(plan, root, name)
+                assert record["allocations"][-1]["state"] == "bound"
+            else:
+                record = reservations.reserve_next_directory(plan, root, record)
+        with lock_journal_anchor(target) as (plan, found):
+            assert found == name
+            if crash_after_rename:
+                record = reservations.reserve_next_directory(plan, root, record)
+            assert record["created_parents"][0]["leaf"] == "missing"
+            record = reservations.reserve_next_directory(plan, root, record)
+            assert record["allocations"][-1]["state"] == "published"
+            with plan.ancestors[-1].directory(record["stage_leaf"]) as reserved:
+                assert identity_for_handle(reserved.descriptor).wire() == record["stage_identity"]
+                assert not reserved.names()
+    assert not target.exists()
