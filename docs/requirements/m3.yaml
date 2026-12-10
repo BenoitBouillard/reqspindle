@@ -3,7 +3,7 @@ artifacts:
   - id: RSP-REQ-065
     type: requirement
     title: "Read-only engineering workbench"
-    status: draft
+    status: approved
     milestone: M3
     description: "ReqSpindle shall provide a read-only engineering workbench for human discovery, consultation and review; never replace Git authoring, approval or machine-readable automation."
     relationships:
@@ -12,7 +12,7 @@ artifacts:
   - id: RSP-REQ-066
     type: requirement
     title: "Personal engineering workspace"
-    status: draft
+    status: approved
     milestone: M3
     description: "ReqSpindle shall provide independent local personal review data, annotations and explicit feedback exchange without backend or repository access; changes require external Git review."
     relationships:
@@ -22,7 +22,7 @@ artifacts:
   - id: RSP-REQ-067
     type: requirement
     title: "Hybrid navigation"
-    status: draft
+    status: approved
     milestone: M3
     description: "ReqSpindle shall provide engineering domain navigation, a unified catalogue and global search; separate personal workspace and support any subset of artifact types."
     relationships:
@@ -31,7 +31,7 @@ artifacts:
   - id: RSP-REQ-068
     type: requirement
     title: "Context-aware and personalizable dashboard"
-    status: draft
+    status: approved
     milestone: M3
     description: "ReqSpindle shall display integrity, compliance, provenance, blocking validation and evaluation completeness independently; provide descriptive counts and configurable widgets without permitting mandatory status indicators to be hidden; never infer coverage or implementation progress."
     relationships:
@@ -41,7 +41,7 @@ artifacts:
   - id: RSP-REQ-069
     type: requirement
     title: "Unified catalogue engine with specialized views"
-    status: draft
+    status: approved
     milestone: M3
     description: "ReqSpindle shall provide unified and specialized catalogues with common and type-specific metadata, resolved relationships, customizable columns and personal actions; support subsets of types."
     relationships:
@@ -51,7 +51,7 @@ artifacts:
   - id: RSP-REQ-070
     type: requirement
     title: "Full-text search with faceted filtering"
-    status: draft
+    status: approved
     milestone: M3
     description: "ReqSpindle shall search IDs, titles, descriptions, Markdown bodies, tags and applicable text metadata globally and within catalogues; support combinable common/type/relationship/diagnostic/personal filters, sorting, reset, saved searches and shareable nonpersonal URL criteria. Distinguish incomplete and absent information; exclude semantic, transitive and dedicated query languages."
     relationships:
@@ -60,7 +60,7 @@ artifacts:
   - id: RSP-REQ-071
     type: requirement
     title: "Common artifact page with contextual sections"
-    status: draft
+    status: approved
     milestone: M3
     description: "ReqSpindle shall generate common canonical pages with contextual sections, all authored fields, resolved relationships, available diagnostics and provenance; allow inspection and copying of normalized representation and separate personal actions. Distinguish absent, unavailable and nonapplicable."
     relationships:
@@ -71,7 +71,7 @@ artifacts:
   - id: RSP-REQ-072
     type: requirement
     title: "Identity-based URLs"
-    status: draft
+    status: approved
     milestone: M3
     description: "ReqSpindle shall derive unique canonical artifact URLs solely from canonical IDs; preserve URLs across title, content, status, relation and file moves; stable section fragments, relative links, no rewrite. Exclude aliases and historical revision URLs."
     relationships:
@@ -80,7 +80,7 @@ artifacts:
   - id: RSP-REQ-073
     type: requirement
     title: "Semantic navigation with technical traceability"
-    status: draft
+    status: approved
     milestone: M3
     description: "ReqSpindle shall present all resolved direct edges in contextual semantic groups with exact authored type, source and target; show related IDs, titles, types and lifecycle; filter, sort and link to applicable catalogue; keep every edge accessible despite pagination. No inferred edges or satisfaction."
     relationships:
@@ -90,7 +90,7 @@ artifacts:
   - id: RSP-REQ-074
     type: requirement
     title: "Progressive graph exploration"
-    status: draft
+    status: approved
     milestone: M3
     description: "ReqSpindle shall support multiple roots, depth, expansion, collapse, recentering, type/edge/direction filters, canonical links and explicit omissions; save settings and share nonpersonal criteria; provide accessible textual equivalent. No impact or transitive satisfaction."
     relationships:
@@ -99,7 +99,7 @@ artifacts:
   - id: RSP-REQ-075
     type: requirement
     title: "Integrated hierarchy and decomposition graph"
-    status: draft
+    status: approved
     milestone: M3
     description: "ReqSpindle shall provide coordinated hierarchy, graph and catalogue for derives_from roots, direct parents/children, ancestors and descendants; support multiple parents, unique-ID counts and progressive expansion without enumerating all paths; preserve structural context and personal identity; no assessment propagation."
     relationships:
@@ -108,7 +108,7 @@ artifacts:
   - id: RSP-REQ-076
     type: requirement
     title: "Integrated diagnostic explorer"
-    status: draft
+    status: approved
     milestone: M3
     description: "ReqSpindle shall search, filter, sort and group available diagnostics by rule, category, severity, outcome, artifact and source location; expose available structured details, related references and completeness; distinguish evaluation, restitution and detail completeness; show artifactless diagnostics, integrate contextual views, copy/export selected diagnostics and personal actions. Never infer resolution."
     relationships:
@@ -119,7 +119,7 @@ artifacts:
   - id: RSP-REQ-077
     type: requirement
     title: "Integrated rule and policy explorer"
-    status: draft
+    status: approved
     milestone: M3
     description: "ReqSpindle shall expose installed catalogue, invariant versus policy distinction, definitions, applicability, activation, defaults, configuration and waiver capabilities; show effective severity and origins; retain exact aggregate populations passed/violated/waived/disabled/not_applicable; link available diagnostics. Do not invent per-candidate results, reevaluate or score quality."
     relationships:
@@ -130,7 +130,7 @@ artifacts:
   - id: RSP-REQ-078
     type: requirement
     title: "Dedicated waiver explorer with contextual integration"
-    status: draft
+    status: approved
     milestone: M3
     description: "ReqSpindle shall expose all available declared waivers, exact identities, rule and target references, complete rationale and known used/unused/unknown usage; retain waived diagnostic severity, distinguish hygiene and unwaived violations; search/filter and navigate. Never infer unused from missing diagnostics or change waiver declarations."
     relationships:
@@ -141,7 +141,7 @@ artifacts:
   - id: RSP-REQ-079
     type: requirement
     title: "Integrated provenance with configurable source links"
-    status: draft
+    status: approved
     milestone: M3
     description: "ReqSpindle shall expose and copy logical source identity, full HEAD, cleanliness, canonical artifact references, relative paths and available locations; optional explicitly configured provider-neutral links to committed sources; warn that dirty HEAD does not identify collected content; exclude automatically discovered remotes, credentials and absolute checkout paths from provenance; explicitly authored values remain faithful under D40. Exclude Git history."
     relationships:
@@ -152,7 +152,7 @@ artifacts:
   - id: RSP-REQ-080
     type: requirement
     title: "Adaptive engineering and diagnostic portal"
-    status: draft
+    status: approved
     milestone: M3
     description: "ReqSpindle shall generate full engineering portal only from complete integrity-valid graph, including blocking policy failures; generate diagnostic-only portal for normal invalid data including D52 independently validated engineering configuration rejection, without authoritative graph, with available diagnostics/rules/config/provenance; never reconstruct partial graph. Operational failures prevent successful generation; dirty allowed; preserve workspace."
     relationships:
@@ -161,7 +161,7 @@ artifacts:
   - id: RSP-REQ-081
     type: requirement
     title: "Configurable publication policy"
-    status: draft
+    status: approved
     milestone: M3
     description: "ReqSpindle shall support validated, integrity_valid and diagnostic_allowed policies with independent clean requirement; default validated plus clean. Operational/generation failure always blocks. Expose structured eligibility and reasons; external deployment only, preserve previous publication when blocked; no disclosure authorization implied."
     relationships:
@@ -171,7 +171,7 @@ artifacts:
   - id: RSP-REQ-082
     type: requirement
     title: "Generation-oriented build with explicit publication gate"
-    status: draft
+    status: approved
     milestone: M3
     description: "ReqSpindle shall provide noninteractive offline build reusing one evaluation pipeline, configurable destination, default generation success even when validation fails, explicit eligibility gate with distinct exit and preserved local portal; operational failure distinct. Preserve M1/M2 commands, reports and exits."
     relationships:
@@ -181,7 +181,7 @@ artifacts:
   - id: RSP-REQ-083
     type: requirement
     title: "Dedicated normalized generator input model"
-    status: draft
+    status: approved
     milestone: M3
     description: "ReqSpindle shall consume documented read-only normalized input from same evaluation: graph or unavailable, outcomes, diagnostics, catalogue, settings, waivers, provenance and generation options; keep projections separate; no independent source collection/resolution/evaluation, no required intermediate serialization or external report import."
     relationships:
@@ -193,7 +193,7 @@ artifacts:
   - id: RSP-REQ-084
     type: requirement
     title: "Hybrid static portal with progressive enhancement"
-    status: draft
+    status: approved
     milestone: M3
     description: "ReqSpindle shall pre-generate addressable HTML with fundamental content, direct relations and provenance without JS; bundle local runtime for interactive features, selective loading; no backend, database, external API/CDN or client engineering evaluation; share architecture across modes."
     relationships:
@@ -202,7 +202,7 @@ artifacts:
   - id: RSP-REQ-085
     type: requirement
     title: "Lightweight modular stack with specialized libraries"
-    status: draft
+    status: approved
     milestone: M3
     description: "ReqSpindle shall use Python and native HTML/CSS with modular TypeScript, no required general-purpose frontend framework; compile/bundle during development/release, distribute assets in wheel, no Node/npm for users; control dependency versions/build inputs, assess suitability/security/license/accessibility/reproducibility; no telemetry or remote retrieval."
     relationships:
@@ -211,7 +211,7 @@ artifacts:
   - id: RSP-REQ-086
     type: requirement
     title: "Local HTTP server required"
-    status: draft
+    status: approved
     milestone: M3
     description: "ReqSpindle shall support all applicable functionality through compatible static HTTP(S) without internet; document loopback local hosting; no file:// support, PWA, remote caching or automatic synchronization; storage subject to browser availability."
     relationships:
@@ -220,7 +220,7 @@ artifacts:
   - id: RSP-REQ-087
     type: requirement
     title: "Integrated project configuration with CLI overrides"
-    status: draft
+    status: approved
     milestone: M3
     description: "ReqSpindle shall support optional versioned portal section and defaults without migration of config 0.1/0.2; CLI overrides without writes; expose effective settings/origins subject to publication safety; validate portal settings separately; preferences independent; no scripts, arbitrary templates/CSS/plugins; mandatory indicators and security not removable."
     relationships:
@@ -231,7 +231,7 @@ artifacts:
   - id: RSP-REQ-088
     type: requirement
     title: "Rich Markdown with controlled rendering"
-    status: draft
+    status: approved
     milestone: M3
     description: "ReqSpindle shall render controlled rich Markdown using contextual encoding and allowlist sanitization; no executable scripts, arbitrary HTML/styles, executable schemes or active embeds; no automatic external retrieval; local resources explicitly authorized/bounded; validate external navigation and imports; CSP defense in depth; preserve authored data, apply all modes."
     relationships:
@@ -242,7 +242,7 @@ artifacts:
   - id: RSP-REQ-089
     type: requirement
     title: "Complete engineering data with controlled technical exposure"
-    status: draft
+    status: approved
     milestone: M3
     description: "ReqSpindle shall preserve complete authoritative graph and authored fields when available plus authoritative results; exclude incidental technical Git internals, automatically discovered remotes, environment, credentials, absolute checkout paths and host metadata; preserve explicitly authored values even when they resemble those excluded operational data; no raw reports/repository copying; apply all files/indexes/manifests; retain every M2-selected diagnostic and its released structured fields, with M2 clipping and detail completeness explicit; never include personal data in generated engineering output; project responsible for disclosure; no audience redaction/access control."
     relationships:
@@ -251,7 +251,7 @@ artifacts:
   - id: RSP-REQ-090
     type: requirement
     title: "Managed staged generation with safe replacement"
-    status: draft
+    status: approved
     milestone: M3
     description: "ReqSpindle shall validate destination; support nonexistent/empty/compatible managed directories, reject unmanaged, incompatible or unexpected files; protect sources, config, Git and user files, traversal/symlinks/collisions; stage and verify before replacement, preserve prior portal before replacement failure and recover where possible; remove stale resources, prevent concurrent writes; gate rejection retains local portal; no destructive force."
     relationships:
@@ -260,7 +260,7 @@ artifacts:
   - id: RSP-REQ-091
     type: requirement
     title: "Responsive engineering workbench with accessible alternatives"
-    status: draft
+    status: approved
     milestone: M3
     description: "ReqSpindle shall adapt screen layouts without unnecessary information loss; mobile search, artifact/relationship/diagnostic consultation and annotations; textual graph/decomposition alternatives; target WCAG 2.2 AA, keyboard/focus/semantic labels, status not color-only; static content without JS; light/dark/system themes; modern Chromium/Firefox/WebKit; English UI, preserve original content language."
     relationships:
@@ -271,7 +271,7 @@ artifacts:
   - id: RSP-REQ-092
     type: requirement
     title: "Progressive loading with bounded interactions"
-    status: draft
+    status: approved
     milestone: M3
     description: "ReqSpindle shall preserve M1/M2 collection/evaluation limits; no added artifact/edge validity ceilings; selective loading, no full dataset for basic pages; bounded exhaustive catalogue/search presentation, graph/decomposition limits and explicit omissions; responsive operations, separate configurable presentation from security limits; controlled resource failures; measured benchmarks and regression tests; operational metrics separate."
     relationships:
@@ -281,7 +281,7 @@ artifacts:
   - id: RSP-REQ-093
     type: requirement
     title: "Cross-platform deterministic generation"
-    status: draft
+    status: approved
     milestone: M3
     description: "ReqSpindle shall generate identical paths/bytes/indexes/manifests across OS for equivalent inputs, provenance, settings, versions and dependencies; exclude unrelated environment and timestamps, preserve meaningful ordering; documented canonical serialization and content inventory/fingerprint; exclude personal and operational data; deterministic semantic interactions, not pixel layout; both modes."
     relationships:
@@ -290,7 +290,7 @@ artifacts:
   - id: RSP-REQ-094
     type: requirement
     title: "Hosting-independent relocatable portal"
-    status: draft
+    status: approved
     milestone: M3
     description: "ReqSpindle shall deploy unchanged files on HTTP(S) root or arbitrary nested paths; no host/protocol/port/base knowledge or rewrites; direct canonical/shareable views, independent colocated portals and logical project/origin separation; detect mixed generations; document minimal hosting and examples; hosting access/security/deployment external."
     relationships:
@@ -301,7 +301,7 @@ artifacts:
   - id: RSP-REQ-095
     type: requirement
     title: "Provider-independent CI contract with reference workflows"
-    status: draft
+    status: approved
     milestone: M3
     description: "ReqSpindle shall provide generic CLI/status/results for noninteractive offline evaluation/build; retain successful review portals independently of validation; documented verified reference workflows, preserve semantics and previous publication when blocked/unauthorized, separate operational artifacts, least privilege and no untrusted deployment credentials, controlled versions; no branch assumptions or proprietary plugins."
     relationships:
@@ -310,7 +310,7 @@ artifacts:
   - id: RSP-REQ-096
     type: requirement
     title: "Stable public portal and development review artifacts"
-    status: draft
+    status: approved
     milestone: M3
     description: "ReqSpindle shall generate and consult own project as mandatory evidence; retain development/review portals in CI; public GitHub Pages represents latest authorized successfully published release, generated with corresponding installable package; require eligibility and explicit authorization; expose provenance/version; generated files never source inputs; verify package/portability/determinism, retain independent fixtures/review; no historical archive."
     relationships:
@@ -319,7 +319,7 @@ artifacts:
   - id: RSP-REQ-097
     type: requirement
     title: "Complete review workbench with strict engineering boundaries"
-    status: draft
+    status: approved
     milestone: M3
     description: "ReqSpindle shall preserve M1/M2 semantics and collection; exclude coverage/verification assessment, multi-repository/federation, evidence assessment, general change/impact/baseline history, authoritative editing or collaborative approval; generic not ApiScale-specific; no silent scope reduction; optional choices not mandatory, increments allowed under one baseline; scope changes need human approval."
     relationships:
@@ -328,7 +328,7 @@ artifacts:
   - id: RSP-REQ-098
     type: requirement
     title: "Layered verification with requirements-based acceptance"
-    status: draft
+    status: approved
     milestone: M3
     description: "ReqSpindle shall trace mandatory requirements/use cases to explicit criteria and layered tests; preserve M1/M2 regression, verify semantic fidelity, security, accessibility, performance, portability, workspace, package and self-hosting; risk-based OS/Python/browser matrix; evidence tied to revisions; independent specification and plan reviews before authorization, independent implementation review and blocking findings resolution before human acceptance/release; document deviations."
     relationships:
@@ -337,7 +337,7 @@ artifacts:
   - id: RSP-REQ-099
     type: requirement
     title: "Structured personal workspace with lightweight review organization"
-    status: draft
+    status: approved
     milestone: M3
     description: "ReqSpindle shall support preferences, favorites, saved views, explicit ordered review lists and independent annotations; canonical references and stable identities; saved views reevaluate current data, lists change only by user, personal progress distinct; preserve references across modification/absence/unavailability; stable project identity independent of revision/path; one active workspace per browser storage context; no accounts/sync/approval."
     relationships:
@@ -346,7 +346,7 @@ artifacts:
   - id: RSP-REQ-100
     type: requirement
     title: "Structured annotations with optional change proposals"
-    status: draft
+    status: approved
     milestone: M3
     description: "ReqSpindle shall support comments/questions/issues/change/addition/removal proposals; project, artifact, field, relationship, rule, diagnostic and waiver targets using structured stable references; optional secondary artifact references, title/proposed content/rationale/priority, minimal required body; additions without official ID/schema; declarative author, controlled Markdown; create/edit/archive/restore/delete, searchable contextual views and selective export; no automatic changes or attachments."
     relationships:
@@ -355,7 +355,7 @@ artifacts:
   - id: RSP-REQ-101
     type: requirement
     title: "Automatic local persistence with structured portable exchange"
-    status: draft
+    status: approved
     milestone: M3
     description: "ReqSpindle shall automatically persist structured transactional workspace; versioned JSON backup restore/merge and selective feedback import/export, Markdown feedback export; validate/preview/confirm imports, atomic failure, idempotent identical imports and explicit conflicts; preserve original content/context/author; no unrelated changes; safe migrations, clear storage failure/temp mode, prevent tab conflicts; origin-aware transfer and resource/security controls; no remote sync/signing/encryption."
     relationships:
@@ -364,7 +364,7 @@ artifacts:
   - id: RSP-REQ-102
     type: requirement
     title: "Content-aware annotation provenance with contextual snapshots"
-    status: draft
+    status: approved
     milestone: M3
     description: "ReqSpindle shall preserve original target/source/HEAD/cleanliness/portal identity, versioned deterministic artifact and applicable target fingerprints independent of unrelated revisions; bounded nonauthoritative snapshots with omissions and selective export; distinguish unchanged/changed/missing/unavailable/incompatible/not_applicable and artifact vs field; incomplete data never implies removal/resolution; preserve original and personal progress, explicit updated context separate; no authenticity claim or impact analysis."
     relationships:
@@ -373,7 +373,7 @@ artifacts:
   - id: RSP-REQ-103
     type: requirement
     title: "Structured feedback intake and controlled engineering handoff"
-    status: draft
+    status: approved
     milestone: M3
     description: "ReqSpindle shall provide a dedicated received feedback view; preserve originals and separate local progress/disposition/rationale/actions; group/select without loss; JSON/Markdown handoffs with complete originals or distinct attributed disclosure projections per D53, selected context, separately attributed recommendations and explicit nonauthorization; versioned structured response exchange referencing originals, preserve reviewer and conflicts; optional external references without remote access; change never implies resolution; untrusted content never executed; external Git review/validation/human approval only."
     relationships:
@@ -382,7 +382,7 @@ artifacts:
   - id: RSP-REQ-104
     type: requirement
     title: "Diagnostic build from independently valid envelope"
-    status: draft
+    status: approved
     milestone: M3
     description: "When a trustworthy common envelope and independently validated portal settings coexist with normal engineering configuration rejection, the build shall activate a diagnostic-only portal without dependent Git, source, resource or policy evaluation."
     relationships:
@@ -395,7 +395,7 @@ artifacts:
   - id: RSP-REQ-105
     type: requirement
     title: "Reject untrustworthy common configuration"
-    status: draft
+    status: approved
     milestone: M3
     description: "Build shall prevent generation from a missing, malformed, ambiguous, unsupported-version or structurally untrustworthy common envelope, retaining released terminal validation facts."
     relationships:
@@ -407,7 +407,7 @@ artifacts:
   - id: RSP-REQ-106
     type: requirement
     title: "Reject invalid portal options before evaluation"
-    status: draft
+    status: approved
     milestone: M3
     description: "Build shall classify invalid applicable portal options as build configuration failure without invoking engineering resolution."
     relationships:
@@ -419,7 +419,7 @@ artifacts:
   - id: RSP-REQ-107
     type: requirement
     title: "Failed build never eligible"
-    status: draft
+    status: approved
     milestone: M3
     description: "Every terminal failure shall be publication-ineligible even when a new verified generation remains active."
     relationships:
@@ -431,7 +431,7 @@ artifacts:
   - id: RSP-REQ-108
     type: requirement
     title: "Transport failure cannot authorize publication"
-    status: draft
+    status: approved
     milestone: M3
     description: "Failed or incomplete delivery shall not create a trustworthy deployable decision or undo verified activation."
     relationships:
@@ -443,7 +443,7 @@ artifacts:
   - id: RSP-REQ-109
     type: requirement
     title: "Managed destination project compatibility"
-    status: draft
+    status: approved
     milestone: M3
     description: "A structurally valid managed tree shall be replaceable only with matching established explicit project IDs or verified original local physical root/destination/active manifest association for both no-ID trees; equal legacy logical keys alone shall never authorize replacement."
     relationships:
@@ -453,7 +453,7 @@ artifacts:
   - id: RSP-REQ-110
     type: requirement
     title: "Recovery before new transaction"
-    status: draft
+    status: approved
     milestone: M3
     description: "Prior interrupted transaction recovery shall be verified and completed under overlap-aware exclusion before a new transaction can stage or activate."
     relationships:
@@ -463,7 +463,7 @@ artifacts:
   - id: RSP-REQ-111
     type: requirement
     title: "Complete selected diagnostic projection"
-    status: draft
+    status: approved
     milestone: M3
     description: "Every selected M2 diagnostic and every released field present in it shall remain available in successful portal output."
     relationships:
@@ -475,7 +475,7 @@ artifacts:
   - id: RSP-REQ-112
     type: requirement
     title: "Authored values versus incidental data"
-    status: draft
+    status: approved
     milestone: M3
     description: "All authorized authored values shall retain fidelity even when resembling credentials or absolute paths; only incidental operational data outside explicit projections shall be excluded."
     relationships:
@@ -486,7 +486,7 @@ artifacts:
   - id: RSP-REQ-113
     type: requirement
     title: "Separate disclosure authority"
-    status: draft
+    status: approved
     milestone: M3
     description: "Technical eligibility shall never authorize dissemination of the exact generated content."
     relationships:
@@ -497,7 +497,7 @@ artifacts:
   - id: RSP-REQ-114
     type: requirement
     title: "Exact authorized raster bytes"
-    status: draft
+    status: approved
     milestone: M3
     description: "Only confined explicitly authorized valid referenced raster bytes shall be emitted, without transcoding or metadata removal."
     relationships:
@@ -510,7 +510,7 @@ artifacts:
   - id: RSP-REQ-115
     type: requirement
     title: "Committed source link encoding"
-    status: draft
+    status: approved
     milestone: M3
     description: "Configured source links shall encode logical components without changing scheme/authority or implying dirty content correspondence."
     relationships:
@@ -522,7 +522,7 @@ artifacts:
   - id: RSP-REQ-116
     type: requirement
     title: "Independent media provenance"
-    status: draft
+    status: approved
     milestone: M3
     description: "Official release reproduction shall bind committed-matching resources or independently pinned supplemental bytes without changing local D43 eligibility."
     relationships:
@@ -534,7 +534,7 @@ artifacts:
   - id: RSP-REQ-117
     type: requirement
     title: "Hybrid domain navigation"
-    status: draft
+    status: approved
     milestone: M3
     description: "Engineering domain/type navigation and unified catalogue shall coexist with a distinct personal workspace entry."
     relationships:
@@ -545,7 +545,7 @@ artifacts:
   - id: RSP-REQ-118
     type: requirement
     title: "Dashboard descriptive widget counts"
-    status: draft
+    status: approved
     milestone: M3
     description: "Optional dashboard widgets shall display descriptive counts from authoritative populations without assessment inference."
     relationships:
@@ -556,7 +556,7 @@ artifacts:
   - id: RSP-REQ-119
     type: requirement
     title: "Specialized catalogue metadata and columns"
-    status: draft
+    status: approved
     milestone: M3
     description: "Specialized catalogues shall show applicable type-specific authored metadata and persist column preferences in the active workspace."
     relationships:
@@ -568,7 +568,7 @@ artifacts:
   - id: RSP-REQ-120
     type: requirement
     title: "Catalogue personal actions"
-    status: draft
+    status: approved
     milestone: M3
     description: "Catalogue actions shall modify only personal favorite/list/annotation state for canonical identity."
     relationships:
@@ -579,7 +579,7 @@ artifacts:
   - id: RSP-REQ-121
     type: requirement
     title: "Deterministic authored text search"
-    status: draft
+    status: approved
     milestone: M3
     description: "Global and catalogue search shall apply documented normalization, field inclusion, term conjunction, ranking and deterministic ties."
     relationships:
@@ -589,7 +589,7 @@ artifacts:
   - id: RSP-REQ-122
     type: requirement
     title: "Five-state filter algebra"
-    status: draft
+    status: approved
     milestone: M3
     description: "Combined predicates shall evaluate the complete documented OR/AND/NOT five-state algebra without vacuous negatives."
     relationships:
@@ -599,7 +599,7 @@ artifacts:
   - id: RSP-REQ-123
     type: requirement
     title: "Scoped diagnostic negatives"
-    status: draft
+    status: approved
     milestone: M3
     description: "A negative diagnostic filter shall confirm absence only for a complete applicable scoped population."
     relationships:
@@ -609,7 +609,7 @@ artifacts:
   - id: RSP-REQ-124
     type: requirement
     title: "Saved and shared search state"
-    status: draft
+    status: approved
     milestone: M3
     description: "Search state shall support reset, saved-view reevaluation and explicitly previewed nonpersonal URL sharing."
     relationships:
@@ -620,7 +620,7 @@ artifacts:
   - id: RSP-REQ-125
     type: requirement
     title: "Detail field availability and lossless copy"
-    status: draft
+    status: approved
     milestone: M3
     description: "Canonical detail shall distinguish absent optional fields from type-inapplicable fields and preserve exact normalized values in copy."
     relationships:
@@ -632,7 +632,7 @@ artifacts:
   - id: RSP-REQ-126
     type: requirement
     title: "Semantic direct-edge grouping"
-    status: draft
+    status: approved
     milestone: M3
     description: "Direct relationships shall be grouped by exact type and semantic direction with related identity metadata."
     relationships:
@@ -643,7 +643,7 @@ artifacts:
   - id: RSP-REQ-127
     type: requirement
     title: "Direct edge filtering and catalogue jump"
-    status: draft
+    status: approved
     milestone: M3
     description: "Relationship filters and sorts shall preserve exact direct tuples and jump to exact filtered related-ID set."
     relationships:
@@ -653,7 +653,7 @@ artifacts:
   - id: RSP-REQ-128
     type: requirement
     title: "Shared-node collapse and recenter"
-    status: draft
+    status: approved
     milestone: M3
     description: "Collapsing a canonical graph traversal branch shall retain vertices reachable through another enabled graph branch; collapsing an independently displayed hierarchy occurrence shall affect only that occurrence, not another occurrence of the same edge or canonical graph settings."
     relationships:
@@ -663,7 +663,7 @@ artifacts:
   - id: RSP-REQ-129
     type: requirement
     title: "Graph settings save and share"
-    status: draft
+    status: approved
     milestone: M3
     description: "Graph settings shall be persistable and shareable without personal identifiers."
     relationships:
@@ -674,7 +674,7 @@ artifacts:
   - id: RSP-REQ-130
     type: requirement
     title: "Coordinated decomposition views"
-    status: draft
+    status: approved
     milestone: M3
     description: "Hierarchy, graph and catalogue shall coordinate on canonical identities without path enumeration or assessment propagation."
     relationships:
@@ -684,7 +684,7 @@ artifacts:
   - id: RSP-REQ-131
     type: requirement
     title: "Diagnostic explorer dimensions"
-    status: draft
+    status: approved
     milestone: M3
     description: "Diagnostic explorer shall search, filter, sort and group by each required dimension including artifactless records."
     relationships:
@@ -696,7 +696,7 @@ artifacts:
   - id: RSP-REQ-132
     type: requirement
     title: "Diagnostic contextual navigation and export"
-    status: draft
+    status: approved
     milestone: M3
     description: "Selected diagnostic export and contextual actions shall preserve exact records and scope completeness."
     relationships:
@@ -708,7 +708,7 @@ artifacts:
   - id: RSP-REQ-133
     type: requirement
     title: "Exact rule and policy explorer"
-    status: draft
+    status: approved
     milestone: M3
     description: "Rule/policy explorer shall expose installed membership, effective settings origins and exact aggregate outcome rows without reevaluation."
     relationships:
@@ -720,7 +720,7 @@ artifacts:
   - id: RSP-REQ-134
     type: requirement
     title: "Waiver explorer search and drill-down"
-    status: draft
+    status: approved
     milestone: M3
     description: "Waiver explorer shall distinguish declared usage, hygiene and matching waived diagnostics and support search/filter/navigation."
     relationships:
@@ -732,7 +732,7 @@ artifacts:
   - id: RSP-REQ-135
     type: requirement
     title: "Workspace preference and reference continuity"
-    status: draft
+    status: approved
     milestone: M3
     description: "Personal preferences, favorites and explicit lists shall retain canonical references across graph absence and valid identity regeneration."
     relationships:
@@ -742,7 +742,7 @@ artifacts:
   - id: RSP-REQ-136
     type: requirement
     title: "Annotation targets and proposal fields"
-    status: draft
+    status: approved
     milestone: M3
     description: "Annotations shall preserve exact structured target identity and optional authored proposal fields without allocating engineering IDs."
     relationships:
@@ -752,7 +752,7 @@ artifacts:
   - id: RSP-REQ-137
     type: requirement
     title: "Immutable revision equality"
-    status: draft
+    status: approved
     milestone: M3
     description: "Immutable contribution equality shall include all canonical immutable fields, not package or local receipt data."
     relationships:
@@ -762,7 +762,7 @@ artifacts:
   - id: RSP-REQ-138
     type: requirement
     title: "All-ingress deletion protection"
-    status: draft
+    status: approved
     milestone: M3
     description: "Deleted immutable content, including locally retained projection bodies unless explicitly retained at original deletion, shall not silently reappear through any ingress or backup merge; reference metadata shall not recreate deleted content."
     relationships:
@@ -772,7 +772,7 @@ artifacts:
   - id: RSP-REQ-139
     type: requirement
     title: "Reference-preserving merge conflict resolution"
-    status: draft
+    status: approved
     milestone: M3
     description: "Preserve-both conflict resolution shall create a fresh mutable identity without remapping immutable original references."
     relationships:
@@ -782,7 +782,7 @@ artifacts:
   - id: RSP-REQ-140
     type: requirement
     title: "Durable handoff groups and receipts"
-    status: draft
+    status: approved
     milestone: M3
     description: "Package receipt membership and personal handoff groups shall persist separately from immutable originals."
     relationships:
@@ -792,7 +792,7 @@ artifacts:
   - id: RSP-REQ-141
     type: requirement
     title: "Target existence before fingerprint comparison"
-    status: draft
+    status: approved
     milestone: M3
     description: "A compatible exact target established absent in a complete applicable population shall compare missing before requiring a current fingerprint."
     relationships:
@@ -802,7 +802,7 @@ artifacts:
   - id: RSP-REQ-142
     type: requirement
     title: "Diagnostic comparison applicability"
-    status: draft
+    status: approved
     milestone: M3
     description: "Diagnostic comparison shall distinguish known disabled scope, incomplete absence and complete absence using established exact original scope, current retained facts and complete applicable population evidence, never client policy reevaluation."
     relationships:
@@ -812,7 +812,7 @@ artifacts:
   - id: RSP-REQ-143
     type: requirement
     title: "Independent artifact and field fingerprints"
-    status: draft
+    status: approved
     milestone: M3
     description: "Artifact and specific target comparisons shall remain independent of unrelated revisions and location."
     relationships:
@@ -822,7 +822,7 @@ artifacts:
   - id: RSP-REQ-144
     type: requirement
     title: "Complete original versus attributed projection"
-    status: draft
+    status: approved
     milestone: M3
     description: "Downstream handoff shall export exact immutable original or distinct projection retaining only the D53 mandatory original fields unconditionally; all other original fields and context shall be explicitly selectable with omission states."
     relationships:
@@ -832,7 +832,7 @@ artifacts:
   - id: RSP-REQ-145
     type: requirement
     title: "Projection disclosure and authority"
-    status: draft
+    status: approved
     milestone: M3
     description: "Projection export shall reject removal of D53 mandatory content, exclude unselected optional values and their implicit fingerprints across every export surface, and separate reviewer text and private information."
     relationships:
@@ -842,7 +842,7 @@ artifacts:
   - id: RSP-REQ-146
     type: requirement
     title: "Response correlation through disclosure projection"
-    status: draft
+    status: approved
     milestone: M3
     description: "Response based on a projection shall retain exact original revision correlation and partial-context provenance."
     relationships:
@@ -852,7 +852,7 @@ artifacts:
   - id: RSP-REQ-147
     type: requirement
     title: "Received feedback organization"
-    status: draft
+    status: approved
     milestone: M3
     description: "Received feedback view shall support independent filter/sort/group controls and reviewer records without altering originals."
     relationships:
@@ -862,7 +862,7 @@ artifacts:
   - id: RSP-REQ-148
     type: requirement
     title: "Installed-wheel self-hosting and scope boundary"
-    status: draft
+    status: approved
     milestone: M3
     description: "Installed candidate wheel shall generate and consult the own-project baseline and a separate valid execution-bearing fixture, preserving authored execution fields and links without inferred future-milestone assessments."
     relationships:
@@ -874,7 +874,7 @@ artifacts:
   - id: RSP-REQ-149
     type: requirement
     title: "Separate manual and automated evidence"
-    status: draft
+    status: approved
     milestone: M3
     description: "Automated rehearsal results and manual permission/accessibility/dependency reviews shall be separately dispositioned."
     relationships:

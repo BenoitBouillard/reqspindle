@@ -4,8 +4,8 @@ artifacts:
   - id: RSP-ADR-010
     type: decision
     title: "Independent local personal workspace"
-    status: draft
-    disposition: proposed
+    status: approved
+    disposition: accepted
     description: "Keep personal review and exchange outside engineering authority."
     relationships:
       - {type: documents, target: RSP-CMP-009}

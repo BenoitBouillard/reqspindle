@@ -4,8 +4,8 @@ artifacts:
   - id: RSP-ADR-009
     type: decision
     title: "Single-run static portal generation"
-    status: draft
-    disposition: proposed
+    status: approved
+    disposition: accepted
     description: "Separate normalized input and deterministic hybrid rendering."
     relationships:
       - {type: documents, target: RSP-CMP-007}

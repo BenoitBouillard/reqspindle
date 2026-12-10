@@ -218,7 +218,7 @@ artifacts:
   - id: RSP-REQ-016
     type: requirement
     title: Static portal
-    status: draft
+    status: approved
     description: ReqSpindle shall generate a browsable static engineering portal that can be served without
       an application backend.
     milestone: M3
@@ -232,7 +232,7 @@ artifacts:
   - id: RSP-REQ-017
     type: requirement
     title: Project dashboard
-    status: draft
+    status: approved
     description: ReqSpindle shall show descriptive artifact counts and available authoritative M1/M2 evaluation summaries
       on a project dashboard, without computing verification or coverage assessment.
     milestone: M3
@@ -246,7 +246,7 @@ artifacts:
   - id: RSP-REQ-018
     type: requirement
     title: Artifact catalogues, search and filters
-    status: draft
+    status: approved
     description: ReqSpindle shall provide catalogues with full-text search and combinable filters across applicable metadata,
       direct relationships and available evaluation information.
     milestone: M3
@@ -260,7 +260,7 @@ artifacts:
   - id: RSP-REQ-019
     type: requirement
     title: Artifact detail and relationship navigation
-    status: draft
+    status: approved
     description: ReqSpindle shall generate addressable artifact pages that show metadata and allow navigation
       to outgoing and incoming related artifacts.
     milestone: M3
@@ -276,7 +276,7 @@ artifacts:
   - id: RSP-REQ-020
     type: requirement
     title: Portal provenance
-    status: draft
+    status: approved
     description: ReqSpindle shall display source keys, Git revisions and workspace state for the collection
       and source locations on artifact pages.
     milestone: M3
@@ -292,7 +292,7 @@ artifacts:
   - id: RSP-REQ-021
     type: requirement
     title: Portal validation issues
-    status: draft
+    status: approved
     description: ReqSpindle shall present validation issues carried into a generated portal with severity
       and the affected artifact or file when available.
     milestone: M3
@@ -308,7 +308,7 @@ artifacts:
   - id: RSP-REQ-022
     type: requirement
     title: Interactive relationship graphs
-    status: draft
+    status: approved
     description: ReqSpindle shall let portal readers explore a focused subgraph by moving between adjacent
       artifacts and filtering by relationship type.
     milestone: M3
@@ -322,7 +322,7 @@ artifacts:
   - id: RSP-REQ-023
     type: requirement
     title: CI and hosting compatibility
-    status: draft
+    status: approved
     description: ReqSpindle shall support noninteractive validation and builds in CI and document GitHub
       Actions and GitHub Pages as compatible examples of its generic CI and static-hosting workflow.
     milestone: M3

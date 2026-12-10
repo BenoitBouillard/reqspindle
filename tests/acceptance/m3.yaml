@@ -3,7 +3,7 @@ artifacts:
   - id: RSP-TST-034
     type: test_case
     title: "Read-only engineering workbench acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -17,7 +17,7 @@ artifacts:
   - id: RSP-TST-035
     type: test_case
     title: "Personal engineering workspace acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -33,7 +33,7 @@ artifacts:
   - id: RSP-TST-036
     type: test_case
     title: "Hybrid navigation acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -47,7 +47,7 @@ artifacts:
   - id: RSP-TST-037
     type: test_case
     title: "Context-aware and personalizable dashboard acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -67,7 +67,7 @@ artifacts:
   - id: RSP-TST-038
     type: test_case
     title: "Unified catalogue engine with specialized views acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -84,7 +84,7 @@ artifacts:
   - id: RSP-TST-039
     type: test_case
     title: "Full-text search with faceted filtering acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -102,7 +102,7 @@ artifacts:
   - id: RSP-TST-040
     type: test_case
     title: "Common artifact page with contextual sections acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -117,7 +117,7 @@ artifacts:
   - id: RSP-TST-041
     type: test_case
     title: "Identity-based URLs acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -131,7 +131,7 @@ artifacts:
   - id: RSP-TST-042
     type: test_case
     title: "Semantic navigation with technical traceability acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -147,7 +147,7 @@ artifacts:
   - id: RSP-TST-043
     type: test_case
     title: "Progressive graph exploration acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -163,7 +163,7 @@ artifacts:
   - id: RSP-TST-044
     type: test_case
     title: "Integrated hierarchy and decomposition graph acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -178,7 +178,7 @@ artifacts:
   - id: RSP-TST-045
     type: test_case
     title: "Integrated diagnostic explorer acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -197,7 +197,7 @@ artifacts:
   - id: RSP-TST-046
     type: test_case
     title: "Integrated rule and policy explorer acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -214,7 +214,7 @@ artifacts:
   - id: RSP-TST-047
     type: test_case
     title: "Dedicated waiver explorer with contextual integration acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -232,7 +232,7 @@ artifacts:
   - id: RSP-TST-048
     type: test_case
     title: "Integrated provenance with configurable source links acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -248,7 +248,7 @@ artifacts:
   - id: RSP-TST-049
     type: test_case
     title: "Adaptive engineering and diagnostic portal acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -267,7 +267,7 @@ artifacts:
   - id: RSP-TST-050
     type: test_case
     title: "Configurable publication policy acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -289,7 +289,7 @@ artifacts:
   - id: RSP-TST-051
     type: test_case
     title: "Generation-oriented build with explicit publication gate acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -312,7 +312,7 @@ artifacts:
   - id: RSP-TST-052
     type: test_case
     title: "Dedicated normalized generator input model acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -334,7 +334,7 @@ artifacts:
   - id: RSP-TST-053
     type: test_case
     title: "Hybrid static portal with progressive enhancement acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -352,7 +352,7 @@ artifacts:
   - id: RSP-TST-054
     type: test_case
     title: "Lightweight modular stack with specialized libraries acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -366,7 +366,7 @@ artifacts:
   - id: RSP-TST-055
     type: test_case
     title: "Local HTTP server required acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -381,7 +381,7 @@ artifacts:
   - id: RSP-TST-056
     type: test_case
     title: "Integrated project configuration with CLI overrides acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -405,7 +405,7 @@ artifacts:
   - id: RSP-TST-057
     type: test_case
     title: "Rich Markdown with controlled rendering acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -424,7 +424,7 @@ artifacts:
   - id: RSP-TST-058
     type: test_case
     title: "Complete engineering data with controlled technical exposure acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -442,7 +442,7 @@ artifacts:
   - id: RSP-TST-059
     type: test_case
     title: "Managed staged generation with safe replacement acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -463,7 +463,7 @@ artifacts:
   - id: RSP-TST-060
     type: test_case
     title: "Responsive engineering workbench with accessible alternatives acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: manual
     level: acceptance
@@ -479,7 +479,7 @@ artifacts:
   - id: RSP-TST-061
     type: test_case
     title: "Progressive loading with bounded interactions acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -495,7 +495,7 @@ artifacts:
   - id: RSP-TST-062
     type: test_case
     title: "Cross-platform deterministic generation acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -515,7 +515,7 @@ artifacts:
   - id: RSP-TST-063
     type: test_case
     title: "Hosting-independent relocatable portal acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -533,7 +533,7 @@ artifacts:
   - id: RSP-TST-064
     type: test_case
     title: "Provider-independent CI contract with reference workflows acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -552,7 +552,7 @@ artifacts:
   - id: RSP-TST-065
     type: test_case
     title: "Stable public portal and development review artifacts acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -571,7 +571,7 @@ artifacts:
   - id: RSP-TST-066
     type: test_case
     title: "Complete review workbench with strict engineering boundaries acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: manual
     level: acceptance
@@ -590,7 +590,7 @@ artifacts:
   - id: RSP-TST-067
     type: test_case
     title: "Layered verification with requirements-based acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: manual
     level: acceptance
@@ -606,7 +606,7 @@ artifacts:
   - id: RSP-TST-068
     type: test_case
     title: "Structured personal workspace with lightweight review organization acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -627,7 +627,7 @@ artifacts:
   - id: RSP-TST-069
     type: test_case
     title: "Structured annotations with optional change proposals acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -648,7 +648,7 @@ artifacts:
   - id: RSP-TST-070
     type: test_case
     title: "Automatic local persistence with structured portable exchange acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -671,7 +671,7 @@ artifacts:
   - id: RSP-TST-071
     type: test_case
     title: "Content-aware annotation provenance with contextual snapshots acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -693,7 +693,7 @@ artifacts:
   - id: RSP-TST-072
     type: test_case
     title: "Structured feedback intake and controlled engineering handoff acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -715,7 +715,7 @@ artifacts:
   - id: RSP-TST-073
     type: test_case
     title: "Dependency and hosting review"
-    status: draft
+    status: approved
     milestone: M3
     method: manual
     level: acceptance
@@ -731,7 +731,7 @@ artifacts:
   - id: RSP-TST-074
     type: test_case
     title: "Manual accessibility and device review"
-    status: draft
+    status: approved
     milestone: M3
     method: manual
     level: acceptance
@@ -746,7 +746,7 @@ artifacts:
   - id: RSP-TST-075
     type: test_case
     title: "Manual publication authority and permissions review"
-    status: draft
+    status: approved
     milestone: M3
     method: manual
     level: acceptance
@@ -762,7 +762,7 @@ artifacts:
   - id: RSP-TST-076
     type: test_case
     title: "Diagnostic build from independently valid envelope acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -776,7 +776,7 @@ artifacts:
   - id: RSP-TST-077
     type: test_case
     title: "Reject untrustworthy common configuration acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -790,7 +790,7 @@ artifacts:
   - id: RSP-TST-078
     type: test_case
     title: "Reject invalid portal options before evaluation acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -804,7 +804,7 @@ artifacts:
   - id: RSP-TST-079
     type: test_case
     title: "Failed build never eligible acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -818,7 +818,7 @@ artifacts:
   - id: RSP-TST-080
     type: test_case
     title: "Transport failure cannot authorize publication acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -832,7 +832,7 @@ artifacts:
   - id: RSP-TST-081
     type: test_case
     title: "Managed destination project compatibility acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -846,7 +846,7 @@ artifacts:
   - id: RSP-TST-082
     type: test_case
     title: "Recovery before new transaction acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -860,7 +860,7 @@ artifacts:
   - id: RSP-TST-083
     type: test_case
     title: "Complete selected diagnostic projection acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -874,7 +874,7 @@ artifacts:
   - id: RSP-TST-084
     type: test_case
     title: "Authored values versus incidental data acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -888,7 +888,7 @@ artifacts:
   - id: RSP-TST-085
     type: test_case
     title: "Separate disclosure authority acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -902,7 +902,7 @@ artifacts:
   - id: RSP-TST-086
     type: test_case
     title: "Exact authorized raster bytes acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -916,7 +916,7 @@ artifacts:
   - id: RSP-TST-087
     type: test_case
     title: "Committed source link encoding acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -930,7 +930,7 @@ artifacts:
   - id: RSP-TST-088
     type: test_case
     title: "Independent media provenance acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -944,7 +944,7 @@ artifacts:
   - id: RSP-TST-089
     type: test_case
     title: "Hybrid domain navigation acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -958,7 +958,7 @@ artifacts:
   - id: RSP-TST-090
     type: test_case
     title: "Dashboard descriptive widget counts acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -972,7 +972,7 @@ artifacts:
   - id: RSP-TST-091
     type: test_case
     title: "Specialized catalogue metadata and columns acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -986,7 +986,7 @@ artifacts:
   - id: RSP-TST-092
     type: test_case
     title: "Catalogue personal actions acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -1000,7 +1000,7 @@ artifacts:
   - id: RSP-TST-093
     type: test_case
     title: "Deterministic authored text search acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -1014,7 +1014,7 @@ artifacts:
   - id: RSP-TST-094
     type: test_case
     title: "Five-state filter algebra acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -1028,7 +1028,7 @@ artifacts:
   - id: RSP-TST-095
     type: test_case
     title: "Scoped diagnostic negatives acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -1042,7 +1042,7 @@ artifacts:
   - id: RSP-TST-096
     type: test_case
     title: "Saved and shared search state acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -1056,7 +1056,7 @@ artifacts:
   - id: RSP-TST-097
     type: test_case
     title: "Detail field availability and lossless copy acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -1070,7 +1070,7 @@ artifacts:
   - id: RSP-TST-098
     type: test_case
     title: "Semantic direct-edge grouping acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -1084,7 +1084,7 @@ artifacts:
   - id: RSP-TST-099
     type: test_case
     title: "Direct edge filtering and catalogue jump acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -1098,7 +1098,7 @@ artifacts:
   - id: RSP-TST-100
     type: test_case
     title: "Shared-node collapse and recenter acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -1112,7 +1112,7 @@ artifacts:
   - id: RSP-TST-101
     type: test_case
     title: "Graph settings save and share acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -1126,7 +1126,7 @@ artifacts:
   - id: RSP-TST-102
     type: test_case
     title: "Coordinated decomposition views acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -1140,7 +1140,7 @@ artifacts:
   - id: RSP-TST-103
     type: test_case
     title: "Diagnostic explorer dimensions acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -1154,7 +1154,7 @@ artifacts:
   - id: RSP-TST-104
     type: test_case
     title: "Diagnostic contextual navigation and export acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -1168,7 +1168,7 @@ artifacts:
   - id: RSP-TST-105
     type: test_case
     title: "Exact rule and policy explorer acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -1182,7 +1182,7 @@ artifacts:
   - id: RSP-TST-106
     type: test_case
     title: "Waiver explorer search and drill-down acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -1196,7 +1196,7 @@ artifacts:
   - id: RSP-TST-107
     type: test_case
     title: "Workspace preference and reference continuity acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -1210,7 +1210,7 @@ artifacts:
   - id: RSP-TST-108
     type: test_case
     title: "Annotation targets and proposal fields acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -1224,7 +1224,7 @@ artifacts:
   - id: RSP-TST-109
     type: test_case
     title: "Immutable revision equality acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -1238,7 +1238,7 @@ artifacts:
   - id: RSP-TST-110
     type: test_case
     title: "All-ingress deletion protection acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -1252,7 +1252,7 @@ artifacts:
   - id: RSP-TST-111
     type: test_case
     title: "Reference-preserving merge conflict resolution acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -1266,7 +1266,7 @@ artifacts:
   - id: RSP-TST-112
     type: test_case
     title: "Durable handoff groups and receipts acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -1280,7 +1280,7 @@ artifacts:
   - id: RSP-TST-113
     type: test_case
     title: "Target existence before fingerprint comparison acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -1294,7 +1294,7 @@ artifacts:
   - id: RSP-TST-114
     type: test_case
     title: "Diagnostic comparison applicability acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -1308,7 +1308,7 @@ artifacts:
   - id: RSP-TST-115
     type: test_case
     title: "Independent artifact and field fingerprints acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -1322,7 +1322,7 @@ artifacts:
   - id: RSP-TST-116
     type: test_case
     title: "Complete original versus attributed projection acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -1336,7 +1336,7 @@ artifacts:
   - id: RSP-TST-117
     type: test_case
     title: "Projection disclosure and authority acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -1350,7 +1350,7 @@ artifacts:
   - id: RSP-TST-118
     type: test_case
     title: "Response correlation through disclosure projection acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -1364,7 +1364,7 @@ artifacts:
   - id: RSP-TST-119
     type: test_case
     title: "Received feedback organization acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -1378,7 +1378,7 @@ artifacts:
   - id: RSP-TST-120
     type: test_case
     title: "Installed-wheel self-hosting and scope boundary acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -1392,7 +1392,7 @@ artifacts:
   - id: RSP-TST-121
     type: test_case
     title: "Separate manual and automated evidence acceptance"
-    status: draft
+    status: approved
     milestone: M3
     method: manual
     level: acceptance

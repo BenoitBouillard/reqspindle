@@ -1,12 +1,6 @@
 # M3 remaining technical and verification deliverables
 
-All 53 human functional decisions are recorded. Fourth independent review of 58fbf01 resolved 24/27 findings, including both Critical findings; two Major blockers SR-012 and SR-002 and one nonblocking Minor SR-024 remained, with no new findings. The fourth correction targets only these residual findings; no new human decision requested. Formal specification approval and implementation authorization remain absent.
-
-## Before specification approval
-
-- Validate the exact corrected checkout with installed released M2 v0.2.0, record actual report, revision and comparison with pinned historical fixture.
-- Independent targeted fifth review of 27 findings (focus on SR-012, SR-002 and nonblocking SR-024; check the 24 resolved findings for regressions), 53 decisions, 93 M3 draft requirements and 140 criterion IDs, including cross-contract consistency, obligation-level trace, independent oracles and protected M1/M2 behavior. Reassess coverage, not just counts.
-- Resolve blocking findings and obtain explicit human approval of the corrected specification revision.
+The fifth independent review of `f923f8579c185fb8707a454774b288882520c8c9` resolved all 27 findings. The project owner explicitly approved that exact specification in [M3 baseline approval](../reviews/m3-baseline-approval.md). All 53 decisions are approved; no remaining specification blocker or owner decision. Preparation and independent review of the implementation plan are authorized, not implementation.
 
 ## Before implementation authorization
 
@@ -22,4 +16,4 @@ All 53 human functional decisions are recorded. Fourth independent review of 58f
 
 Owner/designated authority explicitly authorizes exact accepted release, generator/wheel, payload inventory/digests, audience and destination. GitHub Pages permissions and official target must be verified; no deployment attempted.
 
-Prior independent evidence applies only to the reviewed SHA (latest 58fbf01); revalidate the final corrected candidate. No implementation or new validation execution claimed by this record.
+Prior independent evidence applies to the exact reviewed SHA f923f85. Revalidate the approval-status baseline with released M2 before planning, distinguish expected lifecycle-only effects from regressions, and record actual results. No M3 runtime implementation or execution claimed by this record.

@@ -4,8 +4,8 @@ artifacts:
   - id: RSP-ADR-011
     type: decision
     title: "Controlled portable publication and verification"
-    status: draft
-    disposition: proposed
+    status: approved
+    disposition: accepted
     description: "Keep CI provider neutral and publish only authorized static outputs."
     relationships:
       - {type: documents, target: RSP-CMP-010}
