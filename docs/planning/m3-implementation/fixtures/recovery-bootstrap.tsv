@@ -1,0 +1,15 @@
+id	action	premise	active	anchor	state	exit	eligible
+J-B01	crash before anchor rename	only recognizable temporary intent; no destination changes	prior exact	orphan temp, no anchor	unchanged	terminated	false
+J-B02	crash after intent anchor sync	no parent/stage allocated	prior exact	intent at A	recoverable	terminated	false
+J-B03	restart after empty reservation before ID commit	intent/name and protected parent exact; temp is empty	prior exact	discover intent at A and complete ownership proof	recoverable	0 internal	false
+J-B04	restart after nonempty reservation before ID commit	temp contains foreign bytes	prior exact	retain intent and foreign candidate	recovery_required	2	false
+J-B05	crash after parent no-clobber rename before phase write	final child exists with precommitted ID	prior exact	discover A through ancestors; retain committed ID	recoverable	terminated	false
+J-B06	restart when final parent already exists	final child is known ID and empty; earlier build did not activate	prior exact	reconcile then remove only owned empty normal directories	restored	0 internal	false
+J-B07	restart when final parent replaced	final child is different ID	prior exact	retain anchor/entries with no mutation	recovery_required	2	false
+J-B08	stop immediately after quarantine rename	FS-J06 recognized failed new tree, verified backup O	active absent; backup O exact	restoring; quarantine now at recorded stage name	recovery_required	terminated	false
+J-B09	restart from J-B08	foreign entries absent; verified O and prior association intact	O exact	restore O then flush old association and clear anchor	restored	0 internal	false
+J-B10	NTFS activation sharing violation; backup movable	foreign verifier holds S only	O exact	restore O and old association under lock	restored	2	false
+J-B11	NTFS activation and restoration sharing violations	foreign verifier holds S and O	active absent; both candidates exact	retain anchor, stage, backup and association proof	recovery_required	2	false
+J-B12	overlap loser and then winner after held barrier	writer A holds ancestor, B requests descendant	B leaves its prior bytes exact; A activates only A's new exact inventory	B creates no anchor; A clears its own after verification	B rejected; A activated	B=2 A=0	false for B; A according to own gate
+J-B13	crash after association replace before phase write	new active tree and association exact	S exact	match new association digest before cleanup	recoverable	terminated	false
+J-B14	crash after association remove before phase write	new active tree verified, intended no association	S exact	match intended absence before cleanup	recoverable	terminated	false

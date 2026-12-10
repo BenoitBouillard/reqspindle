@@ -7,6 +7,6 @@
   "WP06": {"name":"Interactive consultation","after":["WP05"],"risk":"high","size":"XL","components":["CMP-008"],"interfaces":["IFC-003","IFC-004"]},
   "WP07": {"name":"Personal persistence and transactions","after":["WP01"],"risk":"high","size":"L","components":["CMP-009"],"interfaces":["IFC-004"]},
   "WP08": {"name":"Feedback and context exchange","after":["WP06","WP07"],"risk":"very high","size":"XL","components":["CMP-008","CMP-009"],"interfaces":["IFC-004"]},
-  "WP09": {"name":"Packaging and trust-bound CI","after":["WP02","WP03","WP04"],"risk":"high","size":"L","components":["CMP-001","CMP-007","CMP-010"],"interfaces":["IFC-005"]},
+  "WP09": {"name":"Packaging and trust-bound CI","after":["WP02","WP03","WP04","WP06","WP08"],"risk":"high","size":"L","components":["CMP-001","CMP-007","CMP-010"],"interfaces":["IFC-005"]},
   "WP10": {"name":"Integrated acceptance and hardening","after":["WP05","WP08","WP09"],"risk":"high","size":"XL","components":["CMP-001","CMP-002","CMP-003","CMP-004","CMP-007","CMP-008","CMP-009","CMP-010"],"interfaces":["IFC-001","IFC-002","IFC-003","IFC-004","IFC-005"]}
 }

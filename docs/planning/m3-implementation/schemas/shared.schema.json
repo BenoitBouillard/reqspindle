@@ -8751,13 +8751,93 @@
             "availability": {
               "const": "established"
             },
+            "origin": {
+              "const": "same_run_policy_adjudicator"
+            },
+            "kind": {
+              "const": "lifecycle_policy"
+            },
             "candidate": {
               "type": "object",
               "properties": {
                 "rule": {
                   "type": "string",
                   "maxLength": 100,
-                  "pattern": "^[A-Z][A-Z_0-9]*(?![\\s\\S])"
+                  "pattern": "^[A-Z][A-Z_0-9]*(?![\\s\\S])",
+                  "not": {
+                    "const": "WAIVER_UNUSED"
+                  }
+                },
+                "artifact": {
+                  "$ref": "https://reqspindle.invalid/schema/artifacts-0.1.schema.json#/$defs/artifactId"
+                },
+                "relationship": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "target": {
+                      "$ref": "https://reqspindle.invalid/schema/artifacts-0.1.schema.json#/$defs/artifactId"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "target"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "rule",
+                "artifact"
+              ],
+              "additionalProperties": false
+            },
+            "context_key": {
+              "enum": [
+                "draft",
+                "in_review",
+                "approved",
+                "obsolete"
+              ]
+            },
+            "original_lifecycle": {
+              "enum": [
+                "draft",
+                "in_review",
+                "approved",
+                "obsolete"
+              ]
+            }
+          },
+          "required": [
+            "availability",
+            "origin",
+            "kind",
+            "candidate",
+            "context_key",
+            "original_lifecycle"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "availability": {
+              "const": "established"
+            },
+            "origin": {
+              "const": "same_run_policy_adjudicator"
+            },
+            "kind": {
+              "const": "waiver_hygiene"
+            },
+            "candidate": {
+              "type": "object",
+              "properties": {
+                "rule": {
+                  "const": "WAIVER_UNUSED"
                 },
                 "artifact": {
                   "$ref": "https://reqspindle.invalid/schema/artifacts-0.1.schema.json#/$defs/artifactId"
@@ -8786,33 +8866,22 @@
               },
               "required": [
                 "rule",
-                "artifact"
+                "artifact",
+                "waiver_rule"
               ],
               "additionalProperties": false
             },
             "context_key": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ]
+              "const": null
             },
             "original_lifecycle": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ]
+              "const": null
             }
           },
           "required": [
             "availability",
+            "origin",
+            "kind",
             "candidate",
             "context_key",
             "original_lifecycle"
@@ -8820,6 +8889,29 @@
           "additionalProperties": false
         }
       ]
+    },
+    "selected_scope": {
+      "type": "object",
+      "properties": {
+        "ordinal": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 999
+        },
+        "record_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+        },
+        "fact": {
+          "$ref": "https://reqspindle.invalid/planning/m3/shared.schema.json#/$defs/diagnostic_scope"
+        }
+      },
+      "required": [
+        "ordinal",
+        "record_sha256",
+        "fact"
+      ],
+      "additionalProperties": false
     }
   }
 }

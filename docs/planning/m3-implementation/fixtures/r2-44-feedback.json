@@ -1,0 +1,21 @@
+{
+  "revisions": [
+    {"id":"R1","contributor":"Ada","package":"P1","target":"A","type":"question","priority":"high","comparison":"changed"},
+    {"id":"R2","contributor":"Bea","package":"P2","target":"B","type":"issue","priority":"low","comparison":"unchanged"},
+    {"id":"R3","contributor":"Ada","package":"P2","target":"A","type":"comment","priority":"high","comparison":"unavailable"}
+  ],
+  "reviews": [
+    {"id":"X1","revision":"R1","reviewer":"X reviewer","progress":"pending","disposition":"recommend_acceptance"},
+    {"id":"X2","revision":"R2","reviewer":"X reviewer","progress":"reviewed","disposition":"undecided"},
+    {"id":"X3","revision":"R3","reviewer":"X reviewer","progress":"in_review","disposition":"undecided"},
+    {"id":"Y1","revision":"R1","reviewer":"Y reviewer","progress":"reviewed","disposition":"recommend_rejection"}
+  ],
+  "select": {"x":{"R1":"X1","R2":"X2","R3":"X3"},"y":{"R1":"Y1","R2":"X2","R3":"X3"},"clear":{"R2":"X2","R3":"X3"}},
+  "expected": {
+    "combined":["R1","R3"],
+    "x":{"progress":{"pending":["R1"],"reviewed":["R2"],"in_review":["R3"]},"disposition":{"recommend_acceptance":["R1"],"recommend_rejection":[],"undecided":["R2","R3"]}},
+    "y":{"progress":{"pending":[],"reviewed":["R1","R2"],"in_review":["R3"]},"disposition":{"recommend_acceptance":[],"recommend_rejection":["R1"],"undecided":["R2","R3"]}},
+    "clear":{"progress":{"pending":[],"reviewed":["R2"],"in_review":["R3"]},"disposition":{"recommend_acceptance":[],"recommend_rejection":[],"undecided":["R2","R3"]}},
+    "unavailable_when_clear":["R1"]
+  }
+}

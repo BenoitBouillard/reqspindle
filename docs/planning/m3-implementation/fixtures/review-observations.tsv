@@ -1,0 +1,29 @@
+criterion	id	fixture	operation	expected
+R2-15	actor-and-requirement-count	r2-15-counts	Build and inspect counts by artifact type.	actor=1, requirement=3, total=4
+R2-15	lifecycle-count	r2-15-counts	Inspect required lifecycle counts before and after hiding optional widgets.	approved=2, draft=2 at both captures
+R2-15	derivation-count	r2-15-counts	Inspect relationship group and toggle widget.	derives_from=2, no inferred score
+R2-19	exact-private-query	r2-19-facets	Search Motor AND status approved AND (tag motor OR tag power); sort ID descending and reload exact state.	[EX-REQ-002, EX-REQ-001]
+R2-23	parent-link	r2-23-relations	Open B then its parent relation.	[B,derives_from,A], related title A, type requirement, status approved, exact A route
+R2-23	verifying-link	r2-23-relations	Open A and visit test group.	[EX-TST-001,verifies,A], related title Readiness test, type test_case, status draft, exact test route
+R2-23	child-link	r2-23-relations	Open A and read child relation.	[B,derives_from,A], related title Alpha, type requirement, status approved, exact B route
+R2-24	filtered-reverse	r2-24-relations	Filter incoming derives_from and sort related title descending.	[EX-REQ-003, EX-REQ-002]
+R2-24	catalogue-jump	r2-24-relations	Follow filtered catalogue link.	EX-REQ-003 and EX-REQ-002 only
+R2-24	clear-filter	r2-24-relations	Clear filter; inspect exhaustive paginated static reverse section.	Three authored incoming tuples from EX-TST-001, EX-REQ-002, EX-REQ-003
+R2-25	canonical-first-collapse	r2-25-canonical-diamond	Root A outbound depth 2; collapse A→B.	Canonical set {A,C,D}, exact edges A→C,C→D
+R2-25	canonical-second-collapse	r2-25-canonical-diamond	Also collapse A→C, then recenter on D.	Before recenter {A}; after recenter roots={D}, depth 2, same direction
+R2-44	combined-filter	r2-44-feedback	Filter Ada AND high AND target A.	[R1,R3]
+R2-44	selected-x-progress	r2-44-feedback	Select X1/X2/X3 and read actual selected reviewer and progress.	R1=X1,X reviewer,pending; R2=X2,X reviewer,reviewed; R3=X3,X reviewer,in_review
+R2-44	selected-x-disposition	r2-44-feedback	Filter each X disposition.	acceptance=[R1]; rejection=[]; undecided=[R2,R3]
+R2-44	selected-y-progress	r2-44-feedback	Switch R1 to Y1, read explicitly selected reviewer and progress.	R1=Y1,Y reviewer,reviewed; pending=[]; reviewed=[R1,R2]; in_review=[R3]
+R2-44	selected-y-disposition	r2-44-feedback	Filter each Y disposition.	acceptance=[]; rejection=[R1]; undecided=[R2,R3]
+R2-44	clear-selected-review	personal-review	Unselect the review for R1 while keeping both records.	R1 progress and disposition=unavailable; R1 not confirmed present or negative under either predicate
+R2-44	preserve-both-records	personal-review	Read back exact X1/Y1 and three originals after switching and clearing.	X1=pending/recommend_acceptance; Y1=reviewed/recommend_rejection; original canonical SHA map unchanged
+R2-39	scope-present	r2-39-scope	Compare exact current adjudicated same core with and without original scope.	unchanged in both
+R2-39	scope-off	r2-39-scope	Remove present diagnostic using exact scoped approved rule off while retaining lifecycle.	not_applicable
+R2-39	scope-changed	r2-39-scope	Change lifecycle to draft with off setting in another context only.	unavailable
+R2-39	scope-no-match	r2-39-scope	Same known scope enabled without match; separately complete and clipped.	missing and unavailable respectively
+R2-39	scope-omitted	r2-39-scope	Omit original scope or unavailable effective settings when exact match absent.	unavailable on both independent variants
+R2-39	scope-unsupported	r2-39-scope	Use unstable unsupported exact identity.	incompatible
+R2-39	scope-artifact-missing	r2-39-scope	Remove candidate from complete graph with complete exact population and no match.	missing without current fingerprint; original bytes unchanged
+UI-03	plain-http-verified-assembly	large-row	Open nested ordinary HTTP origin with isSecureContext=false, load oversized intact row.	Full canonical record bytes match; no SubtleCrypto prerequisite
+UI-03	assembly-mixed-generation	large-row	Substitute descriptor generation, then separately remove a part.	Assembly unavailable; static routes remain and no partial row admitted

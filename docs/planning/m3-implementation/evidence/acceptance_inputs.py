@@ -82,6 +82,26 @@ def main():
             (folder/(name+'.json')).write_bytes(canonical(g))
         else:
             write_project(folder/name,g)
+    # Round-one criterion controls are independent of the shared catalogue.
+    actor=record('EX-ACT-001','actor','Reviewer actor')
+    a=record(ident['A'],'requirement','A','approved')
+    b=record(ident['B'],'requirement','Alpha','approved',relationships=[edge('derives_from',ident['A'])])
+    c=record(ident['C'],'requirement','Beta',relationships=[edge('derives_from',ident['A'])])
+    write_project(folder/'r2-15-counts',[a,b,c,actor])
+    write_project(folder/'r2-23-relations',[a,b,test])
+    write_project(folder/'r2-24-relations',[a,b,c,test])
+    choices=[('Motor','approved','motor'),('Motor','approved','power'),('Motor','draft','motor'),
+             ('Sensor','approved','power'),('Motor','approved','other')]
+    write_project(folder/'r2-19-facets',[record(f'EX-REQ-{i:03d}','requirement',title,status,tags=[tag])
+             for i,(title,status,tag) in enumerate(choices,1)])
+    write_project(folder/'r2-25-canonical-diamond',[
+        record(ident['A'],'requirement','A',relationships=[edge('derives_from',ident['B']),edge('derives_from',ident['C'])]),
+        record(ident['B'],'requirement','B',relationships=[edge('derives_from',ident['D'])]),
+        record(ident['C'],'requirement','C',relationships=[edge('derives_from',ident['D'])]),
+        record(ident['D'],'requirement','D')])
+    write_project(folder/'r2-39-scope',[record(ident['A'],'requirement','A','approved',
+        relationships=[edge('addresses','EX-UC-001')]),record('EX-UC-001','use_case','Scope')])
+    write_project(folder/'large-row',[scaffold|{'body':'\x01'*(3*1024**2)}])
     d52=deepcopy(load('project-config-0.3.valid.json'))
     d52.setdefault('portal',{}).setdefault('publication',{})['policy']='diagnostic_allowed'
     d52['portal']['publication']['require_clean']=False

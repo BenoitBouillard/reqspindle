@@ -59,8 +59,79 @@ def counts(validation, engineering):
     need(n['detected']==n['exported']+n['omitted'] and n['exported']==len(engineering),'diagnostic-arithmetic')
     need(rs['diagnostics_complete']==(n['omitted']==0),'diagnostic-completeness')
 
+def build_transitions(data):
+    stage = data['stages']
+    state = data['destination']['state']
+    active = data['destination']['active_generation_verified'] is True
+    v = data['validation']
+    g = data['generation']
+    settings = data['settings']
+    pub = data['publication']
+    ran = lambda key: stage[key] != 'not_run'
+    done = lambda key: stage[key] == 'completed'
+    for current, previous in (
+        ('portal_options','configuration'), ('engineering_configuration','portal_options'),
+        ('evaluation','destination_authorization'), ('resources','restitution'),
+        ('staging','destination_authorization'), ('staging','restitution'), ('activation','staging')
+    ):
+        need(not ran(current) or done(previous), 'stage-prerequisite')
+    need(not ran('destination_authorization') or stage['engineering_configuration'] in ('completed','rejected'),
+         'destination-admission')
+    need(not ran('evaluation') or done('engineering_configuration'), 'evaluation-admission')
+    need(not ran('restitution') or ran('evaluation') or stage['configuration'] in ('rejected','failed') or
+         stage['engineering_configuration'] in ('rejected','failed'), 'restitution-admission')
+    need(not ran('resources') or done('evaluation') and v['evaluation_complete'], 'resource-admission')
+    need(not ran('staging') or ((done('evaluation') or stage['engineering_configuration']=='rejected') and
+                             v['status'] in ('success','invalid')), 'staging-admission')
+    need(not ran('staging') or not v['evaluation_complete'] or done('resources'), 'staging-resource-prerequisite')
+    need(done('staging') == (g['status']=='verified'), 'staging-binding')
+    need(not active or (done('staging') and ran('activation') and state in ('activated','recovery_required')),
+         'active-stage-binding')
+    need(not done('activation') or active and state=='activated', 'activation-binding')
+    need(state!='activated' or active, 'destination-binding')
+    need(done('eligibility') or data['status']=='failure' and not active, 'eligibility-stage')
+    need(done('portal_options') == (settings is not None), 'settings-availability')
+    if settings:
+        need((pub['policy'],pub['require_clean']) == tuple(settings[k]['value'] for k in
+             ('publication.policy','publication.require_clean')), 'settings-projection')
+        need(data['provenance']['project_id'] == settings['project_id']['value'], 'project-projection')
+    else:
+        need(pub['policy'] is None and pub['require_clean'] is None, 'settings-projection')
+    exits={'success':0,'invalid':1,'failure':2,'not_run':None}
+    need(v['exit_code']==exits[v['status']], 'validation-exit')
+    if v['status']=='not_run':
+        need(all(value is None for key,value in v.items() if key!='status'), 'unrun-validation')
+    if g['status']=='verified':
+        need(v['status'] in ('success','invalid') and
+             (g['mode']=='engineering') == bool(v['evaluation_complete'] and v['integrity']=='valid' and v['graph_available']),
+             'generation-validation')
+    if data['status'] in ('success','gate_rejected'):
+        terminal=tuple(k for k in stage if stage[k] in ('failed','rejected'))
+        need(terminal in ((),('engineering_configuration',)) and done('activation'), 'normal-terminal-lanes')
+    elif done('activation'):
+        need(any(d['code']=='BUILD_RESULT_FAILED' for d in data['diagnostics']['portal']), 'post-activation-failure')
+
+
+def verify_delivery(data, process_exit, manifest_bytes, manifest_record, proof, files):
+    build(data)
+    need(data['exit_code']==process_exit, 'transport-exit')
+    need(data['status']=='success' and data['publication']['eligible'], 'delivery-ineligible')
+    need(manifest_bytes==canonical(manifest_record), 'manifest-exact-bytes')
+    manifest(manifest_record, proof, files)
+    need(data['generation']['manifest_digest']==sha(manifest_bytes) and
+         data['generation']['content_fingerprint']==manifest_record['content_fingerprint'] and
+         data['provenance']==manifest_record['provenance'] and
+         data['generation']['mode']==proof['input']['mode'], 'delivery-payload-binding')
+    published=proof['input']
+    need({k:v for k,v in data['settings'].items() if k!='output_dir'}==published['options'] and
+         data['validation']==published['facts']['validation'] and
+         data['diagnostics']['engineering']==published['diagnostics'],'delivery-established-facts')
+
+
+
 def build(data):
     generation, validation, publication = (data[key] for key in ('generation','validation','publication'))
+    build_transitions(data)
     counts(validation, data['diagnostics']['engineering'])
     active = data['destination']['active_generation_verified'] is True
     verified = generation['status']=='verified'
@@ -108,10 +179,30 @@ def settings(data):
     for item in portal.get('resources',{}).get('include',[]):
         need(not any(part in ('','.','..') for part in item.split('/')) and '\\' not in item and ':' not in item,'pattern-confinement')
 
+def selected_scope(record, entry, ordinal, known_lifecycle=None):
+    need(entry['ordinal']==ordinal and entry['record_sha256']==digest(record),'scope-selected-binding')
+    f=entry['fact']
+    if f['availability']=='unavailable':
+        return
+    need(record.get('identity')==f['candidate'] and record['code']==f['candidate']['rule'],
+         'scope-candidate-binding')
+    need(record.get('outcome') in ('violated','waived'),'scope-policy-only')
+    if f['kind']=='lifecycle_policy':
+        need(f['context_key']==f['original_lifecycle'] and
+             (known_lifecycle is None or known_lifecycle==f['original_lifecycle']),'scope-lifecycle-binding')
+    else:
+        need(record['code']=='WAIVER_UNUSED' and 'waiver_rule' in record['identity'],
+             'scope-hygiene-declaration')
+
+
 def normalized(data):
     counts(data['evaluation'],data['diagnostics'])
     need(len(set(x['code'] for x in data['catalogue']))==43,'installed-rules')
     need(len(data['diagnostics'])==len(data['diagnostic_scope']),'scope-cardinality')
+    graph=data['graph'] or {}
+    lifecycle={x['record']['id']:x['record']['status'] for x in graph.get('artifacts',[])}
+    for i,(record,entry) in enumerate(zip(data['diagnostics'],data['diagnostic_scope'],strict=True)):
+        selected_scope(record,entry,i,lifecycle.get(record.get('artifact_id')))
     if data['mode']=='diagnostic_only':
         need(data['graph'] is None and data['evaluation']['graph_available'] is False,'diagnostic-graph')
     if data['evaluation']['evaluation_complete']:
@@ -172,8 +263,41 @@ def projection(data):
     need({k for k,v in data['omissions'].items() if v=='disclosed'}==set(data['selected']),'omission-selection')
     need(digest(preimage(data))==data['projection_fingerprint'],'projection-digest')
 
+def response_links(responses, projections=(), reviews=()):
+    by_id={r['response_id']:r for r in responses}
+    by_projection={p['projection_id']:p for p in projections}
+    by_review={r['review_id']:r for r in reviews}
+    distinct((r['response_id'] for r in responses),'response-duplicate')
+    for r in responses:
+        partial=r.get('projection',{})
+        p=by_projection.get(partial.get('projection_id'))
+        if p:
+            need(p['original']==r['original'],'response-projection-original')
+            need('projection_fingerprint' not in partial or
+                 p['projection_fingerprint']==partial['projection_fingerprint'],'response-projection-digest')
+        review=by_review.get(r.get('review_id'))
+        if review:
+            need(review['original']==r['original'] and review['reviewer']==r['reviewer'],'response-review-binding')
+        visited={r['response_id']}
+        pred=r.get('previous_response_id')
+        while pred in by_id:
+            need(pred not in visited,'response-predecessor-cycle')
+            visited.add(pred)
+            previous=by_id[pred]
+            need(previous['original']==r['original'] and previous['reviewer']==r['reviewer'],
+                 'response-predecessor-binding')
+            pred=previous.get('previous_response_id')
+
+
 def workspace(data):
     project_refs(data,data['project_id'])
+    lists={item['list_id'] for item in data['review_lists']}
+    for view in data['saved_views']:
+        c=view['criteria']
+        url(c['public'])
+        distinct(((p['kind'],p.get('list_id')) for p in c['private_predicates']),'private-facet-unique')
+        need(all(p['list_id'] in lists for p in c['private_predicates'] if p['kind']=='list'),'private-list-binding')
+    response_links(data['responses'],data['disclosure_projections'],data['review_records'])
     contributions=data['contributions']
     keys={r['contribution_revision_id']:r for r in contributions}
     distinct((r['contribution_revision_id'] for r in contributions),'revision-unique')
@@ -208,7 +332,7 @@ def exchange(data):
         distinct((r['contribution_revision_id'] for r in payload['contributions']),'package-duplicate')
     elif kind=='feedback_response':
         need(bool(payload['responses']),'empty-response')
-        distinct((r['response_id'] for r in payload['responses']),'response-duplicate')
+        response_links(payload['responses'])
 
 def context(data):
     if data['profile']=='field-value-v1':
@@ -232,7 +356,7 @@ def association(data):
         need(len({p['platform'] for p in ids})==1,'ownership-platform')
     else:
         distinct((data[k] for k in ('active_leaf','backup_leaf','stage_leaf','association_leaf')),'transaction-leaves')
-        need(data['phase']=='staging' or data['new_manifest_digest'] is not None,'transaction-prepared-digest')
+        need(data['phase']=='staging' or all(data[k] is not None for k in ('new_manifest_digest','parent','stage_identity')),'transaction-prepared-digest')
 
 def set_field(obj, path, value):
     for key in path[:-1]:
@@ -242,7 +366,7 @@ def set_field(obj, path, value):
 def main():
     proof,data,m,files=proof_fixture()
     stored=load('portal-semantic-proof.json')
-    assert stored=={'preimage':proof,'bootstrap':data,'manifest':m,'files_base64':
+    assert '--write' in sys.argv or stored=={'preimage':proof,'bootstrap':data,'manifest':m,'files_base64':
                     {k:base64.b64encode(v).decode() for k,v in files.items()}}
     p=load('disclosure-cases.json')['projection_cases'][0]['projection']
     w=load('workspace-0.1.valid.json')

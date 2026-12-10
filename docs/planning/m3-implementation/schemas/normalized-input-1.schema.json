@@ -259,7 +259,7 @@
     "diagnostic_scope": {
       "type": "array",
       "items": {
-        "$ref": "https://reqspindle.invalid/planning/m3/shared.schema.json#/$defs/diagnostic_scope"
+        "$ref": "https://reqspindle.invalid/planning/m3/shared.schema.json#/$defs/selected_scope"
       },
       "maxItems": 1000
     },

@@ -43,7 +43,7 @@ B41	snapshot omissions	128	distinct /k000…/k127	append /k128	before-mutation r
 B42	snapshot fingerprint profiles	9	all nine distinct approved profiles	duplicate or unsupported tenth profile	before-mutation rejection
 B43	canonical workspace UTF-8 bytes	12582912	buffer complete workspace fixture using 193 valid contributions with unique IDs, fill body padding until exact	sum one additional ASCII body scalar	before-mutation rejection
 B44	total workspace entity/revision/reference keys	40000	unit counter with 40000 source/target identities and released-valid divided collections where expressible	add one key in independent collection	before-mutation rejection
-B45	workspace annotations	10000	10000 unique short annotations, verified unclipped lower concurrent caps	add ID 10001	before-mutation rejection
+B45	workspace annotations (secondary)	10000	isolated counter 10000; integrated performance_inputs.py receives 6449 minimal records	isolated counter 10001; 6450 minimum-shaped integrated annotations exceed token cap	unit rejects count; integrated rejects bytes before mutation on controlling token cap
 B46	records per immutable kind	20000	20000 unique minimum contributions, or limit-unit fixture where tighter limits preclude simultaneous reach	add ID 20001	before-mutation rejection
 B47	groups lists views per kind	1024	1024 minimal unique records in each kind independently	add ID 1025	before-mutation rejection
 B48	external and secondary refs per entity	128	128 valid distinct refs separately in each list	append ref129	before-mutation rejection

@@ -1055,7 +1055,11 @@
   ],
   "diagnostic_scope": [
     {
-      "availability": "unavailable"
+      "fact": {
+        "availability": "unavailable"
+      },
+      "ordinal": 0,
+      "record_sha256": "6b9a81057dd754547a143bc3a14aef84309889a7321e5871575703909f892d86"
     }
   ],
   "diagnostics": [

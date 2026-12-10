@@ -1,6 +1,6 @@
 # ReqSpindle M3 implementation plan
 
-**Planning status** `M3_IMPLEMENTATION_PLAN_READY_FOR_INDEPENDENT_REVIEW`
+**Planning status** `M3_IMPLEMENTATION_PLAN_REVISED_FOR_INDEPENDENT_FOLLOW_UP`
 
 ## Basis and scope
 
@@ -28,13 +28,21 @@ Use Python, Jinja2, markdown-it-py with allowlisted tokens, the existing JSON Sc
 | Dependency graph and integration checkpoints | [Work packages](m3-implementation/work-packages.md), [machine-readable DAG](m3-implementation/work-packages.json) |
 | Risks, limitations and authorization gates | [Risk register](m3-implementation/risks.md) |
 
-WP01 precedes WP02 single-run build, WP03 filesystem, WP04 generation and WP07 storage. WP04 feeds the static and interactive work WP05→WP06. WP06 and WP07 converge at WP08 exchange; WP02–04 converge at WP09 packaging/CI. WP10 integrates and verifies both branches. The authoritative budget table proposes 8 MiB/resource and 64 MiB total media, 1 GiB generated tree, 16 MiB exchange package, 12 MiB workspace, with separate browser presentation and native performance targets. Tests must distinguish bounded displays from engineering validity.
+WP01 precedes WP02 single-run build, WP03 filesystem, WP04 generation and WP07 storage. WP04 feeds the static and interactive work WP05→WP06. WP06 and WP07 converge at WP08 exchange; WP02–04 support early WP09 packaging/CI. Its final asset-bearing wheel gate additionally requires WP06 and WP08. WP10 integrates and verifies both branches. The authoritative budget table proposes 8 MiB/resource and 64 MiB total media, 1 GiB generated tree, 16 MiB exchange package, 12 MiB workspace, with separate browser presentation and native performance targets. Tests must distinguish bounded displays from engineering validity.
 
-## Planning verification and review gate
+## Round-one corrections and follow-up gate
 
-The pre-completion checkpoint was `d2422ca417c873c8d0827390fa6ae9995a68a66e`, tree `aa7df64cdcd3a3d6dc9b9b42e3e0c0e5f3873120`. The completion change preserves its historical evidence and confines edits to planning material. Eight components and five interfaces retain their ownership across ten acyclic work packages.
+The independent review of `2ac40db37e6d0c2fa39b161428a4bebba7ab9973` (tree `db1092bbdbeb2ef463f0807645de75e8a8bc1893`) is archived at `6da6de9e728a9456b3212043db1c0437f7ff20f3` (tree `a68aa3826483f00fc6873bffa2db22cb19dd6aaa`). It identified eight Major approval blockers and one Minor finding. The revised plan adds addressed counterexamples and exact follow-up controls for those findings.
 
-- P09's technical design covers scoped native filesystem handles, no-clobber recovery and compound failure cases, exact typed number/Unicode canonicalization, selective disclosure and semantic invariants across contract roots. The evidence includes Linux overlayfs feasibility checks, CPython/Node golden vectors, 16 semantic root pairs, linked portal proof and disclosure cases. Native ext4/APFS/NTFS durability, product decoder and browser security remain implementation acceptance obligations.
-- P10 has a registry of separately addressable proposed observations across 93 requirements, 88 cases, 140 criteria and 53 decisions, with fixed fixture recipes, decision tables, manual workflows and proposed environment cells. The released M2 wheel validated eight generated fixture roots. Each future M3 result remains NOT_RUN. Mobile vendor package acquisition and branded device build readback are execution prerequisites with explicitly reviewed substitution if required.
-- The budget protocol reserves 173 UTF-8 bytes, 20 tokens and one container layer for a complete JSON backup. Candidate performance remains unmeasured; historical timing evidence is unchanged. The owner approves budgets and implementation in their separate gates.
-- No new owner functional decision was identified. Submit this exact committed revision for independent technical plan review, with the [recorded probe commands and results](m3-implementation/evidence/completion-probes.txt). The separate approval and authorization gates govern any implementation, acceptance or deployment.
+| Finding | Revised planning deliverable |
+| --- | --- |
+| M3-PLAN-001 | Stable ancestor journal discovery, reservation and identity protocol, distinct crash and restart states, and Windows descendant-handle transitions. [Filesystem](m3-implementation/filesystem.md) |
+| M3-PLAN-002 | Terminal prerequisites and verified delivery checks plus four positive stage lanes and 56 mutation/transport/payload controls. [Architecture](m3-implementation/architecture.md) |
+| M3-PLAN-003 | Same-run selected ordinal, exact post-restitution record digest and discriminated lifecycle/hygiene scope. [Contracts](m3-implementation/contracts.md) |
+| M3-PLAN-004/005 | Closed private saved views with public-only sharing and atomic exact response-to-projection/review/predecessor binding. [Workspace](m3-implementation/workspace.md) |
+| M3-PLAN-006 | Verified descriptor and fragment assembly, portable bundled SHA-256, oversized released-M2 record and nonsecure HTTP acceptance cells. [Consultation](m3-implementation/consultation.md) |
+| M3-PLAN-007 | Specific valid criterion fixtures, separate reviewer/filter transitions, stable semantic evidence addresses, modality-specific cells and missing-result rollup controls. [Verification](m3-implementation/verification.md) |
+| M3-PLAN-008 | Reachable combined workspace/backup boundaries and frozen input, cache, timing and success conditions. [Budgets](m3-implementation/budgets.md) |
+| M3-PLAN-009 | Real frontend and workspace bundles required at the final relocated offline wheel gate. [Work packages](m3-implementation/work-packages.md) |
+
+P09 and P10 remain open pending independent follow-up disposition. This revision proposes corrections for review. Review the [correction probe evidence](m3-implementation/evidence/round1-correction-results.txt) with the intact independent archive. All proposed M3 runtime observations remain NOT_RUN. The numerical limits and acceptance procedures require the existing human gates after independent follow-up. No additional owner functional decision was identified.

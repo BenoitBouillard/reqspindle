@@ -1,0 +1,15 @@
+{
+  "mandatory_results": {
+    "missing":"NOT_RUN",
+    "wrong_candidate":"NOT_RUN",
+    "wrong_fixture_or_cell":"NOT_RUN",
+    "duplicate_conflicting_receipts":"ERROR",
+    "pass":"PASS",
+    "fail":"FAIL",
+    "error":"ERROR",
+    "unapproved_skip":"SKIP",
+    "approved_inapplicable":"INAPPLICABLE"
+  },
+  "pass_gate": "Every mandatory applicable semantic observation has one conforming candidate + tree + fixture hash + environment receipt and PASS; each excluded observation has an independently reviewed applicability disposition for this exact revision.",
+  "separate_authority": "Plan and budget approval, runtime acceptance, and publication require separate authorized records."
+}

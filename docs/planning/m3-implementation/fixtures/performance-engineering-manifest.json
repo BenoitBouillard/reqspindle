@@ -1,0 +1,34 @@
+{
+  "L": {
+    "artifacts": 10000,
+    "edges": 50000,
+    "input_manifest_sha256": "bf2f5eb5a75ade9afba09be44f0f08f226ad268559f5c0681e3c0be2b0df822c",
+    "query_expected_count": 2666,
+    "query_expected_order_sha256": "8bbd2f0a20d14c406ebf454311c81184f125a76a9d815b53b317dd069e46f1de",
+    "source_files": 101
+  },
+  "M": {
+    "artifacts": 1000,
+    "edges": 5000,
+    "input_manifest_sha256": "f2658145fc04129ce1032d7ebdde252617948a0f6a13e8306ca6232986f65a84",
+    "query_expected_count": 266,
+    "query_expected_order_sha256": "4cec844e098731054096a10635ab070bed743033023cb619ec648b02ab54185e",
+    "source_files": 11
+  },
+  "S": {
+    "artifacts": 100,
+    "edges": 300,
+    "input_manifest_sha256": "45d0fe0680d93b9734bc0b455f91249a37f2b2b63e2eb040d5fdde0481d4d94f",
+    "query_expected_count": 26,
+    "query_expected_order_sha256": "bac1b38bff5d796f9ad9f8a6bae4ebc2b193e1d48b383742f516af07528e9f37",
+    "source_files": 2
+  },
+  "T": {
+    "artifacts": 50000,
+    "edges": 250000,
+    "input_manifest_sha256": "a3d055a4aa616045e91305c34b6302c219af6dbc56820db0a6a62da99154f45d",
+    "query_expected_count": 13333,
+    "query_expected_order_sha256": "4a23c81e252235281138b81b645aa8bf7dd2d5ddffe8635903f7e6e9a0dc0cd3",
+    "source_files": 501
+  }
+}

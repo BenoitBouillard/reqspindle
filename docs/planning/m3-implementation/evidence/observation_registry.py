@@ -2,7 +2,8 @@
 import csv
 import json
 from pathlib import Path
-import sys
+import hashlib
+import re
 
 PLAN=Path(__file__).resolve().parents[1]
 FIXTURES=PLAN/'fixtures'
@@ -33,17 +34,28 @@ def expand(criteria):
         group=[]
         for i,expected in enumerate(spec['observations'].split(';'),1):
             assert expected.strip()
-            group.append(record('main',f'o{i:02}',spec['procedure'],expected.strip()))
+            statement=expected.strip()
+            label=re.sub('[^a-z0-9]+','-',statement.lower()).strip('-')[:44].rstrip('-')
+            stable=hashlib.sha256(statement.encode()).hexdigest()[:10]
+            group.append(record('main',f'{label}-{stable}',spec['procedure'],statement))
         if key in {'BASE-04','QA-02'}:
-            for environment in ('AT-W','AT-M','AT-I','AT-A'):
-                modes=('keyboard','screen-reader') if environment in ('AT-W','AT-M') else ('touch','screen-reader')
-                for mode in modes:
-                    for case in rows('manual-observations.tsv'):
-                        subcase=f'{environment}-{mode}'
-                        row=record(subcase,case['id'],case['operation'],case['expected'])
-                        row['environment']=environment
-                        row['method']='manual '+mode+'; WCAG '+case['wcag']
-                        group.append(row)
+            cells={'AT-W-Firefox-NVDA':'screen-reader','AT-W-Chrome-NVDA':'screen-reader',
+                   'AT-W-Edge-NVDA':'screen-reader','AT-W-Firefox':'keyboard',
+                   'AT-W-Chrome':'keyboard','AT-W-Edge':'keyboard','AT-M-Safari':'keyboard',
+                   'AT-M-Safari-VoiceOver':'screen-reader','AT-I-Safari-touch':'touch',
+                   'AT-I-Safari-VoiceOver':'screen-reader','AT-A-Chrome-touch':'touch',
+                   'AT-A-Chrome-TalkBack':'screen-reader','AT-A-Chrome-keyboard':'keyboard'}
+            for cell,mode in cells.items():
+                for case in rows('manual-observations.tsv'):
+                    if mode=='touch' and case['id'] in {'K06','K08','K09','K11','K14','K19'}:
+                        continue
+                    operation=case['operation']
+                    if mode=='touch':
+                        operation='Use touch taps/swipes without a keyboard. '+operation
+                    row=record(cell,case['id'],operation,case['expected'])
+                    row['environment']=cell
+                    row['method']='manual '+mode+'; WCAG '+case['wcag']
+                    group.append(row)
         if key in {'FS-03','R2-07'}:
             for case in rows('recovery-cases.tsv'):
                 if key=='R2-07' and case['id'] not in {'FS-J03','FS-J05','FS-J08'}:
@@ -51,7 +63,7 @@ def expand(criteria):
                 op=case['phase']+' | '+case['precondition']+' | '+case['injection']
                 for field in ('expected_active','expected_journal','expected_association','exit','eligible'):
                     group.append(record(case['id'],field,op,case[field]))
-        if key in {'QA-03','QA-04','QA-05','SEC-04','CFG-A09'}:
+        if key in {'QA-04','QA-05','SEC-04','CFG-A09'}:
             for case in rows('boundary-cases.tsv'):
                 i=int(case['id'][1:])
                 if key=='QA-05' and i not in {*range(33,50),53,54}:
@@ -83,7 +95,7 @@ def expand(criteria):
                 group.append(record('operator',f'not-{a}',f'Apply NOT({a}).',facets['not'][i]))
         if key in {'R2-41','R2-42','R2-43','R2-35','R2-37'}:
             data=json.loads((FIXTURES/'disclosure-cases.json').read_bytes())
-            if key in ('R2-41','R2-42'):
+            if key=='R2-41':
                 for case in data['projection_cases']:
                     p=case['projection']
                     op='Apply canonical disclosure selection '+case['id']+' against pinned original.'
@@ -92,11 +104,45 @@ def expand(criteria):
                     group.append(record(subcase,'projection-id',op,'Repeat reuses exact specimen ID after initial fixture allocation: '+p['projection_id']))
                     for field,label in p['omissions'].items():
                         group.append(record(subcase,field,op,'Omission label '+label+
-                                            ('; value equals fixture exactly' if label=='disclosed' else '; value absent in all seven output surfaces')))
+                                            ('; value equals fixture exactly' if label=='disclosed' else '; value absent')))
+            elif key=='R2-42':
+                for sink in ('preview','json','markdown','filename','metadata','index','preimage'):
+                    for field in sorted(data['optional_values']):
+                        group.append(record(sink,field,'Produce the minimal projection and inspect '+sink+'.',
+                                            'Exact fixture sentinel for '+field+' absent.'))
+                for field in ('project-id','annotation-id','revision-id','contributor','annotation-type','target','body'):
+                    group.append(record('missing-mandatory',field,'Omit only '+field+'.','Reject export before creating any projection.'))
             else:
+                applies={'R2-43':{'response-late-original'},'R2-35':{'delete-default','retain-exact','incoming-tombstone','restore'},
+                         'R2-37':{'delete-default','restore'}}[key]
                 for seq in data['sequences']:
+                    if seq['id'] not in applies:
+                        continue
                     for i,(op,expected) in enumerate(zip(seq['input'],seq['expected'],strict=True),1):
-                        group.append(record(seq['id'],f'step-{i}',op,expected))
+                        token=hashlib.sha256(op.encode()).hexdigest()[:10]
+                        group.append(record(seq['id'],f'event-{token}',op,expected))
+        for case in rows('review-observations.tsv'):
+            if case['criterion']==key:
+                row=record('review-control',case['id'],case['operation'],case['expected'])
+                row['fixture_variant']=case['fixture']
+                if case['fixture'] in ('r2-44-feedback','personal-review'):
+                    row['fixture_source']='fixtures/r2-44-feedback.json'
+                elif case['fixture'].startswith('r2-') or case['fixture']=='large-row':
+                    row['fixture_source']='evidence/acceptance_inputs.py'
+                group.append(row)
+        if key in {'FS-03','R2-07'}:
+            for case in rows('recovery-bootstrap.tsv'):
+                for field in ('active','anchor','state','exit','eligible'):
+                    row=record(case['id'],field,case['action']+' | '+case['premise'],case[field])
+                    row['fixture_source']='fixtures/recovery-bootstrap.tsv'
+                    group.append(row)
+        if key=='QA-03':
+            for case in rows('performance-cells.tsv'):
+                for measure in ('start','stop','oracle','target'):
+                    row=record(case['id'],measure,case['workload'],case[measure])
+                    row['fixture_source']='fixtures/performance-cells.tsv'
+                    row['environment']=case['cell']
+                    group.append(row)
         groups[key]=group
     ids=[obs['id'] for group in groups.values() for obs in group]
     assert len(ids)==len(set(ids))

@@ -1,0 +1,18 @@
+id	cell	workload	start	stop	oracle	target
+P-BUILD-S	N-L/N-M/N-W	engineering S, fresh external output and new installed wheel process	Process spawn	Delivered exit and verified manifest receipt	Exact 100/300 engineering counts and complete verified tree	p95 ≤2 s
+P-BUILD-M	N-L/N-M/N-W	engineering M, fresh external output and new installed wheel process	Process spawn	Delivered exit and verified manifest receipt	Exact 1000/5000 engineering counts and complete verified tree	p95 ≤5 s
+P-BUILD-L	N-L/N-M/N-W	engineering L, fresh external output and new installed wheel process	Process spawn	Delivered exit and verified manifest receipt	Exact 10000/50000 engineering counts and complete verified tree	p95 ≤20 s
+P-BUILD-T	N-L/N-M/N-W	engineering T, fresh external output and new installed wheel process	Process spawn	Delivered exit and verified manifest receipt	Exact 50000/250000 engineering counts and complete verified tree	p95 ≤90 s
+P-STATIC-D	P-D	M cold or warm as distinct cache repetitions	Navigation start	First visible usable status/count/nav frame	Static result exact and no eager assembly	p95 ≤1 s
+P-STATIC-M	P-M	M cold or warm as distinct cache repetitions	Navigation start	First visible usable status/count/nav frame	Static result exact and no eager assembly	p95 ≤2.5 s
+P-READY-D	P-D	M cold or warm as distinct cache repetitions	Navigation start	First ready frame with working query/focus controls	Initial transfer bytes recorded independently; no eager assembly	p95 ≤1.5 s
+P-READY-M	P-M	M cold or warm as distinct cache repetitions	Navigation start	First ready frame with working query/focus controls	Same exact route/menu fixtures	p95 ≤3.5 s
+P-SEARCH-WARM	P-D	M warm, query motor speed, requirements, ID asc	Query submit	First frame with verified confirmed count and first results	Exact ordered hits match independent manifest	p95 ≤200 ms
+P-SEARCH-COLD	P-D	M cold, same query	Query submit	First frame with verified confirmed count and first results	Exact ordered hits match independent manifest	p95 ≤800 ms
+P-SEARCH-LARGE	P-D	L warm, same query	Query submit	First frame with verified confirmed count and first results	Complete ordered hits match independent manifest	p95 ≤1.5 s
+P-SEARCH-CANCEL	P-D	M cold click cancel after published pending marker	Cancel activation	First frame with canceled work and no obsolete results	No late stale result commits	p95 ≤100 ms
+P-GRAPH	P-D	M warm, EX-REQ-001 outbound depth 1, allocated_to only	Expand activation	First frame with eight accessible nodes and seven typed edges	EX-REQ-001 + EX-CMP-001…007	p95 ≤150 ms
+P-PREVIEW-M	P-D	1 MiB incoming package from pinned manifest	Bytes admitted	Complete preview shows two conflicts	Exact package and both conflicts	p95 ≤1 s
+P-MERGE-M	P-D	Same preview completed and all conflicts choose incoming	Confirmed operation activation	IDB complete and verified readback	Match expected workspace except transaction UUID	p95 ≤2 s
+P-PREVIEW-NEAR	P-D	12,583,085 byte incoming package from pinned manifest	Bytes admitted	Complete preview shows 20 conflicts	Exact package and twenty conflicts	p95 ≤4 s
+P-MERGE-NEAR	P-D	Same near preview; all conflicts choose incoming	Confirmed operation activation	IDB complete and verified readback	Match expected workspace except transaction UUID	p95 ≤6 s

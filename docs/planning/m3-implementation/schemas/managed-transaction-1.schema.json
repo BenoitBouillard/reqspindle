@@ -87,75 +87,82 @@
           ]
         },
         "parent": {
-          "oneOf": [
+          "anyOf": [
             {
-              "type": "object",
-              "properties": {
-                "platform": {
-                  "enum": [
-                    "linux",
-                    "macos"
-                  ]
-                },
-                "device": {
-                  "type": "string",
-                  "maxLength": 32,
-                  "pattern": "^[0-9]+$"
-                },
-                "inode": {
-                  "type": "string",
-                  "maxLength": 32,
-                  "pattern": "^[0-9]+$"
-                },
-                "birth_ns": {
-                  "anyOf": [
-                    {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "platform": {
+                      "enum": [
+                        "linux",
+                        "macos"
+                      ]
+                    },
+                    "device": {
                       "type": "string",
                       "maxLength": 32,
                       "pattern": "^[0-9]+$"
                     },
-                    {
-                      "type": "null"
+                    "inode": {
+                      "type": "string",
+                      "maxLength": 32,
+                      "pattern": "^[0-9]+$"
+                    },
+                    "birth_ns": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "maxLength": 32,
+                          "pattern": "^[0-9]+$"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
                     }
-                  ]
+                  },
+                  "required": [
+                    "platform",
+                    "device",
+                    "inode",
+                    "birth_ns"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "platform": {
+                      "const": "windows"
+                    },
+                    "volume": {
+                      "type": "string",
+                      "maxLength": 80
+                    },
+                    "file_id": {
+                      "type": "string",
+                      "maxLength": 32,
+                      "pattern": "^[0-9a-f]{32}$"
+                    },
+                    "created_filetime": {
+                      "type": "string",
+                      "maxLength": 32,
+                      "pattern": "^[0-9]+$"
+                    }
+                  },
+                  "required": [
+                    "platform",
+                    "volume",
+                    "file_id",
+                    "created_filetime"
+                  ],
+                  "additionalProperties": false
                 }
-              },
-              "required": [
-                "platform",
-                "device",
-                "inode",
-                "birth_ns"
-              ],
-              "additionalProperties": false
+              ]
             },
             {
-              "type": "object",
-              "properties": {
-                "platform": {
-                  "const": "windows"
-                },
-                "volume": {
-                  "type": "string",
-                  "maxLength": 80
-                },
-                "file_id": {
-                  "type": "string",
-                  "maxLength": 32,
-                  "pattern": "^[0-9a-f]{32}$"
-                },
-                "created_filetime": {
-                  "type": "string",
-                  "maxLength": 32,
-                  "pattern": "^[0-9]+$"
-                }
-              },
-              "required": [
-                "platform",
-                "volume",
-                "file_id",
-                "created_filetime"
-              ],
-              "additionalProperties": false
+              "type": "null"
             }
           ]
         },
@@ -374,75 +381,82 @@
           ]
         },
         "stage_identity": {
-          "oneOf": [
+          "anyOf": [
             {
-              "type": "object",
-              "properties": {
-                "platform": {
-                  "enum": [
-                    "linux",
-                    "macos"
-                  ]
-                },
-                "device": {
-                  "type": "string",
-                  "maxLength": 32,
-                  "pattern": "^[0-9]+$"
-                },
-                "inode": {
-                  "type": "string",
-                  "maxLength": 32,
-                  "pattern": "^[0-9]+$"
-                },
-                "birth_ns": {
-                  "anyOf": [
-                    {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "platform": {
+                      "enum": [
+                        "linux",
+                        "macos"
+                      ]
+                    },
+                    "device": {
                       "type": "string",
                       "maxLength": 32,
                       "pattern": "^[0-9]+$"
                     },
-                    {
-                      "type": "null"
+                    "inode": {
+                      "type": "string",
+                      "maxLength": 32,
+                      "pattern": "^[0-9]+$"
+                    },
+                    "birth_ns": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "maxLength": 32,
+                          "pattern": "^[0-9]+$"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
                     }
-                  ]
+                  },
+                  "required": [
+                    "platform",
+                    "device",
+                    "inode",
+                    "birth_ns"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "platform": {
+                      "const": "windows"
+                    },
+                    "volume": {
+                      "type": "string",
+                      "maxLength": 80
+                    },
+                    "file_id": {
+                      "type": "string",
+                      "maxLength": 32,
+                      "pattern": "^[0-9a-f]{32}$"
+                    },
+                    "created_filetime": {
+                      "type": "string",
+                      "maxLength": 32,
+                      "pattern": "^[0-9]+$"
+                    }
+                  },
+                  "required": [
+                    "platform",
+                    "volume",
+                    "file_id",
+                    "created_filetime"
+                  ],
+                  "additionalProperties": false
                 }
-              },
-              "required": [
-                "platform",
-                "device",
-                "inode",
-                "birth_ns"
-              ],
-              "additionalProperties": false
+              ]
             },
             {
-              "type": "object",
-              "properties": {
-                "platform": {
-                  "const": "windows"
-                },
-                "volume": {
-                  "type": "string",
-                  "maxLength": 80
-                },
-                "file_id": {
-                  "type": "string",
-                  "maxLength": 32,
-                  "pattern": "^[0-9a-f]{32}$"
-                },
-                "created_filetime": {
-                  "type": "string",
-                  "maxLength": 32,
-                  "pattern": "^[0-9]+$"
-                }
-              },
-              "required": [
-                "platform",
-                "volume",
-                "file_id",
-                "created_filetime"
-              ],
-              "additionalProperties": false
+              "type": "null"
             }
           ]
         },
@@ -1303,6 +1317,74 @@
             "cleanup",
             "restoring"
           ]
+        },
+        "anchor": {
+          "$ref": "#/$defs/native_identity"
+        },
+        "destination_suffix": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[^/\\\\]+$"
+          },
+          "minItems": 1
+        },
+        "allocations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "parent": {
+                "$ref": "#/$defs/native_identity"
+              },
+              "temp_leaf": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120,
+                "pattern": "^[^/\\\\]+$"
+              },
+              "final_leaf": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120,
+                "pattern": "^[^/\\\\]+$"
+              },
+              "purpose": {
+                "enum": [
+                  "parent",
+                  "stage"
+                ]
+              },
+              "state": {
+                "enum": [
+                  "intent",
+                  "bound",
+                  "published"
+                ]
+              },
+              "identity": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/native_identity"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "parent",
+              "temp_leaf",
+              "final_leaf",
+              "purpose",
+              "state",
+              "identity"
+            ],
+            "additionalProperties": false
+          }
         }
       },
       "required": [
@@ -1322,7 +1404,10 @@
         "owned_stage_entries",
         "cleanup_inventory",
         "created_parents",
-        "phase"
+        "phase",
+        "anchor",
+        "destination_suffix",
+        "allocations"
       ],
       "additionalProperties": false
     },
@@ -2002,75 +2087,82 @@
           ]
         },
         "parent": {
-          "oneOf": [
+          "anyOf": [
             {
-              "type": "object",
-              "properties": {
-                "platform": {
-                  "enum": [
-                    "linux",
-                    "macos"
-                  ]
-                },
-                "device": {
-                  "type": "string",
-                  "maxLength": 32,
-                  "pattern": "^[0-9]+$"
-                },
-                "inode": {
-                  "type": "string",
-                  "maxLength": 32,
-                  "pattern": "^[0-9]+$"
-                },
-                "birth_ns": {
-                  "anyOf": [
-                    {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "platform": {
+                      "enum": [
+                        "linux",
+                        "macos"
+                      ]
+                    },
+                    "device": {
                       "type": "string",
                       "maxLength": 32,
                       "pattern": "^[0-9]+$"
                     },
-                    {
-                      "type": "null"
+                    "inode": {
+                      "type": "string",
+                      "maxLength": 32,
+                      "pattern": "^[0-9]+$"
+                    },
+                    "birth_ns": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "maxLength": 32,
+                          "pattern": "^[0-9]+$"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
                     }
-                  ]
+                  },
+                  "required": [
+                    "platform",
+                    "device",
+                    "inode",
+                    "birth_ns"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "platform": {
+                      "const": "windows"
+                    },
+                    "volume": {
+                      "type": "string",
+                      "maxLength": 80
+                    },
+                    "file_id": {
+                      "type": "string",
+                      "maxLength": 32,
+                      "pattern": "^[0-9a-f]{32}$"
+                    },
+                    "created_filetime": {
+                      "type": "string",
+                      "maxLength": 32,
+                      "pattern": "^[0-9]+$"
+                    }
+                  },
+                  "required": [
+                    "platform",
+                    "volume",
+                    "file_id",
+                    "created_filetime"
+                  ],
+                  "additionalProperties": false
                 }
-              },
-              "required": [
-                "platform",
-                "device",
-                "inode",
-                "birth_ns"
-              ],
-              "additionalProperties": false
+              ]
             },
             {
-              "type": "object",
-              "properties": {
-                "platform": {
-                  "const": "windows"
-                },
-                "volume": {
-                  "type": "string",
-                  "maxLength": 80
-                },
-                "file_id": {
-                  "type": "string",
-                  "maxLength": 32,
-                  "pattern": "^[0-9a-f]{32}$"
-                },
-                "created_filetime": {
-                  "type": "string",
-                  "maxLength": 32,
-                  "pattern": "^[0-9]+$"
-                }
-              },
-              "required": [
-                "platform",
-                "volume",
-                "file_id",
-                "created_filetime"
-              ],
-              "additionalProperties": false
+              "type": "null"
             }
           ]
         },
@@ -2289,75 +2381,82 @@
           ]
         },
         "stage_identity": {
-          "oneOf": [
+          "anyOf": [
             {
-              "type": "object",
-              "properties": {
-                "platform": {
-                  "enum": [
-                    "linux",
-                    "macos"
-                  ]
-                },
-                "device": {
-                  "type": "string",
-                  "maxLength": 32,
-                  "pattern": "^[0-9]+$"
-                },
-                "inode": {
-                  "type": "string",
-                  "maxLength": 32,
-                  "pattern": "^[0-9]+$"
-                },
-                "birth_ns": {
-                  "anyOf": [
-                    {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "platform": {
+                      "enum": [
+                        "linux",
+                        "macos"
+                      ]
+                    },
+                    "device": {
                       "type": "string",
                       "maxLength": 32,
                       "pattern": "^[0-9]+$"
                     },
-                    {
-                      "type": "null"
+                    "inode": {
+                      "type": "string",
+                      "maxLength": 32,
+                      "pattern": "^[0-9]+$"
+                    },
+                    "birth_ns": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "maxLength": 32,
+                          "pattern": "^[0-9]+$"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
                     }
-                  ]
+                  },
+                  "required": [
+                    "platform",
+                    "device",
+                    "inode",
+                    "birth_ns"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "platform": {
+                      "const": "windows"
+                    },
+                    "volume": {
+                      "type": "string",
+                      "maxLength": 80
+                    },
+                    "file_id": {
+                      "type": "string",
+                      "maxLength": 32,
+                      "pattern": "^[0-9a-f]{32}$"
+                    },
+                    "created_filetime": {
+                      "type": "string",
+                      "maxLength": 32,
+                      "pattern": "^[0-9]+$"
+                    }
+                  },
+                  "required": [
+                    "platform",
+                    "volume",
+                    "file_id",
+                    "created_filetime"
+                  ],
+                  "additionalProperties": false
                 }
-              },
-              "required": [
-                "platform",
-                "device",
-                "inode",
-                "birth_ns"
-              ],
-              "additionalProperties": false
+              ]
             },
             {
-              "type": "object",
-              "properties": {
-                "platform": {
-                  "const": "windows"
-                },
-                "volume": {
-                  "type": "string",
-                  "maxLength": 80
-                },
-                "file_id": {
-                  "type": "string",
-                  "maxLength": 32,
-                  "pattern": "^[0-9a-f]{32}$"
-                },
-                "created_filetime": {
-                  "type": "string",
-                  "maxLength": 32,
-                  "pattern": "^[0-9]+$"
-                }
-              },
-              "required": [
-                "platform",
-                "volume",
-                "file_id",
-                "created_filetime"
-              ],
-              "additionalProperties": false
+              "type": "null"
             }
           ]
         },
@@ -3218,6 +3317,74 @@
             "cleanup",
             "restoring"
           ]
+        },
+        "anchor": {
+          "$ref": "#/$defs/native_identity"
+        },
+        "destination_suffix": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[^/\\\\]+$"
+          },
+          "minItems": 1
+        },
+        "allocations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "parent": {
+                "$ref": "#/$defs/native_identity"
+              },
+              "temp_leaf": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120,
+                "pattern": "^[^/\\\\]+$"
+              },
+              "final_leaf": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120,
+                "pattern": "^[^/\\\\]+$"
+              },
+              "purpose": {
+                "enum": [
+                  "parent",
+                  "stage"
+                ]
+              },
+              "state": {
+                "enum": [
+                  "intent",
+                  "bound",
+                  "published"
+                ]
+              },
+              "identity": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/native_identity"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "parent",
+              "temp_leaf",
+              "final_leaf",
+              "purpose",
+              "state",
+              "identity"
+            ],
+            "additionalProperties": false
+          }
         }
       },
       "required": [
@@ -3237,7 +3404,10 @@
         "owned_stage_entries",
         "cleanup_inventory",
         "created_parents",
-        "phase"
+        "phase",
+        "anchor",
+        "destination_suffix",
+        "allocations"
       ],
       "additionalProperties": false
     }

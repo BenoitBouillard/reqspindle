@@ -109,7 +109,7 @@
             "pattern": "\\S"
           },
           "criteria": {
-            "$ref": "https://reqspindle.invalid/planning/m3/url-state-1.schema.json"
+            "$ref": "https://reqspindle.invalid/planning/m3/workspace-0.1.schema.json#/$defs/local_view_criteria"
           },
           "entity_revision": {
             "type": "string",
@@ -2464,6 +2464,137 @@
         "project_id",
         "target",
         "generation_id"
+      ],
+      "additionalProperties": false
+    },
+    "local_view_criteria": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "project_id": {
+          "type": "string",
+          "maxLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+        },
+        "public": {
+          "$ref": "https://reqspindle.invalid/planning/m3/url-state-1.schema.json"
+        },
+        "private_predicates": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "const": "favorite"
+                  },
+                  "values": {
+                    "type": "array",
+                    "items": {
+                      "type": "boolean"
+                    },
+                    "maxItems": 2,
+                    "minItems": 1,
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "kind",
+                  "values"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "const": "list"
+                  },
+                  "list_id": {
+                    "type": "string",
+                    "maxLength": 36,
+                    "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+                  },
+                  "values": {
+                    "type": "array",
+                    "items": {
+                      "type": "boolean"
+                    },
+                    "maxItems": 2,
+                    "minItems": 1,
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "kind",
+                  "list_id",
+                  "values"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "const": "review"
+                  },
+                  "values": {
+                    "type": "array",
+                    "items": {
+                      "enum": [
+                        "none",
+                        "pending",
+                        "in_progress",
+                        "reviewed"
+                      ]
+                    },
+                    "maxItems": 4,
+                    "minItems": 1,
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "kind",
+                  "values"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "const": "annotation"
+                  },
+                  "values": {
+                    "type": "array",
+                    "items": {
+                      "type": "boolean"
+                    },
+                    "maxItems": 2,
+                    "minItems": 1,
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "kind",
+                  "values"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "maxItems": 32,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "v",
+        "project_id",
+        "public",
+        "private_predicates"
       ],
       "additionalProperties": false
     }
