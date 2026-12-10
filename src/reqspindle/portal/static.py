@@ -10,6 +10,7 @@ from jinja2 import Environment, PackageLoader, StrictUndefined, select_autoescap
 from ..configuration import identity_key
 from ..report import render_json
 from ..schema import TYPES
+from .data import write_portal_data
 from .identity import GENERATION_FILE, generation_proof, route_for_artifact
 from .inventory import InventoryEntry, StageSink
 from .render import Media, render_markdown
@@ -108,6 +109,7 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version):
     )
     media = emit_media(normalized["resources"], sink)
     sink.write(GENERATION_FILE, encoded)
+    bootstrap = write_portal_data(proof, generation_id, sink)
     render = ENVIRONMENT.get_template("status.html")
     semantic = proof["input"]
     status = _status(proof)
@@ -123,6 +125,7 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version):
              rows_title="Records", sections=(), links=()):
         html = render.render(
             title=title, theme=theme, generation_id=generation_id, css=css_path, navigation=NAVIGATION,
+            bootstrap=bootstrap,
             page=path, href=lambda target: relpath(target, dirname(path) or "."), status=status,
             rows=rows, rows_title=rows_title, first_row=first_row, sections=sections, links=links,
             pages=pages, unavailable=unavailable,

@@ -150,13 +150,15 @@ def test_consumer_rejects_rebound_d52_facts(section, key, value):
 
 @pytest.mark.parametrize("diagnostic_only", [False, True])
 def test_installed_orchestration_and_real_disk_stage(project_factory, tmp_path, diagnostic_only):
-    from posixpath import normpath, join, dirname
     from html.parser import HTMLParser
+    from posixpath import dirname, join, normpath
+    import sys
 
     from reqspindle.filesystem import open_directory
     from reqspindle.portal.identity import manifest_for_proof
     from reqspindle.portal.inventory import StageSink
     from reqspindle.portal.stage_verification import verify_staged_inventory
+    from reqspindle.portal.stage_writer import PosixStageWriter
     from reqspindle.portal.static import render_status_pages
     from reqspindle.report import render_json
 
@@ -166,7 +168,7 @@ def test_installed_orchestration_and_real_disk_stage(project_factory, tmp_path, 
             'config_version: "0.3"\nproject: Demo\nsources: []\n', encoding="utf-8",
         )
     root = tmp_path / "stage"
-    root.mkdir()
+    root.mkdir(mode=0o700)
 
     class DiskStage(RecordStages):
         def stage(self, normalized):
@@ -175,11 +177,16 @@ def test_installed_orchestration_and_real_disk_stage(project_factory, tmp_path, 
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_bytes(data)
 
-            sink = StageSink(write)
-            render_status_pages(normalized, sink, generator_version="0.3.0")
-            proof = (root / "generation.json").read_bytes()
-            write("manifest.json", render_json(manifest_for_proof(json.loads(proof), sink.entries())))
             with open_directory(root) as directory:
+                native_stage = PosixStageWriter(directory) if sys.platform in {"linux", "darwin"} else None
+                sink = StageSink(native_stage.write if native_stage else write)
+                render_status_pages(normalized, sink, generator_version="0.3.0")
+                proof = (root / "generation.json").read_bytes()
+                manifest = render_json(manifest_for_proof(json.loads(proof), sink.entries()))
+                if native_stage:
+                    native_stage.seal(manifest)
+                else:
+                    write("manifest.json", manifest)
                 inventory = verify_staged_inventory(directory, proof, sink.entries())
             return VerifiedStage(normalized["mode"], inventory.content_fingerprint, inventory.manifest_digest)
 

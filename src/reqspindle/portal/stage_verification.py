@@ -10,6 +10,7 @@ from ..report import render_json
 from .canonical import json_value, read_json
 from .identity import PROOF_SCHEMA, manifest_for_proof
 from .inventory import MANIFEST, MAX_TREE_BYTES, InventoryEntry, path_parts, verify_inventory
+from .resources import media_route
 
 _CHUNK = 1024 * 1024
 
@@ -80,6 +81,12 @@ def verify_staged_inventory(root: Directory, expected_proof: bytes,
         entry = indexed.get(asset["path"])
         if entry is None or entry.wire() != asset:
             raise ValueError("Staged asset differs from the generation proof")
+    authorized_media = {
+        media_route(resource): InventoryEntry(media_route(resource), resource["size"], resource["sha256"])
+        for resource in proof["input"]["resources"]
+    }
+    if {path: entry for path, entry in indexed.items() if path.startswith("media/")} != authorized_media:
+        raise ValueError("Staged media does not match the authorized resource population")
     root_info = _directory_info(root)
     if unsafe_stat(root_info) or not stat.S_ISDIR(root_info.st_mode):
         raise ValueError("Stage root is not a trusted directory")

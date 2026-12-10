@@ -1,0 +1,91 @@
+"""Canonical versioned shard layout for the static consultation payload."""
+
+from hashlib import sha256
+
+from ..report import render_json
+from ..schema import portal_schema, validator
+
+SHARD_TARGET = 256 * 1024
+SHARD_LIMIT = 16 * 1024 * 1024
+BOOTSTRAP_LIMIT = 8 * 1024 * 1024
+ASSEMBLY_LIMIT = 64 * 1024 * 1024
+PART_SIZE = 1024 * 1024
+SCHEMA = validator(portal_schema("portal-data-0.1"))
+
+
+def write_portal_data(proof, generation, sink):
+    """Emit the available populations and a digest-addressed directory."""
+    if sha256(render_json(proof)).hexdigest() != generation:
+        raise ValueError("Portal data must bind to the exact generation proof")
+    semantic = proof["input"]
+
+    def wrap(kind, **data):
+        return {"schema_version": "0.1", "generation_id": generation, "kind": kind, **data}
+
+    def emit(document, key=None):
+        SCHEMA.validate(document)
+        raw = render_json(document)
+        kind = document["kind"]
+        if len(raw) > SHARD_LIMIT:
+            if key is None or len(raw) > ASSEMBLY_LIMIT:
+                raise ValueError("Portal projection exceeds the approved assembled row budget")
+            digest = sha256(raw).hexdigest()
+            parts = []
+            for ordinal, offset in enumerate(range(0, len(raw), PART_SIZE)):
+                chunk = raw[offset:offset + PART_SIZE]
+                entry = sink.write(f"parts/{generation}/{digest}/{ordinal:02d}.bin", chunk)
+                parts.append({"ordinal": ordinal, "offset": offset, **entry.wire()})
+            return emit(wrap("assembly", record_key=key, row_kind=kind, row_size=len(raw),
+                             row_sha256=digest, part_count=len(parts), parts=parts))
+        digest = sha256(raw).hexdigest()
+        entry = sink.write(f"data/{digest}.json", raw)
+        return {**entry.wire(), "kind": kind}
+
+    def partition(kind, member, values, identify=None):
+        descriptors = []
+        batch = []
+        shell_size = len(render_json(wrap(kind, **{member: []})))
+        size = shell_size
+        for row in values:
+            row_size = len(render_json(row)) - 1
+            if batch and size + row_size + 1 > SHARD_TARGET:
+                descriptors.append(emit(wrap(kind, **{member: batch})))
+                batch = []
+                size = shell_size
+            if shell_size + row_size > SHARD_LIMIT:
+                key = None if identify is None else identify(row)
+                descriptors.append(emit(wrap(kind, **{member: [row]}), key))
+                continue
+            size += row_size + bool(batch)
+            batch.append(row)
+        if batch:
+            descriptors.append(emit(wrap(kind, **{member: batch})))
+        return descriptors
+
+    rows = ({"ordinal": ordinal, "record": record, "scope": scope}
+            for ordinal, (record, scope) in enumerate(zip(
+                semantic["diagnostics"], semantic["diagnostic_scope"], strict=True,
+            )))
+    directory = partition("diagnostic", "records", rows, lambda row: str(row["ordinal"]))
+    graph = semantic["graph"]
+    if graph is not None:
+        directory += partition("artifact", "records", graph["artifacts"],
+                               lambda row: row["record"]["id"])
+        edges = ({"source": entry["record"]["id"], **edge}
+                 for entry in graph["artifacts"] for edge in entry["record"].get("relationships", ()))
+        directory += partition("adjacency", "tuples", edges)
+    directory.append(emit(wrap("rule", catalogue=semantic["catalogue"],
+                               settings=semantic["settings"], results=semantic["results"])))
+    if semantic["waivers"] is not None:
+        directory.append(emit(wrap("waiver", declarations=semantic["waivers"], usage=semantic["waiver_usage"]),
+                              "waivers"))
+    directory.sort(key=lambda descriptor: descriptor["path"])
+    while len(render_json(directory)) > SHARD_TARGET:
+        directory = partition("directory", "children", directory)
+        directory.sort(key=lambda descriptor: descriptor["path"])
+    bootstrap = wrap("bootstrap", mode=semantic["mode"], facts=semantic["facts"], directory=directory)
+    SCHEMA.validate(bootstrap)
+    raw = render_json(bootstrap)
+    if len(raw) > BOOTSTRAP_LIMIT:
+        raise ValueError("Portal bootstrap exceeds the approved byte budget")
+    return sink.write("portal.json", raw)
