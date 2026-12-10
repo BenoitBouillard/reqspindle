@@ -131,3 +131,39 @@ Observed by independent reviewer using isolated released M2 0.2.0 on Linux CPyth
 | SR2-002 | NEW Major | Yes | Lot B: resource provenance, supplemental immutable inputs and separate release authorization; R2-13 |
 
 Totals at independently reviewed SHA: 14 resolved, 11 partial (10 blockers), two new Major blockers. D52 and D53 owner choices recorded in m3-decisions.md; all 53 human decisions complete. The six second-correction lots are recorded as proposed corrections, not verified dispositions. Third independent review must reassess the 12 blockers and nonblocking partial finding and check regressions in the 14 resolved findings. New candidate structural validation and independent assessment remain pending. No human specification approval, implementation authorization, runtime implementation or publication.
+
+## Third independent review — disposition and third correction
+
+The independent [round 3 report](https://github.com/BenoitBouillard/reqspindle/blob/870aa024177fccfe1899781b9412ce9891d84ee8/docs/reviews/m3-specification-review-round-3.md) and its evidence are archived separately on review/m3 at commit 870aa024177fccfe1899781b9412ce9891d84ee8. Subject specification 8d2af07a3a29fe8d02dbd91cdfebcb84d79334, tree 3ef774586f320b64a877dabb91497dd4684d0705. Independent conclusion M3_SPECIFICATION_NOT_READY_FOR_APPROVAL. Released M2 0.2.0 validated 339 artifacts, 797 resolved typed relationships, 23 files, 0 errors and 57 exactly unchanged warnings; integrity valid, policy_compliance non_compliant, complete evaluation/restitution, validation exit 0. Repeated report SHA256 031d5e10a707ac935819a8e4578c3794a15de3d75eb958f94d435dfeaefcfed3. Linux CPython 3.12.14: M2 990 passed, one Windows-only skip; first M1 run 78 passed, one failed due copied Git maintenance lock, one Windows-only skip; complete rerun 79 passed, one skip, additional lock-excluded control confirmed historical cause. No M3 runtime evidence. Preserve both initial failure and successful rerun as reported. These results belong to the exact reviewed SHA only.
+
+| Finding | Independent round 3 disposition | Blocks at reviewed SHA | Third correction / preservation |
+| --- | --- | --- | --- |
+| SR-001 | RESOLVED | No | Preserve ownership |
+| SR-002 | PARTIALLY_RESOLVED | Yes | Lot D: 24 existing R2 criteria updated with concrete separate subcases and synchronized YAML; R2-45B separate execution fixture; semantic coverage remains independently reviewable |
+| SR-003 | RESOLVED | No | Preserve released configuration compatibility |
+| SR-004 | RESOLVED | No | Preserve one run; narrow selected diagnostic scope metadata, no new evaluator |
+| SR-005 | RESOLVED | No | Preserve D52; R2-01/02/04 and BLD-A04 paired clean gate and exact error codes |
+| SR-006 | RESOLVED | No | Preserve complete selected diagnostics; R2-08 exact identity/field oracle |
+| SR-007 | RESOLVED (Critical) | No | Preserve D40, R2-09 sentinel surfaces |
+| SR-008 | RESOLVED | No | Preserve exact authorized raster and safe URLs |
+| SR-009 | RESOLVED | No | Preserve static consultation |
+| SR-010 | RESOLVED | No | Preserve digest routes |
+| SR-011 | RESOLVED | No | Preserve generation compatibility |
+| SR-012 | PARTIALLY_RESOLVED | Yes | Lot A: m3-output-publication.md requires verified original physical ownership association for no-ID output; R2-06 A–F/REQ-109 |
+| SR-013 | PARTIALLY_RESOLVED | Yes | Lot B: m3-consultation.md separates occurrence-scoped hierarchy expansion and canonical graph controls; R2-25/27 extended diamond; preserve five-state operators |
+| SR-014 | RESOLVED | No | Preserve quality gates; separate manual QA evidence |
+| SR-015 | RESOLVED | No | Keep association outside generation; resource class replay as SR2-002 |
+| SR-016 | RESOLVED | No | Preserve separate authorization and trusted workflow |
+| SR-017 | RESOLVED (Critical) | No | Preserve origin trust; disabled/temporary no durable access in R2-32 |
+| SR-018 | RESOLVED | No | Preserve protection bounds and transaction atomicity |
+| SR-019 | PARTIALLY_RESOLVED | Yes | Lot C: projection body deletion/default, explicit retention, tombstones and all-ingress rules; R2-34–37 |
+| SR-020 | PARTIALLY_RESOLVED | Yes | Lot B: exact selected diagnostic scope evidence from same evaluator and current retained facts, otherwise unavailable; R2-39/CT-04 |
+| SR-021 | PARTIALLY_RESOLVED | Yes | Lot C: D53 field-level minimum, all additional original fields optional, no hidden digest; R2-41/42 |
+| SR-022 | RESOLVED | No | Preserve approval/evidence gates |
+| SR-023 | RESOLVED | No | Preserve scope, real synthetic execution display R2-45B |
+| SR-024 | PARTIALLY_RESOLVED | No | Lot D: CI-03/QA-01 separate automated results, BASE-04/05 mandatory manual; historical prose corrected |
+| SR-025 | RESOLVED | No | Preserve historical warning-only behavior and lock incident evidence |
+| SR2-001 | RESOLVED | No | Preserve durable groups and receipt membership, R2-37 both import orders |
+| SR2-002 | PARTIALLY_RESOLVED | Yes | Lot A: final reference classification before hashing, unknown-to-supplemental new exact authorization and same-class replay; R2-13 |
+
+Round 3 totals: 19 resolved, eight partial (seven Major blockers and one nonblocking Minor); no new findings. Four third-correction lots propose resolution of all eight residual findings without additional human decisions or artifact/criterion IDs. D53 follows the approved minimum, not a new mandatory disclosure restriction. 53 decisions, 93 M3 draft requirements, 88 draft cases, 140 indexed criterion IDs remain. No independent closure claimed for new corrections. Structural validation of the new candidate and fourth independent review remain required. No specification approval, implementation authorization, runtime implementation or publication.
