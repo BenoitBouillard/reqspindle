@@ -282,3 +282,34 @@ def committed_media_classifier(root, expected_commit):
                 return "unknown"
 
         yield classify
+
+
+def prove_ignored_boundaries(root, boundaries):
+    """Prove exact untracked ignored directory boundaries in the sanitized view."""
+    with _isolated_git(root) as (git, args, mirror, commit, symlinks):
+        tracked = {}
+        for entry in git(*args, "ls-files", "--stage", "-z").stdout.split(b"\0"):
+            if not entry:
+                continue
+            metadata, name = entry.split(b"\t", 1)
+            tracked[os.fsdecode(name)] = metadata.split()[0]
+        committed = {
+            os.fsdecode(name) for name in git(*args, "ls-tree", "-r", "--name-only", "-z", commit).stdout.split(b"\0")
+            if name
+        }
+        populate_index_snapshot(root, mirror, tracked, symlinks)
+        protected = committed | tracked.keys()
+        for boundary in boundaries:
+            if any(name == boundary or name.startswith(boundary + "/") or boundary.startswith(name + "/")
+                   for name in protected):
+                return False
+            # A directory ignored as a directory establishes descendant
+            # exclusion. A child sample such as output/test.html does not.
+            # check-ignore rejects pathspec magic, including Git's global
+            # literal flag. The caller has already checked each component
+            # against the portable, non-pattern destination grammar.
+            checked = git(*args, "check-ignore", "--no-index", "--quiet", "--",
+                          boundary + "/", accepts=(0, 1))
+            if checked.returncode != 0:
+                return False
+    return True

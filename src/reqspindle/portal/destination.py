@@ -190,3 +190,24 @@ def rename_exclusive(parent: Directory, source: str, destination: str):
               flags) != 0:
         code = ctypes.get_errno()
         raise OSError(code, os.strerror(code), destination)
+
+
+def prove_project_exclusion(root, boundaries, engineering, resource_patterns):
+    """Require all in-project transaction boundaries outside discovery and Git."""
+    from fnmatch import fnmatchcase
+
+    from ..git_source import prove_ignored_boundaries
+
+    if engineering is None or not boundaries:
+        raise UnsafeDestination("No authorized engineering context for in-project output")
+    for path in boundaries:
+        parts = path.split("/")
+        for part in parts:
+            _check_name(part)
+        if parts[0] == "reqspindle.yaml" or any(
+            all(fnmatchcase(part, segment) for part, segment in zip(parts, pattern))
+            for pattern in (*engineering.includes, *resource_patterns)
+        ):
+            raise UnsafeDestination("Output may overlap authored source inputs")
+    if not prove_ignored_boundaries(root, boundaries):
+        raise UnsafeDestination("Output lacks an untracked ignored directory boundary")
