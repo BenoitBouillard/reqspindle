@@ -65,3 +65,31 @@ Proposed corrections for SR-003, SR-005 and SR-006; findings remain OPEN pending
 | SR-006 | architecture/m3-status.md ST-01–03, ST-A01–08; normalized-input.md from lot 1 | Verify completeness arithmetic and nonhideable indicators; reconcile projection exclusions with lot 3, static contract with lot 4, and atomic trace with lot 9 |
 
 Proposed technical decisions not separately approved: exact option names, UUID v4 syntax, build version 0.1 envelope, enumerated stage/reason names, default build/portal location subject to safe output authorization. No config migration, runtime code or released schemas changed. No validation or acceptance execution claimed.
+
+## Correction lots 3–10 — proposed resolutions
+
+All findings remain OPEN for independent review. The following locators identify corrections, not verified closure.
+
+| Finding | Draft correction / independent criterion | Remaining evidence or review |
+| --- | --- | --- |
+| SR-007 | m3-rendering.md disclosure rule and SEC-01/06/07; m3-output-publication.md CI-02 | Review exact authored/operational boundary, canary and payload checks |
+| SR-008 | m3-rendering.md rendering/resources and SEC-02–05 | Review format/URL/confinement contract and calibrated limits |
+| SR-009 | m3-consultation.md static contract UI-01; ST-A06 | Verify every authored field and direct tuple reachable without JS |
+| SR-010 | m3-consultation.md identity UI-02 | Independently assess hash route, collision and long ID fixtures |
+| SR-011 | m3-consultation.md host/resource compatibility UI-03; DET-03 | Review cache assumptions, offline local HTTP and late shards |
+| SR-012 | m3-output-publication.md managed destination FS-01–04 | Review ownership, physical overlap and recovery invariants |
+| SR-013 | m3-consultation.md search/traversal UI-04–09 | Review deterministic semantic oracles and exact field/URL tables |
+| SR-014 | verification/m3-quality.md QA-01–04/07, BASE-04 | Review metrics, workloads, accessibility and preauthorization calibration gate |
+| SR-015 | m3-output-publication.md canonical bytes DET-01–03 | Review noncircular digest scopes and independent golden vectors |
+| SR-016 | m3-output-publication.md CI-01–03, BASE-05 | Review exact authorization binding, least privilege and ordering |
+| SR-017 | m3-workspace-identity.md identity/trust WS-01/02 | Review no-ID and origin boundaries, no false isolation claims |
+| SR-018 | verification/m3-quality.md QA-05/06, WS-08/09 | Review bounds, atomic ingestion and degraded persistence |
+| SR-019 | m3-workspace-identity.md logical schema/exchange/merge WS-03–10 | Review exact identity semantics, conflicts, deletion and CAS |
+| SR-020 | m3-context-feedback.md target profiles/context CT-01–06 | Review per-target completeness and canonical digest fixtures |
+| SR-021 | m3-context-feedback.md round trip FB-01–05 | Review revision correlation and independent engineering authority |
+| SR-002 | verification/m3-acceptance-matrix.md 94 criteria; tests/acceptance/m3.yaml umbrella case oracle references; m3-traceability.md | Independent obligation-level audit; exact executable fixtures and any remaining splits |
+| SR-024 | REQ-103 wording; TST-067 title and manual method; TST-073–075; verification/strategy.md historical qualifier | Check all procedure methods and editorial consistency |
+| SR-025 | BASE-07 and ST-A01; historical approved artifacts preserved | Execute pinned historical and corrected checkout validation separately |
+| SR-022 | verification/strategy.md M3 phase gates; BASE-06 | Exact revision-bound validation and independent review, human approval separately |
+
+All ten correction lots have draft documentation and proposed criteria. Structural validation using released M2 has not been executed in this session. The independent reviewer must check whether the proposed criteria cover every mandatory obligation, resolve contradictions and decide which schema/fixture details must be fixed before specification approval rather than deferred. No finding closure, specification approval, implementation authorization, test pass or publication is claimed.
