@@ -1,11 +1,11 @@
 # M3 remaining technical and verification deliverables
 
-All 53 human functional decisions are recorded. The second independent review resolved 14 original findings, left 11 partial and added two Major findings. Six targeted correction lots propose resolutions for the remaining 12 blockers and one nonblocking partial finding. Formal specification approval and implementation authorization remain absent. Independent re-review may identify residual gaps.
+All 53 human functional decisions are recorded. Third independent review of 8d2af07 resolved 19/27 findings, with both Critical findings resolved, seven Major blockers and one nonblocking Minor partial finding remaining; no new findings. Four targeted correction lots propose resolutions. D53 is narrowed to the approved minimum; no new human decision requested. Formal specification approval and implementation authorization remain absent.
 
 ## Before specification approval
 
 - Validate the exact corrected checkout with installed released M2 v0.2.0, record actual report, revision and comparison with pinned historical fixture.
-- Independent third review of 27 findings (focus on 12 remaining blockers and one partial nonblocking finding, check resolved findings for regressions), 53 decisions, 93 M3 draft requirements and 140 criterion IDs, including cross-contract consistency, obligation-level trace, independent oracles and protected M1/M2 behavior. Reassess coverage, not just counts.
+- Independent fourth review of 27 findings (focus on seven remaining blockers and one partial nonblocking finding, check 19 resolved findings for regressions), 53 decisions, 93 M3 draft requirements and 140 criterion IDs, including cross-contract consistency, obligation-level trace, independent oracles and protected M1/M2 behavior. Reassess coverage, not just counts.
 - Resolve blocking findings and obtain explicit human approval of the corrected specification revision.
 
 ## Before implementation authorization
@@ -22,4 +22,4 @@ All 53 human functional decisions are recorded. The second independent review re
 
 Owner/designated authority explicitly authorizes exact accepted release, generator/wheel, payload inventory/digests, audience and destination. GitHub Pages permissions and official target must be verified; no deployment attempted.
 
-The prior second-review evidence applies only to 591f376. No implementation or new validation execution claimed by this record.
+Prior independent evidence applies only to the reviewed SHA (latest 8d2af07); revalidate the final corrected candidate. No implementation or new validation execution claimed by this record.
