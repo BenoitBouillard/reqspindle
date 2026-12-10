@@ -45,3 +45,20 @@ Each decision maps to a draft requirement and draft test case; see [decision reg
 | M3-D39 | RSP-REQ-103 | RSP-TST-072 | Acceptance (layered supporting tests required) |
 
 Preserve all M1/M2 tests and public contracts. Use isolated PortalInput fixtures, static output checks, installed-wheel CLI tests, browser component/integration/E2E, manual accessibility and independent review. Risk-based Linux/Windows/macOS Python 3.11–3.14 and Chromium/Firefox/WebKit matrix; actual Safari/iOS/Android representative checks, no claim of equivalence to emulation. Reference datasets candidate 100/300, 1000/5000, 10000/50000, 50000/250000 artifacts/edges, within existing input limits for end-to-end; stress isolated generator where needed. Establish measured thresholds and reference environment before implementation acceptance; no arbitrary validity limits. Verify malformed/untrusted data, disclosure, storage failures, filesystem recovery, mixed generations, deterministic bytes and CI authorization. Record actual commit, environment, results and unresolved findings. No test executed yet. Independent specification review → human baseline approval → plan review → explicit implementation authorization → implementation verification → independent final review → human acceptance → release/publication.
+
+## Ownership reconciliation — correction lot 1
+
+Original draft umbrella requirements remain in place and are refined by the following detailed requirements. The component allocations in YAML are authoritative for this draft. Existing historical use cases remain unchanged; M3 provenance is single-source UC-018, not multi-source UC-006.
+
+| Umbrella requirement | Detailed requirements | Owners | Acceptance cases |
+| --- | --- | --- | --- |
+| REQ-016 | REQ-080, 083–086, 090, 093 | CMP-007 | TST-049, 052–055, 059, 062 |
+| REQ-017 | REQ-068, 076–078 | CMP-007/008 | TST-037, 045–047 |
+| REQ-018 | REQ-069/070 | CMP-007/008 | TST-038/039 |
+| REQ-019 | REQ-071–073 | CMP-007/008 | TST-040–042 |
+| REQ-020 | REQ-079 | CMP-002/007 | TST-048 |
+| REQ-021 | REQ-076 | CMP-004/007/008 | TST-045 |
+| REQ-022 | REQ-074/075 | CMP-008 | TST-043/044 |
+| REQ-023 | REQ-082, 094–096 | CMP-001/007/010 | TST-051, 063–065 |
+
+The [normalized input contract](../architecture/m3-normalized-input.md) assigns IFC-001–005 producers and consumers and identifies NI-01–07 with independent expected results. CMP-005/006 are future milestone responsibilities, not M3 dependencies. TST-066 shall explicitly reject M3 output that computes evidence applicability, coverage, multi-repository selection or impact conclusions. The final atomic acceptance matrix and complete trace reconciliation are pending lot 9.
