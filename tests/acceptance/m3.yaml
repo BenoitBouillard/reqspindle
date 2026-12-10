@@ -761,3 +761,647 @@ artifacts:
       - {type: verifies, target: RSP-REQ-095}
       - {type: verifies, target: RSP-REQ-096}
       - {type: verifies, target: RSP-REQ-098}
+  - id: RSP-TST-076
+    type: test_case
+    title: "Diagnostic build from independently valid envelope acceptance"
+    status: draft
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-01; D52; SR-005. Record actual revision, environment and result independently."
+    steps:
+      - "Use config 0.3 with valid project/sources outer shape and portal diagnostic_allowed/allow dirty, policies UNKNOWN_POLICY severity error; instrument dependent stages."
+    expected:
+      - "Validation invalid/1 CONFIG_INVALID, integrity and compliance not_evaluated, evaluation_complete=false, graph unavailable, project/settings/waivers unavailable, sources empty; no Git/resource/policy calls; build success/0, diagnostic_only, eligible=true after verified activation; valid independent portal UUID retained."
+    relationships:
+      - {type: verifies, target: RSP-REQ-104}
+  - id: RSP-TST-077
+    type: test_case
+    title: "Reject untrustworthy common configuration acceptance"
+    status: draft
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-02; D52; SR-005. Record actual revision, environment and result independently."
+    steps:
+      - "Separately supply malformed YAML, duplicate root key, unsupported 0.4, absent required project key, nonarray sources, nonmapping portal, absent config; run build JSON against a verified existing destination."
+    expected:
+      - "Each normal rejection has M2 invalid/1 with applicable CONFIG_MISSING, CONFIG_VERSION_UNSUPPORTED or CONFIG_INVALID/YAML_INVALID as released; build failure/2, portal and dependent stages not_run, destination unchanged, no eligible payload. No fallback defaults authorize output."
+    relationships:
+      - {type: verifies, target: RSP-REQ-105}
+  - id: RSP-TST-078
+    type: test_case
+    title: "Reject invalid portal options before evaluation acceptance"
+    status: draft
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-03; D43/D52; SR-005. Record actual revision, environment and result independently."
+    steps:
+      - "Use independently trustworthy 0.3 envelope and valid engineering configuration with portal.publication.policy=bad; override with CLI validated."
+    expected:
+      - "Build failure/2, PORTAL_CONFIG_INVALID; validation.status=not_run and remaining validation fields null; engineering_configuration and dependent stages not_run, no destination mutation, eligible=false."
+    relationships:
+      - {type: verifies, target: RSP-REQ-106}
+  - id: RSP-TST-079
+    type: test_case
+    title: "Failed build never eligible acceptance"
+    status: draft
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-04; D43; SR-005. Record actual revision, environment and result independently."
+    steps:
+      - "Clean valid fixture, validated policy; inject cleanup failure after verifying new active tree, then separately inject recoverable result-construction failure before delivery."
+    expected:
+      - "Both return failure/2, retain verified active new bytes and established validation success/0, eligible=false; reason BUILD_FAILURE, no NO_VERIFIED_ACTIVATION if current active generation verified. CI denies deployment; previous official site unchanged."
+    relationships:
+      - {type: verifies, target: RSP-REQ-107}
+  - id: RSP-TST-080
+    type: test_case
+    title: "Transport failure cannot authorize publication acceptance"
+    status: draft
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-05; D43; SR-005. Record actual revision, environment and result independently."
+    steps:
+      - "Inject stdout failure after first JSON byte on otherwise successful verified activation; simulate consumer receiving truncated envelope."
+    expected:
+      - "No second JSON; exit2 if deliverable, active tree byte-identical to verified tree; consumer denies deployment irrespective of retained payload or partial text."
+    relationships:
+      - {type: verifies, target: RSP-REQ-108}
+  - id: RSP-TST-081
+    type: test_case
+    title: "Managed destination project compatibility acceptance"
+    status: draft
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-06; D44; SR-012. Record actual revision, environment and result independently."
+    steps:
+      - "Build P1 and P2 with different explicit UUIDs but identical names/source keys; point P2 at P1's verified output; separately try unidentified D52 build at occupied output."
+    expected:
+      - "Both reject without modifying prior tree; matching P1 UUID succeeds; unidentified D52 can build to authorized empty destination. No implicit adoption."
+    relationships:
+      - {type: verifies, target: RSP-REQ-109}
+  - id: RSP-TST-082
+    type: test_case
+    title: "Recovery before new transaction acceptance"
+    status: draft
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-07; D44; SR-012. Record actual revision, environment and result independently."
+    steps:
+      - "Interrupt after old tree moved; invoke again with matching owner, then repeat with tampered recovery candidate."
+    expected:
+      - "Verified old tree restored before new staging, or verified new tree retained if already active; tampered candidate preserved with recovery_required/unknown and failure/2; no new transaction, no unrelated deletion."
+    relationships:
+      - {type: verifies, target: RSP-REQ-110}
+  - id: RSP-TST-083
+    type: test_case
+    title: "Complete selected diagnostic projection acceptance"
+    status: draft
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-08; D25/D40; SR-006/007. Record actual revision, environment and result independently."
+    steps:
+      - "Supply independently constructed M2 facts D=1500 E=1000 O=500 with one record details_complete=false; private nonreport field contains sentinel."
+    expected:
+      - "Exactly 1000 visible selected records; 500 omitted by M2, zero additional omissions, detail flag/related count retained; private field absent. Inconsistent released record fails generation instead of disappearing."
+    relationships:
+      - {type: verifies, target: RSP-REQ-111}
+  - id: RSP-TST-084
+    type: test_case
+    title: "Authored values versus incidental data acceptance"
+    status: draft
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-09; D40; SR-007. Record actual revision, environment and result independently."
+    steps:
+      - "Put literal credential-like AUTHORED_CANARY and absolute path in ADR body; put OPERATIONAL_CANARY in environment, discovered remote and checkout path; inspect generated surfaces and copy/export."
+    expected:
+      - "Authored values preserved exactly in normalized data, safe rendered text, search and copy; incidental sentinel absent from all generated HTML/JSON/index/manifest/paths; no auto redaction or repository copy."
+    relationships:
+      - {type: verifies, target: RSP-REQ-112}
+  - id: RSP-TST-085
+    type: test_case
+    title: "Separate disclosure authority acceptance"
+    status: draft
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-10; D40/D43; SR-007. Record actual revision, environment and result independently."
+    steps:
+      - "Build eligible clean tree containing authored confidential sentinel; approve validation but deny audience/destination disclosure authorization."
+    expected:
+      - "No privileged deployment; previous official site byte-identical; only explicitly authorized exact payload may proceed."
+    relationships:
+      - {type: verifies, target: RSP-REQ-113}
+  - id: RSP-TST-086
+    type: test_case
+    title: "Exact authorized raster bytes acceptance"
+    status: draft
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-11; D45; SR-008. Record actual revision, environment and result independently."
+    steps:
+      - "Authorize referenced PNG with known bytes, unapproved sibling, symlink escape, malformed image, remote image; reference same PNG in workspace Markdown."
+    expected:
+      - "Emitted PNG SHA-256 equals source bytes; other engineering references inert with distinct reasons; workspace image inert unavailable-origin with no lookup; zero automatic external requests."
+    relationships:
+      - {type: verifies, target: RSP-REQ-114}
+  - id: RSP-TST-087
+    type: test_case
+    title: "Committed source link encoding acceptance"
+    status: draft
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-12; D15/D45; SR-008. Record actual revision, environment and result independently."
+    steps:
+      - "Use file template https://example.invalid/{revision}/{path}, 40-character HEAD, path docs/a b#é.md; repeat dirty and unsafe authority placeholder."
+    expected:
+      - "Exact URL ends /docs/a%20b%23%C3%A9.md; dirty warning denies collected-file/line correspondence; unsafe template rejected; no automatic fetch."
+    relationships:
+      - {type: verifies, target: RSP-REQ-115}
+  - id: RSP-TST-088
+    type: test_case
+    title: "Independent media provenance acceptance"
+    status: draft
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-13; D29/D32/D43/D45; SR2-002. Record actual revision, environment and result independently."
+    steps:
+      - "Use tracked PNG and allowed ignored PNG; change ignored bytes only; rehearse official path without, then with exact separately authorized supplemental package."
+    expected:
+      - "M2 validation and clean observation identical; resource classification supplemental, digest and generation/content IDs differ; no Git-only reproduction claim; official rehearsal rejects unpinned input, accepts only exact pinned and authorized set with byte-identical rebuild."
+    relationships:
+      - {type: verifies, target: RSP-REQ-116}
+  - id: RSP-TST-089
+    type: test_case
+    title: "Hybrid domain navigation acceptance"
+    status: draft
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-14; D03; SR-002. Record actual revision, environment and result independently."
+    steps:
+      - "Open ten-type and requirement-only engineering portals and diagnostic-only portal with JS disabled; follow navigation links."
+    expected:
+      - "Engineering mode dashboard/domain/type/unified routes reachable and exact available catalogue membership; distinct workspace entry; diagnostic-only graph/catalogue explicitly unavailable while applicable diagnostic/rule/waiver navigation remains."
+    relationships:
+      - {type: verifies, target: RSP-REQ-117}
+  - id: RSP-TST-090
+    type: test_case
+    title: "Dashboard descriptive widget counts acceptance"
+    status: draft
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-15; D04; SR-002. Record actual revision, environment and result independently."
+    steps:
+      - "Complete fixture with 3 requirements (2 approved,1 draft), 1 actor, two derives_from edges; enable counts by type/status/edge and disable all optional widgets."
+    expected:
+      - "Counts requirements3 actor1, approved requirements2 draft1, derives_from2; mandatory status remains visible after disabling widgets; no progress/coverage score."
+    relationships:
+      - {type: verifies, target: RSP-REQ-118}
+  - id: RSP-TST-091
+    type: test_case
+    title: "Specialized catalogue metadata and columns acceptance"
+    status: draft
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-16; D05; SR-002. Record actual revision, environment and result independently."
+    steps:
+      - "Create two test cases with method manual/automated and two requirements; choose test-case method column, hide title, reload active workspace, open requirement catalogue."
+    expected:
+      - "Test-case rows show exact method values, chosen columns restored only for that catalogue; requirement view does not invent method; mandatory status remains visible."
+    relationships:
+      - {type: verifies, target: RSP-REQ-119}
+  - id: RSP-TST-092
+    type: test_case
+    title: "Catalogue personal actions acceptance"
+    status: draft
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-17; D05; SR-002. Record actual revision, environment and result independently."
+    steps:
+      - "Favorite requirement A, add to list L, annotate A from catalogue; inspect detail and reload."
+    expected:
+      - "A favorite and member L and annotation visible in detail/workspace; engineering normalized bytes, graph and lifecycle unchanged; B unaffected."
+    relationships:
+      - {type: verifies, target: RSP-REQ-120}
+  - id: RSP-TST-093
+    type: test_case
+    title: "Deterministic authored text search acceptance"
+    status: draft
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-18; D06/D47; SR-013. Record actual revision, environment and result independently."
+    steps:
+      - "Three IDs 001/002/003 titles Motor speed/Motor speed/Speed; unrelated connected description contains rareword; query motor speed, exact ID002, quoted phrase, STRASSE vs Straße."
+    expected:
+      - "Hits 001,002 in order for motor speed and quoted phrase; exact ID002 first; Unicode match; rareword does not match artifact through relationship or personal note."
+    relationships:
+      - {type: verifies, target: RSP-REQ-121}
+  - id: RSP-TST-094
+    type: test_case
+    title: "Five-state filter algebra acceptance"
+    status: draft
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-19; D47; SR-013. Record actual revision, environment and result independently."
+    steps:
+      - "Enumerate all 25 ordered pairs of M,N,U,X,A for OR and AND and each unary NOT; compute expected by precedence table independently of implementation."
+    expected:
+      - "Exact table results; specifically OR(A,A)=A, OR(N,A)=N, OR(N,U)=U, AND(M,A)=A, AND(N,X)=N, NOT(U/X/A) unchanged; only M confirmed, counts per state exact."
+    relationships:
+      - {type: verifies, target: RSP-REQ-122}
+  - id: RSP-TST-095
+    type: test_case
+    title: "Scoped diagnostic negatives acceptance"
+    status: draft
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-20; D06/D47; SR-006/013. Record actual revision, environment and result independently."
+    steps:
+      - "Fixture with selected warning for A, no selected warning for B, omitted diagnostics could include B; repeat complete population with no warning for B and unavailable diagnostic data."
+    expected:
+      - "No-warning predicate A=N, B=U under clipping; B=M with complete scoped absence; X if data unavailable. No global aggregate used to claim B absence."
+    relationships:
+      - {type: verifies, target: RSP-REQ-123}
+  - id: RSP-TST-096
+    type: test_case
+    title: "Saved and shared search state acceptance"
+    status: draft
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-21; D06/D47; SR-013. Record actual revision, environment and result independently."
+    steps:
+      - "Save query matching A/B, add private list filter, change explicit sort, share preview, regenerate with C matching original criteria; reset."
+    expected:
+      - "URL contains only selected nonpersonal query/facets/sort/scope, no list ID; saved nonpersonal view yields A/B/C, explicit list unchanged; reset empty query/no facets/default ID sort, saved view retained; malformed URL rejected visibly."
+    relationships:
+      - {type: verifies, target: RSP-REQ-124}
+  - id: RSP-TST-097
+    type: test_case
+    title: "Detail field availability and lossless copy acceptance"
+    status: draft
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-22; D07/D40; SR-002. Record actual revision, environment and result independently."
+    steps:
+      - "Use requirement missing optional tags and test case with method and ordered steps; inspect and copy normalized representation."
+    expected:
+      - "Absent tags distinguished from method not applicable to requirement; test case steps exact authored order; copied normalized object equals fixture; personal action separate."
+    relationships:
+      - {type: verifies, target: RSP-REQ-125}
+  - id: RSP-TST-098
+    type: test_case
+    title: "Semantic direct-edge grouping acceptance"
+    status: draft
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-23; D09; SR-002. Record actual revision, environment and result independently."
+    steps:
+      - "Graph B derives_from A, test T verifies A; inspect A and B including reverse edges."
+    expected:
+      - "A shows child B and verifying test T in distinct semantic groups, B parent A; each row exact authored tuple, related ID/title/type/status and canonical link; no inferred edge."
+    relationships:
+      - {type: verifies, target: RSP-REQ-126}
+  - id: RSP-TST-099
+    type: test_case
+    title: "Direct edge filtering and catalogue jump acceptance"
+    status: draft
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-24; D09; SR-002. Record actual revision, environment and result independently."
+    steps:
+      - "A has incoming derives_from B,C and verifies T; filter incoming derives_from, sort related title descending with known titles B=Alpha C=Beta; jump catalogue."
+    expected:
+      - "Visible rows C,B, exact related set {B,C}, T excluded; clear filter restores all3; static pagination still exposes all3 and no transitive descendants."
+    relationships:
+      - {type: verifies, target: RSP-REQ-127}
+  - id: RSP-TST-100
+    type: test_case
+    title: "Shared-node collapse and recenter acceptance"
+    status: draft
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-25; D10/D47; SR-013. Record actual revision, environment and result independently."
+    steps:
+      - "Diamond A→B,C; B,C→D, root A depth2; collapse branch A→B, then A→C; recenter D."
+    expected:
+      - "After first collapse A,C,D remain, B hidden; after second A remains; recenter roots={D}, configured depth/filters retained, canonical D focus; graph source unchanged."
+    relationships:
+      - {type: verifies, target: RSP-REQ-128}
+  - id: RSP-TST-101
+    type: test_case
+    title: "Graph settings save and share acceptance"
+    status: draft
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-26; D10/D47; SR-013. Record actual revision, environment and result independently."
+    steps:
+      - "Set roots A,D, depth1 outbound, selected edge types and bounds; save; add private note; share; reopen URL on same and later generation with D missing."
+    expected:
+      - "Same deterministic base traversal on same generation; missing D explicitly labeled on later one, no substitution; URL excludes note/workspace IDs; malformed or unknown state rejected."
+    relationships:
+      - {type: verifies, target: RSP-REQ-129}
+  - id: RSP-TST-102
+    type: test_case
+    title: "Coordinated decomposition views acceptance"
+    status: draft
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-27; D11/D47; SR-013. Record actual revision, environment and result independently."
+    steps:
+      - "Diamond D derives_from B,C; B,C derives_from A; select D in one hierarchy occurrence, collapse B branch, jump selected D catalogue."
+    expected:
+      - "D focused in graph and exact catalogue D row; other reachable D occurrence survives collapse; root A, descendants B,C,D unique count3; no D→A authored edge or status rollup."
+    relationships:
+      - {type: verifies, target: RSP-REQ-130}
+  - id: RSP-TST-103
+    type: test_case
+    title: "Diagnostic explorer dimensions acceptance"
+    status: draft
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-28; D12; SR-002. Record actual revision, environment and result independently."
+    steps:
+      - "Create selected records d1 warning rule R1 artifact A source p, d2 error R2 artifact B source q, d3 info R1 artifactless source p; test each dimension separately."
+    expected:
+      - "Rule R1→{d1,d3}, severity error→{d2}, artifact A→{d1}, artifactless→{d3}, location p→{d1,d3}; category/outcome predicates match fixture labels; sort/group exact memberships and deterministic ties."
+    relationships:
+      - {type: verifies, target: RSP-REQ-131}
+  - id: RSP-TST-104
+    type: test_case
+    title: "Diagnostic contextual navigation and export acceptance"
+    status: draft
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-29; D12; SR-002. Record actual revision, environment and result independently."
+    steps:
+      - "From artifact A open diagnostics in preceding fixture; select d1, copy/export, annotate; include omitted count from clipped fixture."
+    expected:
+      - "Only d1 exported with exact released fields and scope/completeness metadata; no d2/d3 or unrelated private note; annotation targets d1 separately; artifactless record still reachable globally."
+    relationships:
+      - {type: verifies, target: RSP-REQ-132}
+  - id: RSP-TST-105
+    type: test_case
+    title: "Exact rule and policy explorer acceptance"
+    status: draft
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-30; D13; SR-002. Record actual revision, environment and result independently."
+    steps:
+      - "Pin released rules 43 and policies 15; configure one policy off in a context and another warning override; inject known complete aggregate rows then incomplete evaluation."
+    expected:
+      - "Exact installed membership, mandatory/configurable and definitions, default/effective values and origins, applicability/waiver capability; exact five outcome counts; incomplete results unavailable, not zero; rule links scope selected diagnostics; no invented per-candidate results."
+    relationships:
+      - {type: verifies, target: RSP-REQ-133}
+  - id: RSP-TST-106
+    type: test_case
+    title: "Waiver explorer search and drill-down acceptance"
+    status: draft
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-31; D14; SR-002. Record actual revision, environment and result independently."
+    steps:
+      - "Two declarations A used/B unused, rationale alpha/beta, one waived error for A, hygiene warning for B; repeat with waived record clipped."
+    expected:
+      - "Search alpha→A, usage unused→B, exact rule/artifact/relationship links; waived severity error retained, hygiene distinct; A still used when matching diagnostic absent; no invented diagnostic or waiver modification."
+    relationships:
+      - {type: verifies, target: RSP-REQ-134}
+  - id: RSP-TST-107
+    type: test_case
+    title: "Workspace preference and reference continuity acceptance"
+    status: draft
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-32; D35/D41; SR-002. Record actual revision, environment and result independently."
+    steps:
+      - "Activate valid project after trust notice, favorite A, set theme and list L; regenerate changed A then diagnostic-only with same ID, then graph without A."
+    expected:
+      - "Same personal preferences and membership persist; graph unavailable then missing labeled, no deletion; disabled/temporary choice prevents private durable access before activation."
+    relationships:
+      - {type: verifies, target: RSP-REQ-135}
+  - id: RSP-TST-108
+    type: test_case
+    title: "Annotation targets and proposal fields acceptance"
+    status: draft
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-33; D36; SR-002. Record actual revision, environment and result independently."
+    steps:
+      - "Create valid examples for project/artifact/field/edge/rule/diagnostic/waiver targets and each applicable annotation type; include secondary artifact, title, proposed content, rationale, priority; create addition proposal."
+    expected:
+      - "Each stored/exported target and supplied field equals input; addition has no new official artifact ID; archive/restore/delete personal only; no graph edges or lifecycle change."
+    relationships:
+      - {type: verifies, target: RSP-REQ-136}
+  - id: RSP-TST-109
+    type: test_case
+    title: "Immutable revision equality acceptance"
+    status: draft
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-34; D49; SR-019. Record actual revision, environment and result independently."
+    steps:
+      - "Export R1 twice unchanged in P1/P2; modify optional selected context for contributor R2; import R1 with same ID but changed predecessor or semantic timestamp separately."
+    expected:
+      - "Equivalent R1 deduplicated; R2 distinct revision; altered immutable R1 rejected, no overwrite or timestamp ordering; P1/P2 receipts separate."
+    relationships:
+      - {type: verifies, target: RSP-REQ-137}
+  - id: RSP-TST-110
+    type: test_case
+    title: "All-ingress deletion protection acceptance"
+    status: draft
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-35; D49; SR-019. Record actual revision, environment and result independently."
+    steps:
+      - "Delete received R1 and response S1; replay original feedback and response, merge old backup; then explicitly restore old backup after preview."
+    expected:
+      - "All replay/merge paths suppress or explicitly conflict with tombstones, no original content recreated; preview flags resurrection on explicit restore; confirmed full restore may restore old state; full erase clears tombstones."
+    relationships:
+      - {type: verifies, target: RSP-REQ-138}
+  - id: RSP-TST-111
+    type: test_case
+    title: "Reference-preserving merge conflict resolution acceptance"
+    status: draft
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-36; D49; SR-019. Record actual revision, environment and result independently."
+    steps:
+      - "Two workspaces contain same mutable group G with different memberships R1/R2 and same working annotation A edited differently, existing immutable R1 and response S1; choose preserve both."
+    expected:
+      - "Fresh group and working annotation IDs with origin references; exact original R1/S1 identities and correlation unchanged; selected mutable references remapped only as previewed; cancel yields unchanged state."
+    relationships:
+      - {type: verifies, target: RSP-REQ-139}
+  - id: RSP-TST-112
+    type: test_case
+    title: "Durable handoff groups and receipts acceptance"
+    status: draft
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-37; D35/D39/D49/D51; SR2-001. Record actual revision, environment and result independently."
+    steps:
+      - "Import R1 via P1/P2 twice, group G contains R1,R2; close/reopen, backup restore to another context, merge; export only R1."
+    expected:
+      - "One immutable R1, both package filters find R1, one G with two exact refs after restore/merge, selective export excludes unrelated receipts/groups; deleting R1 leaves explicit deleted refs without text."
+    relationships:
+      - {type: verifies, target: RSP-REQ-140}
+  - id: RSP-TST-113
+    type: test_case
+    title: "Target existence before fingerprint comparison acceptance"
+    status: draft
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-38; D50; SR-020. Record actual revision, environment and result independently."
+    steps:
+      - "Use original optional body present on valid artifact, current same artifact without body; repeat original fingerprint omitted, then current body present and graph unavailable."
+    expected:
+      - "Absent optional body→missing even if original fingerprint omitted; present with omitted fingerprint→unavailable; graph unavailable→unavailable; unsupported selector→incompatible; no resolution inference."
+    relationships:
+      - {type: verifies, target: RSP-REQ-141}
+  - id: RSP-TST-114
+    type: test_case
+    title: "Diagnostic comparison applicability acceptance"
+    status: draft
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-39; D50; SR-020. Record actual revision, environment and result independently."
+    steps:
+      - "For stable policy identity at exact candidate/context, use retained match, complete absence, clipped absence, established off context, unavailable settings, unsupported identity."
+    expected:
+      - "Core equal→unchanged; complete absence→missing; clipped absence→unavailable; known off→not_applicable; unavailable scope→unavailable; unsupported identity→incompatible. No removal or resolution implied."
+    relationships:
+      - {type: verifies, target: RSP-REQ-142}
+  - id: RSP-TST-115
+    type: test_case
+    title: "Independent artifact and field fingerprints acceptance"
+    status: draft
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-40; D38/D50; SR-020. Record actual revision, environment and result independently."
+    steps:
+      - "Change title only with selected description unchanged; move file/HEAD only; change optional tags from empty to nonempty on valid fixture; refresh personal context."
+    expected:
+      - "First artifact changed/field unchanged, move both unchanged, tags changed; absent versus present empty distinct; original context and review progress unchanged after refresh."
+    relationships:
+      - {type: verifies, target: RSP-REQ-143}
+  - id: RSP-TST-116
+    type: test_case
+    title: "Complete original versus attributed projection acceptance"
+    status: draft
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-41; D53; SR-021. Record actual revision, environment and result independently."
+    steps:
+      - "Receive R1 with original body, target, attribution, optional snapshot and location; export complete and projection excluding snapshot, then re-export same selection and different selection."
+    expected:
+      - "Complete equals R1; P1 distinct identity/digest, same original reference/body, snapshot omitted_by_exporter; same selection reuses P1, different selection P2; R1 unchanged; original unavailable field distinguished."
+    relationships:
+      - {type: verifies, target: RSP-REQ-144}
+  - id: RSP-TST-117
+    type: test_case
+    title: "Projection disclosure and authority acceptance"
+    status: draft
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-42; D53; SR-021. Record actual revision, environment and result independently."
+    steps:
+      - "Attempt omit original body/target; then select valid projection with reviewer summary and exclude private note; inspect JSON and Markdown."
+    expected:
+      - "Invalid mandatory omission prevents export; summary explicitly reviewer-attributed, original body unchanged, private note absent, limited representation/omission labels and no-authorization notice present; no Git writes."
+    relationships:
+      - {type: verifies, target: RSP-REQ-145}
+  - id: RSP-TST-118
+    type: test_case
+    title: "Response correlation through disclosure projection acceptance"
+    status: draft
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-43; D51/D53; SR-021. Record actual revision, environment and result independently."
+    steps:
+      - "Create projection P1 of R1, response S references R1/P1; deliver before original, then R2, then exact R1; replay S."
+    expected:
+      - "Unresolved until R1 available, R2 never receives response; one S after replay, partial-context basis retained; no reconstruction of R1 from projection or inferred access/approval."
+    relationships:
+      - {type: verifies, target: RSP-REQ-146}
+  - id: RSP-TST-119
+    type: test_case
+    title: "Received feedback organization acceptance"
+    status: draft
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-44; D39/D51; SR-002. Record actual revision, environment and result independently."
+    steps:
+      - "Import two contributors with different target/type/priority/package/context; create two independent reviewers with contrasting dispositions; filter each dimension and group selected R1."
+    expected:
+      - "Each filter returns exactly matching fixture IDs, sort ties deterministic, group contains only selected R1; independent dispositions retained, original bytes unchanged, no authoritative decision."
+    relationships:
+      - {type: verifies, target: RSP-REQ-147}
+  - id: RSP-TST-120
+    type: test_case
+    title: "Installed-wheel self-hosting and scope boundary acceptance"
+    status: draft
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-45; D32/D33/D34; SR-002/024. Record actual revision, environment and result independently."
+    steps:
+      - "Install candidate wheel in isolated environment, build exact ReqSpindle project, inspect authored test executions, requirements, edges, source and all static/interactive data."
+    expected:
+      - "Own-project canonical records match released validator graph for same input, authored execution fields visible but no computed coverage/evidence verdict/impact/history or multi-source selection; verified portal reachable offline."
+    relationships:
+      - {type: verifies, target: RSP-REQ-148}
+  - id: RSP-TST-121
+    type: test_case
+    title: "Separate manual and automated evidence acceptance"
+    status: draft
+    milestone: M3
+    method: manual
+    level: acceptance
+    description: "Criterion R2-46; D34; SR-024. Record actual revision, environment and result independently."
+    steps:
+      - "Inspect candidate evidence set with passing automated CI rehearsal but missing manual permissions review or failed device accessibility check."
+    expected:
+      - "Automated result retained as pass, missing/failed manual obligation separately not pass; no complete acceptance or authorization by aggregation."
+    relationships:
+      - {type: verifies, target: RSP-REQ-149}
