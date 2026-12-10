@@ -80,11 +80,43 @@ function scalarString(value: string): string {
   return value;
 }
 
-/** Decode immutable values from one strict UTF-8 JSON document. */
-export function readJson(raw: Uint8Array): JsonValue {
+export interface JsonLimits {
+  readonly bytes: number;
+  readonly tokens: number;
+  readonly depth: number;
+  readonly keys: number;
+  readonly entries: number;
+  readonly textBytes: number;
+}
+
+const FORBIDDEN_KEYS = new Set(["__proto__", "prototype", "constructor"]);
+
+/** Decode immutable values, applying personal-input limits before admission if supplied. */
+export function readJson(raw: Uint8Array, limits?: JsonLimits): JsonValue {
+  if (limits && raw.byteLength > limits.bytes) throw new RangeError("JSON byte budget exceeded");
   const input = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(raw);
   const token = /"(?:[^"\\\u0000-\u001f]|\\(?:["\\/bfnrt]|u[0-9a-fA-F]{4}))*"|true|false|null|-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[Ee][+-]?[0-9]+)?/uy;
   let offset = 0;
+  let tokens = 0;
+  const encoder = limits ? new TextEncoder() : null;
+
+  function chargeToken(): void {
+    if (limits && ++tokens > limits.tokens) throw new RangeError("JSON token budget exceeded");
+  }
+
+  function string(text: string): string {
+    const decoded = scalarString(JSON.parse(text));
+    if (limits && encoder && encoder.encode(decoded).byteLength > limits.textBytes) {
+      throw new RangeError("JSON string budget exceeded");
+    }
+    return decoded;
+  }
+
+  function depthOf(parent: number): number {
+    const depth = parent + 1;
+    if (limits && depth > limits.depth) throw new RangeError("JSON depth budget exceeded");
+    return depth;
+  }
 
   function skipWhitespace(): void {
     while (/[ \t\r\n]/u.test(input[offset] ?? "")) offset++;
@@ -93,6 +125,7 @@ export function readJson(raw: Uint8Array): JsonValue {
   function consume(character: string): boolean {
     skipWhitespace();
     if (input[offset] !== character) return false;
+    chargeToken();
     offset++;
     return true;
   }
@@ -102,48 +135,53 @@ export function readJson(raw: Uint8Array): JsonValue {
     token.lastIndex = offset;
     const match = token.exec(input);
     if (!match) throw new SyntaxError("Expected JSON token");
+    chargeToken();
     offset = token.lastIndex;
     return match[0];
   }
 
-  function object(): JsonObject {
+  function object(depth: number): JsonObject {
     const result: Record<string, JsonValue> = Object.create(null);
+    let members = 0;
     if (!consume("}")) {
       do {
+        if (limits && ++members > limits.keys) throw new RangeError("JSON member budget exceeded");
         const keyToken = readToken();
         if (!keyToken.startsWith('"')) throw new SyntaxError("Expected JSON member name");
-        const key = scalarString(JSON.parse(keyToken));
+        const key = string(keyToken);
+        if (limits && FORBIDDEN_KEYS.has(key)) throw new SyntaxError("Unsafe personal JSON key");
         if (Object.hasOwn(result, key)) throw new SyntaxError("Duplicate JSON member");
         if (!consume(":")) throw new SyntaxError("Expected colon after JSON member name");
-        result[key] = value();
+        result[key] = value(depth);
       } while (consume(","));
       if (!consume("}")) throw new SyntaxError("Expected closing JSON brace");
     }
     return Object.freeze(result);
   }
 
-  function array(): readonly JsonValue[] {
+  function array(depth: number): readonly JsonValue[] {
     const items: JsonValue[] = [];
     if (!consume("]")) {
       do {
-        items.push(value());
+        if (limits && items.length >= limits.entries) throw new RangeError("JSON entry budget exceeded");
+        items.push(value(depth));
       } while (consume(","));
       if (!consume("]")) throw new SyntaxError("Expected closing JSON bracket");
     }
     return Object.freeze(items);
   }
 
-  function value(): JsonValue {
-    if (consume("{")) return object();
-    if (consume("[")) return array();
+  function value(depth: number): JsonValue {
+    if (consume("{")) return object(depthOf(depth));
+    if (consume("[")) return array(depthOf(depth));
     const text = readToken();
-    if (text.startsWith('"')) return scalarString(JSON.parse(text));
+    if (text.startsWith('"')) return string(text);
     if (text === "null") return null;
     if (text === "true" || text === "false") return text === "true";
     return JsonNumber.fromToken(text);
   }
 
-  const result = value();
+  const result = value(0);
   skipWhitespace();
   if (offset !== input.length) throw new SyntaxError("Trailing input after JSON value");
   return result;
@@ -168,7 +206,7 @@ function encode(value: JsonValue): string {
   if (value === null || typeof value === "boolean") return JSON.stringify(value);
   if (typeof value === "string") return JSON.stringify(scalarString(value));
   if (value instanceof JsonNumber) return value.token;
-  if (isArray(value)) return "[" + value.map(encode).join(",") + "]";
+  if (isArray(value)) return "[" + Array.from(value, encode).join(",") + "]";
   return "{" + Object.keys(value).sort(compareScalars).map(key => {
     const child = value[key];
     if (child === undefined) throw new TypeError("Expected JSON member value");
