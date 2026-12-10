@@ -1,0 +1,35 @@
+# M3 quality and resource acceptance — normative draft
+
+D27, D28, D34, D48; SR-014/018. Quality acceptance requires explicit reproducible evidence, not an external certification. No new engineering validity ceilings. All procedures below are unexecuted.
+
+## Accessibility and browser envelope
+
+Target applicable WCAG 2.2 level AA. Before implementation authorization, enumerate applicable success criteria for each critical workflow and document objective method, expected results and any proposed exception for human disposition. No blanket exception for interactive graph or mobile. Use semantic headings/tables/links, keyboard operability and visible focus, meaningful labels, no focus trap, dialog focus restoration, errors/status announced accessibly, text alternatives for graph, reflow and zoom, contrast in all themes, reduced motion support, no status by color alone. Verify no-JS static contract separately. Manual representative screen-reader and keyboard checks complement automated accessibility tooling; automated engine results alone do not prove compliance.
+
+Support Linux/Windows/macOS Python 3.11–3.14 as M2. Browser families Chromium, Firefox, WebKit; actual supported Chrome/Edge/Firefox/Safari desktop and representative iOS Safari/Android Chrome profiles, exact versions/platforms fixed in reviewed plan. Desktop full workbench; tablet/mobile consultation, review and feedback with no unnecessary loss of authoritative data; document any browser feature limitations and provide textual alternatives. Test narrow viewport 320 CSS px, tablet 768, desktop 1280, zoom 200% and 400% where applicable to reflow, touch/keyboard and screen reader; these are candidate representative verification widths, not maximum supported dimensions.
+
+## Workloads and metrics
+
+Use reproducibly generated deterministic fixtures with manifest of exact inputs and expected identities, graph and populations: small 100 artifacts/300 edges, medium 1k/5k, large 10k/50k, stress 50k/250k candidate profiles. Include deep chains, diamond/multiparent DAG, dense graph, high-degree nodes, non-decomposition cycles, long IDs, large Markdown, all types, one type, diagnostics clipping, diagnostic-only and many personal entities. End-to-end fixtures respect existing M1 input byte/file/depth limits; isolated input model stress fixtures may exceed normal file layout, not imply product validity. Workspace workloads include many immutable versions, conflicts, large but permitted context and response packages. Exact final populations and generation recipes fixed before authorization.
+
+Record machine/CPU/RAM/storage, OS, Python, wheel, browser/device/version, viewport, toolchain, fixture digests, local server/network profile, cold/warm cache, repetitions and measurement statistic. Measure build wall time, peak RSS, output bytes/file count, first static usable page and transfer bytes, interactive-ready latency, search/filter/graph expansion latency, browser peak memory, import parse/preview/commit latency and persistence latency. Test responsiveness/cancellation of expensive interactive operations; no silent cutoff. Compare to independently reviewed numerical budgets and resource limits approved before implementation authorization; no relaxation without justified renewed human approval. Plan shall distinguish latency objectives from hard safety limits, document calibration basis, reproducible protocol and failure behavior. Any preauthorization prototype requires explicit permission; no M3 runtime implementation implied.
+
+## Resource protection
+
+Maintain M1/M2 engineering limits unchanged. Generation exhaustion is operational failure, no invalid-artifact count cap. Presentation limit is a visible bounded view with exhaustive static direct data available. Processing limit or failed resource load produces explicit partial/unavailable state, never false complete/zero. User presentation settings cannot increase trusted hard protection limits.
+
+Personal ingestion bounds bytes before parsing, structure depth before materialization, object keys/array entries, entity/revision/reference counts, string lengths, snapshots, work and total storage. Use strict UTF-8 JSON, reject duplicate keys, unsafe prototype-affecting keys, nonfinite numbers, malformed values, unsupported schema/kind, invalid identities and mismatched project before persistent mutation. Parse untrusted content as data, no dynamic evaluation. No silent truncation or partial import. Exact positive finite protection limits and enforcement measurement reviewed/approved before authorization; package exactly at limit passes if otherwise valid, one beyond rejects. Preview read-only; confirmed transaction atomic per workspace contract. Storage quota/denial/migration/eviction behavior explicit. Show confirmed local commit versus pending, temporary and failed; do not claim durable backup. Preserve last committed state where technically possible, keep recoverable uncommitted changes separately, retry or explicit export of selected recoverable state. Browser deletion may be irreversible; no promise of recovery of unavailable data.
+
+## Independent acceptance criteria
+
+| ID | Fixture / expected oracle | Trace |
+| --- | --- | --- |
+| QA-01 | Keyboard-only complete critical consultation/review/import workflows; every action reachable, focus visible/restored, no trap, status/error text announced; manual record plus automated checks. | REQ-091/098; UC-018/022–025; TST-060/067 |
+| QA-02 | 320/768/1280 CSS px, zoom and themes, actual representative desktop/mobile browsers; all mandatory data accessible, graph equivalent textual tuples; no color-only meaning. | REQ-084/091; UC-018/019; TST-053/060 |
+| QA-03 | Run each approved workload with fixed fixture digest/reference environment; compare measured metrics to approved budgets; initial basic page does not load complete graph; all static links accessible. | REQ-092/093/098; UC-019/025; TST-061/062/067 |
+| QA-04 | Inject build exhaustion and processing bound; build exit2 with old output preserved, interactive partial/unavailable explicit, engineering validity unchanged. | REQ-090/092; UC-017/019; TST-059/061 |
+| QA-05 | For each approved import limit test exact boundary and +1, duplicate JSON key, malformed UTF-8, unsafe key, unknown kind/version; rejected inputs leave byte-equivalent persistent state and no unsafe preview. | REQ-088/101; UC-023; TST-057/070 |
+| QA-06 | Deny storage, inject quota failure during transaction, migration failure and external eviction; no false saved status; previous committed state retained when available, pending export/retry available, unavailable lost data explicitly reported. | REQ-099/101; UC-022/023; TST-068/070 |
+| QA-07 | Review evidence with missing browser case or exceeded budget; no passing acceptance by omission; exact deviation and designated human disposition required. | REQ-098; UC-025; TST-067 |
+
+Numerical performance and protection budgets, exact browser versions and applicable accessibility checklist remain required planning deliverables, not optional scope reductions.
