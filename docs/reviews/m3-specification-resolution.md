@@ -167,3 +167,17 @@ The independent [round 3 report](https://github.com/BenoitBouillard/reqspindle/b
 | SR2-002 | PARTIALLY_RESOLVED | Yes | Lot A: final reference classification before hashing, unknown-to-supplemental new exact authorization and same-class replay; R2-13 |
 
 Round 3 totals: 19 resolved, eight partial (seven Major blockers and one nonblocking Minor); no new findings. Four third-correction lots propose resolution of all eight residual findings without additional human decisions or artifact/criterion IDs. D53 follows the approved minimum, not a new mandatory disclosure restriction. 53 decisions, 93 M3 draft requirements, 88 draft cases, 140 indexed criterion IDs remain. No independent closure claimed for new corrections. Structural validation of the new candidate and fourth independent review remain required. No specification approval, implementation authorization, runtime implementation or publication.
+
+## Fourth independent review — disposition and targeted fourth correction
+
+[Round 4 independent report](https://github.com/BenoitBouillard/reqspindle/blob/606f369ac8792c2a94de9543c3805995f8b9bacb/docs/reviews/m3-specification-review-round-4.md) archived on review/m3 at 606f369ac8792c2a94de9543c3805995f8b9bacb; subject 58fbf01004027c4e67a869c969200481729d951f, tree 4f42e798d4c8faf741f67acdc6aac7c873f19dc8. Independent conclusion M3_SPECIFICATION_NOT_READY_FOR_APPROVAL. Released M2 validated 339 artifacts, 797 relationships, 23 files, zero errors and the same 57 warnings, integrity valid, non_compliant, complete evaluation/restitution, exit 0. Repeat validation SHA-256 11c94be33115328a086ad674abfdc83c558f0ff0ab1cb27b425625ff1046845c. Linux M2 990 passed, M1 79 passed, one Windows-only skip each. These are historical observations for the reviewed SHA, not execution evidence for this correction or M3 runtime.
+
+Round 4 independently resolved SR-013, SR-019, SR-020, SR-021 and SR2-002; the 19 prior resolved dispositions remain unchanged, including both Critical findings. The 24 resolved findings are SR-001, SR-003–011, SR-013–023, SR-025, SR2-001/002. Three residual findings remain partially resolved at the reviewed SHA:
+
+| Finding | Blocks | Proposed fourth correction |
+| --- | --- | --- |
+| SR-012 Major | Yes | Explicit independently validated matching portal UUID permits D52 occupied managed replacement even without engineering identity; otherwise empty/nonexistent only; R2-06F retained. |
+| SR-002 Major | Yes | R2-19 isolated algebra and supported facet-state round trip; R2-28 explicit no_outcome selector distinct from A; R2-44 selected personal review scope and opposite progress/disposition controls. Exact YAML counterparts synchronized. |
+| SR-024 Minor | No | TST-067 consumes separately recorded automated CI-03/QA-01 evidence without direct operational criterion claims; BASE-04/05 remain mandatory manual evidence. |
+
+No new finding or owner decision; no new engineering or criterion IDs. All 53 recorded decisions unchanged, 93 M3 draft requirements, 88 draft cases, 140 indexed criterion IDs. Targeted fifth independent review and released structural revalidation required before explicit human specification approval. No implementation authorization, M3 execution or publication.
