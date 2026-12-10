@@ -1,0 +1,6 @@
+Released executable: /tmp/reqspindle-round1/venv/bin/reqspindle (0.2.0)
+validate exit 0 × 2, sha256 6b0df522b107a6d44778c27a737bbda313f470c583d5c36a84f8ae63702a778d
+rules exit 0 × 2, sha256 6b6eeb53de50d06db523d39abf91049fadb8bee7ad50f21d14f56ed0fe2f4da5
+policies exit 0 × 2, sha256 00bd2a49abc24d6c0eab35f7a9020e9ee1e3bc9db73148840f7540e9c1f3c63f
+{'artifacts': 339, 'errors': 0, 'files': 23, 'infos': 0, 'waived': 0, 'warnings': 68} 797 valid non_compliant True
+Engineering baseline and revised candidate agree except pinned source HEAD provenance.

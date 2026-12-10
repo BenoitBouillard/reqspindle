@@ -1,0 +1,46 @@
+{
+  "directory": [],
+  "facts": {
+    "diagnostics_visible": 1,
+    "projection_complete": true,
+    "provenance": {
+      "cleanliness": "unknown",
+      "project": null,
+      "project_id": "12345678-0000-4000-8000-000000000001",
+      "sources": []
+    },
+    "qualification": {
+      "conditional_eligible": true,
+      "policy": "diagnostic_allowed",
+      "require_clean": false
+    },
+    "validation": {
+      "evaluation_complete": false,
+      "exit_code": 1,
+      "graph_available": false,
+      "integrity": "not_evaluated",
+      "policy_compliance": "not_evaluated",
+      "restitution": {
+        "diagnostic_counts": {
+          "detected": 1,
+          "exported": 1,
+          "omitted": 0
+        },
+        "diagnostics_complete": true
+      },
+      "status": "invalid",
+      "summary": {
+        "artifacts": 0,
+        "errors": 1,
+        "files": 0,
+        "infos": 0,
+        "waived": 0,
+        "warnings": 0
+      }
+    }
+  },
+  "generation_id": "0000000000000000000000000000000000000000000000000000000000000000",
+  "kind": "bootstrap",
+  "mode": "diagnostic_only",
+  "schema_version": "0.1"
+}

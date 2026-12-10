@@ -1,0 +1,30 @@
+{
+  "order": [
+    "M",
+    "N",
+    "U",
+    "X",
+    "A"
+  ],
+  "or": [
+    "MMMMM",
+    "MNUXN",
+    "MUUXU",
+    "MXXXX",
+    "MNUXA"
+  ],
+  "and": [
+    "MNUXA",
+    "NNNNN",
+    "UNUXU",
+    "XNXXX",
+    "ANUXA"
+  ],
+  "not": [
+    "N",
+    "M",
+    "U",
+    "X",
+    "A"
+  ]
+}

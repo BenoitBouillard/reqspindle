@@ -1,0 +1,10 @@
+normalized-kinds c2b298211c558ed70999a71b1901a7b38ccb3917e989f94e42af3b0b229d54c5
+astral-after-bmp e18068626986b52631f0b64a3971e8df21e2d332aefc5afa42e586ef3b9c9fa7
+duplicate-decoded-astral reject
+quoted-unpaired-low reject
+malformed-utf8-escaped-adjacent reject
+float-subnormal-and-sign f78fbb0d738cb4d62dc287015cbc49de49f6ece2faed7d9d7e5142ec2a90912a
+/tmp/reqspindle-round1/venv/bin/python canonical_lexemes.py
+6 canonical lexeme, UTF-8 and rejection observations matched
+node canonical_lexemes.mjs
+6 canonical lexeme, UTF-8 and rejection observations matched

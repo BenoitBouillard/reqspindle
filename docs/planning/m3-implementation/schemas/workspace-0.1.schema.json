@@ -1,0 +1,2602 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reqspindle.invalid/planning/m3/workspace-0.1.schema.json",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "project_id": {
+      "type": "string",
+      "maxLength": 36,
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+    },
+    "workspace_id": {
+      "type": "string",
+      "maxLength": 36,
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+    },
+    "workspace_revision": {
+      "type": "string",
+      "maxLength": 36,
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+    },
+    "preferences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "value": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 4096
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  {
+                    "type": "boolean"
+                  }
+                ]
+              },
+              {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 4096
+                    },
+                    {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    {
+                      "type": "boolean"
+                    }
+                  ]
+                },
+                "maxItems": 128
+              }
+            ]
+          },
+          "entity_revision": {
+            "type": "string",
+            "maxLength": 36,
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+          }
+        },
+        "required": [
+          "key",
+          "value"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 256
+    },
+    "favorites": {
+      "type": "array",
+      "items": {
+        "$ref": "https://reqspindle.invalid/schema/artifacts-0.1.schema.json#/$defs/artifactId"
+      },
+      "maxItems": 10000,
+      "uniqueItems": true
+    },
+    "saved_views": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "view_id": {
+            "type": "string",
+            "maxLength": 36,
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+          },
+          "name": {
+            "minLength": 1,
+            "type": "string",
+            "maxLength": 256,
+            "pattern": "\\S"
+          },
+          "criteria": {
+            "$ref": "https://reqspindle.invalid/planning/m3/workspace-0.1.schema.json#/$defs/local_view_criteria"
+          },
+          "entity_revision": {
+            "type": "string",
+            "maxLength": 36,
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+          },
+          "copied_from": {
+            "type": "string",
+            "maxLength": 36,
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+          }
+        },
+        "required": [
+          "view_id",
+          "name",
+          "criteria",
+          "entity_revision"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 1024
+    },
+    "review_lists": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "list_id": {
+            "type": "string",
+            "maxLength": 36,
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+          },
+          "name": {
+            "minLength": 1,
+            "type": "string",
+            "maxLength": 256,
+            "pattern": "\\S"
+          },
+          "entity_revision": {
+            "type": "string",
+            "maxLength": 36,
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+          },
+          "entries": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "artifact_id": {
+                  "$ref": "https://reqspindle.invalid/schema/artifacts-0.1.schema.json#/$defs/artifactId"
+                },
+                "status": {
+                  "enum": [
+                    "pending",
+                    "in_progress",
+                    "reviewed"
+                  ]
+                },
+                "reviewed_context": {
+                  "type": "object",
+                  "properties": {
+                    "project_id": {
+                      "type": "string",
+                      "maxLength": 36,
+                      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+                    },
+                    "target": {
+                      "$ref": "https://reqspindle.invalid/planning/m3/context-profiles-1.schema.json#/$defs/target"
+                    },
+                    "generation_id": {
+                      "type": "string",
+                      "maxLength": 64,
+                      "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+                    },
+                    "diagnostic_scope": {
+                      "$ref": "https://reqspindle.invalid/planning/m3/shared.schema.json#/$defs/diagnostic_scope"
+                    },
+                    "source": {
+                      "type": "object",
+                      "properties": {
+                        "source": {
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
+                        },
+                        "head": {
+                          "type": "string",
+                          "maxLength": 64,
+                          "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})(?![\\s\\S])"
+                        },
+                        "cleanliness": {
+                          "enum": [
+                            "clean",
+                            "dirty",
+                            "unknown"
+                          ]
+                        },
+                        "path": {
+                          "type": "string",
+                          "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))[^\\\\/\\x00-\\x1f]+(?:/[^\\\\/\\x00-\\x1f]+)*(?![\\s\\S])"
+                        },
+                        "location": {
+                          "$ref": "https://reqspindle.invalid/planning/m3/shared.schema.json#/$defs/m2_location"
+                        }
+                      },
+                      "required": [
+                        "source",
+                        "head",
+                        "cleanliness"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "fingerprints": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "https://reqspindle.invalid/planning/m3/context-profiles-1.schema.json#/$defs/fingerprint"
+                      },
+                      "maxItems": 9
+                    },
+                    "snapshot": {
+                      "type": "object",
+                      "properties": {
+                        "fields": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "selector": {
+                                "type": "string",
+                                "maxLength": 1024
+                              },
+                              "value": {}
+                            },
+                            "required": [
+                              "selector",
+                              "value"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "maxItems": 128
+                        },
+                        "omitted": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "maxLength": 1024
+                          },
+                          "maxItems": 128,
+                          "uniqueItems": true
+                        },
+                        "complete": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "fields",
+                        "omitted",
+                        "complete"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "project_id",
+                    "target",
+                    "generation_id"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "artifact_id",
+                "status"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 10000
+          },
+          "copied_from": {
+            "type": "string",
+            "maxLength": 36,
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+          }
+        },
+        "required": [
+          "list_id",
+          "name",
+          "entity_revision",
+          "entries"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 1024
+    },
+    "annotations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "annotation_id": {
+            "type": "string",
+            "maxLength": 36,
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+          },
+          "entity_revision": {
+            "type": "string",
+            "maxLength": 36,
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+          },
+          "author": {
+            "minLength": 1,
+            "type": "string",
+            "maxLength": 1024,
+            "pattern": "\\S"
+          },
+          "annotation_type": {
+            "enum": [
+              "comment",
+              "question",
+              "issue",
+              "change_proposal",
+              "addition_proposal",
+              "removal_proposal"
+            ]
+          },
+          "target": {
+            "$ref": "https://reqspindle.invalid/planning/m3/context-profiles-1.schema.json#/$defs/target"
+          },
+          "body": {
+            "minLength": 1,
+            "type": "string",
+            "maxLength": 65536,
+            "pattern": "\\S"
+          },
+          "state": {
+            "enum": [
+              "active",
+              "archived"
+            ]
+          },
+          "original_context": {
+            "type": "object",
+            "properties": {
+              "project_id": {
+                "type": "string",
+                "maxLength": 36,
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+              },
+              "target": {
+                "$ref": "https://reqspindle.invalid/planning/m3/context-profiles-1.schema.json#/$defs/target"
+              },
+              "generation_id": {
+                "type": "string",
+                "maxLength": 64,
+                "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+              },
+              "diagnostic_scope": {
+                "$ref": "https://reqspindle.invalid/planning/m3/shared.schema.json#/$defs/diagnostic_scope"
+              },
+              "source": {
+                "type": "object",
+                "properties": {
+                  "source": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
+                  },
+                  "head": {
+                    "type": "string",
+                    "maxLength": 64,
+                    "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})(?![\\s\\S])"
+                  },
+                  "cleanliness": {
+                    "enum": [
+                      "clean",
+                      "dirty",
+                      "unknown"
+                    ]
+                  },
+                  "path": {
+                    "type": "string",
+                    "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))[^\\\\/\\x00-\\x1f]+(?:/[^\\\\/\\x00-\\x1f]+)*(?![\\s\\S])"
+                  },
+                  "location": {
+                    "$ref": "https://reqspindle.invalid/planning/m3/shared.schema.json#/$defs/m2_location"
+                  }
+                },
+                "required": [
+                  "source",
+                  "head",
+                  "cleanliness"
+                ],
+                "additionalProperties": false
+              },
+              "fingerprints": {
+                "type": "array",
+                "items": {
+                  "$ref": "https://reqspindle.invalid/planning/m3/context-profiles-1.schema.json#/$defs/fingerprint"
+                },
+                "maxItems": 9
+              },
+              "snapshot": {
+                "type": "object",
+                "properties": {
+                  "fields": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "selector": {
+                          "type": "string",
+                          "maxLength": 1024
+                        },
+                        "value": {}
+                      },
+                      "required": [
+                        "selector",
+                        "value"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "maxItems": 128
+                  },
+                  "omitted": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 1024
+                    },
+                    "maxItems": 128,
+                    "uniqueItems": true
+                  },
+                  "complete": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "fields",
+                  "omitted",
+                  "complete"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "project_id",
+              "target",
+              "generation_id"
+            ],
+            "additionalProperties": false
+          },
+          "title": {
+            "minLength": 1,
+            "type": "string",
+            "maxLength": 1024,
+            "pattern": "\\S"
+          },
+          "proposed_content": {
+            "minLength": 1,
+            "type": "string",
+            "maxLength": 65536,
+            "pattern": "\\S"
+          },
+          "rationale": {
+            "minLength": 1,
+            "type": "string",
+            "maxLength": 65536,
+            "pattern": "\\S"
+          },
+          "priority": {
+            "enum": [
+              "low",
+              "normal",
+              "high"
+            ]
+          },
+          "secondary_refs": {
+            "type": "array",
+            "items": {
+              "$ref": "https://reqspindle.invalid/planning/m3/context-profiles-1.schema.json#/$defs/target"
+            },
+            "maxItems": 128,
+            "uniqueItems": true
+          },
+          "refreshed_context": {
+            "type": "object",
+            "properties": {
+              "project_id": {
+                "type": "string",
+                "maxLength": 36,
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+              },
+              "target": {
+                "$ref": "https://reqspindle.invalid/planning/m3/context-profiles-1.schema.json#/$defs/target"
+              },
+              "generation_id": {
+                "type": "string",
+                "maxLength": 64,
+                "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+              },
+              "diagnostic_scope": {
+                "$ref": "https://reqspindle.invalid/planning/m3/shared.schema.json#/$defs/diagnostic_scope"
+              },
+              "source": {
+                "type": "object",
+                "properties": {
+                  "source": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
+                  },
+                  "head": {
+                    "type": "string",
+                    "maxLength": 64,
+                    "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})(?![\\s\\S])"
+                  },
+                  "cleanliness": {
+                    "enum": [
+                      "clean",
+                      "dirty",
+                      "unknown"
+                    ]
+                  },
+                  "path": {
+                    "type": "string",
+                    "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))[^\\\\/\\x00-\\x1f]+(?:/[^\\\\/\\x00-\\x1f]+)*(?![\\s\\S])"
+                  },
+                  "location": {
+                    "$ref": "https://reqspindle.invalid/planning/m3/shared.schema.json#/$defs/m2_location"
+                  }
+                },
+                "required": [
+                  "source",
+                  "head",
+                  "cleanliness"
+                ],
+                "additionalProperties": false
+              },
+              "fingerprints": {
+                "type": "array",
+                "items": {
+                  "$ref": "https://reqspindle.invalid/planning/m3/context-profiles-1.schema.json#/$defs/fingerprint"
+                },
+                "maxItems": 9
+              },
+              "snapshot": {
+                "type": "object",
+                "properties": {
+                  "fields": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "selector": {
+                          "type": "string",
+                          "maxLength": 1024
+                        },
+                        "value": {}
+                      },
+                      "required": [
+                        "selector",
+                        "value"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "maxItems": 128
+                  },
+                  "omitted": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 1024
+                    },
+                    "maxItems": 128,
+                    "uniqueItems": true
+                  },
+                  "complete": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "fields",
+                  "omitted",
+                  "complete"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "project_id",
+              "target",
+              "generation_id"
+            ],
+            "additionalProperties": false
+          },
+          "copied_from": {
+            "type": "string",
+            "maxLength": 36,
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+          }
+        },
+        "required": [
+          "annotation_id",
+          "entity_revision",
+          "author",
+          "annotation_type",
+          "target",
+          "body",
+          "state",
+          "original_context"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 10000
+    },
+    "contributions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "maxLength": 36,
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+          },
+          "annotation_id": {
+            "type": "string",
+            "maxLength": 36,
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+          },
+          "contribution_revision_id": {
+            "type": "string",
+            "maxLength": 36,
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+          },
+          "contributor": {
+            "minLength": 1,
+            "type": "string",
+            "maxLength": 1024,
+            "pattern": "\\S"
+          },
+          "annotation_type": {
+            "enum": [
+              "comment",
+              "question",
+              "issue",
+              "change_proposal",
+              "addition_proposal",
+              "removal_proposal"
+            ]
+          },
+          "target": {
+            "$ref": "https://reqspindle.invalid/planning/m3/context-profiles-1.schema.json#/$defs/target"
+          },
+          "body": {
+            "minLength": 1,
+            "type": "string",
+            "maxLength": 65536,
+            "pattern": "\\S"
+          },
+          "original_context": {
+            "type": "object",
+            "properties": {
+              "omissions": {
+                "type": "object",
+                "properties": {
+                  "generation_id": {
+                    "enum": [
+                      "disclosed",
+                      "omitted_by_exporter",
+                      "unavailable_in_original"
+                    ]
+                  },
+                  "source": {
+                    "enum": [
+                      "disclosed",
+                      "omitted_by_exporter",
+                      "unavailable_in_original"
+                    ]
+                  },
+                  "diagnostic_scope": {
+                    "enum": [
+                      "disclosed",
+                      "omitted_by_exporter",
+                      "unavailable_in_original"
+                    ]
+                  },
+                  "fingerprints": {
+                    "enum": [
+                      "disclosed",
+                      "omitted_by_exporter",
+                      "unavailable_in_original"
+                    ]
+                  },
+                  "snapshot": {
+                    "enum": [
+                      "disclosed",
+                      "omitted_by_exporter",
+                      "unavailable_in_original"
+                    ]
+                  }
+                },
+                "required": [
+                  "generation_id",
+                  "source",
+                  "diagnostic_scope",
+                  "fingerprints",
+                  "snapshot"
+                ],
+                "additionalProperties": false
+              },
+              "generation_id": {
+                "type": "string",
+                "maxLength": 64,
+                "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+              },
+              "source": {
+                "type": "object",
+                "properties": {
+                  "source": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
+                  },
+                  "head": {
+                    "type": "string",
+                    "maxLength": 64,
+                    "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})(?![\\s\\S])"
+                  },
+                  "cleanliness": {
+                    "enum": [
+                      "clean",
+                      "dirty",
+                      "unknown"
+                    ]
+                  },
+                  "path": {
+                    "type": "string",
+                    "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))[^\\\\/\\x00-\\x1f]+(?:/[^\\\\/\\x00-\\x1f]+)*(?![\\s\\S])"
+                  },
+                  "location": {
+                    "$ref": "https://reqspindle.invalid/planning/m3/shared.schema.json#/$defs/m2_location"
+                  }
+                },
+                "required": [
+                  "source",
+                  "head",
+                  "cleanliness"
+                ],
+                "additionalProperties": false
+              },
+              "diagnostic_scope": {
+                "$ref": "https://reqspindle.invalid/planning/m3/shared.schema.json#/$defs/diagnostic_scope"
+              },
+              "fingerprints": {
+                "type": "array",
+                "items": {
+                  "$ref": "https://reqspindle.invalid/planning/m3/context-profiles-1.schema.json#/$defs/fingerprint"
+                },
+                "maxItems": 9
+              },
+              "snapshot": {
+                "type": "object",
+                "properties": {
+                  "fields": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "selector": {
+                          "type": "string",
+                          "maxLength": 1024
+                        },
+                        "value": {}
+                      },
+                      "required": [
+                        "selector",
+                        "value"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "maxItems": 128
+                  },
+                  "omitted": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 1024
+                    },
+                    "maxItems": 128,
+                    "uniqueItems": true
+                  },
+                  "complete": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "fields",
+                  "omitted",
+                  "complete"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "omissions"
+            ],
+            "additionalProperties": false
+          },
+          "selected_context": {
+            "type": "object",
+            "properties": {
+              "omissions": {
+                "type": "object",
+                "properties": {
+                  "generation_id": {
+                    "enum": [
+                      "disclosed",
+                      "omitted_by_exporter",
+                      "unavailable_in_original"
+                    ]
+                  },
+                  "source": {
+                    "enum": [
+                      "disclosed",
+                      "omitted_by_exporter",
+                      "unavailable_in_original"
+                    ]
+                  },
+                  "diagnostic_scope": {
+                    "enum": [
+                      "disclosed",
+                      "omitted_by_exporter",
+                      "unavailable_in_original"
+                    ]
+                  },
+                  "fingerprints": {
+                    "enum": [
+                      "disclosed",
+                      "omitted_by_exporter",
+                      "unavailable_in_original"
+                    ]
+                  },
+                  "snapshot": {
+                    "enum": [
+                      "disclosed",
+                      "omitted_by_exporter",
+                      "unavailable_in_original"
+                    ]
+                  }
+                },
+                "required": [
+                  "generation_id",
+                  "source",
+                  "diagnostic_scope",
+                  "fingerprints",
+                  "snapshot"
+                ],
+                "additionalProperties": false
+              },
+              "generation_id": {
+                "type": "string",
+                "maxLength": 64,
+                "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+              },
+              "source": {
+                "type": "object",
+                "properties": {
+                  "source": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
+                  },
+                  "head": {
+                    "type": "string",
+                    "maxLength": 64,
+                    "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})(?![\\s\\S])"
+                  },
+                  "cleanliness": {
+                    "enum": [
+                      "clean",
+                      "dirty",
+                      "unknown"
+                    ]
+                  },
+                  "path": {
+                    "type": "string",
+                    "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))[^\\\\/\\x00-\\x1f]+(?:/[^\\\\/\\x00-\\x1f]+)*(?![\\s\\S])"
+                  },
+                  "location": {
+                    "$ref": "https://reqspindle.invalid/planning/m3/shared.schema.json#/$defs/m2_location"
+                  }
+                },
+                "required": [
+                  "source",
+                  "head",
+                  "cleanliness"
+                ],
+                "additionalProperties": false
+              },
+              "diagnostic_scope": {
+                "$ref": "https://reqspindle.invalid/planning/m3/shared.schema.json#/$defs/diagnostic_scope"
+              },
+              "fingerprints": {
+                "type": "array",
+                "items": {
+                  "$ref": "https://reqspindle.invalid/planning/m3/context-profiles-1.schema.json#/$defs/fingerprint"
+                },
+                "maxItems": 9
+              },
+              "snapshot": {
+                "type": "object",
+                "properties": {
+                  "fields": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "selector": {
+                          "type": "string",
+                          "maxLength": 1024
+                        },
+                        "value": {}
+                      },
+                      "required": [
+                        "selector",
+                        "value"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "maxItems": 128
+                  },
+                  "omitted": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 1024
+                    },
+                    "maxItems": 128,
+                    "uniqueItems": true
+                  },
+                  "complete": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "fields",
+                  "omitted",
+                  "complete"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "omissions"
+            ],
+            "additionalProperties": false
+          },
+          "title": {
+            "minLength": 1,
+            "type": "string",
+            "maxLength": 1024,
+            "pattern": "\\S"
+          },
+          "proposed_content": {
+            "minLength": 1,
+            "type": "string",
+            "maxLength": 65536,
+            "pattern": "\\S"
+          },
+          "rationale": {
+            "minLength": 1,
+            "type": "string",
+            "maxLength": 65536,
+            "pattern": "\\S"
+          },
+          "priority": {
+            "enum": [
+              "low",
+              "normal",
+              "high"
+            ]
+          },
+          "secondary_refs": {
+            "type": "array",
+            "items": {
+              "$ref": "https://reqspindle.invalid/planning/m3/context-profiles-1.schema.json#/$defs/target"
+            },
+            "maxItems": 128,
+            "uniqueItems": true
+          },
+          "previous_revision_id": {
+            "type": "string",
+            "maxLength": 36,
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "Z$"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "Z$"
+          }
+        },
+        "required": [
+          "project_id",
+          "annotation_id",
+          "contribution_revision_id",
+          "contributor",
+          "annotation_type",
+          "target",
+          "body",
+          "original_context",
+          "selected_context"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 20000
+    },
+    "review_records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "review_id": {
+            "type": "string",
+            "maxLength": 36,
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+          },
+          "entity_revision": {
+            "type": "string",
+            "maxLength": 36,
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+          },
+          "original": {
+            "type": "object",
+            "properties": {
+              "project_id": {
+                "type": "string",
+                "maxLength": 36,
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+              },
+              "annotation_id": {
+                "type": "string",
+                "maxLength": 36,
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+              },
+              "contribution_revision_id": {
+                "type": "string",
+                "maxLength": 36,
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+              }
+            },
+            "required": [
+              "project_id",
+              "annotation_id",
+              "contribution_revision_id"
+            ],
+            "additionalProperties": false
+          },
+          "reviewer": {
+            "minLength": 1,
+            "type": "string",
+            "maxLength": 1024,
+            "pattern": "\\S"
+          },
+          "progress": {
+            "enum": [
+              "pending",
+              "in_review",
+              "reviewed"
+            ]
+          },
+          "disposition": {
+            "enum": [
+              "undecided",
+              "recommend_acceptance",
+              "recommend_partial_acceptance",
+              "recommend_rejection",
+              "clarification_required",
+              "already_addressed",
+              "defer",
+              "out_of_scope"
+            ]
+          },
+          "rationale": {
+            "minLength": 1,
+            "type": "string",
+            "maxLength": 65536,
+            "pattern": "\\S"
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "minLength": 1,
+              "type": "string",
+              "maxLength": 4096,
+              "pattern": "\\S"
+            },
+            "maxItems": 128
+          },
+          "external_refs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "enum": [
+                    "issue",
+                    "commit",
+                    "pr",
+                    "decision",
+                    "release",
+                    "artifact"
+                  ]
+                },
+                "value": {
+                  "minLength": 1,
+                  "type": "string",
+                  "maxLength": 4096,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "type",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 128,
+            "uniqueItems": true
+          },
+          "copied_from": {
+            "type": "string",
+            "maxLength": 36,
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+          }
+        },
+        "required": [
+          "review_id",
+          "entity_revision",
+          "original",
+          "reviewer",
+          "progress",
+          "disposition"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 20000
+    },
+    "responses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "response_id": {
+            "type": "string",
+            "maxLength": 36,
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+          },
+          "original": {
+            "type": "object",
+            "properties": {
+              "project_id": {
+                "type": "string",
+                "maxLength": 36,
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+              },
+              "annotation_id": {
+                "type": "string",
+                "maxLength": 36,
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+              },
+              "contribution_revision_id": {
+                "type": "string",
+                "maxLength": 36,
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+              }
+            },
+            "required": [
+              "project_id",
+              "annotation_id",
+              "contribution_revision_id"
+            ],
+            "additionalProperties": false
+          },
+          "reviewer": {
+            "minLength": 1,
+            "type": "string",
+            "maxLength": 1024,
+            "pattern": "\\S"
+          },
+          "disposition": {
+            "enum": [
+              "undecided",
+              "recommend_acceptance",
+              "recommend_partial_acceptance",
+              "recommend_rejection",
+              "clarification_required",
+              "already_addressed",
+              "defer",
+              "out_of_scope"
+            ]
+          },
+          "message": {
+            "minLength": 1,
+            "type": "string",
+            "maxLength": 65536,
+            "pattern": "\\S"
+          },
+          "rationale": {
+            "minLength": 1,
+            "type": "string",
+            "maxLength": 65536,
+            "pattern": "\\S"
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "minLength": 1,
+              "type": "string",
+              "maxLength": 4096,
+              "pattern": "\\S"
+            },
+            "maxItems": 128
+          },
+          "external_refs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "enum": [
+                    "issue",
+                    "commit",
+                    "pr",
+                    "decision",
+                    "release",
+                    "artifact"
+                  ]
+                },
+                "value": {
+                  "minLength": 1,
+                  "type": "string",
+                  "maxLength": 4096,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "type",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 128,
+            "uniqueItems": true
+          },
+          "review_id": {
+            "type": "string",
+            "maxLength": 36,
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+          },
+          "previous_response_id": {
+            "type": "string",
+            "maxLength": 36,
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+          },
+          "projection": {
+            "type": "object",
+            "properties": {
+              "projection_id": {
+                "type": "string",
+                "maxLength": 36,
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+              },
+              "basis": {
+                "const": "partial_context"
+              },
+              "projection_fingerprint": {
+                "type": "string",
+                "maxLength": 64,
+                "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+              }
+            },
+            "required": [
+              "projection_id",
+              "basis"
+            ],
+            "additionalProperties": false
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "Z$"
+          }
+        },
+        "required": [
+          "response_id",
+          "original",
+          "reviewer",
+          "disposition",
+          "message"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 20000
+    },
+    "handoff_groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "group_id": {
+            "type": "string",
+            "maxLength": 36,
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+          },
+          "name": {
+            "minLength": 1,
+            "type": "string",
+            "maxLength": 256,
+            "pattern": "\\S"
+          },
+          "entity_revision": {
+            "type": "string",
+            "maxLength": 36,
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+          },
+          "members": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "project_id": {
+                  "type": "string",
+                  "maxLength": 36,
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+                },
+                "annotation_id": {
+                  "type": "string",
+                  "maxLength": 36,
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+                },
+                "contribution_revision_id": {
+                  "type": "string",
+                  "maxLength": 36,
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+                }
+              },
+              "required": [
+                "project_id",
+                "annotation_id",
+                "contribution_revision_id"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 4096,
+            "uniqueItems": true
+          },
+          "copied_from": {
+            "type": "string",
+            "maxLength": 36,
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+          }
+        },
+        "required": [
+          "group_id",
+          "name",
+          "entity_revision",
+          "members"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 1024
+    },
+    "receipt_associations": {
+      "type": "object",
+      "properties": {
+        "packages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "package_kind": {
+                "enum": [
+                  "workspace_backup",
+                  "feedback",
+                  "engineering_handoff",
+                  "feedback_response"
+                ]
+              },
+              "package_id": {
+                "type": "string",
+                "maxLength": 36,
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+              },
+              "digest": {
+                "type": "string",
+                "maxLength": 64,
+                "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+              },
+              "attribution": {
+                "minLength": 1,
+                "type": "string",
+                "maxLength": 1024,
+                "pattern": "\\S"
+              },
+              "received_at": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "Z$"
+              }
+            },
+            "required": [
+              "package_kind",
+              "package_id",
+              "digest"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 20000
+        },
+        "entries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "package_id": {
+                "type": "string",
+                "maxLength": 36,
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+              },
+              "package_kind": {
+                "enum": [
+                  "workspace_backup",
+                  "feedback",
+                  "engineering_handoff",
+                  "feedback_response"
+                ]
+              },
+              "entity_kind": {
+                "enum": [
+                  "contribution",
+                  "response",
+                  "projection"
+                ]
+              },
+              "entity_id": {
+                "type": "string",
+                "maxLength": 36,
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+              },
+              "disposition": {
+                "enum": [
+                  "imported",
+                  "duplicate",
+                  "suppressed",
+                  "unresolved"
+                ]
+              },
+              "annotation_id": {
+                "type": "string",
+                "maxLength": 36,
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+              }
+            },
+            "required": [
+              "package_id",
+              "package_kind",
+              "entity_kind",
+              "entity_id",
+              "disposition"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 40000
+        }
+      },
+      "required": [
+        "packages",
+        "entries"
+      ],
+      "additionalProperties": false
+    },
+    "disclosure_projections": {
+      "type": "array",
+      "items": {
+        "$ref": "https://reqspindle.invalid/planning/m3/disclosure-projection-0.1.schema.json"
+      },
+      "maxItems": 20000
+    },
+    "deletion_refs": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "annotation"
+              },
+              "project_id": {
+                "type": "string",
+                "maxLength": 36,
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+              },
+              "annotation_id": {
+                "type": "string",
+                "maxLength": 36,
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+              }
+            },
+            "required": [
+              "kind",
+              "project_id",
+              "annotation_id"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "contribution"
+              },
+              "project_id": {
+                "type": "string",
+                "maxLength": 36,
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+              },
+              "annotation_id": {
+                "type": "string",
+                "maxLength": 36,
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+              },
+              "contribution_revision_id": {
+                "type": "string",
+                "maxLength": 36,
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+              }
+            },
+            "required": [
+              "kind",
+              "project_id",
+              "annotation_id",
+              "contribution_revision_id"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "response"
+              },
+              "project_id": {
+                "type": "string",
+                "maxLength": 36,
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+              },
+              "response_id": {
+                "type": "string",
+                "maxLength": 36,
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+              }
+            },
+            "required": [
+              "kind",
+              "project_id",
+              "response_id"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "projection"
+              },
+              "project_id": {
+                "type": "string",
+                "maxLength": 36,
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+              },
+              "projection_id": {
+                "type": "string",
+                "maxLength": 36,
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+              }
+            },
+            "required": [
+              "kind",
+              "project_id",
+              "projection_id"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "maxItems": 40000
+    },
+    "projection_retention_exceptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "projection_id": {
+            "type": "string",
+            "maxLength": 36,
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+          },
+          "original": {
+            "type": "object",
+            "properties": {
+              "project_id": {
+                "type": "string",
+                "maxLength": 36,
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+              },
+              "annotation_id": {
+                "type": "string",
+                "maxLength": 36,
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+              },
+              "contribution_revision_id": {
+                "type": "string",
+                "maxLength": 36,
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+              }
+            },
+            "required": [
+              "project_id",
+              "annotation_id",
+              "contribution_revision_id"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "projection_id",
+          "original"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 20000
+    }
+  },
+  "required": [
+    "schema_version",
+    "project_id",
+    "workspace_id",
+    "workspace_revision",
+    "preferences",
+    "favorites",
+    "saved_views",
+    "review_lists",
+    "annotations",
+    "contributions",
+    "review_records",
+    "responses",
+    "handoff_groups",
+    "receipt_associations",
+    "disclosure_projections",
+    "deletion_refs",
+    "projection_retention_exceptions"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "contribution": {
+      "type": "object",
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "maxLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+        },
+        "annotation_id": {
+          "type": "string",
+          "maxLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+        },
+        "contribution_revision_id": {
+          "type": "string",
+          "maxLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+        },
+        "contributor": {
+          "minLength": 1,
+          "type": "string",
+          "maxLength": 1024,
+          "pattern": "\\S"
+        },
+        "annotation_type": {
+          "enum": [
+            "comment",
+            "question",
+            "issue",
+            "change_proposal",
+            "addition_proposal",
+            "removal_proposal"
+          ]
+        },
+        "target": {
+          "$ref": "https://reqspindle.invalid/planning/m3/context-profiles-1.schema.json#/$defs/target"
+        },
+        "body": {
+          "minLength": 1,
+          "type": "string",
+          "maxLength": 65536,
+          "pattern": "\\S"
+        },
+        "original_context": {
+          "type": "object",
+          "properties": {
+            "omissions": {
+              "type": "object",
+              "properties": {
+                "generation_id": {
+                  "enum": [
+                    "disclosed",
+                    "omitted_by_exporter",
+                    "unavailable_in_original"
+                  ]
+                },
+                "source": {
+                  "enum": [
+                    "disclosed",
+                    "omitted_by_exporter",
+                    "unavailable_in_original"
+                  ]
+                },
+                "diagnostic_scope": {
+                  "enum": [
+                    "disclosed",
+                    "omitted_by_exporter",
+                    "unavailable_in_original"
+                  ]
+                },
+                "fingerprints": {
+                  "enum": [
+                    "disclosed",
+                    "omitted_by_exporter",
+                    "unavailable_in_original"
+                  ]
+                },
+                "snapshot": {
+                  "enum": [
+                    "disclosed",
+                    "omitted_by_exporter",
+                    "unavailable_in_original"
+                  ]
+                }
+              },
+              "required": [
+                "generation_id",
+                "source",
+                "diagnostic_scope",
+                "fingerprints",
+                "snapshot"
+              ],
+              "additionalProperties": false
+            },
+            "generation_id": {
+              "type": "string",
+              "maxLength": 64,
+              "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
+                },
+                "head": {
+                  "type": "string",
+                  "maxLength": 64,
+                  "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})(?![\\s\\S])"
+                },
+                "cleanliness": {
+                  "enum": [
+                    "clean",
+                    "dirty",
+                    "unknown"
+                  ]
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))[^\\\\/\\x00-\\x1f]+(?:/[^\\\\/\\x00-\\x1f]+)*(?![\\s\\S])"
+                },
+                "location": {
+                  "$ref": "https://reqspindle.invalid/planning/m3/shared.schema.json#/$defs/m2_location"
+                }
+              },
+              "required": [
+                "source",
+                "head",
+                "cleanliness"
+              ],
+              "additionalProperties": false
+            },
+            "diagnostic_scope": {
+              "$ref": "https://reqspindle.invalid/planning/m3/shared.schema.json#/$defs/diagnostic_scope"
+            },
+            "fingerprints": {
+              "type": "array",
+              "items": {
+                "$ref": "https://reqspindle.invalid/planning/m3/context-profiles-1.schema.json#/$defs/fingerprint"
+              },
+              "maxItems": 9
+            },
+            "snapshot": {
+              "type": "object",
+              "properties": {
+                "fields": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "selector": {
+                        "type": "string",
+                        "maxLength": 1024
+                      },
+                      "value": {}
+                    },
+                    "required": [
+                      "selector",
+                      "value"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "maxItems": 128
+                },
+                "omitted": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 1024
+                  },
+                  "maxItems": 128,
+                  "uniqueItems": true
+                },
+                "complete": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "fields",
+                "omitted",
+                "complete"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "omissions"
+          ],
+          "additionalProperties": false
+        },
+        "selected_context": {
+          "type": "object",
+          "properties": {
+            "omissions": {
+              "type": "object",
+              "properties": {
+                "generation_id": {
+                  "enum": [
+                    "disclosed",
+                    "omitted_by_exporter",
+                    "unavailable_in_original"
+                  ]
+                },
+                "source": {
+                  "enum": [
+                    "disclosed",
+                    "omitted_by_exporter",
+                    "unavailable_in_original"
+                  ]
+                },
+                "diagnostic_scope": {
+                  "enum": [
+                    "disclosed",
+                    "omitted_by_exporter",
+                    "unavailable_in_original"
+                  ]
+                },
+                "fingerprints": {
+                  "enum": [
+                    "disclosed",
+                    "omitted_by_exporter",
+                    "unavailable_in_original"
+                  ]
+                },
+                "snapshot": {
+                  "enum": [
+                    "disclosed",
+                    "omitted_by_exporter",
+                    "unavailable_in_original"
+                  ]
+                }
+              },
+              "required": [
+                "generation_id",
+                "source",
+                "diagnostic_scope",
+                "fingerprints",
+                "snapshot"
+              ],
+              "additionalProperties": false
+            },
+            "generation_id": {
+              "type": "string",
+              "maxLength": 64,
+              "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
+                },
+                "head": {
+                  "type": "string",
+                  "maxLength": 64,
+                  "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})(?![\\s\\S])"
+                },
+                "cleanliness": {
+                  "enum": [
+                    "clean",
+                    "dirty",
+                    "unknown"
+                  ]
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))[^\\\\/\\x00-\\x1f]+(?:/[^\\\\/\\x00-\\x1f]+)*(?![\\s\\S])"
+                },
+                "location": {
+                  "$ref": "https://reqspindle.invalid/planning/m3/shared.schema.json#/$defs/m2_location"
+                }
+              },
+              "required": [
+                "source",
+                "head",
+                "cleanliness"
+              ],
+              "additionalProperties": false
+            },
+            "diagnostic_scope": {
+              "$ref": "https://reqspindle.invalid/planning/m3/shared.schema.json#/$defs/diagnostic_scope"
+            },
+            "fingerprints": {
+              "type": "array",
+              "items": {
+                "$ref": "https://reqspindle.invalid/planning/m3/context-profiles-1.schema.json#/$defs/fingerprint"
+              },
+              "maxItems": 9
+            },
+            "snapshot": {
+              "type": "object",
+              "properties": {
+                "fields": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "selector": {
+                        "type": "string",
+                        "maxLength": 1024
+                      },
+                      "value": {}
+                    },
+                    "required": [
+                      "selector",
+                      "value"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "maxItems": 128
+                },
+                "omitted": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 1024
+                  },
+                  "maxItems": 128,
+                  "uniqueItems": true
+                },
+                "complete": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "fields",
+                "omitted",
+                "complete"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "omissions"
+          ],
+          "additionalProperties": false
+        },
+        "title": {
+          "minLength": 1,
+          "type": "string",
+          "maxLength": 1024,
+          "pattern": "\\S"
+        },
+        "proposed_content": {
+          "minLength": 1,
+          "type": "string",
+          "maxLength": 65536,
+          "pattern": "\\S"
+        },
+        "rationale": {
+          "minLength": 1,
+          "type": "string",
+          "maxLength": 65536,
+          "pattern": "\\S"
+        },
+        "priority": {
+          "enum": [
+            "low",
+            "normal",
+            "high"
+          ]
+        },
+        "secondary_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "https://reqspindle.invalid/planning/m3/context-profiles-1.schema.json#/$defs/target"
+          },
+          "maxItems": 128,
+          "uniqueItems": true
+        },
+        "previous_revision_id": {
+          "type": "string",
+          "maxLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        }
+      },
+      "required": [
+        "project_id",
+        "annotation_id",
+        "contribution_revision_id",
+        "contributor",
+        "annotation_type",
+        "target",
+        "body",
+        "original_context",
+        "selected_context"
+      ],
+      "additionalProperties": false
+    },
+    "review": {
+      "type": "object",
+      "properties": {
+        "review_id": {
+          "type": "string",
+          "maxLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+        },
+        "entity_revision": {
+          "type": "string",
+          "maxLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+        },
+        "original": {
+          "type": "object",
+          "properties": {
+            "project_id": {
+              "type": "string",
+              "maxLength": 36,
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+            },
+            "annotation_id": {
+              "type": "string",
+              "maxLength": 36,
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+            },
+            "contribution_revision_id": {
+              "type": "string",
+              "maxLength": 36,
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+            }
+          },
+          "required": [
+            "project_id",
+            "annotation_id",
+            "contribution_revision_id"
+          ],
+          "additionalProperties": false
+        },
+        "reviewer": {
+          "minLength": 1,
+          "type": "string",
+          "maxLength": 1024,
+          "pattern": "\\S"
+        },
+        "progress": {
+          "enum": [
+            "pending",
+            "in_review",
+            "reviewed"
+          ]
+        },
+        "disposition": {
+          "enum": [
+            "undecided",
+            "recommend_acceptance",
+            "recommend_partial_acceptance",
+            "recommend_rejection",
+            "clarification_required",
+            "already_addressed",
+            "defer",
+            "out_of_scope"
+          ]
+        },
+        "rationale": {
+          "minLength": 1,
+          "type": "string",
+          "maxLength": 65536,
+          "pattern": "\\S"
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "minLength": 1,
+            "type": "string",
+            "maxLength": 4096,
+            "pattern": "\\S"
+          },
+          "maxItems": 128
+        },
+        "external_refs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "enum": [
+                  "issue",
+                  "commit",
+                  "pr",
+                  "decision",
+                  "release",
+                  "artifact"
+                ]
+              },
+              "value": {
+                "minLength": 1,
+                "type": "string",
+                "maxLength": 4096,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "type",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 128,
+          "uniqueItems": true
+        },
+        "copied_from": {
+          "type": "string",
+          "maxLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+        }
+      },
+      "required": [
+        "review_id",
+        "entity_revision",
+        "original",
+        "reviewer",
+        "progress",
+        "disposition"
+      ],
+      "additionalProperties": false
+    },
+    "response": {
+      "type": "object",
+      "properties": {
+        "response_id": {
+          "type": "string",
+          "maxLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+        },
+        "original": {
+          "type": "object",
+          "properties": {
+            "project_id": {
+              "type": "string",
+              "maxLength": 36,
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+            },
+            "annotation_id": {
+              "type": "string",
+              "maxLength": 36,
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+            },
+            "contribution_revision_id": {
+              "type": "string",
+              "maxLength": 36,
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+            }
+          },
+          "required": [
+            "project_id",
+            "annotation_id",
+            "contribution_revision_id"
+          ],
+          "additionalProperties": false
+        },
+        "reviewer": {
+          "minLength": 1,
+          "type": "string",
+          "maxLength": 1024,
+          "pattern": "\\S"
+        },
+        "disposition": {
+          "enum": [
+            "undecided",
+            "recommend_acceptance",
+            "recommend_partial_acceptance",
+            "recommend_rejection",
+            "clarification_required",
+            "already_addressed",
+            "defer",
+            "out_of_scope"
+          ]
+        },
+        "message": {
+          "minLength": 1,
+          "type": "string",
+          "maxLength": 65536,
+          "pattern": "\\S"
+        },
+        "rationale": {
+          "minLength": 1,
+          "type": "string",
+          "maxLength": 65536,
+          "pattern": "\\S"
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "minLength": 1,
+            "type": "string",
+            "maxLength": 4096,
+            "pattern": "\\S"
+          },
+          "maxItems": 128
+        },
+        "external_refs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "enum": [
+                  "issue",
+                  "commit",
+                  "pr",
+                  "decision",
+                  "release",
+                  "artifact"
+                ]
+              },
+              "value": {
+                "minLength": 1,
+                "type": "string",
+                "maxLength": 4096,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "type",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 128,
+          "uniqueItems": true
+        },
+        "review_id": {
+          "type": "string",
+          "maxLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+        },
+        "previous_response_id": {
+          "type": "string",
+          "maxLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+        },
+        "projection": {
+          "type": "object",
+          "properties": {
+            "projection_id": {
+              "type": "string",
+              "maxLength": 36,
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+            },
+            "basis": {
+              "const": "partial_context"
+            },
+            "projection_fingerprint": {
+              "type": "string",
+              "maxLength": 64,
+              "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+            }
+          },
+          "required": [
+            "projection_id",
+            "basis"
+          ],
+          "additionalProperties": false
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        }
+      },
+      "required": [
+        "response_id",
+        "original",
+        "reviewer",
+        "disposition",
+        "message"
+      ],
+      "additionalProperties": false
+    },
+    "context": {
+      "type": "object",
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "maxLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+        },
+        "target": {
+          "$ref": "https://reqspindle.invalid/planning/m3/context-profiles-1.schema.json#/$defs/target"
+        },
+        "generation_id": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+        },
+        "diagnostic_scope": {
+          "$ref": "https://reqspindle.invalid/planning/m3/shared.schema.json#/$defs/diagnostic_scope"
+        },
+        "source": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
+            },
+            "head": {
+              "type": "string",
+              "maxLength": 64,
+              "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})(?![\\s\\S])"
+            },
+            "cleanliness": {
+              "enum": [
+                "clean",
+                "dirty",
+                "unknown"
+              ]
+            },
+            "path": {
+              "type": "string",
+              "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))[^\\\\/\\x00-\\x1f]+(?:/[^\\\\/\\x00-\\x1f]+)*(?![\\s\\S])"
+            },
+            "location": {
+              "$ref": "https://reqspindle.invalid/planning/m3/shared.schema.json#/$defs/m2_location"
+            }
+          },
+          "required": [
+            "source",
+            "head",
+            "cleanliness"
+          ],
+          "additionalProperties": false
+        },
+        "fingerprints": {
+          "type": "array",
+          "items": {
+            "$ref": "https://reqspindle.invalid/planning/m3/context-profiles-1.schema.json#/$defs/fingerprint"
+          },
+          "maxItems": 9
+        },
+        "snapshot": {
+          "type": "object",
+          "properties": {
+            "fields": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "selector": {
+                    "type": "string",
+                    "maxLength": 1024
+                  },
+                  "value": {}
+                },
+                "required": [
+                  "selector",
+                  "value"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 128
+            },
+            "omitted": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 1024
+              },
+              "maxItems": 128,
+              "uniqueItems": true
+            },
+            "complete": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "fields",
+            "omitted",
+            "complete"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "project_id",
+        "target",
+        "generation_id"
+      ],
+      "additionalProperties": false
+    },
+    "local_view_criteria": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "project_id": {
+          "type": "string",
+          "maxLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+        },
+        "public": {
+          "$ref": "https://reqspindle.invalid/planning/m3/url-state-1.schema.json"
+        },
+        "private_predicates": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "const": "favorite"
+                  },
+                  "values": {
+                    "type": "array",
+                    "items": {
+                      "type": "boolean"
+                    },
+                    "maxItems": 2,
+                    "minItems": 1,
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "kind",
+                  "values"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "const": "list"
+                  },
+                  "list_id": {
+                    "type": "string",
+                    "maxLength": 36,
+                    "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+                  },
+                  "values": {
+                    "type": "array",
+                    "items": {
+                      "type": "boolean"
+                    },
+                    "maxItems": 2,
+                    "minItems": 1,
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "kind",
+                  "list_id",
+                  "values"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "const": "review"
+                  },
+                  "values": {
+                    "type": "array",
+                    "items": {
+                      "enum": [
+                        "none",
+                        "pending",
+                        "in_progress",
+                        "reviewed"
+                      ]
+                    },
+                    "maxItems": 4,
+                    "minItems": 1,
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "kind",
+                  "values"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "const": "annotation"
+                  },
+                  "values": {
+                    "type": "array",
+                    "items": {
+                      "type": "boolean"
+                    },
+                    "maxItems": 2,
+                    "minItems": 1,
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "kind",
+                  "values"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "maxItems": 32,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "v",
+        "project_id",
+        "public",
+        "private_predicates"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

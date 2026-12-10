@@ -1,0 +1,220 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reqspindle.invalid/planning/m3/portal-manifest-0.1.schema.json",
+  "type": "object",
+  "properties": {
+    "kind": {
+      "const": "reqspindle_portal"
+    },
+    "manifest_version": {
+      "const": "0.1"
+    },
+    "generator_version": {
+      "minLength": 1,
+      "type": "string",
+      "maxLength": 128,
+      "pattern": "\\S"
+    },
+    "generation_id": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+    },
+    "content_fingerprint": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+    },
+    "ownership": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "project_id": {
+              "type": "string",
+              "maxLength": 36,
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+            }
+          },
+          "required": [
+            "project_id"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "project_id": {
+              "type": "null"
+            },
+            "project_key": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "project": {
+                      "type": "string"
+                    },
+                    "source": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
+                    }
+                  },
+                  "required": [
+                    "project",
+                    "source"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "project_id",
+            "project_key"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "project": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "project_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 36,
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sources": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "https://reqspindle.invalid/schema/report-0.2.schema.json#/$defs/source"
+              },
+              "maxItems": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cleanliness": {
+          "enum": [
+            "clean",
+            "dirty",
+            "unknown"
+          ]
+        }
+      },
+      "required": [
+        "project",
+        "project_id",
+        "sources",
+        "cleanliness"
+      ],
+      "additionalProperties": false
+    },
+    "inventory": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "maxLength": 240,
+            "pattern": "^[a-z0-9._-]+(?:/[a-z0-9._-]+)*(?![\\s\\S])"
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1073741824
+          },
+          "sha256": {
+            "type": "string",
+            "maxLength": 64,
+            "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+          }
+        },
+        "required": [
+          "path",
+          "size",
+          "sha256"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 200000
+    },
+    "resources": {
+      "type": "array",
+      "items": {
+        "$ref": "https://reqspindle.invalid/planning/m3/supplemental-resources-0.1.schema.json#/$defs/resource"
+      },
+      "maxItems": 512
+    },
+    "generation_proof": {
+      "const": "generation.json"
+    }
+  },
+  "required": [
+    "kind",
+    "manifest_version",
+    "generator_version",
+    "generation_id",
+    "content_fingerprint",
+    "ownership",
+    "provenance",
+    "inventory",
+    "resources",
+    "generation_proof"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "maxLength": 240,
+          "pattern": "^[a-z0-9._-]+(?:/[a-z0-9._-]+)*(?![\\s\\S])"
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1073741824
+        },
+        "sha256": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+        }
+      },
+      "required": [
+        "path",
+        "size",
+        "sha256"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

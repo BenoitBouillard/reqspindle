@@ -1,0 +1,1086 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reqspindle.invalid/planning/m3/url-state-1.schema.json",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "view": {
+          "const": "catalogue"
+        },
+        "scope": {
+          "anyOf": [
+            {
+              "const": "all"
+            },
+            {
+              "enum": [
+                "actor",
+                "use_case",
+                "requirement",
+                "component",
+                "interface",
+                "test_case",
+                "test_execution",
+                "risk",
+                "decision",
+                "release"
+              ]
+            }
+          ]
+        },
+        "query": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "facets": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "facet": {
+                    "enum": [
+                      "id",
+                      "type",
+                      "status",
+                      "tags"
+                    ]
+                  },
+                  "values": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "maxLength": 4096
+                            },
+                            {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            {
+                              "type": "boolean"
+                            }
+                          ]
+                        },
+                        "negative": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "value",
+                        "negative"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "maxItems": 32,
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "facet",
+                  "values"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "facet": {
+                    "const": "metadata"
+                  },
+                  "field": {
+                    "type": "string",
+                    "maxLength": 100
+                  },
+                  "values": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "maxLength": 4096
+                            },
+                            {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            {
+                              "type": "boolean"
+                            }
+                          ]
+                        },
+                        "negative": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "value",
+                        "negative"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "maxItems": 32,
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "facet",
+                  "field",
+                  "values"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "facet": {
+                    "const": "relationship"
+                  },
+                  "direction": {
+                    "enum": [
+                      "incoming",
+                      "outgoing"
+                    ]
+                  },
+                  "field": {
+                    "enum": [
+                      "type",
+                      "endpoint"
+                    ]
+                  },
+                  "values": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "type": "string",
+                          "maxLength": 4096
+                        },
+                        "negative": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "value",
+                        "negative"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "maxItems": 32,
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "facet",
+                  "direction",
+                  "field",
+                  "values"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "facet": {
+                    "const": "diagnostic"
+                  },
+                  "field": {
+                    "enum": [
+                      "rule",
+                      "category",
+                      "severity",
+                      "outcome",
+                      "location"
+                    ]
+                  },
+                  "values": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "type": "string",
+                          "maxLength": 4096
+                        },
+                        "negative": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "value",
+                        "negative"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "maxItems": 32,
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "facet",
+                  "field",
+                  "values"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "maxItems": 32
+        },
+        "sort": {
+          "type": "object",
+          "properties": {
+            "field": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "direction": {
+              "enum": [
+                "asc",
+                "desc"
+              ]
+            }
+          },
+          "required": [
+            "field",
+            "direction"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "v",
+        "view",
+        "scope",
+        "query",
+        "facets",
+        "sort"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "view": {
+          "const": "graph"
+        },
+        "roots": {
+          "type": "array",
+          "items": {
+            "$ref": "https://reqspindle.invalid/schema/artifacts-0.1.schema.json#/$defs/artifactId"
+          },
+          "maxItems": 16,
+          "uniqueItems": true
+        },
+        "depth": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16
+        },
+        "direction": {
+          "enum": [
+            "incoming",
+            "outgoing",
+            "both"
+          ]
+        },
+        "edge_types": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "maxItems": 32,
+          "uniqueItems": true
+        },
+        "artifact_filters": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "facet": {
+                    "enum": [
+                      "id",
+                      "type",
+                      "status",
+                      "tags"
+                    ]
+                  },
+                  "values": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "maxLength": 4096
+                            },
+                            {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            {
+                              "type": "boolean"
+                            }
+                          ]
+                        },
+                        "negative": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "value",
+                        "negative"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "maxItems": 32,
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "facet",
+                  "values"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "facet": {
+                    "const": "metadata"
+                  },
+                  "field": {
+                    "type": "string",
+                    "maxLength": 100
+                  },
+                  "values": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "maxLength": 4096
+                            },
+                            {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            {
+                              "type": "boolean"
+                            }
+                          ]
+                        },
+                        "negative": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "value",
+                        "negative"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "maxItems": 32,
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "facet",
+                  "field",
+                  "values"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "facet": {
+                    "const": "relationship"
+                  },
+                  "direction": {
+                    "enum": [
+                      "incoming",
+                      "outgoing"
+                    ]
+                  },
+                  "field": {
+                    "enum": [
+                      "type",
+                      "endpoint"
+                    ]
+                  },
+                  "values": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "type": "string",
+                          "maxLength": 4096
+                        },
+                        "negative": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "value",
+                        "negative"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "maxItems": 32,
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "facet",
+                  "direction",
+                  "field",
+                  "values"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "facet": {
+                    "const": "diagnostic"
+                  },
+                  "field": {
+                    "enum": [
+                      "rule",
+                      "category",
+                      "severity",
+                      "outcome",
+                      "location"
+                    ]
+                  },
+                  "values": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "type": "string",
+                          "maxLength": 4096
+                        },
+                        "negative": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "value",
+                        "negative"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "maxItems": 32,
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "facet",
+                  "field",
+                  "values"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "maxItems": 32
+        },
+        "nodes": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 500
+        },
+        "edges": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1500
+        }
+      },
+      "required": [
+        "v",
+        "view",
+        "roots",
+        "depth",
+        "direction",
+        "edge_types",
+        "artifact_filters",
+        "nodes",
+        "edges"
+      ],
+      "additionalProperties": false
+    }
+  ],
+  "$defs": {
+    "catalogue": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "view": {
+          "const": "catalogue"
+        },
+        "scope": {
+          "anyOf": [
+            {
+              "const": "all"
+            },
+            {
+              "enum": [
+                "actor",
+                "use_case",
+                "requirement",
+                "component",
+                "interface",
+                "test_case",
+                "test_execution",
+                "risk",
+                "decision",
+                "release"
+              ]
+            }
+          ]
+        },
+        "query": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "facets": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "facet": {
+                    "enum": [
+                      "id",
+                      "type",
+                      "status",
+                      "tags"
+                    ]
+                  },
+                  "values": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "maxLength": 4096
+                            },
+                            {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            {
+                              "type": "boolean"
+                            }
+                          ]
+                        },
+                        "negative": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "value",
+                        "negative"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "maxItems": 32,
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "facet",
+                  "values"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "facet": {
+                    "const": "metadata"
+                  },
+                  "field": {
+                    "type": "string",
+                    "maxLength": 100
+                  },
+                  "values": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "maxLength": 4096
+                            },
+                            {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            {
+                              "type": "boolean"
+                            }
+                          ]
+                        },
+                        "negative": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "value",
+                        "negative"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "maxItems": 32,
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "facet",
+                  "field",
+                  "values"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "facet": {
+                    "const": "relationship"
+                  },
+                  "direction": {
+                    "enum": [
+                      "incoming",
+                      "outgoing"
+                    ]
+                  },
+                  "field": {
+                    "enum": [
+                      "type",
+                      "endpoint"
+                    ]
+                  },
+                  "values": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "type": "string",
+                          "maxLength": 4096
+                        },
+                        "negative": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "value",
+                        "negative"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "maxItems": 32,
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "facet",
+                  "direction",
+                  "field",
+                  "values"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "facet": {
+                    "const": "diagnostic"
+                  },
+                  "field": {
+                    "enum": [
+                      "rule",
+                      "category",
+                      "severity",
+                      "outcome",
+                      "location"
+                    ]
+                  },
+                  "values": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "type": "string",
+                          "maxLength": 4096
+                        },
+                        "negative": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "value",
+                        "negative"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "maxItems": 32,
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "facet",
+                  "field",
+                  "values"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "maxItems": 32
+        },
+        "sort": {
+          "type": "object",
+          "properties": {
+            "field": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "direction": {
+              "enum": [
+                "asc",
+                "desc"
+              ]
+            }
+          },
+          "required": [
+            "field",
+            "direction"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "v",
+        "view",
+        "scope",
+        "query",
+        "facets",
+        "sort"
+      ],
+      "additionalProperties": false
+    },
+    "graph": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "view": {
+          "const": "graph"
+        },
+        "roots": {
+          "type": "array",
+          "items": {
+            "$ref": "https://reqspindle.invalid/schema/artifacts-0.1.schema.json#/$defs/artifactId"
+          },
+          "maxItems": 16,
+          "uniqueItems": true
+        },
+        "depth": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16
+        },
+        "direction": {
+          "enum": [
+            "incoming",
+            "outgoing",
+            "both"
+          ]
+        },
+        "edge_types": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "maxItems": 32,
+          "uniqueItems": true
+        },
+        "artifact_filters": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "facet": {
+                    "enum": [
+                      "id",
+                      "type",
+                      "status",
+                      "tags"
+                    ]
+                  },
+                  "values": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "maxLength": 4096
+                            },
+                            {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            {
+                              "type": "boolean"
+                            }
+                          ]
+                        },
+                        "negative": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "value",
+                        "negative"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "maxItems": 32,
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "facet",
+                  "values"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "facet": {
+                    "const": "metadata"
+                  },
+                  "field": {
+                    "type": "string",
+                    "maxLength": 100
+                  },
+                  "values": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "maxLength": 4096
+                            },
+                            {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            {
+                              "type": "boolean"
+                            }
+                          ]
+                        },
+                        "negative": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "value",
+                        "negative"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "maxItems": 32,
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "facet",
+                  "field",
+                  "values"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "facet": {
+                    "const": "relationship"
+                  },
+                  "direction": {
+                    "enum": [
+                      "incoming",
+                      "outgoing"
+                    ]
+                  },
+                  "field": {
+                    "enum": [
+                      "type",
+                      "endpoint"
+                    ]
+                  },
+                  "values": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "type": "string",
+                          "maxLength": 4096
+                        },
+                        "negative": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "value",
+                        "negative"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "maxItems": 32,
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "facet",
+                  "direction",
+                  "field",
+                  "values"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "facet": {
+                    "const": "diagnostic"
+                  },
+                  "field": {
+                    "enum": [
+                      "rule",
+                      "category",
+                      "severity",
+                      "outcome",
+                      "location"
+                    ]
+                  },
+                  "values": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "type": "string",
+                          "maxLength": 4096
+                        },
+                        "negative": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "value",
+                        "negative"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "maxItems": 32,
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "facet",
+                  "field",
+                  "values"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "maxItems": 32
+        },
+        "nodes": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 500
+        },
+        "edges": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1500
+        }
+      },
+      "required": [
+        "v",
+        "view",
+        "roots",
+        "depth",
+        "direction",
+        "edge_types",
+        "artifact_filters",
+        "nodes",
+        "edges"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

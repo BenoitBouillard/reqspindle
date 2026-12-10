@@ -1,0 +1,20 @@
+{
+  "config_version": "0.3",
+  "portal": {
+    "project_id": "12345678-0000-4000-8000-000000000001"
+  },
+  "project": "Example",
+  "sources": [
+    {
+      "include": [
+        "docs/*.yaml"
+      ],
+      "key": "example",
+      "namespaces": [
+        "EX"
+      ],
+      "path": "."
+    }
+  ],
+  "unexpected": true
+}

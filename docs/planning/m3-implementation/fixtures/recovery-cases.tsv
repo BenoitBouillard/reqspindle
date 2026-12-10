@@ -1,0 +1,21 @@
+id	phase	precondition	injection	expected_active	expected_journal	expected_association	exit	eligible
+FS-J01	staging	old O verified; stage partly written	kill before next owned entry is durably listed	O	staging; preserve unnamed entry; refuse new transaction	old	2	false
+FS-J02	prepared	O at active; S complete; B absent	kill before O rename	O	remove verified S then journal	old	recovery_only	false
+FS-J03	prepared	O moved to B; active absent; S complete	kill before phase write	O after no-clobber restore	clear after old verification and S cleanup	old	recovery_only	false
+FS-J04	old_saved	O at B; active absent; S complete	create unrelated X at active then resume	X	preserve B,S and journal	old; never claim X	2	false
+FS-J05	old_saved	S at active; O at B; active S exact	kill before new_installed phase write	S	verify S; finish association and cleanup	new	recovery_only	false
+FS-J06	new_installed	S at active; identity matches; bytes fail; O exact	quarantine S under recorded identity then kill	absent; next recovery restores O	restoring until O and old association verified	old after restore	recovery_only	false
+FS-J07	restoring	O moved back to active; association still new	kill before old association write	O; do not treat as new active or start a build	restore old association, verify O, then clear	old	recovery_only	false
+FS-J08	new_installed	S modified AND O backup modified	read both during recovery	preserve extant bytes	retain all paths and journal	unchanged	2	false
+FS-J09	association_committed	S verified; association new; O exact	inject sharing violation on backup removal	S	cleanup required; retain unremoved verified entries	new	2	false
+FS-J10	cleanup	S verified; one O member already deleted	kill then resume with no unexpected entries	S	delete only remaining matching members; clear last	new	recovery_only	false
+FS-J11	cleanup	S verified; one O member deleted	and insert unexpected backup member	S	preserve unexpected member and remaining candidates	new	2	false
+FS-J12	old_saved	O at B; for NTFS S held without delete sharing	no-clobber S activation returns sharing/access violation	O if safe rollback succeeds; otherwise preserve	journal retained if restoration fails	old or uncommitted	2	false
+FS-J13	prepared	O verified; S expected; stage flush completed	inject failed journal write plus disk exhaustion	O	old valid journal or foreign partial temp preserved	old	2	false
+FS-J14	prepared	active O; bound root or parent ID replaced	at pre-mutation identity recheck	no mutation	journal preserved untouched	unchanged	2	false
+FS-J15	association_committed	S exact active; journal complete	publication gate denied	S	clean journal remains cleared	new	gate_denied	false
+FS-J16	association_committed	S exact active; journal complete	stdout ends after first byte	S	clean journal remains cleared	new	2	false
+FS-J17	old_saved	original destination absent; S creation not yet activated	kill before activation	absent	remove only S and journal	none	recovery_only	false
+FS-J18	old_saved	prior empty directory saved under B	kill before activation	original empty inode restored	clear after verification and cleanup	none	recovery_only	false
+FS-J19	prepared	two processes seek physical ancestor and descendant	hold first lock at authorization	only first may change active	second creates no journal	second leaves unchanged	2	false
+FS-J20	unknown	journal truncated or parent binding differs	recover after mount/ACL/identity change	preserve every candidate	do not rewrite marker	unchanged	2	false

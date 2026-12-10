@@ -1,0 +1,23 @@
+unknown-policy 1 CONFIG_INVALID
+malformed-yaml 1 YAML_INVALID
+duplicate-key 1 YAML_INVALID
+unknown-version 1 CONFIG_VERSION_UNSUPPORTED
+missing-project 1 CONFIG_INVALID
+sources-scalar 1 CONFIG_INVALID
+legacy-portal-key 1 CONFIG_INVALID
+missing-config 1 CONFIG_MISSING
+Optional body absence/empty/present and tags empty/nonempty schema-valid; null body rejected
+OR columns MNUXA
+M MMMMM
+N MNUXN
+U MUUXU
+X MXXXX
+A MNUXA
+AND columns MNUXA
+M MNUXA
+N NNNNN
+U UNUXU
+X XNXXX
+A ANUXA
+Verified all 25 ordered pairs per operator, all 125 triples per operator, and unary NOT by contract.
+Classical De Morgan rewrite differs at: [('N', 'A'), ('A', 'N')]

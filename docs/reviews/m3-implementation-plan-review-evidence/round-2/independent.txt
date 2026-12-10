@@ -1,0 +1,5 @@
+D52 semantic consumer accepted integrity=invalid with matching payload bytes.
+D52 semantic consumer accepted policy_compliance=compliant with matching payload bytes.
+140 criteria / 2244 unique NOT_RUN observations.
+BLD-A04 has 15 table rows; no dirty rows for integrity_valid, diagnostic_allowed.
+Sample evidence gate accepts a wrong-wheel PASS and conflicting actuals labeled PASS.

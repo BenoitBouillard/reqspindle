@@ -1,0 +1,20 @@
+id	workflow	wcag	operation	expected
+K01	static	1.1.1	Find graph summary without its image or canvas.	Associated text exposes identity and edges with same direct navigation.
+K02	static	1.3.1,1.3.2	Read headings, tables, row/column headers and text order.	Heading structure monotonic within each section; data cells have correct headers; reading order matches logical order.
+K03	static	1.4.1	Inspect valid, invalid and unavailable panels in monochrome.	Every distinct state readable from text or independent accessible name.
+K04	static	1.4.3,1.4.11	Measure text/control contrast across system, light and dark.	Normal text ratio ≥4.5:1; large text and required non-text indicators ≥3:1.
+K05	static	1.4.4,1.4.10,1.4.12	Zoom 200% and 400% and apply WCAG spacing override.	Status and all controls reachable; no two-dimensional page scroll at 320 CSS px except a genuinely two-dimensional local table/graph with accessible alternate.
+K06	static	2.4.1,2.4.2,2.4.3	Use skip link on first Tab, inspect document title, walk focus.	Skip lands in main content, title identifies page, focus follows meaningful visible order.
+K07	static	2.4.4,2.4.6,3.1.1	Read accessible labels, headings and language.	Links identify destination in context and document exposes lang=en.
+K08	static	2.1.1,2.1.2	Walk JS-off catalogue and detail using Tab, Shift-Tab, Enter and Escape.	Every link and native control reachable and escapable; zero pointer-only actions.
+K09	interactive	2.4.7,2.4.11	Focus every reachable interactive item in narrow and desktop sizes.	Visible focus indication and target at least partially unobscured in each state.
+K10	interactive	2.5.3,2.5.8	Compare visible label, computed accessible name and active target dimensions.	Name contains visible label; target ≥24×24 CSS px or evidence records exact applicable WCAG exception.
+K11	interactive	2.5.7	Expand and navigate graph with a keyboard and single-pointer gestures without dragging.	Same IDs and relations obtainable with both methods.
+K12	interactive	3.2.1,3.2.2	Focus and edit search, tags and depth, then apply explicitly.	No unexpected context change on focus or editing; effective selection announced.
+K13	interactive	4.1.2,4.1.3	Open facets and graph, inspect roles/states; trigger partial and unavailable results.	Role and expanded/selected status readable; live announcement distinguishes partial, unavailable and zero.
+K14	interactive	2.1.2	Give focus to graph and close a facet dialog using Escape.	Keyboard exits graph/dialog; returns to prior eligible trigger.
+K15	workspace	3.3.1,3.3.2,3.3.3	Simulate malformed cross-project import and failed save; inspect accessible errors.	Field or origin identified; explanation and recovery action readable; no saved claim.
+K16	workspace	3.3.4	Preview delete, cancel, then confirm explicit delete.	Cancel preserves exact state; impacts previewed before commit; state and focus after confirm observable.
+K17	workspace	3.3.7	Transfer selected feedback and repeat review with existing available context.	Previously supplied information reused or offered to select, except documented WCAG exceptions.
+K18	workspace	4.1.2,4.1.3	Open disclosure review and import preview using AT; trigger denied storage.	Exact original/reviewer attribution readable; in-progress and failure announced; no hidden private field exposed.
+K19	workspace	2.1.1,2.4.3,2.4.7	Perform activation and send/review flows using keyboard only.	Focus predictable and visible across modal lifecycle; every operation and cancel reachable.

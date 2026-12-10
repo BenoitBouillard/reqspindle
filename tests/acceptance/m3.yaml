@@ -1,0 +1,1405 @@
+schema_version: '0.1'
+artifacts:
+  - id: RSP-TST-034
+    type: test_case
+    title: "Read-only engineering workbench acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Verify M3-D01 against the approved contract; record actual revision, environment and evidence."
+    steps:
+      - "Consult all ten artifact types and verify that no action writes authoritative data."
+    expected:
+      - "Criterion BASE-01: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+    relationships:
+      - {type: verifies, target: RSP-REQ-065}
+  - id: RSP-TST-035
+    type: test_case
+    title: "Personal engineering workspace acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Verify M3-D02 against the approved contract; record actual revision, environment and evidence."
+    steps:
+      - "Serve only generated files to a stakeholder, annotate and export; verify source and evaluation are unchanged."
+    expected:
+      - "Criterion WS-01: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion WS-10: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion FB-01: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+    relationships:
+      - {type: verifies, target: RSP-REQ-066}
+  - id: RSP-TST-036
+    type: test_case
+    title: "Hybrid navigation acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Verify M3-D03 against the approved contract; record actual revision, environment and evidence."
+    steps:
+      - "Open mixed and requirement-only fixtures; navigate every available domain and workspace."
+    expected:
+      - "Criterion UI-01: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+    relationships:
+      - {type: verifies, target: RSP-REQ-067}
+  - id: RSP-TST-037
+    type: test_case
+    title: "Context-aware and personalizable dashboard acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Verify M3-D04 against the approved contract; record actual revision, environment and evidence."
+    steps:
+      - "Exercise valid, warning, waived, invalid and incomplete results; personalize without hiding mandatory states."
+    expected:
+      - "Criterion ST-A01: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion ST-A02: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion ST-A04: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion ST-A06: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion UI-09: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion BASE-07: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+    relationships:
+      - {type: verifies, target: RSP-REQ-068}
+      - {type: verifies, target: RSP-REQ-017}
+  - id: RSP-TST-038
+    type: test_case
+    title: "Unified catalogue engine with specialized views acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Verify M3-D05 against the approved contract; record actual revision, environment and evidence."
+    steps:
+      - "Compare catalogue membership against graph for all types, filter and change columns; verify canonical links."
+    expected:
+      - "Criterion ST-A05: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion UI-01: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion UI-05: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion UI-09: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+    relationships:
+      - {type: verifies, target: RSP-REQ-069}
+  - id: RSP-TST-039
+    type: test_case
+    title: "Full-text search with faceted filtering acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Verify M3-D06 against the approved contract; record actual revision, environment and evidence."
+    steps:
+      - "Search text in each field; combine filters across all pages, check relevance tie order, save and share nonpersonal criteria, test incomplete data."
+    expected:
+      - "Criterion ST-A05: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion UI-04: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion UI-05: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion UI-09: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+    relationships:
+      - {type: verifies, target: RSP-REQ-070}
+      - {type: verifies, target: RSP-REQ-018}
+  - id: RSP-TST-040
+    type: test_case
+    title: "Common artifact page with contextual sections acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Verify M3-D07 against the approved contract; record actual revision, environment and evidence."
+    steps:
+      - "Compare all authored fields on ten fixture types, copy normalized data, check missing states and annotations."
+    expected:
+      - "Criterion SEC-01: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion UI-01: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+    relationships:
+      - {type: verifies, target: RSP-REQ-071}
+  - id: RSP-TST-041
+    type: test_case
+    title: "Identity-based URLs acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Verify M3-D08 against the approved contract; record actual revision, environment and evidence."
+    steps:
+      - "Move and modify artifact with same ID; compare URL, navigate directly and fragments under nested deployment."
+    expected:
+      - "Criterion UI-02: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+    relationships:
+      - {type: verifies, target: RSP-REQ-072}
+  - id: RSP-TST-042
+    type: test_case
+    title: "Semantic navigation with technical traceability acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Verify M3-D09 against the approved contract; record actual revision, environment and evidence."
+    steps:
+      - "Compare forward and reverse entries to canonical graph including high-degree nodes; verify filters and no inferred edges."
+    expected:
+      - "Criterion ST-A05: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion UI-01: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+    relationships:
+      - {type: verifies, target: RSP-REQ-073}
+      - {type: verifies, target: RSP-REQ-019}
+  - id: RSP-TST-043
+    type: test_case
+    title: "Progressive graph exploration acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Verify M3-D10 against the approved contract; record actual revision, environment and evidence."
+    steps:
+      - "Use cyclic non-decomposition graph, multiple roots and dense edges; reach bound and navigate remaining edges textually."
+    expected:
+      - "Criterion UI-06: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion UI-08: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+    relationships:
+      - {type: verifies, target: RSP-REQ-074}
+      - {type: verifies, target: RSP-REQ-022}
+  - id: RSP-TST-044
+    type: test_case
+    title: "Integrated hierarchy and decomposition graph acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Verify M3-D11 against the approved contract; record actual revision, environment and evidence."
+    steps:
+      - "Use a diamond DAG and deep chain, compare unique counts and directions; filter without inventing edges."
+    expected:
+      - "Criterion UI-07: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion UI-08: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+    relationships:
+      - {type: verifies, target: RSP-REQ-075}
+  - id: RSP-TST-045
+    type: test_case
+    title: "Integrated diagnostic explorer acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Verify M3-D12 against the approved contract; record actual revision, environment and evidence."
+    steps:
+      - "Compare clipped, artifactless, waived and integrity diagnostics against report; inspect omissions and export selection."
+    expected:
+      - "Criterion NI-05: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion ST-A01: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion ST-A03: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion ST-A04: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion CT-04: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+    relationships:
+      - {type: verifies, target: RSP-REQ-076}
+      - {type: verifies, target: RSP-REQ-021}
+  - id: RSP-TST-046
+    type: test_case
+    title: "Integrated rule and policy explorer acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Verify M3-D13 against the approved contract; record actual revision, environment and evidence."
+    steps:
+      - "Compare all installed rules and fifteen policy rows to M2 results across severity and activation combinations."
+    expected:
+      - "Criterion ST-A01: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion ST-A02: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion ST-A04: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion CT-03: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+    relationships:
+      - {type: verifies, target: RSP-REQ-077}
+  - id: RSP-TST-047
+    type: test_case
+    title: "Dedicated waiver explorer with contextual integration acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Verify M3-D14 against the approved contract; record actual revision, environment and evidence."
+    steps:
+      - "Use used, unused, clipped and hygiene cases; compare exact rationale and status, verify no false pass."
+    expected:
+      - "Criterion NI-03: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion NI-04: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion ST-A02: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion ST-A07: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion CT-03: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+    relationships:
+      - {type: verifies, target: RSP-REQ-078}
+  - id: RSP-TST-048
+    type: test_case
+    title: "Integrated provenance with configurable source links acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Verify M3-D15 against the approved contract; record actual revision, environment and evidence."
+    steps:
+      - "Compare clean/dirty fixtures and moved checkout; inspect configured links and ensure no network or private remote values."
+    expected:
+      - "Criterion ST-A08: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion SEC-05: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+    relationships:
+      - {type: verifies, target: RSP-REQ-079}
+      - {type: verifies, target: RSP-REQ-020}
+  - id: RSP-TST-049
+    type: test_case
+    title: "Adaptive engineering and diagnostic portal acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Verify M3-D16 against the approved contract; record actual revision, environment and evidence."
+    steps:
+      - "Exercise graph-valid errors, invalid integrity, absent graph and operational failure; verify mode and no stale graph resources."
+    expected:
+      - "Criterion NI-02: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion BLD-A01: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion BLD-A02: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion BLD-A03: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion ST-A04: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion FS-04: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+    relationships:
+      - {type: verifies, target: RSP-REQ-080}
+  - id: RSP-TST-050
+    type: test_case
+    title: "Configurable publication policy acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Verify M3-D17 against the approved contract; record actual revision, environment and evidence."
+    steps:
+      - "Execute policy truth table over validation, graph, generation and cleanliness; verify unauthorized deployment never occurs."
+    expected:
+      - "Criterion CFG-A05: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion BLD-A01: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion BLD-A02: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion BLD-A04: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion ST-A01: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion ST-A08: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion SEC-07: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion CI-01: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion BASE-07: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+    relationships:
+      - {type: verifies, target: RSP-REQ-081}
+  - id: RSP-TST-051
+    type: test_case
+    title: "Generation-oriented build with explicit publication gate acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Verify M3-D18 against the approved contract; record actual revision, environment and evidence."
+    steps:
+      - "Run installed CLI on each state; compare structured results and exit; verify gate rejection preserves generated files."
+    expected:
+      - "Criterion CFG-A03: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion CFG-A06: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion BLD-A01: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion BLD-A02: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion BLD-A03: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion BLD-A04: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion BLD-A05: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion BLD-A06: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion BLD-A07: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion ST-A08: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+    relationships:
+      - {type: verifies, target: RSP-REQ-082}
+  - id: RSP-TST-052
+    type: test_case
+    title: "Dedicated normalized generator input model acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Verify M3-D19 against the approved contract; record actual revision, environment and evidence."
+    steps:
+      - "Inject isolated normalized fixtures and compare with end-to-end output; instrument no collection or evaluation inside renderer."
+    expected:
+      - "Criterion NI-01: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion NI-02: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion NI-03: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion NI-04: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion NI-06: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion NI-07: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion BLD-A03: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion ST-A07: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion SEC-03: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+    relationships:
+      - {type: verifies, target: RSP-REQ-083}
+  - id: RSP-TST-053
+    type: test_case
+    title: "Hybrid static portal with progressive enhancement acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Verify M3-D20 against the approved contract; record actual revision, environment and evidence."
+    steps:
+      - "Disable JS and network; verify static pages and direct links; enable JS and exercise search/graph/workspace."
+    expected:
+      - "Criterion ST-A06: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion UI-01: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion UI-03: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion QA-02: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+    relationships:
+      - {type: verifies, target: RSP-REQ-084}
+      - {type: verifies, target: RSP-REQ-016}
+  - id: RSP-TST-054
+    type: test_case
+    title: "Lightweight modular stack with specialized libraries acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Verify M3-D21 against the approved contract; record actual revision, environment and evidence."
+    steps:
+      - "Install wheel in isolated supported Python environment without Node/network; verify all runtime assets; manual dependency assessment is TST-073."
+    expected:
+      - "Criterion BASE-02: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+    relationships:
+      - {type: verifies, target: RSP-REQ-085}
+  - id: RSP-TST-055
+    type: test_case
+    title: "Local HTTP server required acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Verify M3-D22 against the approved contract; record actual revision, environment and evidence."
+    steps:
+      - "Serve locally with network denied; verify supported functions and storage degradation; manual documentation review is TST-073."
+    expected:
+      - "Criterion UI-03: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion BASE-02: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+    relationships:
+      - {type: verifies, target: RSP-REQ-086}
+  - id: RSP-TST-056
+    type: test_case
+    title: "Integrated project configuration with CLI overrides acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Verify M3-D23 against the approved contract; record actual revision, environment and evidence."
+    steps:
+      - "Compare absent/legacy/new configs and precedence; reject invalid portal options separately, verify no config writes."
+    expected:
+      - "Criterion CFG-A01: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion CFG-A02: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion CFG-A03: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion CFG-A04: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion CFG-A05: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion CFG-A06: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion CFG-A07: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion CFG-A08: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion CFG-A09: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion SEC-05: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion WS-02: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+    relationships:
+      - {type: verifies, target: RSP-REQ-087}
+  - id: RSP-TST-057
+    type: test_case
+    title: "Rich Markdown with controlled rendering acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Verify M3-D24 against the approved contract; record actual revision, environment and evidence."
+    steps:
+      - "Inject hostile Markdown, URLs, config, diagnostics, URL state and imported data; observe no script execution or outbound requests."
+    expected:
+      - "Criterion NI-06: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion SEC-02: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion SEC-03: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion SEC-04: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion QA-05: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion FB-04: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+    relationships:
+      - {type: verifies, target: RSP-REQ-088}
+  - id: RSP-TST-058
+    type: test_case
+    title: "Complete engineering data with controlled technical exposure acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Verify M3-D25 against the approved contract; record actual revision, environment and evidence."
+    steps:
+      - "Scan full output with planted operational secrets and foreign files; verify authored data fidelity and explicit omissions."
+    expected:
+      - "Criterion NI-05: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion ST-A03: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion SEC-01: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion SEC-06: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion FB-04: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+    relationships:
+      - {type: verifies, target: RSP-REQ-089}
+  - id: RSP-TST-059
+    type: test_case
+    title: "Managed staged generation with safe replacement acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Verify M3-D26 against the approved contract; record actual revision, environment and evidence."
+    steps:
+      - "Test destination matrix, failure injection, concurrent writes, symlink/junction/case collisions and engineering-to-diagnostic replacement on supported OSs."
+    expected:
+      - "Criterion BLD-A05: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion SEC-04: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion FS-01: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion FS-02: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion FS-03: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion FS-04: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion DET-03: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion QA-04: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+    relationships:
+      - {type: verifies, target: RSP-REQ-090}
+  - id: RSP-TST-060
+    type: test_case
+    title: "Responsive engineering workbench with accessible alternatives acceptance"
+    status: approved
+    milestone: M3
+    method: manual
+    level: acceptance
+    description: "Verify M3-D27 against the approved contract; record actual revision, environment and evidence."
+    steps:
+      - "Run keyboard, screen reader, contrast, responsive and theme checks; representative real mobile browsers and JS-off navigation."
+    expected:
+      - "Criterion ST-A06: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion QA-01: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion QA-02: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+    relationships:
+      - {type: verifies, target: RSP-REQ-091}
+  - id: RSP-TST-061
+    type: test_case
+    title: "Progressive loading with bounded interactions acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Verify M3-D28 against the approved contract; record actual revision, environment and evidence."
+    steps:
+      - "Exercise small/large/dense fixtures, paginate exhaustive results, reach graph bounds, inject resource failures and measure reference environments."
+    expected:
+      - "Criterion UI-08: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion QA-03: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion QA-04: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+    relationships:
+      - {type: verifies, target: RSP-REQ-092}
+  - id: RSP-TST-062
+    type: test_case
+    title: "Cross-platform deterministic generation acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Verify M3-D29 against the approved contract; record actual revision, environment and evidence."
+    steps:
+      - "Repeat across checkout paths, locales, timezones and OS with identical observed Git state; compare all bytes, including manifest."
+    expected:
+      - "Criterion UI-02: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion FS-02: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion DET-01: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion DET-02: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion DET-03: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion QA-03: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion CT-06: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+    relationships:
+      - {type: verifies, target: RSP-REQ-093}
+  - id: RSP-TST-063
+    type: test_case
+    title: "Hosting-independent relocatable portal acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Verify M3-D30 against the approved contract; record actual revision, environment and evidence."
+    steps:
+      - "Serve same bytes at root and nested paths, relocate, direct-link, simulate stale resource and verify project isolation."
+    expected:
+      - "Criterion UI-02: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion UI-03: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion DET-03: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion CI-03: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion WS-01: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+    relationships:
+      - {type: verifies, target: RSP-REQ-094}
+  - id: RSP-TST-064
+    type: test_case
+    title: "Provider-independent CI contract with reference workflows acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Verify M3-D31 against the approved contract; record actual revision, environment and evidence."
+    steps:
+      - "Run reference workflows on warning/error/invalid/operational/unauthorized cases; inspect permissions and deployment payload."
+    expected:
+      - "Criterion BLD-A06: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion BLD-A08: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion CI-01: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion CI-02: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion CI-03: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+    relationships:
+      - {type: verifies, target: RSP-REQ-095}
+      - {type: verifies, target: RSP-REQ-023}
+  - id: RSP-TST-065
+    type: test_case
+    title: "Stable public portal and development review artifacts acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Verify M3-D32 against the approved contract; record actual revision, environment and evidence."
+    steps:
+      - "Build installed candidate wheel, generate own portal, compare M2 results; demonstrate authorized deployment in test environment before acceptance."
+    expected:
+      - "Criterion BLD-A08: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion SEC-07: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion CI-01: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion CI-02: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion CI-03: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion BASE-07: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+    relationships:
+      - {type: verifies, target: RSP-REQ-096}
+  - id: RSP-TST-066
+    type: test_case
+    title: "Complete review workbench with strict engineering boundaries acceptance"
+    status: approved
+    milestone: M3
+    method: manual
+    level: acceptance
+    description: "Verify M3-D33 against the approved contract; record actual revision, environment and evidence."
+    steps:
+      - "Review all requirement allocations, outputs and UI for prohibited assessment or writes; verify no future milestone obligations changed."
+    expected:
+      - "Criterion NI-07: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion CFG-A08: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion CFG-A09: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion CI-03: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion BASE-01: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion BASE-07: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+    relationships:
+      - {type: verifies, target: RSP-REQ-097}
+  - id: RSP-TST-067
+    type: test_case
+    title: "Layered verification with requirements-based acceptance"
+    status: approved
+    milestone: M3
+    method: manual
+    level: acceptance
+    description: "Verify M3-D34 against the approved contract; record actual revision, environment and evidence."
+    steps:
+      - "Audit traceability and actual revision-bound evidence, including separately executed CI-03 and QA-01 automated results and mandatory independent BASE-04/05 manual evidence; verify regression matrix and independent review/approval records; do not execute or claim the automated criteria in this manual governance case; no fabricated execution results."
+    expected:
+      - "Criterion QA-03: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion QA-07: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion BASE-06: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+    relationships:
+      - {type: verifies, target: RSP-REQ-098}
+  - id: RSP-TST-068
+    type: test_case
+    title: "Structured personal workspace with lightweight review organization acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Verify M3-D35 against the approved contract; record actual revision, environment and evidence."
+    steps:
+      - "Create all entities, regenerate and enter diagnostic mode, verify references preserved; saved search population changes but review list does not."
+    expected:
+      - "Criterion CFG-A07: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion UI-09: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion FS-04: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion QA-06: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion WS-01: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion WS-02: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion WS-03: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion CT-05: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+    relationships:
+      - {type: verifies, target: RSP-REQ-099}
+  - id: RSP-TST-069
+    type: test_case
+    title: "Structured annotations with optional change proposals acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Verify M3-D36 against the approved contract; record actual revision, environment and evidence."
+    steps:
+      - "Create each annotation type and target, edit/archive/restore/delete, export selected; verify graph, diagnostics and lifecycle unchanged."
+    expected:
+      - "Criterion SEC-02: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion SEC-06: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion WS-04: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion WS-07: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion WS-10: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion CT-02: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion FB-01: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion BASE-08: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+    relationships:
+      - {type: verifies, target: RSP-REQ-100}
+  - id: RSP-TST-070
+    type: test_case
+    title: "Automatic local persistence with structured portable exchange acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Verify M3-D37 against the approved contract; record actual revision, environment and evidence."
+    steps:
+      - "Round-trip backup and feedback, duplicate/conflict/wrong-project/malformed imports, inject transaction/migration failure and tab race, test storage denial and export."
+    expected:
+      - "Criterion SEC-02: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion QA-05: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion QA-06: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion WS-04: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion WS-05: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion WS-06: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion WS-07: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion WS-08: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion WS-09: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion FB-02: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+    relationships:
+      - {type: verifies, target: RSP-REQ-101}
+  - id: RSP-TST-071
+    type: test_case
+    title: "Content-aware annotation provenance with contextual snapshots acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Verify M3-D38 against the approved contract; record actual revision, environment and evidence."
+    steps:
+      - "Compare unrelated commit, dirty changes, field unchanged, absent graph, clipped diagnostic, incompatible profiles, omitted snapshot and explicit context refresh."
+    expected:
+      - "Criterion DET-02: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion WS-03: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion CT-01: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion CT-02: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion CT-03: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion CT-04: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion CT-05: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion CT-06: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion FB-05: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+    relationships:
+      - {type: verifies, target: RSP-REQ-102}
+  - id: RSP-TST-072
+    type: test_case
+    title: "Structured feedback intake and controlled engineering handoff acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Verify M3-D39 against the approved contract; record actual revision, environment and evidence."
+    steps:
+      - "Import multiple contributors, record dispositions, group/export handoff, export/import response twice and conflict, regenerate target, verify originals and engineering state unchanged."
+    expected:
+      - "Criterion SEC-06: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion WS-04: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion WS-10: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion FB-01: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion FB-02: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion FB-03: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion FB-04: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion FB-05: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+      - "Criterion BASE-08: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
+    relationships:
+      - {type: verifies, target: RSP-REQ-103}
+  - id: RSP-TST-073
+    type: test_case
+    title: "Dependency and hosting review"
+    status: approved
+    milestone: M3
+    method: manual
+    level: acceptance
+    description: "Independent manual evidence for BASE-03; record exact revision, environment and reviewer."
+    steps:
+      - "Execute BASE-03 in docs/verification/m3-acceptance-matrix.md and retain observations."
+    expected:
+      - "Every applicable independently specified BASE-03 oracle is met; deviations explicitly dispositioned, not counted as passes."
+    relationships:
+      - {type: verifies, target: RSP-REQ-085}
+      - {type: verifies, target: RSP-REQ-086}
+      - {type: verifies, target: RSP-REQ-098}
+  - id: RSP-TST-074
+    type: test_case
+    title: "Manual accessibility and device review"
+    status: approved
+    milestone: M3
+    method: manual
+    level: acceptance
+    description: "Independent manual evidence for BASE-04; record exact revision, environment and reviewer."
+    steps:
+      - "Execute BASE-04 in docs/verification/m3-acceptance-matrix.md and retain observations."
+    expected:
+      - "Every applicable independently specified BASE-04 oracle is met; deviations explicitly dispositioned, not counted as passes."
+    relationships:
+      - {type: verifies, target: RSP-REQ-091}
+      - {type: verifies, target: RSP-REQ-098}
+  - id: RSP-TST-075
+    type: test_case
+    title: "Manual publication authority and permissions review"
+    status: approved
+    milestone: M3
+    method: manual
+    level: acceptance
+    description: "Independent manual evidence for BASE-05; record exact revision, environment and reviewer."
+    steps:
+      - "Execute BASE-05 in docs/verification/m3-acceptance-matrix.md and retain observations."
+    expected:
+      - "Every applicable independently specified BASE-05 oracle is met; deviations explicitly dispositioned, not counted as passes."
+    relationships:
+      - {type: verifies, target: RSP-REQ-095}
+      - {type: verifies, target: RSP-REQ-096}
+      - {type: verifies, target: RSP-REQ-098}
+  - id: RSP-TST-076
+    type: test_case
+    title: "Diagnostic build from independently valid envelope acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-01; D52; SR-005. Record actual revision, environment and result independently."
+    steps:
+      - "A. Use config 0.3 with valid project/sources outer shape and portal diagnostic_allowed/allow dirty, policies UNKNOWN_POLICY severity error; instrument dependent stages. B. Repeat with require_clean=true and --require-publishable."
+    expected:
+      - "A: Validation invalid/1 CONFIG_INVALID, integrity and compliance not_evaluated, evaluation_complete=false, graph unavailable, project/settings/waivers unavailable, sources empty; no Git/resource/policy calls or dependent reads authorized by rejected engineering identity; build success/0, diagnostic_only, eligible=true after verified activation; valid independent portal UUID retained. B: same engineering facts and verified active diagnostic tree, eligibility=false CLEAN_REQUIRED_UNKNOWN, gate_rejected/1; no new engineering reads."
+    relationships:
+      - {type: verifies, target: RSP-REQ-104}
+  - id: RSP-TST-077
+    type: test_case
+    title: "Reject untrustworthy common configuration acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-02; D52; SR-005. Record actual revision, environment and result independently."
+    steps:
+      - "Run separate common-envelope negatives: malformed YAML; duplicate root key; unsupported 0.4; absent project; scalar sources; nonmapping 0.3 portal; absent config. Use a verified existing destination."
+    expected:
+      - "Respectively YAML_INVALID, YAML_INVALID, CONFIG_VERSION_UNSUPPORTED, CONFIG_INVALID, CONFIG_INVALID, CONFIG_INVALID, CONFIG_MISSING, all normal invalid/1; build failure/2, portal and dependent stages not_run, destination unchanged, no eligible payload. No fallback defaults authorize output."
+    relationships:
+      - {type: verifies, target: RSP-REQ-105}
+  - id: RSP-TST-078
+    type: test_case
+    title: "Reject invalid portal options before evaluation acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-03; D43/D52; SR-005. Record actual revision, environment and result independently."
+    steps:
+      - "Use independently trustworthy 0.3 envelope and valid engineering configuration with portal.publication.policy=bad; override with CLI validated."
+    expected:
+      - "Build failure/2, PORTAL_CONFIG_INVALID; validation.status=not_run and remaining validation fields null; engineering_configuration and dependent stages not_run, no destination mutation, eligible=false."
+    relationships:
+      - {type: verifies, target: RSP-REQ-106}
+  - id: RSP-TST-079
+    type: test_case
+    title: "Failed build never eligible acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-04; D43; SR-005. Record actual revision, environment and result independently."
+    steps:
+      - "A. Clean valid fixture, validated policy; inject cleanup failure after verifying new active tree. B. Independently inject recoverable result-construction failure before delivery."
+    expected:
+      - "A: activation/cleanup failed, recovery_required if unresolved transaction, active_generation_verified=true. B: activation completed, destination activated and active_generation_verified=true; transport not trusted until valid recovery envelope delivered. Both failure/2, retain verified active new bytes and established validation success/0, eligible=false, BUILD_FAILURE and no NO_VERIFIED_ACTIVATION. CI denies deployment; previous official site unchanged."
+    relationships:
+      - {type: verifies, target: RSP-REQ-107}
+  - id: RSP-TST-080
+    type: test_case
+    title: "Transport failure cannot authorize publication acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-05; D43; SR-005. Record actual revision, environment and result independently."
+    steps:
+      - "Inject stdout failure after first JSON byte on otherwise successful verified activation; simulate consumer receiving truncated envelope."
+    expected:
+      - "No second JSON; exit2 if deliverable, active tree byte-identical to verified tree; consumer denies deployment irrespective of retained payload or partial text."
+    relationships:
+      - {type: verifies, target: RSP-REQ-108}
+  - id: RSP-TST-081
+    type: test_case
+    title: "Managed destination project compatibility acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-06; D44; SR-012. Record actual revision, environment and result independently."
+    steps:
+      - "A. Build P1/P2 with different UUIDs but identical names/source keys; target P1 output from P2, then P1. B. Build independent no-ID roots L1/L2 with identical logical keys; target L1 output from L2 by explicit path and copy L1 output into L2 default destination. C. Repeat L1 original destination with verified local association, then remove/tamper association and attempt replacement. D. Move L1 tree to a new destination; attempt legacy replacement. E. Attempt no-ID-to-UUID and UUID-to-no-ID at occupied output. F. D52 engineering rejection with matching UUID, then absent UUID, at occupied output and empty destination."
+    expected:
+      - "A: P2 rejected, P1 accepted. B: both L2 attempts rejected. C: original L1 succeeds only with verified association; missing/tampered association rejects. D: moved tree remains consultable, replacement rejected. E: both mismatches rejected. F: matching UUID may replace, unidentified D52 occupied rejected, empty succeeds without creating unidentified replacement entitlement. Every rejected attempt preserves prior bytes and unrelated paths; no association data in portal; no implicit adoption."
+    relationships:
+      - {type: verifies, target: RSP-REQ-109}
+  - id: RSP-TST-082
+    type: test_case
+    title: "Recovery before new transaction acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-07; D44; SR-012. Record actual revision, environment and result independently."
+    steps:
+      - "Interrupt after old tree moved; invoke again with matching owner, then repeat with tampered recovery candidate."
+    expected:
+      - "Verified old tree restored before new staging, or verified new tree retained if already active; tampered candidate preserved with recovery_required/unknown and failure/2; no new transaction, no unrelated deletion."
+    relationships:
+      - {type: verifies, target: RSP-REQ-110}
+  - id: RSP-TST-083
+    type: test_case
+    title: "Complete selected diagnostic projection acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-08; D25/D40; SR-006/007. Record actual revision, environment and result independently."
+    steps:
+      - "A. Supply independently constructed M2 facts D=1500 E=1000 O=500 with one record details_complete=false, record exact canonical selected array and private nonreport sentinel. B. Independently damage one selected released record."
+    expected:
+      - "A: exact identity set, order and every present released field equal the recorded 1000 selected records; 500 omitted by M2, zero additional omissions, detail flag/related count retained; private field absent. B: generation fails rather than suppressing record."
+    relationships:
+      - {type: verifies, target: RSP-REQ-111}
+  - id: RSP-TST-084
+    type: test_case
+    title: "Authored values versus incidental data acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-09; D40; SR-007. Record actual revision, environment and result independently."
+    steps:
+      - "Plant authored credential-like AUTHORED_CANARY and absolute path in ADR body; plant OPERATIONAL_CANARY in environment, discovered remote and checkout path. Separately inspect normalized data, HTML, search, manifest/filenames, authorized resource handling, diagnostic export/copy and operational result's projected fields."
+    expected:
+      - "Authored sentinel exact in normalized data, safe rendered text, search and copy; selected released diagnostics preserved, no private incidental sentinel in generated output or diagnostic copy/export, no operational raw secret or raw subprocess output in result. Authorized media bytes retained only by explicit authorization, no incidental resource collection. No automatic redaction or repository copy."
+    relationships:
+      - {type: verifies, target: RSP-REQ-112}
+  - id: RSP-TST-085
+    type: test_case
+    title: "Separate disclosure authority acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-10; D40/D43; SR-007. Record actual revision, environment and result independently."
+    steps:
+      - "Build eligible clean tree containing authored confidential sentinel; approve validation but deny audience/destination disclosure authorization."
+    expected:
+      - "No privileged deployment; previous official site byte-identical; only explicitly authorized exact payload may proceed."
+    relationships:
+      - {type: verifies, target: RSP-REQ-113}
+  - id: RSP-TST-086
+    type: test_case
+    title: "Exact authorized raster bytes acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-11; D45; SR-008. Record actual revision, environment and result independently."
+    steps:
+      - "Authorize referenced PNG with known bytes, unapproved sibling, symlink escape, malformed image, remote image; reference same PNG in workspace Markdown."
+    expected:
+      - "Emitted PNG SHA-256 equals source bytes; other engineering references inert with distinct reasons; workspace image inert unavailable-origin with no lookup; zero automatic external requests."
+    relationships:
+      - {type: verifies, target: RSP-REQ-114}
+  - id: RSP-TST-087
+    type: test_case
+    title: "Committed source link encoding acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-12; D15/D45; SR-008. Record actual revision, environment and result independently."
+    steps:
+      - "Use file template https://example.invalid/{revision}/{path}, 40-character HEAD, path docs/a b#é.md; repeat dirty and unsafe authority placeholder."
+    expected:
+      - "Exact URL ends /docs/a%20b%23%C3%A9.md; dirty warning denies collected-file/line correspondence; unsafe template rejected; no automatic fetch."
+    relationships:
+      - {type: verifies, target: RSP-REQ-115}
+  - id: RSP-TST-088
+    type: test_case
+    title: "Independent media provenance acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-13; D29/D32/D43/D45; SR2-002. Record actual revision, environment and result independently."
+    steps:
+      - "A. Build tracked PNG plus authorized ignored PNG; change ignored bytes only; rehearse official path without, then with exact separately authorized supplemental package. B. With same resource bytes, force safe Git comparison unavailable in a local reference; establish and pin that resource as supplemental for official reference; repeat independent rebuild with same pinned input and classification. C. Attempt reuse of old unknown-class authorization, or alter one pinned byte or claimed class in rebuild."
+    expected:
+      - "A: M2 validation and clean observation identical; ignored resource supplemental, digest and generation/content IDs differ after byte change; no Git-only reproduction claim; unpinned official input rejected; identical final pinned rebuild accepted only with authorization. B: original resource digest unchanged, class unknown becomes supplemental, generation/content/manifest identity changes; new reference reviewed and newly authorized; both final reference and isolated rebuild use exact class and digest, every tree byte identical. C: reject stale authorization or mismatching input/class; previous official site unchanged; D43 local eligibility unchanged."
+    relationships:
+      - {type: verifies, target: RSP-REQ-116}
+  - id: RSP-TST-089
+    type: test_case
+    title: "Hybrid domain navigation acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-14; D03; SR-002. Record actual revision, environment and result independently."
+    steps:
+      - "Open ten-type and requirement-only engineering portals and diagnostic-only portal with JS disabled; follow navigation links."
+    expected:
+      - "Engineering mode dashboard/domain/type/unified routes reachable and exact available catalogue membership; distinct workspace entry; diagnostic-only graph/catalogue explicitly unavailable while applicable diagnostic/rule/waiver navigation remains."
+    relationships:
+      - {type: verifies, target: RSP-REQ-117}
+  - id: RSP-TST-090
+    type: test_case
+    title: "Dashboard descriptive widget counts acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-15; D04; SR-002. Record actual revision, environment and result independently."
+    steps:
+      - "Complete fixture with 3 requirements (2 approved,1 draft), 1 actor, two derives_from edges; enable counts by type/status/edge and disable all optional widgets."
+    expected:
+      - "Counts requirements3 actor1, approved requirements2 draft1, derives_from2; mandatory status remains visible after disabling widgets; no progress/coverage score."
+    relationships:
+      - {type: verifies, target: RSP-REQ-118}
+  - id: RSP-TST-091
+    type: test_case
+    title: "Specialized catalogue metadata and columns acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-16; D05; SR-002. Record actual revision, environment and result independently."
+    steps:
+      - "A. Fixture with two test cases (T1 manual, T2 automated), requirement A with tags motor, B with tags power, component C with authored description Controller, and test execution X referencing T1 with authored outcome pass. Inspect common and specialized catalogues. B. Choose method column and hide title for test-case catalogue, reload; choose outcome column for execution catalogue; return to requirements and components. C. Apply test-case method manual AND title query on matching T1; requirement tags motor OR power AND status approved with A approved/B draft."
+    expected:
+      - "A: common IDs/types/titles/status exact, T1 manual/T2 automated, X outcome pass, A tags motor/B power, C description Controller available; nonapplicable fields not invented. B: each catalogue retains its own selected columns after reload, requirement/component columns unaffected, mandatory status visible. C: T1 only; A only; clear facets restores applicable population. Use released-schema-valid execution fixture as specified in R2-45B."
+    relationships:
+      - {type: verifies, target: RSP-REQ-119}
+  - id: RSP-TST-092
+    type: test_case
+    title: "Catalogue personal actions acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-17; D05; SR-002. Record actual revision, environment and result independently."
+    steps:
+      - "Favorite requirement A, add to list L, annotate A from catalogue; inspect detail and reload."
+    expected:
+      - "A favorite and member L and annotation visible in detail/workspace; engineering normalized bytes, graph and lifecycle unchanged; B unaffected."
+    relationships:
+      - {type: verifies, target: RSP-REQ-120}
+  - id: RSP-TST-093
+    type: test_case
+    title: "Deterministic authored text search acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-18; D06/D47; SR-013. Record actual revision, environment and result independently."
+    steps:
+      - "A. Three requirements 001/002/003 titles Motor speed/Motor speed/Speed; unrelated connected description contains rareword. Query motor speed, exact ID002, quoted phrase, STRASSE vs Straße. B. Add component titled Motor speed, requirement 004 title Sensor tags motor body speed, and requirement 005 description motor but no speed. Query within requirement catalogue; test title, tags, description/body and connected/personal-text exclusions."
+    expected:
+      - "A: hits 001,002 in order for motor speed and quoted phrase; exact ID002 first; Unicode match; rareword does not match artifact through relationship or personal note. B: requirement query motor speed yields 001,002,004 (score ordering title/title before tags/body), component excluded; quoted motor speed yields 001,002 only; sensor matches 004 title, motor matches 004 tags, speed matches 004 body, description-only motor matches 005 but not combined query; global query includes component."
+    relationships:
+      - {type: verifies, target: RSP-REQ-121}
+  - id: RSP-TST-094
+    type: test_case
+    title: "Five-state filter algebra acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-19; D47; SR-013. Record actual revision, environment and result independently."
+    steps:
+      - "A. At the operator unit boundary enumerate all 25 ordered pairs of M,N,U,X,A for OR and AND and each unary NOT; separately evaluate NOT(OR(A,N)) and AND(NOT(A),NOT(N)). B. In an activated workspace use a requirement catalogue with A1 title Motor tags [motor] status approved, A2 title Motor tags [power] status approved, A3 title Motor tags [motor] status draft, A4 title Sensor tags [power] status approved, A5 title Motor tags [other] status approved. Set query Motor, tags motor OR power, status approved, sort ID descending, requirement scope; save and restore, preview and share the nonpersonal state, open shared URL in another context on the same generation."
+    expected:
+      - "A: exact table results; specifically OR(A,A)=A, OR(N,A)=N, OR(N,U)=U, AND(M,A)=A, AND(N,X)=N, NOT(U/X/A) unchanged; only M confirmed, counts per state exact; nonclassical unit expressions return M and A respectively, no De Morgan rewrite. B: exact matches A2,A1 in that order before save, after restore and on shared URL; same query, selected tags, status, sort and catalogue scope; no private data in URL. No arbitrary grouped expression is entered, saved or shared."
+    relationships:
+      - {type: verifies, target: RSP-REQ-122}
+  - id: RSP-TST-095
+    type: test_case
+    title: "Scoped diagnostic negatives acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-20; D06/D47; SR-006/013. Record actual revision, environment and result independently."
+    steps:
+      - "Fixture with selected warning for A, no selected warning for B, omitted diagnostics could include B; repeat complete population with no warning for B and unavailable diagnostic data."
+    expected:
+      - "No-warning predicate A=N, B=U under clipping; B=M with complete scoped absence; X if data unavailable. No global aggregate used to claim B absence."
+    relationships:
+      - {type: verifies, target: RSP-REQ-123}
+  - id: RSP-TST-096
+    type: test_case
+    title: "Saved and shared search state acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-21; D06/D47; SR-013. Record actual revision, environment and result independently."
+    steps:
+      - "Save query matching A/B, add private list filter, change explicit sort, share preview, regenerate with C matching original criteria; reset."
+    expected:
+      - "URL contains only selected nonpersonal query/facets/sort/scope, no list ID; saved nonpersonal view yields A/B/C, explicit list unchanged; reset empty query/no facets/default ID sort, saved view retained; malformed URL rejected visibly."
+    relationships:
+      - {type: verifies, target: RSP-REQ-124}
+  - id: RSP-TST-097
+    type: test_case
+    title: "Detail field availability and lossless copy acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-22; D07/D40; SR-002. Record actual revision, environment and result independently."
+    steps:
+      - "Use requirement missing optional tags and test case with method and ordered steps; inspect and copy normalized representation."
+    expected:
+      - "Absent tags distinguished from method not applicable to requirement; test case steps exact authored order; copied normalized object equals fixture; personal action separate."
+    relationships:
+      - {type: verifies, target: RSP-REQ-125}
+  - id: RSP-TST-098
+    type: test_case
+    title: "Semantic direct-edge grouping acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-23; D09; SR-002. Record actual revision, environment and result independently."
+    steps:
+      - "Graph B derives_from A, test T verifies A; inspect A and B including reverse edges."
+    expected:
+      - "A shows child B and verifying test T in distinct semantic groups, B parent A; each row exact authored tuple, related ID/title/type/status and canonical link; no inferred edge."
+    relationships:
+      - {type: verifies, target: RSP-REQ-126}
+  - id: RSP-TST-099
+    type: test_case
+    title: "Direct edge filtering and catalogue jump acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-24; D09; SR-002. Record actual revision, environment and result independently."
+    steps:
+      - "A has incoming derives_from B,C and verifies T; filter incoming derives_from, sort related title descending with known titles B=Alpha C=Beta; jump catalogue."
+    expected:
+      - "Visible rows C,B, exact related set {B,C}, T excluded; clear filter restores all3; static pagination still exposes all3 and no transitive descendants."
+    relationships:
+      - {type: verifies, target: RSP-REQ-127}
+  - id: RSP-TST-100
+    type: test_case
+    title: "Shared-node collapse and recenter acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-25; D10/D47; SR-013. Record actual revision, environment and result independently."
+    steps:
+      - "A. Diamond A→B,C; B,C→D, root A depth2; collapse branch A→B, then A→C; recenter D. B. Extended graph R→B,R→C,B→D,C→D,D→E; expand displayed hierarchy D→E under B and C; collapse D→E only under B, then C, reexpand B."
+    expected:
+      - "A: after first collapse A,C,D remain, B hidden; after second A remains; recenter roots={D}, configured depth/filters retained, canonical D focus; graph source unchanged. B: E under C survives first collapse; E absent from displayed hierarchy after second; reexpand B restores only B occurrence; graph/text canonical traversal still has unique D,E and exact D→E throughout; hierarchy textual view mirrors occurrence state, no inferred edges or all-path enumeration."
+    relationships:
+      - {type: verifies, target: RSP-REQ-128}
+  - id: RSP-TST-101
+    type: test_case
+    title: "Graph settings save and share acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-26; D10/D47; SR-013. Record actual revision, environment and result independently."
+    steps:
+      - "Set roots A,D, depth1 outbound, selected edge types and bounds; save; add private note; share; reopen URL on same and later generation with D missing."
+    expected:
+      - "Same deterministic base traversal on same generation; missing D explicitly labeled on later one, no substitution; URL excludes note/workspace IDs; malformed or unknown state rejected."
+    relationships:
+      - {type: verifies, target: RSP-REQ-129}
+  - id: RSP-TST-102
+    type: test_case
+    title: "Coordinated decomposition views acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-27; D11/D47; SR-013. Record actual revision, environment and result independently."
+    steps:
+      - "Use decomposition E derives_from D, D derives_from B,C, B,C derive_from R. Select D under B; collapse E child branch only under B; jump displayed hierarchy subset and selected D to catalogue."
+    expected:
+      - "D focused in graph and exact catalogue D row; E occurrence under C remains, hierarchy unique displayed IDs R,B,C,D,E; after also collapsing E under C hierarchy subset R,B,C,D, catalogue jump matches that set and labels bounded subset if applicable; canonical graph settings unchanged; root R, descendants B,C,D,E count4, no E→R or D→R authored edge or status rollup."
+    relationships:
+      - {type: verifies, target: RSP-REQ-130}
+  - id: RSP-TST-103
+    type: test_case
+    title: "Diagnostic explorer dimensions acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-28; D12; SR-002. Record actual revision, environment and result independently."
+    steps:
+      - "Use released-valid selected diagnostics: d1 APPROVED_REQUIREMENT_UNAPPROVED_USE_CASE warning violated artifact A location p (message containing approved), d2 APPROVED_REQUIREMENT_UNAPPROVED_USE_CASE error violated artifact B location q (same standard message), d3 CONFIG_INVALID error artifactless location p (no outcome, message containing configuration). Use separate complete policy and configuration-rejection portal fixtures if required by report-state constraints; for combined explorer unit use validated presentation projection only, not a purported complete M2 report. Test each dimension, query, sort and grouping independently; include stable selected order d3,d2,d1 for unit fixture. Independently select the explicit No outcome bucket (no_outcome) and evaluate the ordinary violated predicate on d3."
+    expected:
+      - "Rule APPROVED_REQUIREMENT_UNAPPROVED_USE_CASE→{d1,d2}, CONFIG_INVALID→{d3}; severity warning→{d1}, error→{d2,d3}; artifact A→{d1}, artifactless→{d3}; location p→{d1,d3}; lifecycle category→{d1,d2}, integrity category→{d3}; outcome violated→{d1,d2}, No outcome (no_outcome)→{d3}; ordinary outcome=violated predicate on d3=A, not a confirmed match or negative; no_outcome on d1/d2=N; unavailable field evidence does not match no_outcome; query approved→{d1,d2}, configuration→{d3}, absent token→empty complete unit selection; sort logical path ascending p before q, p tie retains d3,d1 so d3,d1,d2; group by rule APPROVED_REQUIREMENT_UNAPPROVED_USE_CASE:{d2,d1}, CONFIG_INVALID:{d3}; group by outcome violated:{d2,d1}, No outcome:{d3}. Integration fixtures independently assert only valid released populations and actual completeness; no invented diagnostic."
+    relationships:
+      - {type: verifies, target: RSP-REQ-131}
+  - id: RSP-TST-104
+    type: test_case
+    title: "Diagnostic contextual navigation and export acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-29; D12; SR-002. Record actual revision, environment and result independently."
+    steps:
+      - "From artifact A open diagnostics in preceding fixture; select d1, copy/export, annotate; include omitted count from clipped fixture."
+    expected:
+      - "Only d1 exported with exact released fields and scope/completeness metadata; no d2/d3 or unrelated private note; annotation targets d1 separately; artifactless record still reachable globally."
+    relationships:
+      - {type: verifies, target: RSP-REQ-132}
+  - id: RSP-TST-105
+    type: test_case
+    title: "Exact rule and policy explorer acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-30; D13; SR-002. Record actual revision, environment and result independently."
+    steps:
+      - "Pin released rules 43 and policies 15; configure one policy off in a context and another warning override; inject known complete aggregate rows then incomplete evaluation."
+    expected:
+      - "Exact installed membership, mandatory/configurable and definitions, default/effective values and origins, applicability/waiver capability; exact five outcome counts; incomplete results unavailable, not zero; rule links scope selected diagnostics; no invented per-candidate results."
+    relationships:
+      - {type: verifies, target: RSP-REQ-133}
+  - id: RSP-TST-106
+    type: test_case
+    title: "Waiver explorer search and drill-down acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-31; D14; SR-002. Record actual revision, environment and result independently."
+    steps:
+      - "Use two declarations A used/B unused for same eligible rule with exact canonical artifact keys A<B, rationale alpha/beta, one waived error for A, hygiene warning for B; repeat with waived record clipped. Sort by declaration key ascending/descending and rationale ascending/descending; navigate rule, artifact and matching diagnostic."
+    expected:
+      - "Search alpha→A, usage unused→B, key ascending A,B and descending B,A; rationale ascending A,B and descending B,A; exact rule/target links show both declarations for rule and one per target; matching waived diagnostics A only, hygiene warning B only, original error severity retained; A still used when matching diagnostic absent, scoped absence explicitly incomplete, no invented diagnostic or waiver modification."
+    relationships:
+      - {type: verifies, target: RSP-REQ-134}
+  - id: RSP-TST-107
+    type: test_case
+    title: "Workspace preference and reference continuity acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-32; D35/D41; SR-002. Record actual revision, environment and result independently."
+    steps:
+      - "A. Activate valid project after trust notice, favorite A, set theme and list L; regenerate changed A then diagnostic-only with same ID, then graph without A. B. Instrument all private workspace storage accesses; reopen same origin/project with durable activation disabled, inspect portal and choose temporary mode; reload without activating durable workspace."
+    expected:
+      - "A: same preferences/membership persist, graph unavailable then missing labeled, no deletion. B: no private durable workspace reads/writes before explicit activation, disabled view does not display saved notes; temporary actions remain session-only and disappear on reload, existing durable bytes unchanged. This tests application behavior, not security isolation against same-origin scripts."
+    relationships:
+      - {type: verifies, target: RSP-REQ-135}
+  - id: RSP-TST-108
+    type: test_case
+    title: "Annotation targets and proposal fields acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-33; D36; SR-002. Record actual revision, environment and result independently."
+    steps:
+      - "Create valid examples for project/artifact/field/edge/rule/diagnostic/waiver targets and each applicable annotation type; include secondary artifact, title, proposed content, rationale, priority; create addition proposal."
+    expected:
+      - "Each stored/exported target and supplied field equals input; addition has no new official artifact ID; archive/restore/delete personal only; no graph edges or lifecycle change."
+    relationships:
+      - {type: verifies, target: RSP-REQ-136}
+  - id: RSP-TST-109
+    type: test_case
+    title: "Immutable revision equality acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-34; D49; SR-019. Record actual revision, environment and result independently."
+    steps:
+      - "Export R1 twice unchanged in P1/P2; modify optional selected context for contributor R2; change back to initial semantic content as new edit R3; import R1 with same ID but changed predecessor, semantic timestamp, or omitted-versus-absent marker separately."
+    expected:
+      - "Equivalent repeat of current revision R1 deduplicated; R2 distinct revision and R3 distinct successor of R2 (not overwrite/reuse historical R1 on A→B→A transition); each altered immutable R1 rejected, no overwrite or timestamp ordering; P1/P2 receipts separate."
+    relationships:
+      - {type: verifies, target: RSP-REQ-137}
+  - id: RSP-TST-110
+    type: test_case
+    title: "All-ingress deletion protection acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-35; D49; SR-019. Record actual revision, environment and result independently."
+    steps:
+      - "A. Create local projection P1 and P2 of R1, responses S1 referencing P1, backup, delete R1 using default preview; reopen and replay feedback/response/old backup merge. B. Repeat choosing explicit retention of P2, then explicitly delete P2 and replay. C. Merge incoming original tombstone with live R1 and projections; cancel then confirm default. D. Explicit full restore old backup after preview; complete erase."
+    expected:
+      - "A: original and both projection bodies/caches gone, exact tombstones, response may retain refs only, projection availability deleted; no replay/merge silently restores text. B: P2 remains separately labeled limited representation with original deleted, P1 removed; only exact live retained P2 may deduplicate; after explicit P2 deletion no replay restores it. C: cancel unchanged, confirm atomically removes affected content and records tombstones; no new retention exception by merge. D: preview lists resurrection, confirmed restore may restore old state, erase clears all; external exported copies unaffected."
+    relationships:
+      - {type: verifies, target: RSP-REQ-138}
+  - id: RSP-TST-111
+    type: test_case
+    title: "Reference-preserving merge conflict resolution acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-36; D49; SR-019. Record actual revision, environment and result independently."
+    steps:
+      - "Two workspaces contain same mutable group G with different memberships R1/R2 and same working annotation A edited differently, existing immutable R1 and response S1; choose preserve both. Separately import wrong-project references and unresolved predecessor later proven to belong to another annotation."
+    expected:
+      - "Fresh group and working annotation IDs with origin references; exact original R1/S1 identities and correlation unchanged; selected mutable references remapped only as previewed; cancel yields unchanged state. Wrong project rejected atomically; later predecessor contradiction rejected/explicit conflict without altering original or inventing correlation."
+    relationships:
+      - {type: verifies, target: RSP-REQ-139}
+  - id: RSP-TST-112
+    type: test_case
+    title: "Durable handoff groups and receipts acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-37; D35/D39/D49/D51; SR2-001. Record actual revision, environment and result independently."
+    steps:
+      - "Import R1 via P1 then P2 twice and in separate workspace P2 then P1; group G contains R1,R2; close/reopen, backup restore, merge, select only R1 export; delete R1 and replay both packages."
+    expected:
+      - "Each order yields one R1, two exact receipt memberships (first imported, other duplicate, repeats no extra association), one G with two exact refs after restore/merge, selective export excludes unrelated receipts/groups. After deletion both receipt associations show deleted/suppressed content availability and replay suppression regardless of order, group refs remain without text."
+    relationships:
+      - {type: verifies, target: RSP-REQ-140}
+  - id: RSP-TST-113
+    type: test_case
+    title: "Target existence before fingerprint comparison acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-38; D50; SR-020. Record actual revision, environment and result independently."
+    steps:
+      - "Use original optional body present on valid artifact, current same artifact without body; repeat original fingerprint omitted, then current body present and graph unavailable."
+    expected:
+      - "Absent optional body→missing even if original fingerprint omitted; present with omitted fingerprint→unavailable; graph unavailable→unavailable; unsupported selector→incompatible; no resolution inference."
+    relationships:
+      - {type: verifies, target: RSP-REQ-141}
+  - id: RSP-TST-114
+    type: test_case
+    title: "Diagnostic comparison applicability acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-39; D50; SR-020. Record actual revision, environment and result independently."
+    steps:
+      - "Use exact stable APPROVED_REQUIREMENT_UNAPPROVED_USE_CASE identity (rule APPROVED_REQUIREMENT_UNAPPROVED_USE_CASE, artifact EX-REQ-001, relationship addresses→EX-UC-001) for A and evaluator-established original approved candidate/context discriminator. A. Retain exact current match with equal core; repeat with omitted original scope but intact core fingerprint. B. Current same candidate/context, explicit matching effective setting off, complete graph status unchanged, no selected match. C. Current lifecycle draft, no match, off setting only for other context; no evaluator-established current nonapplicable fact. D. Same known scope enabled, complete relevant evaluated population with no match; repeat clipped. E. Original scope omitted or required settings unavailable with absent match; F. unsupported identity; G. A absent from complete graph and exact complete diagnostic population with no retained match."
+    expected:
+      - "A: unchanged in both cases; B: not_applicable from exact retained setting plus known same scope, not client evaluation; C: unavailable, no lifecycle-based inference; D: missing then unavailable; E: unavailable; F: incompatible; G: missing without current hash. All original scope/fingerprint values preserved, no removal/resolution inference or policy reevaluation."
+    relationships:
+      - {type: verifies, target: RSP-REQ-142}
+  - id: RSP-TST-115
+    type: test_case
+    title: "Independent artifact and field fingerprints acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-40; D38/D50; SR-020. Record actual revision, environment and result independently."
+    steps:
+      - "Change title only with selected description unchanged; move file/HEAD only; change optional tags from empty to nonempty on valid fixture; refresh personal context."
+    expected:
+      - "First artifact changed/field unchanged, move both unchanged, tags changed; absent versus present empty distinct; original context and review progress unchanged after refresh."
+    relationships:
+      - {type: verifies, target: RSP-REQ-143}
+  - id: RSP-TST-116
+    type: test_case
+    title: "Complete original versus attributed projection acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-41; D53; SR-021. Record actual revision, environment and result independently."
+    steps:
+      - "Receive R1 with body/target/attribution, title, proposed content, rationale, priority, secondary reference, original generation, scope, fingerprint bundle and snapshot/location; one optional field absent and one withheld in original. Export complete and minimal projection selecting no optional original fields; repeat identical selection, then select snapshot only."
+    expected:
+      - "Complete exactly R1; P1 distinct ID/digest, same mandatory key/body/target/type/attribution; each unselected present optional value including original hash/profile/generation marked omitted_by_exporter, absent unavailable_in_original, previously withheld omitted_in_original; no hidden original digest. Same selection reuses P1, different P2; original unchanged."
+    relationships:
+      - {type: verifies, target: RSP-REQ-144}
+  - id: RSP-TST-117
+    type: test_case
+    title: "Projection disclosure and authority acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-42; D53; SR-021. Record actual revision, environment and result independently."
+    steps:
+      - "Attempt omission of each mandatory original field separately; export minimal valid projection with distinct reviewer summary, optional context omitted, and unrelated private note excluded. Plant distinct sentinel in every omitted optional field and optional digest; inspect exact export preview, JSON, Markdown, filename, metadata and indexes."
+    expected:
+      - "Each invalid mandatory omission prevents export; original body unchanged, summary reviewer-attributed, selected mandatory fields and labels exact; every omitted sentinel and hidden original digest absent across all export surfaces, private note absent; optional fields selectable without forcing entire contribution exclusion; projection digest only disclosed representation/labels; no authorization or Git writes."
+    relationships:
+      - {type: verifies, target: RSP-REQ-145}
+  - id: RSP-TST-118
+    type: test_case
+    title: "Response correlation through disclosure projection acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-43; D51/D53; SR-021. Record actual revision, environment and result independently."
+    steps:
+      - "Create projection P1 of R1, response S references R1/P1; deliver before original, then R2, then exact R1; replay S."
+    expected:
+      - "Unresolved until R1 available, R2 never receives response; one S after replay, partial-context basis retained; no reconstruction of R1 from projection or inferred access/approval."
+    relationships:
+      - {type: verifies, target: RSP-REQ-146}
+  - id: RSP-TST-119
+    type: test_case
+    title: "Received feedback organization acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-44; D39/D51; SR-002. Record actual revision, environment and result independently."
+    steps:
+      - "Three immutable revisions: R1 contributor Ada package P1 target A type question priority high comparison changed; R2 contributor Bea P2 target B type issue priority low comparison unchanged; R3 Ada P2 target A type comment priority high comparison unavailable. Create review records X1 for R1 pending/recommend_acceptance, X2 for R2 reviewed/undecided, X3 for R3 in_review/undecided, and Y1 for R1 reviewed/recommend_rejection. Explicitly select X1/X2/X3 as the active review records for the respective revisions. Filter each named value, combine Ada AND high AND target A, sort contributor ascending then ID, group selected R1 only. Then select Y1 instead of X1, and separately clear R1's selected review record while retaining X1 and Y1."
+    expected:
+      - "Original-field filters: contributor Ada={R1,R3}, package P2={R2,R3}, target A={R1,R3}, type issue={R2}, priority high={R1,R3}; comparison changed={R1}, unchanged={R2}, unavailable={R3}; combined={R1,R3}; contributor sort R1,R3,R2 with ID tie; group exactly R1. In X review scope progress pending={R1}, reviewed={R2}, in_review={R3}; disposition recommend_acceptance={R1}. After selecting Y1 for R1, pending={}, reviewed={R1,R2}, in_review={R3}, recommend_rejection={R1}, recommend_acceptance={}; X1 remains pending/recommend_acceptance. After clearing R1 selection, R1 progress/disposition unavailable, not a confirmed match for pending/reviewed or a confirmed negative; R2/R3 unchanged. Display selected review record and reviewer; originals byte-identical, X1 and Y1 separate and unchanged, no authoritative decision."
+    relationships:
+      - {type: verifies, target: RSP-REQ-147}
+  - id: RSP-TST-120
+    type: test_case
+    title: "Installed-wheel self-hosting and scope boundary acceptance"
+    status: approved
+    milestone: M3
+    method: automated
+    level: acceptance
+    description: "Criterion R2-45; D32/D33/D34; SR-002/024. Record actual revision, environment and result independently."
+    steps:
+      - "A. Install candidate wheel in isolated environment and build exact ReqSpindle project; compare canonical records/edges to released M2 report for same input, inspect static/interactive data offline. B. Separate released-schema-valid fixture containing requirement EX-REQ-001, test EX-TST-001 verifies it, execution EX-EXE-001 executes that test, with status draft, title Synthetic execution, outcome pass, executed_at 2026-01-01T00:00:00Z, configuration.software=[{key: example, commit: 1111111111111111111111111111111111111111 as a quoted string}], test_definition_commit=2222222222222222222222222222222222222222 as a quoted string, evidence=https://example.invalid/evidence/1; pin exact normalized reference record before generation. Verify M2 accepts fixture and execution exists, then inspect execution detail and incoming/outgoing relations."
+    expected:
+      - "A: exact own-project graph membership and authored fields, offline portal reachable; current own baseline has zero execution records, no invented ones. B: exactly one authored execution detail and exact normalized record including outcome pass, executed_at, configuration, test_definition_commit, evidence and all authored fields equals fixture; exact executes tuple EX-EXE-001→EX-TST-001 and reverse navigation, verifies tuple to requirement available; no computed coverage, verification verdict, evidence applicability, impact, history or multi-source selection in either portal. No inferred results from authored execution."
+    relationships:
+      - {type: verifies, target: RSP-REQ-148}
+  - id: RSP-TST-121
+    type: test_case
+    title: "Separate manual and automated evidence acceptance"
+    status: approved
+    milestone: M3
+    method: manual
+    level: acceptance
+    description: "Criterion R2-46; D34; SR-024. Record actual revision, environment and result independently."
+    steps:
+      - "Inspect candidate evidence set with passing automated CI rehearsal but missing manual permissions review or failed device accessibility check."
+    expected:
+      - "Automated result retained as pass, missing/failed manual obligation separately not pass; no complete acceptance or authorization by aggregation."
+    relationships:
+      - {type: verifies, target: RSP-REQ-149}

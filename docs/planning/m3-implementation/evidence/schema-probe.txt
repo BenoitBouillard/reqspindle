@@ -1,0 +1,32 @@
+build-result-0.1 valid: accepted
+build-result-0.1 invalid: rejected by additionalProperties
+context-profiles-1 valid: accepted
+context-profiles-1 invalid: rejected by oneOf
+disclosure-projection-0.1 valid: accepted
+disclosure-projection-0.1 invalid: rejected by additionalProperties
+engineering-handoff-0.1 valid: accepted
+engineering-handoff-0.1 invalid: rejected by additionalProperties
+feedback-0.1 valid: accepted
+feedback-0.1 invalid: rejected by additionalProperties
+feedback-response-0.1 valid: accepted
+feedback-response-0.1 invalid: rejected by additionalProperties
+identities-1 valid: accepted
+identities-1 invalid: rejected by oneOf
+managed-transaction-1 valid: accepted
+managed-transaction-1 invalid: rejected by oneOf
+normalized-input-1 valid: accepted
+normalized-input-1 invalid: rejected by additionalProperties
+portal-data-0.1 valid: accepted
+portal-data-0.1 invalid: rejected by oneOf
+portal-manifest-0.1 valid: accepted
+portal-manifest-0.1 invalid: rejected by additionalProperties
+project-config-0.3 valid: accepted
+project-config-0.3 invalid: rejected by additionalProperties
+supplemental-resources-0.1 valid: accepted
+supplemental-resources-0.1 invalid: rejected by additionalProperties
+url-state-1 valid: accepted
+url-state-1 invalid: rejected by oneOf
+workspace-0.1 valid: accepted
+workspace-0.1 invalid: rejected by additionalProperties
+workspace-backup-0.1 valid: accepted
+workspace-backup-0.1 invalid: rejected by additionalProperties

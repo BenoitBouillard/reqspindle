@@ -1,0 +1,17 @@
+96ca23abf2041f3f399cff5704f09b2245487e7e	refs/heads/spec/m3
+96ca23abf2041f3f399cff5704f09b2245487e7e 90a12315571b4429e77a313c954dbd8597ce3df3 89562994655addf4c3f79c020fd12c4b1db773da
+M	docs/planning/m3-implementation-plan.md
+M	docs/planning/m3-implementation/architecture.md
+M	docs/planning/m3-implementation/criterion-plan.json
+A	docs/planning/m3-implementation/evidence/build_policy_matrix.py
+M	docs/planning/m3-implementation/evidence/observation_registry.py
+A	docs/planning/m3-implementation/evidence/receipt_binding.py
+M	docs/planning/m3-implementation/evidence/revised_acceptance_probe.py
+A	docs/planning/m3-implementation/evidence/round2-correction-results.txt
+A	docs/planning/m3-implementation/evidence/round2_d52_probe.py
+M	docs/planning/m3-implementation/evidence/semantic_contracts.py
+A	docs/planning/m3-implementation/fixtures/build-policy-matrix.tsv
+M	docs/planning/m3-implementation/fixtures/evidence-disposition.json
+M	docs/planning/m3-implementation/observation-registry.json
+M	docs/planning/m3-implementation/risks.md
+M	docs/planning/m3-implementation/verification.md

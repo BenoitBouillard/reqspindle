@@ -1,0 +1,17 @@
+[{'commit': '51f4ea1c5afc25bf4b76c7aa85d80220eb5b5ee3', 'key': 'reqspindle', 'workspace': 'clean'}] {'artifacts': 141, 'errors': 0, 'files': 16, 'infos': 0, 'waived': 0, 'warnings': 57} 349 {'detected': 57, 'exported': 57, 'omitted': 0} {'APPROVED_REQUIREMENT_UNAPPROVED_USE_CASE': 57}
+[{'commit': '58fbf01004027c4e67a869c969200481729d951f', 'key': 'reqspindle', 'workspace': 'clean'}] {'artifacts': 339, 'errors': 0, 'files': 23, 'infos': 0, 'waived': 0, 'warnings': 57} 797 {'detected': 57, 'exported': 57, 'omitted': 0} {'APPROVED_REQUIREMENT_UNAPPROVED_USE_CASE': 57}
+[{'commit': '8d2af07a3a29fe8d02dbd91cdfebcbdb84d79334', 'key': 'reqspindle', 'workspace': 'clean'}] {'artifacts': 339, 'errors': 0, 'files': 23, 'infos': 0, 'waived': 0, 'warnings': 57} 797 {'detected': 57, 'exported': 57, 'omitted': 0} {'APPROVED_REQUIREMENT_UNAPPROVED_USE_CASE': 57}
+Changed records since third review: ['RSP-REQ-109', 'RSP-REQ-128', 'RSP-REQ-138', 'RSP-REQ-142', 'RSP-REQ-144', 'RSP-REQ-145', 'RSP-REQ-148', 'RSP-TST-076', 'RSP-TST-077', 'RSP-TST-079', 'RSP-TST-081', 'RSP-TST-083', 'RSP-TST-084', 'RSP-TST-088', 'RSP-TST-091', 'RSP-TST-093', 'RSP-TST-094', 'RSP-TST-100', 'RSP-TST-102', 'RSP-TST-103', 'RSP-TST-106', 'RSP-TST-107', 'RSP-TST-109', 'RSP-TST-110', 'RSP-TST-111', 'RSP-TST-112', 'RSP-TST-114', 'RSP-TST-116', 'RSP-TST-117', 'RSP-TST-119', 'RSP-TST-120']
+Artifacts changed: ['RSP-CMP-004', 'RSP-CMP-005', 'RSP-CMP-006', 'RSP-REQ-016', 'RSP-REQ-017', 'RSP-REQ-018', 'RSP-REQ-019', 'RSP-REQ-020', 'RSP-REQ-021', 'RSP-REQ-022', 'RSP-REQ-023']
+New artifacts: Counter({'test_case': 88, 'requirement': 85, 'use_case': 9, 'interface': 4, 'component': 4, 'risk': 4, 'decision': 3, 'actor': 1})
+Verified M3 requirements/tests/typed verifies/linked origins/linked allocations: 93 88 101 98 170
+Test methods: Counter({'automated': 81, 'manual': 7})
+Matrix to legacy YAML reference mismatches (criterion, matrix-only, YAML-only): [('CI-03', [], ['TST-067']), ('QA-01', [], ['TST-067'])]
+Unique criteria: 94 methods/references: 200 IDs per family: {'NI': 7, 'CFG': 9, 'BLD': 8, 'ST': 8, 'SEC': 7, 'UI': 9, 'FS': 4, 'DET': 3, 'CI': 3, 'QA': 7, 'WS': 10, 'CT': 6, 'FB': 5, 'BASE': 8}
+Protected paths checked; legacy reference exceptions recorded above
+All 53 decisions in order; decision register byte-identical to third-reviewed register. All 46 refinement rows verified against exact parent, use case, owner, case and criterion. Derives_from DAG verified.
+Total criterion identity count: 140
+New-case methods: Counter({'automated': 45, 'manual': 1})
+M2 → revised files: 32
+Modified criterion and matching YAML cases: R2-01, R2-02, R2-04, R2-06, R2-08, R2-09, R2-13, R2-16, R2-18, R2-19, R2-25, R2-27, R2-28, R2-31, R2-32, R2-34, R2-35, R2-36, R2-37, R2-39, R2-41, R2-42, R2-44, R2-45
+Third → revised files: 15 commits: 20

@@ -1,0 +1,14 @@
+fixture-r2-45-execution 0 success []
+Exact R2-45B authored execution and both reverse joins verified.
+fixture-r2-39-violation 0 success ['APPROVED_REQUIREMENT_UNAPPROVED_USE_CASE']
+  released policy count check: violated {'disabled': 0, 'not_applicable': 0, 'passed': 0, 'violated': 1, 'waived': 0}
+fixture-r2-39-off 0 success []
+  released policy count check: disabled {'disabled': 1, 'not_applicable': 0, 'passed': 0, 'violated': 0, 'waived': 0}
+fixture-r2-39-changed-lifecycle 0 success []
+  released policy count check: not_applicable {'disabled': 0, 'not_applicable': 1, 'passed': 0, 'violated': 0, 'waived': 0}
+fixture-r2-39-passed-same-applicability 0 success []
+  released policy count check: passed {'disabled': 0, 'not_applicable': 0, 'passed': 1, 'violated': 0, 'waived': 0}
+fixture-r2-39-candidate-absent 0 success []
+  released policy count check: None {'disabled': 0, 'not_applicable': 0, 'passed': 0, 'violated': 0, 'waived': 0}
+fixture-r2-28-configuration 1 invalid ['CONFIG_INVALID']
+R2-28 released categories verified; CONFIG_INVALID has no policy outcome field.

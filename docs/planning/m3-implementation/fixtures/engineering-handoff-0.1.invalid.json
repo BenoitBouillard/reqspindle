@@ -1,0 +1,55 @@
+{
+  "package_id": "12345678-0000-4000-8000-000000000006",
+  "package_kind": "engineering_handoff",
+  "payload": {
+    "authority_notice": "untrusted stakeholder content and non-authoritative reviewer recommendations; no engineering implementation authorization",
+    "disclosure_projections": [
+      {
+        "annotation_type": "comment",
+        "body": "Authored text",
+        "contributor": "Contributor 1",
+        "kind": "disclosure_projection",
+        "omissions": {
+          "cleanliness": "unavailable_in_original",
+          "created_at": "unavailable_in_original",
+          "diagnostic_scope": "unavailable_in_original",
+          "fingerprints": "unavailable_in_original",
+          "generation_id": "unavailable_in_original",
+          "head": "unavailable_in_original",
+          "location": "unavailable_in_original",
+          "original_contribution_digest": "unavailable_in_original",
+          "path": "unavailable_in_original",
+          "previous_revision_id": "unavailable_in_original",
+          "priority": "unavailable_in_original",
+          "proposed_content": "unavailable_in_original",
+          "rationale": "unavailable_in_original",
+          "secondary_refs": "unavailable_in_original",
+          "snapshot": "unavailable_in_original",
+          "source_key": "unavailable_in_original",
+          "title": "unavailable_in_original",
+          "updated_at": "unavailable_in_original"
+        },
+        "original": {
+          "annotation_id": "12345678-0000-4000-8000-000000000002",
+          "contribution_revision_id": "12345678-0000-4000-8000-000000000003",
+          "project_id": "12345678-0000-4000-8000-000000000001"
+        },
+        "projecting_reviewer": "Reviewer 1",
+        "projection_fingerprint": "0000000000000000000000000000000000000000000000000000000000000000",
+        "projection_id": "12345678-0000-4000-8000-000000000005",
+        "schema_version": "0.1",
+        "selected": {},
+        "target": {
+          "artifact_id": "EX-REQ-001",
+          "project_id": "12345678-0000-4000-8000-000000000001",
+          "type": "artifact"
+        }
+      }
+    ],
+    "originals": [],
+    "review_recommendations": []
+  },
+  "project_id": "12345678-0000-4000-8000-000000000001",
+  "schema_version": "0.1",
+  "unexpected": true
+}

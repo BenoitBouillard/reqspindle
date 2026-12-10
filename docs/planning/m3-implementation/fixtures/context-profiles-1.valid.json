@@ -1,0 +1,14 @@
+{
+  "content": {
+    "value": "Motor speed"
+  },
+  "domain": "reqspindle-context-v1",
+  "profile": "field-value-v1",
+  "target": {
+    "artifact_id": "EX-REQ-001",
+    "pointer": "/title",
+    "project_id": "12345678-0000-4000-8000-000000000001",
+    "selector_version": 1,
+    "type": "artifact_field"
+  }
+}

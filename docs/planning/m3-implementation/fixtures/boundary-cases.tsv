@@ -1,0 +1,55 @@
+id	measure	maximum	exact_recipe	plus_one_recipe	expected_overage
+B01	encoded media bytes/file	8388608	valid PNG padded with CRC-verified private ancillary chunks to exact byte count	add one ancillary payload byte and recompute CRC	Resource omission
+B02	emitted media bytes/build	67108864	eight distinct B01 images	add one valid decoded byte-sized aggregate increment without changing individual maxima	Resource omission
+B03	unique emitted media logical paths	512	square.png under 512 unique approved referenced paths with same content	add a 513th logical reference	Resource omission
+B04	media include patterns	256	distinct dir/p000.png through dir/p255.png	append dir/p256.png	configuration rejection
+B05	include pattern scalars	1024	1024 ASCII scalars in 8 normal path segments excluding separators from segment count	append ASCII a to final segment	configuration rejection
+B06	raster width pixels	8192	valid PNG width 8192 height 1	increase width to 8193 and use matching scanline	Resource omission
+B07	raster height pixels	8192	valid PNG width 1 height 8192	increase height to 8193 and use matching scanlines	Resource omission
+B08	decoded pixels/image	16777216	4096×4096 image	4097×4096 image, smallest nearby rectangular increment with one dimension fixed	Resource omission
+B09	RGBA bytes/image	67108864	4 × B08 pixels	4 × B08 rectangular increment; coupled with pixel limit	Resource omission
+B10	image frames	1	single frame static PNG	two frame APNG with same dimensions	Resource omission
+B11	decoded pixels/build	134217728	eight distinct B08 4096×4096 images	add 1×1 approved PNG	Resource omission
+B12	verified portal tree bytes	1073741824	test filesystem producer writes deterministic files totaling exactly threshold including manifest	add ASCII a in an inventory-sized test file, hold file count fixed	Operational failure; prior tree
+B13	portal regular files	200000	sink probe emits 199999 data files plus manifest	emit one extra file	Operational failure; prior tree
+B14	generated relative ASCII path bytes	240	multi-segment portable path exactly 240 length	add one ASCII a	Operational failure; prior tree
+B15	generated segment bytes	120	one safe segment length 120 with basename and extension	splice one ASCII a before extension	Operational failure; prior tree
+B16	exact shard encoded bytes	16777216	canonical JSON fixture with ASCII padding at exact serialized size	add one ASCII a before closing string without removing anything	split or explicit operational failure
+B17	bootstrap encoded bytes	8388608	canonical bootstrap at exact serialized size	add one ASCII a before closing string	using verified child directories or operational failure
+B18	query Unicode scalars	512	512 U+00E9 scalars	add U+1F600	visible rejection
+B19	query terms	32	32 occurrences of a separated by one ASCII space	append space+a	visible rejection
+B20	distinct facets	32	32 valid facet slots or synthetic parser fixture when authored vocabulary smaller	add one distinct slot	visible rejection
+B21	distinct selections per facet	32	valid tag values t000 through t031	append t032	visible rejection
+B22	canonical URL state UTF-8 bytes	4096	fill valid state using distinct tag strings to exact size	append one ASCII scalar within a tag	visible rejection
+B23	verified fetch bytes per search	268435456	injected worker transport of 16 maximum-size verified chunks	add one byte from next verified chunk	partial or explicit unavailable
+B24	normalized field UTF-8 bytes per search	67108864	deterministic ASCII fields totaling exact bytes	add ASCII scalar a	partial or explicit unavailable
+B25	search scan work units	64000000	2000000 field scalars and 32 distinct one-scalar terms, 32 units per scalar	enqueue one more one-unit field/term pair	partial or explicit unavailable
+B26	worker buffered batches	4	hold four completed result batches before consumer acknowledgement	produce fifth while consumer paused	pause producer; no false completeness
+B27	worker cache charged bytes	8388608	hold eight 1MiB canonical byte buffers plus overhead charged separately in process RSS	target nine buffers	evict eligible old buffer or pause
+B28	graph depth	16	chain of 18 with depth=16	root stays same and request depth17	visible rejection
+B29	graph roots	16	16 distinct existing IDs in lexicographic order	add seventeenth root	visible rejection
+B30	graph traversal candidate edge visits	100000	synthetic ordered edge arrays, repeated roots allowed across independent traversals	queue visit 100001	bounded prefix
+B31	hierarchy displayed occurrences	1000	expansion queue with 1000 distinct path identities	append next occurrence	bounded prefix
+B32	hierarchy expansion attempts	10000	instrument fixed ordered candidates yielding 10000 attempts	queue one more	bounded prefix
+B33	import UTF-8 input bytes	16777216	valid backup semantic content plus ASCII JSON whitespace to exact raw size	append ASCII whitespace	before-parse rejection
+B34	import container depth	48	parser-only nested arrays around 0 at depth 48	add one wrapper	before-mutation rejection
+B35	import keys/object	128	synthetic map k000..k127 with scalar 0	add k128	before-mutation rejection
+B36	import entries/container	40000	synthetic array of 40000 zeros	append 0	before-mutation rejection
+B37	import lexical JSON tokens	400000	root object wrapping 40000 inner arrays with one shorter array and one scalar replaced by empty object as specified in budgets.md	root array of 40000 four-zero arrays	before-mutation rejection
+B38	unescaped free-text UTF-8 bytes	65536	string of 32768 U+00E9 or mixed ASCII padding	append one ASCII scalar	before-mutation rejection
+B39	canonical context snapshot UTF-8 bytes	32768	use snapshot.fields[0].value ASCII filler to exact	add ASCII scalar	before-mutation rejection on import; omission label when capturing
+B40	snapshot field selectors	128	distinct /k000…/k127	append /k128	before-mutation rejection
+B41	snapshot omissions	128	distinct /k000…/k127	append /k128	before-mutation rejection
+B42	snapshot fingerprint profiles	9	all nine distinct approved profiles	duplicate or unsupported tenth profile	before-mutation rejection
+B43	canonical workspace UTF-8 bytes	12582912	buffer complete workspace fixture using 193 valid contributions with unique IDs, fill body padding until exact	sum one additional ASCII body scalar	before-mutation rejection
+B44	total workspace entity/revision/reference keys	40000	unit counter with 40000 source/target identities and released-valid divided collections where expressible	add one key in independent collection	before-mutation rejection
+B45	workspace annotations (secondary)	10000	isolated counter 10000; integrated performance_inputs.py receives 6449 minimal records	isolated counter 10001; 6450 minimum-shaped integrated annotations exceed token cap	unit rejects count; integrated rejects bytes before mutation on controlling token cap
+B46	records per immutable kind	20000	20000 unique minimum contributions, or limit-unit fixture where tighter limits preclude simultaneous reach	add ID 20001	before-mutation rejection
+B47	groups lists views per kind	1024	1024 minimal unique records in each kind independently	add ID 1025	before-mutation rejection
+B48	external and secondary refs per entity	128	128 valid distinct refs separately in each list	append ref129	before-mutation rejection
+B49	selective package records	4096	4096 entries in exact selection with independent parser counter within caps	select a 4097th	reject export/import selection
+B50	exported UTF-8 bytes including LF	16777216	synthetic export sink with padding to exact, JSON backup needs less	append one ASCII a	reject export without partial files
+B51	staged legacy YAML bytes	5242880	minimal fixture plus ASCII YAML comment filler to exact	add one ASCII a	released input rejection
+B52	depth of legacy input documents	50	deterministic nested parser limit fixture	add outer wrapper	released input rejection
+B53	workspace depth	47	parser-unit root object with nesting to 47	insert one additional child container	admission rejection
+B54	workspace lexical JSON tokens	399980	unit counter exact, measure canonical workspace before envelope	add one token via unit counter and nearest reachable valid shape	admission rejection

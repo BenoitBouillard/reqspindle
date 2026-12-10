@@ -1,0 +1,75 @@
+Linux 6.18.64 x86_64 GNU/Linux
+overlayfs
+git version 2.56.1
+v24.22.3
+11.19.1
+Python 3.12.14
+attrs==26.1.0
+build==1.6.1
+iniconfig==2.3.1
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+packaging==26.4
+pluggy==1.7.0
+Pygments==2.21.0
+pyproject_hooks==1.3.3
+pytest==9.2.0
+PyYAML==6.0.4
+referencing==0.37.0
+reqspindle @ file:///tmp/reqspindle-round1/wheels/reqspindle-0.2.0-py3-none-any.whl#sha256=1660b2f9b5a9e308a7cf90b56a7aa41ac20e2497963fa9fd01887aff4d895c4a
+rfc3339-validator==0.1.4
+rfc3986-validator==0.1.1
+rpds-py==2026.9.1
+setuptools==82.0.1
+six==1.17.0
+typing_extensions==4.16.0
+wheel==0.47.0
+1660b2f9b5a9e308a7cf90b56a7aa41ac20e2497963fa9fd01887aff4d895c4a  /tmp/reqspindle-round1/wheels/reqspindle-0.2.0-py3-none-any.whl
+/tmp/reqspindle-round1/venv/bin/reqspindle validate --format json --project /tmp/reqspindle-round1/release => 0
+/tmp/reqspindle-round1/venv/bin/reqspindle validate --format json --project /tmp/reqspindle-round1/release => 0
+/tmp/reqspindle-round1/venv/bin/reqspindle policies --format json --project /tmp/reqspindle-round1/release => 0
+/tmp/reqspindle-round1/venv/bin/reqspindle policies --format json --project /tmp/reqspindle-round1/release => 0
+/tmp/reqspindle-round1/venv/bin/reqspindle rules --format json => 0
+/tmp/reqspindle-round1/venv/bin/reqspindle rules --format json => 0
+/tmp/reqspindle-round1/venv/bin/reqspindle validate --format json --project /tmp/reqspindle-round1/specification => 0
+/tmp/reqspindle-round1/venv/bin/reqspindle validate --format json --project /tmp/reqspindle-round1/specification => 0
+/tmp/reqspindle-round1/venv/bin/reqspindle policies --format json --project /tmp/reqspindle-round1/specification => 0
+/tmp/reqspindle-round1/venv/bin/reqspindle policies --format json --project /tmp/reqspindle-round1/specification => 0
+/tmp/reqspindle-round1/venv/bin/reqspindle rules --format json => 0
+/tmp/reqspindle-round1/venv/bin/reqspindle rules --format json => 0
+/tmp/reqspindle-round1/venv/bin/reqspindle validate --format json --project /tmp/reqspindle-round1/engineering => 0
+/tmp/reqspindle-round1/venv/bin/reqspindle validate --format json --project /tmp/reqspindle-round1/engineering => 0
+/tmp/reqspindle-round1/venv/bin/reqspindle policies --format json --project /tmp/reqspindle-round1/engineering => 0
+/tmp/reqspindle-round1/venv/bin/reqspindle policies --format json --project /tmp/reqspindle-round1/engineering => 0
+/tmp/reqspindle-round1/venv/bin/reqspindle rules --format json => 0
+/tmp/reqspindle-round1/venv/bin/reqspindle rules --format json => 0
+/tmp/reqspindle-round1/venv/bin/reqspindle validate --format json --project /tmp/reqspindle-round1/plan => 0
+/tmp/reqspindle-round1/venv/bin/reqspindle validate --format json --project /tmp/reqspindle-round1/plan => 0
+/tmp/reqspindle-round1/venv/bin/reqspindle policies --format json --project /tmp/reqspindle-round1/plan => 0
+/tmp/reqspindle-round1/venv/bin/reqspindle policies --format json --project /tmp/reqspindle-round1/plan => 0
+/tmp/reqspindle-round1/venv/bin/reqspindle rules --format json => 0
+/tmp/reqspindle-round1/venv/bin/reqspindle rules --format json => 0
+00bd2a49abc24d6c0eab35f7a9020e9ee1e3bc9db73148840f7540e9c1f3c63f  /tmp/reqspindle-round1/baseline-results/engineering-policies-1.json
+00bd2a49abc24d6c0eab35f7a9020e9ee1e3bc9db73148840f7540e9c1f3c63f  /tmp/reqspindle-round1/baseline-results/engineering-policies-2.json
+6b6eeb53de50d06db523d39abf91049fadb8bee7ad50f21d14f56ed0fe2f4da5  /tmp/reqspindle-round1/baseline-results/engineering-rules-1.json
+6b6eeb53de50d06db523d39abf91049fadb8bee7ad50f21d14f56ed0fe2f4da5  /tmp/reqspindle-round1/baseline-results/engineering-rules-2.json
+bed12821866775160bc3802ce94bd193eafa57ad7044d21c3b982c3e6c6568c5  /tmp/reqspindle-round1/baseline-results/engineering-validate-1.json
+bed12821866775160bc3802ce94bd193eafa57ad7044d21c3b982c3e6c6568c5  /tmp/reqspindle-round1/baseline-results/engineering-validate-2.json
+00bd2a49abc24d6c0eab35f7a9020e9ee1e3bc9db73148840f7540e9c1f3c63f  /tmp/reqspindle-round1/baseline-results/plan-policies-1.json
+00bd2a49abc24d6c0eab35f7a9020e9ee1e3bc9db73148840f7540e9c1f3c63f  /tmp/reqspindle-round1/baseline-results/plan-policies-2.json
+6b6eeb53de50d06db523d39abf91049fadb8bee7ad50f21d14f56ed0fe2f4da5  /tmp/reqspindle-round1/baseline-results/plan-rules-1.json
+6b6eeb53de50d06db523d39abf91049fadb8bee7ad50f21d14f56ed0fe2f4da5  /tmp/reqspindle-round1/baseline-results/plan-rules-2.json
+21ff3fe924c4b38f731d1a32167deec3b6a1d52c0d6a7fee2852a4a1c41af1aa  /tmp/reqspindle-round1/baseline-results/plan-validate-1.json
+21ff3fe924c4b38f731d1a32167deec3b6a1d52c0d6a7fee2852a4a1c41af1aa  /tmp/reqspindle-round1/baseline-results/plan-validate-2.json
+00bd2a49abc24d6c0eab35f7a9020e9ee1e3bc9db73148840f7540e9c1f3c63f  /tmp/reqspindle-round1/baseline-results/release-policies-1.json
+00bd2a49abc24d6c0eab35f7a9020e9ee1e3bc9db73148840f7540e9c1f3c63f  /tmp/reqspindle-round1/baseline-results/release-policies-2.json
+6b6eeb53de50d06db523d39abf91049fadb8bee7ad50f21d14f56ed0fe2f4da5  /tmp/reqspindle-round1/baseline-results/release-rules-1.json
+6b6eeb53de50d06db523d39abf91049fadb8bee7ad50f21d14f56ed0fe2f4da5  /tmp/reqspindle-round1/baseline-results/release-rules-2.json
+697a36bf43ecb22ddc47447d8008e25a05bf0a7629ce443a4a37f2e749dd8b51  /tmp/reqspindle-round1/baseline-results/release-validate-1.json
+697a36bf43ecb22ddc47447d8008e25a05bf0a7629ce443a4a37f2e749dd8b51  /tmp/reqspindle-round1/baseline-results/release-validate-2.json
+00bd2a49abc24d6c0eab35f7a9020e9ee1e3bc9db73148840f7540e9c1f3c63f  /tmp/reqspindle-round1/baseline-results/specification-policies-1.json
+00bd2a49abc24d6c0eab35f7a9020e9ee1e3bc9db73148840f7540e9c1f3c63f  /tmp/reqspindle-round1/baseline-results/specification-policies-2.json
+6b6eeb53de50d06db523d39abf91049fadb8bee7ad50f21d14f56ed0fe2f4da5  /tmp/reqspindle-round1/baseline-results/specification-rules-1.json
+6b6eeb53de50d06db523d39abf91049fadb8bee7ad50f21d14f56ed0fe2f4da5  /tmp/reqspindle-round1/baseline-results/specification-rules-2.json
+8584080109991e7cb1eb8dd2672b58166e7165e691c6a21df0eba0514f6302d0  /tmp/reqspindle-round1/baseline-results/specification-validate-1.json
+8584080109991e7cb1eb8dd2672b58166e7165e691c6a21df0eba0514f6302d0  /tmp/reqspindle-round1/baseline-results/specification-validate-2.json

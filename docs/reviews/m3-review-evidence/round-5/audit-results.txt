@@ -1,0 +1,18 @@
+[{'commit': '51f4ea1c5afc25bf4b76c7aa85d80220eb5b5ee3', 'key': 'reqspindle', 'workspace': 'clean'}] {'artifacts': 141, 'errors': 0, 'files': 16, 'infos': 0, 'waived': 0, 'warnings': 57} 349 {'detected': 57, 'exported': 57, 'omitted': 0} {'APPROVED_REQUIREMENT_UNAPPROVED_USE_CASE': 57}
+[{'commit': 'f923f8579c185fb8707a454774b288882520c8c9', 'key': 'reqspindle', 'workspace': 'clean'}] {'artifacts': 339, 'errors': 0, 'files': 23, 'infos': 0, 'waived': 0, 'warnings': 57} 797 {'detected': 57, 'exported': 57, 'omitted': 0} {'APPROVED_REQUIREMENT_UNAPPROVED_USE_CASE': 57}
+[{'commit': '58fbf01004027c4e67a869c969200481729d951f', 'key': 'reqspindle', 'workspace': 'clean'}] {'artifacts': 339, 'errors': 0, 'files': 23, 'infos': 0, 'waived': 0, 'warnings': 57} 797 {'detected': 57, 'exported': 57, 'omitted': 0} {'APPROVED_REQUIREMENT_UNAPPROVED_USE_CASE': 57}
+Changed records since fourth review: ['RSP-TST-067', 'RSP-TST-094', 'RSP-TST-103', 'RSP-TST-119']
+Artifacts changed: ['RSP-CMP-004', 'RSP-CMP-005', 'RSP-CMP-006', 'RSP-REQ-016', 'RSP-REQ-017', 'RSP-REQ-018', 'RSP-REQ-019', 'RSP-REQ-020', 'RSP-REQ-021', 'RSP-REQ-022', 'RSP-REQ-023']
+New artifacts: Counter({'test_case': 88, 'requirement': 85, 'use_case': 9, 'interface': 4, 'risk': 4, 'component': 4, 'decision': 3, 'actor': 1})
+Verified M3 requirements/tests/typed verifies/linked origins/linked allocations: 93 88 101 98 170
+Test methods: Counter({'automated': 81, 'manual': 7})
+Matrix to legacy YAML reference mismatches (criterion, matrix-only, YAML-only): []
+Unique criteria: 94 methods/references: 200 IDs per family: {'NI': 7, 'CFG': 9, 'BLD': 8, 'ST': 8, 'SEC': 7, 'UI': 9, 'FS': 4, 'DET': 3, 'CI': 3, 'QA': 7, 'WS': 10, 'CT': 6, 'FB': 5, 'BASE': 8}
+Protected paths checked; all legacy criterion references reciprocal
+All 53 decisions in order; decision register byte-identical to fourth-reviewed register. All 46 refinement rows verified against exact parent, use case, owner, case and criterion. Derives_from DAG verified.
+Total criterion identity count: 140
+New-case methods: Counter({'automated': 45, 'manual': 1})
+M2 → revised files: 32
+All engineering IDs, relationships, reverse joins and lifecycle states unchanged from fourth review.
+Modified criterion and matching YAML cases: R2-19, R2-28, R2-44
+Fourth → candidate files: 10 commits: 1

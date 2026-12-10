@@ -1,0 +1,405 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reqspindle.invalid/planning/m3/disclosure-projection-0.1.schema.json",
+  "type": "object",
+  "properties": {
+    "kind": {
+      "const": "disclosure_projection"
+    },
+    "schema_version": {
+      "const": "0.1"
+    },
+    "projection_id": {
+      "type": "string",
+      "maxLength": 36,
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+    },
+    "original": {
+      "type": "object",
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "maxLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+        },
+        "annotation_id": {
+          "type": "string",
+          "maxLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+        },
+        "contribution_revision_id": {
+          "type": "string",
+          "maxLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+        }
+      },
+      "required": [
+        "project_id",
+        "annotation_id",
+        "contribution_revision_id"
+      ],
+      "additionalProperties": false
+    },
+    "contributor": {
+      "minLength": 1,
+      "type": "string",
+      "maxLength": 1024,
+      "pattern": "\\S"
+    },
+    "annotation_type": {
+      "enum": [
+        "comment",
+        "question",
+        "issue",
+        "change_proposal",
+        "addition_proposal",
+        "removal_proposal"
+      ]
+    },
+    "target": {
+      "$ref": "https://reqspindle.invalid/planning/m3/context-profiles-1.schema.json#/$defs/target"
+    },
+    "body": {
+      "minLength": 1,
+      "type": "string",
+      "maxLength": 65536,
+      "pattern": "\\S"
+    },
+    "projecting_reviewer": {
+      "minLength": 1,
+      "type": "string",
+      "maxLength": 1024,
+      "pattern": "\\S"
+    },
+    "projection_fingerprint": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+    },
+    "selected": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "minLength": 1,
+          "type": "string",
+          "maxLength": 1024,
+          "pattern": "\\S"
+        },
+        "proposed_content": {
+          "minLength": 1,
+          "type": "string",
+          "maxLength": 65536,
+          "pattern": "\\S"
+        },
+        "rationale": {
+          "minLength": 1,
+          "type": "string",
+          "maxLength": 65536,
+          "pattern": "\\S"
+        },
+        "priority": {
+          "enum": [
+            "low",
+            "normal",
+            "high"
+          ]
+        },
+        "secondary_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "https://reqspindle.invalid/planning/m3/context-profiles-1.schema.json#/$defs/target"
+          },
+          "maxItems": 128,
+          "uniqueItems": true
+        },
+        "generation_id": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+        },
+        "source_key": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
+        },
+        "head": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})(?![\\s\\S])"
+        },
+        "cleanliness": {
+          "enum": [
+            "clean",
+            "dirty",
+            "unknown"
+          ]
+        },
+        "path": {
+          "type": "string",
+          "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))[^\\\\/\\x00-\\x1f]+(?:/[^\\\\/\\x00-\\x1f]+)*(?![\\s\\S])"
+        },
+        "location": {
+          "$ref": "https://reqspindle.invalid/planning/m3/shared.schema.json#/$defs/m2_location"
+        },
+        "diagnostic_scope": {
+          "$ref": "https://reqspindle.invalid/planning/m3/shared.schema.json#/$defs/diagnostic_scope"
+        },
+        "fingerprints": {
+          "type": "array",
+          "items": {
+            "$ref": "https://reqspindle.invalid/planning/m3/context-profiles-1.schema.json#/$defs/fingerprint"
+          },
+          "maxItems": 9
+        },
+        "snapshot": {
+          "type": "object",
+          "properties": {
+            "fields": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "selector": {
+                    "type": "string",
+                    "maxLength": 1024
+                  },
+                  "value": {}
+                },
+                "required": [
+                  "selector",
+                  "value"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 128
+            },
+            "omitted": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 1024
+              },
+              "maxItems": 128,
+              "uniqueItems": true
+            },
+            "complete": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "fields",
+            "omitted",
+            "complete"
+          ],
+          "additionalProperties": false
+        },
+        "previous_revision_id": {
+          "type": "string",
+          "maxLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "original_contribution_digest": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "omissions": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "enum": [
+            "disclosed",
+            "omitted_by_exporter",
+            "unavailable_in_original",
+            "omitted_in_original"
+          ]
+        },
+        "proposed_content": {
+          "enum": [
+            "disclosed",
+            "omitted_by_exporter",
+            "unavailable_in_original",
+            "omitted_in_original"
+          ]
+        },
+        "rationale": {
+          "enum": [
+            "disclosed",
+            "omitted_by_exporter",
+            "unavailable_in_original",
+            "omitted_in_original"
+          ]
+        },
+        "priority": {
+          "enum": [
+            "disclosed",
+            "omitted_by_exporter",
+            "unavailable_in_original",
+            "omitted_in_original"
+          ]
+        },
+        "secondary_refs": {
+          "enum": [
+            "disclosed",
+            "omitted_by_exporter",
+            "unavailable_in_original",
+            "omitted_in_original"
+          ]
+        },
+        "generation_id": {
+          "enum": [
+            "disclosed",
+            "omitted_by_exporter",
+            "unavailable_in_original",
+            "omitted_in_original"
+          ]
+        },
+        "source_key": {
+          "enum": [
+            "disclosed",
+            "omitted_by_exporter",
+            "unavailable_in_original",
+            "omitted_in_original"
+          ]
+        },
+        "head": {
+          "enum": [
+            "disclosed",
+            "omitted_by_exporter",
+            "unavailable_in_original",
+            "omitted_in_original"
+          ]
+        },
+        "cleanliness": {
+          "enum": [
+            "disclosed",
+            "omitted_by_exporter",
+            "unavailable_in_original",
+            "omitted_in_original"
+          ]
+        },
+        "path": {
+          "enum": [
+            "disclosed",
+            "omitted_by_exporter",
+            "unavailable_in_original",
+            "omitted_in_original"
+          ]
+        },
+        "location": {
+          "enum": [
+            "disclosed",
+            "omitted_by_exporter",
+            "unavailable_in_original",
+            "omitted_in_original"
+          ]
+        },
+        "diagnostic_scope": {
+          "enum": [
+            "disclosed",
+            "omitted_by_exporter",
+            "unavailable_in_original",
+            "omitted_in_original"
+          ]
+        },
+        "fingerprints": {
+          "enum": [
+            "disclosed",
+            "omitted_by_exporter",
+            "unavailable_in_original",
+            "omitted_in_original"
+          ]
+        },
+        "snapshot": {
+          "enum": [
+            "disclosed",
+            "omitted_by_exporter",
+            "unavailable_in_original",
+            "omitted_in_original"
+          ]
+        },
+        "previous_revision_id": {
+          "enum": [
+            "disclosed",
+            "omitted_by_exporter",
+            "unavailable_in_original",
+            "omitted_in_original"
+          ]
+        },
+        "created_at": {
+          "enum": [
+            "disclosed",
+            "omitted_by_exporter",
+            "unavailable_in_original",
+            "omitted_in_original"
+          ]
+        },
+        "updated_at": {
+          "enum": [
+            "disclosed",
+            "omitted_by_exporter",
+            "unavailable_in_original",
+            "omitted_in_original"
+          ]
+        },
+        "original_contribution_digest": {
+          "enum": [
+            "disclosed",
+            "omitted_by_exporter",
+            "unavailable_in_original",
+            "omitted_in_original"
+          ]
+        }
+      },
+      "required": [
+        "title",
+        "proposed_content",
+        "rationale",
+        "priority",
+        "secondary_refs",
+        "generation_id",
+        "source_key",
+        "head",
+        "cleanliness",
+        "path",
+        "location",
+        "diagnostic_scope",
+        "fingerprints",
+        "snapshot",
+        "previous_revision_id",
+        "created_at",
+        "updated_at",
+        "original_contribution_digest"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "kind",
+    "schema_version",
+    "projection_id",
+    "original",
+    "contributor",
+    "annotation_type",
+    "target",
+    "body",
+    "projecting_reviewer",
+    "projection_fingerprint",
+    "selected",
+    "omissions"
+  ],
+  "additionalProperties": false
+}

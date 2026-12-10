@@ -1,0 +1,164 @@
+{
+  "version": "5.9.3",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=14.17"
+  }
+}
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+{
+  "version": "0.27.3",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}
+{
+  "version": "1.58.2",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=18"
+  }
+}
+{
+  "version": "4.11.1",
+  "license": "MPL-2.0",
+  "engines": {
+    "node": ">=4"
+  }
+}
+{
+  "version": "11.19.1",
+  "license": "Artistic-2.0",
+  "engines": {
+    "node": "^20.17.0 || >=22.9.0"
+  }
+}
+Jinja2 3.1.6 >=3.7 None
+wheels: 1
+markdown-it-py 4.0.0 >=3.10 None
+wheels: 1
+pillow 12.2.0 >=3.10 MIT-CMU
+wheels: 90
+jsonschema 4.26.0 >=3.10 MIT
+wheels: 1
+PyYAML 6.0.4 >=3.10 MIT
+wheels: 74
+referencing 0.37.0 >=3.10 MIT
+wheels: 1
+MarkupSafe 3.0.3 >=3.9 BSD-3-Clause
+wheels: 88
+rpds-py 2026.9.1 >=3.11 MIT
+wheels: 127
+
+Pillow 12.2.0 CPython 311 manylinux_2_28_x86_64
+WARNING: The directory '/home/agent/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+Collecting Pillow==12.2.0
+  Downloading pillow-12.2.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (8.8 kB)
+Downloading pillow-12.2.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 38.5 MB/s eta 0:00:00
+Saved /tmp/reqspindle-round1/wheels/manylinux_2_28_x86_64/pillow-12.2.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+Successfully downloaded Pillow
+
+Pillow 12.2.0 CPython 312 manylinux_2_28_x86_64
+WARNING: The directory '/home/agent/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+Collecting Pillow==12.2.0
+  Downloading pillow-12.2.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (8.8 kB)
+Downloading pillow-12.2.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 24.3 MB/s eta 0:00:00
+Saved /tmp/reqspindle-round1/wheels/manylinux_2_28_x86_64/pillow-12.2.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+Successfully downloaded Pillow
+
+Pillow 12.2.0 CPython 313 manylinux_2_28_x86_64
+WARNING: The directory '/home/agent/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+Collecting Pillow==12.2.0
+  Downloading pillow-12.2.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (8.8 kB)
+Downloading pillow-12.2.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 22.6 MB/s eta 0:00:00
+Saved /tmp/reqspindle-round1/wheels/manylinux_2_28_x86_64/pillow-12.2.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+Successfully downloaded Pillow
+
+Pillow 12.2.0 CPython 314 manylinux_2_28_x86_64
+WARNING: The directory '/home/agent/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+Collecting Pillow==12.2.0
+  Downloading pillow-12.2.0-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (8.8 kB)
+Downloading pillow-12.2.0-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 27.5 MB/s eta 0:00:00
+Saved /tmp/reqspindle-round1/wheels/manylinux_2_28_x86_64/pillow-12.2.0-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+Successfully downloaded Pillow
+
+Pillow 12.2.0 CPython 311 win_amd64
+WARNING: The directory '/home/agent/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+Collecting Pillow==12.2.0
+  Downloading pillow-12.2.0-cp311-cp311-win_amd64.whl.metadata (9.0 kB)
+Downloading pillow-12.2.0-cp311-cp311-win_amd64.whl (7.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 23.4 MB/s eta 0:00:00
+Saved /tmp/reqspindle-round1/wheels/win_amd64/pillow-12.2.0-cp311-cp311-win_amd64.whl
+Successfully downloaded Pillow
+
+Pillow 12.2.0 CPython 312 win_amd64
+WARNING: The directory '/home/agent/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+Collecting Pillow==12.2.0
+  Downloading pillow-12.2.0-cp312-cp312-win_amd64.whl.metadata (9.0 kB)
+Downloading pillow-12.2.0-cp312-cp312-win_amd64.whl (7.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 40.5 MB/s eta 0:00:00
+Saved /tmp/reqspindle-round1/wheels/win_amd64/pillow-12.2.0-cp312-cp312-win_amd64.whl
+Successfully downloaded Pillow
+
+Pillow 12.2.0 CPython 313 win_amd64
+WARNING: The directory '/home/agent/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+Collecting Pillow==12.2.0
+  Downloading pillow-12.2.0-cp313-cp313-win_amd64.whl.metadata (9.0 kB)
+Downloading pillow-12.2.0-cp313-cp313-win_amd64.whl (7.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 39.4 MB/s eta 0:00:00
+Saved /tmp/reqspindle-round1/wheels/win_amd64/pillow-12.2.0-cp313-cp313-win_amd64.whl
+Successfully downloaded Pillow
+
+Pillow 12.2.0 CPython 314 win_amd64
+WARNING: The directory '/home/agent/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+Collecting Pillow==12.2.0
+  Downloading pillow-12.2.0-cp314-cp314-win_amd64.whl.metadata (9.0 kB)
+Downloading pillow-12.2.0-cp314-cp314-win_amd64.whl (7.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.2/7.2 MB 23.9 MB/s eta 0:00:00
+Saved /tmp/reqspindle-round1/wheels/win_amd64/pillow-12.2.0-cp314-cp314-win_amd64.whl
+Successfully downloaded Pillow
+
+Pillow 12.2.0 CPython 311 macosx_15_0_arm64
+WARNING: The directory '/home/agent/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+Collecting Pillow==12.2.0
+  Downloading pillow-12.2.0-cp311-cp311-macosx_11_0_arm64.whl.metadata (8.8 kB)
+Downloading pillow-12.2.0-cp311-cp311-macosx_11_0_arm64.whl (4.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.7/4.7 MB 25.6 MB/s eta 0:00:00
+Saved /tmp/reqspindle-round1/wheels/macosx_15_0_arm64/pillow-12.2.0-cp311-cp311-macosx_11_0_arm64.whl
+Successfully downloaded Pillow
+
+Pillow 12.2.0 CPython 312 macosx_15_0_arm64
+WARNING: The directory '/home/agent/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+Collecting Pillow==12.2.0
+  Downloading pillow-12.2.0-cp312-cp312-macosx_11_0_arm64.whl.metadata (8.8 kB)
+Downloading pillow-12.2.0-cp312-cp312-macosx_11_0_arm64.whl (4.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.7/4.7 MB 26.2 MB/s eta 0:00:00
+Saved /tmp/reqspindle-round1/wheels/macosx_15_0_arm64/pillow-12.2.0-cp312-cp312-macosx_11_0_arm64.whl
+Successfully downloaded Pillow
+
+Pillow 12.2.0 CPython 313 macosx_15_0_arm64
+WARNING: The directory '/home/agent/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+Collecting Pillow==12.2.0
+  Downloading pillow-12.2.0-cp313-cp313-macosx_11_0_arm64.whl.metadata (8.8 kB)
+Downloading pillow-12.2.0-cp313-cp313-macosx_11_0_arm64.whl (4.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.7/4.7 MB 26.2 MB/s eta 0:00:00
+Saved /tmp/reqspindle-round1/wheels/macosx_15_0_arm64/pillow-12.2.0-cp313-cp313-macosx_11_0_arm64.whl
+Successfully downloaded Pillow
+
+Pillow 12.2.0 CPython 314 macosx_15_0_arm64
+WARNING: The directory '/home/agent/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+Collecting Pillow==12.2.0
+  Downloading pillow-12.2.0-cp314-cp314-macosx_11_0_arm64.whl.metadata (8.8 kB)
+Downloading pillow-12.2.0-cp314-cp314-macosx_11_0_arm64.whl (4.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.7/4.7 MB 25.4 MB/s eta 0:00:00
+Saved /tmp/reqspindle-round1/wheels/macosx_15_0_arm64/pillow-12.2.0-cp314-cp314-macosx_11_0_arm64.whl
+Successfully downloaded Pillow

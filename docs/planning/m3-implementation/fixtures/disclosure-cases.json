@@ -1,0 +1,1368 @@
+{
+  "minimal_surfaces": {
+    "filename": "handoff_12345678-0000-4000-8000-000000000200.json",
+    "index": "538f824be64a988762d1a179041dedcef9f9515717d1185e73414e847e953f90",
+    "json": "{\"annotation_type\":\"comment\",\"body\":\"Authored text\",\"contributor\":\"Contributor 1\",\"kind\":\"disclosure_projection\",\"omissions\":{\"cleanliness\":\"omitted_by_exporter\",\"created_at\":\"omitted_by_exporter\",\"diagnostic_scope\":\"omitted_by_exporter\",\"fingerprints\":\"omitted_by_exporter\",\"generation_id\":\"omitted_by_exporter\",\"head\":\"omitted_by_exporter\",\"location\":\"omitted_by_exporter\",\"original_contribution_digest\":\"omitted_by_exporter\",\"path\":\"omitted_by_exporter\",\"previous_revision_id\":\"omitted_by_exporter\",\"priority\":\"omitted_by_exporter\",\"proposed_content\":\"omitted_by_exporter\",\"rationale\":\"omitted_by_exporter\",\"secondary_refs\":\"omitted_by_exporter\",\"snapshot\":\"omitted_by_exporter\",\"source_key\":\"omitted_by_exporter\",\"title\":\"omitted_by_exporter\",\"updated_at\":\"omitted_by_exporter\"},\"original\":{\"annotation_id\":\"12345678-0000-4000-8000-000000000002\",\"contribution_revision_id\":\"12345678-0000-4000-8000-000000000003\",\"project_id\":\"12345678-0000-4000-8000-000000000001\"},\"projecting_reviewer\":\"Reviewer 1\",\"projection_fingerprint\":\"538f824be64a988762d1a179041dedcef9f9515717d1185e73414e847e953f90\",\"projection_id\":\"12345678-0000-4000-8000-000000000200\",\"schema_version\":\"0.1\",\"selected\":{},\"target\":{\"artifact_id\":\"EX-REQ-001\",\"project_id\":\"12345678-0000-4000-8000-000000000001\",\"type\":\"artifact\"}}\n",
+    "markdown": "## Limited representation\n\n```json\n{\"annotation_type\":\"comment\",\"body\":\"Authored text\",\"contributor\":\"Contributor 1\",\"kind\":\"disclosure_projection\",\"omissions\":{\"cleanliness\":\"omitted_by_exporter\",\"created_at\":\"omitted_by_exporter\",\"diagnostic_scope\":\"omitted_by_exporter\",\"fingerprints\":\"omitted_by_exporter\",\"generation_id\":\"omitted_by_exporter\",\"head\":\"omitted_by_exporter\",\"location\":\"omitted_by_exporter\",\"original_contribution_digest\":\"omitted_by_exporter\",\"path\":\"omitted_by_exporter\",\"previous_revision_id\":\"omitted_by_exporter\",\"priority\":\"omitted_by_exporter\",\"proposed_content\":\"omitted_by_exporter\",\"rationale\":\"omitted_by_exporter\",\"secondary_refs\":\"omitted_by_exporter\",\"snapshot\":\"omitted_by_exporter\",\"source_key\":\"omitted_by_exporter\",\"title\":\"omitted_by_exporter\",\"updated_at\":\"omitted_by_exporter\"},\"original\":{\"annotation_id\":\"12345678-0000-4000-8000-000000000002\",\"contribution_revision_id\":\"12345678-0000-4000-8000-000000000003\",\"project_id\":\"12345678-0000-4000-8000-000000000001\"},\"projecting_reviewer\":\"Reviewer 1\",\"projection_fingerprint\":\"538f824be64a988762d1a179041dedcef9f9515717d1185e73414e847e953f90\",\"projection_id\":\"12345678-0000-4000-8000-000000000200\",\"schema_version\":\"0.1\",\"selected\":{},\"target\":{\"artifact_id\":\"EX-REQ-001\",\"project_id\":\"12345678-0000-4000-8000-000000000001\",\"type\":\"artifact\"}}\n```\n\n## Reviewer note\n\n```text\nReviewer 1 summary only\n```\n",
+    "metadata": "12345678-0000-4000-8000-000000000200",
+    "preimage": "{\"annotation_type\":\"comment\",\"body\":\"Authored text\",\"contributor\":\"Contributor 1\",\"domain\":\"reqspindle-disclosure-v1\",\"omissions\":{\"cleanliness\":\"omitted_by_exporter\",\"created_at\":\"omitted_by_exporter\",\"diagnostic_scope\":\"omitted_by_exporter\",\"fingerprints\":\"omitted_by_exporter\",\"generation_id\":\"omitted_by_exporter\",\"head\":\"omitted_by_exporter\",\"location\":\"omitted_by_exporter\",\"original_contribution_digest\":\"omitted_by_exporter\",\"path\":\"omitted_by_exporter\",\"previous_revision_id\":\"omitted_by_exporter\",\"priority\":\"omitted_by_exporter\",\"proposed_content\":\"omitted_by_exporter\",\"rationale\":\"omitted_by_exporter\",\"secondary_refs\":\"omitted_by_exporter\",\"snapshot\":\"omitted_by_exporter\",\"source_key\":\"omitted_by_exporter\",\"title\":\"omitted_by_exporter\",\"updated_at\":\"omitted_by_exporter\"},\"original\":{\"annotation_id\":\"12345678-0000-4000-8000-000000000002\",\"contribution_revision_id\":\"12345678-0000-4000-8000-000000000003\",\"project_id\":\"12345678-0000-4000-8000-000000000001\"},\"projecting_reviewer\":\"Reviewer 1\",\"selected\":{},\"target\":{\"artifact_id\":\"EX-REQ-001\",\"project_id\":\"12345678-0000-4000-8000-000000000001\",\"type\":\"artifact\"}}\n",
+    "preview": "{\"annotation_type\":\"comment\",\"body\":\"Authored text\",\"contributor\":\"Contributor 1\",\"kind\":\"disclosure_projection\",\"omissions\":{\"cleanliness\":\"omitted_by_exporter\",\"created_at\":\"omitted_by_exporter\",\"diagnostic_scope\":\"omitted_by_exporter\",\"fingerprints\":\"omitted_by_exporter\",\"generation_id\":\"omitted_by_exporter\",\"head\":\"omitted_by_exporter\",\"location\":\"omitted_by_exporter\",\"original_contribution_digest\":\"omitted_by_exporter\",\"path\":\"omitted_by_exporter\",\"previous_revision_id\":\"omitted_by_exporter\",\"priority\":\"omitted_by_exporter\",\"proposed_content\":\"omitted_by_exporter\",\"rationale\":\"omitted_by_exporter\",\"secondary_refs\":\"omitted_by_exporter\",\"snapshot\":\"omitted_by_exporter\",\"source_key\":\"omitted_by_exporter\",\"title\":\"omitted_by_exporter\",\"updated_at\":\"omitted_by_exporter\"},\"original\":{\"annotation_id\":\"12345678-0000-4000-8000-000000000002\",\"contribution_revision_id\":\"12345678-0000-4000-8000-000000000003\",\"project_id\":\"12345678-0000-4000-8000-000000000001\"},\"projecting_reviewer\":\"Reviewer 1\",\"projection_fingerprint\":\"538f824be64a988762d1a179041dedcef9f9515717d1185e73414e847e953f90\",\"projection_id\":\"12345678-0000-4000-8000-000000000200\",\"schema_version\":\"0.1\",\"selected\":{},\"target\":{\"artifact_id\":\"EX-REQ-001\",\"project_id\":\"12345678-0000-4000-8000-000000000001\",\"type\":\"artifact\"}}\n"
+  },
+  "mixed_omissions": {
+    "annotation_type": "comment",
+    "body": "Authored text",
+    "contributor": "Contributor 1",
+    "kind": "disclosure_projection",
+    "omissions": {
+      "cleanliness": "omitted_by_exporter",
+      "created_at": "omitted_by_exporter",
+      "diagnostic_scope": "omitted_by_exporter",
+      "fingerprints": "omitted_by_exporter",
+      "generation_id": "omitted_by_exporter",
+      "head": "omitted_by_exporter",
+      "location": "omitted_by_exporter",
+      "original_contribution_digest": "omitted_by_exporter",
+      "path": "omitted_by_exporter",
+      "previous_revision_id": "omitted_by_exporter",
+      "priority": "omitted_by_exporter",
+      "proposed_content": "omitted_by_exporter",
+      "rationale": "omitted_by_exporter",
+      "secondary_refs": "omitted_by_exporter",
+      "snapshot": "omitted_in_original",
+      "source_key": "omitted_by_exporter",
+      "title": "omitted_by_exporter",
+      "updated_at": "unavailable_in_original"
+    },
+    "original": {
+      "annotation_id": "12345678-0000-4000-8000-000000000002",
+      "contribution_revision_id": "12345678-0000-4000-8000-000000000003",
+      "project_id": "12345678-0000-4000-8000-000000000001"
+    },
+    "projecting_reviewer": "Reviewer 1",
+    "projection_fingerprint": "99a69a4d88b85240197cd13a6a7856addc17ed0d9ee8f0646813ddf73996e1b3",
+    "projection_id": "12345678-0000-4000-8000-000000000301",
+    "schema_version": "0.1",
+    "selected": {},
+    "target": {
+      "artifact_id": "EX-REQ-001",
+      "project_id": "12345678-0000-4000-8000-000000000001",
+      "type": "artifact"
+    }
+  },
+  "mixed_original": {
+    "annotation_id": "12345678-0000-4000-8000-000000000002",
+    "annotation_type": "comment",
+    "body": "Authored text",
+    "contribution_revision_id": "12345678-0000-4000-8000-000000000003",
+    "contributor": "Contributor 1",
+    "created_at": "2026-03-16T13:14:15Z",
+    "original_context": {
+      "diagnostic_scope": {
+        "availability": "unavailable"
+      },
+      "fingerprints": [
+        {
+          "algorithm": "sha256",
+          "completeness": "complete",
+          "digest": "8b405475369591d5cae6be3e9a233b0cfa0e3de2e1217090acfd4739de237403",
+          "profile": "artifact-content-v1"
+        }
+      ],
+      "generation_id": "3ca7e7b498ae7932ad794229524bd480dc6136ed99668206c8915aed41ddd0ac",
+      "omissions": {
+        "diagnostic_scope": "disclosed",
+        "fingerprints": "disclosed",
+        "generation_id": "disclosed",
+        "snapshot": "omitted_by_exporter",
+        "source": "disclosed"
+      },
+      "source": {
+        "cleanliness": "dirty",
+        "head": "7de58005184a95eabe189640f53e358abde4e356",
+        "location": {
+          "path": "secret_dir/LOC.md",
+          "source": "example"
+        },
+        "path": "secret_dir/PATH.md",
+        "source": "secret-source"
+      }
+    },
+    "previous_revision_id": "99999999-0000-4000-8000-000000000001",
+    "priority": "high",
+    "project_id": "12345678-0000-4000-8000-000000000001",
+    "proposed_content": "SECRET_PROPOSAL",
+    "rationale": "SECRET_RATIONALE",
+    "secondary_refs": [
+      {
+        "artifact_id": "EX-REQ-991",
+        "project_id": "12345678-0000-4000-8000-000000000001",
+        "type": "artifact"
+      }
+    ],
+    "selected_context": {
+      "diagnostic_scope": {
+        "availability": "unavailable"
+      },
+      "fingerprints": [
+        {
+          "algorithm": "sha256",
+          "completeness": "complete",
+          "digest": "8b405475369591d5cae6be3e9a233b0cfa0e3de2e1217090acfd4739de237403",
+          "profile": "artifact-content-v1"
+        }
+      ],
+      "generation_id": "3ca7e7b498ae7932ad794229524bd480dc6136ed99668206c8915aed41ddd0ac",
+      "omissions": {
+        "diagnostic_scope": "disclosed",
+        "fingerprints": "disclosed",
+        "generation_id": "disclosed",
+        "snapshot": "omitted_by_exporter",
+        "source": "disclosed"
+      },
+      "source": {
+        "cleanliness": "dirty",
+        "head": "7de58005184a95eabe189640f53e358abde4e356",
+        "location": {
+          "path": "secret_dir/LOC.md",
+          "source": "example"
+        },
+        "path": "secret_dir/PATH.md",
+        "source": "secret-source"
+      }
+    },
+    "target": {
+      "artifact_id": "EX-REQ-001",
+      "project_id": "12345678-0000-4000-8000-000000000001",
+      "type": "artifact"
+    },
+    "title": "SECRET_TITLE"
+  },
+  "optional_values": {
+    "cleanliness": "dirty",
+    "created_at": "2026-03-16T13:14:15Z",
+    "diagnostic_scope": {
+      "availability": "unavailable"
+    },
+    "fingerprints": [
+      {
+        "algorithm": "sha256",
+        "completeness": "complete",
+        "digest": "8b405475369591d5cae6be3e9a233b0cfa0e3de2e1217090acfd4739de237403",
+        "profile": "artifact-content-v1"
+      }
+    ],
+    "generation_id": "3ca7e7b498ae7932ad794229524bd480dc6136ed99668206c8915aed41ddd0ac",
+    "head": "7de58005184a95eabe189640f53e358abde4e356",
+    "location": {
+      "path": "secret_dir/LOC.md",
+      "source": "example"
+    },
+    "original_contribution_digest": "31bf6278491f839a40c228aaa6c330b0c0516898584ca408d6f5387d9a5778e1",
+    "path": "secret_dir/PATH.md",
+    "previous_revision_id": "99999999-0000-4000-8000-000000000001",
+    "priority": "high",
+    "proposed_content": "SECRET_PROPOSAL",
+    "rationale": "SECRET_RATIONALE",
+    "secondary_refs": [
+      {
+        "artifact_id": "EX-REQ-991",
+        "project_id": "12345678-0000-4000-8000-000000000001",
+        "type": "artifact"
+      }
+    ],
+    "snapshot": {
+      "complete": true,
+      "fields": [
+        {
+          "selector": "/title",
+          "value": "SECRET_SNAPSHOT"
+        }
+      ],
+      "omitted": []
+    },
+    "source_key": "secret-source",
+    "title": "SECRET_TITLE",
+    "updated_at": "2026-09-10T01:02:03Z"
+  },
+  "original": {
+    "annotation_id": "12345678-0000-4000-8000-000000000002",
+    "annotation_type": "comment",
+    "body": "Authored text",
+    "contribution_revision_id": "12345678-0000-4000-8000-000000000003",
+    "contributor": "Contributor 1",
+    "created_at": "2026-03-16T13:14:15Z",
+    "original_context": {
+      "diagnostic_scope": {
+        "availability": "unavailable"
+      },
+      "fingerprints": [
+        {
+          "algorithm": "sha256",
+          "completeness": "complete",
+          "digest": "8b405475369591d5cae6be3e9a233b0cfa0e3de2e1217090acfd4739de237403",
+          "profile": "artifact-content-v1"
+        }
+      ],
+      "generation_id": "3ca7e7b498ae7932ad794229524bd480dc6136ed99668206c8915aed41ddd0ac",
+      "omissions": {
+        "diagnostic_scope": "disclosed",
+        "fingerprints": "disclosed",
+        "generation_id": "disclosed",
+        "snapshot": "disclosed",
+        "source": "disclosed"
+      },
+      "snapshot": {
+        "complete": true,
+        "fields": [
+          {
+            "selector": "/title",
+            "value": "SECRET_SNAPSHOT"
+          }
+        ],
+        "omitted": []
+      },
+      "source": {
+        "cleanliness": "dirty",
+        "head": "7de58005184a95eabe189640f53e358abde4e356",
+        "location": {
+          "path": "secret_dir/LOC.md",
+          "source": "example"
+        },
+        "path": "secret_dir/PATH.md",
+        "source": "secret-source"
+      }
+    },
+    "previous_revision_id": "99999999-0000-4000-8000-000000000001",
+    "priority": "high",
+    "project_id": "12345678-0000-4000-8000-000000000001",
+    "proposed_content": "SECRET_PROPOSAL",
+    "rationale": "SECRET_RATIONALE",
+    "secondary_refs": [
+      {
+        "artifact_id": "EX-REQ-991",
+        "project_id": "12345678-0000-4000-8000-000000000001",
+        "type": "artifact"
+      }
+    ],
+    "selected_context": {
+      "diagnostic_scope": {
+        "availability": "unavailable"
+      },
+      "fingerprints": [
+        {
+          "algorithm": "sha256",
+          "completeness": "complete",
+          "digest": "8b405475369591d5cae6be3e9a233b0cfa0e3de2e1217090acfd4739de237403",
+          "profile": "artifact-content-v1"
+        }
+      ],
+      "generation_id": "3ca7e7b498ae7932ad794229524bd480dc6136ed99668206c8915aed41ddd0ac",
+      "omissions": {
+        "diagnostic_scope": "disclosed",
+        "fingerprints": "disclosed",
+        "generation_id": "disclosed",
+        "snapshot": "disclosed",
+        "source": "disclosed"
+      },
+      "snapshot": {
+        "complete": true,
+        "fields": [
+          {
+            "selector": "/title",
+            "value": "SECRET_SNAPSHOT"
+          }
+        ],
+        "omitted": []
+      },
+      "source": {
+        "cleanliness": "dirty",
+        "head": "7de58005184a95eabe189640f53e358abde4e356",
+        "location": {
+          "path": "secret_dir/LOC.md",
+          "source": "example"
+        },
+        "path": "secret_dir/PATH.md",
+        "source": "secret-source"
+      }
+    },
+    "target": {
+      "artifact_id": "EX-REQ-001",
+      "project_id": "12345678-0000-4000-8000-000000000001",
+      "type": "artifact"
+    },
+    "title": "SECRET_TITLE",
+    "updated_at": "2026-09-10T01:02:03Z"
+  },
+  "private_note": "SECRET_UNRELATED_NOTE",
+  "projection_cases": [
+    {
+      "id": "minimal",
+      "projection": {
+        "annotation_type": "comment",
+        "body": "Authored text",
+        "contributor": "Contributor 1",
+        "kind": "disclosure_projection",
+        "omissions": {
+          "cleanliness": "omitted_by_exporter",
+          "created_at": "omitted_by_exporter",
+          "diagnostic_scope": "omitted_by_exporter",
+          "fingerprints": "omitted_by_exporter",
+          "generation_id": "omitted_by_exporter",
+          "head": "omitted_by_exporter",
+          "location": "omitted_by_exporter",
+          "original_contribution_digest": "omitted_by_exporter",
+          "path": "omitted_by_exporter",
+          "previous_revision_id": "omitted_by_exporter",
+          "priority": "omitted_by_exporter",
+          "proposed_content": "omitted_by_exporter",
+          "rationale": "omitted_by_exporter",
+          "secondary_refs": "omitted_by_exporter",
+          "snapshot": "omitted_by_exporter",
+          "source_key": "omitted_by_exporter",
+          "title": "omitted_by_exporter",
+          "updated_at": "omitted_by_exporter"
+        },
+        "original": {
+          "annotation_id": "12345678-0000-4000-8000-000000000002",
+          "contribution_revision_id": "12345678-0000-4000-8000-000000000003",
+          "project_id": "12345678-0000-4000-8000-000000000001"
+        },
+        "projecting_reviewer": "Reviewer 1",
+        "projection_fingerprint": "538f824be64a988762d1a179041dedcef9f9515717d1185e73414e847e953f90",
+        "projection_id": "12345678-0000-4000-8000-000000000200",
+        "schema_version": "0.1",
+        "selected": {},
+        "target": {
+          "artifact_id": "EX-REQ-001",
+          "project_id": "12345678-0000-4000-8000-000000000001",
+          "type": "artifact"
+        }
+      }
+    },
+    {
+      "id": "snapshot",
+      "projection": {
+        "annotation_type": "comment",
+        "body": "Authored text",
+        "contributor": "Contributor 1",
+        "kind": "disclosure_projection",
+        "omissions": {
+          "cleanliness": "omitted_by_exporter",
+          "created_at": "omitted_by_exporter",
+          "diagnostic_scope": "omitted_by_exporter",
+          "fingerprints": "omitted_by_exporter",
+          "generation_id": "omitted_by_exporter",
+          "head": "omitted_by_exporter",
+          "location": "omitted_by_exporter",
+          "original_contribution_digest": "omitted_by_exporter",
+          "path": "omitted_by_exporter",
+          "previous_revision_id": "omitted_by_exporter",
+          "priority": "omitted_by_exporter",
+          "proposed_content": "omitted_by_exporter",
+          "rationale": "omitted_by_exporter",
+          "secondary_refs": "omitted_by_exporter",
+          "snapshot": "disclosed",
+          "source_key": "omitted_by_exporter",
+          "title": "omitted_by_exporter",
+          "updated_at": "omitted_by_exporter"
+        },
+        "original": {
+          "annotation_id": "12345678-0000-4000-8000-000000000002",
+          "contribution_revision_id": "12345678-0000-4000-8000-000000000003",
+          "project_id": "12345678-0000-4000-8000-000000000001"
+        },
+        "projecting_reviewer": "Reviewer 1",
+        "projection_fingerprint": "7f50e093d96887780ef9e151ce0f4c02c61a8761b53a9da26522bc913a59af54",
+        "projection_id": "12345678-0000-4000-8000-000000000201",
+        "schema_version": "0.1",
+        "selected": {
+          "snapshot": {
+            "complete": true,
+            "fields": [
+              {
+                "selector": "/title",
+                "value": "SECRET_SNAPSHOT"
+              }
+            ],
+            "omitted": []
+          }
+        },
+        "target": {
+          "artifact_id": "EX-REQ-001",
+          "project_id": "12345678-0000-4000-8000-000000000001",
+          "type": "artifact"
+        }
+      }
+    },
+    {
+      "id": "title",
+      "projection": {
+        "annotation_type": "comment",
+        "body": "Authored text",
+        "contributor": "Contributor 1",
+        "kind": "disclosure_projection",
+        "omissions": {
+          "cleanliness": "omitted_by_exporter",
+          "created_at": "omitted_by_exporter",
+          "diagnostic_scope": "omitted_by_exporter",
+          "fingerprints": "omitted_by_exporter",
+          "generation_id": "omitted_by_exporter",
+          "head": "omitted_by_exporter",
+          "location": "omitted_by_exporter",
+          "original_contribution_digest": "omitted_by_exporter",
+          "path": "omitted_by_exporter",
+          "previous_revision_id": "omitted_by_exporter",
+          "priority": "omitted_by_exporter",
+          "proposed_content": "omitted_by_exporter",
+          "rationale": "omitted_by_exporter",
+          "secondary_refs": "omitted_by_exporter",
+          "snapshot": "omitted_by_exporter",
+          "source_key": "omitted_by_exporter",
+          "title": "disclosed",
+          "updated_at": "omitted_by_exporter"
+        },
+        "original": {
+          "annotation_id": "12345678-0000-4000-8000-000000000002",
+          "contribution_revision_id": "12345678-0000-4000-8000-000000000003",
+          "project_id": "12345678-0000-4000-8000-000000000001"
+        },
+        "projecting_reviewer": "Reviewer 1",
+        "projection_fingerprint": "79b5aada44d6d8966767f6b9c06359840a4e6a30a5b028c47a493155d4a4874e",
+        "projection_id": "12345678-0000-4000-8000-000000000202",
+        "schema_version": "0.1",
+        "selected": {
+          "title": "SECRET_TITLE"
+        },
+        "target": {
+          "artifact_id": "EX-REQ-001",
+          "project_id": "12345678-0000-4000-8000-000000000001",
+          "type": "artifact"
+        }
+      }
+    },
+    {
+      "id": "proposed_content",
+      "projection": {
+        "annotation_type": "comment",
+        "body": "Authored text",
+        "contributor": "Contributor 1",
+        "kind": "disclosure_projection",
+        "omissions": {
+          "cleanliness": "omitted_by_exporter",
+          "created_at": "omitted_by_exporter",
+          "diagnostic_scope": "omitted_by_exporter",
+          "fingerprints": "omitted_by_exporter",
+          "generation_id": "omitted_by_exporter",
+          "head": "omitted_by_exporter",
+          "location": "omitted_by_exporter",
+          "original_contribution_digest": "omitted_by_exporter",
+          "path": "omitted_by_exporter",
+          "previous_revision_id": "omitted_by_exporter",
+          "priority": "omitted_by_exporter",
+          "proposed_content": "disclosed",
+          "rationale": "omitted_by_exporter",
+          "secondary_refs": "omitted_by_exporter",
+          "snapshot": "omitted_by_exporter",
+          "source_key": "omitted_by_exporter",
+          "title": "omitted_by_exporter",
+          "updated_at": "omitted_by_exporter"
+        },
+        "original": {
+          "annotation_id": "12345678-0000-4000-8000-000000000002",
+          "contribution_revision_id": "12345678-0000-4000-8000-000000000003",
+          "project_id": "12345678-0000-4000-8000-000000000001"
+        },
+        "projecting_reviewer": "Reviewer 1",
+        "projection_fingerprint": "82ae4ed811b99db4dcb55bee137299740870d452f2a0c439a05c8165b73195fa",
+        "projection_id": "12345678-0000-4000-8000-000000000203",
+        "schema_version": "0.1",
+        "selected": {
+          "proposed_content": "SECRET_PROPOSAL"
+        },
+        "target": {
+          "artifact_id": "EX-REQ-001",
+          "project_id": "12345678-0000-4000-8000-000000000001",
+          "type": "artifact"
+        }
+      }
+    },
+    {
+      "id": "rationale",
+      "projection": {
+        "annotation_type": "comment",
+        "body": "Authored text",
+        "contributor": "Contributor 1",
+        "kind": "disclosure_projection",
+        "omissions": {
+          "cleanliness": "omitted_by_exporter",
+          "created_at": "omitted_by_exporter",
+          "diagnostic_scope": "omitted_by_exporter",
+          "fingerprints": "omitted_by_exporter",
+          "generation_id": "omitted_by_exporter",
+          "head": "omitted_by_exporter",
+          "location": "omitted_by_exporter",
+          "original_contribution_digest": "omitted_by_exporter",
+          "path": "omitted_by_exporter",
+          "previous_revision_id": "omitted_by_exporter",
+          "priority": "omitted_by_exporter",
+          "proposed_content": "omitted_by_exporter",
+          "rationale": "disclosed",
+          "secondary_refs": "omitted_by_exporter",
+          "snapshot": "omitted_by_exporter",
+          "source_key": "omitted_by_exporter",
+          "title": "omitted_by_exporter",
+          "updated_at": "omitted_by_exporter"
+        },
+        "original": {
+          "annotation_id": "12345678-0000-4000-8000-000000000002",
+          "contribution_revision_id": "12345678-0000-4000-8000-000000000003",
+          "project_id": "12345678-0000-4000-8000-000000000001"
+        },
+        "projecting_reviewer": "Reviewer 1",
+        "projection_fingerprint": "ff1e8636ccbe7c6e913ed9bdb293c0952ad966500429cebd5e059df3f2e22950",
+        "projection_id": "12345678-0000-4000-8000-000000000204",
+        "schema_version": "0.1",
+        "selected": {
+          "rationale": "SECRET_RATIONALE"
+        },
+        "target": {
+          "artifact_id": "EX-REQ-001",
+          "project_id": "12345678-0000-4000-8000-000000000001",
+          "type": "artifact"
+        }
+      }
+    },
+    {
+      "id": "priority",
+      "projection": {
+        "annotation_type": "comment",
+        "body": "Authored text",
+        "contributor": "Contributor 1",
+        "kind": "disclosure_projection",
+        "omissions": {
+          "cleanliness": "omitted_by_exporter",
+          "created_at": "omitted_by_exporter",
+          "diagnostic_scope": "omitted_by_exporter",
+          "fingerprints": "omitted_by_exporter",
+          "generation_id": "omitted_by_exporter",
+          "head": "omitted_by_exporter",
+          "location": "omitted_by_exporter",
+          "original_contribution_digest": "omitted_by_exporter",
+          "path": "omitted_by_exporter",
+          "previous_revision_id": "omitted_by_exporter",
+          "priority": "disclosed",
+          "proposed_content": "omitted_by_exporter",
+          "rationale": "omitted_by_exporter",
+          "secondary_refs": "omitted_by_exporter",
+          "snapshot": "omitted_by_exporter",
+          "source_key": "omitted_by_exporter",
+          "title": "omitted_by_exporter",
+          "updated_at": "omitted_by_exporter"
+        },
+        "original": {
+          "annotation_id": "12345678-0000-4000-8000-000000000002",
+          "contribution_revision_id": "12345678-0000-4000-8000-000000000003",
+          "project_id": "12345678-0000-4000-8000-000000000001"
+        },
+        "projecting_reviewer": "Reviewer 1",
+        "projection_fingerprint": "da1444dbfd4af5f2cdf39baecb613f0cca77cfe36e46899558985943cb2f5e9c",
+        "projection_id": "12345678-0000-4000-8000-000000000205",
+        "schema_version": "0.1",
+        "selected": {
+          "priority": "high"
+        },
+        "target": {
+          "artifact_id": "EX-REQ-001",
+          "project_id": "12345678-0000-4000-8000-000000000001",
+          "type": "artifact"
+        }
+      }
+    },
+    {
+      "id": "secondary_refs",
+      "projection": {
+        "annotation_type": "comment",
+        "body": "Authored text",
+        "contributor": "Contributor 1",
+        "kind": "disclosure_projection",
+        "omissions": {
+          "cleanliness": "omitted_by_exporter",
+          "created_at": "omitted_by_exporter",
+          "diagnostic_scope": "omitted_by_exporter",
+          "fingerprints": "omitted_by_exporter",
+          "generation_id": "omitted_by_exporter",
+          "head": "omitted_by_exporter",
+          "location": "omitted_by_exporter",
+          "original_contribution_digest": "omitted_by_exporter",
+          "path": "omitted_by_exporter",
+          "previous_revision_id": "omitted_by_exporter",
+          "priority": "omitted_by_exporter",
+          "proposed_content": "omitted_by_exporter",
+          "rationale": "omitted_by_exporter",
+          "secondary_refs": "disclosed",
+          "snapshot": "omitted_by_exporter",
+          "source_key": "omitted_by_exporter",
+          "title": "omitted_by_exporter",
+          "updated_at": "omitted_by_exporter"
+        },
+        "original": {
+          "annotation_id": "12345678-0000-4000-8000-000000000002",
+          "contribution_revision_id": "12345678-0000-4000-8000-000000000003",
+          "project_id": "12345678-0000-4000-8000-000000000001"
+        },
+        "projecting_reviewer": "Reviewer 1",
+        "projection_fingerprint": "f51ec871869f9224ea6bf409d45f7576e2e722904d945c9315319bec6a00d845",
+        "projection_id": "12345678-0000-4000-8000-000000000206",
+        "schema_version": "0.1",
+        "selected": {
+          "secondary_refs": [
+            {
+              "artifact_id": "EX-REQ-991",
+              "project_id": "12345678-0000-4000-8000-000000000001",
+              "type": "artifact"
+            }
+          ]
+        },
+        "target": {
+          "artifact_id": "EX-REQ-001",
+          "project_id": "12345678-0000-4000-8000-000000000001",
+          "type": "artifact"
+        }
+      }
+    },
+    {
+      "id": "generation_id",
+      "projection": {
+        "annotation_type": "comment",
+        "body": "Authored text",
+        "contributor": "Contributor 1",
+        "kind": "disclosure_projection",
+        "omissions": {
+          "cleanliness": "omitted_by_exporter",
+          "created_at": "omitted_by_exporter",
+          "diagnostic_scope": "omitted_by_exporter",
+          "fingerprints": "omitted_by_exporter",
+          "generation_id": "disclosed",
+          "head": "omitted_by_exporter",
+          "location": "omitted_by_exporter",
+          "original_contribution_digest": "omitted_by_exporter",
+          "path": "omitted_by_exporter",
+          "previous_revision_id": "omitted_by_exporter",
+          "priority": "omitted_by_exporter",
+          "proposed_content": "omitted_by_exporter",
+          "rationale": "omitted_by_exporter",
+          "secondary_refs": "omitted_by_exporter",
+          "snapshot": "omitted_by_exporter",
+          "source_key": "omitted_by_exporter",
+          "title": "omitted_by_exporter",
+          "updated_at": "omitted_by_exporter"
+        },
+        "original": {
+          "annotation_id": "12345678-0000-4000-8000-000000000002",
+          "contribution_revision_id": "12345678-0000-4000-8000-000000000003",
+          "project_id": "12345678-0000-4000-8000-000000000001"
+        },
+        "projecting_reviewer": "Reviewer 1",
+        "projection_fingerprint": "1ea8aca5969c9368d667b93c4dd32ad68f3b907576752dc07e860ab84e69ba16",
+        "projection_id": "12345678-0000-4000-8000-000000000207",
+        "schema_version": "0.1",
+        "selected": {
+          "generation_id": "3ca7e7b498ae7932ad794229524bd480dc6136ed99668206c8915aed41ddd0ac"
+        },
+        "target": {
+          "artifact_id": "EX-REQ-001",
+          "project_id": "12345678-0000-4000-8000-000000000001",
+          "type": "artifact"
+        }
+      }
+    },
+    {
+      "id": "source_key",
+      "projection": {
+        "annotation_type": "comment",
+        "body": "Authored text",
+        "contributor": "Contributor 1",
+        "kind": "disclosure_projection",
+        "omissions": {
+          "cleanliness": "omitted_by_exporter",
+          "created_at": "omitted_by_exporter",
+          "diagnostic_scope": "omitted_by_exporter",
+          "fingerprints": "omitted_by_exporter",
+          "generation_id": "omitted_by_exporter",
+          "head": "omitted_by_exporter",
+          "location": "omitted_by_exporter",
+          "original_contribution_digest": "omitted_by_exporter",
+          "path": "omitted_by_exporter",
+          "previous_revision_id": "omitted_by_exporter",
+          "priority": "omitted_by_exporter",
+          "proposed_content": "omitted_by_exporter",
+          "rationale": "omitted_by_exporter",
+          "secondary_refs": "omitted_by_exporter",
+          "snapshot": "omitted_by_exporter",
+          "source_key": "disclosed",
+          "title": "omitted_by_exporter",
+          "updated_at": "omitted_by_exporter"
+        },
+        "original": {
+          "annotation_id": "12345678-0000-4000-8000-000000000002",
+          "contribution_revision_id": "12345678-0000-4000-8000-000000000003",
+          "project_id": "12345678-0000-4000-8000-000000000001"
+        },
+        "projecting_reviewer": "Reviewer 1",
+        "projection_fingerprint": "deffb1f5887542776df13ed13f17d6252a5ecb54483541a6884f38dfc6cab716",
+        "projection_id": "12345678-0000-4000-8000-000000000208",
+        "schema_version": "0.1",
+        "selected": {
+          "source_key": "secret-source"
+        },
+        "target": {
+          "artifact_id": "EX-REQ-001",
+          "project_id": "12345678-0000-4000-8000-000000000001",
+          "type": "artifact"
+        }
+      }
+    },
+    {
+      "id": "head",
+      "projection": {
+        "annotation_type": "comment",
+        "body": "Authored text",
+        "contributor": "Contributor 1",
+        "kind": "disclosure_projection",
+        "omissions": {
+          "cleanliness": "omitted_by_exporter",
+          "created_at": "omitted_by_exporter",
+          "diagnostic_scope": "omitted_by_exporter",
+          "fingerprints": "omitted_by_exporter",
+          "generation_id": "omitted_by_exporter",
+          "head": "disclosed",
+          "location": "omitted_by_exporter",
+          "original_contribution_digest": "omitted_by_exporter",
+          "path": "omitted_by_exporter",
+          "previous_revision_id": "omitted_by_exporter",
+          "priority": "omitted_by_exporter",
+          "proposed_content": "omitted_by_exporter",
+          "rationale": "omitted_by_exporter",
+          "secondary_refs": "omitted_by_exporter",
+          "snapshot": "omitted_by_exporter",
+          "source_key": "omitted_by_exporter",
+          "title": "omitted_by_exporter",
+          "updated_at": "omitted_by_exporter"
+        },
+        "original": {
+          "annotation_id": "12345678-0000-4000-8000-000000000002",
+          "contribution_revision_id": "12345678-0000-4000-8000-000000000003",
+          "project_id": "12345678-0000-4000-8000-000000000001"
+        },
+        "projecting_reviewer": "Reviewer 1",
+        "projection_fingerprint": "fb0bc003fd7748104487d070ef52384a01031c4967708eb432ad9eac69e86698",
+        "projection_id": "12345678-0000-4000-8000-000000000209",
+        "schema_version": "0.1",
+        "selected": {
+          "head": "7de58005184a95eabe189640f53e358abde4e356"
+        },
+        "target": {
+          "artifact_id": "EX-REQ-001",
+          "project_id": "12345678-0000-4000-8000-000000000001",
+          "type": "artifact"
+        }
+      }
+    },
+    {
+      "id": "cleanliness",
+      "projection": {
+        "annotation_type": "comment",
+        "body": "Authored text",
+        "contributor": "Contributor 1",
+        "kind": "disclosure_projection",
+        "omissions": {
+          "cleanliness": "disclosed",
+          "created_at": "omitted_by_exporter",
+          "diagnostic_scope": "omitted_by_exporter",
+          "fingerprints": "omitted_by_exporter",
+          "generation_id": "omitted_by_exporter",
+          "head": "omitted_by_exporter",
+          "location": "omitted_by_exporter",
+          "original_contribution_digest": "omitted_by_exporter",
+          "path": "omitted_by_exporter",
+          "previous_revision_id": "omitted_by_exporter",
+          "priority": "omitted_by_exporter",
+          "proposed_content": "omitted_by_exporter",
+          "rationale": "omitted_by_exporter",
+          "secondary_refs": "omitted_by_exporter",
+          "snapshot": "omitted_by_exporter",
+          "source_key": "omitted_by_exporter",
+          "title": "omitted_by_exporter",
+          "updated_at": "omitted_by_exporter"
+        },
+        "original": {
+          "annotation_id": "12345678-0000-4000-8000-000000000002",
+          "contribution_revision_id": "12345678-0000-4000-8000-000000000003",
+          "project_id": "12345678-0000-4000-8000-000000000001"
+        },
+        "projecting_reviewer": "Reviewer 1",
+        "projection_fingerprint": "24165fd69f397737e40515ad01f5c764daab3c3c5f7304b5fba24aef65d61823",
+        "projection_id": "12345678-0000-4000-8000-000000000210",
+        "schema_version": "0.1",
+        "selected": {
+          "cleanliness": "dirty"
+        },
+        "target": {
+          "artifact_id": "EX-REQ-001",
+          "project_id": "12345678-0000-4000-8000-000000000001",
+          "type": "artifact"
+        }
+      }
+    },
+    {
+      "id": "path",
+      "projection": {
+        "annotation_type": "comment",
+        "body": "Authored text",
+        "contributor": "Contributor 1",
+        "kind": "disclosure_projection",
+        "omissions": {
+          "cleanliness": "omitted_by_exporter",
+          "created_at": "omitted_by_exporter",
+          "diagnostic_scope": "omitted_by_exporter",
+          "fingerprints": "omitted_by_exporter",
+          "generation_id": "omitted_by_exporter",
+          "head": "omitted_by_exporter",
+          "location": "omitted_by_exporter",
+          "original_contribution_digest": "omitted_by_exporter",
+          "path": "disclosed",
+          "previous_revision_id": "omitted_by_exporter",
+          "priority": "omitted_by_exporter",
+          "proposed_content": "omitted_by_exporter",
+          "rationale": "omitted_by_exporter",
+          "secondary_refs": "omitted_by_exporter",
+          "snapshot": "omitted_by_exporter",
+          "source_key": "omitted_by_exporter",
+          "title": "omitted_by_exporter",
+          "updated_at": "omitted_by_exporter"
+        },
+        "original": {
+          "annotation_id": "12345678-0000-4000-8000-000000000002",
+          "contribution_revision_id": "12345678-0000-4000-8000-000000000003",
+          "project_id": "12345678-0000-4000-8000-000000000001"
+        },
+        "projecting_reviewer": "Reviewer 1",
+        "projection_fingerprint": "e462ea68652f37df2eea8f5470155511cb18609b1a1ecb0e072bb74fc39f0157",
+        "projection_id": "12345678-0000-4000-8000-000000000211",
+        "schema_version": "0.1",
+        "selected": {
+          "path": "secret_dir/PATH.md"
+        },
+        "target": {
+          "artifact_id": "EX-REQ-001",
+          "project_id": "12345678-0000-4000-8000-000000000001",
+          "type": "artifact"
+        }
+      }
+    },
+    {
+      "id": "location",
+      "projection": {
+        "annotation_type": "comment",
+        "body": "Authored text",
+        "contributor": "Contributor 1",
+        "kind": "disclosure_projection",
+        "omissions": {
+          "cleanliness": "omitted_by_exporter",
+          "created_at": "omitted_by_exporter",
+          "diagnostic_scope": "omitted_by_exporter",
+          "fingerprints": "omitted_by_exporter",
+          "generation_id": "omitted_by_exporter",
+          "head": "omitted_by_exporter",
+          "location": "disclosed",
+          "original_contribution_digest": "omitted_by_exporter",
+          "path": "omitted_by_exporter",
+          "previous_revision_id": "omitted_by_exporter",
+          "priority": "omitted_by_exporter",
+          "proposed_content": "omitted_by_exporter",
+          "rationale": "omitted_by_exporter",
+          "secondary_refs": "omitted_by_exporter",
+          "snapshot": "omitted_by_exporter",
+          "source_key": "omitted_by_exporter",
+          "title": "omitted_by_exporter",
+          "updated_at": "omitted_by_exporter"
+        },
+        "original": {
+          "annotation_id": "12345678-0000-4000-8000-000000000002",
+          "contribution_revision_id": "12345678-0000-4000-8000-000000000003",
+          "project_id": "12345678-0000-4000-8000-000000000001"
+        },
+        "projecting_reviewer": "Reviewer 1",
+        "projection_fingerprint": "c88c4a1750d56f727ce3e7f2a24d60b2477bf41b591d41f80856050c7069d078",
+        "projection_id": "12345678-0000-4000-8000-000000000212",
+        "schema_version": "0.1",
+        "selected": {
+          "location": {
+            "path": "secret_dir/LOC.md",
+            "source": "example"
+          }
+        },
+        "target": {
+          "artifact_id": "EX-REQ-001",
+          "project_id": "12345678-0000-4000-8000-000000000001",
+          "type": "artifact"
+        }
+      }
+    },
+    {
+      "id": "diagnostic_scope",
+      "projection": {
+        "annotation_type": "comment",
+        "body": "Authored text",
+        "contributor": "Contributor 1",
+        "kind": "disclosure_projection",
+        "omissions": {
+          "cleanliness": "omitted_by_exporter",
+          "created_at": "omitted_by_exporter",
+          "diagnostic_scope": "disclosed",
+          "fingerprints": "omitted_by_exporter",
+          "generation_id": "omitted_by_exporter",
+          "head": "omitted_by_exporter",
+          "location": "omitted_by_exporter",
+          "original_contribution_digest": "omitted_by_exporter",
+          "path": "omitted_by_exporter",
+          "previous_revision_id": "omitted_by_exporter",
+          "priority": "omitted_by_exporter",
+          "proposed_content": "omitted_by_exporter",
+          "rationale": "omitted_by_exporter",
+          "secondary_refs": "omitted_by_exporter",
+          "snapshot": "omitted_by_exporter",
+          "source_key": "omitted_by_exporter",
+          "title": "omitted_by_exporter",
+          "updated_at": "omitted_by_exporter"
+        },
+        "original": {
+          "annotation_id": "12345678-0000-4000-8000-000000000002",
+          "contribution_revision_id": "12345678-0000-4000-8000-000000000003",
+          "project_id": "12345678-0000-4000-8000-000000000001"
+        },
+        "projecting_reviewer": "Reviewer 1",
+        "projection_fingerprint": "5d985bac280b1d1e2aea47a53eff00a587585930a0e61ab38b6825015ae68521",
+        "projection_id": "12345678-0000-4000-8000-000000000213",
+        "schema_version": "0.1",
+        "selected": {
+          "diagnostic_scope": {
+            "availability": "unavailable"
+          }
+        },
+        "target": {
+          "artifact_id": "EX-REQ-001",
+          "project_id": "12345678-0000-4000-8000-000000000001",
+          "type": "artifact"
+        }
+      }
+    },
+    {
+      "id": "fingerprints",
+      "projection": {
+        "annotation_type": "comment",
+        "body": "Authored text",
+        "contributor": "Contributor 1",
+        "kind": "disclosure_projection",
+        "omissions": {
+          "cleanliness": "omitted_by_exporter",
+          "created_at": "omitted_by_exporter",
+          "diagnostic_scope": "omitted_by_exporter",
+          "fingerprints": "disclosed",
+          "generation_id": "omitted_by_exporter",
+          "head": "omitted_by_exporter",
+          "location": "omitted_by_exporter",
+          "original_contribution_digest": "omitted_by_exporter",
+          "path": "omitted_by_exporter",
+          "previous_revision_id": "omitted_by_exporter",
+          "priority": "omitted_by_exporter",
+          "proposed_content": "omitted_by_exporter",
+          "rationale": "omitted_by_exporter",
+          "secondary_refs": "omitted_by_exporter",
+          "snapshot": "omitted_by_exporter",
+          "source_key": "omitted_by_exporter",
+          "title": "omitted_by_exporter",
+          "updated_at": "omitted_by_exporter"
+        },
+        "original": {
+          "annotation_id": "12345678-0000-4000-8000-000000000002",
+          "contribution_revision_id": "12345678-0000-4000-8000-000000000003",
+          "project_id": "12345678-0000-4000-8000-000000000001"
+        },
+        "projecting_reviewer": "Reviewer 1",
+        "projection_fingerprint": "22b6a315d5a0e994fa7f4d072a3a838c008f86bd80bc838b5371c2077e4068a9",
+        "projection_id": "12345678-0000-4000-8000-000000000214",
+        "schema_version": "0.1",
+        "selected": {
+          "fingerprints": [
+            {
+              "algorithm": "sha256",
+              "completeness": "complete",
+              "digest": "8b405475369591d5cae6be3e9a233b0cfa0e3de2e1217090acfd4739de237403",
+              "profile": "artifact-content-v1"
+            }
+          ]
+        },
+        "target": {
+          "artifact_id": "EX-REQ-001",
+          "project_id": "12345678-0000-4000-8000-000000000001",
+          "type": "artifact"
+        }
+      }
+    },
+    {
+      "id": "previous_revision_id",
+      "projection": {
+        "annotation_type": "comment",
+        "body": "Authored text",
+        "contributor": "Contributor 1",
+        "kind": "disclosure_projection",
+        "omissions": {
+          "cleanliness": "omitted_by_exporter",
+          "created_at": "omitted_by_exporter",
+          "diagnostic_scope": "omitted_by_exporter",
+          "fingerprints": "omitted_by_exporter",
+          "generation_id": "omitted_by_exporter",
+          "head": "omitted_by_exporter",
+          "location": "omitted_by_exporter",
+          "original_contribution_digest": "omitted_by_exporter",
+          "path": "omitted_by_exporter",
+          "previous_revision_id": "disclosed",
+          "priority": "omitted_by_exporter",
+          "proposed_content": "omitted_by_exporter",
+          "rationale": "omitted_by_exporter",
+          "secondary_refs": "omitted_by_exporter",
+          "snapshot": "omitted_by_exporter",
+          "source_key": "omitted_by_exporter",
+          "title": "omitted_by_exporter",
+          "updated_at": "omitted_by_exporter"
+        },
+        "original": {
+          "annotation_id": "12345678-0000-4000-8000-000000000002",
+          "contribution_revision_id": "12345678-0000-4000-8000-000000000003",
+          "project_id": "12345678-0000-4000-8000-000000000001"
+        },
+        "projecting_reviewer": "Reviewer 1",
+        "projection_fingerprint": "4e642fc931f933828b5f6dfd872b163d53668f92437476e3dec60f5b106f082f",
+        "projection_id": "12345678-0000-4000-8000-000000000215",
+        "schema_version": "0.1",
+        "selected": {
+          "previous_revision_id": "99999999-0000-4000-8000-000000000001"
+        },
+        "target": {
+          "artifact_id": "EX-REQ-001",
+          "project_id": "12345678-0000-4000-8000-000000000001",
+          "type": "artifact"
+        }
+      }
+    },
+    {
+      "id": "created_at",
+      "projection": {
+        "annotation_type": "comment",
+        "body": "Authored text",
+        "contributor": "Contributor 1",
+        "kind": "disclosure_projection",
+        "omissions": {
+          "cleanliness": "omitted_by_exporter",
+          "created_at": "disclosed",
+          "diagnostic_scope": "omitted_by_exporter",
+          "fingerprints": "omitted_by_exporter",
+          "generation_id": "omitted_by_exporter",
+          "head": "omitted_by_exporter",
+          "location": "omitted_by_exporter",
+          "original_contribution_digest": "omitted_by_exporter",
+          "path": "omitted_by_exporter",
+          "previous_revision_id": "omitted_by_exporter",
+          "priority": "omitted_by_exporter",
+          "proposed_content": "omitted_by_exporter",
+          "rationale": "omitted_by_exporter",
+          "secondary_refs": "omitted_by_exporter",
+          "snapshot": "omitted_by_exporter",
+          "source_key": "omitted_by_exporter",
+          "title": "omitted_by_exporter",
+          "updated_at": "omitted_by_exporter"
+        },
+        "original": {
+          "annotation_id": "12345678-0000-4000-8000-000000000002",
+          "contribution_revision_id": "12345678-0000-4000-8000-000000000003",
+          "project_id": "12345678-0000-4000-8000-000000000001"
+        },
+        "projecting_reviewer": "Reviewer 1",
+        "projection_fingerprint": "02e92c1d05493d63475a1df4f3c2383317019f2394ccc36711e0d2e4bcd3ca16",
+        "projection_id": "12345678-0000-4000-8000-000000000216",
+        "schema_version": "0.1",
+        "selected": {
+          "created_at": "2026-03-16T13:14:15Z"
+        },
+        "target": {
+          "artifact_id": "EX-REQ-001",
+          "project_id": "12345678-0000-4000-8000-000000000001",
+          "type": "artifact"
+        }
+      }
+    },
+    {
+      "id": "updated_at",
+      "projection": {
+        "annotation_type": "comment",
+        "body": "Authored text",
+        "contributor": "Contributor 1",
+        "kind": "disclosure_projection",
+        "omissions": {
+          "cleanliness": "omitted_by_exporter",
+          "created_at": "omitted_by_exporter",
+          "diagnostic_scope": "omitted_by_exporter",
+          "fingerprints": "omitted_by_exporter",
+          "generation_id": "omitted_by_exporter",
+          "head": "omitted_by_exporter",
+          "location": "omitted_by_exporter",
+          "original_contribution_digest": "omitted_by_exporter",
+          "path": "omitted_by_exporter",
+          "previous_revision_id": "omitted_by_exporter",
+          "priority": "omitted_by_exporter",
+          "proposed_content": "omitted_by_exporter",
+          "rationale": "omitted_by_exporter",
+          "secondary_refs": "omitted_by_exporter",
+          "snapshot": "omitted_by_exporter",
+          "source_key": "omitted_by_exporter",
+          "title": "omitted_by_exporter",
+          "updated_at": "disclosed"
+        },
+        "original": {
+          "annotation_id": "12345678-0000-4000-8000-000000000002",
+          "contribution_revision_id": "12345678-0000-4000-8000-000000000003",
+          "project_id": "12345678-0000-4000-8000-000000000001"
+        },
+        "projecting_reviewer": "Reviewer 1",
+        "projection_fingerprint": "cafc9cc99048a97cb9587e9b3e9f54921c524da65417174d245ac26d693f4fe3",
+        "projection_id": "12345678-0000-4000-8000-000000000217",
+        "schema_version": "0.1",
+        "selected": {
+          "updated_at": "2026-09-10T01:02:03Z"
+        },
+        "target": {
+          "artifact_id": "EX-REQ-001",
+          "project_id": "12345678-0000-4000-8000-000000000001",
+          "type": "artifact"
+        }
+      }
+    },
+    {
+      "id": "original_contribution_digest",
+      "projection": {
+        "annotation_type": "comment",
+        "body": "Authored text",
+        "contributor": "Contributor 1",
+        "kind": "disclosure_projection",
+        "omissions": {
+          "cleanliness": "omitted_by_exporter",
+          "created_at": "omitted_by_exporter",
+          "diagnostic_scope": "omitted_by_exporter",
+          "fingerprints": "omitted_by_exporter",
+          "generation_id": "omitted_by_exporter",
+          "head": "omitted_by_exporter",
+          "location": "omitted_by_exporter",
+          "original_contribution_digest": "disclosed",
+          "path": "omitted_by_exporter",
+          "previous_revision_id": "omitted_by_exporter",
+          "priority": "omitted_by_exporter",
+          "proposed_content": "omitted_by_exporter",
+          "rationale": "omitted_by_exporter",
+          "secondary_refs": "omitted_by_exporter",
+          "snapshot": "omitted_by_exporter",
+          "source_key": "omitted_by_exporter",
+          "title": "omitted_by_exporter",
+          "updated_at": "omitted_by_exporter"
+        },
+        "original": {
+          "annotation_id": "12345678-0000-4000-8000-000000000002",
+          "contribution_revision_id": "12345678-0000-4000-8000-000000000003",
+          "project_id": "12345678-0000-4000-8000-000000000001"
+        },
+        "projecting_reviewer": "Reviewer 1",
+        "projection_fingerprint": "9248a955c20e723be14acd54c6c062e76403b508a878f10b9b2dfb1b68342ee9",
+        "projection_id": "12345678-0000-4000-8000-000000000218",
+        "schema_version": "0.1",
+        "selected": {
+          "original_contribution_digest": "31bf6278491f839a40c228aaa6c330b0c0516898584ca408d6f5387d9a5778e1"
+        },
+        "target": {
+          "artifact_id": "EX-REQ-001",
+          "project_id": "12345678-0000-4000-8000-000000000001",
+          "type": "artifact"
+        }
+      }
+    },
+    {
+      "id": "title+proposed_content+rationale+priority+secondary_refs+generation_id+source_key+head+cleanliness+path+location+diagnostic_scope+fingerprints+snapshot+previous_revision_id+created_at+updated_at+original_contribution_digest",
+      "projection": {
+        "annotation_type": "comment",
+        "body": "Authored text",
+        "contributor": "Contributor 1",
+        "kind": "disclosure_projection",
+        "omissions": {
+          "cleanliness": "disclosed",
+          "created_at": "disclosed",
+          "diagnostic_scope": "disclosed",
+          "fingerprints": "disclosed",
+          "generation_id": "disclosed",
+          "head": "disclosed",
+          "location": "disclosed",
+          "original_contribution_digest": "disclosed",
+          "path": "disclosed",
+          "previous_revision_id": "disclosed",
+          "priority": "disclosed",
+          "proposed_content": "disclosed",
+          "rationale": "disclosed",
+          "secondary_refs": "disclosed",
+          "snapshot": "disclosed",
+          "source_key": "disclosed",
+          "title": "disclosed",
+          "updated_at": "disclosed"
+        },
+        "original": {
+          "annotation_id": "12345678-0000-4000-8000-000000000002",
+          "contribution_revision_id": "12345678-0000-4000-8000-000000000003",
+          "project_id": "12345678-0000-4000-8000-000000000001"
+        },
+        "projecting_reviewer": "Reviewer 1",
+        "projection_fingerprint": "86d9efbc1ada58fa23fede3234e6efd5c59ee61e9140a5091184c7dab532a370",
+        "projection_id": "12345678-0000-4000-8000-000000000219",
+        "schema_version": "0.1",
+        "selected": {
+          "cleanliness": "dirty",
+          "created_at": "2026-03-16T13:14:15Z",
+          "diagnostic_scope": {
+            "availability": "unavailable"
+          },
+          "fingerprints": [
+            {
+              "algorithm": "sha256",
+              "completeness": "complete",
+              "digest": "8b405475369591d5cae6be3e9a233b0cfa0e3de2e1217090acfd4739de237403",
+              "profile": "artifact-content-v1"
+            }
+          ],
+          "generation_id": "3ca7e7b498ae7932ad794229524bd480dc6136ed99668206c8915aed41ddd0ac",
+          "head": "7de58005184a95eabe189640f53e358abde4e356",
+          "location": {
+            "path": "secret_dir/LOC.md",
+            "source": "example"
+          },
+          "original_contribution_digest": "31bf6278491f839a40c228aaa6c330b0c0516898584ca408d6f5387d9a5778e1",
+          "path": "secret_dir/PATH.md",
+          "previous_revision_id": "99999999-0000-4000-8000-000000000001",
+          "priority": "high",
+          "proposed_content": "SECRET_PROPOSAL",
+          "rationale": "SECRET_RATIONALE",
+          "secondary_refs": [
+            {
+              "artifact_id": "EX-REQ-991",
+              "project_id": "12345678-0000-4000-8000-000000000001",
+              "type": "artifact"
+            }
+          ],
+          "snapshot": {
+            "complete": true,
+            "fields": [
+              {
+                "selector": "/title",
+                "value": "SECRET_SNAPSHOT"
+              }
+            ],
+            "omitted": []
+          },
+          "source_key": "secret-source",
+          "title": "SECRET_TITLE",
+          "updated_at": "2026-09-10T01:02:03Z"
+        },
+        "target": {
+          "artifact_id": "EX-REQ-001",
+          "project_id": "12345678-0000-4000-8000-000000000001",
+          "type": "artifact"
+        }
+      }
+    }
+  ],
+  "reviewer_summary": "Reviewer 1 summary only",
+  "sequences": [
+    {
+      "expected": [
+        "unresolved",
+        "unresolved",
+        "correlated R1",
+        "duplicate S1"
+      ],
+      "id": "response-late-original",
+      "input": [
+        "S1/P1/R1",
+        "R2",
+        "R1",
+        "S1 repeat"
+      ]
+    },
+    {
+      "expected": [
+        "live",
+        "R1/P1/P2 absent; S1 refs only",
+        "suppressed R1/P1/P2"
+      ],
+      "id": "delete-default",
+      "input": [
+        "R1+P1+P2+S1",
+        "delete R1 default",
+        "merge prior backup"
+      ]
+    },
+    {
+      "expected": [
+        "live",
+        "P2 only, limited representation",
+        "duplicate P2",
+        "P2 absent",
+        "suppressed P2"
+      ],
+      "id": "retain-exact",
+      "input": [
+        "R1+P1+P2",
+        "delete R1 retain P2",
+        "replay exact P2",
+        "delete P2",
+        "replay P2"
+      ]
+    },
+    {
+      "expected": [
+        "live",
+        "conflict requires choice",
+        "byte-identical live",
+        "R1/P1/P2 removed atomically"
+      ],
+      "id": "incoming-tombstone",
+      "input": [
+        "live R1",
+        "preview incoming tombstone",
+        "cancel",
+        "preview and confirm default"
+      ]
+    },
+    {
+      "expected": [
+        "backup intact",
+        "not restored",
+        "resurrection listed",
+        "prior bodies restored",
+        "empty local; external unchanged"
+      ],
+      "id": "restore",
+      "input": [
+        "prior exact backup",
+        "tombstoned live",
+        "preview full restore",
+        "confirm",
+        "erase"
+      ]
+    }
+  ]
+}

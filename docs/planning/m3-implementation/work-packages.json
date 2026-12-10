@@ -1,0 +1,12 @@
+{
+  "WP01": {"name":"Contracts and canonical foundations","after":[],"risk":"medium","size":"M","components":["CMP-001","CMP-002","CMP-007","CMP-008","CMP-009"],"interfaces":["IFC-002","IFC-003","IFC-004","IFC-005"]},
+  "WP02": {"name":"Single-run evaluation and build","after":["WP01"],"risk":"high","size":"L","components":["CMP-001","CMP-002","CMP-003","CMP-004"],"interfaces":["IFC-001","IFC-002","IFC-005"]},
+  "WP03": {"name":"Managed filesystem","after":["WP01"],"risk":"very high","size":"XL","components":["CMP-007"],"interfaces":["IFC-002","IFC-005"]},
+  "WP04": {"name":"Deterministic generation and safe rendering","after":["WP01"],"risk":"high","size":"L","components":["CMP-002","CMP-007"],"interfaces":["IFC-002","IFC-003"]},
+  "WP05": {"name":"Static consultation","after":["WP04"],"risk":"medium","size":"L","components":["CMP-007","CMP-008"],"interfaces":["IFC-003"]},
+  "WP06": {"name":"Interactive consultation","after":["WP05"],"risk":"high","size":"XL","components":["CMP-008"],"interfaces":["IFC-003","IFC-004"]},
+  "WP07": {"name":"Personal persistence and transactions","after":["WP01"],"risk":"high","size":"L","components":["CMP-009"],"interfaces":["IFC-004"]},
+  "WP08": {"name":"Feedback and context exchange","after":["WP06","WP07"],"risk":"very high","size":"XL","components":["CMP-008","CMP-009"],"interfaces":["IFC-004"]},
+  "WP09": {"name":"Packaging and trust-bound CI","after":["WP02","WP03","WP04","WP06","WP08"],"risk":"high","size":"L","components":["CMP-001","CMP-007","CMP-010"],"interfaces":["IFC-005"]},
+  "WP10": {"name":"Integrated acceptance and hardening","after":["WP05","WP08","WP09"],"risk":"high","size":"XL","components":["CMP-001","CMP-002","CMP-003","CMP-004","CMP-007","CMP-008","CMP-009","CMP-010"],"interfaces":["IFC-001","IFC-002","IFC-003","IFC-004","IFC-005"]}
+}

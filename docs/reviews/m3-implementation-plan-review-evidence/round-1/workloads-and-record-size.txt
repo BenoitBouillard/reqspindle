@@ -1,0 +1,7 @@
+All workload commands: <M2 Python> docs/planning/m3-implementation/evidence/engineering_workload.py LABEL DIR; git init/add/commit; <M2 CLI> validate --project DIR --format json
+S exit=0 success {'artifacts': 100, 'errors': 0, 'files': 1, 'infos': 0, 'waived': 0, 'warnings': 0} 300 8b84e5cdd59ce009f8d4336c76a720809d97f4c69e6ed1379cea233eeda268f9
+M exit=0 success {'artifacts': 1000, 'errors': 0, 'files': 10, 'infos': 0, 'waived': 0, 'warnings': 0} 5000 75adae3aea65391a8d96320e32cb412b48eaecdc409c6288c07c070c2cf09db0
+L exit=0 success {'artifacts': 10000, 'errors': 0, 'files': 100, 'infos': 0, 'waived': 0, 'warnings': 0} 50000 5ee30500f7586898c64b011c36111db0ae085a7fe3bb6db86812de24b29fc0c3
+T exit=0 success {'artifacts': 50000, 'errors': 0, 'files': 500, 'infos': 0, 'waived': 0, 'warnings': 0} 250000 0982596900e130a6b8a44306dcd6c4f1224490397619680fc78f925d20beb6fd
+Independent large logical record: use one admitted draft requirement in Markdown front matter, then three MiB of ASCII U+0001 plus LF in authored body. Include artifacts/*.md and validate in clean Git using M2.
+exit=0 {'artifacts': 1, 'errors': 0, 'files': 1, 'infos': 0, 'waived': 0, 'warnings': 0} body bytes 3145729 canonical record bytes without LF 18874489

@@ -1,0 +1,141 @@
+criterion	approved_reference	work_package	proposed_observations	review_note
+BASE-01	docs/verification/m3-acceptance-matrix.md:108	WP05	3	Static crawl can establish read-only projection; add explicit workspace actions to the source-byte observer.
+BASE-02	docs/verification/m3-acceptance-matrix.md:109	WP09	4	Offline and tooling-free wheel routes are directly observable; run both generation modes at fresh relocated install.
+BASE-03	docs/verification/m3-acceptance-matrix.md:110	WP10	3	Digest/license/loopback inspection is suitable for the manual dependency gate.
+BASE-04	docs/verification/m3-acceptance-matrix.md:111	WP10	158	Manual task expansion misses distinct Windows browser and mobile keyboard applicability; see 007.
+BASE-05	docs/verification/m3-acceptance-matrix.md:112	WP10	4	Negative missing-authorization control and immutable workflow/payload binding are inspectable independently.
+BASE-06	docs/verification/m3-acceptance-matrix.md:113	WP10	3	Record review, evidence, approval and authorization as independent revision-bound artifacts.
+BASE-07	docs/verification/m3-acceptance-matrix.md:114	WP10	9	Released warning parity has executable pinned controls; allow expected source HEAD provenance differences.
+BASE-08	docs/verification/m3-acceptance-matrix.md:115	WP08	4	Reviewer filters rely on R2-44; find/delete need both absence of bytes and retained reference status.
+BLD-A01	docs/architecture/m3-build.md:80	WP02	5	Four distinct engineering states are expressible; the waiver seed must include independent confirmed usage.
+BLD-A02	docs/architecture/m3-build.md:81	WP02	4	Add gate result for each policy on both diagnostic-only cases; the main row omits them.
+BLD-A03	docs/architecture/m3-build.md:82	WP02	5	Four fault positions must inject into distinct stage transitions and check retained validation exit/status.
+BLD-A04	docs/architecture/m3-build.md:83	WP02	48	Fifteen samples do not cross all policy/status/cleanliness/gate states; see 002 and 007.
+BLD-A05	docs/architecture/m3-build.md:84	WP02	2	Explicitly check unchanged vs restored vs unresolved plus preserved D52 facts and normal not_run.
+BLD-A06	docs/architecture/m3-build.md:85	WP02	4	Use before-byte vs partial transport and observable destination identity, with separate CI refusal.
+BLD-A07	docs/architecture/m3-build.md:86	WP02	3	Measure reads as well as result parity, option parse, stdout/stderr and status.
+BLD-A08	docs/architecture/m3-build.md:87	WP02	3	Keep five mutations separate; include inconsistent stage/state claims and stale payload refusal.
+CFG-A01	docs/architecture/m3-configuration.md:73	WP02	4	Legacy roots available; isolate portal default values, provenance and report comparison.
+CFG-A02	docs/architecture/m3-configuration.md:74	WP02	2	Need the explicit 0.2-plus-portal mutation in addition to version fixtures.
+CFG-A03	docs/architecture/m3-configuration.md:75	WP02	3	Construct independent invalid value and invalid unknown-key controls with an unchanged engineering baseline.
+CFG-A04	docs/architecture/m3-configuration.md:76	WP02	4	Unknown-root and duplicate/root-scalar cases require separate typed mutations.
+CFG-A05	docs/architecture/m3-configuration.md:77	WP02	5	Override origin and retained defaults are observable; freeze exact per-leaf expected values.
+CFG-A06	docs/architecture/m3-configuration.md:78	WP02	3	Observe retained tree and no structured result on parse error separately from project-option rejection.
+CFG-A07	docs/architecture/m3-configuration.md:79	WP02	4	Rename must keep storage attached to exact UUID and leave on-disk config unchanged.
+CFG-A08	docs/architecture/m3-configuration.md:80	WP02	2	Use Git and project-read instrumentation as separate negative controls.
+CFG-A09	docs/architecture/m3-configuration.md:81	WP02	7	Distinguish released parser depth/size from valid configuration shape at those mathematical maxima.
+CI-01	docs/architecture/m3-output-publication.md:49	WP09	49	Independently verify valid review artifact retention and no public deploy across each listed result.
+CI-02	docs/architecture/m3-output-publication.md:50	WP09	3	Keep exact denied binding axes distinct and require preservation of previous site.
+CI-03	docs/architecture/m3-output-publication.md:51	WP09	4	Root/nested exact inventory and absence of operational files are independently observable.
+CT-01	docs/architecture/m3-context-feedback.md:93	WP08	6	Create precise absent versus present-empty controls; nullable selectors only where schema permits.
+CT-02	docs/architecture/m3-context-feedback.md:94	WP08	4	Reverse whole-array value and replace exact authored edge without fuzzy reassociation.
+CT-03	docs/architecture/m3-context-feedback.md:95	WP08	3	Settings/declaration/usage changes need isolated legal M2 rule and waiver inputs.
+CT-04	docs/architecture/m3-context-feedback.md:96	WP08	5	Selected/current scope must bind exact identities and retain uncertainty under clipping; see 003.
+CT-05	docs/architecture/m3-context-feedback.md:97	WP08	2	Enumerate independently omitted/unavailable selections and unchanged context/progress.
+CT-06	docs/architecture/m3-context-feedback.md:98	WP01	3	Golden bytes are independent of candidate output; route number/Unicode controls through actual product parsers later.
+DET-01	docs/architecture/m3-output-publication.md:46	WP04	2	Equivalent authored input across OS, locale, path and order has whole-inventory byte oracle.
+DET-02	docs/architecture/m3-output-publication.md:47	WP01	2	Null/absent, material array order and Unicode preservation are suitable pure probes.
+DET-03	docs/architecture/m3-output-publication.md:48	WP04	4	Check files at activation and late resources in browser separately; cross-generation render refusal differs from build refusal.
+FB-01	docs/architecture/m3-context-feedback.md:99	WP08	5	Fourteen-step scenario identifies main actors; split every export, import, independent review and response result.
+FB-02	docs/architecture/m3-context-feedback.md:100	WP08	3	Unresolved, wrong revision, exact original and duplicate are distinct states.
+FB-03	docs/architecture/m3-context-feedback.md:101	WP08	4	Two contradictory responses and changed-vs-repeat revision provide independent evidence of no consensus.
+FB-04	docs/architecture/m3-context-feedback.md:102	WP08	3	Compare literal author body across surfaces, independently keep reviewer text and authority separate.
+FB-05	docs/architecture/m3-context-feedback.md:103	WP08	4	Graph edits and absent exact diagnostic should retain original personal disposition independently.
+FS-01	docs/architecture/m3-output-publication.md:42	WP03	3	Distinct original root and copied/no-ID root fixtures needed even if logical labels equal.
+FS-02	docs/architecture/m3-output-publication.md:43	WP03	3	Tracked/ignored overlap, accepted excluded in-root path and external control are independently observable.
+FS-03	docs/architecture/m3-output-publication.md:44	WP03	102	Twenty rows need identity-resolved outcomes and missing bootstrap/association crash transitions; see 001.
+FS-04	docs/architecture/m3-output-publication.md:45	WP03	3	Crawl exact new inventory across both directions and prove absence of stale engineering resources.
+NI-01	docs/architecture/m3-normalized-input.md:53	WP02	4	Instrument private same-run hooks, committed immutable copy and filesystem/network source guards.
+NI-02	docs/architecture/m3-normalized-input.md:54	WP02	3	Complete blocking policy retains valid engineering graph; restitution failure no activation or recomputation.
+NI-03	docs/architecture/m3-normalized-input.md:55	WP02	2	Used/unused independent of hygiene and clipped rows; plan fixture has exact declaration match recipe.
+NI-04	docs/architecture/m3-normalized-input.md:56	WP02	3	Add interruption after exact match to demonstrate used-versus-unknown retention.
+NI-05	docs/architecture/m3-normalized-input.md:57	WP02	6	Selected 1000/1500 unit projection established; separately run authoritative M2-derived integration diagnostics.
+NI-06	docs/architecture/m3-normalized-input.md:58	WP02	4	Fixture must include Markdown reference authorization as well as inert sibling and byte identity.
+NI-07	docs/architecture/m3-normalized-input.md:59	WP02	2	Installed historical validators are an independent oracle; exact output fields except documented provenance/version.
+QA-01	docs/verification/m3-quality.md:27	WP10	3	Automated three-engine axe lane independent of the manual grid.
+QA-02	docs/verification/m3-quality.md:28	WP10	155	Mobile keyboard/touch/AT are not interchangeable; per-browser readback and manual rows need correction.
+QA-03	docs/verification/m3-quality.md:29	WP10	111	Performance operation and workload bind separately from numeric safety fixtures; see 008.
+QA-04	docs/verification/m3-quality.md:30	WP10	45	Presentation partial and generator failure need different entry points and states, both retaining engineering validity.
+QA-05	docs/verification/m3-quality.md:31	WP10	41	Exact/next couplings, legal boundary domains and full backup closure require more specific recipes; see 008.
+QA-06	docs/verification/m3-quality.md:32	WP10	4	Quota, denied, migration error, and loss have different retained-state observables.
+QA-07	docs/verification/m3-quality.md:33	WP10	3	Missing and failed mandatory observations stay distinct and block aggregation.
+R2-01	docs/verification/m3-second-correction-criteria.md:7	WP02	9	Two D52 builds exercise gate and required cleanliness independently; no-dependent read counts needed.
+R2-02	docs/verification/m3-second-correction-criteria.md:8	WP02	5	Supply exact seven common-envelope mutations and prove no safe prior transaction started.
+R2-03	docs/verification/m3-second-correction-criteria.md:9	WP02	5	Invalid overridden setting must still reject with null validation facts and exact prior output.
+R2-04	docs/verification/m3-second-correction-criteria.md:10	WP02	6	Cleanup versus envelope construction differ in stage and destination state; both preserve verified new bytes.
+R2-05	docs/verification/m3-second-correction-criteria.md:11	WP02	4	Truncated JSON independent from disk state and from exit delivery.
+R2-06	docs/verification/m3-second-correction-criteria.md:12	WP03	8	Expand each A–F admission branch, native identity and no-ID/D52 denial separately; see 001 and 007.
+R2-07	docs/verification/m3-second-correction-criteria.md:13	WP03	18	Recovery must distinguish restored O, adopted S, both damaged and no subsequent transaction.
+R2-08	docs/verification/m3-second-correction-criteria.md:14	WP04	6	Released-array order and content at cap are independent from per-record detail clipping and corruption.
+R2-09	docs/verification/m3-second-correction-criteria.md:15	WP04	5	Positive authored and negative incidental sentinels must reach distinct sinks and exact normalized copy.
+R2-10	docs/verification/m3-second-correction-criteria.md:16	WP09	2	Explicit audience/destination denial despite technical eligibility, with unchanged old site bytes.
+R2-11	docs/verification/m3-second-correction-criteria.md:17	WP04	4	Separate authorized media bytes, aliases, malformed media, external references and workspace origin.
+R2-12	docs/verification/m3-second-correction-criteria.md:18	WP04	4	Independent percent-encoded path oracle; dirty correspondence limitation visible.
+R2-13	docs/verification/m3-second-correction-criteria.md:19	WP04	9	Script ignored-byte and classification variants, verify both payload replay and independent authorization.
+R2-14	docs/verification/m3-second-correction-criteria.md:20	WP05	4	Ten-type, one-type, and diagnostic-only static routes and applicable scopes directly crawlable.
+R2-15	docs/verification/m3-second-correction-criteria.md:21	WP05	5	Shared generated catalogue lacks actor and derives_from edges; criterion-specific materialization required.
+R2-16	docs/verification/m3-second-correction-criteria.md:22	WP06	6	Pin per-type fixture and preference differences through reload; exact controller fields and filters.
+R2-17	docs/verification/m3-second-correction-criteria.md:23	WP07	3	Favorite, explicit list and annotation have separate mutations and immutable engineering bytes.
+R2-18	docs/verification/m3-second-correction-criteria.md:24	WP06	8	Shared fixture can support comparison if A/B arrangement selects exact population and excludes linked/personal text.
+R2-19	docs/verification/m3-second-correction-criteria.md:25	WP06	63	Operator vectors replayed; product filter requires exact independent five-row fixture, not default catalogue.
+R2-20	docs/verification/m3-second-correction-criteria.md:26	WP05	4	Prove exact scoped negative vs unknown vs unavailable independently from global counts.
+R2-21	docs/verification/m3-second-correction-criteria.md:27	WP05	7	Need private saved filter vs public preview URL and reset/retained view observations.
+R2-22	docs/verification/m3-second-correction-criteria.md:28	WP06	4	Missing optional tags vs type-inapplicable method and copy-preserved authored order.
+R2-23	docs/verification/m3-second-correction-criteria.md:29	WP06	4	Graph recipe lacks test T and the typed verifying edge; see 007.
+R2-24	docs/verification/m3-second-correction-criteria.md:30	WP06	5	Graph recipe lacks verifying T and both required B/C direct incoming edges to A.
+R2-25	docs/verification/m3-second-correction-criteria.md:31	WP06	8	Pin separate canonical and hierarchy directions; generated diamond authored directions differ from canonical criterion.
+R2-26	docs/verification/m3-second-correction-criteria.md:32	WP06	4	Later generation missing D and malformed share need explicit second inputs and unchanged private data.
+R2-27	docs/verification/m3-second-correction-criteria.md:33	WP06	6	Generated hierarchy edges fit reverse traversal; pin exact ordered occurrence and canonical IDs.
+R2-28	docs/verification/m3-second-correction-criteria.md:34	WP06	14	Unit and integration boundaries split correctly; explicit five-state and known-absent result.
+R2-29	docs/verification/m3-second-correction-criteria.md:35	WP05	4	Exact record and sidecar selection, unrelated rows absence and global artifactless reachability are separate.
+R2-30	docs/verification/m3-second-correction-criteria.md:36	WP05	5	Specify exact expected 43 definition/15 policy rows and incomplete rule data on independent inputs.
+R2-31	docs/verification/m3-second-correction-criteria.md:37	WP06	6	Bind clipping and usage to released declarations, independent of hygiene status.
+R2-32	docs/verification/m3-second-correction-criteria.md:38	WP06	7	Establish zero opens and reads, then exact re-entry, memory-only loss on reload, no writes while disabled.
+R2-33	docs/verification/m3-second-correction-criteria.md:39	WP06	3	Cross each approved target/type applicability pair with appropriate legal fields; expansion currently grouped.
+R2-34	docs/verification/m3-second-correction-criteria.md:40	WP08	5	Equivalent export, changed/reverted current revision and distinct immutable conflict controls independently testable.
+R2-35	docs/verification/m3-second-correction-criteria.md:41	WP08	31	Fixture sequences cover main axes; extend to every ingress and separate present/deleted/suppressed states.
+R2-36	docs/verification/m3-second-correction-criteria.md:42	WP08	5	Assert no mutable remap of immutable entities, include later contradiction and no state change.
+R2-37	docs/verification/m3-second-correction-criteria.md:43	WP08	26	Receipt order, repeats, group metadata, restore/merge and suppressed replay are distinct observations.
+R2-38	docs/verification/m3-second-correction-criteria.md:44	WP08	2	Four presence/compatibility premises and omitted fingerprint each have explicit status expectation.
+R2-39	docs/verification/m3-second-correction-criteria.md:45	WP08	8	Bind exact scope to selected diagnostic; add all A–G independent fixtures with actual M2 adjudication premises.
+R2-40	docs/verification/m3-second-correction-criteria.md:46	WP08	5	Field vs artifact and context/progress retention are separate at each move/edit/reopen step.
+R2-41	docs/verification/m3-second-correction-criteria.md:47	WP08	408	Plan probes exact original and selected preimage; browser preview/export must have independent byte oracles.
+R2-42	docs/verification/m3-second-correction-criteria.md:48	WP08	406	Each missing mandatory field and each excluded optional value/hash needs a distinct sink oracle.
+R2-43	docs/verification/m3-second-correction-criteria.md:49	WP08	26	Exercise exact revision and known projection mismatch independently of late-original correlation.
+R2-44	docs/verification/m3-second-correction-criteria.md:50	WP08	12	Include each combined filter, disposition transition and distinct both-record readback; see 007.
+R2-45	docs/verification/m3-second-correction-criteria.md:51	WP10	6	Released execution fixture and self-hosted report can supply independent actual record and edges.
+R2-46	docs/verification/m3-second-correction-criteria.md:52	WP10	5	Manual absent and failed device evidence independently prevent gate passage with automated CI pass retained.
+SEC-01	docs/architecture/m3-rendering.md:17	WP04	3	Authored positive and incidental negative sentinel oracles are distinct cross-render/copy boundaries.
+SEC-02	docs/architecture/m3-rendering.md:18	WP04	4	Escaping checks cover browser contexts and authored fidelity; separate external navigation as opt-in.
+SEC-03	docs/architecture/m3-rendering.md:19	WP04	4	Preserve exact format bytes and exercise unapproved engineering and workspace sources separately.
+SEC-04	docs/architecture/m3-rendering.md:20	WP04	26	Byte and decoder controls need actual valid format specimens and separate I/O fault.
+SEC-05	docs/architecture/m3-rendering.md:21	WP04	4	Clean and dirty link states have a literal encoded-link oracle without network access.
+SEC-06	docs/architecture/m3-rendering.md:22	WP04	4	Selected export and engineering tree hashes independent of inert text and unselected private record.
+SEC-07	docs/architecture/m3-rendering.md:23	WP09	2	Exact authorization denial independent of local eligibility; old site preserved.
+ST-A01	docs/architecture/m3-status.md:55	WP05	7	Released 57-warning control supplies real counts and warning-only eligible condition.
+ST-A02	docs/architecture/m3-status.md:56	WP05	5	Usable waiver fixture distinguishes severity from waived/outcome totals.
+ST-A03	docs/architecture/m3-status.md:57	WP05	3	Retained selected totals and detail completeness are independent.
+ST-A04	docs/architecture/m3-status.md:58	WP05	4	Early terminal rejection retains sourced diagnostic and unavailable graph/policy aggregates.
+ST-A05	docs/architecture/m3-status.md:59	WP05	3	Missing shard, present empty and known-zero relation require distinct fixture states.
+ST-A06	docs/architecture/m3-status.md:60	WP05	3	Theme/no-JS checks must preserve all mandatory states and available navigation.
+ST-A07	docs/architecture/m3-status.md:61	WP05	3	Independent declared usage survives both disabled hygiene and clipped selected rows.
+ST-A08	docs/architecture/m3-status.md:62	WP05	11	Independently bind all cleanliness states and exit1 without destructive gate failure.
+UI-01	docs/architecture/m3-consultation.md:48	WP05	3	All authored fields across ten types and direct tuple populations available without JavaScript.
+UI-02	docs/architecture/m3-consultation.md:49	WP05	4	Long ID fixture and collision injection have independent canonical ID digest oracle.
+UI-03	docs/architecture/m3-consultation.md:50	WP05	4	Nested/offline nominal, mixed/missing shards and ordinary HTTP capability need explicit lanes.
+UI-04	docs/architecture/m3-consultation.md:51	WP06	4	Title/phrase/exact ID/Unicode tests suitable, and related/personal exclusions independent.
+UI-05	docs/architecture/m3-consultation.md:52	WP06	4	Private predicate evaluated only for applicable active workspace and never emitted in shared URL.
+UI-06	docs/architecture/m3-consultation.md:53	WP06	4	Presentation cycle fixture isolated from valid engineering; depth and edge types independent.
+UI-07	docs/architecture/m3-consultation.md:54	WP06	5	Diamond counts unique IDs and does not synthesize transitive tuples.
+UI-08	docs/architecture/m3-consultation.md:55	WP06	3	Known truncation vs unknown remainder uses separate work limits and preserves static alternatives.
+UI-09	docs/architecture/m3-consultation.md:56	WP06	3	Saved query reevaluation vs fixed list and mandatory visibility have independent checks.
+WS-01	docs/architecture/m3-workspace-identity.md:37	WP07	3	Verify both origin and project partition plus same UUID display-name change.
+WS-02	docs/architecture/m3-workspace-identity.md:38	WP07	3	D52 diagnostic-only valid UUID can reopen, no-ID/invalid ID must not touch private storage.
+WS-03	docs/architecture/m3-workspace-identity.md:39	WP07	3	Independent review lists must not coalesce states for same artifact.
+WS-04	docs/architecture/m3-workspace-identity.md:40	WP08	3	Exact repeat versus modified immutable key and rollback checks.
+WS-05	docs/architecture/m3-workspace-identity.md:41	WP07	3	Merge ID, restore ID/new token, removal set and cancel control independently observable.
+WS-06	docs/architecture/m3-workspace-identity.md:42	WP07	4	Each conflict choice has separate state oracle; immutable conflicts preserve originals.
+WS-07	docs/architecture/m3-workspace-identity.md:43	WP08	4	Tombstones and replay through all entry points plus explicit replacement and erase.
+WS-08	docs/architecture/m3-workspace-identity.md:44	WP07	3	Two-tab CAS and failure need last-committed readback and renewed preview when effects differ.
+WS-09	docs/architecture/m3-workspace-identity.md:45	WP07	3	Validation/operational negatives separately checked; storage state must remain recoverable.
+WS-10	docs/architecture/m3-workspace-identity.md:46	WP08	3	Selected immutable record and exclusions independently checkable without repository access.

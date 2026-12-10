@@ -1,0 +1,12 @@
+Observed metadata, no installation or native device test.
+Python: https://raw.githubusercontent.com/actions/python-versions/main/versions-manifest.json: 3.11.9, 3.12.10, 3.13.5, 3.14.0 present.
+Playwright 1.58.2 package registry manifests: see playwright-browsers.json (1208/1509/2248).
+Chrome: https://raw.githubusercontent.com/GoogleChromeLabs/chrome-for-testing/main/data/known-good-versions.json: 145.0.7632.6 revision 1568190 and 145.0.7632.117 present for desktop distribution catalogue.
+Edge: https://api.github.com/repos/microsoft/winget-pkgs/contents/manifests/m/Microsoft/Edge: 145.0.3800.58 present.
+Firefox: https://api.github.com/repos/microsoft/winget-pkgs/contents/manifests/m/Mozilla/Firefox: 146.0.1 present.
+macOS: https://raw.githubusercontent.com/littlebyteorg/appledb/main/osFiles/macOS/24x%20-%2015.x/24G84.json: 15.6, 24G84, MacBookAir10,1.
+iOS: https://raw.githubusercontent.com/littlebyteorg/appledb/main/osFiles/iOS/23x%20-%2026.x/23A341.json: 26.0, 23A341, iPhone15,4.
+NVDA: git ls-remote --tags https://github.com/nvaccess/nvda.git '*2025.3*': release-2025.3.2 peeled d9e5e051597ce824861b72a8a68cc1e56c13d0fb.
+TalkBack: git ls-remote https://github.com/google/talkback.git HEAD: 229212fdf5842191d0a93fc95d9ca1423b346866; version.gradle declares TfPu_release_16_2.
+Android source: git ls-remote https://github.com/aosp-mirror/platform_manifest.git 'refs/tags/android-16.0.0_r1*': peeled 2e764235335a27ee8cc8efc16baef4c0f6a5b3fe.
+These observations do not establish local acquisition of native APFS/NTFS machines or exact proprietary mobile packages.
