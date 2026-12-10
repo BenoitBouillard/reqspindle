@@ -17,3 +17,5 @@ Use provider-independent CLI results, reference workflows, controlled projection
 
 ## Alternatives and consequences
 Reject provider-specific generator profiles and automatic deployment from untrusted contributions. Requires documented reproducibility, security and independent acceptance evidence.
+
+D40, D43 and D44 establish authored disclosure responsibility, exact payload authorization and verified managed replacement. See [output and publication contract](../architecture/m3-output-publication.md). Technical eligibility and isolated deployment rehearsal never grant official publication authority.
