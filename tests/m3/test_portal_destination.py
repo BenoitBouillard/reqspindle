@@ -124,3 +124,40 @@ def test_pinned_native_identity_survives_no_clobber_rename(tmp_path):
         with directory.directory("before") as opened:
             assert identity_for_handle(opened.descriptor) != identity
     assert identity.wire()["inode"].isdigit()
+
+
+def test_published_intent_reopens_with_exact_physical_binding(tmp_path):
+    from reqspindle.filesystem import open_directory
+    from reqspindle.portal.destination import lock_journal_anchor
+    from reqspindle.portal.journal import control_leaves, publish_initial_intent, read_bound_journal
+    from reqspindle.portal.native_identity import identity_for_handle
+
+    project = tmp_path / "source"
+    project.mkdir()
+    target = tmp_path / "missing" / "portal"
+    nonce = "12345678-0000-4000-8000-000000000311"
+    with open_directory(project) as root:
+        with lock_journal_anchor(target) as (plan, found):
+            assert found is None
+            record = {
+                "journal_version": 1, "nonce": nonce, "phase": "staging",
+                "root": identity_for_handle(root.descriptor).wire(),
+                "anchor": identity_for_handle(plan.anchor.descriptor).wire(),
+                "parent": None, "destination_suffix": ["missing", "portal"], "active_leaf": "portal",
+                **control_leaves("portal", nonce), "previous": {"state": "absent"},
+                "stage_identity": None, "new_manifest_digest": None,
+                "old_association": None, "new_association": None, "owned_stage_entries": [],
+                "cleanup_inventory": [], "created_parents": [], "allocations": [],
+            }
+            name = publish_initial_intent(plan, root, record)
+            with pytest.raises(FileExistsError):
+                publish_initial_intent(plan, root, record)
+        target.parent.mkdir()
+        with lock_journal_anchor(target) as (plan, found):
+            assert found == name
+            assert read_bound_journal(plan, root, found) == record
+        with open_directory(target.parent) as foreign_root:
+            with lock_journal_anchor(target) as (plan, found):
+                with pytest.raises(UnsafeDestination, match="project root identity"):
+                    read_bound_journal(plan, foreign_root, found)
+    assert not target.exists()
