@@ -23,14 +23,19 @@ ENVIRONMENT = Environment(
     keep_trailing_newline=True,
 )
 NAVIGATION = (
-    ("index.html", "Overview"),
-    ("catalogue/index.html", "Catalogue"),
+    ("index.html", "Overview", ("global", "provenance")),
+    ("catalogue/index.html", "Artifacts", ("catalogue", "artifact")),
+    ("graph/index.html", "Traceability", ("graph", "decomposition")),
+    ("diagnostics/index.html", "Validation", ("diagnostics", "rules", "waivers")),
+)
+TRACEABILITY_LINKS = (
+    ("graph/index.html", "Relationship graph"),
+    ("decomposition/index.html", "Requirement hierarchy"),
+)
+VALIDATION_LINKS = (
     ("diagnostics/index.html", "Diagnostics"),
     ("rules/index.html", "Rules and policies"),
     ("waivers/index.html", "Waivers"),
-    ("provenance/index.html", "Provenance"),
-    ("graph/index.html", "Relationships"),
-    ("decomposition/index.html", "Decomposition"),
 )
 
 
@@ -41,6 +46,7 @@ class Row:
     subtitle: str | None = None
     data: str | None = None
     url: str | None = None
+    related: tuple[str, str] | None = None
 
 
 def _bytes(name):
@@ -84,10 +90,14 @@ def _status(proof):
 
 def _diagnostic_rows(records, routes):
     for ordinal, record in enumerate(records):
-        outcome = record.get("outcome") or "No outcome"
-        identity = record["artifact_id"] or "No artifact"
-        yield Row(f"diagnostic-{ordinal}", record["code"], f'{record["severity"]} · {outcome} · {identity}',
-                  _json(record), routes.get(record["artifact_id"]))
+        identity = record["artifact_id"]
+        subtitle = " · ".join((record["severity"].capitalize(), record["code"],
+                               record.get("outcome") or "No outcome"))
+        route = routes.get(identity)
+        if route is None:
+            subtitle += f' · {identity or "No artifact"}'
+        yield Row(f"diagnostic-{ordinal}", record["message"], subtitle, _json(record),
+                  related=(route, identity) if route else None)
 
 
 def _json(value):
@@ -96,9 +106,10 @@ def _json(value):
 
 def _catalogue_rows(entries, routes, *, detailed=False):
     return tuple(
-        Row(f"artifact-{ordinal}", entry["record"]["id"], entry["record"]["title"],
-            _json(entry["record"]) if detailed else None, url=routes[entry["record"]["id"]])
-        for ordinal, entry in enumerate(entries)
+        Row(f"artifact-{ordinal}", record["title"],
+            " · ".join((record["id"], record["type"].replace("_", " ").capitalize(), record["status"])),
+            _json(record) if detailed else None, url=routes[record["id"]])
+        for ordinal, record in enumerate(entry["record"] for entry in entries)
     )
 
 
@@ -119,7 +130,7 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version):
     bootstrap = write_portal_data(proof, generation_id, sink)
     render = ENVIRONMENT.get_template("status.html")
     semantic = proof["input"]
-    status = _status(proof)
+    status = dict(_status(proof))
     theme = semantic["options"]["presentation.theme"]["value"]
     size = semantic["options"]["presentation.page_size"]["value"]
     graph = semantic["graph"]
@@ -129,19 +140,25 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version):
         raise ValueError("Artifact route collision")
 
     def page(path, title, *, unavailable=None, rows=(), first_row=1, pages=(),
-             rows_title="Records", sections=(), links=(), record=None, source_urls=(), authored_urls=()):
+             rows_title="Records", sections=(), links=(), record=None, source_urls=(), authored_urls=(),
+             verifying_tests=()):
         segments = path.split("/")
         view = "artifact" if record else "global" if path == "index.html" else segments[0]
         artifact_type = segments[1] if view == "catalogue" and segments[1] in TYPES else ""
         if view not in {"artifact", "global", "catalogue", "diagnostics", "rules", "waivers", "graph", "decomposition"}:
             view = ""
+        context = segments[0]
+        subnavigation = (TRACEABILITY_LINKS if context in {"graph", "decomposition"} else
+                         VALIDATION_LINKS if context in {"diagnostics", "rules", "waivers"} else ())
         html = render.render(
             title=title, theme=theme, generation_id=generation_id, css=css_path, navigation=NAVIGATION,
+            subnavigation=subnavigation, context="artifact" if record else view or context,
             bootstrap=bootstrap, js=js_path, view=view, artifact_id=record["id"] if record else "",
             artifact_type=artifact_type, source_urls=source_urls, authored_urls=authored_urls,
             page=path, href=lambda target: relpath(target, dirname(path) or "."), status=status,
             rows=rows, rows_title=rows_title, first_row=first_row, sections=sections, links=links,
-            pages=pages, unavailable=unavailable,
+            pages=pages, unavailable=unavailable, record=record, graph_available=graph is not None,
+            verifying_tests=verifying_tests, page_size=size,
         )
         sink.write(path, html.encode("utf-8"))
 
@@ -189,24 +206,25 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version):
     listing("provenance", "Provenance", provenance_rows, empty="Provenance is unavailable.")
 
     if graph is None:
-        for directory, label in (("catalogue", "Catalogue"), ("graph", "Relationships"),
-                                 ("decomposition", "Decomposition")):
+        for directory, label in (("catalogue", "Artifacts"), ("graph", "Relationship graph"),
+                                 ("decomposition", "Requirement hierarchy")):
             page(f"{directory}/index.html", label, unavailable="Engineering graph is unavailable.")
         return
 
     type_links = tuple((f"catalogue/{name}/index.html", name.replace("_", " ").capitalize())
                        for name in sorted(TYPES))
     catalogue = _catalogue_rows(entries, routes)
-    listing("catalogue", "Catalogue", catalogue, empty="No artifacts.", links=type_links)
+    listing("catalogue", "Artifacts", catalogue, empty="No artifacts.", links=type_links)
     for name in sorted(TYPES):
         rows = _catalogue_rows((entry for entry in entries if entry["record"]["type"] == name), routes, detailed=True)
-        listing(f"catalogue/{name}", name.replace("_", " ").capitalize(), rows,
+        label = "Requirements" if name == "requirement" else name.replace("_", " ").capitalize()
+        listing(f"catalogue/{name}", label, rows,
                 empty="No artifacts of this type.", links=type_links)
-    listing("graph", "Relationships", catalogue, empty="No artifacts.")
+    listing("graph", "Relationship graph", catalogue, empty="No artifacts.")
     roots = _catalogue_rows((entry for entry in entries if not any(
         edge["type"] == "derives_from" for edge in entry["record"].get("relationships", ())
     )), routes)
-    listing("decomposition", "Decomposition", roots, empty="No decomposition roots.")
+    listing("decomposition", "Requirement hierarchy", roots, empty="No decomposition roots.")
 
     by_id = {entry["record"]["id"]: entry for entry in entries}
     selected = {}
@@ -232,6 +250,8 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version):
             kind = by_id[source]["record"]["relationships"][edge["edge_index"]]["type"]
             related_groups.setdefault(("Incoming", kind), []).append(
                 (routes[source], identity_label(source)))
+        verifying_tests = (related_groups.pop(("Incoming", "verifies"), ())
+                           if record["type"] == "requirement" else ())
         related = tuple(
             (f"relationships-{direction.lower()}-{kind}", f"{direction} · {kind}", None, None, links)
             for (direction, kind), links in sorted(related_groups.items())
@@ -267,8 +287,7 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version):
             "Policy evaluation": "Available" if semantic["results"] is not None else "Unavailable",
         }
         page(path, record["title"], record=record, source_urls=source_urls,
-             authored_urls=authored_urls, sections=(
-            ("overview", "Overview", None, _json({key: record[key] for key in ("id", "type", "status")}), ()),
+             authored_urls=authored_urls, verifying_tests=verifying_tests, sections=(
             ("authored", "Authored content", body, _json({key: value for key, value in record.items()
                                                         if key not in {"body", "relationships"}}), ()),
             ("relationships", "Relationships", None, _json({"outgoing": outgoing, "incoming": incoming}), ()),
