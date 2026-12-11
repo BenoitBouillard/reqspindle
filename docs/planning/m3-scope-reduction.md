@@ -1,6 +1,6 @@
 # M3 scope reduction — Engineering Portal
 
-Owner decision, 2026-12-10: reduce M3 to a practical read-only static engineering portal. The owner explicitly approved the seven complementary decisions below and requested this specification update on GitHub. This is a reviewable specification revision, not approval of the revised implementation plan or renewed implementation authorization.
+Owner decision, 2026-12-10: reduce M3 to a practical read-only static engineering portal. The owner explicitly approved the seven complementary decisions below and requested this specification update on GitHub. The reduced baseline and plan have subsequently been approved; see [renewed approval](../reviews/m3-reduced-approval.md).
 
 ## Scope
 
@@ -16,7 +16,7 @@ Retain static generation, dashboard, catalogues, full-text search, positive filt
 
 ## Disposition of original requirements
 
-All IDs use RSP-REQ-. The 36 retained and 30 simplified requirements remain assigned to M3 (66 total). The 27 deferred requirements remain draft artifacts without a milestone; do not treat them as release obligations or assign a future delivery date. Changed retained records 085, 097, 108 and 125 are also in review (scope wording or removal of workspace allocation).
+All IDs use RSP-REQ-. The 36 retained and 30 simplified requirements remain assigned to M3 (66 total). The 27 deferred requirements remain draft artifacts without a milestone; do not treat them as release obligations or assign a future delivery date. Changed retained records 085, 097, 108 and 125 were also reviewed (scope wording or removal of workspace allocation) and are now approved.
 
 | Disposition | IDs |
 | --- | --- |
@@ -28,6 +28,6 @@ Six active use cases: UC-017–021 and UC-025. UC-022–024 and CMP-009/IFC-004 
 
 ## Baselines and authority
 
-Original approved specification: `f923f8579c185fb8707a454774b288882520c8c9`; approved engineering baseline: `1e3fbd4fefce746599a01daf8f05da36a8228124`; original approved plan: `96ca23abf2041f3f399cff5704f09b2245487e7e`; plan approval: `857601429bd2b696bf8d396a817e696ce1fac7ca`. All historical review and approval records remain intact. The original implementation authorization (reported as `15c52b8`) is suspended for this transition. Preserve the partial implementation on work; its exact current commit must be verified by Codex before adapting code.
+Original approved specification: `f923f8579c185fb8707a454774b288882520c8c9`; approved engineering baseline: `1e3fbd4fefce746599a01daf8f05da36a8228124`; original approved plan: `96ca23abf2041f3f399cff5704f09b2245487e7e`; plan approval: `857601429bd2b696bf8d396a817e696ce1fac7ca`. All historical review and approval records remain intact. The original implementation authorization (reported as `15c52b8`) is superseded by the renewed authorization. Preserve the partial implementation at `5395acf031689399ab8772d03ecaad1dbd1b9d69` in work history.
 
-The [reduced portal contract](../architecture/m3-portal.md), current [requirements](../requirements/m3.yaml) and [acceptance cases](../../tests/acceptance/m3.yaml) replace the original M3 functional obligations for this review candidate. Earlier M3 decisions and detailed contracts are historical wherever inconsistent. The implementation plan and its numerical budgets require revision by Codex; do not implement against the old plan. No runtime, release or official publication is authorized by this revision.
+The [reduced portal contract](../architecture/m3-portal.md), current [requirements](../requirements/m3.yaml) and [acceptance cases](../../tests/acceptance/m3.yaml) replace the original M3 functional obligations for the approved reduced milestone. Earlier M3 decisions and detailed contracts are historical wherever inconsistent. The revised four-increment implementation plan is approved; the original plan and budgets remain historical. Implementation and verification are authorized only for the reduced scope. No implementation acceptance, release or official publication is authorized.

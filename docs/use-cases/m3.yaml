@@ -3,7 +3,7 @@ artifacts:
   - id: RSP-UC-017
     type: use_case
     title: "Build and inspect a portal"
-    status: in_review
+    status: approved
     description: "Developer builds into a new or empty destination and inspects independent validation, generation and eligibility results. Normal invalid data with valid configuration may yield diagnostic-only output; invalid configuration or operational failure prevents successful generation."
     relationships:
       - {type: involves, target: RSP-ACT-003}
@@ -81,7 +81,7 @@ artifacts:
   - id: RSP-UC-025
     type: use_case
     title: "Verify the M3 release"
-    status: in_review
+    status: approved
     description: "Verification engineer checks the installed package, representative fixtures, essential security, repeat generation, browser usability and self-hosting; independent review and human acceptance precede release."
     relationships:
       - {type: involves, target: RSP-ACT-004}

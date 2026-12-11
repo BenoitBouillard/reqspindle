@@ -1,6 +1,6 @@
 # Revised M3 implementation plan — read-only Engineering Portal
 
-**Status** Ready for combined independent specification and plan review. Implementation is suspended pending renewed human authorization.
+**Status** Approved; implementation authorized under the reduced scope. See [renewed approval](../reviews/m3-reduced-approval.md).
 
 ## Inputs and boundaries
 

@@ -1,4 +1,4 @@
-# M3 — Engineering Portal (reduced specification, in review)
+# M3 — Engineering Portal (approved reduced specification)
 
 See the [owner's scope reduction](../planning/m3-scope-reduction.md), [requirements](../requirements/m3.yaml) and [acceptance catalogue](../../tests/acceptance/m3.yaml). This contract replaces the original detailed M3 architecture contracts for the revised milestone. M1/M2 public behavior and limits remain unchanged.
 

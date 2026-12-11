@@ -3,7 +3,7 @@ artifacts:
   - id: RSP-TST-034
     type: test_case
     title: "Read-only engineering boundaries"
-    status: in_review
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -33,7 +33,7 @@ artifacts:
   - id: RSP-TST-036
     type: test_case
     title: "Hybrid navigation"
-    status: in_review
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -48,7 +48,7 @@ artifacts:
   - id: RSP-TST-037
     type: test_case
     title: "Dashboard"
-    status: in_review
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -64,7 +64,7 @@ artifacts:
   - id: RSP-TST-038
     type: test_case
     title: "Catalogues"
-    status: in_review
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -79,7 +79,7 @@ artifacts:
   - id: RSP-TST-039
     type: test_case
     title: "Search and filters"
-    status: in_review
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -97,7 +97,7 @@ artifacts:
   - id: RSP-TST-040
     type: test_case
     title: "Artifact details and stable URLs"
-    status: in_review
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -126,7 +126,7 @@ artifacts:
   - id: RSP-TST-042
     type: test_case
     title: "Relationship navigation"
-    status: in_review
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -143,7 +143,7 @@ artifacts:
   - id: RSP-TST-043
     type: test_case
     title: "Graph and hierarchy"
-    status: in_review
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -175,7 +175,7 @@ artifacts:
   - id: RSP-TST-045
     type: test_case
     title: "Diagnostic explorer"
-    status: in_review
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -195,7 +195,7 @@ artifacts:
   - id: RSP-TST-046
     type: test_case
     title: "Rules, policies and waivers"
-    status: in_review
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -231,7 +231,7 @@ artifacts:
   - id: RSP-TST-048
     type: test_case
     title: "Provenance"
-    status: in_review
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -248,7 +248,7 @@ artifacts:
   - id: RSP-TST-049
     type: test_case
     title: "Build modes and configuration rejection"
-    status: in_review
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -265,7 +265,7 @@ artifacts:
   - id: RSP-TST-050
     type: test_case
     title: "Build results and eligibility"
-    status: in_review
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -305,7 +305,7 @@ artifacts:
   - id: RSP-TST-052
     type: test_case
     title: "Single-run normalized input"
-    status: in_review
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -319,7 +319,7 @@ artifacts:
   - id: RSP-TST-053
     type: test_case
     title: "Offline static portal and distribution"
-    status: in_review
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -364,7 +364,7 @@ artifacts:
   - id: RSP-TST-056
     type: test_case
     title: "Portal settings"
-    status: in_review
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -379,7 +379,7 @@ artifacts:
   - id: RSP-TST-057
     type: test_case
     title: "Safe rendering and data fidelity"
-    status: in_review
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -412,7 +412,7 @@ artifacts:
   - id: RSP-TST-059
     type: test_case
     title: "Safe destination"
-    status: in_review
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -427,7 +427,7 @@ artifacts:
   - id: RSP-TST-060
     type: test_case
     title: "Usability and practical bounds"
-    status: in_review
+    status: approved
     milestone: M3
     method: manual
     level: acceptance
@@ -457,7 +457,7 @@ artifacts:
   - id: RSP-TST-062
     type: test_case
     title: "Repeatable generation"
-    status: in_review
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -488,7 +488,7 @@ artifacts:
   - id: RSP-TST-064
     type: test_case
     title: "CI and hosting"
-    status: in_review
+    status: approved
     milestone: M3
     method: automated
     level: acceptance
@@ -540,7 +540,7 @@ artifacts:
   - id: RSP-TST-067
     type: test_case
     title: "Verification and governance"
-    status: in_review
+    status: approved
     milestone: M3
     method: manual
     level: acceptance
@@ -1275,7 +1275,7 @@ artifacts:
   - id: RSP-TST-120
     type: test_case
     title: "Installed-wheel self-hosting"
-    status: in_review
+    status: approved
     milestone: M3
     method: automated
     level: acceptance

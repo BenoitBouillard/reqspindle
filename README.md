@@ -42,7 +42,7 @@ For a clean-install check, install the wheel in a separate fresh virtual environ
 | Product vision and scope | [Vision](docs/vision/vision.md) |
 | Actors and use cases | [Actors](docs/actors/actors.yaml), [use cases](docs/use-cases/use-cases.yaml) |
 | Requirements | [Requirements](docs/requirements/requirements.yaml), [M3 requirements](docs/requirements/m3.yaml) |
-| M3 specification in review | [Reduced scope](docs/planning/m3-scope-reduction.md), [portal contract](docs/architecture/m3-portal.md), [acceptance cases](tests/acceptance/m3.yaml) |
+| M3 approved specification | [Reduced scope](docs/planning/m3-scope-reduction.md), [portal contract](docs/architecture/m3-portal.md), [acceptance cases](tests/acceptance/m3.yaml) |
 | Artifact format and authoring rules | [Data model](docs/architecture/data-model.md), [conventions](docs/architecture/conventions.md), [JSON Schemas](schemas/) |
 | Traceability and architecture | [Traceability](docs/architecture/traceability.md), [architecture](docs/architecture/architecture.md), [decision records](docs/decisions/) |
 | M1 public contract | [Local input and Git](docs/architecture/m1-local-input.md), [CLI and reports](docs/architecture/m1-report.md), [report examples](examples/reports/) |
