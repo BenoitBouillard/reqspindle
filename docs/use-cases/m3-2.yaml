@@ -1,0 +1,37 @@
+schema_version: '0.1'
+artifacts:
+  - id: RSP-UC-026
+    type: use_case
+    title: "Start engineering in a new project"
+    status: draft
+    tags: [M3.2]
+    description: "An engineer or coding agent installs a known tool version, initializes a local Git project without inventing artifacts, and verifies that the empty engineering collection is structurally valid before adding the first real actor or use case."
+    relationships:
+      - {type: involves, target: RSP-ACT-001}
+      - {type: involves, target: RSP-ACT-002}
+      - {type: involves, target: RSP-ACT-003}
+      - {type: involves, target: RSP-ACT-007}
+  - id: RSP-UC-027
+    type: use_case
+    title: "Identify and allocate an artifact identifier"
+    status: draft
+    tags: [M3.2]
+    description: "An author or coding agent requests a candidate identifier in an authorized namespace and artifact type, checks the scope and limitations of the result, and records the new artifact through Git review without silently reusing historical identifiers."
+    relationships:
+      - {type: involves, target: RSP-ACT-001}
+      - {type: involves, target: RSP-ACT-002}
+      - {type: involves, target: RSP-ACT-003}
+      - {type: involves, target: RSP-ACT-007}
+  - id: RSP-UC-028
+    type: use_case
+    title: "Adopt ReqSpindle incrementally"
+    status: draft
+    tags: [M3.2]
+    description: "An engineer or coding agent follows version-matched guidance for either a new product or a bounded slice of an existing product, selects effective policies, and creates draft artifacts with explicit provenance and human review without confusing structural links with verification evidence."
+    relationships:
+      - {type: involves, target: RSP-ACT-001}
+      - {type: involves, target: RSP-ACT-002}
+      - {type: involves, target: RSP-ACT-003}
+      - {type: involves, target: RSP-ACT-004}
+      - {type: involves, target: RSP-ACT-006}
+      - {type: involves, target: RSP-ACT-007}

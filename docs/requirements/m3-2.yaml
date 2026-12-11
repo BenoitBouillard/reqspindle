@@ -1,0 +1,149 @@
+schema_version: '0.1'
+artifacts:
+  - id: RSP-REQ-200
+    type: requirement
+    title: "Installed version identification"
+    status: draft
+    tags: [M3.2]
+    description: "ReqSpindle shall provide a global version option that reports the installed tool version and exits successfully without reading project configuration, artifacts or Git."
+    relationships:
+      - {type: addresses, target: RSP-UC-026}
+      - {type: addresses, target: RSP-UC-028}
+      - {type: allocated_to, target: RSP-CMP-001}
+  - id: RSP-REQ-201
+    type: requirement
+    title: "Safe project initialization"
+    status: draft
+    tags: [M3.2]
+    description: "ReqSpindle shall provide an explicit, noninteractive initialization command that creates a valid single-source project configuration and a documented starter layout for a supplied project name and namespace in an authorized ordinary Git worktree."
+    relationships:
+      - {type: addresses, target: RSP-UC-026}
+      - {type: allocated_to, target: RSP-CMP-001}
+      - {type: allocated_to, target: RSP-CMP-002}
+  - id: RSP-REQ-202
+    type: requirement
+    title: "Non-destructive initialization"
+    status: draft
+    tags: [M3.2]
+    description: "Initialization shall refuse conflicting existing destinations and unsafe paths without overwriting existing files, executing project content, accessing the network, creating fake artifacts or committing changes."
+    relationships:
+      - {type: addresses, target: RSP-UC-026}
+      - {type: allocated_to, target: RSP-CMP-001}
+      - {type: allocated_to, target: RSP-CMP-002}
+  - id: RSP-REQ-203
+    type: requirement
+    title: "Validation of a genuinely empty collection"
+    status: draft
+    tags: [M3.2]
+    description: "ReqSpindle shall accept a valid configured single-source Git project with a resolvable HEAD and zero eligible artifacts as a complete empty collection, with zero nodes and edges, provided discovery and all applicable validation checks succeed."
+    relationships:
+      - {type: addresses, target: RSP-UC-001}
+      - {type: addresses, target: RSP-UC-026}
+      - {type: allocated_to, target: RSP-CMP-002}
+      - {type: allocated_to, target: RSP-CMP-003}
+      - {type: allocated_to, target: RSP-CMP-004}
+  - id: RSP-REQ-204
+    type: requirement
+    title: "Empty YAML artifact bundles"
+    status: draft
+    tags: [M3.2]
+    description: "ReqSpindle shall accept an explicitly empty artifacts sequence in a supported YAML envelope without creating any artifact or suppressing schema, discovery or relationship errors in other inputs."
+    relationships:
+      - {type: addresses, target: RSP-UC-001}
+      - {type: addresses, target: RSP-UC-026}
+      - {type: allocated_to, target: RSP-CMP-002}
+      - {type: allocated_to, target: RSP-CMP-003}
+  - id: RSP-REQ-205
+    type: requirement
+    title: "Diagnostic severity in text output"
+    status: draft
+    tags: [M3.2]
+    description: "For each emitted diagnostic, the human-readable validation report shall identify its original severity and distinguish a waived policy violation from an unwaived one."
+    relationships:
+      - {type: addresses, target: RSP-UC-001}
+      - {type: addresses, target: RSP-UC-015}
+      - {type: allocated_to, target: RSP-CMP-004}
+  - id: RSP-REQ-206
+    type: requirement
+    title: "Concise validation presentation"
+    status: draft
+    tags: [M3.2]
+    description: "ReqSpindle shall offer a concise human-readable validation view that avoids repeating the full effective-policy table while preserving the validation outcome, integrity, evaluation and diagnostic completeness, counts, emitted diagnostics and access to detailed policy information."
+    relationships:
+      - {type: addresses, target: RSP-UC-001}
+      - {type: addresses, target: RSP-UC-015}
+      - {type: allocated_to, target: RSP-CMP-001}
+      - {type: allocated_to, target: RSP-CMP-004}
+  - id: RSP-REQ-207
+    type: requirement
+    title: "Candidate identifier discovery"
+    status: draft
+    tags: [M3.2]
+    description: "ReqSpindle shall provide a read-only, deterministic command that returns the next candidate identifier for an explicitly selected authorized namespace and artifact type using the defined observed identifier scope, including obsolete artifacts."
+    relationships:
+      - {type: addresses, target: RSP-UC-002}
+      - {type: addresses, target: RSP-UC-027}
+      - {type: allocated_to, target: RSP-CMP-001}
+      - {type: allocated_to, target: RSP-CMP-002}
+  - id: RSP-REQ-208
+    type: requirement
+    title: "Identifier scope and uncertainty"
+    status: draft
+    tags: [M3.2]
+    description: "Identifier discovery shall disclose which current records and Git history or refs were checked, refuse to claim a safe candidate if the required scope could not be inspected, and state that a candidate is not a reservation or guarantee against concurrent allocation or unseen history."
+    relationships:
+      - {type: addresses, target: RSP-UC-027}
+      - {type: allocated_to, target: RSP-CMP-001}
+      - {type: allocated_to, target: RSP-CMP-002}
+  - id: RSP-REQ-209
+    type: requirement
+    title: "Version-matched quick start"
+    status: draft
+    tags: [M3.2]
+    description: "ReqSpindle shall ship version-matched onboarding documentation describing supported Python and Git environments, reproducible version-pinned installation from a Git URL and a local checkout, installation verification, initial project setup, validation and exit codes, and supported Git layouts including the HEAD prerequisite."
+    relationships:
+      - {type: addresses, target: RSP-UC-026}
+      - {type: addresses, target: RSP-UC-028}
+      - {type: allocated_to, target: RSP-CMP-001}
+  - id: RSP-REQ-210
+    type: requirement
+    title: "Runnable single-source example"
+    status: draft
+    tags: [M3.2]
+    description: "ReqSpindle shall provide a reproducible single-source example with instructions to initialize an independent Git checkout and validate French-language draft actors and use cases without requiring requirements, architecture or tests; future multi-source examples shall be clearly identified as illustrative until supported."
+    relationships:
+      - {type: addresses, target: RSP-UC-026}
+      - {type: addresses, target: RSP-UC-028}
+      - {type: allocated_to, target: RSP-CMP-002}
+  - id: RSP-REQ-211
+    type: requirement
+    title: "Policy activation guidance"
+    status: draft
+    tags: [M3.2]
+    description: "ReqSpindle shall document with a concrete before-and-after example the interaction between contextual activation, explicit severity overrides and lifecycle status, including how to inspect effective policies during progressive adoption."
+    relationships:
+      - {type: addresses, target: RSP-UC-013}
+      - {type: addresses, target: RSP-UC-014}
+      - {type: addresses, target: RSP-UC-028}
+      - {type: allocated_to, target: RSP-CMP-001}
+      - {type: allocated_to, target: RSP-CMP-003}
+  - id: RSP-REQ-212
+    type: requirement
+    title: "Reusable agent onboarding guidance"
+    status: draft
+    tags: [M3.2]
+    description: "ReqSpindle shall provide versioned, reusable human and coding-agent guidance for new and existing projects, covering canonical relationship directions, namespace and identifier governance, draft and approval boundaries, source provenance, missing information and untracked behavior, and the distinction between linked tests and executed evidence."
+    relationships:
+      - {type: addresses, target: RSP-UC-002}
+      - {type: addresses, target: RSP-UC-028}
+      - {type: allocated_to, target: RSP-CMP-001}
+  - id: RSP-REQ-213
+    type: requirement
+    title: "Diagnostic message quality"
+    status: draft
+    tags: [M3.2]
+    description: "ReqSpindle shall use grammatically correct and actionable English diagnostic messages, including correcting the reported wording 'A actor needs'; message-only corrections shall preserve stable rule identifiers and semantics."
+    relationships:
+      - {type: addresses, target: RSP-UC-001}
+      - {type: addresses, target: RSP-UC-015}
+      - {type: allocated_to, target: RSP-CMP-004}
