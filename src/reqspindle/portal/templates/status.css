@@ -250,7 +250,7 @@ dd { margin: 0; overflow-wrap: anywhere; }
 pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 .skip { position: absolute; z-index: 1; transform: translateY(-150%); }
 .skip:focus { transform: none; background: var(--surface); padding: .5rem; }
-.listing-fallback[data-enhanced]:not(:has(:target)):not(:focus-within) { display: none; }
+.listing-fallback[data-enhanced] { display: none; }
 .catalogue-toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -585,3 +585,57 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
   .relationship-row { grid-template-columns: minmax(0, 1fr) auto; }
   .relationship-row > span:nth-child(2) { grid-row: 2; grid-column: 1 / -1; }
 }
+
+.health-counters { margin-block: 0 .6rem; }
+.health-counters a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem;
+  color: inherit;
+  text-underline-offset: .15em;
+}
+.health-counters strong {
+  margin-inline-start: auto;
+  font-variant-numeric: tabular-nums;
+}
+.health-explorer .catalogue-table th { white-space: nowrap; }
+.health-explorer .catalogue-table td { white-space: normal; }
+.health-explorer .catalogue-table td > button,
+.health-explorer .catalogue-toolbar > label select {
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+  background: var(--surface);
+  color: var(--ink);
+  padding: .3rem .45rem;
+  font: inherit;
+}
+.health-explorer .catalogue-table td > button { cursor: pointer; white-space: nowrap; }
+.health-explorer .catalogue-table td > button[aria-expanded="true"] .portal-icon {
+  transform: rotate(90deg);
+}
+.health-explorer .catalogue-table td { min-inline-size: 0; }
+.health-explorer [data-column="Message / Rule"] { min-inline-size: 13rem; }
+.health-explorer .catalogue-table td:has(input[type="checkbox"]) { text-align: center; }
+.health-message { display: grid; gap: .15rem; overflow-wrap: anywhere; }
+.health-message :is(a, small) { width: fit-content; color: var(--muted); font-size: .85em; }
+.health-detail-row[hidden] { display: none; }
+.health-explorer .catalogue-table .health-detail-row td {
+  padding: .8rem 1rem;
+  background: var(--surface);
+  white-space: normal;
+}
+.health-detail-row td > div { max-inline-size: min(45rem, calc(100vw - 5rem)); }
+.health-detail-row p, .health-fields dd { white-space: pre-wrap; overflow-wrap: anywhere; }
+.health-fields {
+  display: grid;
+  grid-template-columns: minmax(7rem, 1fr) minmax(0, 3fr);
+  gap: .35rem .7rem;
+  margin-block: .6rem;
+}
+.health-fields dt { font-weight: 600; }
+.health-fields dd { margin: 0; }
+.health-fields ul { margin-block: 0; padding-inline-start: 1.15rem; }
+.health-explorer .health-group { text-align: start; }
+.health-explorer .catalogue-toolbar > label:has(select) { flex: 0 1 auto; }
+.health-explorer .catalogue-toolbar select { max-inline-size: 100%; }

@@ -1,4 +1,4 @@
-"""Seed the independent browser fixtures for RSP-TST-039/042/043/045/046/057/129–132."""
+"""Seed the independent browser fixtures for RSP-TST-039/042/043/045/046/057/129–132/143–146."""
 
 import json
 from pathlib import Path
@@ -44,11 +44,16 @@ def create(root, *, clipped=False, catalogue_pages=False):
         })
     catalogue.write_text(yaml.safe_dump(data, allow_unicode=True, sort_keys=False))
     config = root / "reqspindle.yaml"
-    config.write_text(config.read_text().replace('config_version: "0.1"', 'config_version: "0.2"') + """
+    policy_settings = "policies: {WAIVER_UNUSED: {severity: warning}}"
+    if catalogue_pages:
+        policy_settings = ("policies: {WAIVER_UNUSED: {severity: warning}, "
+                           "REQUIREMENT_WITHOUT_ALLOCATION: {severity: info}}")
+    config.write_text(config.read_text().replace('config_version: "0.1"', 'config_version: "0.2"') + f"""
+{policy_settings}
 waivers:
   - rule: ACTIVE_ARTIFACT_REFERENCES_OBSOLETE
     artifact: ALL-REQ-001
-    relationship: {type: mitigates, target: ALL-RSK-001}
+    relationship: {{type: mitigates, target: ALL-RSK-001}}
     rationale: Browser acceptance fixture
   - rule: REQUIREMENT_WITHOUT_ALLOCATION
     artifact: ALL-REQ-002
