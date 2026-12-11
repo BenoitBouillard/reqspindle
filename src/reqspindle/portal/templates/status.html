@@ -18,12 +18,12 @@
   </header>
   <main id="main">
     <h1>{{ title }}</h1>
-    <section aria-labelledby="status">
-      <h2 id="status">Portal and validation status</h2>
+    <details class="portal-status"{% if page == "index.html" %} open{% endif %}>
+      <summary>Portal and validation status</summary>
       <dl class="facts">{% for name, value in status %}
         <div><dt>{{ name }}</dt><dd>{{ value }}</dd></div>
       {% endfor %}</dl>
-    </section>
+    </details>
     {% if view %}<div id="interactive"></div>{% endif %}
     {% if links %}
     <nav aria-label="Related pages">{% for path, label in links %}<a href="{{ href(path) }}">{{ label }}</a>{% endfor %}</nav>

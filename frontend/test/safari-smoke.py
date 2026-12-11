@@ -50,6 +50,7 @@ def exercise(origin, driver):
     identity = hashlib.sha256(b"ALL-EXE-001").hexdigest()
     start = time.monotonic()
     try:
+        call("POST", session + "/window/rect", {"width": 540, "height": 800})
         call("POST", session + "/url", {"url": f"{origin}/artifacts/{identity}.html"})
         for attempt in range(50):
             observation = call("POST", session + "/execute/sync", {"args": [], "script": """
@@ -67,7 +68,21 @@ def exercise(origin, driver):
         assert "ALL-EXE-001" in observation["normalized"], observation
         assert "Exact directed edges" in observation["interactive"], observation
         assert observation["skip"] == "Skip to content", observation
-        print(json.dumps({"capabilities": info["capabilities"], "elapsed_ms": round(1000 * (time.monotonic() - start))}))
+        keyboard = call("POST", session + "/execute/sync", {"args": [], "script": """
+            const link = document.querySelector(".skip");
+            link.focus();
+            return document.activeElement === link && link.getBoundingClientRect().top >= 0;
+        """})
+        assert keyboard, "Focused skip link is outside the viewport"
+        call("POST", session + "/actions", {"actions": [{
+            "type": "key", "id": "keyboard", "actions": [
+                {"type": "keyDown", "value": "\ue007"}, {"type": "keyUp", "value": "\ue007"},
+            ],
+        }]})
+        current_url = call("GET", session + "/url")
+        assert current_url.endswith("#main"), current_url
+        print(json.dumps({"capabilities": info["capabilities"], "focused_skip_link": keyboard,
+                          "elapsed_ms": round(1000 * (time.monotonic() - start))}))
     finally:
         call("DELETE", session)
 

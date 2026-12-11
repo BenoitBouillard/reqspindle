@@ -28,8 +28,10 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outli
 nav { display: flex; flex-wrap: wrap; gap: .45rem .9rem; margin-block: .75rem; }
 nav a { display: block; min-height: 1.5rem; }
 nav [aria-current] { font-weight: 700; }
-.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .6rem; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .6rem; }
 .facts div, .records li { padding: .8rem 1rem; background: var(--surface); border: 1px solid var(--line); }
+.portal-status { margin-block: 0 1rem; }
+.portal-status summary { cursor: pointer; font-weight: 650; }
 dt { color: var(--muted); font-weight: 600; }
 dd { margin: 0; overflow-wrap: anywhere; }
 .records { padding-inline-start: 2rem; }

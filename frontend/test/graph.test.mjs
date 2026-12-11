@@ -16,6 +16,7 @@ test("directed diamond, shared descendants, filter and disjoint roots", () => {
   assert.deepEqual(view(["A"], "incoming", 3, ["B"]).edges, [diamond[0], diamond[1], diamond[3]]);
   assert.deepEqual(view(["A", "E"], "incoming", 2).nodes, ["A", "E", "B", "C", "F", "D"]);
   assert.deepEqual(view(["D"], "outgoing", 1, [], "allocated_to").edges, [diamond[5]]);
+  assert.equal(view(["A"], "both", 2).partial, false);
 });
 
 test("node, edge and examination limits report partial results", () => {

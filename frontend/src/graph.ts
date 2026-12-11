@@ -27,10 +27,13 @@ export function explore(edges: readonly Edge[], roots: readonly string[], direct
   outer: for (const { id, level } of queue) {
     if (collapsed.has(id)) continue;
     const adjacent = adjacency.get(id) ?? [];
-    if (level >= depth) { partial ||= adjacent.length > 0; continue; }
     for (const { edge, next } of adjacent) {
       if (work === WORK_LIMIT) { partial = true; break outer; }
       work++;
+      if (level >= depth) {
+        partial ||= !shown.has(edge);
+        continue;
+      }
       if (!shown.has(edge) && shown.size >= EDGE_LIMIT) { partial = true; continue; }
       if (!nodes.has(next)) {
         if (nodes.size >= NODE_LIMIT) { partial = true; continue; }
