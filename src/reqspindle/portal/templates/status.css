@@ -268,7 +268,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
   align-items: center;
   gap: .5rem;
 }
-.catalogue-toolbar input[type="search"] { inline-size: 100%; min-inline-size: 0; }
+.catalogue-toolbar input[type="search"] { flex: 1 1 0; min-inline-size: 0; }
 .catalogue-toolbar :is(input[type="search"], button, summary), .catalogue-pagination button {
   box-sizing: border-box;
   padding: .35rem .65rem;
