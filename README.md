@@ -23,7 +23,9 @@ The project directory must be the top level of an ordinary Git worktree with a r
 
 ## Build and consult the M3 portal
 
-Use an installed wheel with Git and Python on Linux or macOS. By default, the build writes to the new or empty `build/portal` directory beneath the project. Serve the result over local HTTP from its root or a nested path.
+Portal generation with `reqspindle build` is supported on Linux and macOS. Windows portal generation is unsupported because the protected output backend relies on POSIX filesystem operations. On Windows, `validate`, `rules` and `policies` remain available, and you can consult a portal generated on Linux or macOS by serving it over HTTP.
+
+Use an installed wheel with Git and Python. By default, the build writes to the new or empty `build/portal` directory beneath the project. Serve the result over local HTTP from its root or a nested path.
 
 ```bash
 reqspindle build --project . --output-dir build/portal --format json
