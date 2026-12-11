@@ -58,3 +58,112 @@ def test_normal_invalid_input_produces_diagnostic_portal(project_factory, tmp_pa
     assert not report["validation"]["graph_available"]
     assert (output / "manifest.json").is_file()
     assert not (output / "artifacts").exists()
+
+
+@pytest.mark.parametrize("broken", [False, True])
+def test_same_run_input_is_immutable(project_factory, tmp_path, monkeypatch, broken):
+    from reqspindle import build as module
+    from reqspindle.portal.options import PortalOverrides
+
+    project = project_factory()
+    if broken:
+        (project / "artifacts" / "bad.yaml").write_text("[ broken")
+    calls = []
+    evaluator, generator = module.evaluate_resolved, module.generate
+
+    def observe(*args):
+        calls.append("evaluate")
+        return evaluator(*args)
+
+    def verify(writer, normalized):
+        calls.append("generate")
+        assert (normalized["graph"] is None) == broken
+        assert normalized["mode"] == ("diagnostic_only" if broken else "engineering")
+        assert normalized["catalogue"]
+        with pytest.raises(TypeError):
+            normalized["evaluation"]["status"] = "modified"
+        if broken:
+            assert normalized["diagnostics"]
+        return generator(writer, normalized)
+
+    monkeypatch.setattr(module, "evaluate_resolved", observe)
+    monkeypatch.setattr(module, "generate", verify)
+    request = module.BuildRequest(project, PortalOverrides(str(tmp_path / "out")))
+    payload = bytearray()
+
+    def write(data):
+        payload.extend(data)
+        return len(data)
+
+    assert module.build_project(request, write) == 0
+    assert calls == ["evaluate", "generate"]
+    assert json.loads(payload)["validation"]["graph_available"] is not broken
+
+
+def test_output_failure_and_delivery_recovery(project_factory, tmp_path, monkeypatch):
+    from reqspindle import build as module
+    from reqspindle.portal.options import PortalOverrides
+
+    project = project_factory()
+    output = tmp_path / "out"
+    request = module.BuildRequest(project, PortalOverrides(str(output)), True)
+    recovery = bytearray()
+    calls = []
+
+    def interrupted(data):
+        calls.append(True)
+        if len(calls) == 1:
+            raise OSError("injected first write failure")
+        recovery.extend(data)
+        return len(data)
+
+    assert module.build_project(request, interrupted) == 2
+    result = json.loads(recovery)
+    assert result["generation"]["status"] == "verified"
+    assert not result["publication"]["eligible"]
+    assert (output / "manifest.json").is_file()
+
+    def failed(writer, normalized):
+        writer.write("partial.html", b"incomplete")
+        raise OSError("injected generation failure")
+
+    monkeypatch.setattr(module, "generate", failed)
+    output = tmp_path / "failed"
+    request = module.BuildRequest(project, PortalOverrides(str(output)), True)
+    recovery.clear()
+    assert module.build_project(request, interrupted) == 2
+    result = json.loads(recovery)
+    assert result["generation"]["status"] == "failed"
+    assert not result["publication"]["eligible"]
+    assert (output / "partial.html").read_bytes() == b"incomplete"
+    assert not (output / "manifest.json").exists()
+
+
+@pytest.mark.parametrize(("policy", "engineering", "gate"), [
+    ("validated", True, 1),
+    ("integrity_valid", True, 0),
+    ("diagnostic_allowed", True, 0),
+    ("validated", False, 1),
+    ("integrity_valid", False, 1),
+    ("diagnostic_allowed", False, 0),
+])
+def test_publication_policy_preserves_validation(project_factory, tmp_path, policy, engineering, gate):
+    project = project_factory("all-types")
+    config = project / "reqspindle.yaml"
+    config.write_text(config.read_text().replace('config_version: "0.1"', 'config_version: "0.2"') + """
+policies:
+  ACTIVE_ARTIFACT_REFERENCES_OBSOLETE:
+    by_status:
+      draft: error
+""")
+    if not engineering:
+        (project / "artifacts" / "bad.yaml").write_text("[ broken")
+    output = tmp_path / "out"
+    status, result = build(project, output, "--allow-dirty", "--require-publishable",
+                           "--publication-policy", policy)
+    assert status == gate, result
+    assert result["validation"]["status"] == "invalid"
+    assert result["validation"]["graph_available"] is engineering
+    assert result["publication"]["eligible"] is (gate == 0)
+    assert result["generation"]["status"] == "verified"
+    assert (output / "manifest.json").is_file()
