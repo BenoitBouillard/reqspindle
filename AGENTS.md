@@ -13,3 +13,9 @@
 - Record significant architecture decisions with their rationale, alternatives and consequences.
 - Prefer simple, testable and maintainable solutions. Preserve backward compatibility of supported data formats unless an explicit architecture decision authorizes a breaking change and documents migration.
 - Write source code, engineering artifacts and project documentation in English.
+
+## Execution policies
+
+- Follow [AI execution policy](docs/ai-execution-policy.md) and [Verification execution policy](docs/verification-execution-policy.md) from M3.1 onward.
+- Prefer targeted reads, deterministic checks and concise evidence-based reports. Do not repeat valid verification solely because a new agent performs a review.
+- Use one suitable test environment: local (existing venv and Chrome), otherwise Codex cloud, otherwise single Linux/Python GitHub Actions fallback. Preserve explicit approved verification obligations and report any conflict before changing them.
