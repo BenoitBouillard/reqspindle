@@ -29,7 +29,7 @@ class Media:
     status: str | None = None
 
 
-def _remote_url(url):
+def safe_external_url(url):
     if _UNSAFE_URL.search(url) or not uri(url):
         return False
     try:
@@ -73,7 +73,7 @@ def render_markdown(body: str, *, resolve_link: Callable[[str], str | None],
             if _local_url(target):
                 tag = "a"
                 pieces.append('<a href="' + escape(target) + '">')
-            elif _remote_url(href):
+            elif safe_external_url(href):
                 tag = "a"
                 pieces.append('<a href="' + escape(href) +
                               '" target="_blank" rel="noopener noreferrer">')

@@ -94,7 +94,7 @@ jobs:
           cli="$RSP_WHEEL_BIN/reqspindle"
           if [[ "$RUNNER_OS" == Windows ]]; then cli="$cli.exe"; fi
           "$cli" validate --project "$GITHUB_WORKSPACE" --format json > reqspindle-results/self-validation.json
-          "$RSP_WHEEL_PYTHON" -c 'import json,sys; from reqspindle.schema import SCHEMAS,validator; validator(SCHEMAS["report"]).validate(json.load(open(sys.argv[1], encoding="utf-8")))' reqspindle-results/self-validation.json
+          "$RSP_WHEEL_PYTHON" -c 'import json,sys; from reqspindle.schema import VERSIONED_SCHEMAS,validator; data=json.load(open(sys.argv[1], encoding="utf-8")); validator(VERSIONED_SCHEMAS["report",data["report_version"]]).validate(data)' reqspindle-results/self-validation.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -13,7 +13,7 @@ from ..schema import TYPES
 from .data import write_portal_data
 from .identity import GENERATION_FILE, generation_proof, route_for_artifact
 from .inventory import InventoryEntry, StageSink
-from .render import Media, render_markdown
+from .render import Media, render_markdown, safe_external_url
 from .options import source_link
 
 ENVIRONMENT = Environment(
@@ -71,6 +71,7 @@ def _status(proof):
         ("Policy compliance", validation["policy_compliance"].replace("_", " ")),
         ("Evaluation", "Complete" if validation["evaluation_complete"] else "Incomplete"),
         ("Diagnostic restitution", f'{counts["exported"]} of {counts["detected"]} available'),
+        ("Diagnostic completeness", "Complete" if restitution["diagnostics_complete"] else "Incomplete"),
         ("Projection", "Complete" if facts["projection_complete"] else "Incomplete"),
         ("Source", source["key"] if source else "Unavailable"),
         ("Git revision", source["commit"] if source else "Unavailable"),
@@ -128,7 +129,7 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version):
         raise ValueError("Artifact route collision")
 
     def page(path, title, *, unavailable=None, rows=(), first_row=1, pages=(),
-             rows_title="Records", sections=(), links=(), record=None, source_urls=()):
+             rows_title="Records", sections=(), links=(), record=None, source_urls=(), authored_urls=()):
         segments = path.split("/")
         view = "artifact" if record else segments[0]
         artifact_type = segments[1] if view == "catalogue" and segments[1] in TYPES else ""
@@ -137,7 +138,7 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version):
         html = render.render(
             title=title, theme=theme, generation_id=generation_id, css=css_path, navigation=NAVIGATION,
             bootstrap=bootstrap, js=js_path, view=view, artifact_id=record["id"] if record else "",
-            artifact_type=artifact_type, source_urls=source_urls,
+            artifact_type=artifact_type, source_urls=source_urls, authored_urls=authored_urls,
             page=path, href=lambda target: relpath(target, dirname(path) or "."), status=status,
             rows=rows, rows_title=rows_title, first_row=first_row, sections=sections, links=links,
             pages=pages, unavailable=unavailable,
@@ -243,12 +244,26 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version):
             provenance["notice"] = "The committed source may differ from the working tree."
         body = render_markdown(record.get("body", ""), resolve_link=lambda _: None,
                                resolve_image=lambda _: Media(None, "Image omitted"))
-        page(path, record["title"], record=record, source_urls=source_urls, sections=(
+        authored_urls = []
+        evidence = record.get("evidence")
+        if isinstance(evidence, str) and safe_external_url(evidence):
+            authored_urls.append((evidence, "Authored evidence"))
+        availability = {
+            "Description": "Present" if "description" in record else "Absent",
+            "Markdown": "Present" if "body" in record else "Absent",
+            "Tags": "Present" if "tags" in record else "Absent",
+            "Execution outcome": ("Present" if "outcome" in record else "Absent")
+            if record["type"] == "test_execution" else "Inapplicable",
+            "Policy evaluation": "Available" if semantic["results"] is not None else "Unavailable",
+        }
+        page(path, record["title"], record=record, source_urls=source_urls,
+             authored_urls=authored_urls, sections=(
             ("overview", "Overview", None, _json({key: record[key] for key in ("id", "type", "status")}), ()),
             ("authored", "Authored content", body, _json({key: value for key, value in record.items()
                                                         if key not in {"body", "relationships"}}), ()),
             ("relationships", "Relationships", None, _json({"outgoing": outgoing, "incoming": incoming}), related),
             ("diagnostics", "Selected diagnostics", None, None, diagnostic_links),
             ("provenance", "Provenance", None, _json(provenance), ()),
+            ("availability", "Field availability", None, _json(availability), ()),
             ("normalized", "Normalized record", None, _json(record), ()),
         ))

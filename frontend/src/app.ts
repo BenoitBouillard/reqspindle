@@ -16,7 +16,7 @@ const LIMIT = 64 * 1024 * 1024;
 const page = new URL(location.href);
 const root = document.documentElement.dataset;
 const panel = document.querySelector<HTMLElement>("#interactive");
-type View = { id: string; title: string; record: JsonObject; fields: string[]; facets: Record<string, string[]>; url?: string; related?: [string, string][] };
+type View = { id: string; scope?: JsonValue; title: string; sortTitle?: string; record: JsonObject; fields: string[]; facets: Record<string, string[]>; url?: string; related?: [string, string][] };
 type Data = Awaited<ReturnType<typeof openPortalData>>;
 
 function object(value: JsonValue | undefined): JsonObject {
@@ -111,7 +111,8 @@ function records(label: string, rows: View[], parent: HTMLElement, diagnostics: 
     const download = element("button", "Export selected diagnostics"); download.type = "button";
     download.addEventListener("click", () => save({
       diagnostics: rows.filter(row => checked.has(row.id)).map(row => row.record),
-      scope: "Selected released diagnostics", completeness: diagnostics,
+      scope: {population: "selected_released_diagnostics", records: rows.filter(row => checked.has(row.id))
+        .map(row => row.scope ?? null)}, completeness: diagnostics,
     }));
     form.append(download);
   }
@@ -149,7 +150,7 @@ function records(label: string, rows: View[], parent: HTMLElement, diagnostics: 
     };
     matches.sort((a, b) => (group.value ? byFacet(a.row, b.row, group.value) : 0) ||
       (dimension && direction ? byFacet(a.row, b.row, dimension, direction === "descending") || order(a.row.id, b.row.id)
-      : sort.value === "title" ? order(a.row.title, b.row.title) || order(a.row.id, b.row.id)
+      : sort.value === "title" ? order(a.row.sortTitle ?? a.row.title, b.row.sortTitle ?? b.row.title) || order(a.row.id, b.row.id)
       : sort.value === "id" ? order(a.row.id, b.row.id)
       : Number(b.exact) - Number(a.exact) || b.rank - a.rank || order(a.row.id, b.row.id)));
     output.replaceChildren();
@@ -350,8 +351,8 @@ async function main(parent: HTMLElement) {
       const location = diagnostic.location ? object(diagnostic.location) : {};
       const id = text(diagnostic.artifact_id);
       return {
-        id: entry.ordinal instanceof JsonNumber ? entry.ordinal.token.padStart(4, "0") : "",
-        title: code, record: diagnostic, fields: [code, text(diagnostic.message), id, ...strings(diagnostic)],
+        id: entry.ordinal instanceof JsonNumber ? entry.ordinal.token.padStart(12, "0") : "",
+        title: code, record: diagnostic, scope: entry.scope ?? null, fields: [code, text(diagnostic.message), id, ...strings(diagnostic)],
         facets: { Code: [code], Category: [categories.get(code) ?? ""], Severity: [text(diagnostic.severity)],
           Outcome: [text(diagnostic.outcome)], Artifact: [id], Source: [text(location.source)], Path: [text(location.path)],
           Location: [location.source && location.path ? text(location.source) + "/" + text(location.path) : ""] },
@@ -406,7 +407,7 @@ async function main(parent: HTMLElement) {
         !["description", "body"].includes(key)).map(([key, value]) => [key, [text(value)]]));
       facets.Tags = strings(row.tags);
       Object.assign(facets, relations.get(id));
-      return { id, title: `${id} · ${title}`, record: row,
+      return { id, title: `${id} · ${title}`, sortTitle: title, record: row,
         fields: [id, title, strings(row.tags).join(" "), ...authored.flatMap(([, value]) => strings(value))],
         facets, url: artifact(id) };
     });
@@ -418,7 +419,7 @@ async function main(parent: HTMLElement) {
     const ids: unknown = parseSelection(selection);
     if (Array.isArray(ids) && ids.every(id => typeof id === "string")) jump = new Set(ids as string[]);
   }
-  records("Interactive view", rows, parent, view === "diagnostics" ? facts.validation : undefined, incomplete, jump);
+  records("Interactive view", rows, parent, view === "diagnostics" ? object(facts.validation).restitution : undefined, incomplete, jump);
 }
 
 if (panel) void main(panel).catch(() => {

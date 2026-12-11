@@ -33,6 +33,7 @@
       <h2 id="{{ anchor }}">{{ label }}</h2>
       {% if fragment %}{{ fragment }}{% endif %}
       {% if data %}<pre>{{ data }}</pre>{% endif %}
+      {% if anchor == "authored" and authored_urls %}<ul>{% for url, text in authored_urls %}<li><a href="{{ url }}" rel="noopener noreferrer">{{ text }}</a></li>{% endfor %}</ul>{% endif %}
       {% if anchor == "provenance" and source_urls %}<ul>{% for url, text in source_urls %}<li><a href="{{ url }}" rel="noopener noreferrer">{{ text }}</a></li>{% endfor %}</ul>{% endif %}
       {% if related %}<ul>{% for path, text in related %}<li><a href="{{ href(path) }}">{{ text }}</a></li>{% endfor %}</ul>{% endif %}
     </section>
