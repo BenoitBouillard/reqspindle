@@ -269,9 +269,9 @@ artifacts:
     level: acceptance
     description: "M3.1 I5: Exploration filters and shareable URLs"
     steps:
-      - "Use a fixture with distinguishable IDs and titles, multiple roots, both directions, depths, multiple artifact and relationship types and exact endpoints. Exercise root search, combined filters, reset, selected-node expansion beyond configured depth, branch collapse and share view in each explorer. Open shared links in a fresh tab, including existing single-root detail links, and test malformed or unavailable criteria at root and nested hosting paths."
+      - "Use a fixture with distinguishable IDs and titles, multiple roots, both directions, depths, multiple artifact and relationship types and exact endpoints. Exercise root search, combined filters, reset, selected-node expansion beyond configured depth, branch collapse and share view in each explorer. Open shared links in a fresh tab, including existing single-root detail links, and test malformed or unavailable criteria at root and nested hosting paths, including a syntactically valid endpoint ID absent from the portal."
     expected:
-      - "Root search and selections, direction, depth and positive OR/AND filter results match the seeded population and existing traversal rules. Shared URLs restore the same bounded population and visible controls on the same portal, including collapsed and explicitly expanded branches; expansion is local to the selected branch and capped at eight hops; reset restores entry defaults; old links remain valid; invalid state is explicit and safe; no personal storage."
+      - "Root search and selections, direction, depth and positive OR/AND filter results match the seeded population and existing traversal rules. Shared URLs restore the same bounded population and visible controls on the same portal, including collapsed and explicitly expanded branches; expansion is local to the selected branch and capped at eight hops; reset restores entry defaults; old links remain valid; an unavailable endpoint is explicitly reported and cleared while valid criteria are retained; invalid state is explicit and safe; no personal storage."
     relationships:
       - {type: verifies, target: RSP-REQ-175}
       - {type: verifies, target: RSP-REQ-178}
@@ -284,9 +284,9 @@ artifacts:
     level: acceptance
     description: "M3.1 I5: Hierarchy diamond and population consistency"
     steps:
-      - "Exercise a decomposition diamond in both traversal directions with multiple roots, each branch collapsed separately, both collapsed and reopened, expand-all and collapse-all. Repeat relevant shared-node collapse on the relationship graph. Compare visible IDs, exact edge tuples, counts, edge sorting and catalogue jump after each action. Exercise existing depth, node, edge, traversal and occurrence limits."
+      - "Exercise a decomposition diamond in both traversal directions with multiple roots, each branch collapsed separately, both collapsed and reopened, expand-all and collapse-all. Repeat relevant shared-node collapse on the relationship graph. Compare visible IDs, exact edge tuples, counts, edge sorting and catalogue jump after each action. Exercise existing depth, node, edge, traversal and occurrence limits. Check a depth-deferred edge reached from another eligible endpoint in both traversal orders, and a genuinely omitted edge."
     expected:
-      - "Independent hierarchy occurrences and alternate graph paths remain correct; unique counts and exact edge table match the explored population, with no duplicate canonical IDs or lost authored edges; catalogue selection equals visible related IDs excluding roots; bounded omissions are explicit and existing limits remain enforced."
+      - "Independent hierarchy occurrences and alternate graph paths remain correct; unique counts and exact edge table match the explored population, with no duplicate canonical IDs or lost authored edges; catalogue selection equals visible related IDs excluding roots; bounded omissions are explicit and existing limits remain enforced. The final truncation indicator reflects omitted edges independent of which eligible endpoint is visited first."
     relationships:
       - {type: verifies, target: RSP-REQ-176}
       - {type: verifies, target: RSP-REQ-177}

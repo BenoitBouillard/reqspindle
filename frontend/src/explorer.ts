@@ -199,6 +199,7 @@ export function graphView(parent: HTMLElement, { nodes, edges, page, hierarchy, 
   toolbar.append(reset, share);
   const viewNotice = status();
   viewNotice.textContent = "Some shared criteria were invalid or unavailable. The original view could not be fully restored.";
+  if (entry.unavailableEndpoint) viewNotice.append(" The shared edge endpoint is unavailable and was cleared.");
   viewNotice.hidden = !entry.invalid;
 
   const info = status(); info.className = "graph-count";

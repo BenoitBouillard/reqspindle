@@ -120,6 +120,10 @@ jobs:
           python scripts/m3_acceptance_fixture.py "$catalogue_fixture" --catalogue-pages
           reqspindle build --project "$catalogue_fixture" --output-dir "$review/catalogue" --format json > "$review/catalogue.json"
           RSP_CATALOGUE_PAGES=1 node frontend/test/portal-smoke.mjs "$review/catalogue" | tee "$review/browser-catalogue.json"
+          clipped_fixture="$RUNNER_TEMP/clipped-fixture"
+          python scripts/m3_acceptance_fixture.py "$clipped_fixture" --clipped
+          reqspindle build --project "$clipped_fixture" --output-dir "$review/clipped" --format json > "$review/clipped.json"
+          RSP_DIAGNOSTIC=1 node frontend/test/portal-smoke.mjs "$review/clipped" | tee "$review/browser-clipped.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

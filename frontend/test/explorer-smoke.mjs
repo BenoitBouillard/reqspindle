@@ -167,6 +167,7 @@ export async function explorerAcceptance(page, base) {
   ]);
   assert.deepEqual(await related(), ["ALL-CMP-001", left, right]);
   await direction.selectOption("outgoing");
+  const unfilteredEdges = await panel.locator(".graph-edge-table tbody tr").allTextContents();
   await filters.click();
   await panel.getByLabel("Edge endpoint").fill(left);
   await panel.getByLabel("Edge endpoint").press("Tab");
@@ -178,6 +179,19 @@ export async function explorerAcceptance(page, base) {
     assert.match(await tab.locator(".graph-result-note").last().textContent(), /requirement.*derives_from.*ALL-REQ-002/);
     assert.deepEqual(await tab.locator(".graph-edge-table tbody tr").allTextContents(),
       await panel.locator(".graph-edge-table tbody tr").allTextContents());
+  });
+  const unavailableEndpoint = new URL(sharedGraph);
+  const fragment = new URLSearchParams(unavailableEndpoint.hash.slice(1));
+  const sharedState = JSON.parse(fragment.get("view"));
+  fragment.set("view", JSON.stringify({...sharedState, endpoint: "ALL-REQ-999"}));
+  unavailableEndpoint.hash = fragment.toString();
+  await fresh(unavailableEndpoint.href, async tab => {
+    await tab.getByText(/shared edge endpoint is unavailable and was cleared/).waitFor();
+    assert.equal(await tab.getByLabel("Edge endpoint").inputValue(), "");
+    assert.equal(await tab.getByLabel("Direction").inputValue(), "outgoing");
+    assert.deepEqual(await tab.locator(".graph-root-chips button").evaluateAll(
+      buttons => buttons.map(button => button.textContent)), [root, leaf]);
+    assert.deepEqual(await tab.locator(".graph-edge-table tbody tr").allTextContents(), unfilteredEdges);
   });
   await reset.click();
   assert.deepEqual(await selectedRoots(), [root]);
