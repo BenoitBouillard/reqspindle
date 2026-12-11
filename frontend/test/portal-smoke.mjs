@@ -1,4 +1,4 @@
-/** Installed portal workflows for RSP-TST-036/037/038/039/040/042/045/053/057/060/120. */
+/** Installed portal workflows for RSP-TST-036/037/038/039/040/042/045/053/057/060/120/122/123/124. */
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { createServer } from "node:http";
@@ -182,13 +182,38 @@ async function acceptance(page, origin, output) {
   assert.match(await target.getAttribute("href"), new RegExp(route("ALL-REQ-001") + "$"));
   await diagnostic.click();
   const hit = new URL(page.url()).hash;
+  await page.locator(hit).waitFor();
   assert.match(await page.locator(hit).textContent(), /ACTIVE_ARTIFACT_REFERENCES_OBSOLETE/);
+}
+
+async function openNavigation(page) {
+  const toggle = page.locator(".mobile-sidebar summary");
+  if (await toggle.isVisible()) {
+    assert.equal(await page.getByRole("navigation", {name: "Portal"}).count(), 0);
+    await toggle.focus();
+    await page.keyboard.press("Space");
+  }
+  const navigation = page.getByRole("navigation", {name: "Portal"});
+  await navigation.waitFor();
+  return navigation;
+}
+
+async function headerSearch(page, base, term) {
+  const input = page.getByRole("searchbox", {name: "Search artifacts"});
+  await input.fill(term);
+  await input.press("Enter");
+  await page.waitForURL(url => url.pathname === new URL(base + "/catalogue/index.html").pathname);
+  assert.equal(new URL(page.url()).searchParams.get("q"), term);
 }
 
 async function diagnosticOnly(page, base, javaScriptEnabled) {
   await page.goto(base + "/index.html");
   await page.getByText("The engineering graph is unavailable in this build.", {exact: false}).waitFor();
   assert.equal(await page.getByRole("link", {name: /Browse requirements/}).count(), 0);
+  const navigation = await openNavigation(page);
+  await navigation.getByRole("link", {name: "Requirements", exact: true}).click();
+  await page.getByText("Engineering graph is unavailable.", {exact: true}).waitFor();
+  await page.goto(base + "/index.html");
   await page.getByRole("link", {name: /Review validation/}).click();
   assert.match(await page.locator("main").textContent(), /1000 of 1004 available/);
   assert.match(await page.locator("main").textContent(), /Diagnostic completenessIncomplete/);
@@ -261,16 +286,33 @@ try {
           continue;
         }
         await page.goto(origin + prefix + "/index.html");
-        await page.keyboard.press("Tab");
+        await page.keyboard.press(engine === webkit && process.platform === "darwin" ? "Alt+Tab" : "Tab");
         assert.equal(await page.locator(":focus").textContent(), "Skip to content");
         assert(await page.locator("html").evaluate(html => html.scrollWidth <= html.clientWidth));
         await page.getByRole("heading", {name: "Validation summary"}).waitFor();
         assert.equal(await page.locator(".portal-status").getAttribute("open"), null);
+        assert.equal(await page.locator(".brand").textContent(), await page.locator("h1").textContent());
+        assert.match(await page.locator(".tool-version").textContent(), /^ReqSpindle \d+\.\d+\.\d+/);
+        assert.equal(await page.locator(".portal-header a").count(), 1);
+        const nav = await openNavigation(page);
+        assert.deepEqual(await nav.getByRole("heading").allTextContents(),
+          ["Project", "Engineering", "Verification", "Exploration", "Project management", "Project health"]);
+        assert.equal(await nav.locator('[aria-current="page"]').textContent(), "Overview");
+        const base = origin + prefix;
         const controls = page.locator("#interactive");
         if (javaScriptEnabled) {
           await controls.getByLabel("Search").fill(term);
           await controls.locator("ol li").filter({hasText: id}).getByRole("link").waitFor();
         }
+        await headerSearch(page, base, term);
+        if (javaScriptEnabled) {
+          await controls.locator("ol li").filter({hasText: id}).getByRole("link").waitFor();
+          assert.equal(await controls.getByLabel("Search").inputValue(), term);
+        } else {
+          await page.locator("noscript p").waitFor();
+          assert(await page.locator("#catalogue-fallback").isVisible());
+        }
+        await page.goto(base + "/index.html");
         await page.getByRole("link", {name: /Browse requirements/}).click();
         await page.getByRole("heading", {name: "Requirements", exact: true}).first().waitFor();
         const firstRequirement = page.locator(".records h3 a").first();
@@ -287,7 +329,7 @@ try {
             .getByRole("link", {name: /ALL-TST-001/}).click();
           assert.match(await page.locator("#overview").textContent(), /ALL-TST-001/);
         }
-        await page.getByRole("navigation", {name: "Portal"}).getByRole("link", {name: "Artifacts"}).click();
+        await (await openNavigation(page)).getByRole("link", {name: "All artifacts", exact: true}).click();
         await page.getByRole("heading", {name: "Artifacts", exact: true}).first().waitFor();
         const digest = createHash("sha256").update(id).digest("hex");
         const artifact = `${origin}${prefix}/artifacts/${digest}.html`;
@@ -303,6 +345,27 @@ try {
         const detail = await page.goto(artifact);
         assert.equal(detail.status(), 200);
         assert.match(await page.locator("#normalized + pre").textContent(), new RegExp(id));
+        const breadcrumb = page.getByRole("navigation", {name: "Breadcrumb"});
+        assert.equal(await breadcrumb.locator('[aria-current="page"]').textContent(), id);
+        const parent = (await openNavigation(page)).locator('[aria-current="location"]');
+        assert.equal(await parent.getAttribute("href"), await breadcrumb.getByRole("link").last().getAttribute("href"));
+        for (const query of [id, "missing & + / # ? % é"]) {
+          await page.goto(artifact);
+          await headerSearch(page, base, query);
+          if (javaScriptEnabled) {
+            const search = controls.getByLabel("Search");
+            await search.waitFor();
+            assert.equal(await search.inputValue(), query);
+            const results = await controls.locator(".search-results a").allTextContents();
+            if (query === id) assert.match(await controls.locator(".search-results .metadata").first().textContent(),
+              new RegExp(`^${id} ·`));
+            else assert.deepEqual(results, []);
+            await search.fill("");
+            await search.fill(query);
+            assert.deepEqual(await controls.locator(".search-results a").allTextContents(), results);
+          }
+        }
+        await page.goto(artifact);
         if (javaScriptEnabled) {
           await controls.getByRole("heading", {name: "Exact directed edges"}).waitFor();
           const jump = controls.getByRole("link", {name: "Open the visible related artifacts in the catalogue"});
@@ -320,6 +383,12 @@ try {
             assert.deepEqual(Object.keys(exported).sort(), ["completeness", "diagnostics", "scope"]);
             assert.equal(exported.diagnostics.length, 1);
           }
+          const blockBootstrap = route => route.abort();
+          await page.route("**/portal.json", blockBootstrap);
+          await page.goto(base + "/catalogue/index.html");
+          await controls.getByText(/Interactive data is unavailable/).waitFor();
+          assert(await page.locator("#catalogue-fallback").isVisible());
+          await page.unroute("**/portal.json", blockBootstrap);
         }
         timings.push({prefix, javaScriptEnabled, elapsed_ms: Math.round(performance.now() - start)});
         if (!prefix && javaScriptEnabled && process.env.RSP_ACCEPTANCE) await acceptance(page, origin, project);

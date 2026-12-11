@@ -3,25 +3,46 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'">
   <title>{{ title }} · ReqSpindle</title>
   <link rel="stylesheet" href="{{ href(css) }}">
-  {% if view and not (view == "global" and not graph_available) %}<script type="module" src="{{ href(js) }}"></script>{% endif %}
+  {% if view and (graph_available or view in ("diagnostics", "rules", "waivers")) %}<script type="module" src="{{ href(js) }}"></script>{% endif %}
 </head>
 <body>
+  {% macro sidebar() %}
+  <nav class="domain-nav" aria-label="Portal">{% for group, links in navigation %}
+    <h2>{{ group }}</h2>
+    <ul>{% for path, label in links %}
+      <li><a href="{{ href(path) }}"{% if path == page %} aria-current="page"{% elif path == active_section %} aria-current="location"{% endif %}>{{ label }}</a></li>
+    {% endfor %}</ul>
+  {% endfor %}</nav>
+  {% endmacro %}
+  {% macro facts(names) %}
+  <dl class="facts">{% for name in names %}
+    <div><dt>{{ name }}</dt><dd>{{ status[name] }}</dd></div>
+  {% endfor %}</dl>
+  {% endmacro %}
   <a class="skip" href="#main">Skip to content</a>
-  <header>
-    <a class="brand" href="{{ href('index.html') }}">ReqSpindle</a>
-    <nav aria-label="Portal">{% for path, label, contexts in navigation %}
-      <a href="{{ href(path) }}"{% if path == page %} aria-current="page"{% elif context in contexts %} aria-current="location"{% endif %}>{{ label }}</a>
-    {% endfor %}</nav>
+  <header class="portal-header">
+    <a class="brand" href="{{ href('index.html') }}">{{ project }}</a>
+    <form class="global-search" role="search" aria-label="Project artifacts" method="get" action="{{ href('catalogue/index.html') }}">
+      <label class="visually-hidden" for="global-query">Search artifacts</label>
+      <input id="global-query" type="search" name="q" maxlength="4096" placeholder="Search artifacts" autocomplete="off">
+      <button type="submit">Search</button>
+    </form>
   </header>
-  <main id="main">
-    {% if subnavigation %}
-    <nav class="section-nav" aria-label="Section">{% for path, label in subnavigation %}
-      <a href="{{ href(path) }}"{% if path == page %} aria-current="page"{% elif path.split("/")[0] == context %} aria-current="location"{% endif %}>{{ label }}</a>
-    {% endfor %}</nav>
-    {% endif %}
+  <div class="portal-layout">
+  <div class="portal-sidebar">
+    <div class="desktop-sidebar">{{ sidebar() }}</div>
+    <details class="mobile-sidebar">
+      <summary>Portal navigation</summary>
+      {{ sidebar() }}
+    </details>
+  </div>
+  <main id="main" tabindex="-1">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol>{% for path, label in breadcrumbs %}
+      <li>{% if path %}<a href="{{ href(path) }}">{{ label }}</a>{% else %}<span aria-current="page">{{ label }}</span>{% endif %}</li>
+    {% endfor %}</ol></nav>
     <h1>{{ title }}</h1>
     {% if page == "index.html" %}
     {% if graph_available %}<div id="interactive"></div>{% endif %}
@@ -35,28 +56,16 @@
     {% if not graph_available %}<p>Validation data is available. The engineering graph is unavailable in this build.</p>{% endif %}
     <section class="validation-summary" aria-labelledby="validation-heading">
       <h2 id="validation-heading">Validation summary</h2>
-      <dl class="facts">{% for name in ("Validation outcome", "Blocking errors", "Warnings") %}
-        <div><dt>{{ name }}</dt><dd>{{ status[name] }}</dd></div>
-      {% endfor %}</dl>
+      {{ facts(summary_facts) }}
     </section>
     {% endif %}
     {% if record %}
     <p id="overview" class="metadata">{{ record.id }} · {{ record.type.replace("_", " ").capitalize() }} · {{ record.status }}</p>
     {% endif %}
-    {% if not record %}
-    <details class="portal-status">
-      <summary>Validation details</summary>
-      <dl class="facts">{% for name, value in status.items() if page != "index.html" or name not in ("Validation outcome", "Blocking errors", "Warnings") %}
-        <div><dt>{{ name }}</dt><dd>{{ value }}</dd></div>
-      {% endfor %}</dl>
-    </details>
-    {% endif %}
     {% if page == "index.html" %}<p><a href="{{ href('provenance/index.html') }}">Source provenance</a></p>{% endif %}
     {% if view and not record and page != "index.html" %}<div id="interactive"></div>{% endif %}
-    {% if links %}
-    <nav class="type-nav" aria-label="Artifact types">{% for path, label in links %}
-      <a href="{{ href(path) }}"{% if path == page %} aria-current="page"{% elif artifact_type and path.split("/")[1] == artifact_type %} aria-current="location"{% endif %}>{{ label }}</a>
-    {% endfor %}</nav>
+    {% if page == "catalogue/index.html" and graph_available %}
+    <noscript><p>Artifact search requires JavaScript. Browse the static catalogue below.</p></noscript>
     {% endif %}
     {% for anchor, label, fragment, data, related in sections %}
     {% if anchor in ("availability", "normalized") %}
@@ -82,7 +91,7 @@
     {% endfor %}
     {% if record %}<div id="interactive"></div>{% endif %}
     {% if unavailable %}<p>{{ unavailable }}</p>{% endif %}
-    {% if view == "catalogue" %}<div id="catalogue-fallback">{% endif %}
+    {% if view in ("catalogue", "diagnostics", "rules", "waivers") %}<div class="listing-fallback"{% if view == "catalogue" %} id="catalogue-fallback"{% endif %}>{% endif %}
     {% if rows %}
     <section aria-labelledby="records">
       <h2 id="records">{{ rows_title }}</h2>
@@ -103,8 +112,18 @@
       {% endfor %}
     </nav>
     {% endif %}
-    {% if view == "catalogue" %}</div>{% endif %}
+    {% if view in ("catalogue", "diagnostics", "rules", "waivers") %}</div>{% endif %}
+    <footer class="portal-footer">
+      {% if page != "index.html" %}{{ facts(summary_facts) }}{% endif %}
+      <details class="portal-status">
+        <summary>Validation and build details</summary>
+        {{ facts(status | reject("in", summary_facts)) }}
+        <p>Generation <code>{{ generation_id }}</code></p>
+        <p><a href="{{ href('provenance/index.html') }}">Source provenance</a></p>
+      </details>
+      <p class="tool-version">ReqSpindle {{ generator_version }}</p>
+    </footer>
   </main>
-  <footer>Generation <code>{{ generation_id }}</code></footer>
+  </div>
 </body>
 </html>

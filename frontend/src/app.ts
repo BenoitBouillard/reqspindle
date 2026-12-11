@@ -74,7 +74,7 @@ function save(value: JsonValue) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 function records(view: string, rows: View[], parent: HTMLElement, diagnostics: JsonValue | undefined,
-                 incomplete: boolean, initial?: ReadonlySet<string>) {
+                 incomplete: boolean, initial?: ReadonlySet<string>, initialQuery = "") {
   const compact = view === "global";
   const catalogue = view === "catalogue";
   const artifactSearch = compact || catalogue;
@@ -84,6 +84,7 @@ function records(view: string, rows: View[], parent: HTMLElement, diagnostics: J
   region.append(element("h2", artifactSearch ? (compact ? "Search the project" : "Find artifacts") :
     ({diagnostics: "Find diagnostics", rules: "Find rules and policies", waivers: "Find waivers"}[view] ?? "Search")));
   const query = element("input"); query.type = "search"; query.maxLength = 4096;
+  query.value = initialQuery;
   if (artifactSearch) query.placeholder = "ID, title or keyword";
   const sort = element("select");
   for (const [value, name] of [["relevance", "Relevance"], ["id", "Identifier"], ["title", "Title"]]) {
@@ -570,10 +571,11 @@ async function main(parent: HTMLElement) {
     const ids: unknown = parseSelection(selection);
     if (Array.isArray(ids) && ids.every(id => typeof id === "string")) jump = new Set(ids as string[]);
   }
-  records(view, rows, parent, view === "diagnostics" ? object(facts.validation).restitution : undefined, incomplete, jump);
-  const fallback = document.querySelector<HTMLElement>("#catalogue-fallback");
-  if (fallback && !incomplete && !page.hash && !fallback.contains(document.activeElement)) {
-    fallback.hidden = true;
+  const query = view === "catalogue" && !root.artifactType ? page.searchParams.get("q") ?? "" : "";
+  records(view, rows, parent, view === "diagnostics" ? object(facts.validation).restitution : undefined,
+          incomplete, jump, query.slice(0, 4096));
+  if (!incomplete) {
+    document.querySelector(".listing-fallback")?.setAttribute("data-enhanced", "");
   }
 }
 
