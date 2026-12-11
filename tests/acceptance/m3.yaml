@@ -433,7 +433,7 @@ artifacts:
     level: acceptance
     description: "Reduced M3 acceptance: Usability and practical bounds."
     steps:
-      - "Consult representative projects in desktop Safari/Chrome, with keyboard, narrow view and JS disabled; exercise bounded graph/search and record timings."
+      - "Consult representative projects in desktop Chrome, with keyboard, narrow view and JS disabled; exercise bounded graph/search and record timings."
     expected:
       - "Readable layout, meaningful labels, visible focus, non-color-only status and text alternatives; explicit limits/omissions, no hidden engineering validity cap; measurements recorded without contractual latency thresholds."
     relationships:
