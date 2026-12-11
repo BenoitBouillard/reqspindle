@@ -111,7 +111,6 @@ details[open] > .disclosure > .portal-icon { rotate: 90deg; }
 main {
   box-sizing: border-box;
   width: 100%;
-  max-width: 76rem;
   padding: 1rem clamp(1rem, 4vw, 3rem) 2rem;
   overflow-wrap: anywhere;
 }
