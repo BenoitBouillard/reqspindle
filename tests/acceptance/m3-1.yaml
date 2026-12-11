@@ -3,7 +3,7 @@ artifacts:
   - id: RSP-TST-122
     type: test_case
     title: "Shared shell and navigation"
-    status: in_review
+    status: approved
     tags: [M3.1, I1]
     method: manual
     level: acceptance
@@ -18,7 +18,7 @@ artifacts:
   - id: RSP-TST-123
     type: test_case
     title: "Header search"
-    status: in_review
+    status: approved
     tags: [M3.1, I1]
     method: manual
     level: acceptance
@@ -32,7 +32,7 @@ artifacts:
   - id: RSP-TST-124
     type: test_case
     title: "Responsive accessible shell"
-    status: in_review
+    status: approved
     tags: [M3.1, I1]
     method: manual
     level: acceptance
@@ -48,7 +48,7 @@ artifacts:
   - id: RSP-TST-125
     type: test_case
     title: "Authoritative overview counts and lifecycle"
-    status: in_review
+    status: approved
     tags: [M3.1, I2]
     method: automated
     level: acceptance
@@ -63,7 +63,7 @@ artifacts:
   - id: RSP-TST-126
     type: test_case
     title: "Overview drill-down links"
-    status: in_review
+    status: approved
     tags: [M3.1, I2]
     method: automated
     level: acceptance
@@ -77,7 +77,7 @@ artifacts:
   - id: RSP-TST-127
     type: test_case
     title: "Project health and technical context"
-    status: in_review
+    status: approved
     tags: [M3.1, I2]
     method: automated
     level: acceptance
@@ -91,7 +91,7 @@ artifacts:
   - id: RSP-TST-128
     type: test_case
     title: "Dashboard usability"
-    status: in_review
+    status: approved
     tags: [M3.1, I2]
     method: manual
     level: acceptance
@@ -105,7 +105,7 @@ artifacts:
   - id: RSP-TST-129
     type: test_case
     title: "Catalogue table and column fidelity"
-    status: in_review
+    status: approved
     tags: [M3.1, I3]
     method: automated
     level: acceptance
@@ -120,7 +120,7 @@ artifacts:
   - id: RSP-TST-130
     type: test_case
     title: "Catalogue search filters and sort"
-    status: in_review
+    status: approved
     tags: [M3.1, I3]
     method: automated
     level: acceptance
@@ -134,7 +134,7 @@ artifacts:
   - id: RSP-TST-131
     type: test_case
     title: "Catalogue pagination and URL state"
-    status: in_review
+    status: approved
     tags: [M3.1, I3]
     method: automated
     level: acceptance
@@ -148,7 +148,7 @@ artifacts:
   - id: RSP-TST-132
     type: test_case
     title: "Catalogue visual usability"
-    status: in_review
+    status: approved
     tags: [M3.1, I3]
     method: manual
     level: acceptance
@@ -190,7 +190,7 @@ artifacts:
   - id: RSP-TST-135
     type: test_case
     title: "Artifact layout and field fidelity"
-    status: in_review
+    status: approved
     tags: [M3.1, I4]
     method: manual
     level: acceptance
@@ -204,7 +204,7 @@ artifacts:
   - id: RSP-TST-136
     type: test_case
     title: "Contextual relationship groups and detail actions"
-    status: in_review
+    status: approved
     tags: [M3.1, I4]
     method: automated
     level: acceptance
@@ -219,7 +219,7 @@ artifacts:
   - id: RSP-TST-137
     type: test_case
     title: "Markdown and internal navigation"
-    status: in_review
+    status: approved
     tags: [M3.1, I4]
     method: automated
     level: acceptance
@@ -233,7 +233,7 @@ artifacts:
   - id: RSP-TST-138
     type: test_case
     title: "Confined raster rendering and provenance"
-    status: in_review
+    status: approved
     tags: [M3.1, I4]
     method: automated
     level: acceptance
@@ -248,7 +248,7 @@ artifacts:
   - id: RSP-TST-139
     type: test_case
     title: "Graph presentation and contextual navigation"
-    status: in_review
+    status: approved
     tags: [M3.1, I5]
     method: automated
     level: acceptance
@@ -263,7 +263,7 @@ artifacts:
   - id: RSP-TST-140
     type: test_case
     title: "Exploration filters and shareable URLs"
-    status: in_review
+    status: approved
     tags: [M3.1, I5]
     method: automated
     level: acceptance
@@ -278,7 +278,7 @@ artifacts:
   - id: RSP-TST-141
     type: test_case
     title: "Hierarchy diamond and population consistency"
-    status: in_review
+    status: approved
     tags: [M3.1, I5]
     method: automated
     level: acceptance
@@ -293,7 +293,7 @@ artifacts:
   - id: RSP-TST-142
     type: test_case
     title: "Exploration visual usability and runtime boundaries"
-    status: in_review
+    status: approved
     tags: [M3.1, I5]
     method: manual
     level: acceptance
@@ -307,7 +307,7 @@ artifacts:
   - id: RSP-TST-143
     type: test_case
     title: "Diagnostic counts and exploration"
-    status: in_review
+    status: approved
     tags: [M3.1, I6]
     method: automated
     level: acceptance
@@ -322,7 +322,7 @@ artifacts:
   - id: RSP-TST-144
     type: test_case
     title: "Rule and policy presentation"
-    status: in_review
+    status: approved
     tags: [M3.1, I6]
     method: automated
     level: acceptance
@@ -336,7 +336,7 @@ artifacts:
   - id: RSP-TST-145
     type: test_case
     title: "Waiver presentation and usage"
-    status: in_review
+    status: approved
     tags: [M3.1, I6]
     method: automated
     level: acceptance
@@ -350,7 +350,7 @@ artifacts:
   - id: RSP-TST-146
     type: test_case
     title: "Contextual navigation and presentation"
-    status: in_review
+    status: approved
     tags: [M3.1, I6]
     method: manual
     level: acceptance

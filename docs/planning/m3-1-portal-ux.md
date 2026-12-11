@@ -175,3 +175,17 @@ Owner decision, 2026-12-11: the owner explicitly approved the three proposed rev
 The local raster exception is confined to RSP-REQ-171/172; all other controlled-Markdown security and exact-fidelity guarantees remain applicable. RSP-REQ-091 now specifies JavaScript-enabled static HTTP consultation and the approved Chrome verification policy without relaxing accessibility or authored-language requirements. RSP-TST-057 retains the hostile-input, external-request and fidelity assertions, complemented by RSP-TST-137/138.
 
 This approval is limited to the three baseline revisions and does not constitute approval of the remaining M3.1 in-review artifacts, independent review closure, implementation acceptance, release or publication. Confirm the revised baseline and portability reassessment during the final targeted independent review.
+
+## Formal M3.1 owner acceptance
+
+On 2026-12-11, project owner Benoît Bouillard explicitly approved RSP-REQ-150 through RSP-REQ-185 and RSP-TST-122 through RSP-TST-146 and formally accepted the M3.1 implementation at `ff5e0b4cd219de1033c69b0063b7735206f25855`, on the basis of the final independent review archived at `85fa7d1106d08823677c64b5bc62adfdef136a8a`, including the documented limitations.
+
+Recorded owner statement (original French):
+
+> J'approuve les exigences REQ-150 à REQ-185 et les cas d'acceptation TST-122 à TST-146. J'accepte officiellement l'implémentation M3.1 au commit ff5e0b4cd219de1033c69b0063b7735206f25855, sur la base de la revue indépendante finale archivée au commit 85fa7d1106d08823677c64b5bc62adfdef136a8a, avec les limitations documentées.
+
+All 36 requirements and 25 acceptance cases are approved; previously approved records retain their status. No normative wording, IDs, typed links, implementation or recorded execution evidence are changed by this acceptance. The final independent review closed all three prior findings. The accepted limitations include the Linux/macOS-only portal generation backend, documented dependency support uncertainties, the 64 MiB interactive loading ceiling not exercised in Chrome, and the hosted Linux workflow not dispatched (the corresponding clipped diagnostic procedure was exercised locally). No broader platform/interpreter verification is claimed.
+
+Evidence: [I7 verification](../verification/m3-1-i7.md), [targeted follow-up](../verification/m3-1-i7-followup.md), [portability reassessment](../verification/m3-1-portability-reassessment.md), and [final independent review](../reviews/m3-1-final-independent-review.md). Historical review and execution records are retained unchanged. Approval is not a new test execution.
+
+Disposition: M3.1 accepted by the owner; ready for release preparation on the basis of this accepted implementation. Validate the approved baseline before merging, preserve implementation and evidence identity, and record actual release verification. Integration into main, version/tag v0.3.1 and publication are separate release actions, not performed by this acceptance commit.
