@@ -323,6 +323,8 @@ try {
         } else {
           await firstRequirement.click();
         }
+        await page.waitForURL(/\/artifacts\/[0-9a-f]{64}\.html$/);
+        await page.locator("#overview").waitFor();
         if (process.env.RSP_ACCEPTANCE) {
           await page.getByRole("heading", {name: "Tests that verify this requirement"}).waitFor();
           await page.locator("#relationships-incoming-verifies + ul")
