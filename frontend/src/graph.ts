@@ -25,9 +25,11 @@ export function explore(edges: readonly Edge[], roots: readonly string[], direct
   const nodes = new Set(roots.slice(0, NODE_LIMIT));
   const queue = [...nodes].map(id => ({ id, level: 0 }));
   const shown = new Set<Edge>();
+  const expandable = new Set<string>();
   outer: for (const { id, level } of queue) {
-    if (collapsed.has(id)) continue;
     const adjacent = adjacency.get(id) ?? [];
+    if (level < depth && adjacent.length) expandable.add(id);
+    if (collapsed.has(id)) continue;
     for (const { edge, next } of adjacent) {
       if (work === WORK_LIMIT) { partial = true; break outer; }
       work++;
@@ -44,5 +46,52 @@ export function explore(edges: readonly Edge[], roots: readonly string[], direct
       shown.add(edge);
     }
   }
-  return { nodes: [...nodes], edges: [...shown], partial };
+  return { nodes: [...nodes], edges: [...shown], partial, expandable };
+}
+
+export const OCCURRENCE_LIMIT = 500;
+export interface Occurrence {
+  id: string;
+  key: string;
+  closed: boolean;
+  depthLimited: boolean;
+  children: Occurrence[] | null;
+}
+
+export function decompose(result: ReturnType<typeof explore>, roots: readonly string[], direction: Direction,
+                          depth: number, closeByDefault: boolean, exceptions: ReadonlySet<string>) {
+  const adjacency = new Map<string, { id: string; edge: Edge }[]>();
+  function add(from: string, id: string, edge: Edge) {
+    const children = adjacency.get(from) ?? [];
+    children.push({ id, edge });
+    adjacency.set(from, children);
+  }
+  for (const edge of result.edges) {
+    if (direction !== "outgoing") add(edge.target, edge.source, edge);
+    if (direction !== "incoming") add(edge.source, edge.target, edge);
+  }
+
+  const nodes = new Set<string>(), edges = new Set<Edge>();
+  let occurrences = 0, partial = result.partial;
+  function branch(rows: Occurrence[], id: string, path: string[], edge?: Edge) {
+    if (occurrences === OCCURRENCE_LIMIT) { partial = true; return; }
+    occurrences++;
+    nodes.add(id);
+    if (edge) edges.add(edge);
+    const next = [...path, id];
+    const key = JSON.stringify(next);
+    const closed = closeByDefault !== exceptions.has(key);
+    const candidates = (adjacency.get(id) ?? []).filter(child => !next.includes(child.id));
+    const depthLimited = path.length === depth && candidates.length > 0;
+    partial ||= depthLimited;
+    const children = candidates.length && !depthLimited ? [] : null;
+    rows.push({ id, key, closed, depthLimited, children });
+    if (children && !closed) {
+      for (const child of candidates) branch(children, child.id, next, child.edge);
+    }
+  }
+
+  const tree: Occurrence[] = [];
+  for (const id of result.nodes.slice(0, roots.length)) branch(tree, id, []);
+  return { tree, nodes: [...nodes], edges: [...edges], partial };
 }

@@ -6,11 +6,10 @@ import { openPortalData } from "./bootstrap.ts";
 import type { ShardReference } from "./bootstrap.ts";
 import { canonicalJson, JsonNumber } from "./canonical.ts";
 import type { JsonObject, JsonValue } from "./canonical.ts";
-import { action, disclosure, element, labeled, link, status, withIcon } from "./controls.ts";
+import { action, copyText, disclosure, element, labeled, link, status, withIcon } from "./controls.ts";
 import { indexRows, matchRows, order, relevance } from "./search.ts";
 import { catalogue } from "./catalogue.ts";
-import { DEPTH_LIMIT, explore } from "./graph.ts";
-import type { Direction, Edge } from "./graph.ts";
+import { graphView } from "./explorer.ts";
 
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();
@@ -202,196 +201,8 @@ async function load(data: Data, kinds: ReadonlySet<string>) {
   return { documents, incomplete };
 }
 
-function drawGraph(canvas: HTMLCanvasElement, nodes: string[], edges: Edge[], roots: string[]) {
-  const rootIds = new Set(roots);
-  const columns = [nodes.filter(id => rootIds.has(id)), nodes.filter(id => !rootIds.has(id))];
-  const positions = new Map<string, {x: number; y: number}>();
-  for (const [column, ids] of columns.entries()) {
-    ids.forEach((id, row) => positions.set(id, {x: 120 + 380 * column, y: 25 + 36 * row}));
-  }
-  canvas.width = 620;
-  canvas.height = Math.max(50, 20 + 36 * Math.max(...columns.map(ids => ids.length)));
-  const context = canvas.getContext("2d");
-  if (!context) return;
-  context.strokeStyle = "#52617a";
-  for (const edge of edges) {
-    const source = positions.get(edge.source), target = positions.get(edge.target);
-    if (!source || !target) continue;
-    const dx = target.x - source.x, dy = target.y - source.y;
-    const length = Math.hypot(dx, dy);
-    if (!length) continue;
-    const vx = dx / length, vy = dy / length;
-    const offset = Math.min(87 / Math.max(Math.abs(vx), .01), 14 / Math.max(Math.abs(vy), .01));
-    const x = target.x - vx * offset, y = target.y - vy * offset;
-    context.beginPath();
-    context.moveTo(source.x + vx * offset, source.y + vy * offset);
-    context.lineTo(x, y);
-    context.lineTo(x - 9 * vx + 4 * vy, y - 9 * vy - 4 * vx);
-    context.moveTo(x, y);
-    context.lineTo(x - 9 * vx - 4 * vy, y - 9 * vy + 4 * vx);
-    context.stroke();
-  }
-  context.font = "14px system-ui";
-  context.textAlign = "center";
-  context.textBaseline = "middle";
-  for (const [id, point] of positions) {
-    context.fillStyle = rootIds.has(id) ? "#c7e6ff" : "#eef4fb";
-    context.fillRect(point.x - 87, point.y - 14, 174, 28);
-    context.strokeRect(point.x - 87, point.y - 14, 174, 28);
-    context.fillStyle = "#192637";
-    context.fillText(id, point.x, point.y, 164);
-  }
-}
-
-function graphView(parent: HTMLElement, edges: Edge[], ids: string[], initial: string,
-                   hierarchy: boolean, artifacts: JsonObject[], artifact: (id: string) => string, catalogue: URL, incomplete: boolean) {
-  const box = element("section");
-  box.append(element("h2", hierarchy ? "Explore decomposition" : "Explore relationships"));
-  const roots = element("select");
-  roots.multiple = true; roots.size = Math.min(5, ids.length || 1);
-  for (const id of ids) {
-    const option = element("option", id); option.value = id; option.selected = id === (initial || ids[0]);
-    roots.append(option);
-  }
-  const direction = element("select");
-  for (const label of ["both", "outgoing", "incoming"]) { const opt = element("option", label); opt.value = label; direction.append(opt); }
-  if (hierarchy) direction.value = "incoming";
-  const type = element("select");
-  for (const label of ["", ...new Set(edges.map(edge => edge.type))]) {
-    const opt = element("option", label || "All types"); opt.value = label; type.append(opt);
-  }
-  const depth = element("input"); depth.type = "number"; depth.min = "0"; depth.max = String(DEPTH_LIMIT); depth.value = initial ? "1" : "2";
-  const sort = element("select");
-  for (const [value, label] of [["source", "Source"], ["type", "Relationship type"], ["target", "Target"]]) {
-    const option = element("option", label); option.value = value ?? ""; sort.append(option);
-  }
-  const metadata = new Map(artifacts.map(row => [text(row.id), row]));
-  const artifactType = element("select");
-  for (const value of ["", ...new Set(artifacts.map(row => text(row.type)))].sort(order)) {
-    const option = element("option", value || "All artifact types"); option.value = value; artifactType.append(option);
-  }
-  const endpoint = element("input"); endpoint.type = "text";
-  endpoint.placeholder = "Exact artifact ID";
-  function detail(id: string) {
-    const row = metadata.get(id);
-    return row ? [row.title, row.type, row.status].map(text).join(" · ") : "Metadata unavailable";
-  }
-  const drawing = element("canvas");
-  drawing.setAttribute("aria-label", "Directed graph of the visible artifacts");
-  const diagram = element("div"); diagram.className = "diagram";
-  diagram.append(drawing);
-  const selection = element("div");
-  selection.append(labeled(roots, "Roots"), labeled(direction, "Direction"), labeled(depth, "Depth"));
-  if (!hierarchy) {
-    selection.append(labeled(type, "Relationship type"), labeled(artifactType, "Artifact type"),
-                     labeled(endpoint, "Edge endpoint"));
-  }
-  selection.append(labeled(sort, "Sort directed edges by"));
-  const info = status(), shown = element("ul"), table = element("ul");
-  const jump = withIcon(link("Open the visible related artifacts in the catalogue", catalogue.href), "arrow-right");
-  const collapsed = new Set<string>(), closedOccurrences = new Set<string>();
-  const rootIds = () => Array.from(roots.selectedOptions, option => option.value);
-  const clamp = () => Math.min(DEPTH_LIMIT, Math.max(0, Number(depth.value) || 0));
-  const compare = (a: Edge, b: Edge) => order(a.source, b.source) || order(a.type, b.type) || order(a.target, b.target);
-  edges.sort(compare);
-
-  function restoreFocus(key: string) {
-    draw();
-    for (const control of Array.from(shown.querySelectorAll<HTMLButtonElement>("button"))) {
-      if (control.dataset.focusKey === key) { control.focus(); break; }
-    }
-  }
-
-  function draw() {
-    const activeRoots = rootIds();
-    const selectedDirection = direction.value as Direction;
-    const rootSet = new Set(activeRoots);
-    const exactEndpoint = endpoint.value.trim();
-    const acceptsArtifact = (id: string) => !artifactType.value || rootSet.has(id) ||
-      metadata.get(id)?.type === artifactType.value;
-    const result = explore(edges, activeRoots, selectedDirection, clamp(), type.value, collapsed, edge =>
-      (!exactEndpoint || edge.source === exactEndpoint || edge.target === exactEndpoint) &&
-      acceptsArtifact(edge.source) && acceptsArtifact(edge.target));
-    shown.replaceChildren(); table.replaceChildren();
-    const visibleNodes = new Set(hierarchy ? [] : result.nodes);
-    const visibleEdges = new Set(hierarchy ? [] : result.edges);
-    if (!hierarchy) drawGraph(drawing, result.nodes, result.edges, activeRoots);
-    if (hierarchy) {
-      const connected = new Map<string, { id: string; edge: Edge }[]>();
-      for (const edge of result.edges) {
-        for (const [from, to, allowed] of [[edge.target, edge.source, selectedDirection !== "outgoing"],
-                                           [edge.source, edge.target, selectedDirection !== "incoming"]] as const) {
-          if (!allowed) continue;
-          const values = connected.get(from) ?? []; values.push({ id: to, edge }); connected.set(from, values);
-        }
-      }
-      let occurrences = 0;
-      function branch(parent: HTMLElement, id: string, path: string[], edge?: Edge) {
-        if (occurrences++ >= 500) return;
-        visibleNodes.add(id);
-        if (edge) visibleEdges.add(edge);
-        const nextPath = [...path, id];
-        const occurrence = JSON.stringify(nextPath);
-        const closed = closedOccurrences.has(occurrence);
-        const row = element("li"), toggle = closed ? action("Expand", "plus") : action("Collapse", "minus");
-        toggle.setAttribute("aria-expanded", String(!closed));
-        toggle.dataset.focusKey = occurrence;
-        toggle.addEventListener("click", () => {
-          if (!closedOccurrences.delete(occurrence)) closedOccurrences.add(occurrence);
-          restoreFocus(occurrence);
-        });
-        row.append(link(id, artifact(id)), toggle); parent.append(row);
-        if (!closedOccurrences.has(occurrence) && path.length < clamp()) {
-          const children = element("ul"); row.append(children);
-          for (const child of connected.get(id) ?? []) {
-            if (!nextPath.includes(child.id)) branch(children, child.id, nextPath, child.edge);
-          }
-        }
-      }
-      for (const id of result.nodes.slice(0, activeRoots.length)) branch(shown, id, []);
-      if (occurrences > 500) result.partial = true;
-    } else for (const id of result.nodes) {
-      const closed = collapsed.has(id);
-      const row = element("li"), collapse = closed ? action("Expand", "plus") : action("Collapse", "minus");
-      collapse.setAttribute("aria-expanded", String(!closed));
-      collapse.dataset.focusKey = id;
-      collapse.addEventListener("click", () => {
-        if (!collapsed.delete(id)) collapsed.add(id);
-        restoreFocus(id);
-      });
-      const recenter = action("Recenter", "crosshair");
-      recenter.addEventListener("click", () => {
-        for (const opt of Array.from(roots.options)) opt.selected = opt.value === id;
-        collapsed.clear(); restoreFocus(id);
-      });
-      row.append(link(id, artifact(id)), collapse, recenter); shown.append(row);
-    }
-    const related = new Set(visibleNodes);
-    const key = sort.value as keyof Edge;
-    for (const edge of [...visibleEdges].sort((a, b) => order(a[key], b[key]) || compare(a, b))) {
-      const row = element("li");
-      row.append(link(edge.source, artifact(edge.source)),
-                 document.createTextNode(` (${detail(edge.source)}) · ${edge.type} · `),
-                 link(edge.target, artifact(edge.target)),
-                 document.createTextNode(` (${detail(edge.target)})`));
-      table.append(row);
-    }
-    for (const id of activeRoots) related.delete(id);
-    const next = new URL(catalogue); next.search = new URLSearchParams({ ids: JSON.stringify([...related]) }).toString();
-    jump.href = next.href;
-    info.textContent = `${visibleNodes.size} unique artifacts and ${visibleEdges.size} directed edges.${result.partial || incomplete ? " Some results are outside the current bounds." : ""}`;
-    withIcon(info, result.partial || incomplete ? "triangle-exclamation-point" : "info");
-  }
-  selection.addEventListener("change", () => draw());
-  box.append(selection, info);
-  if (!hierarchy) box.append(diagram);
-  box.append(shown, jump, element("h3", hierarchy ? "Visible directed edges" : "Exact directed edges"), table);
-  parent.append(box);
-  draw();
-}
-
 async function main(parent: HTMLElement) {
-  const {bootstrap, bootstrapSize, bootstrapSha256, generation, view} = root;
+  const {bootstrap, bootstrapSize, bootstrapSha256, generation, view, graphAsset} = root;
   if (!bootstrap || !bootstrapSize || !bootstrapSha256 || !generation || !view) return;
   const address = new URL(bootstrap, page);
   const artifact = (id: string) => new URL(`artifacts/${bytesToHex(sha256(encoder.encode(id)))}.html`, address).href;
@@ -412,8 +223,14 @@ async function main(parent: HTMLElement) {
   }));
   if (graph) {
     const visibleEdges = view === "decomposition" ? edges.filter(edge => edge.type === "derives_from") : edges;
-    graphView(parent, visibleEdges, artifacts.map(row => text(row.id)).sort(order), (artifacts.some(row => row.id === page.searchParams.get("root")) ? page.searchParams.get("root")! : ""),
-              view === "decomposition", artifacts, artifact, new URL("catalogue/index.html", address), incomplete);
+    const nodes = artifacts.map(row => ({
+      id: text(row.id), title: text(row.title), type: text(row.type), lifecycle: text(row.status),
+    }));
+    const renderer: typeof import("./graph-canvas.ts") | null = view === "graph" && graphAsset
+      ? await import(new URL(graphAsset, page).href).catch(() => null) : null;
+    graphView(parent, { edges: visibleEdges, nodes, page, hierarchy: view === "decomposition",
+      artifact, catalogue: new URL("catalogue/index.html", address), incomplete,
+      ...(renderer && { renderGraph: renderer.graphCanvas }) });
     return;
   }
   const pageSize = Number(root.pageSize);
@@ -536,17 +353,7 @@ if (root.view === "artifact") {
     button.addEventListener("click", async () => {
       const key = button.dataset.copy;
       if (!feedback || (key !== "id" && key !== "link" && key !== "record")) return;
-      try {
-        await navigator.clipboard.writeText(values[key]);
-        feedback.textContent = "Copied to clipboard.";
-      } catch {
-        const field = element("textarea");
-        field.readOnly = true;
-        field.value = values[key];
-        field.setAttribute("aria-label", "Value to copy");
-        feedback.replaceChildren("Select and copy the value.", field);
-        field.select();
-      }
+      await copyText(values[key], feedback);
     });
   });
   document.querySelectorAll<HTMLImageElement>(".artifact-markdown img").forEach(image => {
@@ -576,6 +383,8 @@ if (panel) void main(panel).catch(() => {
   const notice = status();
   notice.textContent = root.view === "catalogue"
     ? "Catalogue data could not be loaded. Search, filters and sorting are unavailable."
-    : "Interactive data is unavailable. The static portal remains available.";
+    : root.view === "graph" || root.view === "decomposition"
+      ? "Exploration is unavailable. Portal data could not be loaded."
+      : "Interactive data is unavailable. The static portal remains available.";
   panel.append(withIcon(notice, "triangle-exclamation-point"));
 });

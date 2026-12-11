@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="en" data-theme="{{ theme }}" data-generation="{{ generation_id }}" data-bootstrap="{{ href(bootstrap.path) }}" data-bootstrap-sha256="{{ bootstrap.sha256 }}" data-bootstrap-size="{{ bootstrap.size }}" data-icons="{{ href(icons) }}" data-view="{{ view }}" data-artifact-id="{{ artifact_id }}" data-artifact-type="{{ artifact_type }}" data-page-size="{{ page_size }}">
+<html lang="en" data-theme="{{ theme }}" data-generation="{{ generation_id }}" data-bootstrap="{{ href(bootstrap.path) }}" data-bootstrap-sha256="{{ bootstrap.sha256 }}" data-bootstrap-size="{{ bootstrap.size }}" data-icons="{{ href(icons) }}" data-view="{{ view }}" data-artifact-id="{{ artifact_id }}" data-artifact-type="{{ artifact_type }}" data-page-size="{{ page_size }}"{% if view == "graph" %} data-graph-asset="{{ href(graph_js) }}"{% endif %}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'">
   <title>{{ title }} · ReqSpindle</title>
-  <link rel="stylesheet" href="{{ href(css) }}">
+  {# The shared CSS positions the Cytoscape container without injecting an inline stylesheet. #}
+  <link rel="stylesheet" href="{{ href(css) }}"{% if view == "graph" %} id="__________cytoscape_stylesheet"{% endif %}>
   {% if view and (graph_available or view in ("diagnostics", "rules", "waivers")) %}<script type="module" src="{{ href(js) }}"></script>{% endif %}
 </head>
 <body>

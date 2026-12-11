@@ -217,15 +217,6 @@ def _json(value):
     return render_json(value).decode("utf-8")
 
 
-def _catalogue_rows(entries, routes):
-    return tuple(
-        Row(f"artifact-{ordinal}", record["title"],
-            " · ".join((record["id"], record["type"].replace("_", " ").capitalize(), record["status"])),
-            url=routes[record["id"]])
-        for ordinal, record in enumerate(entry["record"] for entry in entries)
-    )
-
-
 def _catalogue_columns(specification, kind):
     layouts = specification["layouts"]
     defaults, optional = layouts[kind]
@@ -241,19 +232,21 @@ def _catalogue_columns(specification, kind):
 
 
 def render_status_pages(normalized, sink: StageSink, *, generator_version, media=None):
-    """Emit portable no-script consultation pages into an owned sink."""
+    """Emit portable consultation pages into an owned sink."""
     css = _asset(sink, "status.css", "css")
     js = _asset(sink, "portal.js", "js")
+    graph_js = _asset(sink, "graph-canvas.js", "js")
     icons = _asset(sink, "icons.svg", "svg")
-    notices = sink.write("third-party-notices.txt",
-                         _bytes("THIRD_PARTY_NOTICE.txt") + b"\n" + _bytes("LUCIDE_LICENSE_NOTICE.txt"))
+    notices = sink.write("third-party-notices.txt", b"\n".join(
+        _bytes(name) for name in ("THIRD_PARTY_NOTICE.txt", "LUCIDE_LICENSE_NOTICE.txt", "CYTOSCAPE_LICENSE_NOTICE.txt")
+    ))
     template = _bytes("status.html")
     template_entry = InventoryEntry("status.html", len(template), sha256(template).hexdigest())
     catalogue_spec = _bytes("catalogue.json")
     catalogue_template = InventoryEntry("catalogue.json", len(catalogue_spec), sha256(catalogue_spec).hexdigest())
     catalogue_specification = json.loads(catalogue_spec)
     proof, encoded, generation_id = generation_proof(
-        normalized, generator_version=generator_version, assets=(css, js, icons, notices),
+        normalized, generator_version=generator_version, assets=(css, js, graph_js, icons, notices),
         templates=(template_entry, catalogue_template),
     )
     sink.write(GENERATION_FILE, encoded)
@@ -285,7 +278,7 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version, media
             active_section=active_section, breadcrumbs=breadcrumbs, project=project or "ReqSpindle",
             generator_version=generator_version, summary_facts=HEALTH_FACTS if dashboard else SUMMARY_FACTS,
             dashboard=dashboard,
-            bootstrap=bootstrap, js=js.path, icons=icons.path, notices=notices.path,
+            bootstrap=bootstrap, js=js.path, graph_js=graph_js.path, icons=icons.path, notices=notices.path,
             status_icons=status_icons, view=view, artifact_id=record["id"] if record else "",
             artifact_type=artifact_type, source_urls=source_urls, authored_urls=authored_urls,
             page=path, href=lambda target: relpath(target, dirname(path) or "."), status=status,
@@ -339,17 +332,13 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version, media
     listing("provenance", "Provenance", provenance_rows, empty="Provenance is unavailable.")
 
     unavailable = "Engineering graph is unavailable." if graph is None else None
-    catalogue = _catalogue_rows(entries, routes)
     for name in ("", *sorted(TYPES)):
         directory = f"catalogue/{name}" if name else "catalogue"
         label = "Requirements" if name == "requirement" else name.replace("_", " ").capitalize() or "Artifacts"
         page(f"{directory}/index.html", label, unavailable=unavailable,
              columns=_catalogue_columns(catalogue_specification, name))
-    listing("graph", "Relationship graph", catalogue, empty=unavailable or "No artifacts.")
-    roots = _catalogue_rows((entry for entry in entries if not any(
-        edge["type"] == "derives_from" for edge in entry["record"].get("relationships", ())
-    )), routes)
-    listing("decomposition", "Requirement hierarchy", roots, empty=unavailable or "No decomposition roots.")
+    page("graph/index.html", "Relationship graph", unavailable=unavailable)
+    page("decomposition/index.html", "Requirement hierarchy", unavailable=unavailable)
 
     by_id = {entry["record"]["id"]: entry for entry in entries}
     selected = {}

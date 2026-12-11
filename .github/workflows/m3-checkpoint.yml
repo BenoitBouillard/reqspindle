@@ -87,7 +87,8 @@ jobs:
           npm --prefix frontend ci --ignore-scripts --no-audit --no-fund
           npm --prefix frontend run build
           git diff --exit-code -- src/reqspindle/portal/templates/portal.js \
-            src/reqspindle/portal/templates/icons.svg src/reqspindle/portal/templates/LUCIDE_LICENSE_NOTICE.txt
+            src/reqspindle/portal/templates/icons.svg src/reqspindle/portal/templates/LUCIDE_LICENSE_NOTICE.txt \
+            src/reqspindle/portal/templates/graph-canvas.js src/reqspindle/portal/templates/CYTOSCAPE_LICENSE_NOTICE.txt
           google-chrome --version
           npm --prefix frontend run typecheck
           npm --prefix frontend run test

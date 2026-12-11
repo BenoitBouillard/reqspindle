@@ -1,0 +1,2 @@
+# Generated bundle retains whitespace inside the upstream shader strings.
+src/reqspindle/portal/templates/graph-canvas.js linguist-generated=true -whitespace

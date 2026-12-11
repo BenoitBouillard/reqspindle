@@ -5,6 +5,7 @@ import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { extname, resolve, sep } from "node:path";
 import { chromium } from "@playwright/test";
+import { explorerAcceptance } from "./explorer-smoke.mjs";
 
 const project = resolve(process.argv[2]);
 const id = process.argv[3] ?? "ALL-EXE-001";
@@ -187,75 +188,12 @@ async function acceptance(page, origin, output) {
     assert.equal(await page.evaluate(() => navigator.clipboard.readText()), expected);
   }
   await page.getByRole("link", {name: "Explore relationships", exact: true}).click();
-  assert.equal(await panel.getByLabel("Roots").inputValue(), "ALL-REQ-003");
+  await panel.getByRole("button", {name: "Remove root ALL-REQ-003"}).waitFor();
   await page.goto(origin + route("ALL-REQ-003"));
   await page.getByLabel("Artifact actions").getByRole("link", {name: "Decomposition", exact: true}).click();
-  assert.equal(await panel.getByLabel("Roots").inputValue(), "ALL-REQ-003");
+  await panel.getByRole("button", {name: "Remove root ALL-REQ-003"}).waitFor();
   await page.goto(origin + route("ALL-REQ-003"));
   assert.equal(await panel.count(), 0);
-  await page.getByRole("link", {name: "Explore relationships", exact: true}).click();
-  await panel.getByLabel("Direction").selectOption("outgoing");
-  await panel.getByLabel("Relationship type").selectOption("derives_from");
-  await panel.getByLabel("Sort directed edges by").selectOption("target");
-  const edges = panel.getByRole("heading", {name: "Exact directed edges"}).locator("..").locator("ul").last();
-  assert.deepEqual(await edges.getByRole("link").allTextContents(), ["ALL-REQ-003", "ALL-REQ-001"]);
-  await panel.getByLabel("Edge endpoint").fill("ALL-REQ-004");
-  await panel.getByLabel("Edge endpoint").press("Tab");
-  assert.deepEqual(await edges.getByRole("link").allTextContents(), []);
-  await panel.getByLabel("Edge endpoint").fill("ALL-REQ-001");
-  await panel.getByLabel("Edge endpoint").press("Tab");
-  await panel.getByLabel("Artifact type").selectOption("actor");
-  assert.deepEqual(await edges.getByRole("link").allTextContents(), []);
-  await panel.getByLabel("Artifact type").selectOption("requirement");
-  assert.deepEqual(await edges.getByRole("link").allTextContents(), ["ALL-REQ-003", "ALL-REQ-001"]);
-  await panel.getByRole("link", {name: "Open the visible related artifacts in the catalogue"}).click();
-  await panel.getByRole("status").waitFor();
-  assert.deepEqual(await artifactIds(), ["ALL-REQ-001"]);
-
-  await page.goto(origin + "/decomposition/index.html");
-  await panel.getByLabel("Roots").selectOption("ALL-REQ-001");
-  const hierarchy = panel.getByRole("heading", {name: "Explore decomposition"}).locator("..");
-  const branches = hierarchy.locator(":scope > ul").first();
-  const hierarchyEdges = hierarchy.locator(":scope > ul").last().locator("li");
-  const hierarchyJump = hierarchy.getByRole("link", {name: "Open the visible related artifacts in the catalogue"});
-  const [rootId, left, right, leaf] = [1, 2, 3, 4].map(number => `ALL-REQ-00${number}`);
-  const rootEdges = [[left, rootId], [right, rootId]];
-  const leftEdge = [leaf, left], rightEdge = [leaf, right];
-  const toggle = id => branches.getByRole("link", {name: id, exact: true}).locator("..").locator(":scope > button");
-
-  async function checkDiamond(extraEdges, leafCount) {
-    const visible = leafCount ? [rootId, left, right, leaf] : [rootId, left, right];
-    assert.deepEqual([...new Set(await branches.locator("a").allTextContents())].sort(), visible);
-    assert.equal(await branches.getByRole("link", {name: leaf, exact: true}).count(), leafCount);
-    const expectedEdges = [...rootEdges, ...extraEdges];
-    const actualEdges = await hierarchyEdges.evaluateAll(rows => rows.map(row =>
-      Array.from(row.querySelectorAll("a"), link => link.textContent)));
-    assert.deepEqual(actualEdges, expectedEdges);
-    for (const edge of await hierarchyEdges.allTextContents()) assert.match(edge, / · derives_from · /);
-    assert.equal(await hierarchy.getByRole("status").textContent(),
-      `${visible.length} unique artifacts and ${expectedEdges.length} directed edges.`);
-    const url = new URL(await hierarchyJump.getAttribute("href"));
-    assert.deepEqual(JSON.parse(url.searchParams.get("ids")).sort(), visible.slice(1));
-  }
-
-  await checkDiamond([leftEdge, rightEdge], 2);
-  await toggle(left).click();
-  await checkDiamond([rightEdge], 1);
-  await toggle(right).click();
-  await checkDiamond([], 0);
-
-  const cataloguePage = await page.context().newPage();
-  try {
-    await cataloguePage.goto(await hierarchyJump.getAttribute("href"));
-    const cataloguePanel = cataloguePage.locator("#interactive");
-    await cataloguePanel.getByRole("status").waitFor();
-    assert.deepEqual(await artifactIds(cataloguePanel), [left, right]);
-  } finally { await cataloguePage.close(); }
-
-  await toggle(left).click();
-  await checkDiamond([leftEdge], 1);
-  await toggle(right).click();
-  await checkDiamond([leftEdge, rightEdge], 2);
 
   await page.goto(origin + "/diagnostics/index.html");
   await panel.getByRole("status").waitFor();
@@ -370,7 +308,7 @@ async function dashboard(page, base, graph) {
       await indicator.click();
       await page.waitForURL(href);
       if (type === "relationships" && graph) {
-        await page.getByRole("heading", {name: "Exact directed edges"}).waitFor();
+        await page.getByText("Exact directed edges", {exact: true}).waitFor();
       } else if (type !== "relationships" && graph) {
         const population = records.filter(record => record.type === type);
         const controls = page.locator("#interactive");
@@ -477,6 +415,11 @@ const external = [], errors = [], timings = [];
 const engine = chromium;
 let browser;
 try {
+  if (process.env.RSP_ACCEPTANCE) {
+    const notices = await readFile(resolve(project, "third-party-notices.txt"), "utf8");
+    assert.match(notices, /Cytoscape\.js 3\.33\.1[\s\S]*The Cytoscape Consortium/);
+    assert.match(notices, /lucide-static/);
+  }
   browser = await engine.launch(process.env.RSP_BROWSER_EXECUTABLE ?
     {executablePath: process.env.RSP_BROWSER_EXECUTABLE} : {});
   for (const prefix of ["", "/review/m3"]) {
@@ -491,6 +434,9 @@ try {
       });
       const page = await context.newPage();
       page.on("pageerror", error => errors.push(error.message));
+      page.on("console", event => {
+        if (event.type() === "error" && event.text().includes("Content Security Policy directive")) errors.push(event.text());
+      });
       const start = performance.now();
       if (process.env.RSP_CATALOGUE_PAGES) {
         await cataloguePages(page, origin + prefix);
@@ -579,7 +525,7 @@ try {
       await page.goto(artifact);
       {
         await page.getByRole("link", {name: "Explore relationships", exact: true}).click();
-        await controls.getByRole("heading", {name: "Exact directed edges"}).waitFor();
+        await controls.getByText("Exact directed edges", {exact: true}).waitFor();
         const jump = controls.getByRole("link", {name: "Open the visible related artifacts in the catalogue"});
         await jump.click();
         await page.locator("#interactive").getByRole("status").waitFor();
@@ -604,8 +550,11 @@ try {
         assert.equal(new URL(page.url()).searchParams.get("q"), "unapplied");
         await page.unroute("**/portal.json", blockBootstrap);
       }
+      if (process.env.RSP_ACCEPTANCE) {
+        if (!prefix) await acceptance(page, origin, project);
+        await explorerAcceptance(page, base);
+      }
       timings.push({prefix, elapsed_ms: Math.round(performance.now() - start)});
-      if (!prefix && process.env.RSP_ACCEPTANCE) await acceptance(page, origin, project);
     } finally { await context.close(); }
   }
   assert.deepEqual(external, []);

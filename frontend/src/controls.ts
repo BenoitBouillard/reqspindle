@@ -44,3 +44,17 @@ export function status() {
   node.setAttribute("role", "status");
   return node;
 }
+
+export async function copyText(value: string, feedback: HTMLElement) {
+  try {
+    await navigator.clipboard.writeText(value);
+    feedback.textContent = "Copied to clipboard.";
+  } catch {
+    const field = element("textarea");
+    field.readOnly = true;
+    field.value = value;
+    field.setAttribute("aria-label", "Value to copy");
+    feedback.replaceChildren("Select and copy the value.", field);
+    field.select();
+  }
+}
