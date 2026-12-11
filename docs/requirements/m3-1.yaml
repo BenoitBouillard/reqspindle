@@ -293,3 +293,93 @@ artifacts:
       - {type: addresses, target: RSP-UC-021}
       - {type: allocated_to, target: RSP-CMP-007}
       - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-173
+    type: requirement
+    title: "Readable interactive relationship graph"
+    status: in_review
+    tags: [M3.1, I5]
+    description: "The relationship explorer shall display the existing bounded authoritative graph using interactive nodes labeled with canonical ID and readable title, distinguish artifact types and selected roots using visible labels or a legend, and show exact directed relationships with arrowheads and relationship types. Automatic layout, zoom, pan and fit-to-view shall support consultation without changing graph membership or authored data. Retain a keyboard-accessible textual alternative."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-074}
+      - {type: derives_from, target: RSP-REQ-091}
+      - {type: derives_from, target: RSP-REQ-154}
+      - {type: addresses, target: RSP-UC-019}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-174
+    type: requirement
+    title: "Contextual graph navigation"
+    status: in_review
+    tags: [M3.1, I5]
+    description: "Selecting a visible node shall expose its ID, title, type and lifecycle and contextual actions to open its canonical detail, set it as a root, and expand or collapse exploration where applicable. Double-click shall open the artifact; equivalent explicit keyboard-accessible actions shall be available. Retain multiple roots, canonical branch collapse semantics and recentering without losing nodes reachable through another enabled branch."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-074}
+      - {type: derives_from, target: RSP-REQ-128}
+      - {type: derives_from, target: RSP-REQ-169}
+      - {type: addresses, target: RSP-UC-019}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-175
+    type: requirement
+    title: "Searchable roots and compact exploration controls"
+    status: in_review
+    tags: [M3.1, I5]
+    description: "The relationship and decomposition explorers shall provide root selection by ID or title with multiple roots, compact direction and depth controls, and reset to the entry view defaults. The relationship explorer shall provide combinable positive multi-selection filters for artifact and relationship types and retain the exact endpoint filter. Selected filter state shall be visible; advanced controls may be grouped in a disclosure. Use OR within each multi-selection facet and AND across facets, retaining selected roots and existing traversal semantics and bounds."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-074}
+      - {type: derives_from, target: RSP-REQ-075}
+      - {type: derives_from, target: RSP-REQ-127}
+      - {type: addresses, target: RSP-UC-019}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-176
+    type: requirement
+    title: "Readable decomposition tree"
+    status: in_review
+    tags: [M3.1, I5]
+    description: "The decomposition explorer shall display the derives_from hierarchy as an indented tree with canonical ID, readable title, navigable artifact links and independently expandable occurrences. Support parent and child exploration, multiple roots and expand-all and collapse-all within existing bounds. A shared descendant shall remain visible through any enabled occurrence and shall count once by canonical ID. Preserve authored edge direction and distinguish omissions from absent children."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-075}
+      - {type: derives_from, target: RSP-REQ-128}
+      - {type: derives_from, target: RSP-REQ-130}
+      - {type: addresses, target: RSP-UC-019}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-177
+    type: requirement
+    title: "Consistent visible population and edge table"
+    status: in_review
+    tags: [M3.1, I5]
+    description: "The graph or hierarchy, visible unique-artifact count, directed-edge count, sortable exact edge table and related-artifact catalogue jump shall refer to the same exploration population after every selection, filter, expansion or collapse. The edge table shall expose exact source, type and target with related metadata and canonical links. Exclude selected roots from the related-artifact jump as in the existing behavior. Viewport zoom, pan and node selection alone shall not change the exploration population. Explicitly label bounded or unavailable results and preserve existing exploration limits."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-073}
+      - {type: derives_from, target: RSP-REQ-074}
+      - {type: derives_from, target: RSP-REQ-127}
+      - {type: derives_from, target: RSP-REQ-128}
+      - {type: derives_from, target: RSP-REQ-130}
+      - {type: addresses, target: RSP-UC-019}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-178
+    type: requirement
+    title: "Shareable exploration criteria"
+    status: in_review
+    tags: [M3.1, I5]
+    description: "The graph and hierarchy shall support copying a safe nonpersonal URL encoding the current exploration roots, direction, depth, applicable filters and branch visibility state needed to reproduce the bounded population. Opening the URL on the same generated portal shall restore the corresponding exploration selection; invalid or unavailable state shall be indicated without unsafe navigation or silently claiming exact restoration. Preserve existing single-root links from artifact pages. No personal persistence or saved-view storage is introduced."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-074}
+      - {type: derives_from, target: RSP-REQ-124}
+      - {type: derives_from, target: RSP-REQ-163}
+      - {type: derives_from, target: RSP-REQ-169}
+      - {type: addresses, target: RSP-UC-019}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-179
+    type: requirement
+    title: "Read-only accessible graph presentation"
+    status: in_review
+    tags: [M3.1, I5]
+    description: "Both exploration pages shall reuse the shared portal shell, local icons, system theme and responsive controls. Provide keyboard-operable alternatives to graphical actions and readable exact textual relationships. Any visualization dependency shall be bundled locally with applicable notices, consume only the bounded authoritative exploration result, and introduce no external runtime requests, persistent personal state, inferred edges, editing, export or impact assessment."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-065}
+      - {type: derives_from, target: RSP-REQ-074}
+      - {type: derives_from, target: RSP-REQ-091}
+      - {type: derives_from, target: RSP-REQ-094}
+      - {type: derives_from, target: RSP-REQ-097}
+      - {type: derives_from, target: RSP-REQ-153}
+      - {type: addresses, target: RSP-UC-019}
+      - {type: allocated_to, target: RSP-CMP-008}

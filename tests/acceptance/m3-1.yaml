@@ -244,3 +244,62 @@ artifacts:
     relationships:
       - {type: verifies, target: RSP-REQ-171}
       - {type: verifies, target: RSP-REQ-172}
+  - id: RSP-TST-139
+    type: test_case
+    title: "Graph presentation and contextual navigation"
+    status: in_review
+    tags: [M3.1, I5]
+    method: automated
+    level: acceptance
+    description: "M3.1 I5: Graph presentation and contextual navigation"
+    steps:
+      - "Open a seeded mixed-artifact graph in Chrome with incoming and outgoing relations, multiple relation types and selected roots. Inspect rendered node identities, labels, root distinctions and arrow directions against the exact tuples. Exercise node selection, opening detail by double-click and explicit action, recentering, expansion/collapse, zoom, pan and fit."
+    expected:
+      - "Graph labels and arrows correspond to exact authored data; contextual metadata and links identify the selected node; recenter and branch actions produce the expected reachable population; zoom, pan and fit do not change population or data; keyboard-accessible equivalents work."
+    relationships:
+      - {type: verifies, target: RSP-REQ-173}
+      - {type: verifies, target: RSP-REQ-174}
+  - id: RSP-TST-140
+    type: test_case
+    title: "Exploration filters and shareable URLs"
+    status: in_review
+    tags: [M3.1, I5]
+    method: automated
+    level: acceptance
+    description: "M3.1 I5: Exploration filters and shareable URLs"
+    steps:
+      - "Use a fixture with distinguishable IDs and titles, multiple roots, both directions, depths, multiple artifact and relationship types and exact endpoints. Exercise root search, combined filters, reset, branch collapse and share view in each explorer. Open shared links in a fresh tab, including existing single-root detail links, and test malformed or unavailable criteria at root and nested hosting paths."
+    expected:
+      - "Root search and selections, direction, depth and positive OR/AND filter results match the seeded population and existing traversal rules. Shared URLs restore the same bounded population and visible controls on the same portal, including collapsed branches; reset restores entry defaults; old links remain valid; invalid state is explicit and safe; no personal storage."
+    relationships:
+      - {type: verifies, target: RSP-REQ-175}
+      - {type: verifies, target: RSP-REQ-178}
+  - id: RSP-TST-141
+    type: test_case
+    title: "Hierarchy diamond and population consistency"
+    status: in_review
+    tags: [M3.1, I5]
+    method: automated
+    level: acceptance
+    description: "M3.1 I5: Hierarchy diamond and population consistency"
+    steps:
+      - "Exercise a decomposition diamond in both traversal directions with multiple roots, each branch collapsed separately, both collapsed and reopened, expand-all and collapse-all. Repeat relevant shared-node collapse on the relationship graph. Compare visible IDs, exact edge tuples, counts, edge sorting and catalogue jump after each action. Exercise existing depth, node, edge, traversal and occurrence limits."
+    expected:
+      - "Independent hierarchy occurrences and alternate graph paths remain correct; unique counts and exact edge table match the explored population, with no duplicate canonical IDs or lost authored edges; catalogue selection equals visible related IDs excluding roots; bounded omissions are explicit and existing limits remain enforced."
+    relationships:
+      - {type: verifies, target: RSP-REQ-176}
+      - {type: verifies, target: RSP-REQ-177}
+  - id: RSP-TST-142
+    type: test_case
+    title: "Exploration visual usability and runtime boundaries"
+    status: in_review
+    tags: [M3.1, I5]
+    method: manual
+    level: acceptance
+    description: "M3.1 I5: Exploration visual usability and runtime boundaries"
+    steps:
+      - "Inspect both explorers in Chrome at desktop and narrow widths, system light/dark themes and keyboard-only navigation. Exercise textual alternatives and graphical actions; inspect bundled assets, notices and browser network/storage behavior."
+    expected:
+      - "Readable graph and tree, accessible controls and equivalent textual navigation; consistent I1–I4 styling; no external runtime requests, personal storage, new engineering evaluation, editing, export or impact assessment; any added dependency and its notices are local."
+    relationships:
+      - {type: verifies, target: RSP-REQ-179}
