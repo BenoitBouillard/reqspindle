@@ -113,7 +113,12 @@ jobs:
             echo "Gate accepted the intentionally rejected fixture"
             exit 1
           fi
-          RSP_ACCEPTANCE=1 RSP_BROWSER_EXECUTABLE="$(command -v google-chrome)" node frontend/test/portal-smoke.mjs "$review/accepted" | tee "$review/browser.json"
+          export RSP_BROWSER_EXECUTABLE="$(command -v google-chrome)"
+          RSP_ACCEPTANCE=1 node frontend/test/portal-smoke.mjs "$review/accepted" | tee "$review/browser.json"
+          catalogue_fixture="$RUNNER_TEMP/catalogue-fixture"
+          python scripts/m3_acceptance_fixture.py "$catalogue_fixture" --catalogue-pages
+          reqspindle build --project "$catalogue_fixture" --output-dir "$review/catalogue" --format json > "$review/catalogue.json"
+          RSP_CATALOGUE_PAGES=1 node frontend/test/portal-smoke.mjs "$review/catalogue" | tee "$review/browser-catalogue.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

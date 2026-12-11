@@ -49,16 +49,18 @@ def test_source_and_catalogues(project_factory, tmp_path, example):
         path = route(record["id"])
         detail = (output / path).read_text()
         assert record["id"] in detail
-        assert "../" + path in (output / "catalogue/index.html").read_text()
-        assert "../../" + path in (output / "catalogue" / record["type"] / "index.html").read_text()
         assert "Field availability" in detail
+        catalogue = (output / "catalogue" / record["type"] / "index.html").read_text()
+        assert f'data-artifact-type="{record["type"]}"' in catalogue
+        assert "data-catalogue-columns=" in catalogue
+        assert '<table' not in catalogue
     if example == "all-types":
         assert len({row["record"]["type"] for row in expected["graph"]["artifacts"]}) == 10
         execution = (output / route("ALL-EXE-001")).read_text()
         assert 'href="https://example.invalid/synthetic-readiness-evidence"' in execution
         assert "2026-01-01T10:00:00Z" in execution and "ALL-TST-001" in execution
     else:
-        assert "No artifacts of this type." in (output / "catalogue/test_execution/index.html").read_text()
+        assert 'data-artifact-type="test_execution"' in (output / "catalogue/test_execution/index.html").read_text()
 
 
 def test_stable_detail_and_committed_provenance(project_factory, tmp_path):

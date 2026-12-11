@@ -6,7 +6,9 @@ import { openPortalData } from "./bootstrap.ts";
 import type { ShardReference } from "./bootstrap.ts";
 import { canonicalJson, JsonNumber } from "./canonical.ts";
 import type { JsonObject, JsonValue } from "./canonical.ts";
-import { casefold } from "./casefold.ts";
+import { action, disclosure, element, labeled, link, status, withIcon } from "./controls.ts";
+import { indexRows, matchRows, order, relevance } from "./search.ts";
+import { catalogue } from "./catalogue.ts";
 import { DEPTH_LIMIT, explore } from "./graph.ts";
 import type { Direction, Edge } from "./graph.ts";
 
@@ -21,7 +23,6 @@ type Data = Awaited<ReturnType<typeof openPortalData>>;
 const severityIcons = new Map([
   ["error", "circle-x"], ["warning", "triangle-exclamation-point"], ["info", "info"],
 ]);
-const requirementStatuses = ["draft", "in_review", "approved", "obsolete"];
 
 function object(value: JsonValue | undefined): JsonObject {
   if (!value || typeof value !== "object" || Array.isArray(value) || value instanceof JsonNumber) {
@@ -37,62 +38,6 @@ function strings(value: JsonValue | undefined): string[] {
   if (!value || typeof value !== "object" || value instanceof JsonNumber) return [];
   return Object.values(value).flatMap(strings);
 }
-function normalized(value: string) {
-  return [...value.normalize("NFKC")].map(character => casefold[character] ?? character).join("");
-}
-function order(a: string, b: string) {
-  const aa = [...a], bb = [...b];
-  for (let i = 0; i < Math.min(aa.length, bb.length); i++) {
-    const left = aa[i]?.codePointAt(0) ?? 0, right = bb[i]?.codePointAt(0) ?? 0;
-    if (left !== right) return left - right;
-  }
-  return aa.length - bb.length;
-}
-function element<K extends keyof HTMLElementTagNameMap>(tag: K, value?: string) {
-  const node = document.createElement(tag);
-  if (value !== undefined) node.textContent = value;
-  return node;
-}
-function withIcon<T extends HTMLElement>(node: T, name: string) {
-  if (!root.icons) return node;
-  const namespace = "http://www.w3.org/2000/svg";
-  const icon = document.createElementNS(namespace, "svg");
-  icon.classList.add("portal-icon");
-  icon.setAttribute("aria-hidden", "true");
-  icon.setAttribute("focusable", "false");
-  const use = document.createElementNS(namespace, "use");
-  use.setAttribute("href", `${root.icons}#${name}`);
-  icon.append(use);
-  node.classList.add("icon-label");
-  node.prepend(icon);
-  return node;
-}
-function action(label: string, icon: string) {
-  const control = element("button", label);
-  control.type = "button";
-  return withIcon(control, icon);
-}
-function disclosure(label: string) {
-  const summary = element("summary", label);
-  summary.classList.add("disclosure");
-  return withIcon(summary, "chevron-right");
-}
-function labeled(control: HTMLElement, label: string) {
-  const node = element("label", label + " ");
-  control.setAttribute("aria-label", label);
-  node.append(control);
-  return node;
-}
-function link(label: string, href: string) {
-  const anchor = element("a", label);
-  anchor.href = href;
-  return anchor;
-}
-function status() {
-  const node = element("p");
-  node.setAttribute("role", "status");
-  return node;
-}
 function save(value: JsonValue) {
   const blob = new Blob([exact(value)], { type: "application/json" });
   const url = URL.createObjectURL(blob);
@@ -102,19 +47,12 @@ function save(value: JsonValue) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 function records(view: string, rows: View[], parent: HTMLElement, diagnostics: JsonValue | undefined,
-                 incomplete: boolean, initial?: ReadonlySet<string>, initialQuery = "") {
-  const catalogue = view === "catalogue";
-  const requirementCatalogue = catalogue && root.artifactType === "requirement";
-  const requestedStatus = requirementCatalogue ? page.searchParams.getAll("status") : [];
-  const initialStatus = requestedStatus.length === 1 ? requestedStatus[0] : undefined;
+                 incomplete: boolean) {
   const batchSize = 50;
   const region = element("section");
   region.className = "record-explorer";
-  region.append(element("h2", catalogue ? "Find artifacts" :
-    ({diagnostics: "Find diagnostics", rules: "Find rules and policies", waivers: "Find waivers"}[view] ?? "Search")));
+  region.append(element("h2", {diagnostics: "Find diagnostics", rules: "Find rules and policies", waivers: "Find waivers"}[view] ?? "Search"));
   const query = element("input"); query.type = "search"; query.maxLength = 4096;
-  query.value = initialQuery;
-  if (catalogue) query.placeholder = "ID, title or keyword";
   const sort = element("select");
   for (const [value, name] of [["relevance", "Relevance"], ["id", "Identifier"], ["title", "Title"]]) {
     const option = element("option", name); option.value = value ?? ""; sort.append(option);
@@ -123,7 +61,6 @@ function records(view: string, rows: View[], parent: HTMLElement, diagnostics: J
   form.append(labeled(query, "Search"));
   form.append(labeled(sort, "Sort by"));
   const facetNames = new Set(rows.flatMap(row => Object.keys(row.facets)));
-  if (requirementCatalogue) facetNames.add("status");
   const facets = [...facetNames].sort(order);
   const group = element("select");
   if (diagnostics !== undefined) {
@@ -140,28 +77,18 @@ function records(view: string, rows: View[], parent: HTMLElement, diagnostics: J
     form.append(labeled(group, "Group by"));
   }
   const controls = new Map<string, HTMLSelectElement>();
-  const advanced = element("details");
-  advanced.append(disclosure("More filters"));
-  const advancedControls = element("div");
-  advanced.append(advancedControls);
   for (const facet of facets) {
-    const lifecycle = requirementCatalogue && facet === "status";
-    const values = lifecycle ? requirementStatuses :
-      [...new Set(rows.flatMap(row => row.facets[facet] ?? []))].filter(Boolean).sort(order);
+    const values = [...new Set(rows.flatMap(row => row.facets[facet] ?? []))].filter(Boolean).sort(order);
     if (!values.length) continue;
     const select = element("select"); select.multiple = true; select.size = Math.min(3, values.length);
     for (const value of values) {
       const option = element("option", value);
       option.value = value;
-      option.selected = lifecycle && value === initialStatus;
       select.append(option);
     }
     controls.set(facet, select);
-    const common = catalogue && (facet === "type" || facet === "status");
-    const label = common ? facet.charAt(0).toUpperCase() + facet.slice(1) : facet;
-    (catalogue && !common ? advancedControls : form).append(labeled(select, label));
+    form.append(labeled(select, facet));
   }
-  if (advancedControls.childElementCount) form.append(advanced);
   if (diagnostics !== undefined) {
     const download = action("Export selected diagnostics", "download");
     download.addEventListener("click", () => save({
@@ -176,27 +103,13 @@ function records(view: string, rows: View[], parent: HTMLElement, diagnostics: J
   const announcement = status(), output = element("ol"), more = action("Show more", "plus");
   output.className = "search-results";
   const checked = new Set<string>();
-  let count = batchSize, jump = initial;
-  const indexed = rows.map(row => ({ row, id: normalized(row.id),
-    fields: row.fields.map(normalized) }));
+  let count = batchSize;
+  const indexed = indexRows(rows);
 
   function draw() {
-    const value = normalized(query.value.trim());
-    const terms = value ? value.split(/\s+/u) : [];
-    const selected = [...controls].map(([key, control]) => [key, Array.from(control.selectedOptions, row => row.value)] as const);
-    const matches = [];
-    for (const item of indexed) {
-      const row = item.row;
-      if (jump && !jump.has(row.id)) continue;
-      if (selected.some(([key, options]) => options.length && !options.some(option => row.facets[key]?.includes(option)))) continue;
-      let rank = 0;
-      for (const term of terms) {
-        rank += item.fields.reduce((best, field, i) => field.includes(term)
-          ? Math.max(best, [8, 4, 2][i] ?? 1) : best, 0);
-      }
-      if (terms.some(term => !item.fields.some(field => field.includes(term)))) continue;
-      matches.push({ row, rank, exact: Boolean(value && item.id === value) });
-    }
+    const selected = [...controls].map(([key, control]) =>
+      [key, Array.from(control.selectedOptions, row => row.value)] as const);
+    const matches = matchRows(indexed, query.value, selected);
     const [dimension, direction] = sort.value.split(":");
     const facetValue = (row: View, facet: string) => row.facets[facet]?.[0] || "";
     const byFacet = (a: View, b: View, facet: string, descending = false) => {
@@ -207,7 +120,7 @@ function records(view: string, rows: View[], parent: HTMLElement, diagnostics: J
       (dimension && direction ? byFacet(a.row, b.row, dimension, direction === "descending") || order(a.row.id, b.row.id)
       : sort.value === "title" ? order(a.row.sortTitle ?? a.row.title, b.row.sortTitle ?? b.row.title) || order(a.row.id, b.row.id)
       : sort.value === "id" ? order(a.row.id, b.row.id)
-      : Number(b.exact) - Number(a.exact) || b.rank - a.rank || order(a.row.id, b.row.id)));
+      : relevance(a, b)));
     output.replaceChildren();
     let previous: string | undefined;
     let activeList = output;
@@ -257,7 +170,7 @@ function records(view: string, rows: View[], parent: HTMLElement, diagnostics: J
 
   form.addEventListener("submit", event => event.preventDefault());
   form.addEventListener("input", () => { count = batchSize; draw(); });
-  reset.addEventListener("click", () => { form.reset(); count = batchSize; jump = undefined; draw(); });
+  reset.addEventListener("click", () => { form.reset(); count = batchSize; draw(); });
   more.addEventListener("click", () => { count += batchSize; draw(); });
   region.append(form, announcement, output, more);
   parent.append(region);
@@ -477,14 +390,9 @@ function graphView(parent: HTMLElement, edges: Edge[], ids: string[], initial: s
   draw();
 }
 
-function parseSelection(raw: string): unknown {
-  try { return JSON.parse(raw); } catch { return undefined; }
-}
-
 async function main(parent: HTMLElement) {
   const {bootstrap, bootstrapSize, bootstrapSha256, generation, view, artifactId} = root;
   if (!bootstrap || !bootstrapSize || !bootstrapSha256 || !generation || !view) return;
-  if (view === "catalogue" && /\/p\/\d+\.html$/.test(page.pathname)) return;
   const address = new URL(bootstrap, page);
   const artifact = (id: string) => new URL(`artifacts/${bytesToHex(sha256(encoder.encode(id)))}.html`, address).href;
   const data = await openPortalData(page, { path: bootstrap, size: Number(bootstrapSize), sha256: bootstrapSha256, generation });
@@ -492,16 +400,19 @@ async function main(parent: HTMLElement) {
   const graph = ["graph", "decomposition", "artifact"].includes(view);
   const kinds = new Set(graph ? ["artifact", "adjacency"] : view === "diagnostics" ? ["diagnostic", "rule", "artifact"] :
     view === "rules" ? ["rule"] : view === "waivers" ? ["waiver", "artifact", "diagnostic", "rule"] :
-    ["artifact", "adjacency"]);
+    ["artifact", "adjacency", "diagnostic"]);
   const { documents, incomplete } = await load(data, kinds);
   const artifacts = documents.filter(row => row.kind === "artifact").flatMap(row => list(row.records).map(item => object(object(item).record)));
-  const availableIds = new Set(artifacts.map(row => text(row.id)));
+  const availableArtifacts = new Map(artifacts.map(row => [text(row.id), row]));
+  const availableIds = new Set(availableArtifacts.keys());
   const definitions = documents.find(row => row.kind === "rule");
+  const edges = documents.filter(row => row.kind === "adjacency").flatMap(row => list(row.tuples).map(item => {
+    const edge = object(item);
+    return {source: text(edge.source), type: text(edge.type), target: text(edge.target)};
+  }));
   if (graph) {
-    const edges = documents.filter(row => row.kind === "adjacency").flatMap(row => list(row.tuples).map(item => {
-      const edge = object(item); return { source: text(edge.source), type: text(edge.type), target: text(edge.target) };
-    })).filter(edge => view !== "decomposition" || edge.type === "derives_from");
-    graphView(parent, edges, artifacts.map(row => text(row.id)).sort(order), artifactId ?? "",
+    const visibleEdges = view === "decomposition" ? edges.filter(edge => edge.type === "derives_from") : edges;
+    graphView(parent, visibleEdges, artifacts.map(row => text(row.id)).sort(order), artifactId ?? "",
               view === "decomposition", artifacts, artifact, new URL("catalogue/index.html", address), incomplete);
     return;
   }
@@ -574,41 +485,41 @@ async function main(parent: HTMLElement) {
         related };
     });
   } else {
-    const relations = new Map<string, Record<string, string[]>>();
-    for (const document of documents.filter(row => row.kind === "adjacency")) {
-      for (const item of list(document.tuples)) {
-        const edge = object(item), source = text(edge.source), target = text(edge.target), kind = text(edge.type);
-        for (const [id, label, value] of [[source, "Outgoing", target], [target, "Incoming", source]] as const) {
-          const facets = relations.get(id) ?? {};
-          (facets[label + " relationship"] ??= []).push(kind + " · " + value);
-          relations.set(id, facets);
-        }
-      }
+    const relatedFacets = new Map<string, Record<string, string[]>>();
+    function facet(id: string, key: string, value: string) {
+      if (!id || !value) return;
+      const facets = relatedFacets.get(id) ?? {};
+      (facets[key] ??= []).push(value);
+      relatedFacets.set(id, facets);
     }
-    rows = artifacts.filter(row => !root.artifactType || row.type === root.artifactType).map(row => {
+    for (const {source, target, type} of edges) {
+      facet(source, "Outgoing relationship", type + " · " + target);
+      facet(target, "Incoming relationship", type + " · " + source);
+    }
+    for (const entry of diagnosticRows) {
+      const diagnostic = object(entry.record), id = text(diagnostic.artifact_id);
+      facet(id, "Diagnostic code", text(diagnostic.code));
+      facet(id, "Diagnostic severity", text(diagnostic.severity));
+      facet(id, "Diagnostic outcome", text(diagnostic.outcome));
+    }
+    const catalogueRows = artifacts.filter(row => !root.artifactType || row.type === root.artifactType).map(row => {
       const id = text(row.id), title = text(row.title);
       const authored = Object.entries(row).filter(([key]) => !["id", "title", "tags", "relationships"].includes(key));
       const facets = Object.fromEntries(authored.filter(([key, value]) => typeof value === "string" &&
         !["description", "body"].includes(key)).map(([key, value]) => [key, [text(value)]]));
       facets.Tags = strings(row.tags);
-      Object.assign(facets, relations.get(id));
-      const type = text(row.type).replaceAll("_", " ");
-      const subtitle = [id, type.charAt(0).toUpperCase() + type.slice(1), text(row.status)].join(" · ");
-      return { id, title, subtitle, record: row,
-        fields: [id, title, strings(row.tags).join(" "), ...authored.flatMap(([, value]) => strings(value))],
-        facets, url: artifact(id) };
+      Object.assign(facets, relatedFacets.get(id));
+      return {id, title, record: row, url: artifact(id), facets,
+        fields: [id, title, strings(row.tags).join(" "), ...authored.flatMap(([, value]) => strings(value))]};
     });
+    const validation = object(object(data.bootstrap.facts).validation);
+    const restitution = object(validation.restitution);
+    catalogue(parent, catalogueRows, availableArtifacts, edges, incomplete,
+              restitution.diagnostics_complete === true, pageSize, artifact);
+    return;
   }
   const facts = object(data.bootstrap.facts);
-  const selection = page.searchParams.get("ids");
-  let jump: ReadonlySet<string> | undefined;
-  if (selection && view === "catalogue") {
-    const ids: unknown = parseSelection(selection);
-    if (Array.isArray(ids) && ids.every(id => typeof id === "string")) jump = new Set(ids as string[]);
-  }
-  const query = view === "catalogue" && !root.artifactType ? page.searchParams.get("q") ?? "" : "";
-  records(view, rows, parent, view === "diagnostics" ? object(facts.validation).restitution : undefined,
-          incomplete, jump, query.slice(0, 4096));
+  records(view, rows, parent, view === "diagnostics" ? object(facts.validation).restitution : undefined, incomplete);
   if (!incomplete) {
     document.querySelector(".listing-fallback")?.setAttribute("data-enhanced", "");
   }
@@ -617,6 +528,8 @@ async function main(parent: HTMLElement) {
 if (panel) void main(panel).catch(() => {
   panel.replaceChildren();
   const notice = status();
-  notice.textContent = "Interactive data is unavailable. The static portal remains available.";
+  notice.textContent = root.view === "catalogue"
+    ? "Catalogue data could not be loaded. Search, filters and sorting are unavailable."
+    : "Interactive data is unavailable. The static portal remains available.";
   panel.append(withIcon(notice, "triangle-exclamation-point"));
 });

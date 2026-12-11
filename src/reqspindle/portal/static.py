@@ -4,6 +4,7 @@ from collections import Counter
 from dataclasses import dataclass
 from hashlib import sha256
 from importlib.resources import files
+import json
 from posixpath import dirname, relpath
 
 from jinja2 import Environment, PackageLoader, StrictUndefined, select_autoescape
@@ -214,13 +215,27 @@ def _json(value):
     return render_json(value).decode("utf-8")
 
 
-def _catalogue_rows(entries, routes, *, detailed=False):
+def _catalogue_rows(entries, routes):
     return tuple(
         Row(f"artifact-{ordinal}", record["title"],
             " · ".join((record["id"], record["type"].replace("_", " ").capitalize(), record["status"])),
-            _json(record) if detailed else None, url=routes[record["id"]])
+            url=routes[record["id"]])
         for ordinal, record in enumerate(entry["record"] for entry in entries)
     )
+
+
+def _catalogue_columns(specification, kind):
+    layouts = specification["layouts"]
+    defaults, optional = layouts[kind]
+    if not kind:
+        optional = list(dict.fromkeys(
+            name for layout in layouts.values() for group in layout for name in group if name not in defaults
+        ))
+    return [
+        {"key": name, "default": name in (*defaults, "id", "title"), **specification["columns"][name],
+         "types": [key for key, layout in layouts.items() if key and any(name in group for group in layout)]}
+        for name in ("id", "title", *defaults, "description", "tags", *optional)
+    ]
 
 
 def render_status_pages(normalized, sink: StageSink, *, generator_version):
@@ -232,9 +247,12 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version):
                          _bytes("THIRD_PARTY_NOTICE.txt") + b"\n" + _bytes("LUCIDE_LICENSE_NOTICE.txt"))
     template = _bytes("status.html")
     template_entry = InventoryEntry("status.html", len(template), sha256(template).hexdigest())
+    catalogue_spec = _bytes("catalogue.json")
+    catalogue_template = InventoryEntry("catalogue.json", len(catalogue_spec), sha256(catalogue_spec).hexdigest())
+    catalogue_specification = json.loads(catalogue_spec)
     proof, encoded, generation_id = generation_proof(
         normalized, generator_version=generator_version, assets=(css, js, icons, notices),
-        templates=(template_entry,),
+        templates=(template_entry, catalogue_template),
     )
     sink.write(GENERATION_FILE, encoded)
     bootstrap = write_portal_data(proof, generation_id, sink)
@@ -253,7 +271,7 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version):
 
     def page(path, title, *, unavailable=None, rows=(), first_row=1, pages=(),
              rows_title="Records", sections=(), record=None, source_urls=(), authored_urls=(),
-             verifying_tests=(), dashboard=None):
+             verifying_tests=(), dashboard=None, columns=None):
         segments = path.split("/")
         view = "artifact" if record else segments[0]
         artifact_type = segments[1] if view == "catalogue" and segments[1] in TYPES else ""
@@ -271,7 +289,7 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version):
             page=path, href=lambda target: relpath(target, dirname(path) or "."), status=status,
             rows=rows, rows_title=rows_title, first_row=first_row, sections=sections,
             pages=pages, unavailable=unavailable, record=record, graph_available=graph is not None,
-            verifying_tests=verifying_tests, page_size=size,
+            verifying_tests=verifying_tests, page_size=size, columns=columns,
         )
         sink.write(path, html.encode("utf-8"))
 
@@ -320,12 +338,11 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version):
 
     unavailable = "Engineering graph is unavailable." if graph is None else None
     catalogue = _catalogue_rows(entries, routes)
-    listing("catalogue", "Artifacts", catalogue, empty=unavailable or "No artifacts.")
-    for name in sorted(TYPES):
-        rows = _catalogue_rows((entry for entry in entries if entry["record"]["type"] == name), routes, detailed=True)
-        label = "Requirements" if name == "requirement" else name.replace("_", " ").capitalize()
-        listing(f"catalogue/{name}", label, rows,
-                empty=unavailable or "No artifacts of this type.")
+    for name in ("", *sorted(TYPES)):
+        directory = f"catalogue/{name}" if name else "catalogue"
+        label = "Requirements" if name == "requirement" else name.replace("_", " ").capitalize() or "Artifacts"
+        page(f"{directory}/index.html", label, unavailable=unavailable,
+             columns=_catalogue_columns(catalogue_specification, name))
     listing("graph", "Relationship graph", catalogue, empty=unavailable or "No artifacts.")
     roots = _catalogue_rows((entry for entry in entries if not any(
         edge["type"] == "derives_from" for edge in entry["record"].get("relationships", ())

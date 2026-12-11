@@ -6,10 +6,11 @@ const read = name => readFile(new URL(name, source), "utf8");
 const nodes = JSON.parse(await read("icon-nodes.json"));
 const {version} = JSON.parse(await read("package.json"));
 const icons = [
-  "activity", "arrow-right", "boxes", "chevron-right", "circle-check", "circle-question-mark",
-  "circle-x", "clipboard-check", "crosshair", "download", "external-link", "file-code",
+  "activity", "arrow-down", "arrow-right", "arrow-up", "arrow-up-down", "boxes", "chevron-left",
+  "chevron-right", "circle-check", "circle-question-mark", "circle-x", "clipboard-check", "columns-3",
+  "crosshair", "download", "external-link", "file-code",
   "flask-conical", "git-pull-request", "info", "layout-dashboard", "library-big", "list-checks",
-  "list-tree", "menu", "minus", "network", "plug", "plus", "rotate-ccw", "search",
+  "list-filter", "list-tree", "menu", "minus", "network", "plug", "plus", "rotate-ccw", "search",
   "shield-check", "shield-off", "tag", "triangle-exclamation-point", "users", "workflow",
 ];
 const shapes = new Set(["circle", "ellipse", "line", "path", "polygon", "polyline", "rect"]);

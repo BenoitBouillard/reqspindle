@@ -32,4 +32,4 @@ where = ["src"]
 testpaths = ["tests/m2"]
 
 [tool.setuptools.package-data]
-"reqspindle.portal" = ["templates/*.html", "templates/*.css", "templates/*.js", "templates/*.svg", "templates/*NOTICE*"]
+"reqspindle.portal" = ["templates/*.html", "templates/*.css", "templates/*.js", "templates/*.svg", "templates/*.json", "templates/*NOTICE*"]

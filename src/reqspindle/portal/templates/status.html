@@ -49,7 +49,7 @@
       {{ sidebar() }}
     </details>
   </div>
-  <main id="main" tabindex="-1">
+  <main id="main" tabindex="-1"{% if columns %} data-catalogue-columns="{{ columns | tojson | forceescape }}"{% endif %}>
     <nav class="breadcrumbs" aria-label="Breadcrumb"><ol>{% for path, label in breadcrumbs %}
       <li>{% if not loop.first %}{{ icon("chevron-right") }}{% endif %}{% if path %}<a href="{{ href(path) }}">{{ label }}</a>{% else %}<span aria-current="page">{{ label }}</span>{% endif %}</li>
     {% endfor %}</ol></nav>
@@ -99,9 +99,8 @@
     {% if record %}
     <p id="overview" class="metadata">{{ record.id }} · {{ record.type.replace("_", " ").capitalize() }} · {{ record.status }}</p>
     {% endif %}
-    {% if view and not record %}<div id="interactive"></div>{% endif %}
-    {% if page == "catalogue/index.html" and graph_available %}
-    <noscript><p>Artifact search requires JavaScript. Browse the static catalogue below.</p></noscript>
+    {% if view and not record %}
+    <div id="interactive">{% if columns and graph_available %}<p class="catalogue-scope">Loading catalogue…</p>{% endif %}</div>
     {% endif %}
     {% for anchor, label, fragment, data, related in sections %}
     {% if anchor in ("availability", "normalized") %}
@@ -127,10 +126,7 @@
     {% endfor %}
     {% if record %}<div id="interactive"></div>{% endif %}
     {% if unavailable %}<p class="icon-label">{{ icon("info") }}<span>{{ unavailable }}</span></p>{% endif %}
-    {% if view in ("catalogue", "diagnostics", "rules", "waivers") %}<div class="listing-fallback"{% if view == "catalogue" %} id="catalogue-fallback"{% endif %}>{% endif %}
-    {% if page == "catalogue/requirement/index.html" and graph_available %}
-    <p>Status filtering requires the interactive catalogue. This static listing shows all requirements.</p>
-    {% endif %}
+    {% if view in ("diagnostics", "rules", "waivers") %}<div class="listing-fallback">{% endif %}
     {% if rows %}
     <section aria-labelledby="records">
       <h2 id="records">{{ rows_title }}</h2>
@@ -151,7 +147,7 @@
       {% endfor %}
     </nav>
     {% endif %}
-    {% if view in ("catalogue", "diagnostics", "rules", "waivers") %}</div>{% endif %}
+    {% if view in ("diagnostics", "rules", "waivers") %}</div>{% endif %}
     <footer class="portal-footer">
       {% if not dashboard %}{{ facts(summary_facts) }}{% endif %}
       <details class="portal-status">
