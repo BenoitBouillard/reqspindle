@@ -41,8 +41,8 @@ To work against the same packaged schemas as users, build and install the wheel 
 ```bash
 python -m pip install build pytest
 python -m build --wheel
-python -m pip install --force-reinstall dist/reqspindle-0.2.0-py3-none-any.whl
-python -m pytest -q
+python -m pip install --force-reinstall dist/reqspindle-0.3.0-py3-none-any.whl
+python -m pytest -q tests/m2 tests/m3
 reqspindle validate --project . --format json
 ```
 
