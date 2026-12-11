@@ -1,11 +1,8 @@
 """POSIX protected-parent primitives for future managed output transactions."""
 
 from contextlib import ExitStack, contextmanager
-import ctypes
 from dataclasses import dataclass
-import errno
 import os
-from hashlib import sha256
 from pathlib import Path
 import stat
 import sys
@@ -126,98 +123,3 @@ def lock_existing_parent(path: Path, *, _exclusive_at: int | None = None):
         parent.recheck()
         _exact_lookup(current, remaining[0])
         yield parent
-
-
-
-def journal_leaf(suffix):
-    """Stable anchor name based on the exact remaining destination path."""
-    if not suffix:
-        raise UnsafeDestination("Journal suffix is empty")
-    for component in suffix:
-        _check_name(component)
-    return ".reqspindle-journal-" + sha256("/".join(suffix).encode("utf-8")).hexdigest()
-
-
-def _discover_journal(plan, components):
-    matches = []
-    for index, directory in enumerate(plan.ancestors):
-        name = journal_leaf(components[index:])
-        if not _exact_lookup(directory, name):
-            continue
-        info = directory.stat(name)
-        if (unsafe_stat(info) or not stat.S_ISREG(info.st_mode) or info.st_nlink != 1
-                or info.st_uid != os.geteuid() or info.st_mode & 0o077):
-            raise UnsafeDestination("Journal entry does not have protected ownership")
-        matches.append((index, name, info.st_dev, info.st_ino))
-    if len(matches) > 1:
-        raise UnsafeDestination("Multiple candidate journals bind the destination")
-    return matches[0] if matches else None
-
-
-@contextmanager
-def lock_journal_anchor(path: Path):
-    """Rediscover a fixed ancestor anchor and reacquire it exclusively."""
-    components = path.parts[1:]
-    with lock_existing_parent(path) as initial:
-        match = _discover_journal(initial, components)
-        if match is None or match[0] == len(initial.ancestors) - 1:
-            yield initial, match[1] if match else None
-            return
-    with lock_existing_parent(path, _exclusive_at=match[0]) as recovered:
-        if _discover_journal(recovered, components) != match:
-            raise UnsafeDestination("Journal changed while acquiring exclusive anchor")
-        recovered.recheck()
-        yield recovered, match[1]
-
-def rename_exclusive(parent: Directory, source: str, destination: str):
-    """Perform a same-parent native rename that cannot clobber an existing entry."""
-    _check_name(source)
-    _check_name(destination)
-    if not _exact_lookup(parent, source):
-        raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), source)
-    source_info = parent.stat(source)
-    if unsafe_stat(source_info) or not (
-        stat.S_ISDIR(source_info.st_mode)
-        or (stat.S_ISREG(source_info.st_mode) and source_info.st_nlink == 1)
-    ):
-        raise UnsafeDestination("Source is not a movable managed entry")
-    if _exact_lookup(parent, destination):
-        raise FileExistsError(errno.EEXIST, os.strerror(errno.EEXIST), destination)
-    library = ctypes.CDLL(None, use_errno=True)
-    if sys.platform == "linux":
-        rename = getattr(library, "renameat2", None)
-        flags = 1  # RENAME_NOREPLACE
-    elif sys.platform == "darwin":
-        rename = getattr(library, "renameatx_np", None)
-        flags = 4  # RENAME_EXCL
-    else:
-        rename = None
-    if rename is None:
-        raise UnsafeDestination("No native exclusive rename is available")
-    rename.argtypes = (ctypes.c_int, ctypes.c_char_p, ctypes.c_int, ctypes.c_char_p, ctypes.c_uint)
-    rename.restype = ctypes.c_int
-    if rename(parent.descriptor, os.fsencode(source), parent.descriptor, os.fsencode(destination),
-              flags) != 0:
-        code = ctypes.get_errno()
-        raise OSError(code, os.strerror(code), destination)
-
-
-def prove_project_exclusion(root, boundaries, engineering, resource_patterns):
-    """Require all in-project transaction boundaries outside discovery and Git."""
-    from fnmatch import fnmatchcase
-
-    from ..git_source import prove_ignored_boundaries
-
-    if engineering is None or not boundaries:
-        raise UnsafeDestination("No authorized engineering context for in-project output")
-    for path in boundaries:
-        parts = path.split("/")
-        for part in parts:
-            _check_name(part)
-        if parts[0] == "reqspindle.yaml" or any(
-            all(fnmatchcase(part, segment) for part, segment in zip(parts, pattern))
-            for pattern in (*engineering.includes, *resource_patterns)
-        ):
-            raise UnsafeDestination("Output may overlap authored source inputs")
-    if not prove_ignored_boundaries(root, boundaries):
-        raise UnsafeDestination("Output lacks an untracked ignored directory boundary")

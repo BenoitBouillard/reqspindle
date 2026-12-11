@@ -24,11 +24,8 @@ VERSIONED_SCHEMAS = {
 }
 SCHEMAS = {kind: VERSIONED_SCHEMAS[kind, "0.1"] for kind in ("artifacts", "config", "report")}
 PORTAL_SCHEMA_NAMES = (
-    "build-result-0.1", "context-profiles-1", "disclosure-projection-0.1",
-    "engineering-handoff-0.1", "feedback-0.1", "feedback-response-0.1",
-    "identities-1", "managed-transaction-1", "normalized-input-1", "portal-data-0.1",
+    "identities-1", "normalized-input-1", "portal-data-0.1",
     "portal-manifest-0.1", "project-config-0.3", "shared", "supplemental-resources-0.1",
-    "url-state-1", "workspace-0.1", "workspace-backup-0.1",
 )
 PORTAL_SCHEMA_IDS = {
     f"https://reqspindle.invalid/planning/m3/{name}.schema.json": name

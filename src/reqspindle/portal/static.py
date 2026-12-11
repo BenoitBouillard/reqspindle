@@ -14,7 +14,7 @@ from .data import write_portal_data
 from .identity import GENERATION_FILE, generation_proof, route_for_artifact
 from .inventory import InventoryEntry, StageSink
 from .render import Media, render_markdown
-from .resources import emit_media, logical_media_path
+from .options import source_link
 
 ENVIRONMENT = Environment(
     loader=PackageLoader("reqspindle.portal", "templates"),
@@ -31,7 +31,6 @@ NAVIGATION = (
     ("provenance/index.html", "Provenance"),
     ("graph/index.html", "Relationships"),
     ("decomposition/index.html", "Decomposition"),
-    ("workspace/index.html", "Workspace"),
 )
 
 
@@ -107,7 +106,6 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version):
     proof, encoded, generation_id = generation_proof(
         normalized, generator_version=generator_version, assets=(css_entry,), templates=(template_entry,),
     )
-    media = emit_media(normalized["resources"], sink)
     sink.write(GENERATION_FILE, encoded)
     bootstrap = write_portal_data(proof, generation_id, sink)
     render = ENVIRONMENT.get_template("status.html")
@@ -173,14 +171,7 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version):
     ))
     provenance_rows = [Row("source-provenance", "Source provenance",
                            data=_json(semantic["facts"]["provenance"]))]
-    provenance_rows.extend(
-        Row(f"media-{ordinal}", resource["path"], resource.get("provenance") or resource["reason"],
-            _json(resource))
-        for ordinal, resource in enumerate([*semantic["resources"], *semantic["omissions"]])
-    )
     listing("provenance", "Provenance", provenance_rows, empty="Provenance is unavailable.")
-    page("workspace/index.html", "Workspace",
-         unavailable="Workspace actions require the interactive portal.")
 
     if graph is None:
         for directory, label in (("catalogue", "Catalogue"), ("graph", "Relationships"),
@@ -226,18 +217,22 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version):
             for ordinal, diagnostic in selected.get(identity, ())
         ]
 
-        def image(reference):
-            logical = logical_media_path(location["path"], reference)
-            route, reason = media.get((location["source"], logical), (None, "RESOURCE_UNAUTHORIZED"))
-            return Media(relpath(route, dirname(path)) if route else None, reason)
-
-        body = render_markdown(record.get("body", ""), resolve_link=lambda _: None, resolve_image=image)
+        provenance = dict(location)
+        source = semantic["facts"]["provenance"]["sources"][0]
+        template = semantic["options"]["source_links.file_url"]["value"]
+        if template:
+            provenance["committed_link"] = source_link(template, source=source["key"],
+                                                       revision=source["commit"], path=location["path"])
+        if source["workspace"] == "dirty":
+            provenance["notice"] = "The committed source may differ from the working tree."
+        body = render_markdown(record.get("body", ""), resolve_link=lambda _: None,
+                               resolve_image=lambda _: Media(None, "Image omitted"))
         page(path, record["title"], sections=(
             ("overview", "Overview", None, _json({key: record[key] for key in ("id", "type", "status")}), ()),
             ("authored", "Authored content", body, _json({key: value for key, value in record.items()
                                                         if key not in {"body", "relationships"}}), ()),
             ("relationships", "Relationships", None, _json({"outgoing": outgoing, "incoming": incoming}), related),
             ("diagnostics", "Selected diagnostics", None, None, diagnostic_links),
-            ("provenance", "Provenance", None, _json(location), ()),
+            ("provenance", "Provenance", None, _json(provenance), ()),
             ("normalized", "Normalized record", None, _json(record), ()),
         ))

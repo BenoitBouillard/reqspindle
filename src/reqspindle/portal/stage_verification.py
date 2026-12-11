@@ -11,7 +11,6 @@ from .canonical import json_value, read_json
 from .identity import PROOF_SCHEMA, manifest_for_proof
 from .inventory import MANIFEST, MAX_TREE_BYTES, InventoryEntry, path_parts, verify_inventory
 from .projection_verification import verify_projection
-from .resources import media_route
 
 _CHUNK = 1024 * 1024
 
@@ -58,7 +57,7 @@ def _read(directory, name, observed, remaining):
 
 
 def verify_staged_inventory(root: Directory, expected_proof: bytes,
-                            expected_entries: tuple[InventoryEntry, ...]) -> VerifiedInventory:
+                            expected_entries: tuple[InventoryEntry, ...], *, sealed=True) -> VerifiedInventory:
     """Check exact staged bytes independently of sink accounting.
 
     The caller supplies the canonical projection and planned output digests
@@ -83,12 +82,8 @@ def verify_staged_inventory(root: Directory, expected_proof: bytes,
         entry = indexed.get(asset["path"])
         if entry is None or entry.wire() != asset:
             raise ValueError("Staged asset differs from the generation proof")
-    authorized_media = {
-        media_route(resource): InventoryEntry(media_route(resource), resource["size"], resource["sha256"])
-        for resource in proof["input"]["resources"]
-    }
-    if {path: entry for path, entry in indexed.items() if path.startswith("media/")} != authorized_media:
-        raise ValueError("Staged media does not match the authorized resource population")
+    if proof["input"]["resources"] or any(path.startswith("media/") for path in indexed):
+        raise ValueError("Embedded media is outside the read-only portal scope")
     root_info = _directory_info(root)
     if unsafe_stat(root_info) or not stat.S_ISDIR(root_info.st_mode):
         raise ValueError("Stage root is not a trusted directory")
@@ -117,6 +112,8 @@ def verify_staged_inventory(root: Directory, expected_proof: bytes,
                     raise ValueError("Staged directory changed during verification")
             elif stat.S_ISREG(info.st_mode):
                 is_manifest = path == MANIFEST
+                if is_manifest and not sealed:
+                    raise ValueError("Unexpected manifest before verification")
                 expected = indexed.get(path)
                 if not is_manifest and expected is None:
                     raise ValueError("Unexpected staged file")
@@ -137,7 +134,7 @@ def verify_staged_inventory(root: Directory, expected_proof: bytes,
             raise ValueError("Staged directory changed during verification")
 
     scan(root, "", root_info)
-    if not manifest_seen:
+    if sealed and not manifest_seen:
         raise ValueError("Staged manifest is missing")
     verified = verify_inventory(record["inventory"], entries, directories)
     verify_projection(root, proof, verified)

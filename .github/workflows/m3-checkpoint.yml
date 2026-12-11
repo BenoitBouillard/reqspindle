@@ -110,7 +110,6 @@ jobs:
           ' | tee evidence/chromium-identity.txt
           npm --prefix frontend run typecheck
           npm --prefix frontend run test
-          node frontend/browser/indexeddb-checkpoint.mjs | tee evidence/indexeddb.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

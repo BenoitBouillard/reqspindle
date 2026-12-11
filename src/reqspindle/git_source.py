@@ -1,6 +1,6 @@
 """Inspect a confined snapshot with local, noninteractive Git plumbing."""
 
-from contextlib import ExitStack, contextmanager
+from contextlib import contextmanager
 from dataclasses import dataclass
 import os
 from pathlib import Path
@@ -238,78 +238,3 @@ def inspect(root):
         status = git(*args, "status", "--porcelain=v1", "-z", "--untracked-files=all").stdout
         return Source(commit,
                       "dirty" if status or changed else "clean", eligible, nested)
-
-
-@contextmanager
-def committed_media_classifier(root, expected_commit):
-    """Compare emitted bytes to exact local blobs without checkout filters or fetching."""
-    def unknown(*_):
-        return "unknown"
-
-    try:
-        # Keep setup distinct from the caller's resource-collection failures.
-        stack = ExitStack()
-        git, args, _, commit, _ = stack.enter_context(_isolated_git(root))
-    except (OSError, Problem):
-        yield unknown
-        return
-
-    with stack:
-        if commit != expected_commit:
-            yield unknown
-            return
-
-        def classify(source, path, raw, digest):
-            try:
-                result = git(*args, "--literal-pathspecs", "ls-tree", "-z", "--full-tree", commit,
-                             "--", path).stdout
-                if not result:
-                    return "supplemental"
-                entry, terminal = result.split(b"\0")
-                info, logical = entry.split(b"\t", 1)
-                mode, kind, oid = info.split()
-                if terminal or os.fsdecode(logical) != path or not OID.fullmatch(oid):
-                    return "unknown"
-                if kind != b"blob" or mode not in {b"100644", b"100755"}:
-                    return "supplemental"
-                revision = oid.decode("ascii")
-                size = int(git(*args, "cat-file", "-s", revision).stdout)
-                if size != len(raw):
-                    return "supplemental"
-                committed = git(*args, "cat-file", "blob", revision).stdout
-                return "committed_match" if committed == raw else "supplemental"
-            except (OSError, Problem, ValueError):
-                return "unknown"
-
-        yield classify
-
-
-def prove_ignored_boundaries(root, boundaries):
-    """Prove exact untracked ignored directory boundaries in the sanitized view."""
-    with _isolated_git(root) as (git, args, mirror, commit, symlinks):
-        tracked = {}
-        for entry in git(*args, "ls-files", "--stage", "-z").stdout.split(b"\0"):
-            if not entry:
-                continue
-            metadata, name = entry.split(b"\t", 1)
-            tracked[os.fsdecode(name)] = metadata.split()[0]
-        committed = {
-            os.fsdecode(name) for name in git(*args, "ls-tree", "-r", "--name-only", "-z", commit).stdout.split(b"\0")
-            if name
-        }
-        populate_index_snapshot(root, mirror, tracked, symlinks)
-        protected = committed | tracked.keys()
-        for boundary in boundaries:
-            if any(name == boundary or name.startswith(boundary + "/") or boundary.startswith(name + "/")
-                   for name in protected):
-                return False
-            # A directory ignored as a directory establishes descendant
-            # exclusion. A child sample such as output/test.html does not.
-            # check-ignore rejects pathspec magic, including Git's global
-            # literal flag. The caller has already checked each component
-            # against the portable, non-pattern destination grammar.
-            checked = git(*args, "check-ignore", "--no-index", "--quiet", "--",
-                          boundary + "/", accepts=(0, 1))
-            if checked.returncode != 0:
-                return False
-    return True

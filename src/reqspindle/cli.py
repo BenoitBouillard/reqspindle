@@ -17,6 +17,14 @@ class Once(argparse.Action):
         setattr(namespace, self.dest, values)
 
 
+class OnceFlag(Once):
+    def __init__(self, option_strings, dest, const, **kwargs):
+        super().__init__(option_strings, dest, nargs=0, const=const, **kwargs)
+
+    def __call__(self, parser, namespace, values, option_string=None):
+        super().__call__(parser, namespace, self.const, option_string)
+
+
 def raw_stdout(data):
     descriptor = sys.stdout.fileno()
     if os.name == "nt":
@@ -33,7 +41,28 @@ def main(argv=None):
         if name != "rules":
             command.add_argument("--project", action=Once, type=Path)
         command.add_argument("--format", action=Once, choices=("text", "json"))
+    portal = commands.add_parser("build", allow_abbrev=False)
+    portal.add_argument("--project", action=Once, type=Path)
+    portal.add_argument("--output-dir", action=Once)
+    portal.add_argument("--format", action=Once, choices=("text", "json"))
+    portal.add_argument("--publication-policy", action=Once,
+                        choices=("validated", "integrity_valid", "diagnostic_allowed"))
+    cleanliness = portal.add_mutually_exclusive_group()
+    cleanliness.add_argument("--require-clean", action=OnceFlag, dest="require_clean", const=True)
+    cleanliness.add_argument("--allow-dirty", action=OnceFlag, dest="require_clean", const=False)
+    portal.add_argument("--require-publishable", action=OnceFlag, const=True)
     options = parser.parse_args(argv)
+
+    if options.command == "build":
+        from .build import BuildRequest, build_project
+        from .build_result import render_text
+        from .portal.options import PortalOverrides
+
+        request = BuildRequest(options.project or Path("."),
+                               PortalOverrides(options.output_dir, options.publication_policy,
+                                               options.require_clean), bool(options.require_publishable))
+        return build_project(request, raw_stdout,
+                             encode=render_json if options.format == "json" else render_text)
 
     from .evaluation import Evaluation
     from .restitution import discovery_report, render_m2_text, validation_report

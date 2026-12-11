@@ -9,7 +9,11 @@ from urllib.parse import urlsplit
 from markupsafe import Markup
 
 from ..schema import uri
-from .resources import markdown_parser
+from markdown_it import MarkdownIt
+
+
+def markdown_parser():
+    return MarkdownIt("commonmark", {"html": True}).enable(["table", "strikethrough"])
 
 _TAGS = frozenset({
     "p", "h1", "h2", "h3", "h4", "h5", "h6", "em", "strong", "s", "ul", "ol",

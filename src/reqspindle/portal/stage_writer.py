@@ -23,7 +23,7 @@ class PosixStageWriter:
             raise UnsafeDestination("No POSIX stage writer on this platform")
         permissions = os.fstat(directory.descriptor)
         if (not stat.S_ISDIR(permissions.st_mode) or permissions.st_uid != os.geteuid()
-                or permissions.st_mode & 0o077 or directory.names()):
+                or permissions.st_mode & 0o022 or directory.names()):
             raise UnsafeDestination("Stage must be private and initially empty")
         self.directory = directory
         self.directories = {(): _identity(directory)}

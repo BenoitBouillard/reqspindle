@@ -1,0 +1,58 @@
+"""Generate once beneath an exclusively held new or empty destination."""
+
+from contextlib import ExitStack, contextmanager
+from fnmatch import fnmatchcase
+from importlib.metadata import version
+import os
+from pathlib import Path
+
+from ..build_result import VerifiedGeneration
+from ..report import render_json
+from .canonical import json_value, read_json
+from .destination import UnsafeDestination, _exact_lookup, lock_existing_parent
+from .identity import manifest_for_proof
+from .inventory import StageSink
+from .stage_verification import verify_staged_inventory
+from .stage_writer import PosixStageWriter
+from .static import render_status_pages
+
+
+@contextmanager
+def open_output(root, engineering, value):
+    path = Path(value)
+    if not path.is_absolute():
+        path = root.path / path
+    if root.path == path or root.path.is_relative_to(path):
+        raise UnsafeDestination("Destination overlaps the project root")
+    if path.is_relative_to(root.path):
+        parts = path.relative_to(root.path).parts
+        if parts[0] == "reqspindle.yaml" or any(
+            all(fnmatchcase(part, pattern) for part, pattern in zip(parts, rule))
+            for rule in engineering.includes
+        ):
+            raise UnsafeDestination("Destination overlaps possible engineering inputs")
+    with lock_existing_parent(path) as plan, ExitStack() as stack:
+        current = plan.anchor
+        for ancestor in plan.ancestors:
+            if (ancestor.path.is_relative_to(root.path) and ancestor.path != root.path
+                    and ancestor.contains(".git")):
+                raise UnsafeDestination("Destination overlaps another Git project")
+        for index, name in enumerate(plan.remaining):
+            plan.recheck()
+            if index or not _exact_lookup(current, name):
+                os.mkdir(name, 0o700, dir_fd=current.descriptor)
+            current = stack.enter_context(current.directory(name))
+        writer = PosixStageWriter(current)
+        yield writer
+
+
+def generate(writer, normalized):
+    sink = StageSink(writer.write)
+    render_status_pages(normalized, sink, generator_version=version("reqspindle"))
+    with writer.directory.file("generation.json") as (opened, _):
+        proof = opened.read()
+    entries = sink.entries()
+    verify_staged_inventory(writer.directory, proof, entries, sealed=False)
+    writer.seal(render_json(manifest_for_proof(json_value(read_json(proof)), entries)))
+    verified = verify_staged_inventory(writer.directory, proof, entries)
+    return VerifiedGeneration(normalized["mode"], verified.content_fingerprint, verified.manifest_digest)

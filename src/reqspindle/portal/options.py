@@ -68,6 +68,8 @@ def source_link(template, *, source, revision, path=None):
 
 def resolve_portal_options(common: CommonConfiguration, overrides: PortalOverrides):
     authored = common.document.get("portal", {})
+    if not isinstance(authored, dict) or set(authored) - {"output_dir", "publication", "source_links"}:
+        raise Problem("PORTAL_CONFIG_INVALID")
     cli = {
         key: value for key, value in {
             "output_dir": overrides.output_dir,
