@@ -36,19 +36,7 @@ For a CI gate, pass `--require-publishable`, capture stdout outside the project,
 
 ## Develop and verify
 
-To work against the same packaged schemas as users, build and install the wheel after changing Python code or schemas. In a development virtual environment:
-
-```bash
-python -m pip install build pytest
-python -m build --wheel
-python -m pip install --force-reinstall dist/reqspindle-0.3.0-py3-none-any.whl
-python -m pytest -q tests/m2 tests/m3
-reqspindle validate --project . --format json
-```
-
-When changing browser sources, use Node 24.22.3 and npm 11.19.1. Run `npm --prefix frontend ci`, `npm --prefix frontend run typecheck`, `npm --prefix frontend run test` and `npm --prefix frontend run build` before rebuilding the wheel. The installed build command uses the packaged assets.
-
-For a clean-install check, install the wheel in a separate fresh virtual environment and invoke its `reqspindle` entry point from outside the source checkout. The tests commit isolated copies of the example layouts before validating them. Direct self-validation uses the ordinary configured worktree. Keep redirected reports outside it so they do not affect its Git state. The M2 suite reuses applicable M1 assertions through the current output contract. Run the historical suite with its installed wheel and checkout at `v0.1.0`. The [M2 verification records](docs/verification/m2/) identify the exact tested revisions.
+The [local development guide](docs/local-development.md) covers running the CLI from the checkout, previewing the portal, rebuilding the frontend and testing the installed wheel.
 
 ## Review the baseline
 
