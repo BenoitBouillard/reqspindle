@@ -252,14 +252,14 @@ export function graphView(parent: HTMLElement, { nodes, edges, page, hierarchy, 
     const wanted = new Set(roots);
     update({ roots, closed: hierarchy ? criteria.closed.filter(key => wanted.has(JSON.parse(key)[0])) : criteria.closed });
   }
-  function update(changes: Partial<Criteria>) {
+  function update(changes: Partial<Criteria>, expanded?: string) {
     criteria = { ...criteria, ...changes };
-    draw();
+    draw(expanded);
   }
   function changeBranch(key: string) {
     const changed = new Set(criteria.closed);
     if (!changed.delete(key)) changed.add(key);
-    update({ closed: [...changed] });
+    update({ closed: [...changed] }, key);
   }
   function select(id: string, focus: boolean) {
     selected = id;
@@ -295,7 +295,7 @@ export function graphView(parent: HTMLElement, { nodes, edges, page, hierarchy, 
       const toggle = action(open ? "Collapse" : "Expand", open ? "minus" : "plus");
       toggle.setAttribute("aria-expanded", String(open));
       toggle.addEventListener("click", () => {
-        if (extension && !closed) update({ extended: [...criteria.extended, id] });
+        if (extension && !closed) update({ extended: [...criteria.extended, id] }, id);
         else changeBranch(id);
         (context.querySelector<HTMLElement>("button[aria-expanded]") ?? context.querySelector("h3"))?.focus();
       });
@@ -348,7 +348,7 @@ export function graphView(parent: HTMLElement, { nodes, edges, page, hierarchy, 
     }
   }
 
-  function draw() {
+  function draw(expanded?: string) {
     picker.sync(criteria.roots);
     direction.value = criteria.direction;
     depth.value = String(criteria.depth);
@@ -391,7 +391,7 @@ export function graphView(parent: HTMLElement, { nodes, edges, page, hierarchy, 
       tree.replaceChildren(); branchButtons.clear();
       renderTree(tree, hierarchyResult.tree);
     } else {
-      canvas?.draw(visible.nodes, visible.edges, roots, metadata);
+      canvas?.draw(visible.nodes, visible.edges, roots, metadata, expanded);
       if (!visible.nodes.includes(selected)) selected = "";
       showContext();
       textNodes.replaceChildren();

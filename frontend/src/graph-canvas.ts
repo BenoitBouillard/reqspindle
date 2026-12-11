@@ -13,6 +13,27 @@ const typeColors = [
 ] as const;
 const colors = new Map<string, readonly [string, string]>(typeColors.map(([type, light, dark]) => [type, [light, dark]]));
 const typeName = (type: string) => type.replaceAll("_", " ");
+const NODE_WIDTH = 230, NODE_HEIGHT = 85;
+const COLUMN_GAP = NODE_WIDTH + 28, ROW_GAP = NODE_HEIGHT + 28;
+type Point = { x: number; y: number };
+
+function near(anchor: Point, center: Point, occupied: Iterable<Point>): Point {
+  const x = (anchor.x - center.x) / COLUMN_GAP, y = (anchor.y - center.y) / ROW_GAP;
+  const scale = Math.max(Math.abs(x), Math.abs(y));
+  const dx = scale ? Math.round(x / scale) : 1, dy = scale ? Math.round(y / scale) : 0;
+  const positions = [...occupied];
+  // Search around the preferred outward slot on a grid padded by the node dimensions.
+  for (let radius = 0; ; radius++) {
+    for (let row = -radius; row <= radius; row++) {
+      for (let column = -radius; column <= radius; column++) {
+        if (Math.max(Math.abs(row), Math.abs(column)) !== radius) continue;
+        const candidate = { x: anchor.x + (dx + column) * COLUMN_GAP, y: anchor.y + (dy + row) * ROW_GAP };
+        if (positions.every(point => Math.abs(point.x - candidate.x) >= COLUMN_GAP ||
+          Math.abs(point.y - candidate.y) >= ROW_GAP)) return candidate;
+      }
+    }
+  }
+}
 
 export function graphCanvas(parent: HTMLElement, select: (id: string) => void, open: (id: string) => void) {
   const toolbar = element("div"); toolbar.className = "graph-camera";
@@ -32,7 +53,7 @@ export function graphCanvas(parent: HTMLElement, select: (id: string) => void, o
   const dark = () => configuredTheme === "dark" || (configuredTheme !== "light" && theme.matches);
   const cy = cytoscape({
     container: canvas, layout: { name: "preset" }, minZoom: 0.02, maxZoom: 2,
-    autoungrabify: true, autounselectify: true, hideEdgesOnViewport: false,
+    autounselectify: true,
   });
   function color(type: string) {
     return colors.get(type)?.[dark() ? 1 : 0] ?? (dark() ? "#485971" : "#d0dbe8");
@@ -45,7 +66,7 @@ export function graphCanvas(parent: HTMLElement, select: (id: string) => void, o
       { selector: "node", style: {
         label: "data(label)", "text-wrap": "wrap", "text-max-width": "208px",
         "text-valign": "center", "text-halign": "center", "font-family": "system-ui, sans-serif",
-        "font-size": 16, color: ink, shape: "round-rectangle", width: 230, height: 85,
+        "font-size": 16, color: ink, shape: "round-rectangle", width: NODE_WIDTH, height: NODE_HEIGHT,
         "background-color": node => color(node.data("type")), "border-width": 1, "border-color": line,
       } },
       { selector: "node.root", style: { "border-width": 4, "border-style": "double", "border-color": accent } },
@@ -72,11 +93,27 @@ export function graphCanvas(parent: HTMLElement, select: (id: string) => void, o
     if (cy.zoom() > 1) cy.zoom(1);
     cy.center();
   };
+  function relayout() {
+    const nodes = cy.nodes();
+    if (!nodes.length) return;
+    const radial = nodes.length <= 24;
+    cy.layout({ name: "breadthfirst", roots: nodes.filter(".root").map(node => node.id()), directed: false,
+      circle: radial, grid: !radial, spacingFactor: 1.2, fit: false, animate: false,
+      boundingBox: { x1: 0, y1: 0, w: 800, h: 500 },
+      transform: (_node, point) => radial ? { x: point.x, y: point.y * 0.72 } : point,
+    }).run();
+    fit();
+    if (cy.width() < 500 && cy.zoom() < 0.65) {
+      cy.zoom(0.65);
+      cy.center(nodes.first());
+    }
+  }
   const zoom = (factor: number) => cy.zoom({
     level: cy.zoom() * factor, renderedPosition: { x: cy.width() / 2, y: cy.height() / 2 },
   });
   for (const [label, icon, invoke] of [
     ["Zoom in", "plus", () => zoom(1.25)], ["Zoom out", "minus", () => zoom(0.8)], ["Fit graph", "crosshair", fit],
+    ["Re-layout", "network", relayout],
   ] as const) {
     const button = action(label, icon);
     button.addEventListener("click", invoke);
@@ -124,7 +161,7 @@ export function graphCanvas(parent: HTMLElement, select: (id: string) => void, o
     }
     event.preventDefault();
   });
-  // Wait for Cytoscape to distinguish a single tap before opening the panel and resizing the canvas.
+  // Distinguish selection from double-click navigation.
   cy.on("onetap", "node", event => select(event.target.id()));
   cy.on("dbltap", "node", event => open(event.target.id()));
   let width = cy.width(), height = cy.height();
@@ -142,35 +179,56 @@ export function graphCanvas(parent: HTMLElement, select: (id: string) => void, o
       cy.nodes(".context").removeClass("context");
       cy.getElementById(id).addClass("context");
     },
-    draw(ids: string[], edges: Edge[], roots: Set<string>, metadata: ReadonlyMap<string, GraphArtifact>) {
+    draw(ids: string[], edges: Edge[], roots: Set<string>, metadata: ReadonlyMap<string, GraphArtifact>,
+         expanded?: string) {
       const shownTypes = new Set<string>();
-      cy.batch(() => {
-        cy.elements().remove();
-        cy.add(ids.map(id => {
-          const node = metadata.get(id);
-          const title = [...(node?.title || "Metadata unavailable")];
-          const type = node?.type || "unknown";
-          shownTypes.add(type);
-          return {
-            group: "nodes" as const, classes: roots.has(id) ? "root" : "",
-            data: { id, type, label: id + "\n" + (title.length > 62 ? title.slice(0, 61).join("") + "…" : title.join("")) },
-          };
-        }));
-        cy.add(edges.map((edge, index) => ({ group: "edges", data: { id: `edge:${index}`, ...edge } })));
+      const wanted = new Set(ids);
+      const positions = new Map<string, Point>();
+      cy.nodes().forEach(node => {
+        if (wanted.has(node.id())) positions.set(node.id(), { ...node.position() });
       });
-      if (ids.length) {
-        const radial = ids.length <= 24;
-        cy.layout({ name: "breadthfirst", roots: ids.filter(id => roots.has(id)), directed: false,
-          circle: radial, grid: !radial, spacingFactor: 1.2, fit: false, animate: false,
-          boundingBox: { x1: 0, y1: 0, w: 800, h: 500 },
-          transform: (_node, point) => radial ? { x: point.x, y: point.y * 0.72 } : point,
-        }).run();
-        fit();
-        if (cy.width() < 500 && cy.zoom() < 0.65) {
-          cy.zoom(0.65);
-          cy.center(cy.getElementById(ids[0] ?? ""));
+      const initial = positions.size === 0;
+      const center = { x: 0, y: 0 };
+      for (const point of positions.values()) {
+        center.x += point.x / positions.size;
+        center.y += point.y / positions.size;
+      }
+      const neighbors = new Map<string, string[]>();
+      const links = edges.map(edge => {
+        for (const [id, peer] of [[edge.source, edge.target], [edge.target, edge.source]] as const) {
+          const peers = neighbors.get(id) ?? [];
+          peers.push(peer);
+          neighbors.set(id, peers);
         }
-      } else cy.reset();
+        return { id: `edge:${JSON.stringify([edge.source, edge.type, edge.target])}`, ...edge };
+      });
+      const edgeIds = new Set(links.map(edge => edge.id));
+      cy.batch(() => {
+        cy.edges().filter(edge => !edgeIds.has(edge.id())).remove();
+        cy.nodes().filter(node => !wanted.has(node.id())).remove();
+        for (const id of ids) {
+          const artifact = metadata.get(id);
+          const type = artifact?.type || "unknown";
+          shownTypes.add(type);
+          const existing = cy.getElementById(id);
+          if (existing.length) {
+            existing.toggleClass("root", roots.has(id));
+            continue;
+          }
+          const title = [...(artifact?.title || "Metadata unavailable")];
+          const peers = neighbors.get(id) ?? [];
+          const anchor = (expanded && peers.includes(expanded) ? positions.get(expanded) : undefined) ??
+            peers.map(peer => positions.get(peer)).find(point => point !== undefined) ?? center;
+          const position = initial ? { ...center } : near(anchor, center, positions.values());
+          positions.set(id, position);
+          cy.add({
+            group: "nodes", position, classes: roots.has(id) ? "root" : "",
+            data: { id, type, label: id + "\n" + (title.length > 62 ? title.slice(0, 61).join("") + "…" : title.join("")) },
+          });
+        }
+        cy.add(links.filter(edge => cy.getElementById(edge.id).empty()).map(data => ({ group: "edges", data })));
+      });
+      if (initial) relayout();
       legend.replaceChildren();
       for (const type of [...shownTypes].sort()) {
         const row = element("li");

@@ -82,6 +82,9 @@ export async function explorerAcceptance(page, base) {
     return {zoom: cy.zoom(), pan: cy.pan()};
   });
   const point = id => canvas.evaluate((container, id) => container._cyreg.cy.getElementById(id).renderedPosition(), id);
+  const positions = () => canvas.evaluate(container => Object.fromEntries(
+    container._cyreg.cy.nodes().map(node => [node.id(), {...node.position()}])));
+
 
   await panel.getByRole("button", {name: "Fit graph"}).click();
   const fitted = await camera();
@@ -99,6 +102,17 @@ export async function explorerAcceptance(page, base) {
   assert.notDeepEqual((await camera()).pan, beforeDrag.pan);
   await panel.getByRole("button", {name: "Fit graph"}).click();
   assert.deepEqual(await edgeRows(), authored);
+  const beforeDragNodes = await positions();
+  const grab = await point(root), canvasBounds = await canvas.boundingBox();
+  await page.mouse.move(canvasBounds.x + grab.x, canvasBounds.y + grab.y);
+  await page.mouse.down();
+  await page.mouse.move(canvasBounds.x + grab.x + 22, canvasBounds.y + grab.y + 18, {steps: 4});
+  await page.mouse.up();
+  const draggedNodes = await positions();
+  assert.notDeepEqual(draggedNodes[root], beforeDragNodes[root]);
+  for (const id of Object.keys(beforeDragNodes).filter(id => id !== root)) {
+    assert.deepEqual(draggedNodes[id], beforeDragNodes[id]);
+  }
   const beforeSelection = await camera();
   const beforeSize = await canvas.boundingBox();
   await canvas.click({position: await point(root)});
@@ -173,8 +187,19 @@ export async function explorerAcceptance(page, base) {
   await filters.click();
   await kind("derives_from").check();
   await filters.click();
+  await viewport.press("ArrowRight");
+  await panel.getByRole("button", {name: "Zoom in"}).click();
+  const branchCamera = await camera(), branchPositions = await positions();
   await select(left).click();
   await context.getByRole("button", {name: "Expand", exact: true}).click();
+  const expandedPositions = await positions();
+  assert.deepEqual(await camera(), branchCamera);
+  for (const [id, position] of Object.entries(branchPositions)) assert.deepEqual(expandedPositions[id], position);
+  const added = expandedPositions[leaf], anchor = branchPositions[left];
+  assert(Math.hypot(added.x - anchor.x, added.y - anchor.y) < 400);
+  for (const position of Object.values(branchPositions)) {
+    assert(Math.abs(added.x - position.x) >= 230 || Math.abs(added.y - position.y) >= 85);
+  }
   assert.equal(await depth.inputValue(), "1");
   assert.deepEqual(await edgeRows(), derives([...rootEdges, leftEdge]));
   await fresh(await copyView(), async tab => {
@@ -185,7 +210,13 @@ export async function explorerAcceptance(page, base) {
   });
   await context.getByRole("button", {name: "Collapse", exact: true}).click();
   assert.deepEqual(await edgeRows(), derives(rootEdges));
+  assert.deepEqual(await positions(), branchPositions);
+  assert.deepEqual(await camera(), branchCamera);
   await context.getByRole("button", {name: "Expand", exact: true}).click();
+  assert.deepEqual(await edgeRows(), derives([...rootEdges, leftEdge]));
+  const beforeRelayout = await positions();
+  await panel.getByRole("button", {name: "Re-layout", exact: true}).click();
+  assert.notDeepEqual(await positions(), beforeRelayout);
   assert.deepEqual(await edgeRows(), derives([...rootEdges, leftEdge]));
   await setDepth(2);
   await select(left).click();

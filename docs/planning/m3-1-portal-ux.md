@@ -123,3 +123,5 @@ The owner requested that Expand on a relationship node at the configured depth r
 This follow-up extends the behavior covered by RSP-REQ-174, RSP-REQ-175, RSP-REQ-177 and RSP-REQ-178. The Chrome procedure for RSP-TST-139–141 and the bounded traversal tests cover the added behavior. Formal artifact approval remains separate.
 
 The owner requested that double-click open the Relationships page with the clicked node as its sole root. The selected ID in the context panel continues to link to the artifact detail. The Chrome procedure for RSP-TST-139 checks both paths.
+
+Incremental relationship exploration retains the positions of visible nodes and the current camera. New nodes are placed near connected nodes, preferring the selected branch and an outward position with clearance. Dragging changes positions for the current page. Re-layout runs the existing automatic layout and fits the resulting graph. Layout and camera changes leave the explored population and share criteria unchanged.
