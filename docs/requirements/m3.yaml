@@ -326,7 +326,7 @@ artifacts:
     title: "Proportionate requirements-based verification"
     status: approved
     milestone: M3
-    description: "ReqSpindle shall trace active requirements to tests, preserve M1/M2 regression, verify data fidelity, essential security, portal behavior, package and self-hosting, and measure representative performance. Prioritize Linux and macOS and representative desktop Safari and Chrome; record actual environments and deviations. Require one combined independent baseline/plan review and renewed human approval, then independent implementation review and human acceptance."
+    description: "ReqSpindle shall trace active requirements to tests, preserve M1/M2 regression, verify data fidelity, essential security, portal behavior, package and self-hosting, and measure representative performance. Follow the project verification execution policy; record actual environments, results and deviations. Require one combined independent baseline/plan review and renewed human approval, then independent implementation review and human acceptance."
     relationships:
       - {type: addresses, target: RSP-UC-025}
       - {type: allocated_to, target: RSP-CMP-010}
