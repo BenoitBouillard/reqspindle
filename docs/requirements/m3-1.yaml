@@ -191,3 +191,21 @@ artifacts:
       - {type: addresses, target: RSP-UC-018}
       - {type: allocated_to, target: RSP-CMP-007}
       - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-165
+    type: requirement
+    title: "Portable Python dependencies"
+    status: approved
+    tags: [M3.1]
+    description: "ReqSpindle shall select third-party Python dependencies supporting Windows, macOS and Linux and all selected Python versions (3.11 through 3.14). Verify documented support by inspection, not by mandatory execution on every platform."
+    relationships:
+      - {type: addresses, target: RSP-UC-001}
+      - {type: allocated_to, target: RSP-CMP-001}
+  - id: RSP-REQ-166
+    type: requirement
+    title: "Platform-independent Python implementation"
+    status: approved
+    tags: [M3.1]
+    description: "ReqSpindle shall use platform-independent Python language features, standard library APIs and portable third-party APIs. Avoid platform-specific APIs, shell commands and operating system assumptions in product code. Verify by code review; no mandatory cross-platform execution."
+    relationships:
+      - {type: addresses, target: RSP-UC-001}
+      - {type: allocated_to, target: RSP-CMP-001}
