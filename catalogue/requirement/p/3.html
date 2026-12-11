@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en" data-theme="system" data-generation="8ade243c562bc576c07781313b1dd53198cc7fe1b993c2aeaf276ad4254d6db5" data-bootstrap="../../../portal.json" data-bootstrap-sha256="292425cb9cf1e0f94eb87ef1c5485498a2767e5f039ffeecd39f7ed4731cbb90" data-bootstrap-size="1993" data-view="catalogue" data-artifact-id="" data-artifact-type="requirement">
+<html lang="en" data-theme="system" data-generation="d82a79a75ecc8791f80618216801f95f893a61fb6e37c95fe235d485ae1ad1e7" data-bootstrap="../../../portal.json" data-bootstrap-sha256="0bfeb4894216aae36c08761f23479bb9ac7c20e93983902bb0d9ae05cfcdca0f" data-bootstrap-size="1993" data-view="catalogue" data-artifact-id="" data-artifact-type="requirement" data-page-size="50">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
-  <title>Requirement · ReqSpindle</title>
-  <link rel="stylesheet" href="../../../assets/68d7e2bec2a1e97d415917f01b4e925f45e07ec35c7bc2dc43a0bc7ca61a9802.css">
-  <script type="module" src="../../../assets/feee72020850519a881b9e5cb78d7ce15100cad464be368285be2647b10f2f0b.js"></script>
+  <title>Requirements · ReqSpindle</title>
+  <link rel="stylesheet" href="../../../assets/dbdfb8d260af7f06ea121e565c61db4187084fb1e5f6b21a44e000a82a66773d.css">
+  <script type="module" src="../../../assets/8f009519cc127f3d3e2bca27d49068b97ec413eace3420211aa25d62e5cfaa9f.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -15,25 +15,21 @@
     <nav aria-label="Portal">
       <a href="../../../index.html">Overview</a>
     
-      <a href="../../index.html">Catalogue</a>
+      <a href="../../index.html" aria-current="location">Artifacts</a>
     
-      <a href="../../../diagnostics/index.html">Diagnostics</a>
+      <a href="../../../graph/index.html">Traceability</a>
     
-      <a href="../../../rules/index.html">Rules and policies</a>
-    
-      <a href="../../../waivers/index.html">Waivers</a>
-    
-      <a href="../../../provenance/index.html">Provenance</a>
-    
-      <a href="../../../graph/index.html">Relationships</a>
-    
-      <a href="../../../decomposition/index.html">Decomposition</a>
+      <a href="../../../diagnostics/index.html">Validation</a>
     </nav>
   </header>
   <main id="main">
-    <h1>Requirement</h1>
+    
+    <h1>Requirements</h1>
+    
+    
+    
     <details class="portal-status">
-      <summary>Portal and validation status</summary>
+      <summary>Validation details</summary>
       <dl class="facts">
         <div><dt>Portal mode</dt><dd>engineering</dd></div>
       
@@ -65,7 +61,7 @@
       
         <div><dt>Source</dt><dd>reqspindle</dd></div>
       
-        <div><dt>Git revision</dt><dd>3630d9c66f1201ce728fcb4ac319d69a70dfdf41</dd></div>
+        <div><dt>Git revision</dt><dd>cf37857b722f04fae46fe1cfcaa464866d9cdc9e</dd></div>
       
         <div><dt>Source state</dt><dd>clean</dd></div>
       
@@ -74,355 +70,428 @@
         <div><dt>Qualification if activated</dt><dd>Eligible</dd></div>
       </dl>
     </details>
+    
+    
     <div id="interactive"></div>
     
-    <nav aria-label="Related pages"><a href="../../actor/index.html">Actor</a><a href="../../component/index.html">Component</a><a href="../../decision/index.html">Decision</a><a href="../../interface/index.html">Interface</a><a href="../../release/index.html">Release</a><a href="../index.html">Requirement</a><a href="../../risk/index.html">Risk</a><a href="../../test_case/index.html">Test case</a><a href="../../test_execution/index.html">Test execution</a><a href="../../use_case/index.html">Use case</a></nav>
+    <nav class="type-nav" aria-label="Artifact types">
+      <a href="../../actor/index.html">Actor</a>
+    
+      <a href="../../component/index.html">Component</a>
+    
+      <a href="../../decision/index.html">Decision</a>
+    
+      <a href="../../interface/index.html">Interface</a>
+    
+      <a href="../../release/index.html">Release</a>
+    
+      <a href="../index.html" aria-current="location">Requirement</a>
+    
+      <a href="../../risk/index.html">Risk</a>
+    
+      <a href="../../test_case/index.html">Test case</a>
+    
+      <a href="../../test_execution/index.html">Test execution</a>
+    
+      <a href="../../use_case/index.html">Use case</a>
+    </nav>
     
     
     
+    
+    <div id="catalogue-fallback">
     
     <section aria-labelledby="records">
-      <h2 id="records">Requirement</h2>
+      <h2 id="records">Requirements</h2>
       <ol class="records" start="101">
         <li id="artifact-100">
-          <h3><a href="../../../artifacts/26602126070d41e51cd0b6f2e9bb9291cc9f3b986c4af4031de78790f4ba0ed4.html">RSP-REQ-101</a></h3>
-          <p>Automatic local persistence with structured portable exchange</p>
+          <h3><a href="../../../artifacts/26602126070d41e51cd0b6f2e9bb9291cc9f3b986c4af4031de78790f4ba0ed4.html">Automatic local persistence with structured portable exchange</a></h3>
+          <p>RSP-REQ-101 · Requirement · draft</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;ReqSpindle shall automatically persist structured transactional workspace; versioned JSON backup restore/merge and selective feedback import/export, Markdown feedback export; validate/preview/confirm imports, atomic failure, idempotent identical imports and explicit conflicts; preserve original content/context/author; no unrelated changes; safe migrations, clear storage failure/temp mode, prevent tab conflicts; origin-aware transfer and resource/security controls; no remote sync/signing/encryption.&#34;,&#34;id&#34;:&#34;RSP-REQ-101&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-023&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-009&#34;,&#34;type&#34;:&#34;allocated_to&#34;}],&#34;status&#34;:&#34;draft&#34;,&#34;title&#34;:&#34;Automatic local persistence with structured portable exchange&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-101">
-          <h3><a href="../../../artifacts/1564114d8951c6cf4a7a1e9a1c02e8be1cb5de108ce2c5e0437e51ab1a66d0c1.html">RSP-REQ-102</a></h3>
-          <p>Content-aware annotation provenance with contextual snapshots</p>
+          <h3><a href="../../../artifacts/1564114d8951c6cf4a7a1e9a1c02e8be1cb5de108ce2c5e0437e51ab1a66d0c1.html">Content-aware annotation provenance with contextual snapshots</a></h3>
+          <p>RSP-REQ-102 · Requirement · draft</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;ReqSpindle shall preserve original target/source/HEAD/cleanliness/portal identity, versioned deterministic artifact and applicable target fingerprints independent of unrelated revisions; bounded nonauthoritative snapshots with omissions and selective export; distinguish unchanged/changed/missing/unavailable/incompatible/not_applicable and artifact vs field; incomplete data never implies removal/resolution; preserve original and personal progress, explicit updated context separate; no authenticity claim or impact analysis.&#34;,&#34;id&#34;:&#34;RSP-REQ-102&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-023&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-009&#34;,&#34;type&#34;:&#34;allocated_to&#34;}],&#34;status&#34;:&#34;draft&#34;,&#34;title&#34;:&#34;Content-aware annotation provenance with contextual snapshots&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-102">
-          <h3><a href="../../../artifacts/d4c9169e2f7aa0affa5bfeb800248b7c951b264a23f106a764359d4edd4b8da9.html">RSP-REQ-103</a></h3>
-          <p>Structured feedback intake and controlled engineering handoff</p>
+          <h3><a href="../../../artifacts/d4c9169e2f7aa0affa5bfeb800248b7c951b264a23f106a764359d4edd4b8da9.html">Structured feedback intake and controlled engineering handoff</a></h3>
+          <p>RSP-REQ-103 · Requirement · draft</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;ReqSpindle shall provide a dedicated received feedback view; preserve originals and separate local progress/disposition/rationale/actions; group/select without loss; JSON/Markdown handoffs with complete originals or distinct attributed disclosure projections per D53, selected context, separately attributed recommendations and explicit nonauthorization; versioned structured response exchange referencing originals, preserve reviewer and conflicts; optional external references without remote access; change never implies resolution; untrusted content never executed; external Git review/validation/human approval only.&#34;,&#34;id&#34;:&#34;RSP-REQ-103&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-024&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-009&#34;,&#34;type&#34;:&#34;allocated_to&#34;}],&#34;status&#34;:&#34;draft&#34;,&#34;title&#34;:&#34;Structured feedback intake and controlled engineering handoff&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-103">
-          <h3><a href="../../../artifacts/ec721b78876ec7ec915280a93c849eb29d02f6b07a210834a8e4ed727bc85fa2.html">RSP-REQ-104</a></h3>
-          <p>Diagnostic build from independently valid envelope</p>
+          <h3><a href="../../../artifacts/ec721b78876ec7ec915280a93c849eb29d02f6b07a210834a8e4ed727bc85fa2.html">Diagnostic build from independently valid envelope</a></h3>
+          <p>RSP-REQ-104 · Requirement · draft</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;When a trustworthy common envelope and independently validated portal settings coexist with normal engineering configuration rejection, the build shall activate a diagnostic-only portal without dependent Git, source, resource or policy evaluation.&#34;,&#34;id&#34;:&#34;RSP-REQ-104&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-017&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-001&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-003&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-004&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-007&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-REQ-080&#34;,&#34;type&#34;:&#34;derives_from&#34;}],&#34;status&#34;:&#34;draft&#34;,&#34;title&#34;:&#34;Diagnostic build from independently valid envelope&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-104">
-          <h3><a href="../../../artifacts/d0e155654a7b8c09c3ca579eba58b6a589306dfed755e9101f35793766593184.html">RSP-REQ-105</a></h3>
-          <p>Reject untrustworthy common configuration</p>
+          <h3><a href="../../../artifacts/d0e155654a7b8c09c3ca579eba58b6a589306dfed755e9101f35793766593184.html">Reject untrustworthy common configuration</a></h3>
+          <p>RSP-REQ-105 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Build shall prevent generation from a missing, malformed, ambiguous, unsupported-version or structurally untrustworthy common envelope, retaining released terminal validation facts.&#34;,&#34;id&#34;:&#34;RSP-REQ-105&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-017&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-001&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-002&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-004&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-REQ-080&#34;,&#34;type&#34;:&#34;derives_from&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Reject untrustworthy common configuration&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-105">
-          <h3><a href="../../../artifacts/7a04744cb568c92ce0bfcbe05c7c195c6bc5dbf6ca87668b50598fa985883431.html">RSP-REQ-106</a></h3>
-          <p>Reject invalid portal options before evaluation</p>
+          <h3><a href="../../../artifacts/7a04744cb568c92ce0bfcbe05c7c195c6bc5dbf6ca87668b50598fa985883431.html">Reject invalid portal options before evaluation</a></h3>
+          <p>RSP-REQ-106 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Build shall classify invalid applicable portal options as build configuration failure without invoking engineering resolution.&#34;,&#34;id&#34;:&#34;RSP-REQ-106&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-017&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-001&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-004&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-007&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-REQ-082&#34;,&#34;type&#34;:&#34;derives_from&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Reject invalid portal options before evaluation&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-106">
-          <h3><a href="../../../artifacts/16b70ecfbcfe562fb43583e1d4fd727074ae32e053c1d03b457c992402c85a3b.html">RSP-REQ-107</a></h3>
-          <p>Failed build never eligible</p>
+          <h3><a href="../../../artifacts/16b70ecfbcfe562fb43583e1d4fd727074ae32e053c1d03b457c992402c85a3b.html">Failed build never eligible</a></h3>
+          <p>RSP-REQ-107 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Every terminal failure shall be publication-ineligible even when a new verified generation remains active.&#34;,&#34;id&#34;:&#34;RSP-REQ-107&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-021&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-001&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-007&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-010&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-REQ-081&#34;,&#34;type&#34;:&#34;derives_from&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Failed build never eligible&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-107">
-          <h3><a href="../../../artifacts/089cc4fa566fce0d4f71a5fc8773d245b5b00fdd795c0b5c3500df4e73f59ccf.html">RSP-REQ-108</a></h3>
-          <p>Transport failure cannot authorize publication</p>
+          <h3><a href="../../../artifacts/089cc4fa566fce0d4f71a5fc8773d245b5b00fdd795c0b5c3500df4e73f59ccf.html">Transport failure cannot authorize publication</a></h3>
+          <p>RSP-REQ-108 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Failed or incomplete delivery shall not create a trustworthy deployable decision; already generated files shall not be automatically deleted.&#34;,&#34;id&#34;:&#34;RSP-REQ-108&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-017&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-001&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-004&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-007&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-REQ-082&#34;,&#34;type&#34;:&#34;derives_from&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Transport failure cannot authorize publication&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-108">
-          <h3><a href="../../../artifacts/b0fedea91b64fb12176b478b8430d48a5591c4fafc6da5283b6f42f570b0b2b4.html">RSP-REQ-109</a></h3>
-          <p>Managed destination project compatibility</p>
+          <h3><a href="../../../artifacts/b0fedea91b64fb12176b478b8430d48a5591c4fafc6da5283b6f42f570b0b2b4.html">Managed destination project compatibility</a></h3>
+          <p>RSP-REQ-109 · Requirement · draft</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;A structurally valid managed tree shall be replaceable only with matching established explicit project IDs or verified original local physical root/destination/active manifest association for both no-ID trees; equal legacy logical keys alone shall never authorize replacement.&#34;,&#34;id&#34;:&#34;RSP-REQ-109&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-017&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-007&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-REQ-090&#34;,&#34;type&#34;:&#34;derives_from&#34;}],&#34;status&#34;:&#34;draft&#34;,&#34;title&#34;:&#34;Managed destination project compatibility&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-109">
-          <h3><a href="../../../artifacts/cbe36a0442e15320372b8a309a1496ca2b7de77d8432001430e23f90619ffbd8.html">RSP-REQ-110</a></h3>
-          <p>Recovery before new transaction</p>
+          <h3><a href="../../../artifacts/cbe36a0442e15320372b8a309a1496ca2b7de77d8432001430e23f90619ffbd8.html">Recovery before new transaction</a></h3>
+          <p>RSP-REQ-110 · Requirement · draft</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Prior interrupted transaction recovery shall be verified and completed under overlap-aware exclusion before a new transaction can stage or activate.&#34;,&#34;id&#34;:&#34;RSP-REQ-110&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-017&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-007&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-REQ-090&#34;,&#34;type&#34;:&#34;derives_from&#34;}],&#34;status&#34;:&#34;draft&#34;,&#34;title&#34;:&#34;Recovery before new transaction&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-110">
-          <h3><a href="../../../artifacts/4d11ef264f1403ca46491ae3739285f9b0a4243f40633ef772690f4bb94f9020.html">RSP-REQ-111</a></h3>
-          <p>Complete selected diagnostic projection</p>
+          <h3><a href="../../../artifacts/4d11ef264f1403ca46491ae3739285f9b0a4243f40633ef772690f4bb94f9020.html">Complete selected diagnostic projection</a></h3>
+          <p>RSP-REQ-111 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Every selected M2 diagnostic and every released field present in it shall remain available in successful portal output.&#34;,&#34;id&#34;:&#34;RSP-REQ-111&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-017&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-004&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-007&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-008&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-REQ-089&#34;,&#34;type&#34;:&#34;derives_from&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Complete selected diagnostic projection&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-111">
-          <h3><a href="../../../artifacts/74daf9d6089b1f4fc0dfbcd28571474484e64406638166e8647549e9e305d84c.html">RSP-REQ-112</a></h3>
-          <p>Authored values versus incidental data</p>
+          <h3><a href="../../../artifacts/74daf9d6089b1f4fc0dfbcd28571474484e64406638166e8647549e9e305d84c.html">Authored values versus incidental data</a></h3>
+          <p>RSP-REQ-112 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;All authorized authored values shall retain fidelity even when resembling credentials or absolute paths; only incidental operational data outside explicit projections shall be excluded.&#34;,&#34;id&#34;:&#34;RSP-REQ-112&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-017&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-007&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-008&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-REQ-089&#34;,&#34;type&#34;:&#34;derives_from&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Authored values versus incidental data&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-112">
-          <h3><a href="../../../artifacts/0e1417363fb2ccb572cc086df33cb30f90f9e09b728f443aeb85d8b0da3c51de.html">RSP-REQ-113</a></h3>
-          <p>Separate disclosure authority</p>
+          <h3><a href="../../../artifacts/0e1417363fb2ccb572cc086df33cb30f90f9e09b728f443aeb85d8b0da3c51de.html">Separate disclosure authority</a></h3>
+          <p>RSP-REQ-113 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Technical eligibility shall never authorize dissemination of the exact generated content.&#34;,&#34;id&#34;:&#34;RSP-REQ-113&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-021&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-007&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-010&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-REQ-089&#34;,&#34;type&#34;:&#34;derives_from&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Separate disclosure authority&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-113">
-          <h3><a href="../../../artifacts/f91672751990485730801eec093969f725fd9d42e824828375066c3e589955a5.html">RSP-REQ-114</a></h3>
-          <p>Exact authorized raster bytes</p>
+          <h3><a href="../../../artifacts/f91672751990485730801eec093969f725fd9d42e824828375066c3e589955a5.html">Exact authorized raster bytes</a></h3>
+          <p>RSP-REQ-114 · Requirement · draft</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Only confined explicitly authorized valid referenced raster bytes shall be emitted, without transcoding or metadata removal.&#34;,&#34;id&#34;:&#34;RSP-REQ-114&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-017&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-002&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-007&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-008&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-009&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-REQ-088&#34;,&#34;type&#34;:&#34;derives_from&#34;}],&#34;status&#34;:&#34;draft&#34;,&#34;title&#34;:&#34;Exact authorized raster bytes&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-114">
-          <h3><a href="../../../artifacts/0759de5d29d6e2ca6d84222351afd26c39577e8e569dfc080a44253a328b9641.html">RSP-REQ-115</a></h3>
-          <p>Committed source link encoding</p>
+          <h3><a href="../../../artifacts/0759de5d29d6e2ca6d84222351afd26c39577e8e569dfc080a44253a328b9641.html">Committed source link encoding</a></h3>
+          <p>RSP-REQ-115 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Configured source links shall encode logical components without changing scheme/authority or implying dirty content correspondence.&#34;,&#34;id&#34;:&#34;RSP-REQ-115&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-018&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-002&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-007&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-008&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-REQ-079&#34;,&#34;type&#34;:&#34;derives_from&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Committed source link encoding&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-115">
-          <h3><a href="../../../artifacts/5b3b3684824758ee7efaed3f128f6b03dbfc2e0a61cec2cc9a24485cb3c030d0.html">RSP-REQ-116</a></h3>
-          <p>Independent media provenance</p>
+          <h3><a href="../../../artifacts/5b3b3684824758ee7efaed3f128f6b03dbfc2e0a61cec2cc9a24485cb3c030d0.html">Independent media provenance</a></h3>
+          <p>RSP-REQ-116 · Requirement · draft</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Official release reproduction shall bind committed-matching resources or independently pinned supplemental bytes without changing local D43 eligibility.&#34;,&#34;id&#34;:&#34;RSP-REQ-116&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-021&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-002&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-007&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-010&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-REQ-096&#34;,&#34;type&#34;:&#34;derives_from&#34;}],&#34;status&#34;:&#34;draft&#34;,&#34;title&#34;:&#34;Independent media provenance&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-116">
-          <h3><a href="../../../artifacts/0380e13f1d5053b0b882e6470ccc554732b53a5b014ed402a55797bb448e1a8b.html">RSP-REQ-117</a></h3>
-          <p>Hybrid domain navigation</p>
+          <h3><a href="../../../artifacts/0380e13f1d5053b0b882e6470ccc554732b53a5b014ed402a55797bb448e1a8b.html">Hybrid domain navigation</a></h3>
+          <p>RSP-REQ-117 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Engineering domain/type navigation and unified catalogue shall coexist without personal workspace.&#34;,&#34;id&#34;:&#34;RSP-REQ-117&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-018&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-007&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-008&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-REQ-067&#34;,&#34;type&#34;:&#34;derives_from&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Hybrid domain navigation&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-117">
-          <h3><a href="../../../artifacts/cab7943044797fc1527e7b49b05e66b4548af5f3abf0cc2d37f56f89221029fa.html">RSP-REQ-118</a></h3>
-          <p>Descriptive dashboard counts</p>
+          <h3><a href="../../../artifacts/cab7943044797fc1527e7b49b05e66b4548af5f3abf0cc2d37f56f89221029fa.html">Descriptive dashboard counts</a></h3>
+          <p>RSP-REQ-118 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Dashboard counts shall derive from authoritative populations without assessment inference.&#34;,&#34;id&#34;:&#34;RSP-REQ-118&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-018&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-007&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-008&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-REQ-068&#34;,&#34;type&#34;:&#34;derives_from&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Descriptive dashboard counts&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-118">
-          <h3><a href="../../../artifacts/1532b35de82be4151da54df01e75010d4d0a14f1743d3ad6f4cbef5f18c28563.html">RSP-REQ-119</a></h3>
-          <p>Specialized catalogue metadata</p>
+          <h3><a href="../../../artifacts/1532b35de82be4151da54df01e75010d4d0a14f1743d3ad6f4cbef5f18c28563.html">Specialized catalogue metadata</a></h3>
+          <p>RSP-REQ-119 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Specialized catalogues shall show applicable type-specific authored metadata; no persistent column preferences.&#34;,&#34;id&#34;:&#34;RSP-REQ-119&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-018&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-007&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-008&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-REQ-069&#34;,&#34;type&#34;:&#34;derives_from&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Specialized catalogue metadata&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-119">
-          <h3><a href="../../../artifacts/95fee5dfa59db7488b7927568a62c9483f791f3c551d18679a7dcc62f4974a2f.html">RSP-REQ-120</a></h3>
-          <p>Catalogue personal actions</p>
+          <h3><a href="../../../artifacts/95fee5dfa59db7488b7927568a62c9483f791f3c551d18679a7dcc62f4974a2f.html">Catalogue personal actions</a></h3>
+          <p>RSP-REQ-120 · Requirement · draft</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Catalogue actions shall modify only personal favorite/list/annotation state for canonical identity.&#34;,&#34;id&#34;:&#34;RSP-REQ-120&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-018&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-008&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-009&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-REQ-069&#34;,&#34;type&#34;:&#34;derives_from&#34;}],&#34;status&#34;:&#34;draft&#34;,&#34;title&#34;:&#34;Catalogue personal actions&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-120">
-          <h3><a href="../../../artifacts/f94e0d21e34c6b79846dcae4dbf389247c1f732a19e45736a89622119831cbd8.html">RSP-REQ-121</a></h3>
-          <p>Deterministic authored text search</p>
+          <h3><a href="../../../artifacts/f94e0d21e34c6b79846dcae4dbf389247c1f732a19e45736a89622119831cbd8.html">Deterministic authored text search</a></h3>
+          <p>RSP-REQ-121 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Global and catalogue search shall apply documented normalization, field inclusion, term conjunction, ranking and deterministic ties.&#34;,&#34;id&#34;:&#34;RSP-REQ-121&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-018&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-008&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-REQ-070&#34;,&#34;type&#34;:&#34;derives_from&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Deterministic authored text search&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-121">
-          <h3><a href="../../../artifacts/b1c735a09bb9e2bec025b689b946e55f066c01b4669a27bf26eaa746e4e633db.html">RSP-REQ-122</a></h3>
-          <p>Positive filter combinations</p>
+          <h3><a href="../../../artifacts/b1c735a09bb9e2bec025b689b946e55f066c01b4669a27bf26eaa746e4e633db.html">Positive filter combinations</a></h3>
+          <p>RSP-REQ-122 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Positive selections within a facet shall combine by OR and distinct facets and query terms by AND. Unavailable, absent or inapplicable values shall not be treated as positive matches or inferred negatives.&#34;,&#34;id&#34;:&#34;RSP-REQ-122&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-018&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-008&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-REQ-070&#34;,&#34;type&#34;:&#34;derives_from&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Positive filter combinations&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-122">
-          <h3><a href="../../../artifacts/fec9fa2b82ca8d51ed2005d2cfdd63a14441a6b234a5c97c54ef84bb3203bd26.html">RSP-REQ-123</a></h3>
-          <p>Scoped diagnostic negatives</p>
+          <h3><a href="../../../artifacts/fec9fa2b82ca8d51ed2005d2cfdd63a14441a6b234a5c97c54ef84bb3203bd26.html">Scoped diagnostic negatives</a></h3>
+          <p>RSP-REQ-123 · Requirement · draft</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;A negative diagnostic filter shall confirm absence only for a complete applicable scoped population.&#34;,&#34;id&#34;:&#34;RSP-REQ-123&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-018&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-008&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-REQ-070&#34;,&#34;type&#34;:&#34;derives_from&#34;}],&#34;status&#34;:&#34;draft&#34;,&#34;title&#34;:&#34;Scoped diagnostic negatives&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-123">
-          <h3><a href="../../../artifacts/06fcbe9449f629a35cbad0c94ff41d83fa5b62a5d5e0f01ffa79380ffe59a8c2.html">RSP-REQ-124</a></h3>
-          <p>Search state reset</p>
+          <h3><a href="../../../artifacts/06fcbe9449f629a35cbad0c94ff41d83fa5b62a5d5e0f01ffa79380ffe59a8c2.html">Search state reset</a></h3>
+          <p>RSP-REQ-124 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Search state shall support reset to the unfiltered view. Nonpersonal URL sharing is optional; saved personal views are deferred.&#34;,&#34;id&#34;:&#34;RSP-REQ-124&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-018&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-008&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-REQ-070&#34;,&#34;type&#34;:&#34;derives_from&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Search state reset&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-124">
-          <h3><a href="../../../artifacts/4ba0bde2a00dac4f0beb73da1cb8224ebba1538a52b3176bac8ff080b2dbb49c.html">RSP-REQ-125</a></h3>
-          <p>Detail field availability and lossless copy</p>
+          <h3><a href="../../../artifacts/4ba0bde2a00dac4f0beb73da1cb8224ebba1538a52b3176bac8ff080b2dbb49c.html">Detail field availability and lossless copy</a></h3>
+          <p>RSP-REQ-125 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Canonical detail shall distinguish absent optional fields from type-inapplicable fields and preserve exact normalized values in copy.&#34;,&#34;id&#34;:&#34;RSP-REQ-125&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-018&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-007&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-008&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-REQ-071&#34;,&#34;type&#34;:&#34;derives_from&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Detail field availability and lossless copy&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-125">
-          <h3><a href="../../../artifacts/02f3580b1f92094ba3d4c5e56fb1239514390930ccde304686a22f37e34e1ce4.html">RSP-REQ-126</a></h3>
-          <p>Semantic direct-edge grouping</p>
+          <h3><a href="../../../artifacts/02f3580b1f92094ba3d4c5e56fb1239514390930ccde304686a22f37e34e1ce4.html">Semantic direct-edge grouping</a></h3>
+          <p>RSP-REQ-126 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Direct relationships shall be grouped by exact type and semantic direction with related identity metadata.&#34;,&#34;id&#34;:&#34;RSP-REQ-126&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-019&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-007&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-008&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-REQ-073&#34;,&#34;type&#34;:&#34;derives_from&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Semantic direct-edge grouping&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-126">
-          <h3><a href="../../../artifacts/b4218310a84f55d19e31dd398bad4205aaae196c8b823ab797c3626ae22cff9e.html">RSP-REQ-127</a></h3>
-          <p>Direct edge filtering and catalogue jump</p>
+          <h3><a href="../../../artifacts/b4218310a84f55d19e31dd398bad4205aaae196c8b823ab797c3626ae22cff9e.html">Direct edge filtering and catalogue jump</a></h3>
+          <p>RSP-REQ-127 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Relationship filters and sorts shall preserve exact direct tuples and jump to exact filtered related-ID set.&#34;,&#34;id&#34;:&#34;RSP-REQ-127&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-019&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-008&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-REQ-073&#34;,&#34;type&#34;:&#34;derives_from&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Direct edge filtering and catalogue jump&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-127">
-          <h3><a href="../../../artifacts/e2cacb5650ab74ee4d402a3c75ccc04c5b35b9757f802dda9e0ca01ea083fcf5.html">RSP-REQ-128</a></h3>
-          <p>Shared-node collapse and recenter</p>
+          <h3><a href="../../../artifacts/e2cacb5650ab74ee4d402a3c75ccc04c5b35b9757f802dda9e0ca01ea083fcf5.html">Shared-node collapse and recenter</a></h3>
+          <p>RSP-REQ-128 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Collapsing a canonical graph traversal branch shall retain vertices reachable through another enabled graph branch; collapsing an independently displayed hierarchy occurrence shall affect only that occurrence, not another occurrence of the same edge or canonical graph settings.&#34;,&#34;id&#34;:&#34;RSP-REQ-128&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-019&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-008&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-REQ-074&#34;,&#34;type&#34;:&#34;derives_from&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Shared-node collapse and recenter&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-128">
-          <h3><a href="../../../artifacts/5fba2e82a6a9ef2fe2e14dabed2d4b7e00dbe852bf47d5d3293a53740b338c53.html">RSP-REQ-129</a></h3>
-          <p>Graph settings save and share</p>
+          <h3><a href="../../../artifacts/5fba2e82a6a9ef2fe2e14dabed2d4b7e00dbe852bf47d5d3293a53740b338c53.html">Graph settings save and share</a></h3>
+          <p>RSP-REQ-129 · Requirement · draft</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Graph settings shall be persistable and shareable without personal identifiers.&#34;,&#34;id&#34;:&#34;RSP-REQ-129&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-019&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-008&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-009&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-REQ-074&#34;,&#34;type&#34;:&#34;derives_from&#34;}],&#34;status&#34;:&#34;draft&#34;,&#34;title&#34;:&#34;Graph settings save and share&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-129">
-          <h3><a href="../../../artifacts/33b72fa99060ae08afb3b9654429fa1581d52dd08215f3780906f98a952c86b3.html">RSP-REQ-130</a></h3>
-          <p>Coordinated decomposition views</p>
+          <h3><a href="../../../artifacts/33b72fa99060ae08afb3b9654429fa1581d52dd08215f3780906f98a952c86b3.html">Coordinated decomposition views</a></h3>
+          <p>RSP-REQ-130 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Hierarchy, graph and catalogue shall coordinate on canonical identities without path enumeration or assessment propagation.&#34;,&#34;id&#34;:&#34;RSP-REQ-130&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-019&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-008&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-REQ-075&#34;,&#34;type&#34;:&#34;derives_from&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Coordinated decomposition views&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-130">
-          <h3><a href="../../../artifacts/5bd27232263ef1d9d2bd619580aadd8b775d30b5c9a94c5b4d781d69872a75b1.html">RSP-REQ-131</a></h3>
-          <p>Diagnostic explorer dimensions</p>
+          <h3><a href="../../../artifacts/5bd27232263ef1d9d2bd619580aadd8b775d30b5c9a94c5b4d781d69872a75b1.html">Diagnostic explorer dimensions</a></h3>
+          <p>RSP-REQ-131 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Diagnostic explorer shall search, filter, sort and group by each required dimension including artifactless records.&#34;,&#34;id&#34;:&#34;RSP-REQ-131&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-020&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-004&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-007&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-008&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-REQ-076&#34;,&#34;type&#34;:&#34;derives_from&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Diagnostic explorer dimensions&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-131">
-          <h3><a href="../../../artifacts/52103bd7706750b76d9f141044c52fb3cef80e047983bcd6bf1ac5a73a0f95ff.html">RSP-REQ-132</a></h3>
-          <p>Diagnostic contextual navigation and export</p>
+          <h3><a href="../../../artifacts/52103bd7706750b76d9f141044c52fb3cef80e047983bcd6bf1ac5a73a0f95ff.html">Diagnostic contextual navigation and export</a></h3>
+          <p>RSP-REQ-132 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Selected diagnostic export and contextual navigation shall preserve exact records and scope completeness.&#34;,&#34;id&#34;:&#34;RSP-REQ-132&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-020&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-007&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-008&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-REQ-076&#34;,&#34;type&#34;:&#34;derives_from&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Diagnostic contextual navigation and export&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-132">
-          <h3><a href="../../../artifacts/2edb823c21541da3089b000dc323bacc8c00ed9f67ab8d5682aee51524fe3acc.html">RSP-REQ-133</a></h3>
-          <p>Exact rule and policy explorer</p>
+          <h3><a href="../../../artifacts/2edb823c21541da3089b000dc323bacc8c00ed9f67ab8d5682aee51524fe3acc.html">Exact rule and policy explorer</a></h3>
+          <p>RSP-REQ-133 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Rule/policy explorer shall expose installed membership, effective settings origins and exact aggregate outcome rows without reevaluation.&#34;,&#34;id&#34;:&#34;RSP-REQ-133&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-020&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-003&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-007&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-008&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-REQ-077&#34;,&#34;type&#34;:&#34;derives_from&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Exact rule and policy explorer&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-133">
-          <h3><a href="../../../artifacts/3116b03e15e1b310e5a7a2e07ba822f9ff223457e58b3c6b97439ae3636845c3.html">RSP-REQ-134</a></h3>
-          <p>Waiver explorer search and drill-down</p>
+          <h3><a href="../../../artifacts/3116b03e15e1b310e5a7a2e07ba822f9ff223457e58b3c6b97439ae3636845c3.html">Waiver explorer search and drill-down</a></h3>
+          <p>RSP-REQ-134 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Waiver explorer shall distinguish declared usage, hygiene and matching waived diagnostics and support search/filter/navigation.&#34;,&#34;id&#34;:&#34;RSP-REQ-134&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-020&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-003&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-007&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-008&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-REQ-078&#34;,&#34;type&#34;:&#34;derives_from&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Waiver explorer search and drill-down&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-134">
-          <h3><a href="../../../artifacts/f1ffae688148437404492dc7f7eb31d6fb77915c6c616a82b554ba06fa105501.html">RSP-REQ-135</a></h3>
-          <p>Workspace preference and reference continuity</p>
+          <h3><a href="../../../artifacts/f1ffae688148437404492dc7f7eb31d6fb77915c6c616a82b554ba06fa105501.html">Workspace preference and reference continuity</a></h3>
+          <p>RSP-REQ-135 · Requirement · draft</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Personal preferences, favorites and explicit lists shall retain canonical references across graph absence and valid identity regeneration.&#34;,&#34;id&#34;:&#34;RSP-REQ-135&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-022&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-009&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-REQ-099&#34;,&#34;type&#34;:&#34;derives_from&#34;}],&#34;status&#34;:&#34;draft&#34;,&#34;title&#34;:&#34;Workspace preference and reference continuity&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-135">
-          <h3><a href="../../../artifacts/ecf11b7bf949015d49bcd36898bfcfb1aeca01996768b3932856d6c36816002d.html">RSP-REQ-136</a></h3>
-          <p>Annotation targets and proposal fields</p>
+          <h3><a href="../../../artifacts/ecf11b7bf949015d49bcd36898bfcfb1aeca01996768b3932856d6c36816002d.html">Annotation targets and proposal fields</a></h3>
+          <p>RSP-REQ-136 · Requirement · draft</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Annotations shall preserve exact structured target identity and optional authored proposal fields without allocating engineering IDs.&#34;,&#34;id&#34;:&#34;RSP-REQ-136&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-023&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-009&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-REQ-100&#34;,&#34;type&#34;:&#34;derives_from&#34;}],&#34;status&#34;:&#34;draft&#34;,&#34;title&#34;:&#34;Annotation targets and proposal fields&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-136">
-          <h3><a href="../../../artifacts/66b7742d10de959da8dce87141a63df04e187350502aa3ea95e4e83d33078fe3.html">RSP-REQ-137</a></h3>
-          <p>Immutable revision equality</p>
+          <h3><a href="../../../artifacts/66b7742d10de959da8dce87141a63df04e187350502aa3ea95e4e83d33078fe3.html">Immutable revision equality</a></h3>
+          <p>RSP-REQ-137 · Requirement · draft</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Immutable contribution equality shall include all canonical immutable fields, not package or local receipt data.&#34;,&#34;id&#34;:&#34;RSP-REQ-137&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-023&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-009&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-REQ-101&#34;,&#34;type&#34;:&#34;derives_from&#34;}],&#34;status&#34;:&#34;draft&#34;,&#34;title&#34;:&#34;Immutable revision equality&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-137">
-          <h3><a href="../../../artifacts/543d724e088d43f7b5855dc5338e4377fe17a9c0d36881a78885f6a6f5997acd.html">RSP-REQ-138</a></h3>
-          <p>All-ingress deletion protection</p>
+          <h3><a href="../../../artifacts/543d724e088d43f7b5855dc5338e4377fe17a9c0d36881a78885f6a6f5997acd.html">All-ingress deletion protection</a></h3>
+          <p>RSP-REQ-138 · Requirement · draft</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Deleted immutable content, including locally retained projection bodies unless explicitly retained at original deletion, shall not silently reappear through any ingress or backup merge; reference metadata shall not recreate deleted content.&#34;,&#34;id&#34;:&#34;RSP-REQ-138&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-023&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-009&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-REQ-101&#34;,&#34;type&#34;:&#34;derives_from&#34;}],&#34;status&#34;:&#34;draft&#34;,&#34;title&#34;:&#34;All-ingress deletion protection&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-138">
-          <h3><a href="../../../artifacts/641999bed28a88e82182e75b4feda40baeab25508550be3db906a4a0edafa66d.html">RSP-REQ-139</a></h3>
-          <p>Reference-preserving merge conflict resolution</p>
+          <h3><a href="../../../artifacts/641999bed28a88e82182e75b4feda40baeab25508550be3db906a4a0edafa66d.html">Reference-preserving merge conflict resolution</a></h3>
+          <p>RSP-REQ-139 · Requirement · draft</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Preserve-both conflict resolution shall create a fresh mutable identity without remapping immutable original references.&#34;,&#34;id&#34;:&#34;RSP-REQ-139&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-023&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-009&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-REQ-101&#34;,&#34;type&#34;:&#34;derives_from&#34;}],&#34;status&#34;:&#34;draft&#34;,&#34;title&#34;:&#34;Reference-preserving merge conflict resolution&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-139">
-          <h3><a href="../../../artifacts/9075011ca1f88aa150f309b941c5120a1de13f4446f839067d9f4e4f65460558.html">RSP-REQ-140</a></h3>
-          <p>Durable handoff groups and receipts</p>
+          <h3><a href="../../../artifacts/9075011ca1f88aa150f309b941c5120a1de13f4446f839067d9f4e4f65460558.html">Durable handoff groups and receipts</a></h3>
+          <p>RSP-REQ-140 · Requirement · draft</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Package receipt membership and personal handoff groups shall persist separately from immutable originals.&#34;,&#34;id&#34;:&#34;RSP-REQ-140&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-024&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-009&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-REQ-103&#34;,&#34;type&#34;:&#34;derives_from&#34;}],&#34;status&#34;:&#34;draft&#34;,&#34;title&#34;:&#34;Durable handoff groups and receipts&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-140">
-          <h3><a href="../../../artifacts/63b4dce8303328c48cc1d2b2c48a6e9da46016a8624f222fc5655c4693637095.html">RSP-REQ-141</a></h3>
-          <p>Target existence before fingerprint comparison</p>
+          <h3><a href="../../../artifacts/63b4dce8303328c48cc1d2b2c48a6e9da46016a8624f222fc5655c4693637095.html">Target existence before fingerprint comparison</a></h3>
+          <p>RSP-REQ-141 · Requirement · draft</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;A compatible exact target established absent in a complete applicable population shall compare missing before requiring a current fingerprint.&#34;,&#34;id&#34;:&#34;RSP-REQ-141&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-023&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-009&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-REQ-102&#34;,&#34;type&#34;:&#34;derives_from&#34;}],&#34;status&#34;:&#34;draft&#34;,&#34;title&#34;:&#34;Target existence before fingerprint comparison&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-141">
-          <h3><a href="../../../artifacts/8773dd7b966c16372d213c66bfb4dca36f3697627290f4cf68adaf247409879f.html">RSP-REQ-142</a></h3>
-          <p>Diagnostic comparison applicability</p>
+          <h3><a href="../../../artifacts/8773dd7b966c16372d213c66bfb4dca36f3697627290f4cf68adaf247409879f.html">Diagnostic comparison applicability</a></h3>
+          <p>RSP-REQ-142 · Requirement · draft</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Diagnostic comparison shall distinguish known disabled scope, incomplete absence and complete absence using established exact original scope, current retained facts and complete applicable population evidence, never client policy reevaluation.&#34;,&#34;id&#34;:&#34;RSP-REQ-142&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-023&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-009&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-REQ-102&#34;,&#34;type&#34;:&#34;derives_from&#34;}],&#34;status&#34;:&#34;draft&#34;,&#34;title&#34;:&#34;Diagnostic comparison applicability&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-142">
-          <h3><a href="../../../artifacts/206cac645ddbc04a4039f5e60b774fc58296d1f49fb6372436e918d3251945a0.html">RSP-REQ-143</a></h3>
-          <p>Independent artifact and field fingerprints</p>
+          <h3><a href="../../../artifacts/206cac645ddbc04a4039f5e60b774fc58296d1f49fb6372436e918d3251945a0.html">Independent artifact and field fingerprints</a></h3>
+          <p>RSP-REQ-143 · Requirement · draft</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Artifact and specific target comparisons shall remain independent of unrelated revisions and location.&#34;,&#34;id&#34;:&#34;RSP-REQ-143&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-023&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-009&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-REQ-102&#34;,&#34;type&#34;:&#34;derives_from&#34;}],&#34;status&#34;:&#34;draft&#34;,&#34;title&#34;:&#34;Independent artifact and field fingerprints&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-143">
-          <h3><a href="../../../artifacts/30874b25a8baf987cbe8e13f80bcde85b642affd2ab5c55dd8a1165baa6792d6.html">RSP-REQ-144</a></h3>
-          <p>Complete original versus attributed projection</p>
+          <h3><a href="../../../artifacts/30874b25a8baf987cbe8e13f80bcde85b642affd2ab5c55dd8a1165baa6792d6.html">Complete original versus attributed projection</a></h3>
+          <p>RSP-REQ-144 · Requirement · draft</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Downstream handoff shall export exact immutable original or distinct projection retaining only the D53 mandatory original fields unconditionally; all other original fields and context shall be explicitly selectable with omission states.&#34;,&#34;id&#34;:&#34;RSP-REQ-144&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-024&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-009&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-REQ-103&#34;,&#34;type&#34;:&#34;derives_from&#34;}],&#34;status&#34;:&#34;draft&#34;,&#34;title&#34;:&#34;Complete original versus attributed projection&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-144">
-          <h3><a href="../../../artifacts/626d68d35fc94bda8728ece55671179a2ae0e5078823f95118936cfd7dc2a2ee.html">RSP-REQ-145</a></h3>
-          <p>Projection disclosure and authority</p>
+          <h3><a href="../../../artifacts/626d68d35fc94bda8728ece55671179a2ae0e5078823f95118936cfd7dc2a2ee.html">Projection disclosure and authority</a></h3>
+          <p>RSP-REQ-145 · Requirement · draft</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Projection export shall reject removal of D53 mandatory content, exclude unselected optional values and their implicit fingerprints across every export surface, and separate reviewer text and private information.&#34;,&#34;id&#34;:&#34;RSP-REQ-145&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-024&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-009&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-REQ-103&#34;,&#34;type&#34;:&#34;derives_from&#34;}],&#34;status&#34;:&#34;draft&#34;,&#34;title&#34;:&#34;Projection disclosure and authority&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-145">
-          <h3><a href="../../../artifacts/60c69e5270185e1a1cdf80735bb7cd663a82bcf6f3afd623ff468abfe57ff6a3.html">RSP-REQ-146</a></h3>
-          <p>Response correlation through disclosure projection</p>
+          <h3><a href="../../../artifacts/60c69e5270185e1a1cdf80735bb7cd663a82bcf6f3afd623ff468abfe57ff6a3.html">Response correlation through disclosure projection</a></h3>
+          <p>RSP-REQ-146 · Requirement · draft</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Response based on a projection shall retain exact original revision correlation and partial-context provenance.&#34;,&#34;id&#34;:&#34;RSP-REQ-146&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-024&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-009&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-REQ-103&#34;,&#34;type&#34;:&#34;derives_from&#34;}],&#34;status&#34;:&#34;draft&#34;,&#34;title&#34;:&#34;Response correlation through disclosure projection&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-146">
-          <h3><a href="../../../artifacts/fc7d8b5f00d559efece6687def90d15dcc8e2e05aca70d156431a82d0a66fe7f.html">RSP-REQ-147</a></h3>
-          <p>Received feedback organization</p>
+          <h3><a href="../../../artifacts/fc7d8b5f00d559efece6687def90d15dcc8e2e05aca70d156431a82d0a66fe7f.html">Received feedback organization</a></h3>
+          <p>RSP-REQ-147 · Requirement · draft</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Received feedback view shall support independent filter/sort/group controls and reviewer records without altering originals.&#34;,&#34;id&#34;:&#34;RSP-REQ-147&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-024&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-009&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-REQ-103&#34;,&#34;type&#34;:&#34;derives_from&#34;}],&#34;status&#34;:&#34;draft&#34;,&#34;title&#34;:&#34;Received feedback organization&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-147">
-          <h3><a href="../../../artifacts/74ea593418dcfed8fc0d78663fb28f1e8ce9086b1c741a29402ec0b7f3a63cf7.html">RSP-REQ-148</a></h3>
-          <p>Installed-wheel self-hosting and scope boundary</p>
+          <h3><a href="../../../artifacts/74ea593418dcfed8fc0d78663fb28f1e8ce9086b1c741a29402ec0b7f3a63cf7.html">Installed-wheel self-hosting and scope boundary</a></h3>
+          <p>RSP-REQ-148 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Installed candidate wheel shall generate and consult the own-project baseline and a separate valid execution-bearing fixture, preserving authored execution fields and links without inferred future-milestone assessments.&#34;,&#34;id&#34;:&#34;RSP-REQ-148&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-025&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-007&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-008&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-010&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-REQ-096&#34;,&#34;type&#34;:&#34;derives_from&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Installed-wheel self-hosting and scope boundary&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-148">
-          <h3><a href="../../../artifacts/bfb217b979d31b65de3cefa817f31244dd368ef62746e6cd2aabee0b8706a557.html">RSP-REQ-149</a></h3>
-          <p>Separate manual and automated evidence</p>
+          <h3><a href="../../../artifacts/bfb217b979d31b65de3cefa817f31244dd368ef62746e6cd2aabee0b8706a557.html">Separate manual and automated evidence</a></h3>
+          <p>RSP-REQ-149 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Record actual automated results and manual usability, security, dependency and publication-authority checks separately; identify candidate revision, environment and unexecuted checks.&#34;,&#34;id&#34;:&#34;RSP-REQ-149&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-025&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-010&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-REQ-098&#34;,&#34;type&#34;:&#34;derives_from&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Separate manual and automated evidence&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
@@ -440,7 +509,8 @@
       
     </nav>
     
+    </div>
   </main>
-  <footer>Generation <code>8ade243c562bc576c07781313b1dd53198cc7fe1b993c2aeaf276ad4254d6db5</code></footer>
+  <footer>Generation <code>d82a79a75ecc8791f80618216801f95f893a61fb6e37c95fe235d485ae1ad1e7</code></footer>
 </body>
 </html>

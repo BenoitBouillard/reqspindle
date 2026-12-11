@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en" data-theme="system" data-generation="8ade243c562bc576c07781313b1dd53198cc7fe1b993c2aeaf276ad4254d6db5" data-bootstrap="../../../portal.json" data-bootstrap-sha256="292425cb9cf1e0f94eb87ef1c5485498a2767e5f039ffeecd39f7ed4731cbb90" data-bootstrap-size="1993" data-view="catalogue" data-artifact-id="" data-artifact-type="requirement">
+<html lang="en" data-theme="system" data-generation="d82a79a75ecc8791f80618216801f95f893a61fb6e37c95fe235d485ae1ad1e7" data-bootstrap="../../../portal.json" data-bootstrap-sha256="0bfeb4894216aae36c08761f23479bb9ac7c20e93983902bb0d9ae05cfcdca0f" data-bootstrap-size="1993" data-view="catalogue" data-artifact-id="" data-artifact-type="requirement" data-page-size="50">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
-  <title>Requirement · ReqSpindle</title>
-  <link rel="stylesheet" href="../../../assets/68d7e2bec2a1e97d415917f01b4e925f45e07ec35c7bc2dc43a0bc7ca61a9802.css">
-  <script type="module" src="../../../assets/feee72020850519a881b9e5cb78d7ce15100cad464be368285be2647b10f2f0b.js"></script>
+  <title>Requirements · ReqSpindle</title>
+  <link rel="stylesheet" href="../../../assets/dbdfb8d260af7f06ea121e565c61db4187084fb1e5f6b21a44e000a82a66773d.css">
+  <script type="module" src="../../../assets/8f009519cc127f3d3e2bca27d49068b97ec413eace3420211aa25d62e5cfaa9f.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -15,25 +15,21 @@
     <nav aria-label="Portal">
       <a href="../../../index.html">Overview</a>
     
-      <a href="../../index.html">Catalogue</a>
+      <a href="../../index.html" aria-current="location">Artifacts</a>
     
-      <a href="../../../diagnostics/index.html">Diagnostics</a>
+      <a href="../../../graph/index.html">Traceability</a>
     
-      <a href="../../../rules/index.html">Rules and policies</a>
-    
-      <a href="../../../waivers/index.html">Waivers</a>
-    
-      <a href="../../../provenance/index.html">Provenance</a>
-    
-      <a href="../../../graph/index.html">Relationships</a>
-    
-      <a href="../../../decomposition/index.html">Decomposition</a>
+      <a href="../../../diagnostics/index.html">Validation</a>
     </nav>
   </header>
   <main id="main">
-    <h1>Requirement</h1>
+    
+    <h1>Requirements</h1>
+    
+    
+    
     <details class="portal-status">
-      <summary>Portal and validation status</summary>
+      <summary>Validation details</summary>
       <dl class="facts">
         <div><dt>Portal mode</dt><dd>engineering</dd></div>
       
@@ -65,7 +61,7 @@
       
         <div><dt>Source</dt><dd>reqspindle</dd></div>
       
-        <div><dt>Git revision</dt><dd>3630d9c66f1201ce728fcb4ac319d69a70dfdf41</dd></div>
+        <div><dt>Git revision</dt><dd>cf37857b722f04fae46fe1cfcaa464866d9cdc9e</dd></div>
       
         <div><dt>Source state</dt><dd>clean</dd></div>
       
@@ -74,362 +70,436 @@
         <div><dt>Qualification if activated</dt><dd>Eligible</dd></div>
       </dl>
     </details>
+    
+    
     <div id="interactive"></div>
     
-    <nav aria-label="Related pages"><a href="../../actor/index.html">Actor</a><a href="../../component/index.html">Component</a><a href="../../decision/index.html">Decision</a><a href="../../interface/index.html">Interface</a><a href="../../release/index.html">Release</a><a href="../index.html">Requirement</a><a href="../../risk/index.html">Risk</a><a href="../../test_case/index.html">Test case</a><a href="../../test_execution/index.html">Test execution</a><a href="../../use_case/index.html">Use case</a></nav>
+    <nav class="type-nav" aria-label="Artifact types">
+      <a href="../../actor/index.html">Actor</a>
+    
+      <a href="../../component/index.html">Component</a>
+    
+      <a href="../../decision/index.html">Decision</a>
+    
+      <a href="../../interface/index.html">Interface</a>
+    
+      <a href="../../release/index.html">Release</a>
+    
+      <a href="../index.html" aria-current="location">Requirement</a>
+    
+      <a href="../../risk/index.html">Risk</a>
+    
+      <a href="../../test_case/index.html">Test case</a>
+    
+      <a href="../../test_execution/index.html">Test execution</a>
+    
+      <a href="../../use_case/index.html">Use case</a>
+    </nav>
     
     
     
+    
+    <div id="catalogue-fallback">
     
     <section aria-labelledby="records">
-      <h2 id="records">Requirement</h2>
+      <h2 id="records">Requirements</h2>
       <ol class="records" start="51">
         <li id="artifact-50">
-          <h3><a href="../../../artifacts/ed27f465314f705a01d7982c48f194294ec13383cc9cc6e4742d7981dd9a5501.html">RSP-REQ-051</a></h3>
-          <p>Waiver configuration validation</p>
+          <h3><a href="../../../artifacts/ed27f465314f705a01d7982c48f194294ec13383cc9cc6e4742d7981dd9a5501.html">Waiver configuration validation</a></h3>
+          <p>RSP-REQ-051 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;ReqSpindle shall reject malformed, duplicate or prohibited waiver declarations according to the M2 policy contract.&#34;,&#34;id&#34;:&#34;RSP-REQ-051&#34;,&#34;milestone&#34;:&#34;M2&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-016&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-003&#34;,&#34;type&#34;:&#34;allocated_to&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Waiver configuration validation&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-51">
-          <h3><a href="../../../artifacts/ff66a76539836a24352c199d0d5fe88f082f02d810a476a9d537fce0cc0b07c8.html">RSP-REQ-052</a></h3>
-          <p>Unused waiver detection</p>
+          <h3><a href="../../../artifacts/ff66a76539836a24352c199d0d5fe88f082f02d810a476a9d537fce0cc0b07c8.html">Unused waiver detection</a></h3>
+          <p>RSP-REQ-052 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;ReqSpindle shall evaluate WAIVER_UNUSED for each declared waiver after evaluating the other policies and report the specified unused reason.&#34;,&#34;id&#34;:&#34;RSP-REQ-052&#34;,&#34;milestone&#34;:&#34;M2&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-015&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-UC-016&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-003&#34;,&#34;type&#34;:&#34;allocated_to&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Unused waiver detection&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-52">
-          <h3><a href="../../../artifacts/cc18e7bc34bcbf4b5193f2cb4b7783dbf93270fb950d96a0c46b79795bbbf856.html">RSP-REQ-053</a></h3>
-          <p>Policy outcome summaries</p>
+          <h3><a href="../../../artifacts/cc18e7bc34bcbf4b5193f2cb4b7783dbf93270fb950d96a0c46b79795bbbf856.html">Policy outcome summaries</a></h3>
+          <p>RSP-REQ-053 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;ReqSpindle shall report exact counts of passed, violated, waived, disabled and not_applicable candidate units per policy for a complete evaluation.&#34;,&#34;id&#34;:&#34;RSP-REQ-053&#34;,&#34;milestone&#34;:&#34;M2&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-011&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-UC-015&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-004&#34;,&#34;type&#34;:&#34;allocated_to&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Policy outcome summaries&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-53">
-          <h3><a href="../../../artifacts/a17e616bf8cbedf206739283f90efdf73c74064abf2102b13d960115427dbd78.html">RSP-REQ-054</a></h3>
-          <p>Stable policy diagnostics</p>
+          <h3><a href="../../../artifacts/a17e616bf8cbedf206739283f90efdf73c74064abf2102b13d960115427dbd78.html">Stable policy diagnostics</a></h3>
+          <p>RSP-REQ-054 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;ReqSpindle shall identify each reported policy violation and waiver using stable rule and unit identity independent of severity, path and message.&#34;,&#34;id&#34;:&#34;RSP-REQ-054&#34;,&#34;milestone&#34;:&#34;M2&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-011&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-UC-015&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-004&#34;,&#34;type&#34;:&#34;allocated_to&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Stable policy diagnostics&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-54">
-          <h3><a href="../../../artifacts/d4b0afe8fb4fb5af00ed4547c12539352e057126f86042c4e6268ee57d63abaf.html">RSP-REQ-055</a></h3>
-          <p>Policy compliance classification</p>
+          <h3><a href="../../../artifacts/d4b0afe8fb4fb5af00ed4547c12539352e057126f86042c4e6268ee57d63abaf.html">Policy compliance classification</a></h3>
+          <p>RSP-REQ-055 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;ReqSpindle shall classify policy compliance independently of violation severity according to the M2 report contract.&#34;,&#34;id&#34;:&#34;RSP-REQ-055&#34;,&#34;milestone&#34;:&#34;M2&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-007&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-UC-015&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-004&#34;,&#34;type&#34;:&#34;allocated_to&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Policy compliance classification&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-55">
-          <h3><a href="../../../artifacts/9e929af7ddd992e80ea97ae896a3b9bf994ad20bb6761549651b60a1266ae48f.html">RSP-REQ-056</a></h3>
-          <p>Validation exit semantics</p>
+          <h3><a href="../../../artifacts/9e929af7ddd992e80ea97ae896a3b9bf994ad20bb6761549651b60a1266ae48f.html">Validation exit semantics</a></h3>
+          <p>RSP-REQ-056 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;ReqSpindle shall return the documented exit code based on operational failures, integrity and non-waived error-severity policy violations.&#34;,&#34;id&#34;:&#34;RSP-REQ-056&#34;,&#34;milestone&#34;:&#34;M2&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-001&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-UC-007&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-001&#34;,&#34;type&#34;:&#34;allocated_to&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Validation exit semantics&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-56">
-          <h3><a href="../../../artifacts/d695128f6c85940faee77cd73ea2a9cb293f0ec80cdade2cba4aea7291a9bfc4.html">RSP-REQ-057</a></h3>
-          <p>Integrity-based graph availability</p>
+          <h3><a href="../../../artifacts/d695128f6c85940faee77cd73ea2a9cb293f0ec80cdade2cba4aea7291a9bfc4.html">Integrity-based graph availability</a></h3>
+          <p>RSP-REQ-057 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;ReqSpindle shall export the complete normalized graph after successful integrity and completed validation even when a blocking policy is violated, and shall never export a partial graph.&#34;,&#34;id&#34;:&#34;RSP-REQ-057&#34;,&#34;milestone&#34;:&#34;M2&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-011&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-UC-015&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-004&#34;,&#34;type&#34;:&#34;allocated_to&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Integrity-based graph availability&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-57">
-          <h3><a href="../../../artifacts/d385c2a4f8f81cded0080653b0bb1b62dd92a3d8440dc2cf3e8b1a4659a1ce5b.html">RSP-REQ-058</a></h3>
-          <p>Input compatibility</p>
+          <h3><a href="../../../artifacts/d385c2a4f8f81cded0080653b0bb1b62dd92a3d8440dc2cf3e8b1a4659a1ce5b.html">Input compatibility</a></h3>
+          <p>RSP-REQ-058 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;ReqSpindle shall accept valid M1 artifact and project configuration formats without migration, applying M2 defaults to configuration 0.1.&#34;,&#34;id&#34;:&#34;RSP-REQ-058&#34;,&#34;milestone&#34;:&#34;M2&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-001&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-UC-013&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-002&#34;,&#34;type&#34;:&#34;allocated_to&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Input compatibility&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-58">
-          <h3><a href="../../../artifacts/8833335aa407cbc8c41223913c6ae28104e72b27441ac78ae400ebad79794096.html">RSP-REQ-059</a></h3>
-          <p>Versioned output contracts</p>
+          <h3><a href="../../../artifacts/8833335aa407cbc8c41223913c6ae28104e72b27441ac78ae400ebad79794096.html">Versioned output contracts</a></h3>
+          <p>RSP-REQ-059 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;ReqSpindle shall emit the M2 versioned JSON contracts for rules, policies and validation, without a legacy report output mode.&#34;,&#34;id&#34;:&#34;RSP-REQ-059&#34;,&#34;milestone&#34;:&#34;M2&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-011&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-UC-012&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-UC-014&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-004&#34;,&#34;type&#34;:&#34;allocated_to&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Versioned output contracts&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-59">
-          <h3><a href="../../../artifacts/b0c76fa44c6838d7985bc7510b8729184c42434ddd7121bdd7806e8c180a85a8.html">RSP-REQ-060</a></h3>
-          <p>Diagnostic truncation</p>
+          <h3><a href="../../../artifacts/b0c76fa44c6838d7985bc7510b8729184c42434ddd7121bdd7806e8c180a85a8.html">Diagnostic truncation</a></h3>
+          <p>RSP-REQ-060 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;ReqSpindle shall apply the documented count and byte budgets to diagnostics and their details, report exact detected and omitted counts, and preserve the outcome computed before truncation.&#34;,&#34;id&#34;:&#34;RSP-REQ-060&#34;,&#34;milestone&#34;:&#34;M2&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-007&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-UC-015&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-004&#34;,&#34;type&#34;:&#34;allocated_to&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Diagnostic truncation&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-60">
-          <h3><a href="../../../artifacts/5eea4998379cd86535470f8c7b48bea1401356b9cbe58d4698ab3a3128a31750.html">RSP-REQ-061</a></h3>
-          <p>Incomplete evaluation</p>
+          <h3><a href="../../../artifacts/5eea4998379cd86535470f8c7b48bea1401356b9cbe58d4698ab3a3128a31750.html">Incomplete evaluation</a></h3>
+          <p>RSP-REQ-061 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;ReqSpindle shall distinguish engineering evaluation completeness from diagnostic restitution and retain established complete results according to the report state matrix, without claiming success after operational failure.&#34;,&#34;id&#34;:&#34;RSP-REQ-061&#34;,&#34;milestone&#34;:&#34;M2&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-001&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-UC-007&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-UC-011&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-004&#34;,&#34;type&#34;:&#34;allocated_to&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Incomplete evaluation&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-61">
-          <h3><a href="../../../artifacts/5b8141fa0b1305678b2aea67569a15d4ce520754d78ffbb897c48c22b159a39d.html">RSP-REQ-062</a></h3>
-          <p>Deterministic M2 outputs</p>
+          <h3><a href="../../../artifacts/5b8141fa0b1305678b2aea67569a15d4ce520754d78ffbb897c48c22b159a39d.html">Deterministic M2 outputs</a></h3>
+          <p>RSP-REQ-062 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;ReqSpindle shall produce byte-identical JSON outputs for identical normalized inputs, effective options, installed version and observed Git state.&#34;,&#34;id&#34;:&#34;RSP-REQ-062&#34;,&#34;milestone&#34;:&#34;M2&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-007&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-UC-011&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-004&#34;,&#34;type&#34;:&#34;allocated_to&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Deterministic M2 outputs&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-62">
-          <h3><a href="../../../artifacts/cd68a3e2f5444e8f6b2764201ef0fe4a632a8cc114daef2ef9a0c07fdb5c9003.html">RSP-REQ-063</a></h3>
-          <p>Bounded local policy processing</p>
+          <h3><a href="../../../artifacts/cd68a3e2f5444e8f6b2764201ef0fe4a632a8cc114daef2ef9a0c07fdb5c9003.html">Bounded local policy processing</a></h3>
+          <p>RSP-REQ-063 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;ReqSpindle shall preserve M1 input limits without additional artifact, edge or waiver count ceilings and enforce the M2 diagnostic restitution budgets without network access, execution of repository content or project modification.&#34;,&#34;id&#34;:&#34;RSP-REQ-063&#34;,&#34;milestone&#34;:&#34;M2&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-001&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-UC-007&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-003&#34;,&#34;type&#34;:&#34;allocated_to&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Bounded local policy processing&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-63">
-          <h3><a href="../../../artifacts/7012ff3f6c0a66f386dd7d292d649478e233779b1c16d76b0bce36f143223c8d.html">RSP-REQ-064</a></h3>
-          <p>Effective settings in validation</p>
+          <h3><a href="../../../artifacts/7012ff3f6c0a66f386dd7d292d649478e233779b1c16d76b0bce36f143223c8d.html">Effective settings in validation</a></h3>
+          <p>RSP-REQ-064 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;ReqSpindle shall include resolved policy settings and declared waivers in a completed validation report using the same definitions as the policies command.&#34;,&#34;id&#34;:&#34;RSP-REQ-064&#34;,&#34;milestone&#34;:&#34;M2&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-011&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-UC-014&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-UC-015&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-004&#34;,&#34;type&#34;:&#34;allocated_to&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Effective settings in validation&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-64">
-          <h3><a href="../../../artifacts/3d467c6cc361e2f9fe65e6b76fd8a813ae254dc3275ac3f4afa548cad3bd4711.html">RSP-REQ-065</a></h3>
-          <p>Read-only engineering workbench</p>
+          <h3><a href="../../../artifacts/3d467c6cc361e2f9fe65e6b76fd8a813ae254dc3275ac3f4afa548cad3bd4711.html">Read-only engineering workbench</a></h3>
+          <p>RSP-REQ-065 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;ReqSpindle shall provide a read-only engineering workbench for human discovery, consultation and review; never replace Git authoring, approval or machine-readable automation.&#34;,&#34;id&#34;:&#34;RSP-REQ-065&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-018&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-008&#34;,&#34;type&#34;:&#34;allocated_to&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Read-only engineering workbench&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-65">
-          <h3><a href="../../../artifacts/194a28e02ce96fa32476e7364725ec3a73ce871d3a74d07ddcfb6082cd2d96d6.html">RSP-REQ-066</a></h3>
-          <p>Personal engineering workspace</p>
+          <h3><a href="../../../artifacts/194a28e02ce96fa32476e7364725ec3a73ce871d3a74d07ddcfb6082cd2d96d6.html">Personal engineering workspace</a></h3>
+          <p>RSP-REQ-066 · Requirement · draft</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;ReqSpindle shall provide independent local personal review data, annotations and explicit feedback exchange without backend or repository access; changes require external Git review.&#34;,&#34;id&#34;:&#34;RSP-REQ-066&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-022&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-UC-023&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-009&#34;,&#34;type&#34;:&#34;allocated_to&#34;}],&#34;status&#34;:&#34;draft&#34;,&#34;title&#34;:&#34;Personal engineering workspace&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-66">
-          <h3><a href="../../../artifacts/d3dfec57ccd063e0982925f23b2a8ae0dd2cf1ad7d38c958ccc2a8e6bd13adc2.html">RSP-REQ-067</a></h3>
-          <p>Hybrid navigation</p>
+          <h3><a href="../../../artifacts/d3dfec57ccd063e0982925f23b2a8ae0dd2cf1ad7d38c958ccc2a8e6bd13adc2.html">Hybrid navigation</a></h3>
+          <p>RSP-REQ-067 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;ReqSpindle shall provide engineering domain navigation, a unified catalogue and global search for any subset of artifact types.&#34;,&#34;id&#34;:&#34;RSP-REQ-067&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-018&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-008&#34;,&#34;type&#34;:&#34;allocated_to&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Hybrid navigation&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-67">
-          <h3><a href="../../../artifacts/46e0d8adabdeb009afb1a35b8b2f04ab8870a71188e55f9ed5796cb2a025dab9.html">RSP-REQ-068</a></h3>
-          <p>Project dashboard</p>
+          <h3><a href="../../../artifacts/46e0d8adabdeb009afb1a35b8b2f04ab8870a71188e55f9ed5796cb2a025dab9.html">Project dashboard</a></h3>
+          <p>RSP-REQ-068 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;ReqSpindle shall display integrity, compliance, provenance, blocking validation and evaluation completeness independently, with descriptive counts from authoritative populations, never inferred coverage or implementation progress.&#34;,&#34;id&#34;:&#34;RSP-REQ-068&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-018&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-007&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-008&#34;,&#34;type&#34;:&#34;allocated_to&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Project dashboard&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-68">
-          <h3><a href="../../../artifacts/c78696cc89e36a13657667059e3070b68ab1500f29a60e58a8f4f94c44da1d03.html">RSP-REQ-069</a></h3>
-          <p>Unified and specialized catalogues</p>
+          <h3><a href="../../../artifacts/c78696cc89e36a13657667059e3070b68ab1500f29a60e58a8f4f94c44da1d03.html">Unified and specialized catalogues</a></h3>
+          <p>RSP-REQ-069 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;ReqSpindle shall provide unified and specialized catalogues with common and type-specific metadata and resolved relationships, supporting subsets of artifact types.&#34;,&#34;id&#34;:&#34;RSP-REQ-069&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-018&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-007&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-008&#34;,&#34;type&#34;:&#34;allocated_to&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Unified and specialized catalogues&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-69">
-          <h3><a href="../../../artifacts/67d8a97ef0599411a55b790ebb9aa9ddc474b18b83301e15f24f6894b6f7a4d4.html">RSP-REQ-070</a></h3>
-          <p>Full-text search and positive filters</p>
+          <h3><a href="../../../artifacts/67d8a97ef0599411a55b790ebb9aa9ddc474b18b83301e15f24f6894b6f7a4d4.html">Full-text search and positive filters</a></h3>
+          <p>RSP-REQ-070 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;ReqSpindle shall search IDs, titles, descriptions, Markdown bodies, tags and applicable text metadata globally and within catalogues, with combinable positive common, type, direct-relationship and diagnostic filters, sorting and reset. Missing or unavailable facts shall not match positive predicates or imply confirmed negatives. No personal persistence or arbitrary Boolean query language.&#34;,&#34;id&#34;:&#34;RSP-REQ-070&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-018&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-008&#34;,&#34;type&#34;:&#34;allocated_to&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Full-text search and positive filters&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-70">
-          <h3><a href="../../../artifacts/1afa79928e069ac38f278896696e7d022847da021661c2389699e0f2c7d56f9e.html">RSP-REQ-071</a></h3>
-          <p>Common artifact page</p>
+          <h3><a href="../../../artifacts/1afa79928e069ac38f278896696e7d022847da021661c2389699e0f2c7d56f9e.html">Common artifact page</a></h3>
+          <p>RSP-REQ-071 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;ReqSpindle shall generate canonical pages with all authored fields, resolved relationships, available diagnostics and provenance, and allow inspection and copying of normalized representation. Distinguish absent, unavailable and nonapplicable fields.&#34;,&#34;id&#34;:&#34;RSP-REQ-071&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-018&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-007&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-008&#34;,&#34;type&#34;:&#34;allocated_to&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Common artifact page&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-71">
-          <h3><a href="../../../artifacts/d9ae5ff431190c8da7cba15d95ed37cde6000d5d78beb6e4e20b4a5e9df629ba.html">RSP-REQ-072</a></h3>
-          <p>Identity-based URLs</p>
+          <h3><a href="../../../artifacts/d9ae5ff431190c8da7cba15d95ed37cde6000d5d78beb6e4e20b4a5e9df629ba.html">Identity-based URLs</a></h3>
+          <p>RSP-REQ-072 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;ReqSpindle shall derive unique canonical artifact URLs solely from canonical IDs; preserve URLs across title, content, status, relation and file moves; stable section fragments, relative links, no rewrite. Exclude aliases and historical revision URLs.&#34;,&#34;id&#34;:&#34;RSP-REQ-072&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-018&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-007&#34;,&#34;type&#34;:&#34;allocated_to&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Identity-based URLs&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-72">
-          <h3><a href="../../../artifacts/cf59c4dc58efaca779923aa055d0866f52d50b388f2bda36a74587a60138b0c1.html">RSP-REQ-073</a></h3>
-          <p>Semantic navigation with technical traceability</p>
+          <h3><a href="../../../artifacts/cf59c4dc58efaca779923aa055d0866f52d50b388f2bda36a74587a60138b0c1.html">Semantic navigation with technical traceability</a></h3>
+          <p>RSP-REQ-073 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;ReqSpindle shall present all resolved direct edges in contextual semantic groups with exact authored type, source and target; show related IDs, titles, types and lifecycle; filter, sort and link to applicable catalogue; keep every edge accessible despite pagination. No inferred edges or satisfaction.&#34;,&#34;id&#34;:&#34;RSP-REQ-073&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-019&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-007&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-008&#34;,&#34;type&#34;:&#34;allocated_to&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Semantic navigation with technical traceability&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-73">
-          <h3><a href="../../../artifacts/7f449bee9be32cfedac120635f9bb88766755bec174f96d052eca7b297720678.html">RSP-REQ-074</a></h3>
-          <p>Progressive graph exploration</p>
+          <h3><a href="../../../artifacts/7f449bee9be32cfedac120635f9bb88766755bec174f96d052eca7b297720678.html">Progressive graph exploration</a></h3>
+          <p>RSP-REQ-074 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;ReqSpindle shall support multiple roots, depth, expansion, collapse, recentering, type, edge and direction filters, canonical links and explicit omissions, with a textual alternative. No personal persistence, impact or transitive satisfaction.&#34;,&#34;id&#34;:&#34;RSP-REQ-074&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-019&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-008&#34;,&#34;type&#34;:&#34;allocated_to&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Progressive graph exploration&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-74">
-          <h3><a href="../../../artifacts/2ff30f2ada32bd09a293d8fdb96f20121846cc4f1c66b1a7877d08670a6ea8aa.html">RSP-REQ-075</a></h3>
-          <p>Hierarchy and decomposition graph</p>
+          <h3><a href="../../../artifacts/2ff30f2ada32bd09a293d8fdb96f20121846cc4f1c66b1a7877d08670a6ea8aa.html">Hierarchy and decomposition graph</a></h3>
+          <p>RSP-REQ-075 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;ReqSpindle shall coordinate hierarchy, graph and catalogue for derives_from roots, direct parents and children, ancestors and descendants; support multiple parents, unique-ID counts and progressive expansion without enumerating all paths or propagating assessments.&#34;,&#34;id&#34;:&#34;RSP-REQ-075&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-019&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-008&#34;,&#34;type&#34;:&#34;allocated_to&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Hierarchy and decomposition graph&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-75">
-          <h3><a href="../../../artifacts/e29de434673ccdb14730598c0e3f33223853fd79d4321ce37fd480d8fab70ce6.html">RSP-REQ-076</a></h3>
-          <p>Diagnostic explorer</p>
+          <h3><a href="../../../artifacts/e29de434673ccdb14730598c0e3f33223853fd79d4321ce37fd480d8fab70ce6.html">Diagnostic explorer</a></h3>
+          <p>RSP-REQ-076 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;ReqSpindle shall search, filter, sort and group available diagnostics by rule, category, severity, outcome, artifact and source location; expose available structured details, related references, artifactless records and evaluation, restitution and detail completeness; support contextual navigation and selected export without inferring resolution.&#34;,&#34;id&#34;:&#34;RSP-REQ-076&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-020&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-004&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-007&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-008&#34;,&#34;type&#34;:&#34;allocated_to&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Diagnostic explorer&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-76">
-          <h3><a href="../../../artifacts/6940dc4f93cb47c1a33f58a047bf024acb17c8157080f3c4718edab7dc2ec134.html">RSP-REQ-077</a></h3>
-          <p>Integrated rule and policy explorer</p>
+          <h3><a href="../../../artifacts/6940dc4f93cb47c1a33f58a047bf024acb17c8157080f3c4718edab7dc2ec134.html">Integrated rule and policy explorer</a></h3>
+          <p>RSP-REQ-077 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;ReqSpindle shall expose installed catalogue, invariant versus policy distinction, definitions, applicability, activation, defaults, configuration and waiver capabilities; show effective severity and origins; retain exact aggregate populations passed/violated/waived/disabled/not_applicable; link available diagnostics. Do not invent per-candidate results, reevaluate or score quality.&#34;,&#34;id&#34;:&#34;RSP-REQ-077&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-020&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-003&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-007&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-008&#34;,&#34;type&#34;:&#34;allocated_to&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Integrated rule and policy explorer&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-77">
-          <h3><a href="../../../artifacts/df9607016741cceea50f25d601cdf30b0ae22c786d5185948742f99eb2deb758.html">RSP-REQ-078</a></h3>
-          <p>Dedicated waiver explorer with contextual integration</p>
+          <h3><a href="../../../artifacts/df9607016741cceea50f25d601cdf30b0ae22c786d5185948742f99eb2deb758.html">Dedicated waiver explorer with contextual integration</a></h3>
+          <p>RSP-REQ-078 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;ReqSpindle shall expose all available declared waivers, exact identities, rule and target references, complete rationale and known used/unused/unknown usage; retain waived diagnostic severity, distinguish hygiene and unwaived violations; search/filter and navigate. Never infer unused from missing diagnostics or change waiver declarations.&#34;,&#34;id&#34;:&#34;RSP-REQ-078&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-020&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-003&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-007&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-008&#34;,&#34;type&#34;:&#34;allocated_to&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Dedicated waiver explorer with contextual integration&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-78">
-          <h3><a href="../../../artifacts/d0e04a7cdeb6bd30d16ff27f3567b5fd92f5629faa056abe70dc9cabdcb10e78.html">RSP-REQ-079</a></h3>
-          <p>Integrated provenance with configurable source links</p>
+          <h3><a href="../../../artifacts/d0e04a7cdeb6bd30d16ff27f3567b5fd92f5629faa056abe70dc9cabdcb10e78.html">Integrated provenance with configurable source links</a></h3>
+          <p>RSP-REQ-079 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;ReqSpindle shall expose and copy logical source identity, full HEAD, cleanliness, canonical artifact references, relative paths and available locations; optional explicitly configured provider-neutral links to committed sources; warn that dirty HEAD does not identify collected content; exclude automatically discovered remotes, credentials and absolute checkout paths from provenance; explicitly authored values remain faithful under D40. Exclude Git history.&#34;,&#34;id&#34;:&#34;RSP-REQ-079&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-018&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-002&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-007&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-008&#34;,&#34;type&#34;:&#34;allocated_to&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Integrated provenance with configurable source links&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-79">
-          <h3><a href="../../../artifacts/d64d7e5e2707db5356c45fce306cf520f2799fef6ee3a9d327d04b23fb2a56a6.html">RSP-REQ-080</a></h3>
-          <p>Full or diagnostic-only portal</p>
+          <h3><a href="../../../artifacts/d64d7e5e2707db5356c45fce306cf520f2799fef6ee3a9d327d04b23fb2a56a6.html">Full or diagnostic-only portal</a></h3>
+          <p>RSP-REQ-080 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;ReqSpindle shall generate a full portal only from a complete integrity-valid graph, including blocking policy failures. With valid engineering and portal configuration, normal invalid engineering data may produce a diagnostic-only portal with available authoritative diagnostics, rules, settings and provenance, never a partial graph. Invalid engineering configuration or operational failure shall not yield successful generation.&#34;,&#34;id&#34;:&#34;RSP-REQ-080&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-017&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-007&#34;,&#34;type&#34;:&#34;allocated_to&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Full or diagnostic-only portal&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-80">
-          <h3><a href="../../../artifacts/6d474f89c8de27eaed2320e57d6c5a1e61de20942d9fdac2e2e2d204cb1a1e5d.html">RSP-REQ-081</a></h3>
-          <p>Publication eligibility</p>
+          <h3><a href="../../../artifacts/6d474f89c8de27eaed2320e57d6c5a1e61de20942d9fdac2e2e2d204cb1a1e5d.html">Publication eligibility</a></h3>
+          <p>RSP-REQ-081 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;ReqSpindle shall report whether a successfully generated portal meets the validated, integrity_valid or diagnostic_allowed policy and the independent clean-checkout requirement; default validated plus clean. Failed generation or delivery is ineligible. Technical eligibility never grants disclosure authority.&#34;,&#34;id&#34;:&#34;RSP-REQ-081&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-021&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-001&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-007&#34;,&#34;type&#34;:&#34;allocated_to&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Publication eligibility&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-81">
-          <h3><a href="../../../artifacts/5e8f5a973ab5e136897dccaba20ba61994ce65c236f7629460691a8b635edb46.html">RSP-REQ-082</a></h3>
-          <p>Public build command</p>
+          <h3><a href="../../../artifacts/5e8f5a973ab5e136897dccaba20ba61994ce65c236f7629460691a8b635edb46.html">Public build command</a></h3>
+          <p>RSP-REQ-082 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;ReqSpindle shall provide a noninteractive offline build command using one evaluation run and an explicit or default output directory. It shall distinguish successful generation, explicit publication-gate rejection and operational/configuration failure, preserving M1/M2 command behavior. Gate rejection retains successfully generated local files.&#34;,&#34;id&#34;:&#34;RSP-REQ-082&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-017&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-001&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-007&#34;,&#34;type&#34;:&#34;allocated_to&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Public build command&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-82">
-          <h3><a href="../../../artifacts/990212e7ea9c631efd2326c253e7c2449af3c8494983ebcf034d7068d9a5ffb2.html">RSP-REQ-083</a></h3>
-          <p>Dedicated normalized generator input model</p>
+          <h3><a href="../../../artifacts/990212e7ea9c631efd2326c253e7c2449af3c8494983ebcf034d7068d9a5ffb2.html">Dedicated normalized generator input model</a></h3>
+          <p>RSP-REQ-083 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;ReqSpindle shall consume documented read-only normalized input from same evaluation: graph or unavailable, outcomes, diagnostics, catalogue, settings, waivers, provenance and generation options; keep projections separate; no independent source collection/resolution/evaluation, no required intermediate serialization or external report import.&#34;,&#34;id&#34;:&#34;RSP-REQ-083&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-017&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-002&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-003&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-004&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-007&#34;,&#34;type&#34;:&#34;allocated_to&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Dedicated normalized generator input model&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-83">
-          <h3><a href="../../../artifacts/81f41e4116af8123a0ac456c073833120aed79df08718f26fdf1ccfe597227aa.html">RSP-REQ-084</a></h3>
-          <p>Hybrid static portal with progressive enhancement</p>
+          <h3><a href="../../../artifacts/81f41e4116af8123a0ac456c073833120aed79df08718f26fdf1ccfe597227aa.html">Hybrid static portal with progressive enhancement</a></h3>
+          <p>RSP-REQ-084 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;ReqSpindle shall pre-generate addressable HTML with fundamental content, direct relations and provenance without JS; bundle local runtime for interactive features, selective loading; no backend, database, external API/CDN or client engineering evaluation; share architecture across modes.&#34;,&#34;id&#34;:&#34;RSP-REQ-084&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-017&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-007&#34;,&#34;type&#34;:&#34;allocated_to&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Hybrid static portal with progressive enhancement&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-84">
-          <h3><a href="../../../artifacts/432a768a619da9b53de9c96457392af308bae921700d6d7e3818515e87b5d844.html">RSP-REQ-085</a></h3>
-          <p>Lightweight modular stack</p>
+          <h3><a href="../../../artifacts/432a768a619da9b53de9c96457392af308bae921700d6d7e3818515e87b5d844.html">Lightweight modular stack</a></h3>
+          <p>RSP-REQ-085 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;ReqSpindle shall use Python and native HTML/CSS with modular locally bundled TypeScript, distributed in the wheel without runtime Node/npm, backend, CDN, telemetry or remote retrieval. Control dependencies and review suitability, security and licenses.&#34;,&#34;id&#34;:&#34;RSP-REQ-085&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-017&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-007&#34;,&#34;type&#34;:&#34;allocated_to&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Lightweight modular stack&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-85">
-          <h3><a href="../../../artifacts/82f823ee5b37bd659437310eba1a05e4f6bc0112a5906b5f7e64ef647344564e.html">RSP-REQ-086</a></h3>
-          <p>Static HTTP hosting</p>
+          <h3><a href="../../../artifacts/82f823ee5b37bd659437310eba1a05e4f6bc0112a5906b5f7e64ef647344564e.html">Static HTTP hosting</a></h3>
+          <p>RSP-REQ-086 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;ReqSpindle shall support ordinary static HTTP(S), including offline loopback serving, with documented local hosting. No file:// guarantee, backend, PWA or synchronization.&#34;,&#34;id&#34;:&#34;RSP-REQ-086&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-017&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-007&#34;,&#34;type&#34;:&#34;allocated_to&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Static HTTP hosting&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-86">
-          <h3><a href="../../../artifacts/9645f0ac906cdcfd3cf22f86382cc2ac41cf28157a3c8cbe5523bcc1b5d61119.html">RSP-REQ-087</a></h3>
-          <p>Portal configuration</p>
+          <h3><a href="../../../artifacts/9645f0ac906cdcfd3cf22f86382cc2ac41cf28157a3c8cbe5523bcc1b5d61119.html">Portal configuration</a></h3>
+          <p>RSP-REQ-087 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;ReqSpindle shall support optional versioned portal settings and defaults, preserving config 0.1/0.2 and existing validate, policies and rules behavior. CLI overrides shall not write configuration. Invalid applicable settings shall be rejected; no workspace settings, scripts, custom executable templates or plugins.&#34;,&#34;id&#34;:&#34;RSP-REQ-087&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-017&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-001&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-002&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-007&#34;,&#34;type&#34;:&#34;allocated_to&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Portal configuration&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-87">
-          <h3><a href="../../../artifacts/28ff92e9855cb0e07b36d66b7d79f5b86d661faccb2bfd97180c1979209e3904.html">RSP-REQ-088</a></h3>
-          <p>Safe Markdown rendering</p>
+          <h3><a href="../../../artifacts/28ff92e9855cb0e07b36d66b7d79f5b86d661faccb2bfd97180c1979209e3904.html">Safe Markdown rendering</a></h3>
+          <p>RSP-REQ-088 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;ReqSpindle shall render controlled Markdown with contextual escaping and allowlisted markup and links; no executable scripts, arbitrary HTML/styles, executable schemes, active embeds or automatic external retrieval. Image references are inert text or placeholders. Preserve authored values in normalized inspection.&#34;,&#34;id&#34;:&#34;RSP-REQ-088&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-017&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-007&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-008&#34;,&#34;type&#34;:&#34;allocated_to&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Safe Markdown rendering&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-88">
-          <h3><a href="../../../artifacts/b6e8c70c8a267b0be5cbcb22a986f34480f68e4cbba89c16c4e79ff5b06c472a.html">RSP-REQ-089</a></h3>
-          <p>Faithful engineering data</p>
+          <h3><a href="../../../artifacts/b6e8c70c8a267b0be5cbcb22a986f34480f68e4cbba89c16c4e79ff5b06c472a.html">Faithful engineering data</a></h3>
+          <p>RSP-REQ-089 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;ReqSpindle shall preserve complete authoritative graph and authored fields when available, authoritative results, and every M2-selected diagnostic and released field. Show clipping and detail completeness. Exclude incidental Git internals, remotes, environment, credentials, absolute checkout paths and host metadata, not explicitly authored values. No raw repository copying or inferred assessments.&#34;,&#34;id&#34;:&#34;RSP-REQ-089&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-017&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-007&#34;,&#34;type&#34;:&#34;allocated_to&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Faithful engineering data&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-89">
-          <h3><a href="../../../artifacts/9c0bfc56a75a26cd4cb90ee5908bef7a01beeb68538250e6e38dc5564307e2c8.html">RSP-REQ-090</a></h3>
-          <p>Safe new output directory</p>
+          <h3><a href="../../../artifacts/9c0bfc56a75a26cd4cb90ee5908bef7a01beeb68538250e6e38dc5564307e2c8.html">Safe new output directory</a></h3>
+          <p>RSP-REQ-090 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;ReqSpindle shall generate only into a new or empty destination, rejecting occupied directories, unsafe paths, symlink traversal, overlap with collected sources or configuration and Git metadata. Prevent ordinary concurrent builds from overwriting each other; never overwrite or delete unrelated files. Failed builds shall not qualify as complete portals; incomplete output may remain and shall not be automatically replaced.&#34;,&#34;id&#34;:&#34;RSP-REQ-090&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-017&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-007&#34;,&#34;type&#34;:&#34;allocated_to&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Safe new output directory&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-90">
-          <h3><a href="../../../artifacts/6c1e053a51444fde57d2484ceca545c4ef8564bac6a918584ccd800a973db2ab.html">RSP-REQ-091</a></h3>
-          <p>Usable responsive portal</p>
+          <h3><a href="../../../artifacts/6c1e053a51444fde57d2484ceca545c4ef8564bac6a918584ccd800a973db2ab.html">Usable responsive portal</a></h3>
+          <p>RSP-REQ-091 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;ReqSpindle shall provide semantic HTML, keyboard navigation, visible focus, meaningful labels, adequate contrast, non-color-only status, readable responsive layouts, textual graph alternatives and fundamental static consultation. Prioritize desktop Safari and Chrome; English UI preserves authored language. No formal WCAG conformance claim or exhaustive physical-device campaign.&#34;,&#34;id&#34;:&#34;RSP-REQ-091&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-018&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-007&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-008&#34;,&#34;type&#34;:&#34;allocated_to&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Usable responsive portal&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-91">
-          <h3><a href="../../../artifacts/d09717b0cb4921aba6d1d3a343eabe9b64a114fbcba43b742539bd8724614850.html">RSP-REQ-092</a></h3>
-          <p>Practical bounded interaction</p>
+          <h3><a href="../../../artifacts/d09717b0cb4921aba6d1d3a343eabe9b64a114fbcba43b742539bd8724614850.html">Practical bounded interaction</a></h3>
+          <p>RSP-REQ-092 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;ReqSpindle shall preserve M1/M2 limits without adding engineering validity ceilings, use practical resource and interaction bounds, provide explicit omissions and controlled failures, and keep basic navigation usable. Measure representative workloads without contractual latency thresholds.&#34;,&#34;id&#34;:&#34;RSP-REQ-092&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-019&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-007&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-008&#34;,&#34;type&#34;:&#34;allocated_to&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Practical bounded interaction&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-92">
-          <h3><a href="../../../artifacts/60abc83b862cdac8fcbb9065eeb74426b9847c9373349db37b4537154e13191d.html">RSP-REQ-093</a></h3>
-          <p>Repeatable generation</p>
+          <h3><a href="../../../artifacts/60abc83b862cdac8fcbb9065eeb74426b9847c9373349db37b4537154e13191d.html">Repeatable generation</a></h3>
+          <p>RSP-REQ-093 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;ReqSpindle shall generate identical paths and bytes for identical inputs, provenance, settings and fixed toolchain in the same environment, with deterministic ordering and no incidental timestamps or host data. Cross-platform byte equality is not a release obligation.&#34;,&#34;id&#34;:&#34;RSP-REQ-093&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-017&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-007&#34;,&#34;type&#34;:&#34;allocated_to&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Repeatable generation&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-93">
-          <h3><a href="../../../artifacts/fecb3c8a1231b32ab1bb0265c624956085c16887822ece96ba4564d5bcd41c93.html">RSP-REQ-094</a></h3>
-          <p>Relocatable static portal</p>
+          <h3><a href="../../../artifacts/fecb3c8a1231b32ab1bb0265c624956085c16887822ece96ba4564d5bcd41c93.html">Relocatable static portal</a></h3>
+          <p>RSP-REQ-094 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;ReqSpindle shall serve unchanged files at HTTP(S) root or nested paths with relative links and no rewrite or host-specific configuration. Hosting access and deployment remain external.&#34;,&#34;id&#34;:&#34;RSP-REQ-094&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-021&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-007&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-008&#34;,&#34;type&#34;:&#34;allocated_to&#34;},{&#34;target&#34;:&#34;RSP-CMP-010&#34;,&#34;type&#34;:&#34;allocated_to&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Relocatable static portal&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-94">
-          <h3><a href="../../../artifacts/a8ec7589f7643d6c8879dbe9de21660ead8953cd3f513ce3ec43bb223e5497d2.html">RSP-REQ-095</a></h3>
-          <p>CI and hosting integration</p>
+          <h3><a href="../../../artifacts/a8ec7589f7643d6c8879dbe9de21660ead8953cd3f513ce3ec43bb223e5497d2.html">CI and hosting integration</a></h3>
+          <p>RSP-REQ-095 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;ReqSpindle shall expose generic noninteractive validation and build results, document a simple CI and static-hosting workflow, retain review output separately, and prevent failed or unauthorized publication. No provider-specific core dependency or untrusted deployment credentials.&#34;,&#34;id&#34;:&#34;RSP-REQ-095&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-021&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-010&#34;,&#34;type&#34;:&#34;allocated_to&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;CI and hosting integration&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-95">
-          <h3><a href="../../../artifacts/5693d70df705dae54d7ed39fd7d5ef60ecc0998a71c08bd3c5664c32c1514233.html">RSP-REQ-096</a></h3>
-          <p>Self-hosting and release portal</p>
+          <h3><a href="../../../artifacts/5693d70df705dae54d7ed39fd7d5ef60ecc0998a71c08bd3c5664c32c1514233.html">Self-hosting and release portal</a></h3>
+          <p>RSP-REQ-096 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;ReqSpindle shall generate and consult its own project using the installed package and retain review artifacts. Any official public portal shall represent an explicitly authorized accepted release, with visible provenance and version. Generated output shall not become engineering source input.&#34;,&#34;id&#34;:&#34;RSP-REQ-096&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-021&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-010&#34;,&#34;type&#34;:&#34;allocated_to&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Self-hosting and release portal&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-96">
-          <h3><a href="../../../artifacts/e7dfb6351124e50ae95faf741bac525550016cb80787d5c1d81871e324ad0d01.html">RSP-REQ-097</a></h3>
-          <p>Strict engineering boundaries</p>
+          <h3><a href="../../../artifacts/e7dfb6351124e50ae95faf741bac525550016cb80787d5c1d81871e324ad0d01.html">Strict engineering boundaries</a></h3>
+          <p>RSP-REQ-097 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;ReqSpindle shall preserve M1/M2 semantics and collection, remain generic and read-only, and exclude coverage, evidence assessment, multi-repository collection, impact analysis, baseline history, personal workspace and collaborative approval. Scope changes require human approval.&#34;,&#34;id&#34;:&#34;RSP-REQ-097&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-025&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-010&#34;,&#34;type&#34;:&#34;allocated_to&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Strict engineering boundaries&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-97">
-          <h3><a href="../../../artifacts/984b0a83ed3f69426131667ecd761acdae71a70b92682427b718c83593d352eb.html">RSP-REQ-098</a></h3>
-          <p>Proportionate requirements-based verification</p>
+          <h3><a href="../../../artifacts/984b0a83ed3f69426131667ecd761acdae71a70b92682427b718c83593d352eb.html">Proportionate requirements-based verification</a></h3>
+          <p>RSP-REQ-098 · Requirement · approved</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;ReqSpindle shall trace active requirements to tests, preserve M1/M2 regression, verify data fidelity, essential security, portal behavior, package and self-hosting, and measure representative performance. Prioritize Linux and macOS and representative desktop Safari and Chrome; record actual environments and deviations. Require one combined independent baseline/plan review and renewed human approval, then independent implementation review and human acceptance.&#34;,&#34;id&#34;:&#34;RSP-REQ-098&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-025&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-010&#34;,&#34;type&#34;:&#34;allocated_to&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;title&#34;:&#34;Proportionate requirements-based verification&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-98">
-          <h3><a href="../../../artifacts/241cbbb5309c3463ad071d83c0f395462ae473dc7a07db6d8f779062e5846a9a.html">RSP-REQ-099</a></h3>
-          <p>Structured personal workspace with lightweight review organization</p>
+          <h3><a href="../../../artifacts/241cbbb5309c3463ad071d83c0f395462ae473dc7a07db6d8f779062e5846a9a.html">Structured personal workspace with lightweight review organization</a></h3>
+          <p>RSP-REQ-099 · Requirement · draft</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;ReqSpindle shall support preferences, favorites, saved views, explicit ordered review lists and independent annotations; canonical references and stable identities; saved views reevaluate current data, lists change only by user, personal progress distinct; preserve references across modification/absence/unavailability; stable project identity independent of revision/path; one active workspace per browser storage context; no accounts/sync/approval.&#34;,&#34;id&#34;:&#34;RSP-REQ-099&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-022&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-009&#34;,&#34;type&#34;:&#34;allocated_to&#34;}],&#34;status&#34;:&#34;draft&#34;,&#34;title&#34;:&#34;Structured personal workspace with lightweight review organization&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-99">
-          <h3><a href="../../../artifacts/1d518c273bd7752e514f56fb420a3588c7f93819a51c2c2bff3c33ed17da0f04.html">RSP-REQ-100</a></h3>
-          <p>Structured annotations with optional change proposals</p>
+          <h3><a href="../../../artifacts/1d518c273bd7752e514f56fb420a3588c7f93819a51c2c2bff3c33ed17da0f04.html">Structured annotations with optional change proposals</a></h3>
+          <p>RSP-REQ-100 · Requirement · draft</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;ReqSpindle shall support comments/questions/issues/change/addition/removal proposals; project, artifact, field, relationship, rule, diagnostic and waiver targets using structured stable references; optional secondary artifact references, title/proposed content/rationale/priority, minimal required body; additions without official ID/schema; declarative author, controlled Markdown; create/edit/archive/restore/delete, searchable contextual views and selective export; no automatic changes or attachments.&#34;,&#34;id&#34;:&#34;RSP-REQ-100&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-UC-023&#34;,&#34;type&#34;:&#34;addresses&#34;},{&#34;target&#34;:&#34;RSP-CMP-009&#34;,&#34;type&#34;:&#34;allocated_to&#34;}],&#34;status&#34;:&#34;draft&#34;,&#34;title&#34;:&#34;Structured annotations with optional change proposals&#34;,&#34;type&#34;:&#34;requirement&#34;}
 </pre></details>
         </li>
@@ -447,7 +517,8 @@
       
     </nav>
     
+    </div>
   </main>
-  <footer>Generation <code>8ade243c562bc576c07781313b1dd53198cc7fe1b993c2aeaf276ad4254d6db5</code></footer>
+  <footer>Generation <code>d82a79a75ecc8791f80618216801f95f893a61fb6e37c95fe235d485ae1ad1e7</code></footer>
 </body>
 </html>

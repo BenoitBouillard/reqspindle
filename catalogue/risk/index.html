@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en" data-theme="system" data-generation="8ade243c562bc576c07781313b1dd53198cc7fe1b993c2aeaf276ad4254d6db5" data-bootstrap="../../portal.json" data-bootstrap-sha256="292425cb9cf1e0f94eb87ef1c5485498a2767e5f039ffeecd39f7ed4731cbb90" data-bootstrap-size="1993" data-view="catalogue" data-artifact-id="" data-artifact-type="risk">
+<html lang="en" data-theme="system" data-generation="d82a79a75ecc8791f80618216801f95f893a61fb6e37c95fe235d485ae1ad1e7" data-bootstrap="../../portal.json" data-bootstrap-sha256="0bfeb4894216aae36c08761f23479bb9ac7c20e93983902bb0d9ae05cfcdca0f" data-bootstrap-size="1993" data-view="catalogue" data-artifact-id="" data-artifact-type="risk" data-page-size="50">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <title>Risk · ReqSpindle</title>
-  <link rel="stylesheet" href="../../assets/68d7e2bec2a1e97d415917f01b4e925f45e07ec35c7bc2dc43a0bc7ca61a9802.css">
-  <script type="module" src="../../assets/feee72020850519a881b9e5cb78d7ce15100cad464be368285be2647b10f2f0b.js"></script>
+  <link rel="stylesheet" href="../../assets/dbdfb8d260af7f06ea121e565c61db4187084fb1e5f6b21a44e000a82a66773d.css">
+  <script type="module" src="../../assets/8f009519cc127f3d3e2bca27d49068b97ec413eace3420211aa25d62e5cfaa9f.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -15,25 +15,21 @@
     <nav aria-label="Portal">
       <a href="../../index.html">Overview</a>
     
-      <a href="../index.html">Catalogue</a>
+      <a href="../index.html" aria-current="location">Artifacts</a>
     
-      <a href="../../diagnostics/index.html">Diagnostics</a>
+      <a href="../../graph/index.html">Traceability</a>
     
-      <a href="../../rules/index.html">Rules and policies</a>
-    
-      <a href="../../waivers/index.html">Waivers</a>
-    
-      <a href="../../provenance/index.html">Provenance</a>
-    
-      <a href="../../graph/index.html">Relationships</a>
-    
-      <a href="../../decomposition/index.html">Decomposition</a>
+      <a href="../../diagnostics/index.html">Validation</a>
     </nav>
   </header>
   <main id="main">
+    
     <h1>Risk</h1>
+    
+    
+    
     <details class="portal-status">
-      <summary>Portal and validation status</summary>
+      <summary>Validation details</summary>
       <dl class="facts">
         <div><dt>Portal mode</dt><dd>engineering</dd></div>
       
@@ -65,7 +61,7 @@
       
         <div><dt>Source</dt><dd>reqspindle</dd></div>
       
-        <div><dt>Git revision</dt><dd>3630d9c66f1201ce728fcb4ac319d69a70dfdf41</dd></div>
+        <div><dt>Git revision</dt><dd>cf37857b722f04fae46fe1cfcaa464866d9cdc9e</dd></div>
       
         <div><dt>Source state</dt><dd>clean</dd></div>
       
@@ -74,75 +70,108 @@
         <div><dt>Qualification if activated</dt><dd>Eligible</dd></div>
       </dl>
     </details>
+    
+    
     <div id="interactive"></div>
     
-    <nav aria-label="Related pages"><a href="../actor/index.html">Actor</a><a href="../component/index.html">Component</a><a href="../decision/index.html">Decision</a><a href="../interface/index.html">Interface</a><a href="../release/index.html">Release</a><a href="../requirement/index.html">Requirement</a><a href="index.html">Risk</a><a href="../test_case/index.html">Test case</a><a href="../test_execution/index.html">Test execution</a><a href="../use_case/index.html">Use case</a></nav>
+    <nav class="type-nav" aria-label="Artifact types">
+      <a href="../actor/index.html">Actor</a>
+    
+      <a href="../component/index.html">Component</a>
+    
+      <a href="../decision/index.html">Decision</a>
+    
+      <a href="../interface/index.html">Interface</a>
+    
+      <a href="../release/index.html">Release</a>
+    
+      <a href="../requirement/index.html">Requirement</a>
+    
+      <a href="index.html" aria-current="page">Risk</a>
+    
+      <a href="../test_case/index.html">Test case</a>
+    
+      <a href="../test_execution/index.html">Test execution</a>
+    
+      <a href="../use_case/index.html">Use case</a>
+    </nav>
     
     
     
+    
+    <div id="catalogue-fallback">
     
     <section aria-labelledby="records">
       <h2 id="records">Risk</h2>
       <ol class="records" start="1">
         <li id="artifact-0">
-          <h3><a href="../../artifacts/c25a307de5479fc6f642399639d2f528089f99aef02b51740a47b78d2de73c6c.html">RSP-RSK-001</a></h3>
-          <p>Cross-repository identifier collisions</p>
+          <h3><a href="../../artifacts/c25a307de5479fc6f642399639d2f528089f99aef02b51740a47b78d2de73c6c.html">Cross-repository identifier collisions</a></h3>
+          <p>RSP-RSK-001 · Risk · draft</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Independent teams may allocate the same ID. Assign namespace ownership before collection and reject duplicates with both source locations.&#34;,&#34;id&#34;:&#34;RSP-RSK-001&#34;,&#34;severity&#34;:&#34;high&#34;,&#34;status&#34;:&#34;draft&#34;,&#34;title&#34;:&#34;Cross-repository identifier collisions&#34;,&#34;type&#34;:&#34;risk&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-1">
-          <h3><a href="../../artifacts/b319efd74ab1e8a670bb8982d45d4e6a486c424e7d4ec8ef17dce7cbd3499301.html">RSP-RSK-002</a></h3>
-          <p>Stale verification evidence</p>
+          <h3><a href="../../artifacts/b319efd74ab1e8a670bb8982d45d4e6a486c424e7d4ec8ef17dce7cbd3499301.html">Stale verification evidence</a></h3>
+          <p>RSP-RSK-002 · Risk · draft</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Evidence can look current after a requirement, test or target changes. Check evidence applicability against the selected baseline and surface unresolved cases.&#34;,&#34;id&#34;:&#34;RSP-RSK-002&#34;,&#34;severity&#34;:&#34;high&#34;,&#34;status&#34;:&#34;draft&#34;,&#34;title&#34;:&#34;Stale verification evidence&#34;,&#34;type&#34;:&#34;risk&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-2">
-          <h3><a href="../../artifacts/d93df0ef36b378ebdb0ea1595010920e4063bafb4715f75e2d87005c545eeb0d.html">RSP-RSK-003</a></h3>
-          <p>Unsafe artifact content in generated output</p>
+          <h3><a href="../../artifacts/d93df0ef36b378ebdb0ea1595010920e4063bafb4715f75e2d87005c545eeb0d.html">Unsafe artifact content in generated output</a></h3>
+          <p>RSP-RSK-003 · Risk · draft</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Markdown and metadata may contain active content or malicious links. Escape templates, define a Markdown safety policy and test rendering with untrusted input.&#34;,&#34;id&#34;:&#34;RSP-RSK-003&#34;,&#34;severity&#34;:&#34;high&#34;,&#34;status&#34;:&#34;draft&#34;,&#34;title&#34;:&#34;Unsafe artifact content in generated output&#34;,&#34;type&#34;:&#34;risk&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-3">
-          <h3><a href="../../artifacts/f7e881ded21418b4a3b72c5298210351d36258004fe9aa7983adfbd6ee061a2d.html">RSP-RSK-004</a></h3>
-          <p>Portal output drift</p>
+          <h3><a href="../../artifacts/f7e881ded21418b4a3b72c5298210351d36258004fe9aa7983adfbd6ee061a2d.html">Portal output drift</a></h3>
+          <p>RSP-RSK-004 · Risk · draft</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Absolute paths, timestamps and unordered data can make repeated builds differ. Specify canonical output and check reproducibility on representative inputs.&#34;,&#34;id&#34;:&#34;RSP-RSK-004&#34;,&#34;severity&#34;:&#34;medium&#34;,&#34;status&#34;:&#34;draft&#34;,&#34;title&#34;:&#34;Portal output drift&#34;,&#34;type&#34;:&#34;risk&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-4">
-          <h3><a href="../../artifacts/bcd259cfeedb8abe4323c118998ea59a263a9b53cbe5cac656d6d45d92163c69.html">RSP-RSK-005</a></h3>
-          <p>Excessive initial scope</p>
+          <h3><a href="../../artifacts/bcd259cfeedb8abe4323c118998ea59a263a9b53cbe5cac656d6d45d92163c69.html">Excessive initial scope</a></h3>
+          <p>RSP-RSK-005 · Risk · draft</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Graph visualization and evidence evaluation could delay a usable validator. Keep M1 limited to local collection, validation and machine-readable output.&#34;,&#34;id&#34;:&#34;RSP-RSK-005&#34;,&#34;severity&#34;:&#34;medium&#34;,&#34;status&#34;:&#34;draft&#34;,&#34;title&#34;:&#34;Excessive initial scope&#34;,&#34;type&#34;:&#34;risk&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-5">
-          <h3><a href="../../artifacts/0651d2efb3fe9010a47468d61544c241421e3c1eea3c821f2877ed40e085a10e.html">RSP-RSK-006</a></h3>
-          <p>Personal workspace disclosure or loss</p>
+          <h3><a href="../../artifacts/0651d2efb3fe9010a47468d61544c241421e3c1eea3c821f2877ed40e085a10e.html">Personal workspace disclosure or loss</a></h3>
+          <p>RSP-RSK-006 · Risk · draft</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Owner CMP-009. Same-origin applications share storage authority; identity mismatch, failed migrations and conflicting imports can disclose or lose personal information. Apply D41, D48 and D49; verify isolation assumptions, explicit transfer and transactional recovery.&#34;,&#34;id&#34;:&#34;RSP-RSK-006&#34;,&#34;severity&#34;:&#34;high&#34;,&#34;status&#34;:&#34;draft&#34;,&#34;title&#34;:&#34;Personal workspace disclosure or loss&#34;,&#34;type&#34;:&#34;risk&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-6">
-          <h3><a href="../../artifacts/67bd633810ef300dac12aebaeb4ffa46ab38a59266f40e5a025efc07a173f246.html">RSP-RSK-007</a></h3>
-          <p>Destructive or interrupted output replacement</p>
+          <h3><a href="../../artifacts/67bd633810ef300dac12aebaeb4ffa46ab38a59266f40e5a025efc07a173f246.html">Destructive or interrupted output replacement</a></h3>
+          <p>RSP-RSK-007 · Risk · draft</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Owner CMP-007. Staging and replacement can affect unrelated files or expose incomplete generations. Apply D44 verified inventory, confined output, overlap protection and recovery; verify injected failures on every supported OS.&#34;,&#34;id&#34;:&#34;RSP-RSK-007&#34;,&#34;severity&#34;:&#34;high&#34;,&#34;status&#34;:&#34;draft&#34;,&#34;title&#34;:&#34;Destructive or interrupted output replacement&#34;,&#34;type&#34;:&#34;risk&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-7">
-          <h3><a href="../../artifacts/1fe7d76b4bd3d39aeeef7bb7eb1e125a3d0f7aaa608e683b0915fa1e9b4d99e3.html">RSP-RSK-008</a></h3>
-          <p>Unauthorized or stale official publication</p>
+          <h3><a href="../../artifacts/1fe7d76b4bd3d39aeeef7bb7eb1e125a3d0f7aaa608e683b0915fa1e9b4d99e3.html">Unauthorized or stale official publication</a></h3>
+          <p>RSP-RSK-008 · Risk · draft</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Owner CMP-010. Technical eligibility may be mistaken for disclosure authority or outdated payload may overwrite an authorized release. Apply D40 and D43 exact payload authorization, distinct trust boundaries and ordered publication; test negative cases on isolated host.&#34;,&#34;id&#34;:&#34;RSP-RSK-008&#34;,&#34;severity&#34;:&#34;high&#34;,&#34;status&#34;:&#34;draft&#34;,&#34;title&#34;:&#34;Unauthorized or stale official publication&#34;,&#34;type&#34;:&#34;risk&#34;}
 </pre></details>
         </li>
       
         <li id="artifact-8">
-          <h3><a href="../../artifacts/0079d3e457e2cb88751e6123bf4f099014e3bb793fa7c4222b6e5114c2c1dffd.html">RSP-RSK-009</a></h3>
-          <p>Misleading incomplete engineering information</p>
+          <h3><a href="../../artifacts/0079d3e457e2cb88751e6123bf4f099014e3bb793fa7c4222b6e5114c2c1dffd.html">Misleading incomplete engineering information</a></h3>
+          <p>RSP-RSK-009 · Risk · draft</p>
+          
           <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Owners CMP-003, CMP-004, CMP-007 and CMP-008. Missing diagnostics, unknown waiver usage or incompatible generation resources can be mistaken for established facts. Preserve independent completeness and exact authoritative populations; verify clipped, interrupted and mixed-generation cases.&#34;,&#34;id&#34;:&#34;RSP-RSK-009&#34;,&#34;severity&#34;:&#34;high&#34;,&#34;status&#34;:&#34;draft&#34;,&#34;title&#34;:&#34;Misleading incomplete engineering information&#34;,&#34;type&#34;:&#34;risk&#34;}
 </pre></details>
         </li>
@@ -150,7 +179,8 @@
     </section>
     
     
+    </div>
   </main>
-  <footer>Generation <code>8ade243c562bc576c07781313b1dd53198cc7fe1b993c2aeaf276ad4254d6db5</code></footer>
+  <footer>Generation <code>d82a79a75ecc8791f80618216801f95f893a61fb6e37c95fe235d485ae1ad1e7</code></footer>
 </body>
 </html>
