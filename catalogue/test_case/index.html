@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en" data-theme="system" data-generation="8ade243c562bc576c07781313b1dd53198cc7fe1b993c2aeaf276ad4254d6db5" data-bootstrap="../../portal.json" data-bootstrap-sha256="292425cb9cf1e0f94eb87ef1c5485498a2767e5f039ffeecd39f7ed4731cbb90" data-bootstrap-size="1993" data-view="catalogue" data-artifact-id="" data-artifact-type="test_case">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Test case · ReqSpindle</title>
+  <link rel="stylesheet" href="../../assets/68d7e2bec2a1e97d415917f01b4e925f45e07ec35c7bc2dc43a0bc7ca61a9802.css">
+  <script type="module" src="../../assets/feee72020850519a881b9e5cb78d7ce15100cad464be368285be2647b10f2f0b.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a class="brand" href="../../index.html">ReqSpindle</a>
+    <nav aria-label="Portal">
+      <a href="../../index.html">Overview</a>
+    
+      <a href="../index.html">Catalogue</a>
+    
+      <a href="../../diagnostics/index.html">Diagnostics</a>
+    
+      <a href="../../rules/index.html">Rules and policies</a>
+    
+      <a href="../../waivers/index.html">Waivers</a>
+    
+      <a href="../../provenance/index.html">Provenance</a>
+    
+      <a href="../../graph/index.html">Relationships</a>
+    
+      <a href="../../decomposition/index.html">Decomposition</a>
+    </nav>
+  </header>
+  <main id="main">
+    <h1>Test case</h1>
+    <details class="portal-status">
+      <summary>Portal and validation status</summary>
+      <dl class="facts">
+        <div><dt>Portal mode</dt><dd>engineering</dd></div>
+      
+        <div><dt>Validation outcome</dt><dd>success</dd></div>
+      
+        <div><dt>Artifacts</dt><dd>339</dd></div>
+      
+        <div><dt>Source files</dt><dd>23</dd></div>
+      
+        <div><dt>Blocking errors</dt><dd>0</dd></div>
+      
+        <div><dt>Warnings</dt><dd>68</dd></div>
+      
+        <div><dt>Information</dt><dd>0</dd></div>
+      
+        <div><dt>Waived diagnostics</dt><dd>0</dd></div>
+      
+        <div><dt>Engineering integrity</dt><dd>valid</dd></div>
+      
+        <div><dt>Policy compliance</dt><dd>non compliant</dd></div>
+      
+        <div><dt>Evaluation</dt><dd>Complete</dd></div>
+      
+        <div><dt>Diagnostic restitution</dt><dd>68 of 68 available</dd></div>
+      
+        <div><dt>Diagnostic completeness</dt><dd>Complete</dd></div>
+      
+        <div><dt>Projection</dt><dd>Complete</dd></div>
+      
+        <div><dt>Source</dt><dd>reqspindle</dd></div>
+      
+        <div><dt>Git revision</dt><dd>3630d9c66f1201ce728fcb4ac319d69a70dfdf41</dd></div>
+      
+        <div><dt>Source state</dt><dd>clean</dd></div>
+      
+        <div><dt>Publication policy</dt><dd>validated</dd></div>
+      
+        <div><dt>Qualification if activated</dt><dd>Eligible</dd></div>
+      </dl>
+    </details>
+    <div id="interactive"></div>
+    
+    <nav aria-label="Related pages"><a href="../actor/index.html">Actor</a><a href="../component/index.html">Component</a><a href="../decision/index.html">Decision</a><a href="../interface/index.html">Interface</a><a href="../release/index.html">Release</a><a href="../requirement/index.html">Requirement</a><a href="../risk/index.html">Risk</a><a href="index.html">Test case</a><a href="../test_execution/index.html">Test execution</a><a href="../use_case/index.html">Use case</a></nav>
+    
+    
+    
+    
+    <section aria-labelledby="records">
+      <h2 id="records">Test case</h2>
+      <ol class="records" start="1">
+        <li id="artifact-0">
+          <h3><a href="../../artifacts/cb4345b96bb310f13bef954e20ade69e8264a47f6dd4f84651f2cd112cc8057a.html">RSP-TST-001</a></h3>
+          <p>Install and invoke from a clean environment</p>
+          <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Exercise the wheel and packaged schemas from outside the source tree.&#34;,&#34;expected&#34;:[&#34;The installed command validates the fixture and emits DEMO-UC-001 and DEMO-REQ-001 in JSON with exit 0.&#34;,&#34;With no options the command exits 0 and prints a human-readable success report using the current directory.&#34;],&#34;id&#34;:&#34;RSP-TST-001&#34;,&#34;level&#34;:&#34;acceptance&#34;,&#34;method&#34;:&#34;automated&#34;,&#34;milestone&#34;:&#34;M1&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-REQ-001&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-002&#34;,&#34;type&#34;:&#34;verifies&#34;}],&#34;status&#34;:&#34;draft&#34;,&#34;steps&#34;:[&#34;Build one wheel and install it into fresh environments with Python 3.11 and a current supported Python across Windows, macOS and Linux.&#34;,&#34;From outside the package checkout, validate a committed copy of the minimal fixture with an explicit project path and JSON format.&#34;,&#34;From within the fixture root invoke validate without options.&#34;],&#34;title&#34;:&#34;Install and invoke from a clean environment&#34;,&#34;type&#34;:&#34;test_case&#34;}
+</pre></details>
+        </li>
+      
+        <li id="artifact-1">
+          <h3><a href="../../artifacts/4a3102f3e6a6e7e23bac91aabc148fa0f4f49da8880b539fb9e9aa8247a9bb4a.html">RSP-TST-002</a></h3>
+          <p>Discover only configured files</p>
+          <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Check portable include matching and one read per logical path.&#34;,&#34;expected&#34;:[&#34;The first run lists just the intended records once and records forward-slash relative paths with exact on-disk spellings.&#34;,&#34;An individual unmatched pattern is allowed and the no-match run exits 1 with NO_ARTIFACTS.&#34;],&#34;id&#34;:&#34;RSP-TST-002&#34;,&#34;level&#34;:&#34;integration&#34;,&#34;method&#34;:&#34;automated&#34;,&#34;milestone&#34;:&#34;M1&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-REQ-003&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-011&#34;,&#34;type&#34;:&#34;verifies&#34;}],&#34;status&#34;:&#34;draft&#34;,&#34;steps&#34;:[&#34;Add an overlapping include, an unmatched include, a file with mismatched case, an ignored untracked artifact and malformed YAML outside the includes.&#34;,&#34;Run from another directory with the explicit fixture path and inspect JSON.&#34;,&#34;Remove all eligible matches and repeat.&#34;],&#34;title&#34;:&#34;Discover only configured files&#34;,&#34;type&#34;:&#34;test_case&#34;}
+</pre></details>
+        </li>
+      
+        <li id="artifact-2">
+          <h3><a href="../../artifacts/823a058f03c28ed210011c9e6d8fb16c571c4619c5379977282e6997aa629388.html">RSP-TST-003</a></h3>
+          <p>Normalize YAML and Markdown inputs</p>
+          <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Compare equivalent normalized content across accepted file formats and line endings.&#34;,&#34;expected&#34;:[&#34;The same record and LF body result from all three equivalent inputs, including the final LF.&#34;,&#34;A bodyless Markdown artifact normalizes to an empty body string.&#34;],&#34;id&#34;:&#34;RSP-TST-003&#34;,&#34;level&#34;:&#34;unit&#34;,&#34;method&#34;:&#34;automated&#34;,&#34;milestone&#34;:&#34;M1&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-REQ-004&#34;,&#34;type&#34;:&#34;verifies&#34;}],&#34;status&#34;:&#34;draft&#34;,&#34;steps&#34;:[&#34;Normalize one Markdown requirement in both LF and CRLF form and load its equivalent YAML record with an explicit body.&#34;,&#34;Load a Markdown record without a body.&#34;],&#34;title&#34;:&#34;Normalize YAML and Markdown inputs&#34;,&#34;type&#34;:&#34;test_case&#34;}
+</pre></details>
+        </li>
+      
+        <li id="artifact-3">
+          <h3><a href="../../artifacts/5a4f653f6092ce7d34edd60d8cfbbbf0a4ab5556967c72780557e834f10210cb.html">RSP-TST-004</a></h3>
+          <p>Reject invalid records and unsupported versions</p>
+          <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Exercise structural, type and version validation independently.&#34;,&#34;expected&#34;:[&#34;The first three fixtures yield ARTIFACT_SCHEMA_INVALID, ARTIFACT_TYPE_UNKNOWN and ARTIFACT_VERSION_UNSUPPORTED respectively.&#34;,&#34;Both format mutations fail structural validation, demonstrating that date-time and URI checking is active.&#34;,&#34;The unsupported envelope emits the version diagnostic without validating its records.&#34;],&#34;id&#34;:&#34;RSP-TST-004&#34;,&#34;level&#34;:&#34;unit&#34;,&#34;method&#34;:&#34;automated&#34;,&#34;milestone&#34;:&#34;M1&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-REQ-005&#34;,&#34;type&#34;:&#34;verifies&#34;}],&#34;status&#34;:&#34;draft&#34;,&#34;steps&#34;:[&#34;Test separate fixtures with a missing title, an unknown string artifact type and an unsupported artifact schema version.&#34;,&#34;Mutate an execution timestamp and an evidence URI to syntactically invalid values in separate cases.&#34;,&#34;Use an unsupported version envelope containing otherwise invalid metadata.&#34;],&#34;title&#34;:&#34;Reject invalid records and unsupported versions&#34;,&#34;type&#34;:&#34;test_case&#34;}
+</pre></details>
+        </li>
+      
+        <li id="artifact-4">
+          <h3><a href="../../artifacts/d50cd3ef47434d1a35f50d8e727dcc23dd3ffd5c311237ccdb5ba5e8d6b1adc4.html">RSP-TST-005</a></h3>
+          <p>Report duplicate IDs with all locations</p>
+          <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Check declaration grouping independently of discovery and edge validation.&#34;,&#34;expected&#34;:[&#34;Exactly one DUPLICATE_ID appears per canonical identifier, with the primary location first in logical path and bundle order and all others as related locations.&#34;,&#34;Declarations sharing one path still yield a repeated logical location. A duplicate group never yields a resolved graph.&#34;],&#34;id&#34;:&#34;RSP-TST-005&#34;,&#34;level&#34;:&#34;integration&#34;,&#34;method&#34;:&#34;automated&#34;,&#34;milestone&#34;:&#34;M1&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-REQ-006&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-008&#34;,&#34;type&#34;:&#34;verifies&#34;}],&#34;status&#34;:&#34;draft&#34;,&#34;steps&#34;:[&#34;Copy the Markdown requirement to another selected path and add a third declaration of its ID with invalid metadata.&#34;,&#34;Repeat with two declarations in a single bundle.&#34;],&#34;title&#34;:&#34;Report duplicate IDs with all locations&#34;,&#34;type&#34;:&#34;test_case&#34;}
+</pre></details>
+        </li>
+      
+        <li id="artifact-5">
+          <h3><a href="../../artifacts/fa2ad22c85e86bf5c6fd64000dcf0ee4bae784f44ca4909b0dbf7be1dbc11ef2.html">RSP-TST-006</a></h3>
+          <p>Apply relationship precedence and cardinality</p>
+          <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Exercise semantic failures including combined failures.&#34;,&#34;expected&#34;:[&#34;The combined failures use RELATION_TYPE_UNKNOWN and RELATION_ENDPOINT_INVALID before resolving targets. A disallowed target also yields RELATION_ENDPOINT_INVALID.&#34;,&#34;The lookup cases produce RELATION_TARGET_MISSING, RELATION_TARGET_AMBIGUOUS and RELATION_TARGET_INVALID; the self-link and repeated pair produce RELATION_SELF_LINK and RELATION_DUPLICATE.&#34;,&#34;Each offending test or execution has one RELATION_CARDINALITY_INVALID diagnostic.&#34;],&#34;id&#34;:&#34;RSP-TST-006&#34;,&#34;level&#34;:&#34;unit&#34;,&#34;method&#34;:&#34;automated&#34;,&#34;milestone&#34;:&#34;M1&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-REQ-007&#34;,&#34;type&#34;:&#34;verifies&#34;}],&#34;status&#34;:&#34;draft&#34;,&#34;steps&#34;:[&#34;Test a well-spelled unknown edge with a missing target, a known edge with a disallowed source and missing target, and a known edge with a disallowed target type.&#34;,&#34;Test missing, ambiguous and structurally invalid target declarations, a derivation self-link and a repeated pair.&#34;,&#34;Test a case without verifies edges and an execution with two distinct executes targets.&#34;],&#34;title&#34;:&#34;Apply relationship precedence and cardinality&#34;,&#34;type&#34;:&#34;test_case&#34;}
+</pre></details>
+        </li>
+      
+        <li id="artifact-6">
+          <h3><a href="../../artifacts/be6b6a955ea4e2a0c9f1f327d87d5bfe498b14a62e47b8d2aebf818b33eb4421.html">RSP-TST-007</a></h3>
+          <p>Compute incoming references to authored edges</p>
+          <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Verify incoming and outgoing navigation with fan-in and an isolated artifact.&#34;,&#34;expected&#34;:[&#34;Every incoming reference resolves to the canonical authored pair and the addressed use case lists both incoming references in source and index order.&#34;,&#34;The isolated actor has an empty list. No source edge occurs as redundant reverse metadata.&#34;],&#34;id&#34;:&#34;RSP-TST-007&#34;,&#34;level&#34;:&#34;integration&#34;,&#34;method&#34;:&#34;automated&#34;,&#34;milestone&#34;:&#34;M1&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-REQ-010&#34;,&#34;type&#34;:&#34;verifies&#34;}],&#34;status&#34;:&#34;draft&#34;,&#34;steps&#34;:[&#34;In a committed fixture add a second requirement addressing the same use case and an unrelated actor.&#34;,&#34;Validate and dereference every incoming entry by its owner ID and edge index.&#34;],&#34;title&#34;:&#34;Compute incoming references to authored edges&#34;,&#34;type&#34;:&#34;test_case&#34;}
+</pre></details>
+        </li>
+      
+        <li id="artifact-7">
+          <h3><a href="../../artifacts/2b8062572026467d07a07265ea253a971af18f25999c5b5e4489ad9e37b801ba.html">RSP-TST-008</a></h3>
+          <p>Identify clean and dirty checkout states</p>
+          <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Verify provenance with staged, unstaged, ignored and untracked inputs.&#34;,&#34;expected&#34;:[&#34;The reports identify the same source key, exact HEAD and normalized artifact paths.&#34;,&#34;Clean and detached runs are clean. Staged, unstaged and unignored untracked cases are dirty. The ignored untracked file alone leaves the checkout clean.&#34;],&#34;id&#34;:&#34;RSP-TST-008&#34;,&#34;level&#34;:&#34;integration&#34;,&#34;method&#34;:&#34;automated&#34;,&#34;milestone&#34;:&#34;M1&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-REQ-011&#34;,&#34;type&#34;:&#34;verifies&#34;}],&#34;status&#34;:&#34;draft&#34;,&#34;steps&#34;:[&#34;Validate a clean committed fixture and then each of a selected unstaged edit, a staged edit, an ignored untracked file and an unignored untracked file outside selection in independent copies.&#34;,&#34;Check the clean fixture again on detached HEAD at the same commit.&#34;],&#34;title&#34;:&#34;Identify clean and dirty checkout states&#34;,&#34;type&#34;:&#34;test_case&#34;}
+</pre></details>
+        </li>
+      
+        <li id="artifact-8">
+          <h3><a href="../../artifacts/ad8d5f721dc2273b916337a1539c823edb2a9d30481dfe62f53eec08c5a14e57.html">RSP-TST-009</a></h3>
+          <p>Honor process exit codes and strict JSON output</p>
+          <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Compare all process outcome shapes with the normative report examples.&#34;,&#34;expected&#34;:[&#34;The three validation invocations exit 0, 1 and 2, emit exactly one schema-conforming JSON document on stdout and leave stderr empty.&#34;,&#34;The success report contains a graph. Both failures contain a null graph; the operational example has empty sources and zero input counters.&#34;,&#34;Usage errors exit 2 with stderr usage and empty stdout; warning-only reports map to exit 0.&#34;],&#34;id&#34;:&#34;RSP-TST-009&#34;,&#34;level&#34;:&#34;acceptance&#34;,&#34;method&#34;:&#34;automated&#34;,&#34;milestone&#34;:&#34;M1&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-REQ-001&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-008&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-009&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-010&#34;,&#34;type&#34;:&#34;verifies&#34;}],&#34;status&#34;:&#34;draft&#34;,&#34;steps&#34;:[&#34;Run the installed command in JSON mode against the committed minimal fixture, the fixture with the duplicate copy and a valid configuration in an unborn repository.&#34;,&#34;Compare the complete reports with the normative examples after substituting actual tool version and Git revision.&#34;,&#34;Invoke with an invalid format or missing project value. Exercise the warning-only exit mapping in a focused formatter or exit-status check.&#34;],&#34;title&#34;:&#34;Honor process exit codes and strict JSON output&#34;,&#34;type&#34;:&#34;test_case&#34;}
+</pre></details>
+        </li>
+      
+        <li id="artifact-9">
+          <h3><a href="../../artifacts/d10c17afb120d945dfaacc331ee949c85332347f6c67f85468cc3fab903b9bc0.html">RSP-TST-010</a></h3>
+          <p>Emit deterministic success and failure reports</p>
+          <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Compare bytes across checkout paths and discovery orders.&#34;,&#34;expected&#34;:[&#34;Equivalent success reports match and equivalent invalid reports match byte for byte.&#34;,&#34;Reports conform to compact sorted-key UTF-8 serialization and generated metadata omits host paths and run timestamps.&#34;],&#34;id&#34;:&#34;RSP-TST-010&#34;,&#34;level&#34;:&#34;acceptance&#34;,&#34;method&#34;:&#34;automated&#34;,&#34;milestone&#34;:&#34;M1&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-REQ-008&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-012&#34;,&#34;type&#34;:&#34;verifies&#34;}],&#34;status&#34;:&#34;draft&#34;,&#34;steps&#34;:[&#34;Prepare two checkouts at the same commit in different absolute directories and collect successful output twice per checkout.&#34;,&#34;Apply the same several invalid-input mutations in the two checkouts, creating files in opposite orders.&#34;,&#34;Compare stdout bytes within each outcome, including logical paths, Unicode, diagnostic order and final LF.&#34;],&#34;title&#34;:&#34;Emit deterministic success and failure reports&#34;,&#34;type&#34;:&#34;test_case&#34;}
+</pre></details>
+        </li>
+      
+        <li id="artifact-10">
+          <h3><a href="../../artifacts/1c0462799a25ef131b48e76f72a54e08e65fc3719dbf4bb8b8d732afc5e18411.html">RSP-TST-011</a></h3>
+          <p>Reject unsafe paths before reading content</p>
+          <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Exercise confinement for config, discovery and filesystem redirects.&#34;,&#34;expected&#34;:[&#34;Invalid source and include forms exit 1 with CONFIG_INVALID. Unsafe selected paths and a redirected config exit 1 with PATH_UNSAFE.&#34;,&#34;Forbidden targets are never read and the report contains no external content or host paths.&#34;,&#34;Exercise junctions on Windows and special files on compatible Unix runners; record platform omissions explicitly.&#34;],&#34;id&#34;:&#34;RSP-TST-011&#34;,&#34;level&#34;:&#34;integration&#34;,&#34;method&#34;:&#34;automated&#34;,&#34;milestone&#34;:&#34;M1&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-REQ-003&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-009&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-041&#34;,&#34;type&#34;:&#34;verifies&#34;}],&#34;status&#34;:&#34;draft&#34;,&#34;steps&#34;:[&#34;Try config source redirection, absolute and parent-traversing includes and Windows drive, device and alternate separator forms.&#34;,&#34;Select a file symlink, a redirected directory, a nested Git root and a non-regular file in independent fixtures where each primitive is supported.&#34;,&#34;Point a fixed project configuration symlink outside its root in a separate fixture.&#34;],&#34;title&#34;:&#34;Reject unsafe paths before reading content&#34;,&#34;type&#34;:&#34;test_case&#34;}
+</pre></details>
+        </li>
+      
+        <li id="artifact-11">
+          <h3><a href="../../artifacts/8364812b4e77b65523b5f639547debfe49493c98f54fa52779002d47e0e477a6.html">RSP-TST-012</a></h3>
+          <p>Reject invalid encoding, YAML and Markdown</p>
+          <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Exercise syntax and strict-profile rules without spawning the CLI repeatedly.&#34;,&#34;expected&#34;:[&#34;Bad encoding yields INPUT_ENCODING_INVALID. YAML profile violations yield YAML_INVALID and malformed Markdown envelopes yield MARKDOWN_INVALID.&#34;,&#34;A syntactically invalid YAML payload inside a valid Markdown frame yields YAML_INVALID.&#34;,&#34;Accepted scalars resolve according to the documented profile without loader-dependent coercion.&#34;],&#34;id&#34;:&#34;RSP-TST-012&#34;,&#34;level&#34;:&#34;unit&#34;,&#34;method&#34;:&#34;automated&#34;,&#34;milestone&#34;:&#34;M1&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-REQ-004&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-005&#34;,&#34;type&#34;:&#34;verifies&#34;}],&#34;status&#34;:&#34;draft&#34;,&#34;steps&#34;:[&#34;Test invalid UTF-8, BOM, duplicate or non-string mapping keys, implicit empty scalar, explicit tag, multiple documents, anchor, alias, merge key and non-finite scalar.&#34;,&#34;Test a missing or malformed Markdown delimiter, more than one front-matter artifact, and a declared front-matter body.&#34;,&#34;Check that unquoted on and date-like values stay strings while true, null and JSON numbers use their corresponding JSON types.&#34;],&#34;title&#34;:&#34;Reject invalid encoding, YAML and Markdown&#34;,&#34;type&#34;:&#34;test_case&#34;}
+</pre></details>
+        </li>
+      
+        <li id="artifact-12">
+          <h3><a href="../../artifacts/dabada85e7961d59d63c23fa943cd98e22260f9ffba0b2431e08fb7e83ffb919.html">RSP-TST-013</a></h3>
+          <p>Collect the full M1 vocabulary without later interpretation</p>
+          <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Exercise all ten artifact types and every allowed endpoint pair in one installed-command run.&#34;,&#34;expected&#34;:[&#34;Both runs exit 0. The first graph has eleven artifacts, ten types and twelve valid authored edges with incoming references. The complete obsolete risk and its incoming link are retained.&#34;,&#34;The second graph keeps both derivation edges. The synthetic release pin and evidence are not fetched or interpreted and the report has no verification, coverage or portal results.&#34;],&#34;id&#34;:&#34;RSP-TST-013&#34;,&#34;level&#34;:&#34;acceptance&#34;,&#34;method&#34;:&#34;automated&#34;,&#34;milestone&#34;:&#34;M1&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-REQ-005&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-007&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-010&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-043&#34;,&#34;type&#34;:&#34;verifies&#34;}],&#34;status&#34;:&#34;draft&#34;,&#34;steps&#34;:[&#34;Commit the all-types fixture in a temporary Git repository and validate it with the installed command.&#34;,&#34;Add a reverse derives_from edge between its two requirements, creating a two-node decomposition cycle, and repeat.&#34;],&#34;title&#34;:&#34;Collect the full M1 vocabulary without later interpretation&#34;,&#34;type&#34;:&#34;test_case&#34;}
+</pre></details>
+        </li>
+      
+        <li id="artifact-13">
+          <h3><a href="../../artifacts/83d59e5820dba2e1c0ab84d5efdc93cdd96d5f8101fc560ed5e9e83df03482b3.html">RSP-TST-014</a></h3>
+          <p>Require canonical IDs and admitted namespaces</p>
+          <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Check exact input spelling and namespace membership.&#34;,&#34;expected&#34;:[&#34;Canonical positive suffixes pass and invalid IDs receive ARTIFACT_ID_INVALID without normalization.&#34;,&#34;The undeclared namespace receives NAMESPACE_NOT_ALLOWED and a malformed relationship target is an ARTIFACT_SCHEMA_INVALID shape error.&#34;],&#34;id&#34;:&#34;RSP-TST-014&#34;,&#34;level&#34;:&#34;unit&#34;,&#34;method&#34;:&#34;automated&#34;,&#34;milestone&#34;:&#34;M1&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-REQ-006&#34;,&#34;type&#34;:&#34;verifies&#34;}],&#34;status&#34;:&#34;draft&#34;,&#34;steps&#34;:[&#34;Check IDs ending in 001, 999 and 1000, and separate cases with 01, 000, 0001, a trailing newline, trailing space, lowercase spelling or a mismatched type code.&#34;,&#34;Provide a canonical ID in an undeclared namespace and try a noncanonical edge target.&#34;],&#34;title&#34;:&#34;Require canonical IDs and admitted namespaces&#34;,&#34;type&#34;:&#34;test_case&#34;}
+</pre></details>
+        </li>
+      
+        <li id="artifact-14">
+          <h3><a href="../../artifacts/40255326681b805f1d82f33372a63ced5e9862c6752a711e61d83fa765b86ebc.html">RSP-TST-015</a></h3>
+          <p>Bound inputs and emitted diagnostics</p>
+          <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Verify exact limits and deterministic overflow handling.&#34;,&#34;expected&#34;:[&#34;Each overflow reports the corresponding INPUT limit with exit 1. A value at the exact boundary does not trigger a limit diagnostic.&#34;,&#34;At 1,000 errors no marker appears. Above the limit the report keeps the first 999 canonically ordered diagnostics followed by DIAGNOSTIC_LIMIT and the summary reflects the emitted output.&#34;,&#34;Repository configuration cannot change the limits and an unknown override field is invalid.&#34;],&#34;id&#34;:&#34;RSP-TST-015&#34;,&#34;level&#34;:&#34;integration&#34;,&#34;method&#34;:&#34;automated&#34;,&#34;milestone&#34;:&#34;M1&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-REQ-009&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-042&#34;,&#34;type&#34;:&#34;verifies&#34;}],&#34;status&#34;:&#34;draft&#34;,&#34;steps&#34;:[&#34;Check inputs at and one past the byte, file-count, cumulative and nesting limits. Confirm that file count excludes the root configuration and cumulative bytes include it.&#34;,&#34;Generate 1,000 then more than 1,000 distinguishable errors and repeat with different discovery order.&#34;,&#34;Attempt to override a limit from project configuration.&#34;],&#34;title&#34;:&#34;Bound inputs and emitted diagnostics&#34;,&#34;type&#34;:&#34;test_case&#34;}
+</pre></details>
+        </li>
+      
+        <li id="artifact-15">
+          <h3><a href="../../artifacts/4f225d913ffec6ec01bcd6d4389d16bc6644b52539e52c1f3f18926615a810e4.html">RSP-TST-016</a></h3>
+          <p>Classify invalid project configuration</p>
+          <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Check missing, malformed, unsupported and unreadable configuration cases.&#34;,&#34;expected&#34;:[&#34;The first four exit 1 with CONFIG_MISSING, YAML_INVALID, CONFIG_VERSION_UNSUPPORTED and SOURCE_COUNT_UNSUPPORTED respectively.&#34;,&#34;An unreadable existing config exits 2 with INPUT_UNREADABLE. Structural config errors use CONFIG_INVALID and the logical reqspindle.yaml path without host paths.&#34;],&#34;id&#34;:&#34;RSP-TST-016&#34;,&#34;level&#34;:&#34;acceptance&#34;,&#34;method&#34;:&#34;automated&#34;,&#34;milestone&#34;:&#34;M1&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-REQ-003&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-008&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-009&#34;,&#34;type&#34;:&#34;verifies&#34;}],&#34;status&#34;:&#34;draft&#34;,&#34;steps&#34;:[&#34;Using an accessible project, test a missing config, malformed YAML, an unsupported config version, valid-shaped multiple sources and an unreadable existing config using a supported permission fixture.&#34;,&#34;Use a config with an unsupported or malformed field and check the report location.&#34;],&#34;title&#34;:&#34;Classify invalid project configuration&#34;,&#34;type&#34;:&#34;test_case&#34;}
+</pre></details>
+        </li>
+      
+        <li id="artifact-16">
+          <h3><a href="../../artifacts/d74eedb9c291e1d170822c71268050e5215b1377f12484717dde8f142de3bcca.html">RSP-TST-017</a></h3>
+          <p>Classify unavailable Git and unsupported checkout state</p>
+          <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Exercise operational provenance failures before artifact parsing.&#34;,&#34;expected&#34;:[&#34;The first three exit 2 with GIT_UNAVAILABLE, GIT_ROOT_INVALID and GIT_HEAD_UNRESOLVED. Provenance is absent and graph is null.&#34;,&#34;The unreadable artifact exits 2 with INPUT_UNREADABLE. Complete provenance survives if Git inspection finished. No raw Git or I/O error is printed.&#34;],&#34;id&#34;:&#34;RSP-TST-017&#34;,&#34;level&#34;:&#34;acceptance&#34;,&#34;method&#34;:&#34;automated&#34;,&#34;milestone&#34;:&#34;M1&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-REQ-009&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-011&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-043&#34;,&#34;type&#34;:&#34;verifies&#34;}],&#34;status&#34;:&#34;draft&#34;,&#34;steps&#34;:[&#34;Validate valid configurations with Git unavailable, at a root that is not a supported Git worktree, and in an unborn worktree.&#34;,&#34;Where supported, make a selected file unreadable in an otherwise valid committed project.&#34;],&#34;title&#34;:&#34;Classify unavailable Git and unsupported checkout state&#34;,&#34;type&#34;:&#34;test_case&#34;}
+</pre></details>
+        </li>
+      
+        <li id="artifact-17">
+          <h3><a href="../../artifacts/3d1014bc8a6c5ee7bc9c4df5f637889c4a219920849876ef21ec376fac1d215c.html">RSP-TST-018</a></h3>
+          <p>Keep validation offline, inert and read-only</p>
+          <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Observe validation side effects across success or a fail-closed Git inspection.&#34;,&#34;expected&#34;:[&#34;No repository Python, hooks, helpers, filters or other repository-specified code executes. No network request or project write occurs.&#34;,&#34;If safe inspection is unavailable the command fails closed with GIT_INSPECTION_FAILED and publishes no graph.&#34;],&#34;id&#34;:&#34;RSP-TST-018&#34;,&#34;level&#34;:&#34;integration&#34;,&#34;method&#34;:&#34;automated&#34;,&#34;milestone&#34;:&#34;M1&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-REQ-041&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-043&#34;,&#34;type&#34;:&#34;verifies&#34;}],&#34;status&#34;:&#34;draft&#34;,&#34;steps&#34;:[&#34;Validate with a monitored network boundary and a read-only project tree. Include executable-looking strings, an evidence URI and Git settings referencing inert sentinel helpers.&#34;,&#34;Check for process execution and repository changes, and compare diagnostics with the public contract.&#34;],&#34;title&#34;:&#34;Keep validation offline, inert and read-only&#34;,&#34;type&#34;:&#34;test_case&#34;}
+</pre></details>
+        </li>
+      
+        <li id="artifact-18">
+          <h3><a href="../../artifacts/89eb4d74a8cf778d658dfb1dd892a5da0ee6c40a6040aae157f81a0f65297f7a.html">RSP-TST-019</a></h3>
+          <p>Generic self-hosting and minimal project</p>
+          <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Generic self-hosting and minimal project acceptance scenario.&#34;,&#34;expected&#34;:[&#34;Both collect using the public interface; unrelated standalone approved requirement with no edges has no default policy warning; equivalent settings produce equivalent policy results.&#34;,&#34;Standalone has zero warnings; latter two each have one corresponding lifecycle warning, no completeness warning, exit 0; no project-specific exception.&#34;],&#34;id&#34;:&#34;RSP-TST-019&#34;,&#34;level&#34;:&#34;acceptance&#34;,&#34;method&#34;:&#34;automated&#34;,&#34;milestone&#34;:&#34;M2&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-REQ-013&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-058&#34;,&#34;type&#34;:&#34;verifies&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;steps&#34;:[&#34;Validate ReqSpindle and an unrelated requirement-only project with configuration 0.1; repeat with equivalent 0.2.&#34;,&#34;Compare standalone approved requirement, approved child to draft parent, active child to obsolete parent, in config 0.1 and 0.2.&#34;],&#34;title&#34;:&#34;Generic self-hosting and minimal project&#34;,&#34;type&#34;:&#34;test_case&#34;}
+</pre></details>
+        </li>
+      
+        <li id="artifact-19">
+          <h3><a href="../../artifacts/8946f8a8ec887e20d73ae7f5e4416f8bb732099e97892ef86ee70c094777775e.html">RSP-TST-020</a></h3>
+          <p>Discover catalogue offline</p>
+          <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Discover catalogue offline acceptance scenario.&#34;,&#34;expected&#34;:[&#34;All invariant codes and 16 new rules appear with correct metadata; no project access; unsupported option exits 2.&#34;,&#34;All 27 inherited mandatory codes plus 16 new codes appear once; no operational or retired code; help 0 and repeated option 2.&#34;,&#34;Schema rejects each mutation; all built-in rows match catalogue exactly, including order and applicable statuses.&#34;],&#34;id&#34;:&#34;RSP-TST-020&#34;,&#34;level&#34;:&#34;acceptance&#34;,&#34;method&#34;:&#34;automated&#34;,&#34;milestone&#34;:&#34;M2&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-REQ-044&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-059&#34;,&#34;type&#34;:&#34;verifies&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;steps&#34;:[&#34;Run rules outside any project in both formats; compare with the normative catalogue; try --project.&#34;,&#34;Check exact 43 codes, no project/Git probing, help and repeated options.&#34;,&#34;Mutate invariant capability/category/unit/default metadata and hygiene capabilities; compare exact metadata per rule.&#34;],&#34;title&#34;:&#34;Discover catalogue offline&#34;,&#34;type&#34;:&#34;test_case&#34;}
+</pre></details>
+        </li>
+      
+        <li id="artifact-20">
+          <h3><a href="../../artifacts/12fa1e5a8a50545c501bff80d31099c31227ae31d0624aa08d1d0e5e1da68c46.html">RSP-TST-021</a></h3>
+          <p>Resolve policy settings without artifacts</p>
+          <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Resolve policy settings without artifacts acceptance scenario.&#34;,&#34;expected&#34;:[&#34;Settings resolve status then global then built-in; artifact files are not parsed; malformed configuration exits 1; valid validation report settings agree.&#34;,&#34;Valid config succeeds independent of Git and artifacts; no artifact access or Git execution; failure classes per CLI; per-status override wins over global and built-in; policies has no sources.&#34;,&#34;No Git metadata opens or processes; draft override accepted but inert and absent from rows; schema rejects illegal hygiene origin or bypass; built-in rows match defaults.&#34;],&#34;id&#34;:&#34;RSP-TST-021&#34;,&#34;level&#34;:&#34;acceptance&#34;,&#34;method&#34;:&#34;automated&#34;,&#34;milestone&#34;:&#34;M2&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-REQ-014&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-045&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-046&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-064&#34;,&#34;type&#34;:&#34;verifies&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;steps&#34;:[&#34;Run policies on a project with malformed artifacts and valid config; vary status overrides, global settings and defaults; test unknown rules/keys/status/severity and invariant override.&#34;,&#34;Test non-Git directory, unborn Git, missing Git executable, malformed artifacts, missing/unreadable config, unsafe symlink, duplicate YAML keys, unknown/null/empty settings; compare normalized settings.&#34;,&#34;Monitor Git metadata opens and processes; configure draft severity for approved-source policy; mutate hygiene origin to status and context-bypass bit.&#34;],&#34;title&#34;:&#34;Resolve policy settings without artifacts&#34;,&#34;type&#34;:&#34;test_case&#34;}
+</pre></details>
+        </li>
+      
+        <li id="artifact-21">
+          <h3><a href="../../artifacts/d0479ac92a0feb8527f368f86f7f8d02de0a02aa4dbe099e6f9f47662ce2508c.html">RSP-TST-022</a></h3>
+          <p>Context and eligibility matrix</p>
+          <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Context and eligibility matrix acceptance scenario.&#34;,&#34;expected&#34;:[&#34;Default context, disabled priority, direct-edge eligibility and explicit activation follow the rule table; counts reflect one outcome per candidate.&#34;,&#34;Exactly one outcome per candidate, direct typed edges only; intrinsic exclusion before off, off before context; explicit non-off bypasses context only.&#34;,&#34;Candidate transitions not_applicable -&gt; violated -&gt; passed for built-in warning rules; off rules remain disabled unless enabled; unrelated types never counted. Assert per-rule counts including other known candidates.&#34;],&#34;id&#34;:&#34;RSP-TST-022&#34;,&#34;level&#34;:&#34;acceptance&#34;,&#34;method&#34;:&#34;automated&#34;,&#34;milestone&#34;:&#34;M2&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-REQ-047&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-048&#34;,&#34;type&#34;:&#34;verifies&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;steps&#34;:[&#34;For each completeness rule create candidate with no context, active context, only obsolete context, eligible direct edge and obsolete-only edge; test explicit override and each status.&#34;,&#34;For each rule use intrinsic/context/off/explicit override truth table, mixed eligible and obsolete edges, irrelevant and indirect edges, zero candidates.&#34;,&#34;For a single approved candidate of each context-gated rule start with no context, add one eligible context artifact without edge, add eligible direct edge; use unrelated artifact as negative population.&#34;],&#34;title&#34;:&#34;Context and eligibility matrix&#34;,&#34;type&#34;:&#34;test_case&#34;}
+</pre></details>
+        </li>
+      
+        <li id="artifact-22">
+          <h3><a href="../../artifacts/112de52114585f200f5a6b9d55d018f7d815220f367aad61745169d1303059a1.html">RSP-TST-023</a></h3>
+          <p>Lifecycle rule matrix</p>
+          <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Lifecycle rule matrix acceptance scenario.&#34;,&#34;expected&#34;:[&#34;Intrinsic applicability cannot be overridden; obsolete target triggers only obsolete-reference lifecycle rule; approved-to-draft/in_review checks match catalogue.&#34;,&#34;Only specified edges counted; source status controls override; obsolete target excluded from three maturity checks but active reference warning and independent completeness may coexist.&#34;],&#34;id&#34;:&#34;RSP-TST-023&#34;,&#34;level&#34;:&#34;acceptance&#34;,&#34;method&#34;:&#34;automated&#34;,&#34;milestone&#34;:&#34;M2&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-REQ-049&#34;,&#34;type&#34;:&#34;verifies&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;steps&#34;:[&#34;Exercise every lifecycle policy across source and target statuses and supported edge types; vary explicit settings.&#34;,&#34;Cross product source and target statuses for each edge kind; include unrelated edge and obsolete target with separate completeness issue.&#34;],&#34;title&#34;:&#34;Lifecycle rule matrix&#34;,&#34;type&#34;:&#34;test_case&#34;}
+</pre></details>
+        </li>
+      
+        <li id="artifact-23">
+          <h3><a href="../../artifacts/7f73140b85fa3d6bd41732861823b0c936ae728ec8718cfef59ce2adadb391bf.html">RSP-TST-024</a></h3>
+          <p>Decomposition groups</p>
+          <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Decomposition groups acceptance scenario.&#34;,&#34;expected&#34;:[&#34;DAG accepted; one detected diagnostic per cyclic SCC; on fixtures within all budgets export every diagnostic with complete members, internal edges, locations and deterministic witness; self-link uses M1 code; graph null for invalid integrity.&#34;,&#34;Primary least ID and location, canonical full member/edge/location arrays and shortest lexicographic closed witness; in large cases use exact report reduction/selection oracle, compare retained prefixes, null witness if omitted, exact detected/omitted group counts; no graph.&#34;,&#34;Primary location always contains non-null source key and logical path of least member ID; exact producer-side join, even when clipped.&#34;],&#34;id&#34;:&#34;RSP-TST-024&#34;,&#34;level&#34;:&#34;acceptance&#34;,&#34;method&#34;:&#34;automated&#34;,&#34;milestone&#34;:&#34;M2&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-REQ-015&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-057&#34;,&#34;type&#34;:&#34;verifies&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;steps&#34;:[&#34;Validate DAG with shared parents, simple cycle, disjoint cycles, overlapping cycles, external dependent, obsolete cycle and self-link; shuffle input order.&#34;,&#34;Use inverted path/ID order, tied shortest witnesses, &gt;1000 SCCs, large SCC and deep chain.&#34;,&#34;Check primary location of every exported SCC, including clipped arrays with zero member locations.&#34;],&#34;title&#34;:&#34;Decomposition groups&#34;,&#34;type&#34;:&#34;test_case&#34;}
+</pre></details>
+        </li>
+      
+        <li id="artifact-24">
+          <h3><a href="../../artifacts/29fc59786ce46ebe1430d58e366c8ed2d766a3308b2a2ea4cbf9c4520ddd75cd.html">RSP-TST-025</a></h3>
+          <p>Exact and persistent waivers</p>
+          <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Exact and persistent waivers acceptance scenario.&#34;,&#34;expected&#34;:[&#34;Only exact identities waived; unrelated violation unchanged; identity persists through edits and recurrence; rationale visible.&#34;,&#34;Exact identity only; original severity retained; off yields unused; recurrence matches retained waiver; no effect on other rules.&#34;,&#34;Original error severity and waived outcome survive when representable; rationale exact or absent, recoverable by matching full declaration; details_complete=false if absent.&#34;],&#34;id&#34;:&#34;RSP-TST-025&#34;,&#34;level&#34;:&#34;acceptance&#34;,&#34;method&#34;:&#34;automated&#34;,&#34;milestone&#34;:&#34;M2&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-REQ-050&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-054&#34;,&#34;type&#34;:&#34;verifies&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;steps&#34;:[&#34;Waive one artifact violation and one of two edge violations; change title/path/severity; remove and restore violation.&#34;,&#34;Change waived artifact content and severity error/off/error; fix then recur; two edges differ by kind/target.&#34;,&#34;Use a waived error with rationale exceeding individual diagnostic budget but within configuration limits.&#34;],&#34;title&#34;:&#34;Exact and persistent waivers&#34;,&#34;type&#34;:&#34;test_case&#34;}
+</pre></details>
+        </li>
+      
+        <li id="artifact-25">
+          <h3><a href="../../artifacts/f010c9d893bf53f44f7f2950171536c4a06fb483611d6f964c51767c2e79ecd4.html">RSP-TST-026</a></h3>
+          <p>Invalid waiver declarations</p>
+          <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Invalid waiver declarations acceptance scenario.&#34;,&#34;expected&#34;:[&#34;Each malformed declaration in the first step is invalid configuration; no graph or policy results. In the second step wrong typed IDs, wrong edge kinds, duplicates and blank rationale are invalid; syntactically valid declarations with missing or foreign IDs are accepted and evaluated by hygiene only during validate.&#34;,&#34;Wrong type and duplicates invalid before collection; syntactically valid absent IDs accepted in declarations; both commands agree.&#34;],&#34;id&#34;:&#34;RSP-TST-026&#34;,&#34;level&#34;:&#34;acceptance&#34;,&#34;method&#34;:&#34;automated&#34;,&#34;milestone&#34;:&#34;M2&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-REQ-051&#34;,&#34;type&#34;:&#34;verifies&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;steps&#34;:[&#34;Try missing rationale, duplicate identity, unknown/invariant/hygiene rule, invalid ID, wrong relationship shape/type and unknown key.&#34;,&#34;Test mismatched typed IDs, wrong edge kind, duplicate identity with different rationale, blank rationale, namespace not collected, missing artifacts in both commands.&#34;],&#34;title&#34;:&#34;Invalid waiver declarations&#34;,&#34;type&#34;:&#34;test_case&#34;}
+</pre></details>
+        </li>
+      
+        <li id="artifact-26">
+          <h3><a href="../../artifacts/adffb00723416b8352dbf2a41993eb689e0a2818ec5445753b418fc882acebe0.html">RSP-TST-027</a></h3>
+          <p>Unused waiver reasons</p>
+          <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Unused waiver reasons acceptance scenario.&#34;,&#34;expected&#34;:[&#34;Each reason is correct; matched waiver passes hygiene; error blocks, off disables; no recursive waiver.&#34;,&#34;Reason precedence is source missing, edge missing, intrinsic, disabled, context, absent violation; hygiene never waived.&#34;,&#34;Reasons relationship_missing and rule_disabled respectively; matched waiver passes hygiene; each declaration contributes exactly one outcome.&#34;],&#34;id&#34;:&#34;RSP-TST-027&#34;,&#34;level&#34;:&#34;acceptance&#34;,&#34;method&#34;:&#34;automated&#34;,&#34;milestone&#34;:&#34;M2&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-REQ-052&#34;,&#34;type&#34;:&#34;verifies&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;steps&#34;:[&#34;Exercise missing artifact, missing edge, disabled rule, inapplicable rule, satisfied rule, matched violation; set WAIVER_UNUSED error and off.&#34;,&#34;Combine missing source and disabled, missing edge and disabled, intrinsic exclusion and off, context missing and satisfied candidate.&#34;,&#34;Use a present source with absent target, then present endpoints with disabled rule, then actual matched violation.&#34;],&#34;title&#34;:&#34;Unused waiver reasons&#34;,&#34;type&#34;:&#34;test_case&#34;}
+</pre></details>
+        </li>
+      
+        <li id="artifact-27">
+          <h3><a href="../../artifacts/8dfe64bcfa8fead2acd346785b18f2b5b9c325439fb36b2a3f6d151b30ddcc80.html">RSP-TST-028</a></h3>
+          <p>Compliance and exit matrix</p>
+          <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Compliance and exit matrix acceptance scenario.&#34;,&#34;expected&#34;:[&#34;Status, exit, compliance and graph match M2 report table; no partial graph.&#34;,&#34;Exact status, exit, integrity, completeness, nullability and counters per matrix; full graph identical for policy-only error; transport failure never interpreted as success.&#34;,&#34;Pre-integrity rejections not_evaluated; malformed artifact invalid; later limit retains invalid; later read failure exit 2 retains invalid. Complete restitution recovery retains 15 rows, derived compliance, config and Git, graph null, one fixed INTERNAL_FAILURE, errors prior+1, detected prior+1, exported=1, omitted prior; failure exit 2. If transport already committed bytes or recovery fails, no second envelope; never success.&#34;,&#34;Actual run exits 2 with status failure and established invalid integrity; schema rejects invalid or success containing any operational code.&#34;],&#34;id&#34;:&#34;RSP-TST-028&#34;,&#34;level&#34;:&#34;acceptance&#34;,&#34;method&#34;:&#34;automated&#34;,&#34;milestone&#34;:&#34;M2&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-REQ-055&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-056&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-057&#34;,&#34;type&#34;:&#34;verifies&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;steps&#34;:[&#34;Exercise zero violations, warning/info only, all waived, mixed, blocking error, invalid integrity, invalid config and operational error.&#34;,&#34;Exercise every report matrix row including failure after evaluation and mixed waived/error/info; compare graph to same valid unblocked run.&#34;,&#34;Inject failures before integrity, after confirmed violation, after valid integrity, and during restitution after both zero-error and blocking runs; test NO_ARTIFACTS, PATH_UNSAFE, malformed artifact YAML, later limit/read after confirmed violation.&#34;,&#34;Combine confirmed structural invalidity and a later operational read failure; mutate resulting failure envelope to invalid while preserving operational diagnostic.&#34;],&#34;title&#34;:&#34;Compliance and exit matrix&#34;,&#34;type&#34;:&#34;test_case&#34;}
+</pre></details>
+        </li>
+      
+        <li id="artifact-28">
+          <h3><a href="../../artifacts/2e953246711587022b7885b1b21f36dd9d229b3433c4144e9e8367ce5f7eecc6.html">RSP-TST-029</a></h3>
+          <p>Aggregate counts and identity</p>
+          <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Aggregate counts and identity acceptance scenario.&#34;,&#34;expected&#34;:[&#34;Five outcomes partition candidate set; unwaived severity counts exact; identities stable; resolved settings included.&#34;,&#34;Semantic checker rejects contradictory keys/counts; all 15 results including zero population; five outcomes partition population; severity totals exact.&#34;,&#34;Schema rejects positive error on success, missing positive policy error on complete invalid and invalid recovery shape; semantic oracle rejects mismatched arithmetic including failure errors not equal E+1; normalized settings/waivers exactly equal.&#34;],&#34;id&#34;:&#34;RSP-TST-029&#34;,&#34;level&#34;:&#34;acceptance&#34;,&#34;method&#34;:&#34;automated&#34;,&#34;milestone&#34;:&#34;M2&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-REQ-053&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-054&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-064&#34;,&#34;type&#34;:&#34;verifies&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;steps&#34;:[&#34;Use mixed candidate statuses, valid and obsolete endpoints, multiple edge violations and waivers; compare runs after path move.&#34;,&#34;Mutate result arrays to duplicate or omit rule, change counts, reorder status rows, mismatch waiver identity and artifact_id.&#34;,&#34;Mutate success to positive policy error with zero summary errors; complete invalid to warning-only with false summary error; complete failure to no recovery diagnostic or wrong error difference; compare effective settings and waivers.&#34;],&#34;title&#34;:&#34;Aggregate counts and identity&#34;,&#34;type&#34;:&#34;test_case&#34;}
+</pre></details>
+        </li>
+      
+        <li id="artifact-29">
+          <h3><a href="../../artifacts/388445a9302269a6ebd864c4f5e813428f924c395cbadbe8fbac2f2e66d16b8f.html">RSP-TST-030</a></h3>
+          <p>Output schemas and compatibility</p>
+          <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Output schemas and compatibility acceptance scenario.&#34;,&#34;expected&#34;:[&#34;Inputs accepted as specified; JSON outputs validate against their declared versions; unsupported input versions and output options rejected.&#34;,&#34;Schema rejects impossible success/incomplete/graph combinations; semantic checker rejects arithmetic and join violations; M1 historical tests unchanged.&#34;,&#34;Schema rejects malformed full cycles, typed ID violations, impossible report states and illegal capabilities; clipped shape accepted. Semantic fixture oracle verifies actual SCC counts, paths, primary ID, witness closure/edges and exact selection.&#34;,&#34;M1 exits 1 with SOURCE_COUNT_UNSUPPORTED, project ApiScale reference example, sources empty; M2 validate exits 1 with same code, project/settings/waivers null and sources empty; policies exits 1 with project/settings/waivers null and no sources field. Schema rejects null or incomplete cycle primary location and operational codes under success/invalid; accepts otherwise valid full/clipped cycles and failure envelopes.&#34;],&#34;id&#34;:&#34;RSP-TST-030&#34;,&#34;level&#34;:&#34;acceptance&#34;,&#34;method&#34;:&#34;automated&#34;,&#34;milestone&#34;:&#34;M2&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-REQ-058&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-059&#34;,&#34;type&#34;:&#34;verifies&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;steps&#34;:[&#34;Validate M1 inputs and M2 config; request all JSON commands; test unknown input versions and attempt legacy output option.&#34;,&#34;Check offline meta-schema and refs, positive/negative output instances, unsupported version before other fields, historical M1 fixtures and successor envelopes.&#34;,&#34;Probe full cycle with null witness, empty lists or non-requirement IDs; clipped cycle with empty lists and null witness; mutate complete failure recovery shape and catalogue capabilities.&#34;,&#34;Probe historical M1 and M2 using the existing ApiScale multi-source configuration. Mutate only location to null or null source/path in full and clipped SCC diagnostics. Mutate only status to invalid in a consistent incomplete failure envelope containing INTERNAL_FAILURE; exercise every operational code under success/invalid.&#34;],&#34;title&#34;:&#34;Output schemas and compatibility&#34;,&#34;type&#34;:&#34;test_case&#34;}
+</pre></details>
+        </li>
+      
+        <li id="artifact-30">
+          <h3><a href="../../artifacts/ddb46825c3bb8b10e05f5595614372a027b48845ac5d554268247aaae5e0fc86.html">RSP-TST-031</a></h3>
+          <p>Truncation and prioritization</p>
+          <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Truncation and prioritization acceptance scenario.&#34;,&#34;expected&#34;:[&#34;At most 1000 diagnostics, errors prioritized, exact detected/exported/omitted counts, warning-only exit 0, blocking error exit 1 even if omitted; no DIAGNOSTIC_LIMIT error.&#34;,&#34;Exact inclusive byte/count boundaries; canonical priority prefix; details_complete and counts reflect omissions; all detected errors count even if omitted; no DIAGNOSTIC_LIMIT.&#34;,&#34;Compare exact reduced bytes: empty unfittable earlier list, no refill, longest fitting prefix at first success; full-or-absent rationale and witness; mandatory skip unrepresentable core then continue, stop at first representable cumulative overflow even if later smaller. Duplicate primary first logical path/bundle declaration, repeats preserved under budget, related_location_count exact before clipping; omissions never alter detected errors or graph gate.&#34;],&#34;id&#34;:&#34;RSP-TST-031&#34;,&#34;level&#34;:&#34;acceptance&#34;,&#34;method&#34;:&#34;automated&#34;,&#34;milestone&#34;:&#34;M2&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-REQ-053&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-056&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-060&#34;,&#34;type&#34;:&#34;verifies&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;steps&#34;:[&#34;Generate exactly 1000 then 1500 warnings, then mix errors and waived violations; vary discovery order.&#34;,&#34;Generate 999/1000/1001 warnings and &gt;1000 errors; construct 64 KiB diagnostic and 16 MiB array boundary, oversized rationale, duplicate locations and SCC details; shuffle discovery.&#34;,&#34;Construct canonical item and array sizes one byte below/at/above bounds with escaped/multibyte text; create two independently oversized detail lists, oversized core first and later, array-overflow item followed by smaller item, duplicate declarations sharing logical paths.&#34;],&#34;title&#34;:&#34;Truncation and prioritization&#34;,&#34;type&#34;:&#34;test_case&#34;}
+</pre></details>
+        </li>
+      
+        <li id="artifact-31">
+          <h3><a href="../../artifacts/cd283a413aa00b0e4feafc741c7667dadc6a4208bc9762b829f24707e0699551.html">RSP-TST-032</a></h3>
+          <p>Incomplete evaluation and resource limits</p>
+          <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Incomplete evaluation and resource limits acceptance scenario.&#34;,&#34;expected&#34;:[&#34;No success or complete policy counts after engineering evaluation interruption; after recoverable restitution failure following complete evaluation retain all 15 policy rows and derived compliance, graph null, exit 2; no network or repository writes; exact input boundary accepted.&#34;,&#34;No new count rejection; no partial graph; report retained facts per matrix; actual resource measurements recorded, not asserted as passed until executed.&#34;,&#34;Recovery matches TST-028 exactly; no append after committed bytes, no repeated recovery, exit 2 where possible. Record measured resources without asserting unmeasured capacity; dense DAG not rejected by count, no partial essential arrays.&#34;],&#34;id&#34;:&#34;RSP-TST-032&#34;,&#34;level&#34;:&#34;acceptance&#34;,&#34;method&#34;:&#34;automated&#34;,&#34;milestone&#34;:&#34;M2&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-REQ-061&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-063&#34;,&#34;type&#34;:&#34;verifies&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;steps&#34;:[&#34;Exercise M1 input boundaries, M1-valid dense DAG beyond former proposed edge limit, operational failure during evaluation and invalid integrity; monitor network and writes.&#34;,&#34;Construct dense acyclic 2,002,225-edge fixture within old byte limits; measure elapsed time, RSS, output bytes; exercise deep chain, large SCC and config bounds; inject failures by phase including serialization.&#34;,&#34;Inject selection and normal serialization failures after complete compliant and blocking evaluations, then failure constructing/writing recovery; observe stdout and exit. Measure elapsed/CPU time, RSS, total output and max item/array bytes with pinned fixture dimensions and OS/tool/Git state.&#34;],&#34;title&#34;:&#34;Incomplete evaluation and resource limits&#34;,&#34;type&#34;:&#34;test_case&#34;}
+</pre></details>
+        </li>
+      
+        <li id="artifact-32">
+          <h3><a href="../../artifacts/08d05dc637d454d7536d7c8ed45df3b98e365e4300646a735eade4de91eb135b.html">RSP-TST-033</a></h3>
+          <p>Deterministic M2 reports</p>
+          <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Deterministic M2 reports acceptance scenario.&#34;,&#34;expected&#34;:[&#34;Byte-identical JSON for equivalent effective inputs; no host paths or generated timestamp.&#34;,&#34;Canonical ordering and bytes match; policies independent of Git; no host paths or generated timestamps.&#34;,&#34;Unicode authored text/path order deterministic, non-ASCII IDs rejected; no unsupported claim of equivalent cross-platform Git state.&#34;],&#34;id&#34;:&#34;RSP-TST-033&#34;,&#34;level&#34;:&#34;acceptance&#34;,&#34;method&#34;:&#34;automated&#34;,&#34;milestone&#34;:&#34;M2&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-REQ-062&#34;,&#34;type&#34;:&#34;verifies&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;steps&#34;:[&#34;Repeat each JSON command across equivalent checkout roots and shuffled normalized input ordering with equal Git state; include cyclic and truncated reports.&#34;,&#34;Compare exact JSON across supported OSs with equal normalized inputs/Git state; permute config maps, Unicode authored text and logical paths, non-ASCII ID rejection, tied diagnostic locations, failure and clipped reports.&#34;,&#34;Check historical M1 encoding invariants on M2, exact bytes with observed equivalent Git state, and separate filesystem scenarios when equivalence unavailable.&#34;],&#34;title&#34;:&#34;Deterministic M2 reports&#34;,&#34;type&#34;:&#34;test_case&#34;}
+</pre></details>
+        </li>
+      
+        <li id="artifact-33">
+          <h3><a href="../../artifacts/4516a362e13f820c279cbe460dccd573890e73455bf35438aeb5ddc83b4126b8.html">RSP-TST-034</a></h3>
+          <p>Read-only engineering boundaries</p>
+          <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Reduced M3 acceptance: Read-only engineering boundaries.&#34;,&#34;expected&#34;:[&#34;All authored types consultable; no repository write, personal workspace, inferred coverage, evidence assessment, impact or future milestone feature.&#34;],&#34;id&#34;:&#34;RSP-TST-034&#34;,&#34;level&#34;:&#34;acceptance&#34;,&#34;method&#34;:&#34;automated&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-REQ-065&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-097&#34;,&#34;type&#34;:&#34;verifies&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;steps&#34;:[&#34;Build a mixed fixture and inspect all ten artifact types; compare source tree before and after.&#34;],&#34;title&#34;:&#34;Read-only engineering boundaries&#34;,&#34;type&#34;:&#34;test_case&#34;}
+</pre></details>
+        </li>
+      
+        <li id="artifact-34">
+          <h3><a href="../../artifacts/1a4776bfe258fe08303c25b2fcf3bd83982f03c1b9960213e792d93ea18e2e6c.html">RSP-TST-035</a></h3>
+          <p>Personal engineering workspace acceptance</p>
+          <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Verify M3-D02 against the approved contract; record actual revision, environment and evidence.&#34;,&#34;expected&#34;:[&#34;Criterion WS-01: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence.&#34;,&#34;Criterion WS-10: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence.&#34;,&#34;Criterion FB-01: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence.&#34;],&#34;id&#34;:&#34;RSP-TST-035&#34;,&#34;level&#34;:&#34;acceptance&#34;,&#34;method&#34;:&#34;automated&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-REQ-066&#34;,&#34;type&#34;:&#34;verifies&#34;}],&#34;status&#34;:&#34;draft&#34;,&#34;steps&#34;:[&#34;Serve only generated files to a stakeholder, annotate and export; verify source and evaluation are unchanged.&#34;],&#34;title&#34;:&#34;Personal engineering workspace acceptance&#34;,&#34;type&#34;:&#34;test_case&#34;}
+</pre></details>
+        </li>
+      
+        <li id="artifact-35">
+          <h3><a href="../../artifacts/38b97160991b812802aa8a27f89b0ced62278602901672d1e20a299c25cd7088.html">RSP-TST-036</a></h3>
+          <p>Hybrid navigation</p>
+          <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Reduced M3 acceptance: Hybrid navigation.&#34;,&#34;expected&#34;:[&#34;Every available artifact reachable by domain and unified catalogue; no personal entry; absent types handled.&#34;],&#34;id&#34;:&#34;RSP-TST-036&#34;,&#34;level&#34;:&#34;acceptance&#34;,&#34;method&#34;:&#34;automated&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-REQ-067&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-117&#34;,&#34;type&#34;:&#34;verifies&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;steps&#34;:[&#34;Serve mixed and requirement-only fixtures; follow each domain and the unified catalogue.&#34;],&#34;title&#34;:&#34;Hybrid navigation&#34;,&#34;type&#34;:&#34;test_case&#34;}
+</pre></details>
+        </li>
+      
+        <li id="artifact-36">
+          <h3><a href="../../artifacts/c610722d5686008af3c01f4b7329c8a045e36c548e873e36f581906156746113.html">RSP-TST-037</a></h3>
+          <p>Dashboard</p>
+          <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Reduced M3 acceptance: Dashboard.&#34;,&#34;expected&#34;:[&#34;Exact descriptive counts; integrity, compliance, validation, provenance and completeness separately displayed; no inferred progress.&#34;],&#34;id&#34;:&#34;RSP-TST-037&#34;,&#34;level&#34;:&#34;acceptance&#34;,&#34;method&#34;:&#34;automated&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-REQ-017&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-068&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-118&#34;,&#34;type&#34;:&#34;verifies&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;steps&#34;:[&#34;Build valid, warning, waived, blocking-policy and invalid-data fixtures; compare dashboard to the same-run evaluation.&#34;],&#34;title&#34;:&#34;Dashboard&#34;,&#34;type&#34;:&#34;test_case&#34;}
+</pre></details>
+        </li>
+      
+        <li id="artifact-37">
+          <h3><a href="../../artifacts/a7c90074832ae1bb3b1f532d98740dc5d1c8ddb3979c5a65c275a0c8eecf453e.html">RSP-TST-038</a></h3>
+          <p>Catalogues</p>
+          <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Reduced M3 acceptance: Catalogues.&#34;,&#34;expected&#34;:[&#34;No missing or extra IDs; exact fields and canonical links; no persistent preferences.&#34;],&#34;id&#34;:&#34;RSP-TST-038&#34;,&#34;level&#34;:&#34;acceptance&#34;,&#34;method&#34;:&#34;automated&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-REQ-069&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-119&#34;,&#34;type&#34;:&#34;verifies&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;steps&#34;:[&#34;Compare all catalogue IDs, common and type-specific fields with the fixture graph; sort and filter.&#34;],&#34;title&#34;:&#34;Catalogues&#34;,&#34;type&#34;:&#34;test_case&#34;}
+</pre></details>
+        </li>
+      
+        <li id="artifact-38">
+          <h3><a href="../../artifacts/cae48b17045079215059ba8f7c4118f2278161d82ced7ce6a951ec93e660b054.html">RSP-TST-039</a></h3>
+          <p>Search and filters</p>
+          <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Reduced M3 acceptance: Search and filters.&#34;,&#34;expected&#34;:[&#34;Expected matches are independently specified fixture IDs; same-facet OR and across-facet/term AND; deterministic ties, unavailable facts not positive matches; reset restores all rows.&#34;],&#34;id&#34;:&#34;RSP-TST-039&#34;,&#34;level&#34;:&#34;acceptance&#34;,&#34;method&#34;:&#34;automated&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-REQ-018&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-070&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-121&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-122&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-124&#34;,&#34;type&#34;:&#34;verifies&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;steps&#34;:[&#34;Use a fixture with distinct matching IDs, titles, descriptions, Markdown, tags and metadata; query fields, combine positive facets, sort and reset.&#34;],&#34;title&#34;:&#34;Search and filters&#34;,&#34;type&#34;:&#34;test_case&#34;}
+</pre></details>
+        </li>
+      
+        <li id="artifact-39">
+          <h3><a href="../../artifacts/7b5e228b49f34af41bf80c66950f2a5f74247c41f1b58e9bffa05e0b1f5baea0.html">RSP-TST-040</a></h3>
+          <p>Artifact details and stable URLs</p>
+          <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Reduced M3 acceptance: Artifact details and stable URLs.&#34;,&#34;expected&#34;:[&#34;Exact authored values and normalized copy; visible availability distinctions; unchanged ID-based route and relative links.&#34;],&#34;id&#34;:&#34;RSP-TST-040&#34;,&#34;level&#34;:&#34;acceptance&#34;,&#34;method&#34;:&#34;automated&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-REQ-071&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-072&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-125&#34;,&#34;type&#34;:&#34;verifies&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;steps&#34;:[&#34;Inspect normalized and rendered records with absent, inapplicable and populated fields; rename title and move source file, then rebuild.&#34;],&#34;title&#34;:&#34;Artifact details and stable URLs&#34;,&#34;type&#34;:&#34;test_case&#34;}
+</pre></details>
+        </li>
+      
+        <li id="artifact-40">
+          <h3><a href="../../artifacts/3ea11f00204fea90d9ab5101381114c3e16349a065b1dc98cadc0754c8ec1f76.html">RSP-TST-041</a></h3>
+          <p>Identity-based URLs acceptance</p>
+          <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Verify M3-D08 against the approved contract; record actual revision, environment and evidence.&#34;,&#34;expected&#34;:[&#34;Criterion UI-02: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence.&#34;],&#34;id&#34;:&#34;RSP-TST-041&#34;,&#34;level&#34;:&#34;acceptance&#34;,&#34;method&#34;:&#34;automated&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-REQ-072&#34;,&#34;type&#34;:&#34;verifies&#34;}],&#34;status&#34;:&#34;draft&#34;,&#34;steps&#34;:[&#34;Move and modify artifact with same ID; compare URL, navigate directly and fragments under nested deployment.&#34;],&#34;title&#34;:&#34;Identity-based URLs acceptance&#34;,&#34;type&#34;:&#34;test_case&#34;}
+</pre></details>
+        </li>
+      
+        <li id="artifact-41">
+          <h3><a href="../../artifacts/bb92cadd4819dcf57f6fcd7f2b32aee8c37ecc6c43708ddf2319b6a5d02f24b6.html">RSP-TST-042</a></h3>
+          <p>Relationship navigation</p>
+          <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Reduced M3 acceptance: Relationship navigation.&#34;,&#34;expected&#34;:[&#34;Exact direct source/type/target tuples and metadata; jump contains exactly selected related IDs; every edge reachable; no inferred links.&#34;],&#34;id&#34;:&#34;RSP-TST-042&#34;,&#34;level&#34;:&#34;acceptance&#34;,&#34;method&#34;:&#34;automated&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-REQ-019&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-073&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-126&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-127&#34;,&#34;type&#34;:&#34;verifies&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;steps&#34;:[&#34;Build a graph with incoming/outgoing edges of several types; inspect, filter, sort and follow catalogue jump.&#34;],&#34;title&#34;:&#34;Relationship navigation&#34;,&#34;type&#34;:&#34;test_case&#34;}
+</pre></details>
+        </li>
+      
+        <li id="artifact-42">
+          <h3><a href="../../artifacts/410e181e4d9ff2bb68c86f4d2160b8eb118c292712ee1c1fad30c4aa73e8e88b.html">RSP-TST-043</a></h3>
+          <p>Graph and hierarchy</p>
+          <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Reduced M3 acceptance: Graph and hierarchy.&#34;,&#34;expected&#34;:[&#34;Exact reachable unique IDs and directed edges; shared graph nodes retained via other branches, occurrence collapse independent; hierarchy counts unique IDs; limits visibly disclosed; textual navigation available.&#34;],&#34;id&#34;:&#34;RSP-TST-043&#34;,&#34;level&#34;:&#34;acceptance&#34;,&#34;method&#34;:&#34;automated&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-REQ-022&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-074&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-075&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-128&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-130&#34;,&#34;type&#34;:&#34;verifies&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;steps&#34;:[&#34;Use a diamond, a shared descendant and disjoint roots; change depth, direction and type filters, collapse one branch, recenter and inspect textual view.&#34;],&#34;title&#34;:&#34;Graph and hierarchy&#34;,&#34;type&#34;:&#34;test_case&#34;}
+</pre></details>
+        </li>
+      
+        <li id="artifact-43">
+          <h3><a href="../../artifacts/bf74d377c23a3f108b6a65ce0081b5da788cb2897f1d67190d40d1dca616ce52.html">RSP-TST-044</a></h3>
+          <p>Integrated hierarchy and decomposition graph acceptance</p>
+          <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Verify M3-D11 against the approved contract; record actual revision, environment and evidence.&#34;,&#34;expected&#34;:[&#34;Criterion UI-07: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence.&#34;,&#34;Criterion UI-08: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence.&#34;],&#34;id&#34;:&#34;RSP-TST-044&#34;,&#34;level&#34;:&#34;acceptance&#34;,&#34;method&#34;:&#34;automated&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-REQ-075&#34;,&#34;type&#34;:&#34;verifies&#34;}],&#34;status&#34;:&#34;draft&#34;,&#34;steps&#34;:[&#34;Use a diamond DAG and deep chain, compare unique counts and directions; filter without inventing edges.&#34;],&#34;title&#34;:&#34;Integrated hierarchy and decomposition graph acceptance&#34;,&#34;type&#34;:&#34;test_case&#34;}
+</pre></details>
+        </li>
+      
+        <li id="artifact-44">
+          <h3><a href="../../artifacts/1a4b09440cfdc2c19448820cfc78fecc73dc39f291ca033b863c2504a1441892.html">RSP-TST-045</a></h3>
+          <p>Diagnostic explorer</p>
+          <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Reduced M3 acceptance: Diagnostic explorer.&#34;,&#34;expected&#34;:[&#34;Every M2-selected record and released field preserved exactly; filters and export match selected records; severity/outcome and completeness distinct; no inferred resolution.&#34;,&#34;For each seeded search term, the returned diagnostic identities equal the independently specified matching set, including matching artifactless records; a nonmatching term returns no records.&#34;,&#34;For each of the six dimensions, ascending and descending sorting match independently specified fixture orders (including documented ties and unavailable values); grouping matches independently specified group memberships and counts, including artifactless and missing-outcome records, without loss or duplication.&#34;],&#34;id&#34;:&#34;RSP-TST-045&#34;,&#34;level&#34;:&#34;acceptance&#34;,&#34;method&#34;:&#34;automated&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-REQ-021&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-076&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-111&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-131&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-132&#34;,&#34;type&#34;:&#34;verifies&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;steps&#34;:[&#34;Build fixtures with artifactless, waived, missing-outcome and clipped diagnostics; search distinguishable rule IDs and diagnostic messages; filter, sort and group by rule, category, severity, outcome, artifact and source location; follow references and export a selection.&#34;],&#34;title&#34;:&#34;Diagnostic explorer&#34;,&#34;type&#34;:&#34;test_case&#34;}
+</pre></details>
+        </li>
+      
+        <li id="artifact-45">
+          <h3><a href="../../artifacts/8d763918586ed8c737acaa1e0c403790d83612a1a15799739714dd5cb9a35be2.html">RSP-TST-046</a></h3>
+          <p>Rules, policies and waivers</p>
+          <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Reduced M3 acceptance: Rules, policies and waivers.&#34;,&#34;expected&#34;:[&#34;Exact installed definitions, origins, aggregate rows and waiver identities/usage; hygiene separate; no inferred usage from missing diagnostics.&#34;,&#34;Search returns exactly the independently specified waiver identities for each seeded query; positive usage filters return exactly the used, unused or unknown fixture subsets, and combined search/filter results equal their intersection.&#34;,&#34;Rule and target links resolve to the correct canonical pages; available matching diagnostic links identify the exact associated records, without confusing hygiene diagnostics or inventing unavailable matches.&#34;],&#34;id&#34;:&#34;RSP-TST-046&#34;,&#34;level&#34;:&#34;acceptance&#34;,&#34;method&#34;:&#34;automated&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-REQ-077&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-078&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-133&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-134&#34;,&#34;type&#34;:&#34;verifies&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;steps&#34;:[&#34;Compare rule/policy pages and waiver views with installed catalogue, effective settings and same-run results; use used, unused and unknown examples; search distinguishable waiver rule IDs and target IDs, filter by usage, and follow rule, target and available matching diagnostic links.&#34;],&#34;title&#34;:&#34;Rules, policies and waivers&#34;,&#34;type&#34;:&#34;test_case&#34;}
+</pre></details>
+        </li>
+      
+        <li id="artifact-46">
+          <h3><a href="../../artifacts/89c36b88527971fc1d39099d692b23ace5b76dec4a463227a7b1dfc5289b731f.html">RSP-TST-047</a></h3>
+          <p>Dedicated waiver explorer with contextual integration acceptance</p>
+          <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Verify M3-D14 against the approved contract; record actual revision, environment and evidence.&#34;,&#34;expected&#34;:[&#34;Criterion NI-03: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence.&#34;,&#34;Criterion NI-04: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence.&#34;,&#34;Criterion ST-A02: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence.&#34;,&#34;Criterion ST-A07: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence.&#34;,&#34;Criterion CT-03: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence.&#34;],&#34;id&#34;:&#34;RSP-TST-047&#34;,&#34;level&#34;:&#34;acceptance&#34;,&#34;method&#34;:&#34;automated&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-REQ-078&#34;,&#34;type&#34;:&#34;verifies&#34;}],&#34;status&#34;:&#34;draft&#34;,&#34;steps&#34;:[&#34;Use used, unused, clipped and hygiene cases; compare exact rationale and status, verify no false pass.&#34;],&#34;title&#34;:&#34;Dedicated waiver explorer with contextual integration acceptance&#34;,&#34;type&#34;:&#34;test_case&#34;}
+</pre></details>
+        </li>
+      
+        <li id="artifact-47">
+          <h3><a href="../../artifacts/6bb137910534d32463f7c77fc051d4db071e472997e90dbe291f34404a1da67f.html">RSP-TST-048</a></h3>
+          <p>Provenance</p>
+          <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Reduced M3 acceptance: Provenance.&#34;,&#34;expected&#34;:[&#34;Full HEAD, source key, cleanliness and logical location preserved; safe segment encoding and dirty caveat; no incidental absolute paths or discovered remotes.&#34;,&#34;Configured source URLs retain their literal scheme and authority after substitution, including for logical path components containing reserved characters; only permitted path components are encoded.&#34;],&#34;id&#34;:&#34;RSP-TST-048&#34;,&#34;level&#34;:&#34;acceptance&#34;,&#34;method&#34;:&#34;automated&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-REQ-020&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-079&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-115&#34;,&#34;type&#34;:&#34;verifies&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;steps&#34;:[&#34;Build clean and dirty fixtures with spaces and Unicode in logical paths and configured source links.&#34;],&#34;title&#34;:&#34;Provenance&#34;,&#34;type&#34;:&#34;test_case&#34;}
+</pre></details>
+        </li>
+      
+        <li id="artifact-48">
+          <h3><a href="../../artifacts/7e7d29f3cc92ae996d8ff5ba262f92f50eee6e988f039034ff42c424056d7e6b.html">RSP-TST-049</a></h3>
+          <p>Build modes and configuration rejection</p>
+          <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Reduced M3 acceptance: Build modes and configuration rejection.&#34;,&#34;expected&#34;:[&#34;Complete graph only for valid complete integrity; diagnostic-only for normal invalid data with valid configuration; no successful portal for invalid configuration or operational failure; invalid portal options rejected before evaluation.&#34;,&#34;For invalid common or engineering configuration, compare available terminal validation facts against released M2 on the corresponding input; preserve established status, integrity, evaluation completeness, compliance and diagnostics without inventing unavailable facts, and produce no successful portal.&#34;],&#34;id&#34;:&#34;RSP-TST-049&#34;,&#34;level&#34;:&#34;acceptance&#34;,&#34;method&#34;:&#34;automated&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-REQ-080&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-105&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-106&#34;,&#34;type&#34;:&#34;verifies&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;steps&#34;:[&#34;Build a valid graph, blocking-policy graph, normal invalid-data fixture, malformed/unsupported/invalid engineering configuration and invalid portal options; inject operational failure.&#34;],&#34;title&#34;:&#34;Build modes and configuration rejection&#34;,&#34;type&#34;:&#34;test_case&#34;}
+</pre></details>
+        </li>
+      
+        <li id="artifact-49">
+          <h3><a href="../../artifacts/e6a706cafae1ec7d673ef23a85a08d2c423e737de3308bca5a0791f289fdc4c9.html">RSP-TST-050</a></h3>
+          <p>Build results and eligibility</p>
+          <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Reduced M3 acceptance: Build results and eligibility.&#34;,&#34;expected&#34;:[&#34;Independent validation/generation/eligibility facts; exit 0 for successful generation absent failed gate, 1 for explicit gate rejection retaining local output, 2 for build/configuration/transport failure; failed delivery never eligible and no automatic deployment.&#34;],&#34;id&#34;:&#34;RSP-TST-050&#34;,&#34;level&#34;:&#34;acceptance&#34;,&#34;method&#34;:&#34;automated&#34;,&#34;milestone&#34;:&#34;M3&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-REQ-081&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-082&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-107&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-108&#34;,&#34;type&#34;:&#34;verifies&#34;},{&#34;target&#34;:&#34;RSP-REQ-113&#34;,&#34;type&#34;:&#34;verifies&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;steps&#34;:[&#34;Exercise valid, blocking, diagnostic-only, dirty and unknown provenance with all three policies and cleanliness choices; inject generation and result-delivery failure; request gate.&#34;],&#34;title&#34;:&#34;Build results and eligibility&#34;,&#34;type&#34;:&#34;test_case&#34;}
+</pre></details>
+        </li>
+      </ol>
+    </section>
+    
+    
+    <nav aria-label="Pagination">
+      
+      <a href="index.html" aria-current="page">1</a>
+      
+      <a href="p/2.html">2</a>
+      
+      <a href="p/3.html">3</a>
+      
+    </nav>
+    
+  </main>
+  <footer>Generation <code>8ade243c562bc576c07781313b1dd53198cc7fe1b993c2aeaf276ad4254d6db5</code></footer>
+</body>
+</html>
