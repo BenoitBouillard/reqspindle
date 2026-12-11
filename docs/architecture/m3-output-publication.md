@@ -1,3 +1,5 @@
+> **Historical original M3 contract — not an active requirement for reduced M3.** See the [reduced portal contract](m3-portal.md) and [scope decision](../planning/m3-scope-reduction.md). The following original content is retained for reference.
+
 # M3 managed output, deterministic identity and publication — normative draft
 
 D26, D29–D32, D40, D43–D44; SR-012/015/016. Output generation is not deployment authorization.

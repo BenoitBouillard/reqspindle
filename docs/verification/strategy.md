@@ -26,20 +26,12 @@ For verification, assess the latest valid, applicable execution for each eligibl
 
 The initial policy proposes conservative applicability checks. The team still needs to decide how to reuse evidence across unrelated source changes, how to identify acceptable hardware configurations and how to authenticate manual evidence before M7.
 
-## M3 phase gates and acceptance
+## Reduced M3 verification
 
-| Gate | Required revision-bound evidence | Authority / outcome |
-| --- | --- | --- |
-| Corrected specification | All 51 decisions traced; proposed dispositions for SR-001–025, corrected contracts, draft artifacts; installed released M2 validation of exact corrected checkout, actual result and limitations | Independent reviewer assesses, no implementation |
-| Independent specification review | Exact reviewed commit, full findings with closure evidence and blockers, preserve historical contracts and approved artifacts | Reviewer independent of author; no author self-closure |
-| Human specification approval | Identified reviewed revision, resolved blocking findings, explicit disposition of remaining findings | Owner/designated maintainer records approval in Git; no inference from passing checks |
-| Implementation plan | Exact approved spec revision, dependencies, schemas, fixtures, algorithms, security and resource protection, numerical budgets and environments, acceptance matrix, risk/verification strategy | Independent plan review; no product code |
-| Implementation authorization | Reviewed plan revision, approved calibration/criteria and explicit authorized scope | Owner/designated maintainer; no inferred authorization |
-| Implementation and verification | Candidate implementation SHA, installed wheel digest, exact test definitions/fixtures, results and logs, environment/versions, manual observations, risk-based OS/Python/browser matrix, regression and self-hosting | Record every applicable criterion pass/fail/skip/error/not-run; no fictional evidence |
-| Independent implementation review | Candidate SHA and matching evidence; review all mandatory criteria and protected behavior, unresolved risks/deviations | Independent reviewer, blockers resolved before acceptance |
-| Human acceptance | Exact verified implementation and review revisions, explicit remaining deviation disposition | Owner/designated maintainer, no inferred release |
-| Release and publication | Accepted implementation retained unchanged, release tag/wheel and verified payload identity, separate disclosure/deployment authorization for exact audience/destination | Release authority; isolated test hosting is not official publication permission |
+Use the [23 active acceptance cases](../../tests/acceptance/m3.yaml) carrying milestone M3. Cases without that milestone are outside the current acceptance gate. The original matrix, refinement criteria, budgets and observation registry are historical. See [scope reduction](../planning/m3-scope-reduction.md).
 
-Do not alter an approved baseline silently. A skipped case is not passing evidence; justify applicability/skip and identify compensating evidence and human disposition. Evidence binds to exact revision and artifact; changes require impact assessment and re-verification of affected criteria. Keep automated and manual evidence distinct. No change to prior milestone accepted artifacts or public behavior except explicit approved M3 transition. No new engineering evidence assessment in M3; this is project acceptance governance only.
+- Combine specification and revised plan review, then record human approval and renewed implementation authorization.
+- Verify the installed candidate wheel, M1/M2 regressions, representative fixtures, essential security and output safety, static and interactive consultation, self-hosting and hosting. Prioritize Linux/macOS and desktop Safari/Chrome; record actual environments and deviations. Measure practical performance without contractual latency thresholds.
+- Record candidate revision, package identity, test results and manual observations. Unexecuted or skipped tests are not passes. Review relevant changed behavior independently before human acceptance. Release and official publication remain separate decisions.
 
-Reference [acceptance matrix](m3-acceptance-matrix.md) and [quality contract](m3-quality.md). M4 owns coverage/test traceability, M7 owns automated evidence applicability; the draft coverage/evidence policy above is not implemented by M3.
+M4 owns coverage/test traceability, M7 owns automated evidence applicability; the draft coverage/evidence policy above is not implemented by M3.

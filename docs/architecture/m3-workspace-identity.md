@@ -1,3 +1,5 @@
+> **Historical original M3 contract — not an active requirement for reduced M3.** See the [reduced portal contract](m3-portal.md) and [scope decision](../planning/m3-scope-reduction.md). The following original content is retained for reference.
+
 # M3 personal workspace identity and exchange — normative draft
 
 D02, D35–D39, D41, D48–D49; SR-017/019. The workspace is not an authoritative engineering store. See m3-quality.md for ingestion bounds and degraded persistence and m3-context-feedback.md for comparison and feedback.

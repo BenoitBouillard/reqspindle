@@ -1,3 +1,5 @@
+> **Historical original M3 contract — not an active requirement for reduced M3.** See the [reduced portal contract](m3-portal.md) and [scope decision](../planning/m3-scope-reduction.md). The following original content is retained for reference.
+
 # M3 personal workspace architecture — normative draft
 
 See D02, D35–D39, D41, D48–D51 in the [decision register](../planning/m3-decisions.md). CMP-009 owns separate versioned personal state; IFC-004 supplies canonical references and bounded context, never writes authoritative engineering data.

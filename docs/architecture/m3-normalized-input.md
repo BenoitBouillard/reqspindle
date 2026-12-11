@@ -1,3 +1,5 @@
+> **Historical original M3 contract — not an active requirement for reduced M3.** See the [reduced portal contract](m3-portal.md) and [scope decision](../planning/m3-scope-reduction.md). The following original content is retained for reference.
+
 # M3 normalized portal input — normative draft
 
 Applies to D12–D16, D19, D24–D25, D38, D40, D43, D45 and D50; resolves the design questions in SR-001/004. All requirements remain draft. M2 [report](m2-report.md) and [CLI](m2-cli.md) semantics are the authority; the internal handoff is not an additional public report, nor a report-import API.

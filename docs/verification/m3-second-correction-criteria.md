@@ -1,3 +1,5 @@
+> **Historical original M3 verification — not the reduced M3 acceptance gate.** Use the [active acceptance cases](../../tests/acceptance/m3.yaml) marked `milestone: M3` and the [scope reduction](../planning/m3-scope-reduction.md). The following original content is preserved for reference.
+
 # M3 second correction — atomic acceptance refinements
 
 All rows are draft, unexecuted and independently dispositioned. Third-correction labeled subcases A/B/etc. and separately listed expected observations are individually recorded under the existing criterion ID (criterion/subcase/observation); no aggregate pass if any required observation fails, is skipped or is not run. No new engineering IDs are needed. Each new requirement refines exactly one existing draft umbrella requirement via derives_from and has its own acceptance test with explicit fixture and expected result. The contract, not the implementation, determines the oracle. Existing requirements and cases remain; these refinements close identified semantic gaps without claiming complete independent coverage. Numeric limits and executable fixture mechanics remain approved-plan deliverables.

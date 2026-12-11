@@ -1,3 +1,5 @@
+> **Historical original M3 verification — not the reduced M3 acceptance gate.** Use the [active acceptance cases](../../tests/acceptance/m3.yaml) marked `milestone: M3` and the [scope reduction](../planning/m3-scope-reduction.md). The following original content is preserved for reference.
+
 # M3 independent acceptance matrix — draft
 
 All rows are independently identified acceptance criteria; their source contracts define mandatory behaviors, fixtures and expected oracles. The original 39 test IDs are retained as umbrella procedures, not evidence. The 46 additional atomic refinements R2-01–46, their own requirement/test identities and decision/owner traces are in [m3-second-correction-criteria.md](m3-second-correction-criteria.md). Both indexes are required; 140 criterion IDs total. Manual procedures are separate. All criteria unexecuted. Numeric budgets and exact executable fixture files remain planning deliverables; independent re-review must check obligation-level completeness rather than infer coverage from links.

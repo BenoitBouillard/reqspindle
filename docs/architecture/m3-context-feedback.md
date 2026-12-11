@@ -1,3 +1,5 @@
+> **Historical original M3 contract — not an active requirement for reduced M3.** See the [reduced portal contract](m3-portal.md) and [scope decision](../planning/m3-scope-reduction.md). The following original content is retained for reference.
+
 # M3 annotation context and feedback — normative draft
 
 D36, D38–D39, D49–D51; SR-020/021. Personal context comparison is descriptive only, never authoritative assessment. See m3-workspace-identity.md for identity and exchange.

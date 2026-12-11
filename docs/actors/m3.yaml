@@ -4,4 +4,4 @@ artifacts:
     type: actor
     title: External engineering stakeholder
     status: draft
-    description: Consults a hosted portal without repository access, organizes personal review, exports feedback and imports responses; has no implied engineering approval authority.
+    description: Consults a hosted read-only portal without repository access; has no implied engineering approval authority.
