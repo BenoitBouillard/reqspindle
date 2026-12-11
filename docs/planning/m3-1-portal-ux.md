@@ -153,3 +153,17 @@ The following wording revisions to the approved M3 baseline are proposed for rev
 | RSP-REQ-088 | Keep all controlled-Markdown security and fidelity requirements. Render image references as inert text or placeholders except the authorized, validated local raster subset specified by RSP-REQ-171/172. |
 | RSP-REQ-091 | Require semantic HTML, keyboard navigation, visible focus, meaningful labels, adequate contrast, text status, responsive layout and textual graph alternatives during JavaScript-enabled static HTTP consultation. Apply the approved verification policy using Chrome. Preserve authored language and the existing accessibility scope. |
 | RSP-TST-057 | Keep the hostile input, browser request and exact-fidelity assertions. Apply RSP-TST-137/138 alongside this regression for local raster admission, rejection, inventory and publication checks. |
+
+## Approved portability disposition
+
+Owner decision, 2026-12-11: following the I7 independent review, the owner explicitly approved the proposed revisions to REQ-165 and REQ-166 ("je suis d'accord avec ces decisions"). These revisions and their corresponding acceptance criteria TST-133/134 are approved, preserving IDs and traceability. The previous wording remains in Git history.
+
+Prefer portable Python dependencies and APIs. Document actual incompatibilities and uncertainties rather than requiring affirmative upstream support declarations for every environment. Allow justified OS-specific implementations where needed for functionality or safety guarantees.
+
+The I7 report (docs/verification/m3-1-i7.md, archived at `07be0ab536a984f421ba13b7b3d14e1c310eae04`) identifies incomplete upstream support information for RFC validators, mdurl, markdown-it-py and jsonschema-specifications and incomplete native distribution coverage evidence for MarkupSafe, Pillow, PyYAML and rpds-py. These are accepted uncertainties for this milestone, not proof of incompatibility or verified compatibility. The existing macOS Python 3.11 verification remains the observed evidence.
+
+The OS-specific source confinement and portal output mechanisms are accepted exceptions because they preserve existing filesystem safety guarantees. The current portal generation backend supports Linux and macOS only; Windows portal generation remains a known limitation deferred to a separate evolution, with no change to existing Windows engineering-command behavior. Do not replace these mechanisms merely to meet an unconditional portability rule. Document the limitation in user-facing release documentation and confirm the revised inspection criteria against actual code and dependency evidence.
+
+The previous TST-133/134 findings remain historical observations; this approval does not retroactively convert them into passes. Record a fresh inspection disposition against the revised criteria during the targeted follow-up. No additional cross-platform campaign is required.
+
+This decision does not approve the separately proposed REQ-088, REQ-091 or TST-057 revisions, the remaining M3.1 requirements, implementation acceptance, release or publication.

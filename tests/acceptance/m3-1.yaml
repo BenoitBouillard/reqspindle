@@ -170,7 +170,7 @@ artifacts:
     steps:
       - "Inspect declared and resolved third-party Python dependencies, including transitive dependencies, against upstream metadata and documentation for Windows, macOS, Linux and Python 3.11 through 3.14."
     expected:
-      - "Documented support exists for each selected platform and Python version; missing or uncertain support is recorded as an unresolved finding, not a pass."
+      - "The inspection documents known incompatibilities and uncertain support, affected platforms and Python versions, and practical implications. Dependency choices favor portable alternatives; any known material limitations are documented and explicitly dispositioned. Missing upstream declarations are reported as uncertainty, not claimed compatibility or an automatic failure."
     relationships:
       - {type: verifies, target: RSP-REQ-165}
   - id: RSP-TST-134
@@ -184,7 +184,7 @@ artifacts:
     steps:
       - "Review product code and changed Python modules for OS-specific APIs, shell commands, path assumptions and language or library features unavailable in selected Python versions."
     expected:
-      - "Product code uses portable Python features and APIs; findings are documented and resolved before claiming compliance."
+      - "Portable APIs are preferred; each identified platform-specific exception has a documented rationale, affected operations, supported platforms and limitations. Any unjustified exception remains a finding. Do not claim Windows portal generation support or unexecuted platform verification."
     relationships:
       - {type: verifies, target: RSP-REQ-166}
   - id: RSP-TST-135

@@ -196,7 +196,7 @@ artifacts:
     title: "Portable Python dependencies"
     status: approved
     tags: [M3.1]
-    description: "ReqSpindle shall select third-party Python dependencies supporting Windows, macOS and Linux and all selected Python versions (3.11 through 3.14). Verify documented support by inspection, not by mandatory execution on every platform."
+    description: "ReqSpindle shall prefer third-party Python dependencies portable across Windows, macOS and Linux and Python 3.11 through 3.14. Inspect available upstream support information for direct and transitive dependencies; document known incompatibilities and uncertainties, their affected environments and practical consequences. Missing explicit upstream support declarations alone do not establish incompatibility. No mandatory cross-platform execution."
     relationships:
       - {type: addresses, target: RSP-UC-001}
       - {type: allocated_to, target: RSP-CMP-001}
@@ -205,7 +205,7 @@ artifacts:
     title: "Platform-independent Python implementation"
     status: approved
     tags: [M3.1]
-    description: "ReqSpindle shall use platform-independent Python language features, standard library APIs and portable third-party APIs. Avoid platform-specific APIs, shell commands and operating system assumptions in product code. Verify by code review; no mandatory cross-platform execution."
+    description: "ReqSpindle shall prefer platform-independent Python language features and portable APIs. Platform-specific APIs may be used where justified by necessary functionality or safety guarantees; document the rationale, affected operations and supported platforms, and any resulting limitations. Verify by code review without mandatory cross-platform execution."
     relationships:
       - {type: addresses, target: RSP-UC-001}
       - {type: allocated_to, target: RSP-CMP-001}
