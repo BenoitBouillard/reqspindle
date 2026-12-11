@@ -167,3 +167,20 @@ policies:
     assert result["publication"]["eligible"] is (gate == 0)
     assert result["generation"]["status"] == "verified"
     assert (output / "manifest.json").is_file()
+
+
+@pytest.mark.parametrize("policy", ["validated", "integrity_valid", "diagnostic_allowed"])
+@pytest.mark.parametrize("cleanliness", ["clean", "dirty", "unknown"])
+@pytest.mark.parametrize("require_clean", [False, True])
+def test_cleanliness_is_independent_of_policy(policy, cleanliness, require_clean):
+    from reqspindle.build_result import publication_decision
+
+    code, decision = publication_decision(
+        policy=policy, require_clean=require_clean, gate_requested=True,
+        validation={"exit_code": 0, "integrity": "valid", "evaluation_complete": True},
+        mode="engineering", cleanliness=cleanliness, active=True, failed=False,
+    )
+    reject = require_clean and cleanliness != "clean"
+    assert code == int(reject)
+    assert decision["eligible"] is not reject
+    assert decision["reasons"] == ([f"CLEAN_REQUIRED_{cleanliness.upper()}"] if reject else [])

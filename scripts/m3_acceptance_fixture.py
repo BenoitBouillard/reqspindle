@@ -1,5 +1,6 @@
 """Seed the independent browser fixtures for RSP-TST-039/042/043/045/046/057."""
 
+import json
 from pathlib import Path
 import shutil
 import subprocess
@@ -8,7 +9,7 @@ import sys
 import yaml
 
 
-def create(root):
+def create(root, *, clipped=False):
     shutil.copytree(Path(__file__).resolve().parents[1] / "examples" / "all-types", root)
     catalogue = root / "artifacts/catalogue.yaml"
     data = yaml.safe_load(catalogue.read_text())
@@ -41,7 +42,10 @@ waivers:
     subprocess.run(["git", "-C", root, "add", "."], check=True)
     subprocess.run(["git", "-C", root, "-c", "user.email=tests@example.invalid",
                     "-c", "user.name=Tests", "commit", "-qm", "Independent fixture"], check=True)
+    if clipped:
+        records = [{"type": "unrecognized", "title": f"Invalid {i}"} for i in range(1004)]
+        (root / "artifacts/clipped.yaml").write_text(json.dumps({"schema_version": "0.1", "artifacts": records}))
 
 
 if __name__ == "__main__":
-    create(Path(sys.argv[1]))
+    create(Path(sys.argv[1]), clipped=sys.argv[2:] == ["--clipped"])

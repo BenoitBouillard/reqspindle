@@ -134,6 +134,42 @@ async function acceptance(page, origin, output) {
   assert.match(await page.locator(hit).textContent(), /ACTIVE_ARTIFACT_REFERENCES_OBSOLETE/);
 }
 
+async function diagnosticOnly(page, base, javaScriptEnabled) {
+  await page.goto(base + "/diagnostics/index.html");
+  assert.match(await page.locator("main").textContent(), /1000 of 1004 available/);
+  assert.match(await page.locator("main").textContent(), /Diagnostic completenessIncomplete/);
+  if (!javaScriptEnabled) return;
+  const panel = page.locator("#interactive");
+  const search = panel.getByLabel("Search");
+  for (const [term, count] of [["ARTIFACT_TYPE_UNKNOWN", 1000], ["type is unknown", 1000], ["no-such-diagnostic", 0]]) {
+    await search.fill(term);
+    assert.match(await panel.getByRole("status").textContent(), new RegExp(`^${count} matches`));
+  }
+  await search.fill("");
+  for (const dimension of ["Artifact", "Outcome"]) {
+    await panel.getByLabel("Group by").selectOption(dimension);
+    assert.deepEqual(await panel.locator("ol h3").allTextContents(), ["Unavailable (1000)"]);
+  }
+  await panel.getByLabel("Select", {exact: true}).first().check();
+  const [download] = await Promise.all([page.waitForEvent("download"),
+    panel.getByRole("button", {name: "Export selected diagnostics"}).click()]);
+  const exported = JSON.parse(await readFile(await download.path(), "utf8"));
+  assert.deepEqual(exported.completeness.diagnostic_counts, {detected: 1004, exported: 1000, omitted: 4});
+  assert.equal(exported.completeness.diagnostics_complete, false);
+  assert.equal(exported.diagnostics.length, 1);
+  assert.equal(exported.diagnostics[0].code, "ARTIFACT_TYPE_UNKNOWN");
+  assert.equal(exported.diagnostics[0].artifact_id, null);
+  assert.equal(Object.hasOwn(exported.diagnostics[0], "outcome"), false);
+  await page.goto(base + "/waivers/index.html");
+  await panel.getByLabel("Usage").selectOption("unknown");
+  const results = panel.locator("ol > li > strong");
+  assert.deepEqual(await results.allTextContents(),
+    ["ACTIVE_ARTIFACT_REFERENCES_OBSOLETE · ALL-REQ-001", "REQUIREMENT_WITHOUT_ALLOCATION · ALL-REQ-002"]);
+  await panel.getByLabel("Search").fill("without_allocation");
+  assert.deepEqual(await results.allTextContents(), ["REQUIREMENT_WITHOUT_ALLOCATION · ALL-REQ-002"]);
+  assert.equal(await panel.getByRole("link", {name: "Matching diagnostic"}).count(), 0);
+}
+
 const files = await archive();
 const server = createServer(async (request, response) => {
   try {
@@ -165,6 +201,11 @@ try {
         const page = await context.newPage();
         page.on("pageerror", error => errors.push(error.message));
         const start = performance.now();
+        if (process.env.RSP_DIAGNOSTIC) {
+          await diagnosticOnly(page, origin + prefix, javaScriptEnabled);
+          timings.push({prefix, javaScriptEnabled, elapsed_ms: Math.round(performance.now() - start)});
+          continue;
+        }
         await page.goto(origin + prefix + "/index.html");
         await page.keyboard.press("Tab");
         assert.equal(await page.locator(":focus").textContent(), "Skip to content");

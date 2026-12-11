@@ -79,5 +79,13 @@ if __name__ == "__main__":
     with serve(Path(sys.argv[1])) as origin, subprocess.Popen(["/usr/bin/safaridriver", "-p", str(port)]) as process:
         try:
             exercise(origin, f"http://127.0.0.1:{port}")
+        except Exception as error:
+            if hasattr(error, "read"):
+                detail = error.read(2048).decode("utf-8", "replace")
+            else:
+                detail = str(error)[:2048]
+            annotation = detail.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+            print("::error::Safari WebDriver " + annotation, file=sys.stderr)
+            raise
         finally:
             process.terminate()
