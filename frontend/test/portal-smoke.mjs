@@ -373,7 +373,7 @@ try {
   browser = await engine.launch(process.env.RSP_BROWSER_EXECUTABLE ?
     {executablePath: process.env.RSP_BROWSER_EXECUTABLE} : {});
   for (const prefix of ["", "/review/m3"]) {
-    for (const javaScriptEnabled of [false, true]) {
+    for (const javaScriptEnabled of [true]) {
       const context = await browser.newContext({
         javaScriptEnabled, colorScheme: prefix ? "dark" : "light", viewport: {width: prefix ? 390 : 1120, height: 900},
       });

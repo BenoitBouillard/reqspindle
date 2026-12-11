@@ -14,7 +14,7 @@ Expose independent validation, generation and publication eligibility in text/JS
 
 ## Presentation
 
-Generate addressable relative HTML pages, CSS and locally bundled TypeScript using Python. Core engineering content, direct edges, provenance and available diagnostics must remain accessible without JavaScript. No backend, runtime Node/npm, CDN, telemetry, personal storage or remote retrieval. Serve unchanged output at root or nested HTTP(S) paths. Route by canonical artifact ID; preserve route across title, content and source moves.
+Generate addressable relative HTML pages, CSS and locally bundled TypeScript using Python. JavaScript is required for consultation. Core engineering content, direct edges, provenance and available diagnostics must be accessible with JavaScript enabled; no no-script fallback is required. No backend, runtime Node/npm, CDN, telemetry, personal storage or remote retrieval. Serve unchanged output at root or nested HTTP(S) paths. Route by canonical artifact ID; preserve route across title, content and source moves.
 
 Show independent integrity, compliance, blocking validation, evaluation and diagnostic completeness, plus descriptive counts. All ten types and authored fields are consultable, with type-specific catalogues, normalized copy and direct incoming/outgoing edge navigation. Use deterministic full-text search over IDs, titles, descriptions, Markdown, tags and applicable text metadata; positive filters use OR within a facet, AND across facets and search terms. Reset restores the unfiltered set. Show absent, unavailable and inapplicable facts distinctly; no inferred negatives, semantic query language or personal persistence. URL sharing is optional.
 
@@ -26,7 +26,7 @@ Show every selected M2 diagnostic with every released field, clipping/completene
 
 Escape untrusted content in all sinks; controlled Markdown, safe links, no arbitrary executable HTML, scripts, styles or active embeds. Render image references as inert text or placeholders. Preserve authored values in normalized inspection, even when they resemble operational secrets or paths; exclude incidental technical data. Disclosure responsibility remains with the project owner. No personal data in generated engineering output.
 
-Repeat generation with identical inputs and fixed toolchain/environment produces identical paths and bytes. Use practical resource and interaction bounds, visible omission states and controlled failure; no added engineering validity ceilings. Keep basic keyboard access, semantic markup, visible focus, contrasts, readable responsive layouts and non-color-only status. Prioritize Linux/macOS and desktop Chrome/Safari. Measure real representative workloads; no contractual latency thresholds or cross-platform byte-parity campaign.
+Repeat generation with identical inputs and fixed toolchain/environment produces identical paths and bytes. Use practical resource and interaction bounds, visible omission states and controlled failure; no added engineering validity ceilings. Keep basic keyboard access, semantic markup, visible focus, contrasts, readable responsive layouts and non-color-only status. Use the selected environment and Chrome under the verification execution policy. Measure real representative workloads; no contractual latency thresholds or cross-platform byte-parity campaign.
 
 ## Distribution and verification
 

@@ -38,7 +38,7 @@ artifacts:
     title: "Responsive accessible shell"
     status: in_review
     tags: [M3.1, I1]
-    description: "The shell shall preserve readable content and keyboard navigation at desktop and narrow viewport widths; the sidebar shall be collapsible on narrow screens with an accessible control. Essential navigation and static content shall remain usable without JavaScript. Light and dark appearance shall follow the system setting."
+    description: "The shell shall preserve readable content and keyboard navigation at desktop and narrow viewport widths; the sidebar shall be collapsible on narrow screens with an accessible control. Light and dark appearance shall follow the system setting."
     relationships:
       - {type: derives_from, target: RSP-REQ-091}
       - {type: addresses, target: RSP-UC-018}
@@ -113,7 +113,7 @@ artifacts:
     title: "Accessible and consistent dashboard"
     status: in_review
     tags: [M3.1, I2]
-    description: "The overview shall use the I1 shell, consistent local icons, compact headline cards, readable lifecycle visualization with textual counts and labels, artifact links and a secondary technical-information disclosure. It shall adapt to narrow viewports, remain keyboard accessible, and preserve essential facts and navigation without JavaScript. No personal preferences, configurable widgets or persistent browser state shall be introduced."
+    description: "The overview shall use the I1 shell, consistent local icons, compact headline cards, readable lifecycle visualization with textual counts and labels, artifact links and a secondary technical-information disclosure. It shall adapt to narrow viewports, remain keyboard accessible. No personal preferences, configurable widgets or persistent browser state shall be introduced."
     relationships:
       - {type: derives_from, target: RSP-REQ-084}
       - {type: derives_from, target: RSP-REQ-091}
@@ -179,10 +179,10 @@ artifacts:
       - {type: allocated_to, target: RSP-CMP-008}
   - id: RSP-REQ-164
     type: requirement
-    title: "Accessible progressive catalogue presentation"
+    title: "Accessible catalogue presentation"
     status: in_review
     tags: [M3.1, I3]
-    description: "Static catalogue tables shall retain complete existing paginated consultation without JavaScript. Successful enhancement shall present one table rather than duplicate static and interactive listings; failed enhancement shall preserve the static fallback and explicitly label any unapplied selection. Tables and controls shall be keyboard accessible, responsive and readable in system light and dark themes. No personal persistence, coverage calculation or verification assessment shall be introduced."
+    description: "The catalogue shall present a single interactive table. Tables and controls shall be keyboard accessible, responsive and readable in system light and dark themes. No personal persistence, coverage calculation or verification assessment shall be introduced."
     relationships:
       - {type: derives_from, target: RSP-REQ-084}
       - {type: derives_from, target: RSP-REQ-091}

@@ -31,3 +31,5 @@ Record tested revision, environment, commands, results and skipped/not-run tests
 ## CI and portability
 
 Use manual GitHub Actions fallback on Linux with Python 3.12.10 and Chrome. No routine OS or Python matrix. Selected design versions are Python 3.11 through 3.14; inspect dependency support and review portable Python APIs rather than claiming tested compatibility. Historical acceptance evidence remains unchanged. Preserve functional regression and security checks.
+
+Portal browser verification uses JavaScript enabled. No no-script or progressive-enhancement fallback tests are required. Preserve offline/static hosting, accessibility and functional regression checks.

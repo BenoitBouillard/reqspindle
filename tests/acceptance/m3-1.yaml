@@ -31,16 +31,16 @@ artifacts:
       - {type: verifies, target: RSP-REQ-152}
   - id: RSP-TST-124
     type: test_case
-    title: "Responsive shell and progressive enhancement"
+    title: "Responsive accessible shell"
     status: in_review
     tags: [M3.1, I1]
     method: manual
     level: acceptance
-    description: "M3.1 I1: Responsive shell and progressive enhancement"
+    description: "M3.1 I1: Responsive accessible shell"
     steps:
-      - "Inspect desktop and narrow views in Chrome, exercise keyboard navigation, sidebar toggle and system light/dark appearance; disable JavaScript and simulate enhancement failure."
+      - "Inspect desktop and narrow views in Chrome, exercise keyboard navigation, sidebar toggle and system light/dark appearance."
     expected:
-      - "Navigation remains accessible; main content is readable and not obscured; static content and links remain available; successful enhancement avoids unnecessary duplication; technical facts remain available and separately labeled; no personal storage."
+      - "Navigation remains accessible; main content is readable and not obscured; content and links remain available; avoid unnecessary duplication; technical facts remain available and separately labeled; no personal storage."
     relationships:
       - {type: verifies, target: RSP-REQ-153}
       - {type: verifies, target: RSP-REQ-154}
@@ -89,16 +89,16 @@ artifacts:
       - {type: verifies, target: RSP-REQ-158}
   - id: RSP-TST-128
     type: test_case
-    title: "Dashboard usability and fallback"
+    title: "Dashboard usability"
     status: in_review
     tags: [M3.1, I2]
     method: manual
     level: acceptance
-    description: "M3.1 I2: Dashboard usability and fallback"
+    description: "M3.1 I2: Dashboard usability"
     steps:
-      - "Review overview at desktop and narrow widths in Chrome, with system light/dark appearance and keyboard navigation. Disable JavaScript and inspect the essential counts, lifecycle labels, health facts, links and technical disclosure."
+      - "Review overview at desktop and narrow widths in Chrome, with system light/dark appearance and keyboard navigation. Inspect the essential counts, lifecycle labels, health facts, links and technical disclosure."
     expected:
-      - "Readable layout, consistent I1 styling and local icons; lifecycle information is not color-only; essential facts and links remain accessible without JavaScript, with any script-dependent filtering clearly distinguished; no external runtime requests or personal persistence."
+      - "Readable layout, consistent I1 styling and local icons; lifecycle information is not color-only; essential facts and links remain accessible and filtering is clear; no external runtime requests or personal persistence."
     relationships:
       - {type: verifies, target: RSP-REQ-159}
   - id: RSP-TST-129
@@ -146,16 +146,16 @@ artifacts:
       - {type: verifies, target: RSP-REQ-163}
   - id: RSP-TST-132
     type: test_case
-    title: "Catalogue visual usability and static fallback"
+    title: "Catalogue visual usability"
     status: in_review
     tags: [M3.1, I3]
     method: manual
     level: acceptance
-    description: "M3.1 I3: Catalogue visual usability and static fallback"
+    description: "M3.1 I3: Catalogue visual usability"
     steps:
-      - "Inspect desktop and narrow tables in Chrome with system themes and keyboard navigation. Disable JavaScript and inject enhancement failure; follow static pagination and artifact links. Check for duplicate lists, external requests and persistent state."
+      - "Inspect desktop and narrow tables in Chrome with system themes and keyboard navigation. Exercise pagination and artifact links. Check for duplicate lists, external requests and persistent state."
     expected:
-      - "Readable, accessible tables and controls; one visible table on successful enhancement; static pages and canonical links remain usable on failure or without scripts, with unapplied query/filter scope labeled; no external runtime dependencies or personal persistence; no inferred coverage or verification status."
+      - "Readable, accessible tables and controls; one visible interactive table; pagination and canonical links remain usable, with applied query/filter scope labeled; no external runtime dependencies or personal persistence; no inferred coverage or verification status."
     relationships:
       - {type: verifies, target: RSP-REQ-164}
   - id: RSP-TST-133

@@ -19,3 +19,5 @@
 - Follow [AI execution policy](docs/ai-execution-policy.md) and [Verification execution policy](docs/verification-execution-policy.md) from M3.1 onward.
 - Prefer targeted reads, deterministic checks and concise evidence-based reports. Do not repeat valid verification solely because a new agent performs a review.
 - Use one suitable test environment: local (existing venv and Chrome), otherwise Codex cloud, otherwise single Linux/Python GitHub Actions fallback. Preserve explicit approved verification obligations and report any conflict before changing them.
+
+- Portal consultation requires JavaScript. Do not introduce or maintain no-script fallback solely for compatibility; remove obsolete fallback code incrementally when touching the relevant feature. Preserve static hosting, local assets, offline operation and accessibility.

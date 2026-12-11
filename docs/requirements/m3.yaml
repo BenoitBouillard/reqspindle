@@ -190,10 +190,10 @@ artifacts:
       - {type: allocated_to, target: RSP-CMP-007}
   - id: RSP-REQ-084
     type: requirement
-    title: "Hybrid static portal with progressive enhancement"
+    title: "Self-contained interactive portal"
     status: approved
     milestone: M3
-    description: "ReqSpindle shall pre-generate addressable HTML with fundamental content, direct relations and provenance without JS; bundle local runtime for interactive features, selective loading; no backend, database, external API/CDN or client engineering evaluation; share architecture across modes."
+    description: "ReqSpindle shall generate a self-contained interactive web portal using HTML, CSS and JavaScript. Provide addressable pages, artifact content, direct relationships and provenance using locally bundled runtime assets. No backend, database, external API/CDN or client engineering evaluation shall be required."
     relationships:
       - {type: addresses, target: RSP-UC-017}
       - {type: allocated_to, target: RSP-CMP-007}
