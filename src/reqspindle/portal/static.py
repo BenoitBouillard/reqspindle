@@ -212,6 +212,9 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version):
     selected = {}
     for ordinal, diagnostic in enumerate(semantic["diagnostics"]):
         selected.setdefault(diagnostic["artifact_id"], []).append((ordinal, diagnostic))
+    def identity_label(identity):
+        return " · ".join(by_id[identity]["record"][key] for key in ("id", "title", "type", "status"))
+
     for identity, entry in by_id.items():
         path = routes[identity]
         record = entry["record"]
@@ -222,13 +225,13 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version):
         for edge in outgoing:
             target = edge["target"]
             related_groups.setdefault(("Outgoing", edge["type"]), []).append(
-                (routes[target], f'{target} · {by_id[target]["record"]["title"]}'))
+                (routes[target], identity_label(target)))
 
         for edge in incoming:
             source = edge["source"]
             kind = by_id[source]["record"]["relationships"][edge["edge_index"]]["type"]
             related_groups.setdefault(("Incoming", kind), []).append(
-                (routes[source], f'{source} · {by_id[source]["record"]["title"]}'))
+                (routes[source], identity_label(source)))
         related = tuple(
             (f"relationships-{direction.lower()}-{kind}", f"{direction} · {kind}", None, None, links)
             for (direction, kind), links in sorted(related_groups.items())

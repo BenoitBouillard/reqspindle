@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { createServer } from "node:http";
-import { readFile, readdir, stat } from "node:fs/promises";
+import { readFile, stat } from "node:fs/promises";
 import { extname, resolve, sep } from "node:path";
 import { chromium, webkit } from "@playwright/test";
 
@@ -19,6 +19,121 @@ const archive = async () => {
   }
   return manifest.inventory.length;
 };
+async function acceptance(page, origin, output) {
+  const panel = page.locator("#interactive");
+  const search = panel.getByLabel("Search");
+  async function expectResults(term, expected) {
+    await search.fill(term);
+    assert.deepEqual(await results(), expected);
+  }
+  async function results() {
+    return panel.locator("ol > li > a:first-child, ol > li > strong:first-child").allTextContents();
+  }
+  async function labels(terms, expected) {
+    for (const [term, ids] of terms) {
+      await search.fill(term);
+      const identities = (await results()).map(label => label.split(" · ")[0]);
+      assert.deepEqual(identities, ids, term);
+    }
+    await panel.getByRole("button", {name: "Reset"}).click();
+    assert.match(await panel.getByRole("status").textContent(), new RegExp(`^${expected} matches`));
+  }
+  await page.goto(origin + "/catalogue/index.html");
+  await panel.getByRole("status").waitFor();
+  await labels([
+    ["ＳＴＲＡＳＳＥ token", ["ALL-REQ-003", "ALL-REQ-004"]],
+    ["orangedesc", ["ALL-REQ-003"]], ["bodymark", ["ALL-REQ-003"]],
+    ["alphatag", ["ALL-REQ-003"]], ["2026-01-01t10:00:00z", ["ALL-EXE-001"]],
+    ["ALL-REQ-001", ["ALL-REQ-001"]],
+  ], 13);
+  await panel.getByLabel("Tags").selectOption(["facet-gold", "facet-blue"]);
+  await panel.getByLabel("type", {exact: true}).selectOption("requirement");
+  await search.fill("orangedesc");
+  assert.deepEqual((await results()).map(label => label.split(" · ")[0]), ["ALL-REQ-003"]);
+  await search.fill("strasse");
+  assert.deepEqual((await results()).map(label => label.split(" · ")[0]), ["ALL-REQ-003", "ALL-REQ-004"]);
+  await panel.getByLabel("type", {exact: true}).selectOption("actor");
+  assert.deepEqual(await results(), []);
+  await panel.getByRole("button", {name: "Reset"}).click();
+  assert.match(await panel.getByRole("status").textContent(), /^13 matches/);
+
+  const route = id => `/artifacts/${createHash("sha256").update(id).digest("hex")}.html`;
+  await page.goto(origin + route("ALL-REQ-003"));
+  assert.equal(await page.locator("img, iframe").count(), 0);
+  assert.match(await page.locator("#authored").locator("..").textContent(), /<script>literal payload<\/script>/);
+  assert.match(await page.locator("#normalized + pre").textContent(), /SAMPLE-NOT-A-KEY/);
+  assert(!((await page.locator("body").textContent()).includes(output)));
+  await panel.getByLabel("Direction").selectOption("outgoing");
+  await panel.getByLabel("Relationship type").selectOption("derives_from");
+  await panel.getByLabel("Sort directed edges by").selectOption("target");
+  const edges = panel.getByRole("heading", {name: "Exact directed edges"}).locator("..").locator("ul").last();
+  assert.deepEqual(await edges.getByRole("link").allTextContents(), ["ALL-REQ-003", "ALL-REQ-001"]);
+  await panel.getByRole("link", {name: "Open the visible related artifacts in the catalogue"}).click();
+  await panel.getByRole("status").waitFor();
+  assert.deepEqual((await results()).map(label => label.split(" · ")[0]), ["ALL-REQ-001"]);
+
+  await page.goto(origin + "/decomposition/index.html");
+  await panel.getByLabel("Roots").selectOption("ALL-REQ-001");
+  const branches = panel.locator("section > ul").first();
+  const shared = branches.getByRole("link", {name: "ALL-REQ-004", exact: true});
+  assert.equal(await shared.count(), 2);
+  const branch = branches.getByRole("link", {name: "ALL-REQ-002", exact: true}).locator("..");
+  await branch.locator(":scope > button").click();
+  assert.equal(await shared.count(), 1);
+  assert.match(await panel.getByRole("status").textContent(), /^4 unique artifacts/);
+  await branch.locator(":scope > button").click();
+  assert.equal(await shared.count(), 2);
+
+  await page.goto(origin + "/diagnostics/index.html");
+  await panel.getByRole("status").waitFor();
+  await expectResults("non-obsolete artifact", ["ACTIVE_ARTIFACT_REFERENCES_OBSOLETE"]);
+  await expectResults("waiver_unused", ["WAIVER_UNUSED"]);
+  await expectResults("nonexistent-message", []);
+  await search.fill("");
+  await panel.getByLabel("Outcome", {exact: true}).selectOption("waived");
+  assert.deepEqual(await results(), ["ACTIVE_ARTIFACT_REFERENCES_OBSOLETE"]);
+  await panel.getByRole("button", {name: "Reset"}).click();
+  const obsolete = "ACTIVE_ARTIFACT_REFERENCES_OBSOLETE", unused = "WAIVER_UNUSED";
+  const dimensions = [
+    ["Code", [obsolete, unused], [unused, obsolete], [obsolete, unused]],
+    ["Category", [obsolete, unused], [unused, obsolete], ["lifecycle", "waiver"]],
+    ["Severity", [unused, obsolete], [unused, obsolete], ["warning"]],
+    ["Outcome", [unused, obsolete], [obsolete, unused], ["violated", "waived"]],
+    ["Artifact", [obsolete, unused], [unused, obsolete], ["ALL-REQ-001", "ALL-REQ-002"]],
+    ["Location", [unused, obsolete], [unused, obsolete], ["all-types/artifacts/catalogue.yaml"]],
+  ];
+  for (const [dimension, ascending, descending, groups] of dimensions) {
+    await panel.getByLabel("Sort by").selectOption(dimension + ":ascending");
+    assert.deepEqual(await results(), ascending, dimension);
+    await panel.getByLabel("Sort by").selectOption(dimension + ":descending");
+    assert.deepEqual(await results(), descending, dimension);
+    await panel.getByLabel("Group by").selectOption(dimension);
+    assert.deepEqual(await panel.locator("ol h3").allTextContents(),
+      groups.map(label => label + (groups.length === 1 ? " (2)" : " (1)")), dimension);
+    assert.deepEqual((await results()).sort(), [obsolete, unused]);
+    await panel.getByLabel("Group by").selectOption("");
+  }
+
+  await page.goto(origin + "/waivers/index.html");
+  await panel.getByRole("status").waitFor();
+  await search.fill("all-req-001");
+  assert.deepEqual(await results(), ["ACTIVE_ARTIFACT_REFERENCES_OBSOLETE · ALL-REQ-001"]);
+  await panel.getByLabel("Usage").selectOption("unused");
+  assert.deepEqual(await results(), []);
+  await search.fill("");
+  assert.deepEqual(await results(), ["REQUIREMENT_WITHOUT_ALLOCATION · ALL-REQ-002"]);
+  assert.equal(await panel.getByRole("link", {name: "Matching diagnostic"}).count(), 0);
+  await panel.getByLabel("Usage").selectOption("used");
+  const rule = panel.getByRole("link", {name: "Rule", exact: true});
+  const target = panel.getByRole("link", {name: "Target", exact: true});
+  const diagnostic = panel.getByRole("link", {name: "Matching diagnostic"});
+  assert.match(await rule.getAttribute("href"), /rules\/index.html#rule-0$/);
+  assert.match(await target.getAttribute("href"), new RegExp(route("ALL-REQ-001") + "$"));
+  await diagnostic.click();
+  const hit = new URL(page.url()).hash;
+  assert.match(await page.locator(hit).textContent(), /ACTIVE_ARTIFACT_REFERENCES_OBSOLETE/);
+}
+
 const files = await archive();
 const server = createServer(async (request, response) => {
   try {
@@ -40,7 +155,7 @@ try {
     {executablePath: process.env.RSP_BROWSER_EXECUTABLE} : {});
   for (const prefix of ["", "/review/m3"]) {
     for (const javaScriptEnabled of [false, true]) {
-      const context = await browser.newContext({javaScriptEnabled, viewport: {width: 800, height: 900}});
+      const context = await browser.newContext({javaScriptEnabled, viewport: {width: prefix ? 390 : 1120, height: 900}});
       try {
         await context.route("**/*", route => {
           if (new URL(route.request().url()).origin === origin) return route.continue();
@@ -53,6 +168,8 @@ try {
         await page.goto(origin + prefix + "/index.html");
         await page.keyboard.press("Tab");
         assert.equal(await page.locator(":focus").textContent(), "Skip to content");
+        const bounds = await page.locator("body").boundingBox();
+        assert(bounds && bounds.width <= (prefix ? 390 : 1120));
         await page.getByRole("navigation", {name: "Portal"}).getByRole("link", {name: "Catalogue"}).click();
         await page.getByRole("heading", {name: "Catalogue", exact: true}).first().waitFor();
         const digest = createHash("sha256").update(id).digest("hex");
@@ -89,6 +206,7 @@ try {
           }
         }
         timings.push({prefix, javaScriptEnabled, elapsed_ms: Math.round(performance.now() - start)});
+        if (!prefix && javaScriptEnabled && process.env.RSP_ACCEPTANCE) await acceptance(page, origin, project);
       } finally { await context.close(); }
     }
   }

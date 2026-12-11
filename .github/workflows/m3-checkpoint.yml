@@ -147,10 +147,7 @@ jobs:
           python -m pip install "$RUNNER_TEMP"/m3-wheel/*.whl
           sha256sum "$RUNNER_TEMP"/m3-wheel/*.whl > "$review/wheel.sha256"
           fixture="$RUNNER_TEMP/fixture"
-          cp -R examples/all-types "$fixture"
-          git -C "$fixture" init -q
-          git -C "$fixture" add .
-          git -C "$fixture" -c user.email=tests@example.invalid -c user.name=Tests commit -qm fixture
+          python scripts/m3_acceptance_fixture.py "$fixture"
           reqspindle build --project "$fixture" --output-dir "$review/accepted" --require-publishable --format json > "$review/accepted.json"
           python scripts/verify_m3_output.py 0 "$review/accepted.json" "$review/accepted"
           printf '[ invalid\n' > "$fixture/artifacts/invalid.yaml"
@@ -161,7 +158,7 @@ jobs:
             echo "Gate accepted the intentionally rejected fixture"
             exit 1
           fi
-          node frontend/test/portal-smoke.mjs "$review/accepted" | tee "$review/browser.json"
+          RSP_ACCEPTANCE=1 node frontend/test/portal-smoke.mjs "$review/accepted" | tee "$review/browser.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

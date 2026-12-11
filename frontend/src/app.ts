@@ -51,6 +51,7 @@ function element<K extends keyof HTMLElementTagNameMap>(tag: K, value?: string) 
 }
 function labeled(control: HTMLElement, label: string) {
   const node = element("label", label + " ");
+  control.setAttribute("aria-label", label);
   node.append(control);
   return node;
 }
@@ -221,6 +222,47 @@ async function load(data: Data, kinds: ReadonlySet<string>) {
   return { documents, incomplete };
 }
 
+function drawGraph(canvas: HTMLCanvasElement, nodes: string[], edges: Edge[], roots: string[]) {
+  const rootIds = new Set(roots);
+  const columns = [nodes.filter(id => rootIds.has(id)), nodes.filter(id => !rootIds.has(id))];
+  const positions = new Map<string, {x: number; y: number}>();
+  for (const [column, ids] of columns.entries()) {
+    ids.forEach((id, row) => positions.set(id, {x: 120 + 380 * column, y: 25 + 36 * row}));
+  }
+  canvas.width = 620;
+  canvas.height = Math.max(50, 20 + 36 * Math.max(...columns.map(ids => ids.length)));
+  const context = canvas.getContext("2d");
+  if (!context) return;
+  context.strokeStyle = "#52617a";
+  for (const edge of edges) {
+    const source = positions.get(edge.source), target = positions.get(edge.target);
+    if (!source || !target) continue;
+    const dx = target.x - source.x, dy = target.y - source.y;
+    const length = Math.hypot(dx, dy);
+    if (!length) continue;
+    const vx = dx / length, vy = dy / length;
+    const offset = Math.min(87 / Math.max(Math.abs(vx), .01), 14 / Math.max(Math.abs(vy), .01));
+    const x = target.x - vx * offset, y = target.y - vy * offset;
+    context.beginPath();
+    context.moveTo(source.x + vx * offset, source.y + vy * offset);
+    context.lineTo(x, y);
+    context.lineTo(x - 9 * vx + 4 * vy, y - 9 * vy - 4 * vx);
+    context.moveTo(x, y);
+    context.lineTo(x - 9 * vx - 4 * vy, y - 9 * vy + 4 * vx);
+    context.stroke();
+  }
+  context.font = "14px system-ui";
+  context.textAlign = "center";
+  context.textBaseline = "middle";
+  for (const [id, point] of positions) {
+    context.fillStyle = rootIds.has(id) ? "#c7e6ff" : "#eef4fb";
+    context.fillRect(point.x - 87, point.y - 14, 174, 28);
+    context.strokeRect(point.x - 87, point.y - 14, 174, 28);
+    context.fillStyle = "#192637";
+    context.fillText(id, point.x, point.y, 164);
+  }
+}
+
 function graphView(parent: HTMLElement, edges: Edge[], ids: string[], initial: string,
                    hierarchy: boolean, artifacts: JsonObject[], artifact: (id: string) => string, catalogue: URL, incomplete: boolean) {
   const box = element("section");
@@ -243,7 +285,11 @@ function graphView(parent: HTMLElement, edges: Edge[], ids: string[], initial: s
   for (const [value, label] of [["source", "Source"], ["type", "Relationship type"], ["target", "Target"]]) {
     const option = element("option", label); option.value = value ?? ""; sort.append(option);
   }
-  const metadata = new Map(artifacts.map(row => [text(row.id), text(row.title)]));
+  const metadata = new Map(artifacts.map(row => [text(row.id), [row.title, row.type, row.status].map(text).join(" · ")]));
+  const drawing = element("canvas");
+  drawing.setAttribute("aria-label", "Directed graph of the visible artifacts");
+  const diagram = element("div"); diagram.className = "diagram";
+  diagram.append(drawing);
   const selection = element("div");
   selection.append(labeled(roots, "Roots"), labeled(direction, "Direction"), labeled(depth, "Depth"));
   if (!hierarchy) selection.append(labeled(type, "Relationship type"));
@@ -268,6 +314,7 @@ function graphView(parent: HTMLElement, edges: Edge[], ids: string[], initial: s
     const selectedDirection = direction.value as Direction;
     const result = explore(edges, activeRoots, selectedDirection, clamp(), type.value, collapsed);
     shown.replaceChildren(); table.replaceChildren();
+    if (!hierarchy) drawGraph(drawing, result.nodes, result.edges, activeRoots);
     const related = new Set<string>();
     const key = sort.value as keyof Edge;
     for (const edge of result.edges.sort((a, b) => order(a[key], b[key]) || compare(a, b))) {
@@ -328,7 +375,9 @@ function graphView(parent: HTMLElement, edges: Edge[], ids: string[], initial: s
     info.textContent = `${result.nodes.length} unique artifacts and ${result.edges.length} directed edges.${result.partial || incomplete ? " Some results are outside the current bounds." : ""}`;
   }
   selection.addEventListener("change", () => draw());
-  box.append(selection, info, shown, jump, element("h3", "Exact directed edges"), table);
+  box.append(selection, info);
+  if (!hierarchy) box.append(diagram);
+  box.append(shown, jump, element("h3", "Exact directed edges"), table);
   parent.append(box);
   draw();
 }
@@ -404,8 +453,13 @@ async function main(parent: HTMLElement) {
       if (availableIds.has(id)) related.push(["Target", artifact(id)]);
       for (const entry of diagnosticRows) {
         const diagnostic = object(entry.record);
-        if (diagnostic.code === row.rule && diagnostic.identity && key(object(diagnostic.identity)) === key(row)) {
+        if (!diagnostic.identity) continue;
+        const identity = object(diagnostic.identity);
+        if (diagnostic.code === row.rule && diagnostic.outcome === "waived" && key(identity) === key(row)) {
           related.push(["Matching diagnostic", diagnosticLink(entry)]);
+        }
+        if (diagnostic.code === "WAIVER_UNUSED" && key({...identity, rule: identity.waiver_rule ?? null}) === key(row)) {
+          related.push(["Waiver hygiene diagnostic", diagnosticLink(entry)]);
         }
       }
       return { id: key(row), title: `${text(row.rule)} · ${id}`, fields: [id, ...strings(row), state],

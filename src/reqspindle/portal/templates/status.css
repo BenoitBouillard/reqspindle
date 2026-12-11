@@ -45,3 +45,5 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 #interactive li button, #interactive li label { margin-inline-start: .5rem; }
 #interactive :is(button, input, select) { font: inherit; max-width: 100%; }
 #interactive :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.diagram { max-height: 32rem; overflow: auto; margin-block: .75rem; background: #fff; }
+.diagram canvas { display: block; }
