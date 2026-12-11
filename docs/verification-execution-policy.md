@@ -28,6 +28,6 @@ These are alternatives, not mandatory successive campaigns. Use the fallback for
 
 Record tested revision, environment, commands, results and skipped/not-run tests. Reuse evidence only after checking revision, change impact, environment and acceptance obligations; document the rationale. Independent review does not require independent repetition of every test. Never weaken tests to obtain a pass or report unexecuted tests as passed. Preserve requirement-to-test traceability, independent review and human approval gates.
 
-## CI transition
+## CI and portability
 
-Future routine CI should use a single Linux/Python configuration as fallback, preferably on demand rather than duplicating valid local/cloud verification. Existing milestone workflows and approved verification obligations must be inspected before changing them; preserve historical evidence and obtain explicit approval for any normative baseline change. Do not silently remove required checks.
+Use manual GitHub Actions fallback on Linux with Python 3.12.10 and Chrome. No routine OS or Python matrix. Selected design versions are Python 3.11 through 3.14; inspect dependency support and review portable Python APIs rather than claiming tested compatibility. Historical acceptance evidence remains unchanged. Preserve functional regression and security checks.
