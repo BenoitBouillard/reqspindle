@@ -181,9 +181,11 @@ artifacts:
     level: acceptance
     description: "Reduced M3 acceptance: Diagnostic explorer."
     steps:
-      - "Build fixtures with artifactless, waived, missing-outcome and clipped diagnostics; filter each dimension, follow references and export a selection."
+      - "Build fixtures with artifactless, waived, missing-outcome and clipped diagnostics; search distinguishable rule IDs and diagnostic messages; filter, sort and group by rule, category, severity, outcome, artifact and source location; follow references and export a selection."
     expected:
       - "Every M2-selected record and released field preserved exactly; filters and export match selected records; severity/outcome and completeness distinct; no inferred resolution."
+      - "For each seeded search term, the returned diagnostic identities equal the independently specified matching set, including matching artifactless records; a nonmatching term returns no records."
+      - "For each of the six dimensions, ascending and descending sorting match independently specified fixture orders (including documented ties and unavailable values); grouping matches independently specified group memberships and counts, including artifactless and missing-outcome records, without loss or duplication."
     relationships:
       - {type: verifies, target: RSP-REQ-021}
       - {type: verifies, target: RSP-REQ-076}
@@ -199,9 +201,11 @@ artifacts:
     level: acceptance
     description: "Reduced M3 acceptance: Rules, policies and waivers."
     steps:
-      - "Compare rule/policy pages and waiver views with installed catalogue, effective settings and same-run results; use used, unused and unknown examples."
+      - "Compare rule/policy pages and waiver views with installed catalogue, effective settings and same-run results; use used, unused and unknown examples; search distinguishable waiver rule IDs and target IDs, filter by usage, and follow rule, target and available matching diagnostic links."
     expected:
       - "Exact installed definitions, origins, aggregate rows and waiver identities/usage; hygiene separate; no inferred usage from missing diagnostics."
+      - "Search returns exactly the independently specified waiver identities for each seeded query; positive usage filters return exactly the used, unused or unknown fixture subsets, and combined search/filter results equal their intersection."
+      - "Rule and target links resolve to the correct canonical pages; available matching diagnostic links identify the exact associated records, without confusing hygiene diagnostics or inventing unavailable matches."
     relationships:
       - {type: verifies, target: RSP-REQ-077}
       - {type: verifies, target: RSP-REQ-078}
@@ -236,6 +240,7 @@ artifacts:
       - "Build clean and dirty fixtures with spaces and Unicode in logical paths and configured source links."
     expected:
       - "Full HEAD, source key, cleanliness and logical location preserved; safe segment encoding and dirty caveat; no incidental absolute paths or discovered remotes."
+      - "Configured source URLs retain their literal scheme and authority after substitution, including for logical path components containing reserved characters; only permitted path components are encoded."
     relationships:
       - {type: verifies, target: RSP-REQ-020}
       - {type: verifies, target: RSP-REQ-079}
@@ -252,6 +257,7 @@ artifacts:
       - "Build a valid graph, blocking-policy graph, normal invalid-data fixture, malformed/unsupported/invalid engineering configuration and invalid portal options; inject operational failure."
     expected:
       - "Complete graph only for valid complete integrity; diagnostic-only for normal invalid data with valid configuration; no successful portal for invalid configuration or operational failure; invalid portal options rejected before evaluation."
+      - "For invalid common or engineering configuration, compare available terminal validation facts against released M2 on the corresponding input; preserve established status, integrity, evaluation completeness, compliance and diagnostics without inventing unavailable facts, and produce no successful portal."
     relationships:
       - {type: verifies, target: RSP-REQ-080}
       - {type: verifies, target: RSP-REQ-105}
@@ -367,6 +373,7 @@ artifacts:
       - "Exercise legacy 0.1/0.2 config, optional portal settings, CLI overrides and invalid settings; compare historical command outputs."
     expected:
       - "Legacy behavior preserved; defaults and overrides deterministic without config writes; invalid applicable values rejected; no workspace configuration."
+      - "Compare validate, policies and rules exit codes, report versions and semantic outputs with released M1/M2 as applicable for legacy configurations. In a valid 0.3 common/engineering envelope with invalid build-only portal settings, validate and policies retain their engineering behavior; build rejects the invalid applicable settings."
     relationships:
       - {type: verifies, target: RSP-REQ-087}
   - id: RSP-TST-057
@@ -414,6 +421,7 @@ artifacts:
       - "Attempt new and empty directories, populated directories with sentinel files, source/Git paths, symlink aliases, two concurrent writers and injected write failure."
     expected:
       - "Only safe empty/new output accepted; no sentinel or source change, no overwrite/delete, no successful portal after failure; second writer cannot overwrite output."
+      - "Reject an initially nonexistent output destination matching a configured source glob before generating files, even when the path would otherwise be empty and safe; preserve occupied destination sentinels and prevent concurrent writers from overwriting output."
     relationships:
       - {type: verifies, target: RSP-REQ-090}
   - id: RSP-TST-060
