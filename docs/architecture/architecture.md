@@ -32,3 +32,7 @@ The [reduced M3 portal contract](m3-portal.md) defines the active proposed porta
 Keep external dependencies subject to license and maintenance review. Escape or sanitize author-supplied content in rendered pages, avoid opening paths outside source roots, and make hosted output usable without external asset downloads. CI packaging and static hosting can be documented without coupling the core to a Git provider or host.
 
 M1 behavior is specified by the [local input and Git contract](m1-local-input.md), the [report contract](m1-report.md) and the [versioned endpoint table](traceability.md). The package bundles all schemas and uses an offline local registry. It leaves project code and data inert during validation.
+
+## Python portability policy (2026-12-11)
+
+Design for Python 3.11 through 3.14 using portable language features, standard library and portable third-party APIs. Inspect dependency support on Windows, macOS and Linux. This is a design constraint, not a product compatibility guarantee or a multi-platform test obligation. Follow the [verification execution policy](../verification-execution-policy.md).
