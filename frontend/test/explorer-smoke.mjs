@@ -119,9 +119,10 @@ export async function explorerAcceptance(page, base) {
   await fullscreen.click();
   await fullscreenPlot.waitFor({state: "detached", timeout: 5000});
   await panel.getByRole("button", {name: "Fit graph"}).click();
-  await canvas.dblclick({position: await point(root)});
-  await page.waitForURL(detail(root));
-  await page.getByRole("link", {name: "Explore relationships", exact: true}).click();
+  await canvas.dblclick({position: await point(right)});
+  await page.waitForURL(graphUrl + "?root=" + right);
+  await panel.getByRole("button", {name: "Remove root " + right}).waitFor();
+  assert.equal(await depth.inputValue(), "1");
   await panel.getByText("Visible artifacts", {exact: true}).click();
   await select(right).press("Enter");
   await context.getByRole("heading", {name: right}).waitFor();

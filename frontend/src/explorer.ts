@@ -236,7 +236,12 @@ export function graphView(parent: HTMLElement, { nodes, edges, page, hierarchy, 
   }
   box.append(edgeList.box, jump);
   parent.append(box);
-  const canvas = renderGraph?.(plot, id => select(id, false), id => location.assign(artifact(id)));
+  const canvas = renderGraph?.(plot, id => select(id, false), id => {
+    const next = new URL(page);
+    next.search = new URLSearchParams({ root: id }).toString();
+    next.hash = "";
+    location.assign(next);
+  });
   if (!hierarchy && !canvas) {
     plot.append(element("p", "The graph renderer is unavailable. Use Visible artifacts and Exact directed edges."));
   }

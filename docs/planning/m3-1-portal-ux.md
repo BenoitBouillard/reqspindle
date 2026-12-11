@@ -121,3 +121,5 @@ I5 requirements: RSP-REQ-173–179. Acceptance cases: RSP-TST-139–142. Scope i
 The owner requested that Expand on a relationship node at the configured depth reveal one more level along that branch. The configured depth continues to apply to the rest of the graph. The selected node can be collapsed again under the existing canonical branch rules. Expansion uses the same directed tuples, filters and exploration budgets, with eight hops as the absolute maximum. The shared link records the expanded nodes and still accepts earlier links. Decomposition retains its independent occurrence controls.
 
 This follow-up extends the behavior covered by RSP-REQ-174, RSP-REQ-175, RSP-REQ-177 and RSP-REQ-178. The Chrome procedure for RSP-TST-139–141 and the bounded traversal tests cover the added behavior. Formal artifact approval remains separate.
+
+The owner requested that double-click open the Relationships page with the clicked node as its sole root. The selected ID in the context panel continues to link to the artifact detail. The Chrome procedure for RSP-TST-139 checks both paths.
