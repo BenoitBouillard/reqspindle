@@ -94,10 +94,10 @@ def _json(value):
     return render_json(value).decode("utf-8")
 
 
-def _catalogue_rows(entries, routes):
+def _catalogue_rows(entries, routes, *, detailed=False):
     return tuple(
         Row(f"artifact-{ordinal}", entry["record"]["id"], entry["record"]["title"],
-            url=routes[entry["record"]["id"]])
+            _json(entry["record"]) if detailed else None, url=routes[entry["record"]["id"]])
         for ordinal, entry in enumerate(entries)
     )
 
@@ -131,9 +131,9 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version):
     def page(path, title, *, unavailable=None, rows=(), first_row=1, pages=(),
              rows_title="Records", sections=(), links=(), record=None, source_urls=(), authored_urls=()):
         segments = path.split("/")
-        view = "artifact" if record else segments[0]
+        view = "artifact" if record else "global" if path == "index.html" else segments[0]
         artifact_type = segments[1] if view == "catalogue" and segments[1] in TYPES else ""
-        if view not in {"artifact", "catalogue", "diagnostics", "rules", "waivers", "graph", "decomposition"}:
+        if view not in {"artifact", "global", "catalogue", "diagnostics", "rules", "waivers", "graph", "decomposition"}:
             view = ""
         html = render.render(
             title=title, theme=theme, generation_id=generation_id, css=css_path, navigation=NAVIGATION,
@@ -199,7 +199,7 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version):
     catalogue = _catalogue_rows(entries, routes)
     listing("catalogue", "Catalogue", catalogue, empty="No artifacts.", links=type_links)
     for name in sorted(TYPES):
-        rows = _catalogue_rows((entry for entry in entries if entry["record"]["type"] == name), routes)
+        rows = _catalogue_rows((entry for entry in entries if entry["record"]["type"] == name), routes, detailed=True)
         listing(f"catalogue/{name}", name.replace("_", " ").capitalize(), rows,
                 empty="No artifacts of this type.", links=type_links)
     listing("graph", "Relationships", catalogue, empty="No artifacts.")
@@ -218,14 +218,21 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version):
         location = entry["location"]
         outgoing = record.get("relationships", ())
         incoming = graph["incoming"][identity]
-        related = [
-            (routes[edge["target"]], f'Outgoing {edge["type"]} · {edge["target"]}')
-            for edge in outgoing
-        ]
+        related_groups = {}
+        for edge in outgoing:
+            target = edge["target"]
+            related_groups.setdefault(("Outgoing", edge["type"]), []).append(
+                (routes[target], f'{target} · {by_id[target]["record"]["title"]}'))
+
         for edge in incoming:
             source = edge["source"]
             kind = by_id[source]["record"]["relationships"][edge["edge_index"]]["type"]
-            related.append((routes[source], f'Incoming {kind} · {source}'))
+            related_groups.setdefault(("Incoming", kind), []).append(
+                (routes[source], f'{source} · {by_id[source]["record"]["title"]}'))
+        related = tuple(
+            (f"relationships-{direction.lower()}-{kind}", f"{direction} · {kind}", None, None, links)
+            for (direction, kind), links in sorted(related_groups.items())
+        )
         diagnostic_links = [
             (("diagnostics/index.html" if ordinal < size else f"diagnostics/p/{ordinal // size + 1}.html")
              + f"#diagnostic-{ordinal}", diagnostic["code"])
@@ -261,7 +268,8 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version):
             ("overview", "Overview", None, _json({key: record[key] for key in ("id", "type", "status")}), ()),
             ("authored", "Authored content", body, _json({key: value for key, value in record.items()
                                                         if key not in {"body", "relationships"}}), ()),
-            ("relationships", "Relationships", None, _json({"outgoing": outgoing, "incoming": incoming}), related),
+            ("relationships", "Relationships", None, _json({"outgoing": outgoing, "incoming": incoming}), ()),
+            *related,
             ("diagnostics", "Selected diagnostics", None, None, diagnostic_links),
             ("provenance", "Provenance", None, _json(provenance), ()),
             ("availability", "Field availability", None, _json(availability), ()),

@@ -222,7 +222,7 @@ async function load(data: Data, kinds: ReadonlySet<string>) {
 }
 
 function graphView(parent: HTMLElement, edges: Edge[], ids: string[], initial: string,
-                   hierarchy: boolean, artifact: (id: string) => string, catalogue: URL, incomplete: boolean) {
+                   hierarchy: boolean, artifacts: JsonObject[], artifact: (id: string) => string, catalogue: URL, incomplete: boolean) {
   const box = element("section");
   box.append(element("h2", hierarchy ? "Explore decomposition" : "Explore relationships"));
   const roots = element("select");
@@ -239,9 +239,15 @@ function graphView(parent: HTMLElement, edges: Edge[], ids: string[], initial: s
     const opt = element("option", label || "All types"); opt.value = label; type.append(opt);
   }
   const depth = element("input"); depth.type = "number"; depth.min = "0"; depth.max = String(DEPTH_LIMIT); depth.value = initial ? "1" : "2";
+  const sort = element("select");
+  for (const [value, label] of [["source", "Source"], ["type", "Relationship type"], ["target", "Target"]]) {
+    const option = element("option", label); option.value = value ?? ""; sort.append(option);
+  }
+  const metadata = new Map(artifacts.map(row => [text(row.id), text(row.title)]));
   const selection = element("div");
   selection.append(labeled(roots, "Roots"), labeled(direction, "Direction"), labeled(depth, "Depth"));
   if (!hierarchy) selection.append(labeled(type, "Relationship type"));
+  selection.append(labeled(sort, "Sort directed edges by"));
   const info = status(), shown = element("ul"), table = element("ul");
   const jump = link("Open the visible related artifacts in the catalogue", catalogue.href);
   const collapsed = new Set<string>(), closedOccurrences = new Set<string>();
@@ -250,16 +256,26 @@ function graphView(parent: HTMLElement, edges: Edge[], ids: string[], initial: s
   const compare = (a: Edge, b: Edge) => order(a.source, b.source) || order(a.type, b.type) || order(a.target, b.target);
   edges.sort(compare);
 
+  function restoreFocus(key: string) {
+    draw();
+    for (const control of Array.from(shown.querySelectorAll<HTMLButtonElement>("button"))) {
+      if (control.dataset.focusKey === key) { control.focus(); break; }
+    }
+  }
+
   function draw() {
     const activeRoots = rootIds();
     const selectedDirection = direction.value as Direction;
     const result = explore(edges, activeRoots, selectedDirection, clamp(), type.value, collapsed);
     shown.replaceChildren(); table.replaceChildren();
     const related = new Set<string>();
-    for (const edge of result.edges.sort(compare)) {
+    const key = sort.value as keyof Edge;
+    for (const edge of result.edges.sort((a, b) => order(a[key], b[key]) || compare(a, b))) {
       const row = element("li");
-      row.append(link(edge.source, artifact(edge.source)), document.createTextNode(` · ${edge.type} · `),
-                 link(edge.target, artifact(edge.target)));
+      row.append(link(edge.source, artifact(edge.source)),
+                 document.createTextNode(` (${metadata.get(edge.source) ?? ""}) · ${edge.type} · `),
+                 link(edge.target, artifact(edge.target)),
+                 document.createTextNode(` (${metadata.get(edge.target) ?? ""})`));
       table.append(row);
       related.add(edge.source); related.add(edge.target);
     }
@@ -281,7 +297,11 @@ function graphView(parent: HTMLElement, edges: Edge[], ids: string[], initial: s
         const occurrence = JSON.stringify([...path, id]);
         const row = element("li"), toggle = element("button", closedOccurrences.has(occurrence) ? "Expand" : "Collapse");
         toggle.type = "button"; toggle.setAttribute("aria-expanded", String(!closedOccurrences.has(occurrence)));
-        toggle.addEventListener("click", () => { if (!closedOccurrences.delete(occurrence)) closedOccurrences.add(occurrence); draw(); });
+        toggle.dataset.focusKey = occurrence;
+        toggle.addEventListener("click", () => {
+          if (!closedOccurrences.delete(occurrence)) closedOccurrences.add(occurrence);
+          restoreFocus(occurrence);
+        });
         row.append(link(id, artifact(id)), toggle); parent.append(row);
         if (!closedOccurrences.has(occurrence) && path.length < clamp()) {
           const children = element("ul"); row.append(children);
@@ -293,11 +313,15 @@ function graphView(parent: HTMLElement, edges: Edge[], ids: string[], initial: s
     } else for (const id of result.nodes) {
       const row = element("li"), collapse = element("button", collapsed.has(id) ? "Expand" : "Collapse");
       collapse.type = "button"; collapse.setAttribute("aria-expanded", String(!collapsed.has(id)));
-      collapse.addEventListener("click", () => { if (!collapsed.delete(id)) collapsed.add(id); draw(); });
+      collapse.dataset.focusKey = id;
+      collapse.addEventListener("click", () => {
+        if (!collapsed.delete(id)) collapsed.add(id);
+        restoreFocus(id);
+      });
       const recenter = element("button", "Recenter"); recenter.type = "button";
       recenter.addEventListener("click", () => {
         for (const opt of Array.from(roots.options)) opt.selected = opt.value === id;
-        collapsed.clear(); draw();
+        collapsed.clear(); restoreFocus(id);
       });
       row.append(link(id, artifact(id)), collapse, recenter); shown.append(row);
     }
@@ -332,7 +356,7 @@ async function main(parent: HTMLElement) {
       const edge = object(item); return { source: text(edge.source), type: text(edge.type), target: text(edge.target) };
     })).filter(edge => view !== "decomposition" || edge.type === "derives_from");
     graphView(parent, edges, artifacts.map(row => text(row.id)).sort(order), artifactId ?? "",
-              view === "decomposition", artifact, new URL("catalogue/index.html", address), incomplete);
+              view === "decomposition", artifacts, artifact, new URL("catalogue/index.html", address), incomplete);
     return;
   }
   const ruleLinks = new Map(list(definitions?.catalogue).map((value, i) => [
