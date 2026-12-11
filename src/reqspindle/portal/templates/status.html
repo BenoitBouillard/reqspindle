@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="{{ theme }}" data-generation="{{ generation_id }}" data-bootstrap="{{ href(bootstrap.path) }}" data-bootstrap-sha256="{{ bootstrap.sha256 }}" data-bootstrap-size="{{ bootstrap.size }}" data-view="{{ view }}" data-artifact-id="{{ artifact_id }}" data-artifact-type="{{ artifact_type }}" data-page-size="{{ page_size }}">
+<html lang="en" data-theme="{{ theme }}" data-generation="{{ generation_id }}" data-bootstrap="{{ href(bootstrap.path) }}" data-bootstrap-sha256="{{ bootstrap.sha256 }}" data-bootstrap-size="{{ bootstrap.size }}" data-icons="{{ href(icons) }}" data-view="{{ view }}" data-artifact-id="{{ artifact_id }}" data-artifact-type="{{ artifact_type }}" data-page-size="{{ page_size }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,17 +9,20 @@
   {% if view and (graph_available or view in ("diagnostics", "rules", "waivers")) %}<script type="module" src="{{ href(js) }}"></script>{% endif %}
 </head>
 <body>
+  {% macro icon(name) -%}
+  <svg class="portal-icon" aria-hidden="true" focusable="false"><use href="{{ href(icons) }}#{{ name }}"></use></svg>
+  {%- endmacro %}
   {% macro sidebar() %}
   <nav class="domain-nav" aria-label="Portal">{% for group, links in navigation %}
     <h2>{{ group }}</h2>
-    <ul>{% for path, label in links %}
-      <li><a href="{{ href(path) }}"{% if path == page %} aria-current="page"{% elif path == active_section %} aria-current="location"{% endif %}>{{ label }}</a></li>
+    <ul>{% for path, label, name in links %}
+      <li><a class="icon-label" href="{{ href(path) }}"{% if path == page %} aria-current="page"{% elif path == active_section %} aria-current="location"{% endif %}>{{ icon(name) }}<span>{{ label }}</span></a></li>
     {% endfor %}</ul>
   {% endfor %}</nav>
   {% endmacro %}
   {% macro facts(names) %}
   <dl class="facts">{% for name in names %}
-    <div><dt>{{ name }}</dt><dd>{{ status[name] }}</dd></div>
+    <div><dt>{{ name }}</dt><dd>{% if name in status_icons %}<span class="icon-label">{{ icon(status_icons[name]) }}<span>{{ status[name] }}</span></span>{% else %}{{ status[name] }}{% endif %}</dd></div>
   {% endfor %}</dl>
   {% endmacro %}
   <a class="skip" href="#main">Skip to content</a>
@@ -28,32 +31,32 @@
     <form class="global-search" role="search" aria-label="Project artifacts" method="get" action="{{ href('catalogue/index.html') }}">
       <label class="visually-hidden" for="global-query">Search artifacts</label>
       <input id="global-query" type="search" name="q" maxlength="4096" placeholder="Search artifacts" autocomplete="off">
-      <button type="submit">Search</button>
+      <button type="submit" class="icon-label">{{ icon("search") }}<span>Search</span></button>
     </form>
   </header>
   <div class="portal-layout">
   <div class="portal-sidebar">
     <div class="desktop-sidebar">{{ sidebar() }}</div>
     <details class="mobile-sidebar">
-      <summary>Portal navigation</summary>
+      <summary><span class="icon-label">{{ icon("menu") }}<span>Portal navigation</span></span></summary>
       {{ sidebar() }}
     </details>
   </div>
   <main id="main" tabindex="-1">
     <nav class="breadcrumbs" aria-label="Breadcrumb"><ol>{% for path, label in breadcrumbs %}
-      <li>{% if path %}<a href="{{ href(path) }}">{{ label }}</a>{% else %}<span aria-current="page">{{ label }}</span>{% endif %}</li>
+      <li>{% if not loop.first %}{{ icon("chevron-right") }}{% endif %}{% if path %}<a href="{{ href(path) }}">{{ label }}</a>{% else %}<span aria-current="page">{{ label }}</span>{% endif %}</li>
     {% endfor %}</ol></nav>
     <h1>{{ title }}</h1>
     {% if page == "index.html" %}
     {% if graph_available %}<div id="interactive"></div>{% endif %}
     <div class="journeys">
       {% if graph_available %}
-      <a href="{{ href('catalogue/requirement/index.html') }}"><strong>Browse requirements</strong><span>Open requirements and their linked artifacts.</span></a>
-      <a href="{{ href('graph/index.html') }}"><strong>Trace requirements and tests</strong><span>Follow direct links between artifacts.</span></a>
+      <a href="{{ href('catalogue/requirement/index.html') }}"><strong class="icon-label">{{ icon("list-checks") }}<span>Browse requirements</span></strong><span>Open requirements and their linked artifacts.</span></a>
+      <a href="{{ href('graph/index.html') }}"><strong class="icon-label">{{ icon("network") }}<span>Trace requirements and tests</span></strong><span>Follow direct links between artifacts.</span></a>
       {% endif %}
-      <a href="{{ href('diagnostics/index.html') }}"><strong>Review validation</strong><span>Inspect errors, warnings and other diagnostics.</span></a>
+      <a href="{{ href('diagnostics/index.html') }}"><strong class="icon-label">{{ icon("activity") }}<span>Review validation</span></strong><span>Inspect errors, warnings and other diagnostics.</span></a>
     </div>
-    {% if not graph_available %}<p>Validation data is available. The engineering graph is unavailable in this build.</p>{% endif %}
+    {% if not graph_available %}<p class="icon-label">{{ icon("info") }}<span>Validation data is available. The engineering graph is unavailable in this build.</span></p>{% endif %}
     <section class="validation-summary" aria-labelledby="validation-heading">
       <h2 id="validation-heading">Validation summary</h2>
       {{ facts(summary_facts) }}
@@ -62,35 +65,35 @@
     {% if record %}
     <p id="overview" class="metadata">{{ record.id }} · {{ record.type.replace("_", " ").capitalize() }} · {{ record.status }}</p>
     {% endif %}
-    {% if page == "index.html" %}<p><a href="{{ href('provenance/index.html') }}">Source provenance</a></p>{% endif %}
+    {% if page == "index.html" %}<p><a class="icon-label" href="{{ href('provenance/index.html') }}">{{ icon("file-code") }}<span>Source provenance</span></a></p>{% endif %}
     {% if view and not record and page != "index.html" %}<div id="interactive"></div>{% endif %}
     {% if page == "catalogue/index.html" and graph_available %}
     <noscript><p>Artifact search requires JavaScript. Browse the static catalogue below.</p></noscript>
     {% endif %}
     {% for anchor, label, fragment, data, related in sections %}
     {% if anchor in ("availability", "normalized") %}
-    <details class="record-details"><summary id="{{ anchor }}">{{ label }}</summary><pre>{{ data }}</pre></details>
+    <details class="record-details"><summary id="{{ anchor }}" class="icon-label disclosure">{{ icon("chevron-right") }}<span>{{ label }}</span></summary><pre>{{ data }}</pre></details>
     {% else %}
     <section aria-labelledby="{{ anchor }}">
       <h2 id="{{ anchor }}">{{ label }}</h2>
       {% if anchor == "authored" and record.description is defined %}<p class="description">{{ record.description }}</p>{% endif %}
       {% if fragment %}{{ fragment }}{% endif %}
-      {% if anchor == "authored" and authored_urls %}<ul>{% for url, text in authored_urls %}<li><a href="{{ url }}" rel="noopener noreferrer">{{ text }}</a></li>{% endfor %}</ul>{% endif %}
+      {% if anchor == "authored" and authored_urls %}<ul>{% for url, text in authored_urls %}<li><a href="{{ url }}" rel="noopener noreferrer" class="icon-label">{{ icon("external-link") }}<span>{{ text }}</span></a></li>{% endfor %}</ul>{% endif %}
       {% if anchor == "provenance" %}
-      <ul><li><a href="{{ href('provenance/index.html') }}">Project source provenance</a></li>
-      {% for url, text in source_urls %}<li><a href="{{ url }}" rel="noopener noreferrer">{{ text }}</a></li>{% endfor %}</ul>
+      <ul><li><a class="icon-label" href="{{ href('provenance/index.html') }}">{{ icon("file-code") }}<span>Project source provenance</span></a></li>
+      {% for url, text in source_urls %}<li><a href="{{ url }}" rel="noopener noreferrer" class="icon-label">{{ icon("external-link") }}<span>{{ text }}</span></a></li>{% endfor %}</ul>
       {% endif %}
       {% if anchor == "relationships" and verifying_tests %}
       <h3 id="relationships-incoming-verifies">Tests that verify this requirement</h3>
       <ul>{% for path, text in verifying_tests %}<li><a href="{{ href(path) }}">{{ text }}</a></li>{% endfor %}</ul>
       {% endif %}
       {% if related %}<ul>{% for path, text in related %}<li><a href="{{ href(path) }}">{{ text }}</a></li>{% endfor %}</ul>{% endif %}
-      {% if data %}<details><summary>Exact record</summary><pre>{{ data }}</pre></details>{% endif %}
+      {% if data %}<details><summary class="icon-label disclosure">{{ icon("chevron-right") }}<span>Exact record</span></summary><pre>{{ data }}</pre></details>{% endif %}
     </section>
     {% endif %}
     {% endfor %}
     {% if record %}<div id="interactive"></div>{% endif %}
-    {% if unavailable %}<p>{{ unavailable }}</p>{% endif %}
+    {% if unavailable %}<p class="icon-label">{{ icon("info") }}<span>{{ unavailable }}</span></p>{% endif %}
     {% if view in ("catalogue", "diagnostics", "rules", "waivers") %}<div class="listing-fallback"{% if view == "catalogue" %} id="catalogue-fallback"{% endif %}>{% endif %}
     {% if rows %}
     <section aria-labelledby="records">
@@ -98,9 +101,9 @@
       <ol class="records" start="{{ first_row }}">{% for row in rows %}
         <li id="{{ row.anchor }}">
           <h3>{% if row.url %}<a href="{{ href(row.url) }}">{{ row.title }}</a>{% else %}{{ row.title }}{% endif %}</h3>
-          {% if row.subtitle %}<p>{{ row.subtitle }}</p>{% endif %}
+          {% if row.subtitle %}<p{% if row.icon %} class="icon-label"{% endif %}>{% if row.icon %}{{ icon(row.icon) }}<span>{{ row.subtitle }}</span>{% else %}{{ row.subtitle }}{% endif %}</p>{% endif %}
           {% if row.related %}<p>Artifact <a href="{{ href(row.related[0]) }}">{{ row.related[1] }}</a></p>{% endif %}
-          {% if row.data %}<details><summary>Exact record</summary><pre>{{ row.data }}</pre></details>{% endif %}
+          {% if row.data %}<details><summary class="icon-label disclosure">{{ icon("chevron-right") }}<span>Exact record</span></summary><pre>{{ row.data }}</pre></details>{% endif %}
         </li>
       {% endfor %}</ol>
     </section>
@@ -116,12 +119,12 @@
     <footer class="portal-footer">
       {% if page != "index.html" %}{{ facts(summary_facts) }}{% endif %}
       <details class="portal-status">
-        <summary>Validation and build details</summary>
+        <summary class="icon-label disclosure">{{ icon("chevron-right") }}<span>Validation and build details</span></summary>
         {{ facts(status | reject("in", summary_facts)) }}
         <p>Generation <code>{{ generation_id }}</code></p>
-        <p><a href="{{ href('provenance/index.html') }}">Source provenance</a></p>
+        <p><a class="icon-label" href="{{ href('provenance/index.html') }}">{{ icon("file-code") }}<span>Source provenance</span></a></p>
       </details>
-      <p class="tool-version">ReqSpindle {{ generator_version }}</p>
+      <p class="tool-version">ReqSpindle {{ generator_version }} · <a href="{{ href(notices) }}">Third-party notices</a></p>
     </footer>
   </main>
   </div>

@@ -5,11 +5,12 @@
   "scripts": {
     "typecheck": "tsc",
     "test": "node --disable-warning=ExperimentalWarning --test test/*.test.mjs",
-    "build": "esbuild src/app.ts --bundle --platform=browser --target=es2022 --format=esm --minify --legal-comments=inline --outfile=../src/reqspindle/portal/templates/portal.js"
+    "build": "node build-icons.mjs && esbuild src/app.ts --bundle --platform=browser --target=es2022 --format=esm --minify --legal-comments=inline --outfile=../src/reqspindle/portal/templates/portal.js"
   },
   "devDependencies": {
     "@playwright/test": "1.58.2",
     "esbuild": "0.27.3",
+    "lucide-static": "1.89.0",
     "typescript": "5.9.3"
   },
   "dependencies": {

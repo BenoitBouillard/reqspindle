@@ -23,36 +23,59 @@ ENVIRONMENT = Environment(
     keep_trailing_newline=True,
 )
 NAVIGATION = (
-    ("Project", (("index.html", "Overview"), ("catalogue/index.html", "All artifacts"))),
+    ("Project", (
+        ("index.html", "Overview", "layout-dashboard"),
+        ("catalogue/index.html", "All artifacts", "library-big"),
+    )),
     ("Engineering", (
-        ("catalogue/actor/index.html", "Actors"),
-        ("catalogue/use_case/index.html", "Use cases"),
-        ("catalogue/requirement/index.html", "Requirements"),
-        ("catalogue/component/index.html", "Components"),
-        ("catalogue/interface/index.html", "Interfaces"),
-        ("catalogue/decision/index.html", "Decisions"),
-        ("catalogue/risk/index.html", "Risks"),
+        ("catalogue/actor/index.html", "Actors", "users"),
+        ("catalogue/use_case/index.html", "Use cases", "workflow"),
+        ("catalogue/requirement/index.html", "Requirements", "list-checks"),
+        ("catalogue/component/index.html", "Components", "boxes"),
+        ("catalogue/interface/index.html", "Interfaces", "plug"),
+        ("catalogue/decision/index.html", "Decisions", "git-pull-request"),
+        ("catalogue/risk/index.html", "Risks", "triangle-exclamation-point"),
     )),
     ("Verification", (
-        ("catalogue/test_case/index.html", "Test cases"),
-        ("catalogue/test_execution/index.html", "Test executions"),
+        ("catalogue/test_case/index.html", "Test cases", "clipboard-check"),
+        ("catalogue/test_execution/index.html", "Test executions", "flask-conical"),
     )),
     ("Exploration", (
-        ("graph/index.html", "Relationships"),
-        ("decomposition/index.html", "Decomposition"),
+        ("graph/index.html", "Relationships", "network"),
+        ("decomposition/index.html", "Decomposition", "list-tree"),
     )),
-    ("Project management", (("catalogue/release/index.html", "Releases"),)),
+    ("Project management", (("catalogue/release/index.html", "Releases", "tag"),)),
     ("Project health", (
-        ("diagnostics/index.html", "Diagnostics"),
-        ("rules/index.html", "Rules & policies"),
-        ("waivers/index.html", "Waivers"),
+        ("diagnostics/index.html", "Diagnostics", "activity"),
+        ("rules/index.html", "Rules & policies", "shield-check"),
+        ("waivers/index.html", "Waivers", "shield-off"),
     )),
 )
-NAVIGATION_LABELS = dict(link for _, links in NAVIGATION for link in links)
+NAVIGATION_LABELS = {route: label for _, links in NAVIGATION for route, label, _ in links}
 SUMMARY_FACTS = (
     "Validation outcome", "Blocking errors", "Warnings", "Engineering integrity",
     "Policy compliance", "Evaluation", "Diagnostic completeness", "Projection",
 )
+STATE_ICONS = {
+    "success": "circle-check", "valid": "circle-check", "compliant": "circle-check",
+    "complete": "circle-check", "eligible": "circle-check",
+    "invalid": "circle-x", "failure": "circle-x", "non compliant": "circle-x", "ineligible": "circle-x",
+    "incomplete": "triangle-exclamation-point", "diagnostic only": "triangle-exclamation-point",
+    "not evaluated": "circle-question-mark", "unknown": "circle-question-mark",
+}
+SEVERITY_ICONS = {"error": "circle-x", "warning": "triangle-exclamation-point", "info": "info"}
+
+
+def _status_icons(status):
+    icons = {name: STATE_ICONS.get(str(status[name]).lower(), "circle-question-mark")
+             for name in (*SUMMARY_FACTS, "Portal mode", "Qualification if activated")}
+    for name, severity in (("Blocking errors", "error"), ("Warnings", "warning")):
+        count = status[name]
+        if isinstance(count, int):
+            icons[name] = SEVERITY_ICONS[severity] if count else "circle-check"
+    if status["Portal mode"] == "engineering":
+        icons["Portal mode"] = "info"
+    return icons
 
 
 def _location(path, title, record):
@@ -80,10 +103,16 @@ class Row:
     data: str | None = None
     url: str | None = None
     related: tuple[str, str] | None = None
+    icon: str | None = None
 
 
 def _bytes(name):
     return files("reqspindle.portal").joinpath("templates", name).read_bytes()
+
+
+def _asset(sink, name, suffix):
+    data = _bytes(name)
+    return sink.write(f"assets/{sha256(data).hexdigest()}.{suffix}", data)
 
 
 def _status(proof):
@@ -130,7 +159,8 @@ def _diagnostic_rows(records, routes):
         if route is None:
             subtitle += f' · {identity or "No artifact"}'
         yield Row(f"diagnostic-{ordinal}", record["message"], subtitle, _json(record),
-                  related=(route, identity) if route else None)
+                  related=(route, identity) if route else None,
+                  icon=SEVERITY_ICONS.get(record["severity"], "info"))
 
 
 def _json(value):
@@ -148,22 +178,23 @@ def _catalogue_rows(entries, routes, *, detailed=False):
 
 def render_status_pages(normalized, sink: StageSink, *, generator_version):
     """Emit portable no-script consultation pages into an owned sink."""
-    css = _bytes("status.css")
-    css_path = f"assets/{sha256(css).hexdigest()}.css"
-    css_entry = sink.write(css_path, css)
-    js = _bytes("portal.js")
-    js_path = f"assets/{sha256(js).hexdigest()}.js"
-    js_entry = sink.write(js_path, js)
+    css = _asset(sink, "status.css", "css")
+    js = _asset(sink, "portal.js", "js")
+    icons = _asset(sink, "icons.svg", "svg")
+    notices = sink.write("third-party-notices.txt",
+                         _bytes("THIRD_PARTY_NOTICE.txt") + b"\n" + _bytes("LUCIDE_LICENSE_NOTICE.txt"))
     template = _bytes("status.html")
     template_entry = InventoryEntry("status.html", len(template), sha256(template).hexdigest())
     proof, encoded, generation_id = generation_proof(
-        normalized, generator_version=generator_version, assets=(css_entry, js_entry), templates=(template_entry,),
+        normalized, generator_version=generator_version, assets=(css, js, icons, notices),
+        templates=(template_entry,),
     )
     sink.write(GENERATION_FILE, encoded)
     bootstrap = write_portal_data(proof, generation_id, sink)
     render = ENVIRONMENT.get_template("status.html")
     semantic = proof["input"]
     status = dict(_status(proof))
+    status_icons = _status_icons(status)
     project = semantic["facts"]["provenance"]["project"]
     theme = semantic["options"]["presentation.theme"]["value"]
     size = semantic["options"]["presentation.page_size"]["value"]
@@ -183,10 +214,11 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version):
             view = ""
         active_section, breadcrumbs = _location(path, title, record)
         html = render.render(
-            title=title, theme=theme, generation_id=generation_id, css=css_path, navigation=NAVIGATION,
+            title=title, theme=theme, generation_id=generation_id, css=css.path, navigation=NAVIGATION,
             active_section=active_section, breadcrumbs=breadcrumbs, project=project or "ReqSpindle",
             generator_version=generator_version, summary_facts=SUMMARY_FACTS,
-            bootstrap=bootstrap, js=js_path, view=view, artifact_id=record["id"] if record else "",
+            bootstrap=bootstrap, js=js.path, icons=icons.path, notices=notices.path,
+            status_icons=status_icons, view=view, artifact_id=record["id"] if record else "",
             artifact_type=artifact_type, source_urls=source_urls, authored_urls=authored_urls,
             page=path, href=lambda target: relpath(target, dirname(path) or "."), status=status,
             rows=rows, rows_title=rows_title, first_row=first_row, sections=sections,

@@ -17,3 +17,7 @@ The main region retains existing page content until the respective later increme
 [Requirements](../requirements/m3-1.yaml) and [acceptance cases](../../tests/acceptance/m3-1.yaml) use new IDs and tags M3.1/I1. The released artifact schema accepts only integer milestone labels; do not change it for this UX increment. No changes to the previously approved M3 records.
 
 Validate the derived records with the installed released CLI before implementation. Apply existing M3 regression and security checks relevant to changed presentation. Record actual visual observations and test outcomes. Do not start I2 before its design is agreed; do not publish from this branch.
+
+## I1 icon choice
+
+Use the Lucide outline icons for navigation, actions and status under [RSP-REQ-154](../requirements/m3-1.yaml). The frontend build produces a sprite containing only the icons used in the portal. The wheel ships the sprite and the upstream ISC and Feather MIT notices. Each generated portal includes the notices and uses the same local sprite from the static HTML and the enhanced controls. A shared sprite keeps the SVG geometry out of individual pages and supports navigation without JavaScript. Icons supplement the existing labels and stay outside the accessibility tree. Verify the presentation and fallback through [RSP-TST-124](../../tests/acceptance/m3-1.yaml).

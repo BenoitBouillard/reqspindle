@@ -16,8 +16,11 @@ const LIMIT = 64 * 1024 * 1024;
 const page = new URL(location.href);
 const root = document.documentElement.dataset;
 const panel = document.querySelector<HTMLElement>("#interactive");
-type View = { id: string; scope?: JsonValue; title: string; sortTitle?: string; subtitle?: string; record: JsonObject; fields: string[]; facets: Record<string, string[]>; url?: string; related?: [string, string][] };
+type View = { id: string; scope?: JsonValue; title: string; sortTitle?: string; subtitle?: string; icon?: string; record: JsonObject; fields: string[]; facets: Record<string, string[]>; url?: string; related?: [string, string][] };
 type Data = Awaited<ReturnType<typeof openPortalData>>;
+const severityIcons = new Map([
+  ["error", "circle-x"], ["warning", "triangle-exclamation-point"], ["info", "info"],
+]);
 
 function object(value: JsonValue | undefined): JsonObject {
   if (!value || typeof value !== "object" || Array.isArray(value) || value instanceof JsonNumber) {
@@ -48,6 +51,30 @@ function element<K extends keyof HTMLElementTagNameMap>(tag: K, value?: string) 
   const node = document.createElement(tag);
   if (value !== undefined) node.textContent = value;
   return node;
+}
+function withIcon<T extends HTMLElement>(node: T, name: string) {
+  if (!root.icons) return node;
+  const namespace = "http://www.w3.org/2000/svg";
+  const icon = document.createElementNS(namespace, "svg");
+  icon.classList.add("portal-icon");
+  icon.setAttribute("aria-hidden", "true");
+  icon.setAttribute("focusable", "false");
+  const use = document.createElementNS(namespace, "use");
+  use.setAttribute("href", `${root.icons}#${name}`);
+  icon.append(use);
+  node.classList.add("icon-label");
+  node.prepend(icon);
+  return node;
+}
+function action(label: string, icon: string) {
+  const control = element("button", label);
+  control.type = "button";
+  return withIcon(control, icon);
+}
+function disclosure(label: string) {
+  const summary = element("summary", label);
+  summary.classList.add("disclosure");
+  return withIcon(summary, "chevron-right");
 }
 function labeled(control: HTMLElement, label: string) {
   const node = element("label", label + " ");
@@ -110,7 +137,7 @@ function records(view: string, rows: View[], parent: HTMLElement, diagnostics: J
   }
   const controls = new Map<string, HTMLSelectElement>();
   const advanced = element("details");
-  advanced.append(element("summary", "More filters"));
+  advanced.append(disclosure("More filters"));
   const advancedControls = element("div");
   advanced.append(advancedControls);
   for (const facet of facets) {
@@ -125,7 +152,7 @@ function records(view: string, rows: View[], parent: HTMLElement, diagnostics: J
   }
   if (advancedControls.childElementCount) form.append(advanced);
   if (diagnostics !== undefined) {
-    const download = element("button", "Export selected diagnostics"); download.type = "button";
+    const download = action("Export selected diagnostics", "download");
     download.addEventListener("click", () => save({
       diagnostics: rows.filter(row => checked.has(row.id)).map(row => row.record),
       scope: {population: "selected_released_diagnostics", records: rows.filter(row => checked.has(row.id))
@@ -133,11 +160,10 @@ function records(view: string, rows: View[], parent: HTMLElement, diagnostics: J
     }));
     form.append(download);
   }
-  const reset = element("button", "Reset"); reset.type = "button";
+  const reset = action("Reset", "rotate-ccw");
   if (!compact) form.append(reset);
-  const announcement = status(), output = element("ol"), more = element("button", "Show more");
+  const announcement = status(), output = element("ol"), more = action("Show more", "plus");
   output.className = "search-results";
-  more.type = "button";
   const checked = new Set<string>();
   let count = batchSize, jump = initial;
   const indexed = rows.map(row => ({ row, id: normalized(row.id),
@@ -201,6 +227,7 @@ function records(view: string, rows: View[], parent: HTMLElement, diagnostics: J
       if (row.subtitle) {
         const subtitle = element("p", row.subtitle);
         subtitle.className = "metadata";
+        if (row.icon) withIcon(subtitle, row.icon);
         item.append(subtitle);
       }
       if (row.related?.length) {
@@ -215,12 +242,13 @@ function records(view: string, rows: View[], parent: HTMLElement, diagnostics: J
       }
       if (!compact) {
         const details = element("details");
-        details.append(element("summary", "Exact record"), element("pre", exact(row.record)));
+        details.append(disclosure("Exact record"), element("pre", exact(row.record)));
         item.append(details);
       }
       activeList.append(item);
     }
     announcement.textContent = `${matches.length} matches${incomplete ? " in the partial interactive view. Use the static pages to browse all available records." : "."}`;
+    withIcon(announcement, incomplete ? "triangle-exclamation-point" : "info");
     more.hidden = matches.length <= count;
   }
 
@@ -344,7 +372,7 @@ function graphView(parent: HTMLElement, edges: Edge[], ids: string[], initial: s
   }
   selection.append(labeled(sort, "Sort directed edges by"));
   const info = status(), shown = element("ul"), table = element("ul");
-  const jump = link("Open the visible related artifacts in the catalogue", catalogue.href);
+  const jump = withIcon(link("Open the visible related artifacts in the catalogue", catalogue.href), "arrow-right");
   const collapsed = new Set<string>(), closedOccurrences = new Set<string>();
   const rootIds = () => Array.from(roots.selectedOptions, option => option.value);
   const clamp = () => Math.min(DEPTH_LIMIT, Math.max(0, Number(depth.value) || 0));
@@ -388,8 +416,9 @@ function graphView(parent: HTMLElement, edges: Edge[], ids: string[], initial: s
         if (edge) visibleEdges.add(edge);
         const nextPath = [...path, id];
         const occurrence = JSON.stringify(nextPath);
-        const row = element("li"), toggle = element("button", closedOccurrences.has(occurrence) ? "Expand" : "Collapse");
-        toggle.type = "button"; toggle.setAttribute("aria-expanded", String(!closedOccurrences.has(occurrence)));
+        const closed = closedOccurrences.has(occurrence);
+        const row = element("li"), toggle = closed ? action("Expand", "plus") : action("Collapse", "minus");
+        toggle.setAttribute("aria-expanded", String(!closed));
         toggle.dataset.focusKey = occurrence;
         toggle.addEventListener("click", () => {
           if (!closedOccurrences.delete(occurrence)) closedOccurrences.add(occurrence);
@@ -406,14 +435,15 @@ function graphView(parent: HTMLElement, edges: Edge[], ids: string[], initial: s
       for (const id of result.nodes.slice(0, activeRoots.length)) branch(shown, id, []);
       if (occurrences > 500) result.partial = true;
     } else for (const id of result.nodes) {
-      const row = element("li"), collapse = element("button", collapsed.has(id) ? "Expand" : "Collapse");
-      collapse.type = "button"; collapse.setAttribute("aria-expanded", String(!collapsed.has(id)));
+      const closed = collapsed.has(id);
+      const row = element("li"), collapse = closed ? action("Expand", "plus") : action("Collapse", "minus");
+      collapse.setAttribute("aria-expanded", String(!closed));
       collapse.dataset.focusKey = id;
       collapse.addEventListener("click", () => {
         if (!collapsed.delete(id)) collapsed.add(id);
         restoreFocus(id);
       });
-      const recenter = element("button", "Recenter"); recenter.type = "button";
+      const recenter = action("Recenter", "crosshair");
       recenter.addEventListener("click", () => {
         for (const opt of Array.from(roots.options)) opt.selected = opt.value === id;
         collapsed.clear(); restoreFocus(id);
@@ -434,6 +464,7 @@ function graphView(parent: HTMLElement, edges: Edge[], ids: string[], initial: s
     const next = new URL(catalogue); next.search = new URLSearchParams({ ids: JSON.stringify([...related]) }).toString();
     jump.href = next.href;
     info.textContent = `${visibleNodes.size} unique artifacts and ${visibleEdges.size} directed edges.${result.partial || incomplete ? " Some results are outside the current bounds." : ""}`;
+    withIcon(info, result.partial || incomplete ? "triangle-exclamation-point" : "info");
   }
   selection.addEventListener("change", () => draw());
   box.append(selection, info);
@@ -497,6 +528,7 @@ async function main(parent: HTMLElement) {
       return {
         id: entry.ordinal instanceof JsonNumber ? entry.ordinal.token.padStart(12, "0") : "",
         title: text(diagnostic.message), sortTitle: code, subtitle: subtitle.join(" · "),
+        icon: severityIcons.get(severity) ?? "info",
         record: diagnostic, scope: entry.scope ?? null, fields: [code, text(diagnostic.message), id, ...strings(diagnostic)],
         facets: { Code: [code], Category: [categories.get(code) ?? ""], Severity: [text(diagnostic.severity)],
           Outcome: [text(diagnostic.outcome)], Artifact: [id], Source: [text(location.source)], Path: [text(location.path)],
@@ -583,5 +615,5 @@ if (panel) void main(panel).catch(() => {
   panel.replaceChildren();
   const notice = status();
   notice.textContent = "Interactive data is unavailable. The static portal remains available.";
-  panel.append(notice);
+  panel.append(withIcon(notice, "triangle-exclamation-point"));
 });

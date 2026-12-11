@@ -9,7 +9,10 @@ import { chromium, webkit } from "@playwright/test";
 const project = resolve(process.argv[2]);
 const id = process.argv[3] ?? "ALL-EXE-001";
 const term = process.argv[4] ?? "illustrative readiness run";
-const assetTypes = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".json": "application/json" };
+const assetTypes = {
+  ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".json": "application/json",
+  ".svg": "image/svg+xml", ".txt": "text/plain",
+};
 const archive = async () => {
   const manifest = JSON.parse(await readFile(resolve(project, "manifest.json"), "utf8"));
   for (const {path, size, sha256} of manifest.inventory) {
@@ -206,9 +209,25 @@ async function headerSearch(page, base, term) {
   assert.equal(new URL(page.url()).searchParams.get("q"), term);
 }
 
+async function checkIcon(label, symbol) {
+  const icon = label.locator(".portal-icon");
+  assert.equal(await icon.getAttribute("aria-hidden"), "true");
+  assert.equal(await icon.getAttribute("focusable"), "false");
+  assert.match(await icon.locator("use").getAttribute("href"), new RegExp(`assets/[a-f0-9]{64}\\.svg#${symbol}$`));
+  // An empty bounding box would indicate that the local sprite failed to render.
+  await icon.evaluate(async element => {
+    for (let frame = 0; frame < 60; frame += 1) {
+      if (element.getBBox().width > 0) return;
+      await new Promise(resolve => requestAnimationFrame(resolve));
+    }
+    throw new Error("Missing SVG sprite geometry");
+  });
+}
+
 async function diagnosticOnly(page, base, javaScriptEnabled) {
   await page.goto(base + "/index.html");
   await page.getByText("The engineering graph is unavailable in this build.", {exact: false}).waitFor();
+  await checkIcon(page.locator(".validation-summary dd").first(), "circle-x");
   assert.equal(await page.getByRole("link", {name: /Browse requirements/}).count(), 0);
   const navigation = await openNavigation(page);
   await navigation.getByRole("link", {name: "Requirements", exact: true}).click();
@@ -217,7 +236,10 @@ async function diagnosticOnly(page, base, javaScriptEnabled) {
   await page.getByRole("link", {name: /Review validation/}).click();
   assert.match(await page.locator("main").textContent(), /1000 of 1004 available/);
   assert.match(await page.locator("main").textContent(), /Diagnostic completenessIncomplete/);
-  if (!javaScriptEnabled) return;
+  if (!javaScriptEnabled) {
+    await checkIcon(page.locator(".records .icon-label").first(), "circle-x");
+    return;
+  }
   const panel = page.locator("#interactive");
   const search = panel.getByLabel("Search");
   for (const [term, count] of [["ARTIFACT_TYPE_UNKNOWN", 1000], ["type is unknown", 1000], ["no-such-diagnostic", 0]]) {
@@ -225,6 +247,7 @@ async function diagnosticOnly(page, base, javaScriptEnabled) {
     assert.match(await panel.getByRole("status").textContent(), new RegExp(`^${count} matches`));
   }
   await search.fill("");
+  await checkIcon(panel.locator(".search-results .metadata").first(), "circle-x");
   for (const dimension of ["Artifact", "Outcome"]) {
     await panel.getByLabel("Group by").selectOption(dimension);
     assert.deepEqual(await panel.locator("ol h3").allTextContents(), ["Unavailable (1000)"]);
@@ -298,6 +321,13 @@ try {
         assert.deepEqual(await nav.getByRole("heading").allTextContents(),
           ["Project", "Engineering", "Verification", "Exploration", "Project management", "Project health"]);
         assert.equal(await nav.locator('[aria-current="page"]').textContent(), "Overview");
+        await checkIcon(nav.getByRole("link", {name: "Overview", exact: true}), "layout-dashboard");
+        await checkIcon(page.getByRole("button", {name: "Search", exact: true}), "search");
+        await checkIcon(page.locator(".validation-summary dd").first(), "circle-check");
+        const notices = await page.getByRole("link", {name: "Third-party notices"}).getAttribute("href");
+        const notice = await page.request.get(new URL(notices, page.url()).href);
+        assert(notice.ok());
+        assert.match(await notice.text(), /Lucide Icons and Contributors[\s\S]*Cole Bemis/);
         const base = origin + prefix;
         const controls = page.locator("#interactive");
         if (javaScriptEnabled) {
@@ -376,6 +406,7 @@ try {
           await page.goto(origin + prefix + "/diagnostics/index.html");
           const diagnostics = page.locator("#interactive");
           await diagnostics.getByRole("button", {name: "Export selected diagnostics"}).waitFor();
+          await checkIcon(diagnostics.getByRole("button", {name: "Export selected diagnostics"}), "download");
           const first = diagnostics.getByLabel("Select", {exact: true}).first();
           if (await first.count()) {
             await first.check();

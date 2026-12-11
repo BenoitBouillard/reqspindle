@@ -134,7 +134,8 @@ jobs:
           test "$(npm --version)" = 11.19.1
           npm --prefix frontend ci --ignore-scripts --no-audit --no-fund
           npm --prefix frontend run build
-          git diff --exit-code -- src/reqspindle/portal/templates/portal.js
+          git diff --exit-code -- src/reqspindle/portal/templates/portal.js \
+            src/reqspindle/portal/templates/icons.svg src/reqspindle/portal/templates/LUCIDE_LICENSE_NOTICE.txt
           frontend/node_modules/.bin/playwright install chromium
       - name: Build and verify accepted and rejected review output
         run: |
