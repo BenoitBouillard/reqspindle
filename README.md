@@ -21,6 +21,19 @@ reqspindle policies --project . --format json
 
 The project directory must be the top level of an ordinary Git worktree with a resolvable HEAD and a root `reqspindle.yaml`. The current directory and text output are the defaults. Exit 0 means success, 1 means invalid project data or an unwaived policy error, and 2 means invocation or operational failure. Rules discovery works outside a project. Policy inspection reads the root configuration without using Git or opening artifacts. The project root and its artifacts are read-only to the validator. File links, nested repositories and external Git metadata are outside the authorized source layout. Git is inspected in a disposable, local projection with sanitized settings. Use a temporary location outside the project with enough room for the Git metadata and tracked content. [Local input contract](docs/architecture/m1-local-input.md) · [M2 report contract](docs/architecture/m2-report.md)
 
+## Build and consult the M3 portal
+
+Use an installed wheel with Git and Python on Linux or macOS. By default, the build writes to the new or empty `build/portal` directory beneath the project. Serve the result over local HTTP from its root or a nested path.
+
+```bash
+reqspindle build --project . --output-dir build/portal --format json
+python -m http.server 8000 --bind 127.0.0.1 --directory build/portal
+```
+
+Open `http://127.0.0.1:8000/`. The catalogue, detail pages and selected diagnostics are available as HTML. Search, filters and graph controls load local assets. The output tree is a standalone artifact. A second build requires another new or empty directory.
+
+For a CI gate, pass `--require-publishable`, capture stdout outside the project, and inspect both the exit code and the build result. Exit 0 means verified generation and a successful requested gate. Exit 1 means a verified local artifact with a rejected gate. Exit 2 means invocation, configuration, generation or result delivery failed. Verify the manifest digest, content fingerprint and inventory before consuming eligible output. The [restricted GitHub Actions rehearsal](.github/workflows/m3-checkpoint.yml) runs the same checks, keeps accepted and rejected review output distinct, and serves the accepted tree at root and nested paths. For GitHub Pages, an explicitly authorized release workflow would upload only the independently verified eligible tree and deploy from a protected environment.
+
 ## Develop and verify
 
 To work against the same packaged schemas as users, build and install the wheel after changing Python code or schemas. In a development virtual environment:
@@ -32,6 +45,8 @@ python -m pip install --force-reinstall dist/reqspindle-0.2.0-py3-none-any.whl
 python -m pytest -q
 reqspindle validate --project . --format json
 ```
+
+When changing browser sources, use Node 24.22.3 and npm 11.19.1. Run `npm --prefix frontend ci`, `npm --prefix frontend run typecheck`, `npm --prefix frontend run test` and `npm --prefix frontend run build` before rebuilding the wheel. The installed build command uses the packaged assets.
 
 For a clean-install check, install the wheel in a separate fresh virtual environment and invoke its `reqspindle` entry point from outside the source checkout. The tests commit isolated copies of the example layouts before validating them. Direct self-validation uses the ordinary configured worktree. Keep redirected reports outside it so they do not affect its Git state. The M2 suite reuses applicable M1 assertions through the current output contract. Run the historical suite with its installed wheel and checkout at `v0.1.0`. The [M2 verification records](docs/verification/m2/) identify the exact tested revisions.
 
