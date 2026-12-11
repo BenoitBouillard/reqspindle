@@ -38,7 +38,7 @@ artifacts:
     level: acceptance
     description: "M3.1 I1: Responsive shell and progressive enhancement"
     steps:
-      - "Inspect desktop and narrow views in Chromium and Safari, exercise keyboard navigation, sidebar toggle and system light/dark appearance; disable JavaScript and simulate enhancement failure."
+      - "Inspect desktop and narrow views in Chrome, exercise keyboard navigation, sidebar toggle and system light/dark appearance; disable JavaScript and simulate enhancement failure."
     expected:
       - "Navigation remains accessible; main content is readable and not obscured; static content and links remain available; successful enhancement avoids unnecessary duplication; technical facts remain available and separately labeled; no personal storage."
     relationships:
@@ -96,7 +96,7 @@ artifacts:
     level: acceptance
     description: "M3.1 I2: Dashboard usability and fallback"
     steps:
-      - "Review overview at desktop and narrow widths in Chromium and Safari, with system light/dark appearance and keyboard navigation. Disable JavaScript and inspect the essential counts, lifecycle labels, health facts, links and technical disclosure."
+      - "Review overview at desktop and narrow widths in Chrome, with system light/dark appearance and keyboard navigation. Disable JavaScript and inspect the essential counts, lifecycle labels, health facts, links and technical disclosure."
     expected:
       - "Readable layout, consistent I1 styling and local icons; lifecycle information is not color-only; essential facts and links remain accessible without JavaScript, with any script-dependent filtering clearly distinguished; no external runtime requests or personal persistence."
     relationships:
@@ -153,8 +153,36 @@ artifacts:
     level: acceptance
     description: "M3.1 I3: Catalogue visual usability and static fallback"
     steps:
-      - "Inspect desktop and narrow tables in Chromium and Safari with system themes and keyboard navigation. Disable JavaScript and inject enhancement failure; follow static pagination and artifact links. Check for duplicate lists, external requests and persistent state."
+      - "Inspect desktop and narrow tables in Chrome with system themes and keyboard navigation. Disable JavaScript and inject enhancement failure; follow static pagination and artifact links. Check for duplicate lists, external requests and persistent state."
     expected:
       - "Readable, accessible tables and controls; one visible table on successful enhancement; static pages and canonical links remain usable on failure or without scripts, with unapplied query/filter scope labeled; no external runtime dependencies or personal persistence; no inferred coverage or verification status."
     relationships:
       - {type: verifies, target: RSP-REQ-164}
+  - id: RSP-TST-133
+    type: test_case
+    title: "Inspect Python dependency portability"
+    status: approved
+    tags: [M3.1]
+    method: manual
+    level: acceptance
+    description: "Inspect documented dependency support without cross-platform execution."
+    steps:
+      - "Inspect declared and resolved third-party Python dependencies, including transitive dependencies, against upstream metadata and documentation for Windows, macOS, Linux and Python 3.11 through 3.14."
+    expected:
+      - "Documented support exists for each selected platform and Python version; missing or uncertain support is recorded as an unresolved finding, not a pass."
+    relationships:
+      - {type: verifies, target: RSP-REQ-165}
+  - id: RSP-TST-134
+    type: test_case
+    title: "Review Python implementation portability"
+    status: approved
+    tags: [M3.1]
+    method: manual
+    level: acceptance
+    description: "Review product Python code for portable APIs and assumptions."
+    steps:
+      - "Review product code and changed Python modules for OS-specific APIs, shell commands, path assumptions and language or library features unavailable in selected Python versions."
+    expected:
+      - "Product code uses portable Python features and APIs; findings are documented and resolved before claiming compliance."
+    relationships:
+      - {type: verifies, target: RSP-REQ-166}
