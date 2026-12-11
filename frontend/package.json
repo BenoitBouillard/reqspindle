@@ -4,10 +4,12 @@
   "type": "module",
   "scripts": {
     "typecheck": "tsc",
-    "test": "node --disable-warning=ExperimentalWarning --test test/*.test.mjs"
+    "test": "node --disable-warning=ExperimentalWarning --test test/*.test.mjs",
+    "build": "esbuild src/app.ts --bundle --platform=browser --target=es2022 --format=esm --minify --legal-comments=inline --outfile=../src/reqspindle/portal/templates/portal.js"
   },
   "devDependencies": {
     "@playwright/test": "1.58.2",
+    "esbuild": "0.27.3",
     "typescript": "5.9.3"
   },
   "dependencies": {

@@ -38,3 +38,10 @@ dd { margin: 0; overflow-wrap: anywhere; }
 pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 .skip { position: absolute; transform: translateY(-150%); }
 .skip:focus { transform: none; background: var(--surface); padding: .5rem; }
+#interactive section { padding: 1rem; border: 1px solid var(--line); background: var(--surface); }
+#interactive form, #interactive section > div { display: flex; flex-wrap: wrap; align-items: start; gap: .75rem; }
+#interactive label { display: inline-flex; flex-direction: column; max-width: 100%; }
+#interactive li { overflow-wrap: anywhere; }
+#interactive li button, #interactive li label { margin-inline-start: .5rem; }
+#interactive :is(button, input, select) { font: inherit; max-width: 100%; }
+#interactive :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }

@@ -61,7 +61,12 @@ def _status(proof):
     return (
         ("Portal mode", semantic["mode"].replace("_", " ")),
         ("Validation outcome", validation["status"]),
+        ("Artifacts", summary["artifacts"]),
+        ("Source files", summary["files"]),
         ("Blocking errors", summary["errors"]),
+        ("Warnings", summary["warnings"]),
+        ("Information", summary["infos"]),
+        ("Waived diagnostics", summary["waived"]),
         ("Engineering integrity", validation["integrity"].replace("_", " ")),
         ("Policy compliance", validation["policy_compliance"].replace("_", " ")),
         ("Evaluation", "Complete" if validation["evaluation_complete"] else "Incomplete"),
@@ -101,10 +106,13 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version):
     css = _bytes("status.css")
     css_path = f"assets/{sha256(css).hexdigest()}.css"
     css_entry = sink.write(css_path, css)
+    js = _bytes("portal.js")
+    js_path = f"assets/{sha256(js).hexdigest()}.js"
+    js_entry = sink.write(js_path, js)
     template = _bytes("status.html")
     template_entry = InventoryEntry("status.html", len(template), sha256(template).hexdigest())
     proof, encoded, generation_id = generation_proof(
-        normalized, generator_version=generator_version, assets=(css_entry,), templates=(template_entry,),
+        normalized, generator_version=generator_version, assets=(css_entry, js_entry), templates=(template_entry,),
     )
     sink.write(GENERATION_FILE, encoded)
     bootstrap = write_portal_data(proof, generation_id, sink)
@@ -120,10 +128,16 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version):
         raise ValueError("Artifact route collision")
 
     def page(path, title, *, unavailable=None, rows=(), first_row=1, pages=(),
-             rows_title="Records", sections=(), links=()):
+             rows_title="Records", sections=(), links=(), record=None, source_urls=()):
+        segments = path.split("/")
+        view = "artifact" if record else segments[0]
+        artifact_type = segments[1] if view == "catalogue" and segments[1] in TYPES else ""
+        if view not in {"artifact", "catalogue", "diagnostics", "rules", "waivers", "graph", "decomposition"}:
+            view = ""
         html = render.render(
             title=title, theme=theme, generation_id=generation_id, css=css_path, navigation=NAVIGATION,
-            bootstrap=bootstrap,
+            bootstrap=bootstrap, js=js_path, view=view, artifact_id=record["id"] if record else "",
+            artifact_type=artifact_type, source_urls=source_urls,
             page=path, href=lambda target: relpath(target, dirname(path) or "."), status=status,
             rows=rows, rows_title=rows_title, first_row=first_row, sections=sections, links=links,
             pages=pages, unavailable=unavailable,
@@ -219,15 +233,17 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version):
 
         provenance = dict(location)
         source = semantic["facts"]["provenance"]["sources"][0]
-        template = semantic["options"]["source_links.file_url"]["value"]
-        if template:
-            provenance["committed_link"] = source_link(template, source=source["key"],
-                                                       revision=source["commit"], path=location["path"])
+        source_urls = []
+        for name, label in (("file_url", "Committed source file"), ("revision_url", "Committed revision")):
+            template = semantic["options"][f"source_links.{name}"]["value"]
+            if template:
+                url = source_link(template, source=source["key"], revision=source["commit"], path=location["path"] if name == "file_url" else None)
+                source_urls.append((url, label))
         if source["workspace"] == "dirty":
             provenance["notice"] = "The committed source may differ from the working tree."
         body = render_markdown(record.get("body", ""), resolve_link=lambda _: None,
                                resolve_image=lambda _: Media(None, "Image omitted"))
-        page(path, record["title"], sections=(
+        page(path, record["title"], record=record, source_urls=source_urls, sections=(
             ("overview", "Overview", None, _json({key: record[key] for key in ("id", "type", "status")}), ()),
             ("authored", "Authored content", body, _json({key: value for key, value in record.items()
                                                         if key not in {"body", "relationships"}}), ()),

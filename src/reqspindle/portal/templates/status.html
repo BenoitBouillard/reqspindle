@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="en" data-theme="{{ theme }}" data-generation="{{ generation_id }}" data-bootstrap="{{ href(bootstrap.path) }}" data-bootstrap-sha256="{{ bootstrap.sha256 }}" data-bootstrap-size="{{ bootstrap.size }}">
+<html lang="en" data-theme="{{ theme }}" data-generation="{{ generation_id }}" data-bootstrap="{{ href(bootstrap.path) }}" data-bootstrap-sha256="{{ bootstrap.sha256 }}" data-bootstrap-size="{{ bootstrap.size }}" data-view="{{ view }}" data-artifact-id="{{ artifact_id }}" data-artifact-type="{{ artifact_type }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <title>{{ title }} · ReqSpindle</title>
   <link rel="stylesheet" href="{{ href(css) }}">
+  {% if view %}<script type="module" src="{{ href(js) }}"></script>{% endif %}
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -23,6 +24,7 @@
         <div><dt>{{ name }}</dt><dd>{{ value }}</dd></div>
       {% endfor %}</dl>
     </section>
+    {% if view %}<div id="interactive"></div>{% endif %}
     {% if links %}
     <nav aria-label="Related pages">{% for path, label in links %}<a href="{{ href(path) }}">{{ label }}</a>{% endfor %}</nav>
     {% endif %}
@@ -31,6 +33,7 @@
       <h2 id="{{ anchor }}">{{ label }}</h2>
       {% if fragment %}{{ fragment }}{% endif %}
       {% if data %}<pre>{{ data }}</pre>{% endif %}
+      {% if anchor == "provenance" and source_urls %}<ul>{% for url, text in source_urls %}<li><a href="{{ url }}" rel="noopener noreferrer">{{ text }}</a></li>{% endfor %}</ul>{% endif %}
       {% if related %}<ul>{% for path, text in related %}<li><a href="{{ href(path) }}">{{ text }}</a></li>{% endfor %}</ul>{% endif %}
     </section>
     {% endfor %}
