@@ -1,0 +1,118 @@
+{
+  "jobs": [
+    {
+      "run": 48716337132,
+      "jobs": [
+        {
+          "id": 149751682247,
+          "name": "Safari desktop consultation",
+          "conclusion": "success"
+        },
+        {
+          "id": 149751682556,
+          "name": "Acquire pinned Chromium",
+          "conclusion": "success"
+        },
+        {
+          "id": 149751682563,
+          "name": "Installed wheel on windows-2025",
+          "conclusion": "success"
+        },
+        {
+          "id": 149751682583,
+          "name": "Installed wheel on macos-15",
+          "conclusion": "success"
+        },
+        {
+          "id": 149751682637,
+          "name": "Installed wheel on ubuntu-24.04",
+          "conclusion": "success"
+        },
+        {
+          "id": 149751682663,
+          "name": "Read-only hosting rehearsal",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run": 48716337120,
+      "jobs": [
+        {
+          "id": 149751681679,
+          "name": "verify (windows-latest, 3.14)",
+          "conclusion": "success"
+        },
+        {
+          "id": 149751681967,
+          "name": "verify (ubuntu-latest, 3.11)",
+          "conclusion": "success"
+        },
+        {
+          "id": 149751681983,
+          "name": "verify (ubuntu-latest, 3.13)",
+          "conclusion": "success"
+        },
+        {
+          "id": 149751682017,
+          "name": "verify (ubuntu-latest, 3.12)",
+          "conclusion": "success"
+        },
+        {
+          "id": 149751682031,
+          "name": "verify (windows-latest, 3.11)",
+          "conclusion": "success"
+        },
+        {
+          "id": 149751682038,
+          "name": "verify (ubuntu-latest, 3.14)",
+          "conclusion": "success"
+        },
+        {
+          "id": 149751682045,
+          "name": "verify (macos-latest, 3.14)",
+          "conclusion": "success"
+        },
+        {
+          "id": 149751682088,
+          "name": "verify (macos-latest, 3.11)",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "safari": [
+    {
+      "job": 149738058594,
+      "log": [
+        "2026-12-11T04:18:25.7292350Z [command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +86d425746020870513c3bd0ec722966f4ff9dc12:refs/remotes/origin/work",
+        "2026-12-11T04:18:26.3925740Z  * [new ref]         86d425746020870513c3bd0ec722966f4ff9dc12 -> origin/work",
+        "2026-12-11T04:18:26.5826360Z 86d425746020870513c3bd0ec722966f4ff9dc12",
+        "2026-12-11T04:19:43.4352300Z   File \"/Users/runner/work/reqspindle/reqspindle/frontend/test/safari-smoke.py\", line 81, in <module>",
+        "2026-12-11T04:19:43.4396240Z   File \"/Users/runner/work/reqspindle/reqspindle/frontend/test/safari-smoke.py\", line 48, in exercise",
+        "2026-12-11T04:19:43.4528800Z     info = call(\"POST\", \"/session\", {\"capabilities\": {\"alwaysMatch\": {\"browserName\": \"safari\"}}})",
+        "2026-12-11T04:19:43.4530100Z   File \"/Users/runner/work/reqspindle/reqspindle/frontend/test/safari-smoke.py\", line 37, in call",
+        "2026-12-11T04:19:43.4554200Z TimeoutError: timed out",
+        "2026-12-11T04:19:43.4637330Z ##[error]Process completed with exit code 1."
+      ]
+    },
+    {
+      "job": 149738912851,
+      "log": [
+        "2026-12-11T04:20:28.0288520Z [command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +86d425746020870513c3bd0ec722966f4ff9dc12:refs/remotes/origin/work",
+        "2026-12-11T04:20:28.7513000Z  * [new ref]         86d425746020870513c3bd0ec722966f4ff9dc12 -> origin/work",
+        "2026-12-11T04:20:28.8480410Z 86d425746020870513c3bd0ec722966f4ff9dc12",
+        "2026-12-11T04:21:21.3475260Z {\"capabilities\": {\"safari:platformVersion\": \"15.8.2\", \"safari:automaticInspection\": false, \"webkit:WebRTC\": {\"DisableICECandidateFiltering\": false, \"DisableInsecureMediaCapture\": false}, \"webkit:alwaysAllowAutoplay\": false, \"browserVersion\": \"27.2\", \"strictFileInteractability\": false, \"browserName\": \"Safari\", \"safari:useSimulator\": false, \"safari:automaticProfiling\": false, \"setWindowRect\": true, \"acceptInsecureCerts\": false, \"safari:platformBuildVersion\": \"24H232\", \"safari:experimentalWebSocketUrl\": false, \"platformName\": \"macOS\", \"safari:diagnose\": false}, \"elapsed_ms\": 3390}"
+      ]
+    },
+    {
+      "job": 149751682247,
+      "log": [
+        "2026-12-11T04:51:32.9098020Z [command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +479fbe541b95925b80a4e04e179ede31fb2a5927:refs/remotes/origin/work",
+        "2026-12-11T04:51:33.8362090Z  * [new ref]         479fbe541b95925b80a4e04e179ede31fb2a5927 -> origin/work",
+        "2026-12-11T04:51:33.9540660Z 479fbe541b95925b80a4e04e179ede31fb2a5927",
+        "2026-12-11T04:52:34.3068600Z {\"capabilities\": {\"safari:platformVersion\": \"15.8.3\", \"safari:automaticInspection\": false, \"webkit:WebRTC\": {\"DisableICECandidateFiltering\": false, \"DisableInsecureMediaCapture\": false}, \"webkit:alwaysAllowAutoplay\": false, \"browserVersion\": \"27.2\", \"strictFileInteractability\": false, \"browserName\": \"Safari\", \"safari:useSimulator\": false, \"safari:automaticProfiling\": false, \"setWindowRect\": true, \"acceptInsecureCerts\": false, \"safari:platformBuildVersion\": \"24H241\", \"safari:experimentalWebSocketUrl\": false, \"platformName\": \"macOS\", \"safari:diagnose\": false}, \"focused_skip_link\": true, \"script_blocked_static_detail\": true, \"elapsed_ms\": 6580}"
+      ]
+    }
+  ]
+}

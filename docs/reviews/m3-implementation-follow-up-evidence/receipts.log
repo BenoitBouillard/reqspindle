@@ -1,0 +1,2 @@
+clean: exact stdout/stderr and exit 9 captured; both fixture clones use local maintenance controls
+invalid: exact stdout/stderr and exit 9 captured; both fixture clones use local maintenance controls

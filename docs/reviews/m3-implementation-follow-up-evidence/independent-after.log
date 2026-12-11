@@ -1,0 +1,8 @@
+{"label":"expanded","status":"4 unique artifacts and 4 directed edges.","visible":[1,2,3,4],"occurrencesOfSharedLeaf":2,"tuples":["2>1","3>1","4>2","4>3"],"jumpIds":[2,3,4]}
+{"label":"only 003 expanded","status":"4 unique artifacts and 3 directed edges.","visible":[1,2,3,4],"occurrencesOfSharedLeaf":1,"tuples":["2>1","3>1","4>3"],"jumpIds":[2,3,4]}
+{"label":"both collapsed","status":"3 unique artifacts and 2 directed edges.","visible":[1,2,3],"occurrencesOfSharedLeaf":0,"tuples":["2>1","3>1"],"jumpIds":[2,3]}
+{"catalogueIds":[2,3]}
+{"label":"only 002 expanded","status":"4 unique artifacts and 3 directed edges.","visible":[1,2,3,4],"occurrencesOfSharedLeaf":1,"tuples":["2>1","3>1","4>2"],"jumpIds":[2,3,4]}
+{"label":"expanded again","status":"4 unique artifacts and 4 directed edges.","visible":[1,2,3,4],"occurrencesOfSharedLeaf":2,"tuples":["2>1","3>1","4>2","4>3"],"jumpIds":[2,3,4]}
+{"label":"outgoing from shared descendant","status":"4 unique artifacts and 4 directed edges.","visible":[1,2,3,4],"occurrencesOfSharedLeaf":1,"tuples":["2>1","3>1","4>2","4>3"],"jumpIds":[1,2,3]}
+{"browser":"156.0.8078.79","external":[]}

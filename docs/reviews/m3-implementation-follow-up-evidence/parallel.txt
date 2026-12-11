@@ -1,0 +1,17 @@
+Git config override variables unset. Four workers, unique pytest base directories.
+Run 1  1 passed in 3.54s
+Run 2  1 passed in 2.32s
+Run 3  1 passed in 2.65s
+Run 4  1 passed in 3.10s
+Run 5  1 passed in 4.05s
+Run 6  1 passed in 5.05s
+Run 7  1 passed in 5.48s
+Run 8  1 passed in 4.75s
+Run 9  1 passed in 4.63s
+Run 10  1 passed in 3.67s
+Run 11  1 passed in 3.89s
+Run 12  1 passed in 3.90s
+Run 13  1 passed in 2.84s
+Run 14  1 passed in 3.41s
+Run 15  1 passed in 3.61s
+Run 16  1 passed in 3.05s
