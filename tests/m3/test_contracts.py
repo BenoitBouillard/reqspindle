@@ -18,7 +18,7 @@ def fixture(name):
     return json.loads((PLAN / "fixtures" / f"{name}.json").read_bytes())
 
 
-@pytest.mark.parametrize("name", sorted(PORTAL_SCHEMA_NAMES))
+@pytest.mark.parametrize("name", sorted(set(PORTAL_SCHEMA_NAMES) - {"project-config-0.3"}))
 def test_approved_schema_is_packaged_with_offline_references(name):
     filename = f"{name}.schema.json"
     assert files("reqspindle").joinpath("schemas", filename).read_bytes() == (

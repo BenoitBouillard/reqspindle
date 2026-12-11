@@ -5,7 +5,6 @@ import re
 from urllib.parse import quote, urlsplit
 
 from ..configuration import CommonConfiguration, V03
-from ..filesystem import patterns
 from ..report import Problem
 from ..schema import uri, validator
 
@@ -68,8 +67,6 @@ def source_link(template, *, source, revision, path=None):
 
 def resolve_portal_options(common: CommonConfiguration, overrides: PortalOverrides):
     authored = common.document.get("portal", {})
-    if not isinstance(authored, dict) or set(authored) - {"output_dir", "publication", "source_links"}:
-        raise Problem("PORTAL_CONFIG_INVALID")
     cli = {
         key: value for key, value in {
             "output_dir": overrides.output_dir,
@@ -82,17 +79,11 @@ def resolve_portal_options(common: CommonConfiguration, overrides: PortalOverrid
         if not PORTAL_OPTIONS.is_valid(candidate):
             raise Problem("PORTAL_CONFIG_INVALID")
     try:
-        # Draft 2020-12 considers 50.0 an integer, while authored scalar kinds
-        # are significant in the portal's configuration contract.
-        if any(type(value) is not int for name, value in authored.get("presentation", {}).items()
-               if name != "theme"):
-            raise ValueError("Invalid presentation option")
         links = authored.get("source_links", {})
         for key, template in links.items():
             source_link(template, source="source", revision="a" * 40,
                         path="docs/file.md" if key == "file_url" else None)
-        patterns(authored.get("resources", {}).get("include", ()))
-    except (Problem, UnicodeError, ValueError) as exc:
+    except (UnicodeError, ValueError) as exc:
         raise Problem("PORTAL_CONFIG_INVALID") from exc
 
     settings = {}

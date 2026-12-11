@@ -44,14 +44,27 @@ def test_deterministic_reports(project_factory, tmp_path):
     project = project_factory()
     other = tmp_path / "second"
     shutil.copytree(project, other)
+
+    def compare_reports(label, **runs):
+        outcomes = {(result.returncode, result.stdout, result.stderr) for result in runs.values()}
+        if len(outcomes) != 1:
+            details = []
+            for name, result in runs.items():
+                stem = tmp_path / f"{label}-{name}"
+                stem.with_suffix(".stdout").write_bytes(result.stdout)
+                stem.with_suffix(".stderr").write_bytes(result.stderr)
+                details.append(f"{name} exited {result.returncode}\n"
+                               f"stdout: {result.stdout!r}\nstderr: {result.stderr!r}")
+            pytest.fail(f"{label} reports differ, saved to {tmp_path}\n" + "\n".join(details))
+
     clean = cli(project)
-    assert clean.stdout == cli(project).stdout == cli(other).stdout
+    compare_reports("clean", original=clean, repeat=cli(project), copy=cli(other))
     payload(clean, 0)
     for folder, sequence in ((project, ["c", "a", "b"]), (other, ["b", "c", "a"])):
         for name in sequence:
             (folder / f"artifacts/{name}.yaml").write_bytes(b"bad: [")
     failed = cli(project)
-    assert failed.stdout == cli(other).stdout
+    compare_reports("invalid", original=failed, copy=cli(other))
     assert str(project).encode() not in failed.stdout
     assert codes(payload(failed, 1)) == ["YAML_INVALID"] * 3
 

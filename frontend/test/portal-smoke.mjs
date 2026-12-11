@@ -83,15 +83,49 @@ async function acceptance(page, origin, output) {
 
   await page.goto(origin + "/decomposition/index.html");
   await panel.getByLabel("Roots").selectOption("ALL-REQ-001");
-  const branches = panel.locator("section > ul").first();
-  const shared = branches.getByRole("link", {name: "ALL-REQ-004", exact: true});
-  assert.equal(await shared.count(), 2);
-  const branch = branches.getByRole("link", {name: "ALL-REQ-002", exact: true}).locator("..");
-  await branch.locator(":scope > button").click();
-  assert.equal(await shared.count(), 1);
-  assert.match(await panel.getByRole("status").textContent(), /^4 unique artifacts/);
-  await branch.locator(":scope > button").click();
-  assert.equal(await shared.count(), 2);
+  const hierarchy = panel.getByRole("heading", {name: "Explore decomposition"}).locator("..");
+  const branches = hierarchy.locator(":scope > ul").first();
+  const hierarchyEdges = hierarchy.locator(":scope > ul").last().locator("li");
+  const hierarchyJump = hierarchy.getByRole("link", {name: "Open the visible related artifacts in the catalogue"});
+  const [rootId, left, right, leaf] = [1, 2, 3, 4].map(number => `ALL-REQ-00${number}`);
+  const rootEdges = [[left, rootId], [right, rootId]];
+  const leftEdge = [leaf, left], rightEdge = [leaf, right];
+  const toggle = id => branches.getByRole("link", {name: id, exact: true}).locator("..").locator(":scope > button");
+
+  async function checkDiamond(extraEdges, leafCount) {
+    const visible = leafCount ? [rootId, left, right, leaf] : [rootId, left, right];
+    assert.deepEqual([...new Set(await branches.locator("a").allTextContents())].sort(), visible);
+    assert.equal(await branches.getByRole("link", {name: leaf, exact: true}).count(), leafCount);
+    const expectedEdges = [...rootEdges, ...extraEdges];
+    const actualEdges = await hierarchyEdges.evaluateAll(rows => rows.map(row =>
+      Array.from(row.querySelectorAll("a"), link => link.textContent)));
+    assert.deepEqual(actualEdges, expectedEdges);
+    for (const edge of await hierarchyEdges.allTextContents()) assert.match(edge, / · derives_from · /);
+    assert.equal(await hierarchy.getByRole("status").textContent(),
+      `${visible.length} unique artifacts and ${expectedEdges.length} directed edges.`);
+    const url = new URL(await hierarchyJump.getAttribute("href"));
+    assert.deepEqual(JSON.parse(url.searchParams.get("ids")).sort(), visible.slice(1));
+  }
+
+  await checkDiamond([leftEdge, rightEdge], 2);
+  await toggle(left).click();
+  await checkDiamond([rightEdge], 1);
+  await toggle(right).click();
+  await checkDiamond([], 0);
+
+  const cataloguePage = await page.context().newPage();
+  try {
+    await cataloguePage.goto(await hierarchyJump.getAttribute("href"));
+    const cataloguePanel = cataloguePage.locator("#interactive");
+    await cataloguePanel.getByRole("status").waitFor();
+    assert.deepEqual((await cataloguePanel.locator("ol > li > a:first-child").allTextContents())
+      .map(label => label.split(" · ")[0]), [left, right]);
+  } finally { await cataloguePage.close(); }
+
+  await toggle(left).click();
+  await checkDiamond([leftEdge], 1);
+  await toggle(right).click();
+  await checkDiamond([leftEdge, rightEdge], 2);
 
   await page.goto(origin + "/diagnostics/index.html");
   await panel.getByRole("status").waitFor();

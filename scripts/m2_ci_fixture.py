@@ -44,6 +44,8 @@ def main():
                                        env=environment, text=True).strip()
 
     git("init", "--quiet", "--object-format=sha1")
+    git("config", "maintenance.auto", "false")
+    git("config", "gc.auto", "0")
     git("config", "core.autocrlf", "false")
     git("add", "--all")
     git("-c", "user.name=ReqSpindle Tests", "-c", "user.email=tests@example.invalid",

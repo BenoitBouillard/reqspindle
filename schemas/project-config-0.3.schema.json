@@ -1584,11 +1584,6 @@
     "portal": {
       "type": "object",
       "properties": {
-        "project_id": {
-          "type": "string",
-          "maxLength": 36,
-          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
-        },
         "output_dir": {
           "type": "string",
           "pattern": "^(?=.*\\S)[^\\x00-\\x1f\\x7f]+$(?![\\s\\S])"
@@ -1610,35 +1605,6 @@
           "required": [],
           "additionalProperties": false
         },
-        "presentation": {
-          "type": "object",
-          "properties": {
-            "theme": {
-              "enum": [
-                "system",
-                "light",
-                "dark"
-              ]
-            },
-            "page_size": {
-              "type": "integer",
-              "minimum": 10,
-              "maximum": 250
-            },
-            "graph_nodes": {
-              "type": "integer",
-              "minimum": 2,
-              "maximum": 500
-            },
-            "graph_edges": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 1500
-            }
-          },
-          "required": [],
-          "additionalProperties": false
-        },
         "source_links": {
           "type": "object",
           "properties": {
@@ -1647,22 +1613,6 @@
             },
             "revision_url": {
               "type": "string"
-            }
-          },
-          "required": [],
-          "additionalProperties": false
-        },
-        "resources": {
-          "type": "object",
-          "properties": {
-            "include": {
-              "type": "array",
-              "items": {
-                "type": "string",
-                "maxLength": 1024
-              },
-              "maxItems": 256,
-              "uniqueItems": true
             }
           },
           "required": [],

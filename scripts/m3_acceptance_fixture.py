@@ -39,6 +39,8 @@ waivers:
     rationale: Unused waiver fixture
 """)
     subprocess.run(["git", "init", "-q", root], check=True)
+    subprocess.run(["git", "-C", root, "config", "maintenance.auto", "false"], check=True)
+    subprocess.run(["git", "-C", root, "config", "gc.auto", "0"], check=True)
     subprocess.run(["git", "-C", root, "add", "."], check=True)
     subprocess.run(["git", "-C", root, "-c", "user.email=tests@example.invalid",
                     "-c", "user.name=Tests", "commit", "-qm", "Independent fixture"], check=True)

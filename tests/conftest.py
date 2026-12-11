@@ -29,6 +29,8 @@ def project_factory(tmp_path):
         shutil.copytree(ROOT / "examples" / example, root)
         if initialize:
             git(root, "init", "-q")
+            git(root, "config", "maintenance.auto", "false")
+            git(root, "config", "gc.auto", "0")
             git(root, "config", "core.autocrlf", "false")
             if committed:
                 commit(root)

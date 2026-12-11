@@ -333,34 +333,25 @@ function graphView(parent: HTMLElement, edges: Edge[], ids: string[], initial: s
       (!exactEndpoint || edge.source === exactEndpoint || edge.target === exactEndpoint) &&
       acceptsArtifact(edge.source) && acceptsArtifact(edge.target));
     shown.replaceChildren(); table.replaceChildren();
+    const visibleNodes = new Set(hierarchy ? [] : result.nodes);
+    const visibleEdges = new Set(hierarchy ? [] : result.edges);
     if (!hierarchy) drawGraph(drawing, result.nodes, result.edges, activeRoots);
-    const related = new Set<string>();
-    const key = sort.value as keyof Edge;
-    for (const edge of result.edges.sort((a, b) => order(a[key], b[key]) || compare(a, b))) {
-      const row = element("li");
-      row.append(link(edge.source, artifact(edge.source)),
-                 document.createTextNode(` (${detail(edge.source)}) · ${edge.type} · `),
-                 link(edge.target, artifact(edge.target)),
-                 document.createTextNode(` (${detail(edge.target)})`));
-      table.append(row);
-      related.add(edge.source); related.add(edge.target);
-    }
-    for (const id of activeRoots) related.delete(id);
-    const next = new URL(catalogue); next.search = new URLSearchParams({ ids: JSON.stringify([...related]) }).toString();
-    jump.href = next.href;
     if (hierarchy) {
-      const connected = new Map<string, string[]>();
+      const connected = new Map<string, { id: string; edge: Edge }[]>();
       for (const edge of result.edges) {
         for (const [from, to, allowed] of [[edge.target, edge.source, selectedDirection !== "outgoing"],
                                            [edge.source, edge.target, selectedDirection !== "incoming"]] as const) {
           if (!allowed) continue;
-          const values = connected.get(from) ?? []; values.push(to); connected.set(from, values);
+          const values = connected.get(from) ?? []; values.push({ id: to, edge }); connected.set(from, values);
         }
       }
       let occurrences = 0;
-      function branch(parent: HTMLElement, id: string, path: string[]) {
+      function branch(parent: HTMLElement, id: string, path: string[], edge?: Edge) {
         if (occurrences++ >= 500) return;
-        const occurrence = JSON.stringify([...path, id]);
+        visibleNodes.add(id);
+        if (edge) visibleEdges.add(edge);
+        const nextPath = [...path, id];
+        const occurrence = JSON.stringify(nextPath);
         const row = element("li"), toggle = element("button", closedOccurrences.has(occurrence) ? "Expand" : "Collapse");
         toggle.type = "button"; toggle.setAttribute("aria-expanded", String(!closedOccurrences.has(occurrence)));
         toggle.dataset.focusKey = occurrence;
@@ -371,10 +362,12 @@ function graphView(parent: HTMLElement, edges: Edge[], ids: string[], initial: s
         row.append(link(id, artifact(id)), toggle); parent.append(row);
         if (!closedOccurrences.has(occurrence) && path.length < clamp()) {
           const children = element("ul"); row.append(children);
-          for (const child of connected.get(id) ?? []) if (!path.includes(child)) branch(children, child, [...path, id]);
+          for (const child of connected.get(id) ?? []) {
+            if (!nextPath.includes(child.id)) branch(children, child.id, nextPath, child.edge);
+          }
         }
       }
-      for (const id of activeRoots) branch(shown, id, []);
+      for (const id of result.nodes.slice(0, activeRoots.length)) branch(shown, id, []);
       if (occurrences > 500) result.partial = true;
     } else for (const id of result.nodes) {
       const row = element("li"), collapse = element("button", collapsed.has(id) ? "Expand" : "Collapse");
@@ -391,12 +384,25 @@ function graphView(parent: HTMLElement, edges: Edge[], ids: string[], initial: s
       });
       row.append(link(id, artifact(id)), collapse, recenter); shown.append(row);
     }
-    info.textContent = `${result.nodes.length} unique artifacts and ${result.edges.length} directed edges.${result.partial || incomplete ? " Some results are outside the current bounds." : ""}`;
+    const related = new Set(visibleNodes);
+    const key = sort.value as keyof Edge;
+    for (const edge of [...visibleEdges].sort((a, b) => order(a[key], b[key]) || compare(a, b))) {
+      const row = element("li");
+      row.append(link(edge.source, artifact(edge.source)),
+                 document.createTextNode(` (${detail(edge.source)}) · ${edge.type} · `),
+                 link(edge.target, artifact(edge.target)),
+                 document.createTextNode(` (${detail(edge.target)})`));
+      table.append(row);
+    }
+    for (const id of activeRoots) related.delete(id);
+    const next = new URL(catalogue); next.search = new URLSearchParams({ ids: JSON.stringify([...related]) }).toString();
+    jump.href = next.href;
+    info.textContent = `${visibleNodes.size} unique artifacts and ${visibleEdges.size} directed edges.${result.partial || incomplete ? " Some results are outside the current bounds." : ""}`;
   }
   selection.addEventListener("change", () => draw());
   box.append(selection, info);
   if (!hierarchy) box.append(diagram);
-  box.append(shown, jump, element("h3", "Exact directed edges"), table);
+  box.append(shown, jump, element("h3", hierarchy ? "Visible directed edges" : "Exact directed edges"), table);
   parent.append(box);
   draw();
 }
