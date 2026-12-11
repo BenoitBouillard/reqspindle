@@ -167,3 +167,11 @@ The OS-specific source confinement and portal output mechanisms are accepted exc
 The previous TST-133/134 findings remain historical observations; this approval does not retroactively convert them into passes. Record a fresh inspection disposition against the revised criteria during the targeted follow-up. No additional cross-platform campaign is required.
 
 This decision does not approve the separately proposed REQ-088, REQ-091 or TST-057 revisions, the remaining M3.1 requirements, implementation acceptance, release or publication.
+
+## Approved M3 baseline reconciliation
+
+Owner decision, 2026-12-11: the owner explicitly approved the three proposed revisions to RSP-REQ-088, RSP-REQ-091 and RSP-TST-057 ("j'approuve"). The revisions above are now incorporated into the approved M3 records, with IDs, traceability and lifecycle statuses preserved. The previous wording remains in Git history.
+
+The local raster exception is confined to RSP-REQ-171/172; all other controlled-Markdown security and exact-fidelity guarantees remain applicable. RSP-REQ-091 now specifies JavaScript-enabled static HTTP consultation and the approved Chrome verification policy without relaxing accessibility or authored-language requirements. RSP-TST-057 retains the hostile-input, external-request and fidelity assertions, complemented by RSP-TST-137/138.
+
+This approval is limited to the three baseline revisions and does not constitute approval of the remaining M3.1 in-review artifacts, independent review closure, implementation acceptance, release or publication. Confirm the revised baseline and portability reassessment during the final targeted independent review.

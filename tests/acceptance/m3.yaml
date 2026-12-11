@@ -385,9 +385,9 @@ artifacts:
     level: acceptance
     description: "Reduced M3 acceptance: Safe rendering and data fidelity."
     steps:
-      - "Use hostile Markdown/HTML/URL and authored credential-like and path-like strings, incidental environment and Git metadata; inspect output and monitor browser requests."
+      - "Use hostile Markdown/HTML/URL and authored credential-like and path-like strings, incidental environment and Git metadata; inspect output and monitor browser requests. Apply RSP-TST-137 and RSP-TST-138 alongside this regression for authorized local raster admission, rejection, inventory and publication checks."
     expected:
-      - "No executable content or automatic external fetch, including images; authored values preserved in normalized form; incidental metadata absent; authoritative graph and diagnostics exact."
+      - "No executable content or automatic external fetch, including images; only authorized validated local raster images may render under RSP-REQ-171 and RSP-REQ-172; authored values preserved in normalized form; incidental metadata absent; authoritative graph and diagnostics exact."
     relationships:
       - {type: verifies, target: RSP-REQ-088}
       - {type: verifies, target: RSP-REQ-089}
