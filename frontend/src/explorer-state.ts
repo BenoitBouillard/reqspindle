@@ -9,6 +9,7 @@ export interface Criteria {
   relations: string[];
   endpoint: string;
   closed: string[];
+  extended: string[];
   closeByDefault: boolean;
 }
 
@@ -54,7 +55,9 @@ export function readCriteria(page: URL, defaults: Criteria, hierarchy: boolean, 
       types: selection(value.types, type => !hierarchy && types.has(type), []),
       relations: selection(value.relations, kind => !hierarchy && relations.has(kind), []),
       endpoint: validEndpoint ? value.endpoint as string : "",
-      closed, closeByDefault: validMode && value.closeByDefault,
+      closed, extended: selection(value.extended === undefined ? [] : value.extended,
+        id => !hierarchy && ids.has(id), []),
+      closeByDefault: validMode && value.closeByDefault,
     }, invalid };
   } catch {
     return { criteria: defaults, invalid: true };

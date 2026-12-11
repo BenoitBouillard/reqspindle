@@ -151,12 +151,13 @@ export function graphView(parent: HTMLElement, { nodes, edges, page, hierarchy, 
   const defaultRoot = entryRoot ?? rootOptions.find(node => !hasParent.has(node.id))?.id ?? rootOptions[0]?.id;
   const defaults: Criteria = {
     roots: defaultRoot ? [defaultRoot] : [], direction: hierarchy ? "incoming" : "both",
-    depth: entryRoot ? 1 : 2, types: [], relations: [], endpoint: "", closed: [], closeByDefault: false,
+    depth: entryRoot ? 1 : 2, types: [], relations: [], endpoint: "", closed: [], extended: [], closeByDefault: false,
   };
   const entry = readCriteria(page, defaults, hierarchy, knownRoots, knownIds, new Set(types), new Set(relations), hierarchySteps);
   let criteria = entry.criteria;
   let selected = "";
   let expandable = new Set<string>();
+  let extendable = new Set<string>();
 
   const toolbar = element("div"); toolbar.className = "graph-toolbar";
   const picker = rootPicker(rootOptions, (id, checked) => {
@@ -277,17 +278,20 @@ export function graphView(parent: HTMLElement, { nodes, edges, page, hierarchy, 
     if (knownRoots.has(id) && (criteria.roots.length !== 1 || criteria.roots[0] !== id)) {
       const root = action("Set as root", "crosshair");
       root.addEventListener("click", () => {
-        update({ roots: [id], closed: [] });
+        update({ roots: [id], closed: [], extended: [] });
         context.querySelector("h3")?.focus();
       });
       actions.append(root);
     }
     const closed = criteria.closed.includes(id);
-    if (expandable.has(id) || closed) {
-      const toggle = action(closed ? "Expand" : "Collapse", closed ? "plus" : "minus");
-      toggle.setAttribute("aria-expanded", String(!closed));
+    const extension = extendable.has(id);
+    if (expandable.has(id) || closed || extension) {
+      const open = !closed && !extension;
+      const toggle = action(open ? "Collapse" : "Expand", open ? "minus" : "plus");
+      toggle.setAttribute("aria-expanded", String(open));
       toggle.addEventListener("click", () => {
-        changeBranch(id);
+        if (extension && !closed) update({ extended: [...criteria.extended, id] });
+        else changeBranch(id);
         (context.querySelector<HTMLElement>("button[aria-expanded]") ?? context.querySelector("h3"))?.focus();
       });
       actions.append(toggle);
@@ -372,11 +376,12 @@ export function graphView(parent: HTMLElement, { nodes, edges, page, hierarchy, 
     const explored = explore(edges, criteria.roots, criteria.direction, criteria.depth, "", hierarchy ? new Set() : closed,
       edge => (!relations.size || relations.has(edge.type)) &&
         (!criteria.endpoint || edge.source === criteria.endpoint || edge.target === criteria.endpoint) &&
-        acceptsArtifact(edge.source) && acceptsArtifact(edge.target));
+        acceptsArtifact(edge.source) && acceptsArtifact(edge.target), new Set(criteria.extended));
     const hierarchyResult = hierarchy
       ? decompose(explored, criteria.roots, criteria.direction, criteria.depth, criteria.closeByDefault, closed) : null;
     const visible = hierarchyResult ?? explored;
     expandable = explored.expandable;
+    extendable = explored.extendable;
     if (hierarchyResult) {
       tree.replaceChildren(); branchButtons.clear();
       renderTree(tree, hierarchyResult.tree);

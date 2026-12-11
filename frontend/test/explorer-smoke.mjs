@@ -169,10 +169,24 @@ export async function explorerAcceptance(page, base) {
   assert.equal(await direction.inputValue(), "both");
   assert.equal(await depth.inputValue(), "1");
   await direction.selectOption("incoming");
-  await setDepth(2);
   await filters.click();
   await kind("derives_from").check();
   await filters.click();
+  await select(left).click();
+  await context.getByRole("button", {name: "Expand", exact: true}).click();
+  assert.equal(await depth.inputValue(), "1");
+  assert.deepEqual(await edgeRows(), derives([...rootEdges, leftEdge]));
+  await fresh(await copyView(), async tab => {
+    assert.equal(await tab.locator(".graph-count").textContent(), await count.textContent());
+    assert.equal(await tab.getByLabel("Depth", {exact: true}).inputValue(), "1");
+    assert.deepEqual(await tab.locator(".graph-edge-table tbody tr").allTextContents(),
+      await panel.locator(".graph-edge-table tbody tr").allTextContents());
+  });
+  await context.getByRole("button", {name: "Collapse", exact: true}).click();
+  assert.deepEqual(await edgeRows(), derives(rootEdges));
+  await context.getByRole("button", {name: "Expand", exact: true}).click();
+  assert.deepEqual(await edgeRows(), derives([...rootEdges, leftEdge]));
+  await setDepth(2);
   await select(left).click();
   await context.getByRole("button", {name: "Collapse", exact: true}).click();
   assert.deepEqual(await edgeRows(), derives([...rootEdges, rightEdge]));

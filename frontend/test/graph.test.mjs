@@ -62,3 +62,18 @@ test("hierarchy occurrence omissions are explicit and use only authoritative tup
   assert.deepEqual(closed.nodes, ["root"]);
   assert.deepEqual(closed.edges, []);
 });
+
+test("frontier expansion is local and stays inside the absolute depth limit", () => {
+  const view = (extended = [], closed = []) =>
+    explore(diamond, ["A"], "incoming", 1, "derives_from", new Set(closed), undefined, new Set(extended));
+  assert.deepEqual([...view().extendable], ["B", "C"]);
+  assert.deepEqual(view(["B"]).edges, [diamond[0], diamond[1], diamond[2]]);
+  assert.deepEqual([...view(["B"]).extendable], ["C"]);
+  assert.deepEqual(view(["B", "C"], ["B"]).edges, [diamond[0], diamond[1], diamond[3]]);
+  const chain = Array.from({length: DEPTH_LIMIT + 1}, (_, i) => parent(String(i), String(i + 1)));
+  const extended = new Set(chain.map(edge => edge.source));
+  const result = explore(chain, ["0"], "outgoing", 0, "", new Set(), undefined, extended);
+  assert.equal(result.edges.length, DEPTH_LIMIT);
+  assert.equal(result.extendable.size, 0);
+  assert(result.partial);
+});

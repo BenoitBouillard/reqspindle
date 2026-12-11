@@ -115,3 +115,9 @@ Share view copies nonpersonal URL criteria sufficient to reconstruct roots, dire
 A locally bundled graph visualization library (for example Cytoscape.js) may be used for layout and interaction; library selection is an implementation decision, not a normative requirement. Keep the existing exploration logic authoritative, pin any new dependency and include applicable license notices. Preserve offline operation and security. No mandatory static fallback or JavaScript-disabled verification. Use Chrome and the local Python environment (existing venv where applicable), or the agreed cloud/Linux fallback under the current simplified verification policy.
 
 I5 requirements: RSP-REQ-173–179. Acceptance cases: RSP-TST-139–142. Scope implementation to the two explorers and minimal shared helpers needed for navigation. Preserve I1–I4 behavior and existing engineering semantics. Generate the local portal for visual review and record actual relevant test results. Do not start I6 or publish.
+
+### I5 selected-node expansion follow-up
+
+The owner requested that Expand on a relationship node at the configured depth reveal one more level along that branch. The configured depth continues to apply to the rest of the graph. The selected node can be collapsed again under the existing canonical branch rules. Expansion uses the same directed tuples, filters and exploration budgets, with eight hops as the absolute maximum. The shared link records the expanded nodes and still accepts earlier links. Decomposition retains its independent occurrence controls.
+
+This follow-up extends the behavior covered by RSP-REQ-174, RSP-REQ-175, RSP-REQ-177 and RSP-REQ-178. The Chrome procedure for RSP-TST-139–141 and the bounded traversal tests cover the added behavior. Formal artifact approval remains separate.
