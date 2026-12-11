@@ -48,7 +48,7 @@ artifacts:
     title: "Presentation and technical context"
     status: in_review
     tags: [M3.1, I1]
-    description: "The shell shall use consistent typography, spacing, controls and active navigation styles. Technical validation and build details shall remain accessible but shall not dominate ordinary consultation pages. Integrity, policy compliance and completeness shall remain independently distinguishable. Enhanced views shall not unnecessarily duplicate the static content; essential static content shall remain available on enhancement failure."
+    description: "The shell shall use consistent typography, spacing, controls and active navigation styles. Technical validation and build details shall remain accessible but shall not dominate ordinary consultation pages. Integrity, policy compliance and completeness shall remain independently distinguishable. Consultation requires JavaScript. Avoid duplicate listings and preserve explicit feedback when consultation data is unavailable."
     relationships:
       - {type: derives_from, target: RSP-REQ-065}
       - {type: derives_from, target: RSP-REQ-068}
@@ -298,7 +298,7 @@ artifacts:
     title: "Readable interactive relationship graph"
     status: in_review
     tags: [M3.1, I5]
-    description: "The relationship explorer shall display the existing bounded authoritative graph using interactive nodes labeled with canonical ID and readable title, distinguish artifact types and selected roots using visible labels or a legend, and show exact directed relationships with arrowheads and relationship types. Automatic layout, zoom, pan and fit-to-view shall support consultation without changing graph membership or authored data. Retain a keyboard-accessible textual alternative."
+    description: "The relationship explorer shall display the existing bounded authoritative graph using interactive nodes labeled with canonical ID and readable title, distinguish artifact types and selected roots using visible labels or a legend, and show exact directed relationships with arrowheads and relationship types. Automatic layout, zoom, pan and fit-to-view shall support consultation without changing graph membership or authored data. Incremental exploration shall preserve existing node positions and camera. Dragging adjusts positions within the page; Re-layout recomputes positions and fits the view. Neither positions nor camera are share criteria. Retain a keyboard-accessible textual alternative."
     relationships:
       - {type: derives_from, target: RSP-REQ-074}
       - {type: derives_from, target: RSP-REQ-091}
@@ -310,7 +310,7 @@ artifacts:
     title: "Contextual graph navigation"
     status: in_review
     tags: [M3.1, I5]
-    description: "Selecting a visible node shall expose its ID, title, type and lifecycle and contextual actions to open its canonical detail, set it as a root, and expand or collapse exploration where applicable. Double-click shall open the artifact; equivalent explicit keyboard-accessible actions shall be available. Retain multiple roots, canonical branch collapse semantics and recentering without losing nodes reachable through another enabled branch."
+    description: "Selecting a visible node shall expose its ID, title, type and lifecycle and contextual actions to open its canonical detail, set it as a root, and expand or collapse exploration where applicable. Double-click shall open Relationships with the clicked node as the sole root. Provide explicit keyboard-accessible actions for canonical artifact detail and root selection. Retain multiple roots, canonical branch collapse semantics and recentering without losing nodes reachable through another enabled branch."
     relationships:
       - {type: derives_from, target: RSP-REQ-074}
       - {type: derives_from, target: RSP-REQ-128}
@@ -322,7 +322,7 @@ artifacts:
     title: "Searchable roots and compact exploration controls"
     status: in_review
     tags: [M3.1, I5]
-    description: "The relationship and decomposition explorers shall provide root selection by ID or title with multiple roots, compact direction and depth controls, and reset to the entry view defaults. The relationship explorer shall provide combinable positive multi-selection filters for artifact and relationship types and retain the exact endpoint filter. Selected filter state shall be visible; advanced controls may be grouped in a disclosure. Use OR within each multi-selection facet and AND across facets, retaining selected roots and existing traversal semantics and bounds."
+    description: "The relationship and decomposition explorers shall provide root selection by ID or title with multiple roots, compact direction and depth controls, and reset to the entry view defaults. The relationship explorer shall provide combinable positive multi-selection filters for artifact and relationship types and retain the exact endpoint filter. Selected filter state shall be visible; advanced controls may be grouped in a disclosure. Use OR within each multi-selection facet and AND across facets, retaining selected roots and existing traversal semantics and bounds. Expanding a selected relationship node at the configured depth shall reveal one additional level on that branch within the existing exploration budgets and eight-hop ceiling. The configured depth continues to apply to other branches."
     relationships:
       - {type: derives_from, target: RSP-REQ-074}
       - {type: derives_from, target: RSP-REQ-075}
@@ -360,7 +360,7 @@ artifacts:
     title: "Shareable exploration criteria"
     status: in_review
     tags: [M3.1, I5]
-    description: "The graph and hierarchy shall support copying a safe nonpersonal URL encoding the current exploration roots, direction, depth, applicable filters and branch visibility state needed to reproduce the bounded population. Opening the URL on the same generated portal shall restore the corresponding exploration selection; invalid or unavailable state shall be indicated without unsafe navigation or silently claiming exact restoration. Preserve existing single-root links from artifact pages. No personal persistence or saved-view storage is introduced."
+    description: "The graph and hierarchy shall support copying a safe nonpersonal URL encoding the current exploration roots, direction, depth, applicable filters and branch visibility state (including selected-node expansion) needed to reproduce the bounded population. Opening the URL on the same generated portal shall restore the corresponding exploration selection; invalid or unavailable state shall be indicated without unsafe navigation or silently claiming exact restoration. Preserve existing single-root links from artifact pages. No personal persistence or saved-view storage is introduced."
     relationships:
       - {type: derives_from, target: RSP-REQ-074}
       - {type: derives_from, target: RSP-REQ-124}

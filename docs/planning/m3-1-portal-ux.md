@@ -141,3 +141,15 @@ Waivers: clickable Used, Unused and Unknown counts based on authoritative declar
 Use safe contextual links between all three pages and artifacts, preserving existing diagnostic anchors and routes where applicable. Share filter and navigation criteria through nonpersonal URLs. Use local Lucide icons, accessible labels, system theme and responsive controls. No persistent preferences, quality score, rule configuration editing, waiver creation, or client-side evaluation. Preserve diagnostic-only operation and completeness disclosures.
 
 I6 requirements: RSP-REQ-180–185. Acceptance cases: RSP-TST-143–146. Follow the current simplified verification policy (local Python/venv and Chrome, or agreed cloud/Linux fallback). Reuse existing M3 diagnostic and waiver regression checks rather than creating a parallel suite. Scope implementation to the project health pages and minimal contextual navigation helpers; preserve I1–I5. Generate the portal for visual review and record actual results. Do not start I7 or publish.
+
+## I7 integration candidate
+
+Review the complete shared shell, overview, catalogues, detail, explorers and project health views with local Chrome under the simplified verification policy. Use RSP-TST-124 for cross-view presentation checks, RSP-TST-122–146 for the integrated requirements and the applicable M1/M2/M3 regressions. Use RSP-TST-133/134 for portability inspection. Formal artifact approval and independent implementation review follow delivery of the candidate.
+
+The following wording revisions to the approved M3 baseline are proposed for review. The historical approved records keep their IDs and wording pending renewed approval.
+
+| Record | Proposed revision |
+| --- | --- |
+| RSP-REQ-088 | Keep all controlled-Markdown security and fidelity requirements. Render image references as inert text or placeholders except the authorized, validated local raster subset specified by RSP-REQ-171/172. |
+| RSP-REQ-091 | Require semantic HTML, keyboard navigation, visible focus, meaningful labels, adequate contrast, text status, responsive layout and textual graph alternatives during JavaScript-enabled static HTTP consultation. Apply the approved verification policy using Chrome. Preserve authored language and the existing accessibility scope. |
+| RSP-TST-057 | Keep the hostile input, browser request and exact-fidelity assertions. Apply RSP-TST-137/138 alongside this regression for local raster admission, rejection, inventory and publication checks. |
