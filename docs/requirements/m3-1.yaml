@@ -1,0 +1,58 @@
+schema_version: '0.1'
+artifacts:
+  - id: RSP-REQ-150
+    type: requirement
+    title: "Consistent portal shell"
+    status: in_review
+    tags: [M3.1, I1]
+    description: "All generated portal pages shall use a common header, domain sidebar, contextual breadcrumb and main content region. The header shall identify the configured project, offer global artifact search and expose the repository link only if explicitly configured."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-067}
+      - {type: derives_from, target: RSP-REQ-117}
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-151
+    type: requirement
+    title: "Domain navigation"
+    status: in_review
+    tags: [M3.1, I1]
+    description: "The sidebar shall expose Overview and All artifacts; Actors, Use cases, Requirements, Components, Interfaces, Decisions and Risks; Test cases and Test executions; Relationships and Decomposition; Releases; Diagnostics, Rules & policies and Waivers, in the approved domain grouping. The current page or applicable parent section shall be clearly identified. Empty and unavailable populations shall remain distinguishable."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-067}
+      - {type: derives_from, target: RSP-REQ-117}
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-152
+    type: requirement
+    title: "Global search entry"
+    status: in_review
+    tags: [M3.1, I1]
+    description: "Global search from the shared header shall navigate to the unified catalogue with the entered query applied using existing search semantics. The query shall be encoded safely and shall not require persistent browser storage."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-070}
+      - {type: derives_from, target: RSP-REQ-124}
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-153
+    type: requirement
+    title: "Responsive accessible shell"
+    status: in_review
+    tags: [M3.1, I1]
+    description: "The shell shall preserve readable content and keyboard navigation at desktop and narrow viewport widths; the sidebar shall be collapsible on narrow screens with an accessible control. Essential navigation and static content shall remain usable without JavaScript. Light and dark appearance shall follow the system setting."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-091}
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-154
+    type: requirement
+    title: "Presentation and technical context"
+    status: in_review
+    tags: [M3.1, I1]
+    description: "The shell shall use consistent typography, spacing, controls and active navigation styles. Technical validation and build details shall remain accessible but shall not dominate ordinary consultation pages. Integrity, policy compliance and completeness shall remain independently distinguishable. Enhanced views shall not unnecessarily duplicate the static content; essential static content shall remain available on enhancement failure."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-065}
+      - {type: derives_from, target: RSP-REQ-068}
+      - {type: derives_from, target: RSP-REQ-084}
+      - {type: derives_from, target: RSP-REQ-091}
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-008}

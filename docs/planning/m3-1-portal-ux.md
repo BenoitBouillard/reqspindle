@@ -1,0 +1,19 @@
+# M3.1 — Portal UX
+
+Owner decision, 2026-12-11: proceed incrementally with the approved UX scope, without personal customization or persistent browser state. The owner explicitly approved the I1 shell design ("Je valide cette structure"). The derived requirement and test texts are submitted for review, not yet individually approved.
+
+## Increments
+
+I1 shared shell and navigation; I2 dashboard; I3 catalogues; I4 artifact detail and safe local Markdown media; I5 graphs and hierarchy; I6 diagnostics, rules and policies; I7 integrated verification and harmonization. Design each increment before development; owner visual review after each; one final independent review. Keep existing M3 functional obligations and released compatibility. No personal workspace, favorites, history, saved views, persistent preferences, assessment, backend or release authorization.
+
+## I1 approved design
+
+Desktop: dark shared header with configured project name, global search and optional explicitly configured repository link; light/system-aware domain sidebar and main content region. Use the existing routes, data and search semantics. The navigation groups are Project (Overview, All artifacts), Engineering (Actors, Use cases, Requirements, Components, Interfaces, Decisions, Risks), Verification (Test cases, Test executions), Exploration (Relationships, Decomposition), Project management (Releases), Project health (Diagnostics, Rules & policies, Waivers). Highlight the active section and show contextual breadcrumbs. Display the actual tool version, not an invented release. On narrow screens the sidebar collapses; maintain keyboard and no-script access.
+
+The main region retains existing page content until the respective later increment. Avoid a simultaneous duplicate enhanced and static listing while preserving a usable fallback. Move detailed status/build facts into secondary disclosure; do not hide mandatory integrity, compliance or completeness information. Use system light/dark appearance. No external runtime assets or persistent preferences. If repository URL is not already explicitly available through supported configuration, omit the link in I1 rather than inventing a URL or adding configuration.
+
+## Engineering records
+
+[Requirements](../requirements/m3-1.yaml) and [acceptance cases](../../tests/acceptance/m3-1.yaml) use new IDs and tags M3.1/I1. The released artifact schema accepts only integer milestone labels; do not change it for this UX increment. No changes to the previously approved M3 records.
+
+Validate the derived records with the installed released CLI before implementation. Apply existing M3 regression and security checks relevant to changed presentation. Record actual visual observations and test outcomes. Do not start I2 before its design is agreed; do not publish from this branch.
