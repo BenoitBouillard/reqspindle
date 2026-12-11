@@ -391,13 +391,13 @@ function graphView(parent: HTMLElement, edges: Edge[], ids: string[], initial: s
 }
 
 async function main(parent: HTMLElement) {
-  const {bootstrap, bootstrapSize, bootstrapSha256, generation, view, artifactId} = root;
+  const {bootstrap, bootstrapSize, bootstrapSha256, generation, view} = root;
   if (!bootstrap || !bootstrapSize || !bootstrapSha256 || !generation || !view) return;
   const address = new URL(bootstrap, page);
   const artifact = (id: string) => new URL(`artifacts/${bytesToHex(sha256(encoder.encode(id)))}.html`, address).href;
   const data = await openPortalData(page, { path: bootstrap, size: Number(bootstrapSize), sha256: bootstrapSha256, generation });
   if (data.bootstrap.mode === "diagnostic_only" && !["diagnostics", "rules", "waivers"].includes(view)) return;
-  const graph = ["graph", "decomposition", "artifact"].includes(view);
+  const graph = ["graph", "decomposition"].includes(view);
   const kinds = new Set(graph ? ["artifact", "adjacency"] : view === "diagnostics" ? ["diagnostic", "rule", "artifact"] :
     view === "rules" ? ["rule"] : view === "waivers" ? ["waiver", "artifact", "diagnostic", "rule"] :
     ["artifact", "adjacency", "diagnostic"]);
@@ -412,7 +412,7 @@ async function main(parent: HTMLElement) {
   }));
   if (graph) {
     const visibleEdges = view === "decomposition" ? edges.filter(edge => edge.type === "derives_from") : edges;
-    graphView(parent, visibleEdges, artifacts.map(row => text(row.id)).sort(order), artifactId || (artifacts.some(row => row.id === page.searchParams.get("root")) ? page.searchParams.get("root")! : ""),
+    graphView(parent, visibleEdges, artifacts.map(row => text(row.id)).sort(order), (artifacts.some(row => row.id === page.searchParams.get("root")) ? page.searchParams.get("root")! : ""),
               view === "decomposition", artifacts, artifact, new URL("catalogue/index.html", address), incomplete);
     return;
   }

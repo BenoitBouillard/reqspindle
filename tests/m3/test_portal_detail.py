@@ -63,6 +63,12 @@ sample code
     assert len(list((out / "media").iterdir())) == 3
     assert build(project, tmp_path / "repeat", "--allow-dirty", "--require-publishable") == (code, report)
     html = (out / route("ALL-REQ-001")).read_text()
+    assert '<h2 id="authored">Description</h2>' in html
+    assert 'id="interactive"' not in html
+    assert 'data-relation="allocated_to"' in html
+    assert 'Relationship details' in html and 'lifecycle-badge' in html
+    assert 'ACTIVE_ARTIFACT_REFERENCES_OBSOLETE' in html
+    assert 'A non-obsolete artifact references an obsolete artifact.' in html
     assert html.count("<img ") == 3
     for authored in ("<h3>Diagram</h3>", "<table>", "<blockquote>", "sample code", "link unavailable",
                      "&lt;script&gt;raw payload", "Allocated to components", "Verified by"):

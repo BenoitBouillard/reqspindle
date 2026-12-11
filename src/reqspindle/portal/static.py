@@ -355,9 +355,6 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version, media
     selected = {}
     for ordinal, diagnostic in enumerate(semantic["diagnostics"]):
         selected.setdefault(diagnostic["artifact_id"], []).append((ordinal, diagnostic))
-    def identity_label(identity):
-        return " · ".join(by_id[identity]["record"][key] for key in ("id", "title", "type", "status"))
-
     documents = {}
     for entry in entries:
         documents.setdefault(entry["location"]["path"], []).append(entry["record"]["id"])
@@ -390,8 +387,8 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version, media
                     label = "Addresses use cases"
                 if direction == "Outgoing" and kind == "allocated_to" and by_id[peer]["record"]["type"] == "component":
                     label = "Allocated to components"
-            related_groups.setdefault((direction, kind, label or f"{direction} · {kind}"), []).append(
-                (routes[peer], identity_label(peer), source, target))
+            related_groups.setdefault((direction, kind, label or kind.replace("_", " ").capitalize()), []).append(
+                (routes[peer], by_id[peer]["record"], source, target))
 
         for edge in outgoing:
             add_edge("Outgoing", edge["type"], identity, edge["target"], edge["target"])
@@ -408,7 +405,7 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version, media
             groups.append((anchor, label, direction, kind, links))
         diagnostic_links = [
             (("diagnostics/index.html" if ordinal < size else f"diagnostics/p/{ordinal // size + 1}.html")
-             + f"#diagnostic-{ordinal}", diagnostic["code"])
+             + f"#diagnostic-{ordinal}", diagnostic, SEVERITY_ICONS.get(diagnostic["severity"], "info"))
             for ordinal, diagnostic in selected.get(identity, ())
         ]
 

@@ -112,7 +112,7 @@
     </section>
     {% endif %}
     {% if detail %}
-    <p id="overview" class="metadata">{{ record.id }} · {{ record.type.replace("_", " ").capitalize() }} · {{ record.status }}</p>
+    <p id="overview" class="metadata">{{ record.id }} · {{ record.type.replace("_", " ").capitalize() }} · <span class="lifecycle-badge lifecycle-{{ record.status }}">{{ record.status }}</span></p>
     <div class="detail-actions" aria-label="Artifact actions">
       <button type="button" class="icon-label" data-copy="id">{{ icon("copy") }}<span>Copy ID</span></button>
       <button type="button" class="icon-label" data-copy="link">{{ icon("copy") }}<span>Copy link</span></button>
@@ -124,7 +124,7 @@
     <div class="artifact-detail">
       <div class="detail-primary">
         <section aria-labelledby="authored">
-          <h2 id="authored">Authored content</h2>
+          <h2 id="authored">Description</h2>
           <p class="description">{{ record.description }}</p>
           {% if detail.primary %}{{ fields(detail.primary) }}{% endif %}
           {% for url, text in authored_urls %}<p><a href="{{ url }}" rel="noopener noreferrer" class="icon-label">{{ icon("external-link") }}<span>{{ text }}</span></a></p>{% endfor %}
@@ -134,15 +134,15 @@
           <h2 id="relationships">Relationships</h2>
           {% if not detail.groups %}<p>No direct relationships.</p>{% endif %}
           {% for anchor, label, direction, kind, links in detail.groups %}
-          <h3 id="{{ anchor }}">{{ label }}</h3>
+          <h3 id="{{ anchor }}" class="icon-label">{{ icon("network") }}<span>{{ label }}</span><span class="relationship-count" aria-label="{{ links|length }} relationships">{{ links|length }}</span></h3>
           <ul class="detail-relationships">
-            {% for path, text, source, target in links %}
-            <li data-source="{{ source }}" data-target="{{ target }}" data-relation="{{ kind }}"><a href="{{ href(path) }}">{{ text }}</a><small>{{ direction }} · {{ kind }}</small></li>
+            {% for path, peer, source, target in links %}
+            <li data-source="{{ source }}" data-target="{{ target }}" data-relation="{{ kind }}"><a class="relationship-row" href="{{ href(path) }}" aria-label="{{ peer.id }} · {{ peer.title }} · {{ peer.type }} · {{ peer.status }}"><code>{{ peer.id }}</code><span>{{ peer.title }}</span><span class="lifecycle-badge lifecycle-{{ peer.status }}">{{ peer.status }}</span></a></li>
             {% endfor %}
           </ul>
+          <details class="relationship-technical"><summary>Relationship details</summary><p>{{ direction }} · <code>{{ kind }}</code></p><ul>{% for path, peer, source, target in links %}<li>{{ source }} → {{ target }}</li>{% endfor %}</ul></details>
           {% endfor %}
         </section>
-        <div id="interactive"></div>
       </div>
       <aside class="detail-context" aria-label="Artifact context">
         <section>
@@ -152,7 +152,7 @@
         <section>
           <h2 id="diagnostics">Selected diagnostics</h2>
           {% if not detail.diagnostics_complete %}<p>Diagnostic selection is incomplete.</p>{% endif %}
-          {% if detail.diagnostics %}<ul>{% for path, text in detail.diagnostics %}<li><a href="{{ href(path) }}">{{ text }}</a></li>{% endfor %}</ul>
+          {% if detail.diagnostics %}<ul class="detail-diagnostics">{% for path, diagnostic, glyph in detail.diagnostics %}<li><span class="icon-label">{{ icon(glyph) }}<strong>{{ diagnostic.severity|capitalize }}</strong></span><a href="{{ href(path) }}">{{ diagnostic.message }}</a><code>{{ diagnostic.code }}</code></li>{% endfor %}</ul>
           {% elif detail.diagnostics_complete %}<p>No selected diagnostics for this artifact.</p>{% endif %}
         </section>
         <section>

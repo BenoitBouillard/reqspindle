@@ -192,6 +192,8 @@ async function acceptance(page, origin, output) {
   await page.getByLabel("Artifact actions").getByRole("link", {name: "Decomposition", exact: true}).click();
   assert.equal(await panel.getByLabel("Roots").inputValue(), "ALL-REQ-003");
   await page.goto(origin + route("ALL-REQ-003"));
+  assert.equal(await panel.count(), 0);
+  await page.getByRole("link", {name: "Explore relationships", exact: true}).click();
   await panel.getByLabel("Direction").selectOption("outgoing");
   await panel.getByLabel("Relationship type").selectOption("derives_from");
   await panel.getByLabel("Sort directed edges by").selectOption("target");
@@ -576,6 +578,7 @@ try {
       }
       await page.goto(artifact);
       {
+        await page.getByRole("link", {name: "Explore relationships", exact: true}).click();
         await controls.getByRole("heading", {name: "Exact directed edges"}).waitFor();
         const jump = controls.getByRole("link", {name: "Open the visible related artifacts in the catalogue"});
         await jump.click();
