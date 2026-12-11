@@ -12,14 +12,21 @@ import threading
 import time
 from urllib.error import URLError
 from urllib.request import Request, urlopen
+from urllib.parse import urlsplit
 
 
 @contextmanager
 def serve(directory):
-    def handler(*args):
-        return SimpleHTTPRequestHandler(*args, directory=directory)
+    class Handler(SimpleHTTPRequestHandler):
+        def __init__(self, *args):
+            super().__init__(*args, directory=directory)
 
-    with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
+        def end_headers(self):
+            if urlsplit(self.path).query == "scripts=blocked":
+                self.send_header("Content-Security-Policy", "script-src 'none'")
+            super().end_headers()
+
+    with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
         thread = threading.Thread(target=server.serve_forever)
         thread.start()
         try:
@@ -81,7 +88,15 @@ def exercise(origin, driver):
         }]})
         current_url = call("GET", session + "/url")
         assert current_url.endswith("#main"), current_url
+        call("POST", session + "/url", {"url": f"{origin}/artifacts/{identity}.html?scripts=blocked"})
+        static = call("POST", session + "/execute/sync", {"args": [], "script": """
+            return document.querySelector("#interactive").childElementCount === 0 &&
+                   document.querySelector("#normalized + pre").textContent.includes("ALL-EXE-001") &&
+                   Number.isInteger(window.innerWidth);
+        """})
+        assert static, "Script-blocked Safari did not show the static detail"
         print(json.dumps({"capabilities": info["capabilities"], "focused_skip_link": keyboard,
+                          "script_blocked_static_detail": static,
                           "elapsed_ms": round(1000 * (time.monotonic() - start))}))
     finally:
         call("DELETE", session)
