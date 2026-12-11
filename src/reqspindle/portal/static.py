@@ -1,5 +1,6 @@
 """Produce the initial no-JavaScript status and selected-diagnostic pages."""
 
+from collections import Counter
 from dataclasses import dataclass
 from hashlib import sha256
 from importlib.resources import files
@@ -52,6 +53,14 @@ NAVIGATION = (
     )),
 )
 NAVIGATION_LABELS = {route: label for _, links in NAVIGATION for route, label, _ in links}
+HEADLINE_TYPES = ("requirement", "test_case", "use_case")
+LIFECYCLE = (
+    ("draft", "Draft"), ("in_review", "In review"), ("approved", "Approved"), ("obsolete", "Obsolete"),
+)
+HEALTH_FACTS = (
+    "Engineering integrity", "Blocking errors", "Warnings", "Policy compliance",
+    "Validation outcome", "Evaluation",
+)
 SUMMARY_FACTS = (
     "Validation outcome", "Blocking errors", "Warnings", "Engineering integrity",
     "Policy compliance", "Evaluation", "Diagnostic completeness", "Projection",
@@ -76,6 +85,44 @@ def _status_icons(status):
     if status["Portal mode"] == "engineering":
         icons["Portal mode"] = "info"
     return icons
+
+
+def _dashboard(graph):
+    available = graph is not None
+    counts = Counter()
+    lifecycle = Counter()
+    if available:
+        for entry in graph["artifacts"]:
+            record = entry["record"]
+            counts[record["type"]] += 1
+            if record["type"] == "requirement":
+                lifecycle[record["status"]] += 1
+
+    def indicator(kind, route, label, icon, count):
+        return {"kind": kind, "route": route, "label": label, "icon": icon,
+                "count": count if available else None}
+
+    types = {}
+    for _, links in NAVIGATION:
+        for route, label, icon in links:
+            parts = route.split("/")
+            if len(parts) == 3 and parts[0] == "catalogue":
+                kind = parts[1]
+                types[kind] = indicator(kind, route, label, icon, counts[kind])
+    relationships = sum(map(len, graph["incoming"].values())) if available else None
+    headline = [types[kind] for kind in HEADLINE_TYPES]
+    headline.append(indicator("relationships", "graph/index.html", "Relationships", "network", relationships))
+
+    segments = []
+    start = 0
+    for state, label in LIFECYCLE:
+        count = lifecycle[state]
+        segments.append({"state": state, "label": label, "start": start,
+                         "count": count if available else None,
+                         "route": f"catalogue/requirement/index.html?status={state}"})
+        start += count
+    return {"headline": headline, "other_types": [row for kind, row in types.items() if kind not in HEADLINE_TYPES],
+            "lifecycle": segments, "requirement_total": counts["requirement"] if available else None}
 
 
 def _location(path, title, record):
@@ -206,17 +253,18 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version):
 
     def page(path, title, *, unavailable=None, rows=(), first_row=1, pages=(),
              rows_title="Records", sections=(), record=None, source_urls=(), authored_urls=(),
-             verifying_tests=()):
+             verifying_tests=(), dashboard=None):
         segments = path.split("/")
-        view = "artifact" if record else "global" if path == "index.html" else segments[0]
+        view = "artifact" if record else segments[0]
         artifact_type = segments[1] if view == "catalogue" and segments[1] in TYPES else ""
-        if view not in {"artifact", "global", "catalogue", "diagnostics", "rules", "waivers", "graph", "decomposition"}:
+        if view not in {"artifact", "catalogue", "diagnostics", "rules", "waivers", "graph", "decomposition"}:
             view = ""
         active_section, breadcrumbs = _location(path, title, record)
         html = render.render(
             title=title, theme=theme, generation_id=generation_id, css=css.path, navigation=NAVIGATION,
             active_section=active_section, breadcrumbs=breadcrumbs, project=project or "ReqSpindle",
-            generator_version=generator_version, summary_facts=SUMMARY_FACTS,
+            generator_version=generator_version, summary_facts=HEALTH_FACTS if dashboard else SUMMARY_FACTS,
+            dashboard=dashboard,
             bootstrap=bootstrap, js=js.path, icons=icons.path, notices=notices.path,
             status_icons=status_icons, view=view, artifact_id=record["id"] if record else "",
             artifact_type=artifact_type, source_urls=source_urls, authored_urls=authored_urls,
@@ -240,7 +288,7 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version):
                  pages=pagination if ceiling > 1 else (), unavailable=empty if not rows else None,
                  rows_title=title)
 
-    page("index.html", project or "Project overview")
+    page("index.html", project or "Project overview", dashboard=_dashboard(graph))
     diagnostics = tuple(_diagnostic_rows(semantic["diagnostics"], routes))
     listing("diagnostics", "Diagnostics", diagnostics, empty="No selected diagnostics are available.")
 

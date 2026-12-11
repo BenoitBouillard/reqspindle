@@ -22,9 +22,16 @@
   {% endmacro %}
   {% macro facts(names) %}
   <dl class="facts">{% for name in names %}
-    <div><dt>{{ name }}</dt><dd>{% if name in status_icons %}<span class="icon-label">{{ icon(status_icons[name]) }}<span>{{ status[name] }}</span></span>{% else %}{{ status[name] }}{% endif %}</dd></div>
+    {% set value = status[name] if status[name] is not none else "Unavailable" %}
+    <div><dt>{{ name }}</dt><dd>{% if name in status_icons %}<span class="icon-label">{{ icon(status_icons[name]) }}<span>{{ value }}</span></span>{% else %}{{ value }}{% endif %}</dd></div>
   {% endfor %}</dl>
   {% endmacro %}
+  {% macro indicator(row) -%}
+  <a href="{{ href(row.route) }}" data-indicator="{{ row.kind }}">
+    <span class="icon-label">{{ icon(row.icon) }}<span>{{ row.label }}</span></span>
+    <strong class="indicator-count">{{ row.count if row.count is not none else "Unavailable" }}</strong>
+  </a>
+  {%- endmacro %}
   <a class="skip" href="#main">Skip to content</a>
   <header class="portal-header">
     <a class="brand" href="{{ href('index.html') }}">{{ project }}</a>
@@ -47,26 +54,52 @@
       <li>{% if not loop.first %}{{ icon("chevron-right") }}{% endif %}{% if path %}<a href="{{ href(path) }}">{{ label }}</a>{% else %}<span aria-current="page">{{ label }}</span>{% endif %}</li>
     {% endfor %}</ol></nav>
     <h1>{{ title }}</h1>
-    {% if page == "index.html" %}
-    {% if graph_available %}<div id="interactive"></div>{% endif %}
-    <div class="journeys">
-      {% if graph_available %}
-      <a href="{{ href('catalogue/requirement/index.html') }}"><strong class="icon-label">{{ icon("list-checks") }}<span>Browse requirements</span></strong><span>Open requirements and their linked artifacts.</span></a>
-      <a href="{{ href('graph/index.html') }}"><strong class="icon-label">{{ icon("network") }}<span>Trace requirements and tests</span></strong><span>Follow direct links between artifacts.</span></a>
-      {% endif %}
-      <a href="{{ href('diagnostics/index.html') }}"><strong class="icon-label">{{ icon("activity") }}<span>Review validation</span></strong><span>Inspect errors, warnings and other diagnostics.</span></a>
-    </div>
-    {% if not graph_available %}<p class="icon-label">{{ icon("info") }}<span>Validation data is available. The engineering graph is unavailable in this build.</span></p>{% endif %}
-    <section class="validation-summary" aria-labelledby="validation-heading">
-      <h2 id="validation-heading">Validation summary</h2>
+    {% if dashboard %}
+    <ul class="dashboard-headline" aria-label="Project totals">
+      {% for row in dashboard.headline %}<li>{{ indicator(row) }}</li>{% endfor %}
+    </ul>
+    {% if not graph_available %}<p class="icon-label">{{ icon("info") }}<span>The engineering graph is unavailable in this build.</span></p>{% endif %}
+    <section class="dashboard-section" aria-labelledby="engineering-heading">
+      <h2 id="engineering-heading">Engineering artifacts</h2>
+      <div class="dashboard-engineering">
+        <section class="dashboard-panel" aria-labelledby="lifecycle-heading">
+          <h3 id="lifecycle-heading">Requirement lifecycle</h3>
+          {% if dashboard.requirement_total %}
+          <svg class="lifecycle-bar" viewBox="0 0 {{ dashboard.requirement_total }} 10" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            {% for segment in dashboard.lifecycle if segment.count %}
+            <a href="{{ href(segment.route) }}" tabindex="-1">
+              <rect class="lifecycle-{{ segment.state }}" x="{{ segment.start }}" width="{{ segment.count }}" height="10"></rect>
+            </a>
+            {% endfor %}
+          </svg>
+          {% endif %}
+          <ul class="lifecycle-legend">
+            {% for segment in dashboard.lifecycle %}
+            <li><a href="{{ href(segment.route) }}" data-lifecycle="{{ segment.state }}"><span class="icon-label"><span class="lifecycle-swatch lifecycle-{{ segment.state }}" aria-hidden="true"></span>{{ segment.label }}</span><strong>{{ segment.count if segment.count is not none else "Unavailable" }}</strong></a></li>
+            {% endfor %}
+          </ul>
+          {% if graph_available %}<noscript><p>Lifecycle links open the requirements catalogue. Filtering by status requires JavaScript.</p></noscript>{% endif %}
+        </section>
+        <section class="dashboard-panel" aria-labelledby="types-heading">
+          <h3 id="types-heading">Other artifact types</h3>
+          <ul class="dashboard-types">
+            {% for row in dashboard.other_types %}<li>{{ indicator(row) }}</li>{% endfor %}
+          </ul>
+        </section>
+      </div>
+    </section>
+    <section class="dashboard-section dashboard-health" aria-labelledby="health-heading">
+      <div class="dashboard-health-heading">
+        <h2 id="health-heading">Project health</h2>
+        <a class="icon-label" href="{{ href('diagnostics/index.html') }}">{{ icon("activity") }}<span>View diagnostics</span></a>
+      </div>
       {{ facts(summary_facts) }}
     </section>
     {% endif %}
     {% if record %}
     <p id="overview" class="metadata">{{ record.id }} · {{ record.type.replace("_", " ").capitalize() }} · {{ record.status }}</p>
     {% endif %}
-    {% if page == "index.html" %}<p><a class="icon-label" href="{{ href('provenance/index.html') }}">{{ icon("file-code") }}<span>Source provenance</span></a></p>{% endif %}
-    {% if view and not record and page != "index.html" %}<div id="interactive"></div>{% endif %}
+    {% if view and not record %}<div id="interactive"></div>{% endif %}
     {% if page == "catalogue/index.html" and graph_available %}
     <noscript><p>Artifact search requires JavaScript. Browse the static catalogue below.</p></noscript>
     {% endif %}
@@ -95,6 +128,9 @@
     {% if record %}<div id="interactive"></div>{% endif %}
     {% if unavailable %}<p class="icon-label">{{ icon("info") }}<span>{{ unavailable }}</span></p>{% endif %}
     {% if view in ("catalogue", "diagnostics", "rules", "waivers") %}<div class="listing-fallback"{% if view == "catalogue" %} id="catalogue-fallback"{% endif %}>{% endif %}
+    {% if page == "catalogue/requirement/index.html" and graph_available %}
+    <p>Status filtering requires the interactive catalogue. This static listing shows all requirements.</p>
+    {% endif %}
     {% if rows %}
     <section aria-labelledby="records">
       <h2 id="records">{{ rows_title }}</h2>
@@ -117,9 +153,9 @@
     {% endif %}
     {% if view in ("catalogue", "diagnostics", "rules", "waivers") %}</div>{% endif %}
     <footer class="portal-footer">
-      {% if page != "index.html" %}{{ facts(summary_facts) }}{% endif %}
+      {% if not dashboard %}{{ facts(summary_facts) }}{% endif %}
       <details class="portal-status">
-        <summary class="icon-label disclosure">{{ icon("chevron-right") }}<span>Validation and build details</span></summary>
+        <summary class="icon-label disclosure">{{ icon("chevron-right") }}<span>{{ "Source and build information" if dashboard else "Validation and build details" }}</span></summary>
         {{ facts(status | reject("in", summary_facts)) }}
         <p>Generation <code>{{ generation_id }}</code></p>
         <p><a class="icon-label" href="{{ href('provenance/index.html') }}">{{ icon("file-code") }}<span>Source provenance</span></a></p>

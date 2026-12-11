@@ -1,4 +1,4 @@
-/** Installed portal workflows for RSP-TST-036/037/038/039/040/042/045/053/057/060/120/122/123/124. */
+/** Installed portal workflows for RSP-TST-036/037/038/039/040/042/045/053/057/060/120/122–128. */
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { createServer } from "node:http";
@@ -224,16 +224,96 @@ async function checkIcon(label, symbol) {
   });
 }
 
+async function dashboard(page, base, graph, javaScriptEnabled) {
+  const overview = base + "/index.html";
+  await page.goto(overview);
+  assert.equal(await page.locator("main [type=search]").count(), 0);
+  const records = graph?.artifacts.map(entry => entry.record);
+  const routes = {
+    actor: "catalogue/actor", use_case: "catalogue/use_case", requirement: "catalogue/requirement",
+    component: "catalogue/component", interface: "catalogue/interface", decision: "catalogue/decision",
+    risk: "catalogue/risk", test_case: "catalogue/test_case", test_execution: "catalogue/test_execution",
+    release: "catalogue/release", relationships: "graph",
+  };
+  assert.equal(await page.locator("[data-indicator]").count(), Object.keys(routes).length);
+  const edges = graph && new Set(records.flatMap(record => (record.relationships ?? []).map(
+    edge => JSON.stringify([record.id, edge.type, edge.target])))).size;
+  for (const [type, directory] of Object.entries(routes)) {
+    const indicator = page.locator(`[data-indicator="${type}"]`);
+    const total = graph ? (type === "relationships" ? edges : records.filter(record => record.type === type).length)
+      : "Unavailable";
+    assert.equal(await indicator.locator("strong").textContent(), String(total));
+    const href = `${base}/${directory}/index.html`;
+    assert.equal(new URL(await indicator.getAttribute("href"), overview).href, href);
+    if (process.env.RSP_ACCEPTANCE || process.env.RSP_DASHBOARD) {
+      await indicator.click();
+      await page.waitForURL(href);
+      if (type === "relationships" && javaScriptEnabled && graph) {
+        await page.getByRole("heading", {name: "Exact directed edges"}).waitFor();
+      } else if (type !== "relationships" && graph) {
+        const population = records.filter(record => record.type === type);
+        if (javaScriptEnabled) {
+          const controls = page.locator("#interactive");
+          await controls.getByRole("status").waitFor();
+          const labels = await controls.locator("ol > li > .metadata").allTextContents();
+          assert.deepEqual(labels.map(label => label.split(" · ")[0]).sort(), population.map(row => row.id).sort());
+        } else if (population.length) {
+          const labels = await page.locator("#catalogue-fallback .records h3 a").allTextContents();
+          assert.deepEqual(labels.sort(), population.map(row => row.title).sort());
+        } else {
+          await page.getByText("No artifacts of this type.", {exact: true}).waitFor();
+        }
+      }
+      await page.goto(overview);
+    }
+  }
+  const requirements = records?.filter(record => record.type === "requirement");
+  const statuses = ["draft", "in_review", "approved", "obsolete"];
+  const segments = page.locator(".lifecycle-bar rect");
+  const counts = statuses.map(state => requirements?.filter(record => record.status === state).length);
+  assert.deepEqual(await segments.evaluateAll(rects => rects.map(rect => Number(rect.getAttribute("width")))),
+    counts.filter(count => count > 0));
+  if (requirements?.length) {
+    assert.equal(await page.locator(".lifecycle-bar").getAttribute("viewBox"), `0 0 ${requirements.length} 10`);
+  }
+  const controls = page.locator("#interactive");
+  for (const [index, state] of statuses.entries()) {
+    const selection = page.locator(`[data-lifecycle="${state}"]`);
+    assert.equal(await selection.locator("strong").textContent(), String(counts[index] ?? "Unavailable"));
+    await selection.click();
+    await page.waitForURL(base + "/catalogue/requirement/index.html?status=" + state);
+    if (graph && javaScriptEnabled) {
+      await controls.getByRole("status").waitFor();
+      const selected = requirements.filter(record => record.status === state).map(record => record.id).sort();
+      const ids = (await controls.locator("ol > li > .metadata").allTextContents()).map(label => label.split(" · ")[0]);
+      assert.deepEqual(ids.sort(), selected);
+      assert.equal(await controls.getByRole("status").textContent(), `${selected.length} matches.`);
+      assert.equal(await controls.getByLabel("Status", {exact: true}).inputValue(), state);
+      await controls.getByRole("button", {name: "Reset"}).click();
+      assert.equal(await controls.getByRole("status").textContent(), `${requirements.length} matches.`);
+    } else if (graph) {
+      await page.getByText(/This static listing shows all requirements/).waitFor();
+      if (requirements.length) assert(await page.locator("#catalogue-fallback").isVisible());
+    }
+    await page.goto(overview);
+  }
+  const details = page.locator(".portal-status");
+  assert.equal(await details.getAttribute("open"), null);
+  await details.locator("summary").focus();
+  await page.keyboard.press("Space");
+  await details.getByRole("link", {name: "Source provenance"}).waitFor();
+  await details.locator("summary").click();
+}
+
 async function diagnosticOnly(page, base, javaScriptEnabled) {
-  await page.goto(base + "/index.html");
+  await dashboard(page, base, null, javaScriptEnabled);
   await page.getByText("The engineering graph is unavailable in this build.", {exact: false}).waitFor();
-  await checkIcon(page.locator(".validation-summary dd").first(), "circle-x");
-  assert.equal(await page.getByRole("link", {name: /Browse requirements/}).count(), 0);
+  await checkIcon(page.locator(".dashboard-health dd").first(), "circle-x");
   const navigation = await openNavigation(page);
   await navigation.getByRole("link", {name: "Requirements", exact: true}).click();
   await page.getByText("Engineering graph is unavailable.", {exact: true}).waitFor();
   await page.goto(base + "/index.html");
-  await page.getByRole("link", {name: /Review validation/}).click();
+  await page.getByRole("link", {name: "View diagnostics"}).click();
   assert.match(await page.locator("main").textContent(), /1000 of 1004 available/);
   assert.match(await page.locator("main").textContent(), /Diagnostic completenessIncomplete/);
   if (!javaScriptEnabled) {
@@ -273,6 +353,7 @@ async function diagnosticOnly(page, base, javaScriptEnabled) {
 }
 
 const files = await archive();
+const proof = JSON.parse(await readFile(resolve(project, "generation.json"), "utf8"));
 const server = createServer(async (request, response) => {
   try {
     let path = resolve(project, "." + decodeURIComponent(new URL(request.url, "http://localhost").pathname)
@@ -293,7 +374,9 @@ try {
     {executablePath: process.env.RSP_BROWSER_EXECUTABLE} : {});
   for (const prefix of ["", "/review/m3"]) {
     for (const javaScriptEnabled of [false, true]) {
-      const context = await browser.newContext({javaScriptEnabled, viewport: {width: prefix ? 390 : 1120, height: 900}});
+      const context = await browser.newContext({
+        javaScriptEnabled, colorScheme: prefix ? "dark" : "light", viewport: {width: prefix ? 390 : 1120, height: 900},
+      });
       try {
         await context.route("**/*", route => {
           if (new URL(route.request().url()).origin === origin) return route.continue();
@@ -312,7 +395,7 @@ try {
         await page.keyboard.press(engine === webkit && process.platform === "darwin" ? "Alt+Tab" : "Tab");
         assert.equal(await page.locator(":focus").textContent(), "Skip to content");
         assert(await page.locator("html").evaluate(html => html.scrollWidth <= html.clientWidth));
-        await page.getByRole("heading", {name: "Validation summary"}).waitFor();
+        await page.getByRole("heading", {name: "Project health", exact: true}).last().waitFor();
         assert.equal(await page.locator(".portal-status").getAttribute("open"), null);
         assert.equal(await page.locator(".brand").textContent(), await page.locator("h1").textContent());
         assert.match(await page.locator(".tool-version").textContent(), /^ReqSpindle \d+\.\d+\.\d+/);
@@ -323,17 +406,14 @@ try {
         assert.equal(await nav.locator('[aria-current="page"]').textContent(), "Overview");
         await checkIcon(nav.getByRole("link", {name: "Overview", exact: true}), "layout-dashboard");
         await checkIcon(page.getByRole("button", {name: "Search", exact: true}), "search");
-        await checkIcon(page.locator(".validation-summary dd").first(), "circle-check");
+        await checkIcon(page.locator(".dashboard-health dd").first(), "circle-check");
         const notices = await page.getByRole("link", {name: "Third-party notices"}).getAttribute("href");
         const notice = await page.request.get(new URL(notices, page.url()).href);
         assert(notice.ok());
         assert.match(await notice.text(), /Lucide Icons and Contributors[\s\S]*Cole Bemis/);
         const base = origin + prefix;
         const controls = page.locator("#interactive");
-        if (javaScriptEnabled) {
-          await controls.getByLabel("Search").fill(term);
-          await controls.locator("ol li").filter({hasText: id}).getByRole("link").waitFor();
-        }
+        await dashboard(page, base, proof.input.graph, javaScriptEnabled);
         await headerSearch(page, base, term);
         if (javaScriptEnabled) {
           await controls.locator("ol li").filter({hasText: id}).getByRole("link").waitFor();
@@ -343,7 +423,7 @@ try {
           assert(await page.locator("#catalogue-fallback").isVisible());
         }
         await page.goto(base + "/index.html");
-        await page.getByRole("link", {name: /Browse requirements/}).click();
+        await page.locator('[data-indicator="requirement"]').click();
         await page.getByRole("heading", {name: "Requirements", exact: true}).first().waitFor();
         const firstRequirement = page.locator(".records h3 a").first();
         if (javaScriptEnabled) {

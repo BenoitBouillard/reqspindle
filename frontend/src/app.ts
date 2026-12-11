@@ -21,6 +21,7 @@ type Data = Awaited<ReturnType<typeof openPortalData>>;
 const severityIcons = new Map([
   ["error", "circle-x"], ["warning", "triangle-exclamation-point"], ["info", "info"],
 ]);
+const requirementStatuses = ["draft", "in_review", "approved", "obsolete"];
 
 function object(value: JsonValue | undefined): JsonObject {
   if (!value || typeof value !== "object" || Array.isArray(value) || value instanceof JsonNumber) {
@@ -102,25 +103,28 @@ function save(value: JsonValue) {
 }
 function records(view: string, rows: View[], parent: HTMLElement, diagnostics: JsonValue | undefined,
                  incomplete: boolean, initial?: ReadonlySet<string>, initialQuery = "") {
-  const compact = view === "global";
   const catalogue = view === "catalogue";
-  const artifactSearch = compact || catalogue;
-  const batchSize = compact ? 8 : 50;
+  const requirementCatalogue = catalogue && root.artifactType === "requirement";
+  const requestedStatus = requirementCatalogue ? page.searchParams.getAll("status") : [];
+  const initialStatus = requestedStatus.length === 1 ? requestedStatus[0] : undefined;
+  const batchSize = 50;
   const region = element("section");
-  region.className = compact ? "project-search" : "record-explorer";
-  region.append(element("h2", artifactSearch ? (compact ? "Search the project" : "Find artifacts") :
+  region.className = "record-explorer";
+  region.append(element("h2", catalogue ? "Find artifacts" :
     ({diagnostics: "Find diagnostics", rules: "Find rules and policies", waivers: "Find waivers"}[view] ?? "Search")));
   const query = element("input"); query.type = "search"; query.maxLength = 4096;
   query.value = initialQuery;
-  if (artifactSearch) query.placeholder = "ID, title or keyword";
+  if (catalogue) query.placeholder = "ID, title or keyword";
   const sort = element("select");
   for (const [value, name] of [["relevance", "Relevance"], ["id", "Identifier"], ["title", "Title"]]) {
     const option = element("option", name); option.value = value ?? ""; sort.append(option);
   }
   const form = element("form");
   form.append(labeled(query, "Search"));
-  if (!compact) form.append(labeled(sort, "Sort by"));
-  const facets = compact ? [] : [...new Set(rows.flatMap(row => Object.keys(row.facets)))].sort(order);
+  form.append(labeled(sort, "Sort by"));
+  const facetNames = new Set(rows.flatMap(row => Object.keys(row.facets)));
+  if (requirementCatalogue) facetNames.add("status");
+  const facets = [...facetNames].sort(order);
   const group = element("select");
   if (diagnostics !== undefined) {
     group.append(element("option", "No grouping"));
@@ -141,10 +145,17 @@ function records(view: string, rows: View[], parent: HTMLElement, diagnostics: J
   const advancedControls = element("div");
   advanced.append(advancedControls);
   for (const facet of facets) {
-    const values = [...new Set(rows.flatMap(row => row.facets[facet] ?? []))].filter(Boolean).sort(order);
+    const lifecycle = requirementCatalogue && facet === "status";
+    const values = lifecycle ? requirementStatuses :
+      [...new Set(rows.flatMap(row => row.facets[facet] ?? []))].filter(Boolean).sort(order);
     if (!values.length) continue;
     const select = element("select"); select.multiple = true; select.size = Math.min(3, values.length);
-    for (const value of values) { const opt = element("option", value); opt.value = value; select.append(opt); }
+    for (const value of values) {
+      const option = element("option", value);
+      option.value = value;
+      option.selected = lifecycle && value === initialStatus;
+      select.append(option);
+    }
     controls.set(facet, select);
     const common = catalogue && (facet === "type" || facet === "status");
     const label = common ? facet.charAt(0).toUpperCase() + facet.slice(1) : facet;
@@ -161,7 +172,7 @@ function records(view: string, rows: View[], parent: HTMLElement, diagnostics: J
     form.append(download);
   }
   const reset = action("Reset", "rotate-ccw");
-  if (!compact) form.append(reset);
+  form.append(reset);
   const announcement = status(), output = element("ol"), more = action("Show more", "plus");
   output.className = "search-results";
   const checked = new Set<string>();
@@ -171,12 +182,6 @@ function records(view: string, rows: View[], parent: HTMLElement, diagnostics: J
 
   function draw() {
     const value = normalized(query.value.trim());
-    if (compact && !value) {
-      output.replaceChildren();
-      announcement.textContent = "";
-      more.hidden = true;
-      return;
-    }
     const terms = value ? value.split(/\s+/u) : [];
     const selected = [...controls].map(([key, control]) => [key, Array.from(control.selectedOptions, row => row.value)] as const);
     const matches = [];
@@ -240,11 +245,9 @@ function records(view: string, rows: View[], parent: HTMLElement, diagnostics: J
         checkbox.addEventListener("change", () => checkbox.checked ? checked.add(row.id) : checked.delete(row.id));
         item.append(labeled(checkbox, "Select"));
       }
-      if (!compact) {
-        const details = element("details");
-        details.append(disclosure("Exact record"), element("pre", exact(row.record)));
-        item.append(details);
-      }
+      const details = element("details");
+      details.append(disclosure("Exact record"), element("pre", exact(row.record)));
+      item.append(details);
       activeList.append(item);
     }
     announcement.textContent = `${matches.length} matches${incomplete ? " in the partial interactive view. Use the static pages to browse all available records." : "."}`;
@@ -489,7 +492,7 @@ async function main(parent: HTMLElement) {
   const graph = ["graph", "decomposition", "artifact"].includes(view);
   const kinds = new Set(graph ? ["artifact", "adjacency"] : view === "diagnostics" ? ["diagnostic", "rule", "artifact"] :
     view === "rules" ? ["rule"] : view === "waivers" ? ["waiver", "artifact", "diagnostic", "rule"] :
-    view === "global" ? ["artifact"] : ["artifact", "adjacency"]);
+    ["artifact", "adjacency"]);
   const { documents, incomplete } = await load(data, kinds);
   const artifacts = documents.filter(row => row.kind === "artifact").flatMap(row => list(row.records).map(item => object(object(item).record)));
   const availableIds = new Set(artifacts.map(row => text(row.id)));
