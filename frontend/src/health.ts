@@ -10,6 +10,20 @@ const severityIcons = new Map([
   ["error", "circle-x"], ["warning", "triangle-exclamation-point"], ["info", "info"],
 ]);
 
+function severityLabel(severity: string) {
+  const label = withIcon(element("span", severity), severityIcons.get(severity) ?? "info");
+  label.classList.add("diagnostic-label");
+  label.dataset.diagnosticTone = severity;
+  return label;
+}
+function outcomeLabel(outcome: string) {
+  if (outcome !== "waived") return outcome || "No outcome";
+  const label = withIcon(element("span", outcome), "shield-off");
+  label.classList.add("diagnostic-label");
+  label.dataset.diagnosticTone = outcome;
+  return label;
+}
+
 function obj(value: JsonValue | undefined): JsonObject {
   return value && typeof value === "object" && !Array.isArray(value) && !(value instanceof JsonNumber) ?
     value as JsonObject : {};
@@ -63,7 +77,17 @@ export function projectHealth(parent: HTMLElement, view: View, documents: JsonOb
   function reference(label: string, value: string, href?: string) {
     return href ? link(label, href) : (value ? value + " (link unavailable)" : "Absent");
   }
-  const artifactRef = (id: string) => reference("Artifact " + id, id, ids.has(id) ? artifact(id) : undefined);
+  function artifactRef(id: string) {
+    const identity = element("span", id);
+    identity.className = "artifact-identity";
+    if (!ids.has(id)) {
+      identity.append(" (link unavailable)");
+      return identity;
+    }
+    const anchor = link("Artifact " + id, artifact(id));
+    anchor.replaceChildren("Artifact ", identity);
+    return anchor;
+  }
   const ruleRef = (code: string) => reference(code, code, ruleLinks.get(code));
   const declarations = documents.find(row => row.kind === "waiver");
   const waivers = entries(declarations?.declarations);
@@ -79,8 +103,11 @@ export function projectHealth(parent: HTMLElement, view: View, documents: JsonOb
 
   const context = element("div"), counters = element("ul");
   counters.className = "dashboard-headline health-counters";
-  const addCounter = (label: string, total: string, icon: string, facet: string, value: string) =>
-    counters.append(counter(label, total, icon, filtered(view, [facet, value])));
+  const addCounter = (label: string, total: string, icon: string, facet: string, value: string, tone?: string) => {
+    const item = counter(label, total, icon, filtered(view, [facet, value]));
+    if (tone) item.dataset.diagnosticTone = tone;
+    counters.append(item);
+  };
   if (incomplete) context.append(element("p",
     "The interactive view reached its loading limit. Counts and matches cover loaded records unless marked as aggregates. The record index below includes all projected records."));
   const notes = element("p");
@@ -93,9 +120,9 @@ export function projectHealth(parent: HTMLElement, view: View, documents: JsonOb
     // The validation summary counts waived diagnostics separately from its severity totals.
     for (const [label, severity, field] of [["Errors", "error", "errors"], ["Warnings", "warning", "warnings"],
       ["Information", "info", "infos"]] as const) {
-      addCounter(label, count(totals[field]), severityIcons.get(severity)!, "Severity", severity);
+      addCounter(label, count(totals[field]), severityIcons.get(severity)!, "Severity", severity, severity);
     }
-    addCounter("Waived", count(totals.waived), "shield-off", "Outcome", "waived");
+    addCounter("Waived", count(totals.waived), "shield-off", "Outcome", "waived", "waived");
     notes.textContent = `Validation severity totals exclude waived outcomes. Severity filters include available waived records of that severity. ${diagnostics.length} records loaded. Restitution: ${count(diagnosticCounts.exported)} of ${count(diagnosticCounts.detected)} available. Evaluation ${validation.evaluation_complete === true ? "complete" : "incomplete"}. Diagnostic selection ${restitution.diagnostics_complete === true ? "complete" : "incomplete"}. Projection ${facts.projection_complete === true ? "complete" : "incomplete"}.`;
     columns = ["Severity", "Message / Rule", "Artifact"];
     optional = ["Outcome", "Category", "Location"];
@@ -118,7 +145,7 @@ export function projectHealth(parent: HTMLElement, view: View, documents: JsonOb
           Artifact: [id || "No artifact"], Source: [source], Path: [path], Location: [place]},
         values: {"Message / Rule": message, Outcome: outcome, Artifact: id},
         cells: {
-          Severity: () => withIcon(element("span", severity), severityIcons.get(severity) ?? "info"),
+          Severity: () => severityLabel(severity),
           "Message / Rule": () => {
             const cell = element("div");
             cell.className = "health-message";
@@ -126,7 +153,7 @@ export function projectHealth(parent: HTMLElement, view: View, documents: JsonOb
             return cell;
           },
           Artifact: () => id ? artifactRef(id) : "No artifact",
-          Outcome: () => outcome || "No outcome",
+          Outcome: () => outcomeLabel(outcome),
           Category: () => category || "Unavailable",
           Location: () => place || "Unavailable",
         },
@@ -139,7 +166,7 @@ export function projectHealth(parent: HTMLElement, view: View, documents: JsonOb
           if (hygiene || outcome === "waived") related.push(["Waiver declaration", waiver ? link("Open waiver", waiver) : "Unavailable"]);
           details.append(element("p", message), fields([
             ["Rule", ruleRef(code)], ["Artifact", id ? artifactRef(id) : "No artifact"],
-            ["Severity", severity], ["Outcome", outcome || "No outcome"], ["Source location", place || "Unavailable"],
+            ["Severity", severityLabel(severity)], ["Outcome", outcomeLabel(outcome)], ["Source location", place || "Unavailable"],
             ["Released detail", record.details_complete === true ? "Complete" : "Incomplete"], ...related,
             ["Record link", link("Open diagnostic", diagnosticHref(ordinal))],
           ]), exactDetails(exact(record)));
@@ -194,7 +221,7 @@ export function projectHealth(parent: HTMLElement, view: View, documents: JsonOb
             label.append(element("code", code), element("small", type));
             return label;
           },
-          "Effective severity": () => levels.join(", ") || "Unavailable",
+          "Effective severity": () => levels.length === 1 ? severityLabel(levels[0]!) : levels.join(", ") || "Unavailable",
           Violations: () => invariant ? "Inapplicable" : violated === "Unavailable" ? violated :
             link(violated, filtered("diagnostics", ["Code", code], ["Outcome", "violated"])),
         },

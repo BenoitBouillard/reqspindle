@@ -245,6 +245,7 @@ export function catalogue(parent: HTMLElement, rows: CatalogueRow[], artifacts: 
         const td = element("td");
         td.dataset.column = column.key;
         const content = cell(row, column);
+        if (column.key === "id" || content.links) td.classList.add("artifact-identity");
         for (const [index, value] of content.values.entries()) {
           if (index) td.append(", ");
           if (pinned.has(column.key)) td.append(link(value, row.url));

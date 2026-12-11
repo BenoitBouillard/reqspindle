@@ -140,7 +140,20 @@ main {
   .portal-header { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
 }
 h1, h2, h3 { line-height: 1.2; overflow-wrap: anywhere; }
-h1 { margin-top: 0; }
+h1 { margin: 0 0 .85rem; font-size: clamp(1.6rem, 3vw, 2rem); }
+.artifact-identity {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: .95em;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+[data-diagnostic-tone="error"] { --diagnostic-ink: light-dark(#9e2433, #ffabb7); }
+[data-diagnostic-tone="warning"] { --diagnostic-ink: light-dark(#754a04, #f8cc77); }
+[data-diagnostic-tone="info"] { --diagnostic-ink: light-dark(#185d85, #9dd8fa); }
+[data-diagnostic-tone="waived"] { --diagnostic-ink: light-dark(#624387, #dbc1fb); }
+.diagnostic-label { color: var(--diagnostic-ink, var(--ink)); font-weight: 650; }
+.facts [data-diagnostic-tone] dd { color: var(--diagnostic-ink); font-weight: 700; }
+.dashboard-health .facts dd { font-variant-numeric: tabular-nums; }
 a { color: var(--accent); }
 :is(a, summary, button, input, select):focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 nav { display: flex; flex-wrap: wrap; gap: .45rem .9rem; margin-block: .75rem; }
@@ -304,7 +317,11 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
   font-variant-numeric: tabular-nums;
 }
 .catalogue-count, .catalogue-scope { font-size: .9rem; color: var(--muted); }
-.catalogue-count { font-variant-numeric: tabular-nums; }
+.catalogue-count, .graph-count {
+  color: var(--ink);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
 .catalogue-summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .55rem; margin-block: .7rem; }
 .catalogue-summary :is(p, nav) { margin: 0; }
 .catalogue-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: .45rem; }
@@ -327,7 +344,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 .catalogue-table th button { background: transparent; color: inherit; border: 0; padding: 0; font: inherit; font-weight: inherit; cursor: pointer; }
 .catalogue-table th button .portal-icon { color: var(--muted); }
 .catalogue-table th[aria-sort] button .portal-icon { color: var(--accent); }
-.catalogue-table td:first-child { white-space: nowrap; }
+.catalogue-table td[data-column="id"] { min-inline-size: 7rem; }
 .catalogue-table td:nth-child(2) { min-inline-size: 11rem; }
 .catalogue-table td[data-column="description"] { min-inline-size: 14rem; }
 .catalogue-table [data-column="executed_at"] { white-space: nowrap; }
@@ -416,7 +433,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
   background: var(--highlight);
   font-size: .85rem;
 }
-.graph-result-note, .graph-copy-status, .graph-count {
+.graph-result-note, .graph-copy-status {
   color: var(--muted);
   font-size: .9rem;
   overflow-wrap: anywhere;
@@ -481,7 +498,6 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 .graph-disclosure > summary { inline-size: fit-content; }
 .graph-disclosure > .catalogue-scroll { margin-block: .5rem; }
 .graph-edge-table small { display: block; color: var(--muted); }
-.graph-edge-table td:first-child { white-space: normal; }
 .graph-visible-nodes { padding-inline-start: 0; list-style: none; }
 .graph-visible-nodes li { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem .65rem; margin-block: .45rem; }
 #interactive .graph-visible-nodes button { margin: 0; }
@@ -507,7 +523,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
   margin: 0;
   padding: .2rem;
 }
-@media (max-width: 760px) {
+@media (max-width: 48rem) {
   .graph-camera button { font-size: .85rem; }
   .graph-filters { position: static; }
   .graph-toolbar { position: relative; }
@@ -586,17 +602,25 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
   .relationship-row > span:nth-child(2) { grid-row: 2; grid-column: 1 / -1; }
 }
 
-.health-counters { margin-block: 0 .6rem; }
+.health-counters {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+  margin-block: 0 .6rem;
+}
 .health-counters a {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  gap: .45rem;
-  color: inherit;
+  gap: .3rem .45rem;
+  height: 100%;
+  box-sizing: border-box;
+  color: var(--diagnostic-ink, var(--ink));
   text-underline-offset: .15em;
 }
+.health-counters a:hover { text-decoration: underline; }
 .health-counters strong {
-  margin-inline-start: auto;
+  grid-column: 2;
+  font-size: clamp(1.15rem, 2.5vw, 1.65rem);
+  line-height: 1.2;
   font-variant-numeric: tabular-nums;
 }
 .health-explorer .catalogue-table th { white-space: nowrap; }

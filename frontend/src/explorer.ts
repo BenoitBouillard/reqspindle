@@ -207,7 +207,11 @@ export function graphView(parent: HTMLElement, { nodes, edges, page, hierarchy, 
     const node = metadata.get(id);
     return node ? `${node.title} · ${node.type} · ${node.lifecycle}` : "Metadata unavailable";
   };
-  const artifactLink = (id: string) => link(id, artifact(id));
+  const artifactLink = (id: string) => {
+    const anchor = link(id, artifact(id));
+    anchor.classList.add("artifact-identity");
+    return anchor;
+  };
   const tree = element("ul"); tree.className = "graph-tree";
   tree.setAttribute("aria-label", "Decomposition tree");
   const branchButtons = new Map<string, HTMLButtonElement>();
