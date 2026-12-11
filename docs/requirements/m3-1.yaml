@@ -122,3 +122,72 @@ artifacts:
       - {type: addresses, target: RSP-UC-018}
       - {type: allocated_to, target: RSP-CMP-007}
       - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-160
+    type: requirement
+    title: "Shared compact catalogue tables"
+    status: in_review
+    tags: [M3.1, I3]
+    description: "The unified catalogue and all ten specialized artifact catalogues shall use a common compact table presentation with canonical ID and title links, a consistent toolbar and readable type-specific columns. Default columns shall follow the approved I3 catalogue design."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-069}
+      - {type: derives_from, target: RSP-REQ-119}
+      - {type: derives_from, target: RSP-REQ-154}
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-007}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-161
+    type: requirement
+    title: "Type-specific columns and temporary selection"
+    status: in_review
+    tags: [M3.1, I3]
+    description: "The catalogue shall allow readers to show or hide applicable optional columns for the current view, including description, tags and relevant authored or resolved relationship fields. ID and title shall remain visible. Values shall reflect authoritative data, distinguish absent, unavailable and inapplicable fields, and retain exact linked identities when multiple related artifacts exist. Column selection shall not persist beyond the current view except through explicit nonpersonal URL state."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-069}
+      - {type: derives_from, target: RSP-REQ-119}
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-007}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-162
+    type: requirement
+    title: "Catalogue search, filters and sorting"
+    status: in_review
+    tags: [M3.1, I3]
+    description: "The catalogue toolbar shall provide search within the current population, combinable applicable filters, reset and column-header sorting with visible direction. Preserve M3 search normalization, relevance ranking when searching without an explicit sort, positive facet semantics, exact relationship and diagnostic filters, and deterministic ordering with canonical ID tie-breaking. Filtering and sorting shall apply to the entire available matching population before pagination; unavailable or bounded results shall be explicit."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-070}
+      - {type: derives_from, target: RSP-REQ-121}
+      - {type: derives_from, target: RSP-REQ-122}
+      - {type: derives_from, target: RSP-REQ-124}
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-007}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-163
+    type: requirement
+    title: "Catalogue pagination and shareable navigation"
+    status: in_review
+    tags: [M3.1, I3]
+    description: "The catalogue shall display matching and available population counts, current page and compact pagination. Changing query or filters shall return to a valid page. Nonpersonal URL state shall support sharing and restoring search, filters, sorting and page selection, including existing dashboard lifecycle links and graph or artifact related-ID selections. Back and forward navigation shall restore the corresponding view. Invalid or unavailable selections shall not silently imply exact results."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-067}
+      - {type: derives_from, target: RSP-REQ-069}
+      - {type: derives_from, target: RSP-REQ-070}
+      - {type: derives_from, target: RSP-REQ-124}
+      - {type: derives_from, target: RSP-REQ-126}
+      - {type: derives_from, target: RSP-REQ-157}
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-007}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-164
+    type: requirement
+    title: "Accessible progressive catalogue presentation"
+    status: in_review
+    tags: [M3.1, I3]
+    description: "Static catalogue tables shall retain complete existing paginated consultation without JavaScript. Successful enhancement shall present one table rather than duplicate static and interactive listings; failed enhancement shall preserve the static fallback and explicitly label any unapplied selection. Tables and controls shall be keyboard accessible, responsive and readable in system light and dark themes. No personal persistence, coverage calculation or verification assessment shall be introduced."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-084}
+      - {type: derives_from, target: RSP-REQ-091}
+      - {type: derives_from, target: RSP-REQ-153}
+      - {type: derives_from, target: RSP-REQ-154}
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-007}
+      - {type: allocated_to, target: RSP-CMP-008}

@@ -14,7 +14,7 @@ The main region retains existing page content until the respective later increme
 
 ## Engineering records
 
-[Requirements](../requirements/m3-1.yaml) and [acceptance cases](../../tests/acceptance/m3-1.yaml) use new IDs and tags M3.1/I1 or M3.1/I2. The released artifact schema accepts only integer milestone labels; do not change it for this UX increment. No changes to the previously approved M3 records.
+[Requirements](../requirements/m3-1.yaml) and [acceptance cases](../../tests/acceptance/m3-1.yaml) use new IDs and tags M3.1 and the applicable increment (I1, I2, I3, etc.). The released artifact schema accepts only integer milestone labels; do not change it for this UX increment. No changes to the previously approved M3 records.
 
 Validate the derived records with the installed released CLI before implementation. Apply existing M3 regression and security checks relevant to changed presentation. Record actual visual observations and test outcomes. Do not start I2 before its design is agreed; do not publish from this branch.
 
@@ -38,3 +38,29 @@ Use existing catalogue routes for drill-down, with shareable nonpersonal URL cri
 I2 requirements: RSP-REQ-155–159. Acceptance cases: RSP-TST-125–128. Scope implementation to the overview and minimal shared navigation needed for drill-down; do not redesign the catalogues until I3. Preserve I1 and released M3 behavior. Validate the engineering records and record actual test results before visual review. Do not publish.
 
 The headline and artifact links together expose each type once. Lifecycle links use the existing requirements catalogue with a single `status` URL parameter for one of the four authored lifecycle values. The existing interactive status facet applies this selection. The static catalogue remains available with a label that explains its unfiltered scope. The bar uses exact counts as segment widths, with the same links and counts repeated as keyboard-accessible text.
+
+## I3 approved catalogue design
+
+Owner decision, 2026-12-11: approved the proposed catalogue design ("je valide la conception de I3"). The design is approved; the derived engineering records remain in review pending formal approval.
+
+Reuse the I1 shell, local Lucide icons and the I2 visual language. Replace the artifact record lists with one shared compact table component, using a common toolbar with search, applicable combinable filters, reset, column selection, visible sorting and result count. Keep ID and title as canonical links. Use compact pagination. Default columns beyond ID and title:
+
+| Catalogue | Default additional columns |
+| --- | --- |
+| All artifacts | Type, Status |
+| Actors | Status |
+| Use cases | Status, Actors |
+| Requirements | Status, Milestone, Components |
+| Components | Status |
+| Interfaces | Status |
+| Decisions | Status, Disposition |
+| Risks | Status, Severity |
+| Test cases | Status, Level, Method |
+| Test executions | Outcome, Execution date, Test case |
+| Releases | Kind, Version, Status |
+
+Offer applicable optional description, tags and relevant relationship columns. Use exact authored values and resolved typed links, not guessed relationships. The milestone column represents the authored milestone field; M3.1 is currently a tag, not a valid milestone value. It may be selected via the tag facet, but do not synthesize a milestone or change the artifact schema. Keep missing, unavailable and inapplicable values distinct. Do not infer requirement coverage or execution assessment.
+
+Search, positive facets and default search ranking retain M3 semantics. Explicit column sorting and pagination operate on the complete available matching population within existing limits. Preserve existing relationship and diagnostic filters and the header search, dashboard status and graph selection links. Support shareable nonpersonal URL state and browser navigation, without persistent preferences or saved views. Choose sensible default page size and responsive column widths; no new performance contract. Preserve complete paginated static consultation, and label unapplied filters if enhancement cannot run. Keep one visible catalogue table after successful enhancement; do not remove fallback until enhancement succeeds.
+
+I3 requirements: RSP-REQ-160–164. Acceptance cases: RSP-TST-129–132. Scope changes to artifact catalogues and minimal shared helpers needed for navigation. Do not redesign detail, graph or diagnostic pages yet. Validate engineering records, run relevant regression tests and generate the local portal for visual review. Record actual results and defer native Safari verification to I7 if local automation remains unavailable. Do not publish.

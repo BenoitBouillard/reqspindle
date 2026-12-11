@@ -101,3 +101,60 @@ artifacts:
       - "Readable layout, consistent I1 styling and local icons; lifecycle information is not color-only; essential facts and links remain accessible without JavaScript, with any script-dependent filtering clearly distinguished; no external runtime requests or personal persistence."
     relationships:
       - {type: verifies, target: RSP-REQ-159}
+  - id: RSP-TST-129
+    type: test_case
+    title: "Catalogue table and column fidelity"
+    status: in_review
+    tags: [M3.1, I3]
+    method: automated
+    level: acceptance
+    description: "M3.1 I3: Catalogue table and column fidelity"
+    steps:
+      - "Build a mixed fixture covering all ten artifact types with multiple resolved relations, missing optional fields and authored execution and release fields. Inspect the unified and each specialized catalogue, toggle optional columns, and follow ID, title and relationship links."
+    expected:
+      - "Each catalogue uses the documented default columns and exact authoritative values; ID and title remain visible and link to canonical pages; optional columns toggle without persistence; related IDs resolve exactly; absent, unavailable and inapplicable values remain distinguishable."
+    relationships:
+      - {type: verifies, target: RSP-REQ-160}
+      - {type: verifies, target: RSP-REQ-161}
+  - id: RSP-TST-130
+    type: test_case
+    title: "Catalogue search filters and sort"
+    status: in_review
+    tags: [M3.1, I3]
+    method: automated
+    level: acceptance
+    description: "M3.1 I3: Catalogue search filters and sort"
+    steps:
+      - "Use a multi-page fixture with seeded ID, title, Unicode, tags, Markdown and applicable metadata, multiple relationship and diagnostic filter matches, and tied sort values. Combine existing positive facets and search, sort columns in both directions and reset."
+    expected:
+      - "Search and filter membership and default ranking preserve released M3 semantics; explicit sorts produce deterministic full-population order with exact ID tie-breaking; counts and page slices match independently calculated results; reset restores the default unfiltered view; limits and unavailable data are explicit."
+    relationships:
+      - {type: verifies, target: RSP-REQ-162}
+  - id: RSP-TST-131
+    type: test_case
+    title: "Catalogue pagination and URL state"
+    status: in_review
+    tags: [M3.1, I3]
+    method: automated
+    level: acceptance
+    description: "M3.1 I3: Catalogue pagination and URL state"
+    steps:
+      - "Open dashboard status links, header search links, related-ID links and a catalogue with combined filters and explicit sort; navigate pages, copy the URL into a fresh tab, exercise browser history and invalid state."
+    expected:
+      - "Valid links restore the exact intended selection, ordering and page; pagination covers each matching record once; changed filters reset to a valid page; counts distinguish zero from unavailable; existing link formats remain compatible and malformed state is handled visibly without unsafe navigation."
+    relationships:
+      - {type: verifies, target: RSP-REQ-163}
+  - id: RSP-TST-132
+    type: test_case
+    title: "Catalogue visual usability and static fallback"
+    status: in_review
+    tags: [M3.1, I3]
+    method: manual
+    level: acceptance
+    description: "M3.1 I3: Catalogue visual usability and static fallback"
+    steps:
+      - "Inspect desktop and narrow tables in Chromium and Safari with system themes and keyboard navigation. Disable JavaScript and inject enhancement failure; follow static pagination and artifact links. Check for duplicate lists, external requests and persistent state."
+    expected:
+      - "Readable, accessible tables and controls; one visible table on successful enhancement; static pages and canonical links remain usable on failure or without scripts, with unapplied query/filter scope labeled; no external runtime dependencies or personal persistence; no inferred coverage or verification status."
+    relationships:
+      - {type: verifies, target: RSP-REQ-164}
