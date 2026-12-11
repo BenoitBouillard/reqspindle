@@ -303,3 +303,61 @@ artifacts:
       - "Readable graph and tree, accessible controls and equivalent textual navigation; consistent I1–I4 styling; no external runtime requests, personal storage, new engineering evaluation, editing, export or impact assessment; any added dependency and its notices are local."
     relationships:
       - {type: verifies, target: RSP-REQ-179}
+  - id: RSP-TST-143
+    type: test_case
+    title: "Diagnostic counts and exploration"
+    status: in_review
+    tags: [M3.1, I6]
+    method: automated
+    level: acceptance
+    description: "M3.1 I6: Diagnostic counts and exploration"
+    steps:
+      - "Build fixtures with error, warning, information, waived, artifactless and clipped diagnostics, plus unavailable results. Exercise counters, search, combined filters, sorting and grouping across all six existing dimensions, pagination, optional columns, details and selected export in Chrome."
+    expected:
+      - "Counts and selection membership match authoritative facts and available records; severity and outcome remain distinct; all selected released fields are accessible; grouping and sorting preserve exact identities; export preserves selected records and completeness; zero, missing and clipped data are distinguishable."
+    relationships:
+      - {type: verifies, target: RSP-REQ-180}
+      - {type: verifies, target: RSP-REQ-181}
+  - id: RSP-TST-144
+    type: test_case
+    title: "Rule and policy presentation"
+    status: in_review
+    tags: [M3.1, I6]
+    method: automated
+    level: acceptance
+    description: "M3.1 I6: Rule and policy presentation"
+    steps:
+      - "Inspect a fixture containing installed invariants and policies, configured overrides, all available aggregate outcomes and unavailable evaluation results. Exercise search, filters, sort, pagination and rule details."
+    expected:
+      - "Installed membership, definitions, applicability, activation, defaults, effective settings, origins, waiver capability and aggregate outcomes match authoritative data exactly; no inferred per-candidate results or fabricated zeros."
+    relationships:
+      - {type: verifies, target: RSP-REQ-182}
+  - id: RSP-TST-145
+    type: test_case
+    title: "Waiver presentation and usage"
+    status: in_review
+    tags: [M3.1, I6]
+    method: automated
+    level: acceptance
+    description: "M3.1 I6: Waiver presentation and usage"
+    steps:
+      - "Inspect declarations with used, unused and unknown usage, relationship-scoped identities, matching waived diagnostics, hygiene diagnostics and missing or clipped records. Exercise counters, search, filters, pagination and details."
+    expected:
+      - "Exact declaration counts, identity, rationale and scope are preserved; selections match expected declarations; matching and hygiene diagnostics are distinct; severity is preserved; absent diagnostics never imply unused usage."
+    relationships:
+      - {type: verifies, target: RSP-REQ-183}
+  - id: RSP-TST-146
+    type: test_case
+    title: "Contextual navigation and presentation"
+    status: in_review
+    tags: [M3.1, I6]
+    method: manual
+    level: acceptance
+    description: "M3.1 I6: Contextual navigation and presentation"
+    steps:
+      - "Follow dashboard, artifact, rule, diagnostic and waiver links in full and diagnostic-only fixtures, including clipped results. Restore shared criteria in a fresh tab and exercise invalid criteria, keyboard controls, narrow widths and system themes in Chrome. Inspect network and storage behavior."
+    expected:
+      - "Links identify exact available records or filtered populations; aggregate counts are not confused with available records; unavailable destinations and malformed criteria are explicit; readable consistent controls and details; no reevaluation, mutation, external requests or personal persistence."
+    relationships:
+      - {type: verifies, target: RSP-REQ-184}
+      - {type: verifies, target: RSP-REQ-185}

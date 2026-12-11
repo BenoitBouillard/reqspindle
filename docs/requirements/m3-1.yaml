@@ -383,3 +383,80 @@ artifacts:
       - {type: derives_from, target: RSP-REQ-153}
       - {type: addresses, target: RSP-UC-019}
       - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-180
+    type: requirement
+    title: "Compact diagnostic explorer"
+    status: in_review
+    tags: [M3.1, I6]
+    description: "The diagnostics page shall use the shared table and toolbar design with clickable authoritative severity and waived-outcome counters, readable message, exact rule code and affected artifact links. Distinguish waived outcomes from severity and overall counts from available selected records; expose evaluation, restitution and detail completeness, including artifactless diagnostics and unavailable values."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-076}
+      - {type: derives_from, target: RSP-REQ-111}
+      - {type: derives_from, target: RSP-REQ-131}
+      - {type: derives_from, target: RSP-REQ-158}
+      - {type: addresses, target: RSP-UC-020}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-181
+    type: requirement
+    title: "Diagnostic selection and contextual details"
+    status: in_review
+    tags: [M3.1, I6]
+    description: "The diagnostic explorer shall preserve search, positive combinable filters, sorting and grouping by rule, category, severity, outcome, artifact and source location, with pagination and temporary optional column selection. Provide contextual detail exposing every released field of each available record and its applicable exact references. Export the exact selected records and scope completeness using the existing export contract, without inferring resolution or modifying data."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-076}
+      - {type: derives_from, target: RSP-REQ-111}
+      - {type: derives_from, target: RSP-REQ-131}
+      - {type: derives_from, target: RSP-REQ-132}
+      - {type: derives_from, target: RSP-REQ-162}
+      - {type: addresses, target: RSP-UC-020}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-182
+    type: requirement
+    title: "Readable rule and policy catalogue"
+    status: in_review
+    tags: [M3.1, I6]
+    description: "The rules and policies page shall distinguish installed invariants and configurable policies and provide searchable, filterable, sortable paginated tables with authoritative membership counts. Show rule definition, applicability, activation, default and effective severity, configuration origin, waiver capability and available evaluation aggregates in readable contextual details. Preserve exact aggregate outcomes passed, violated, waived, disabled and not_applicable; never fabricate per-candidate results or treat unavailable aggregates as zero."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-077}
+      - {type: derives_from, target: RSP-REQ-133}
+      - {type: addresses, target: RSP-UC-020}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-183
+    type: requirement
+    title: "Readable waiver catalogue"
+    status: in_review
+    tags: [M3.1, I6]
+    description: "The waiver page shall provide clickable counts of available declared waivers by used, unused and unknown usage, searchable and filterable paginated tables, and contextual details with exact waiver identity, complete rationale, rule, target and applicable relationship scope. Distinguish matching waived diagnostics from hygiene diagnostics, retain severity and never infer usage from missing diagnostic records."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-078}
+      - {type: derives_from, target: RSP-REQ-134}
+      - {type: addresses, target: RSP-UC-020}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-184
+    type: requirement
+    title: "Contextual project health navigation"
+    status: in_review
+    tags: [M3.1, I6]
+    description: "Diagnostics, rules, waivers and artifact pages shall support direct navigation to applicable existing exact records and filtered populations. Rule violation counts may open matching available violated diagnostics, but shall explicitly distinguish aggregate results from clipped or unavailable diagnostic records. Preserve existing contextual links and use safe shareable URL criteria for search, filters, sort, grouping where applicable, and pagination; no invented cross-references or persistent personal data."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-132}
+      - {type: derives_from, target: RSP-REQ-133}
+      - {type: derives_from, target: RSP-REQ-134}
+      - {type: derives_from, target: RSP-REQ-163}
+      - {type: derives_from, target: RSP-REQ-169}
+      - {type: addresses, target: RSP-UC-020}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-185
+    type: requirement
+    title: "Consistent read-only project health presentation"
+    status: in_review
+    tags: [M3.1, I6]
+    description: "The three project health pages shall reuse the shared portal shell, compact table controls, local icons, system theme, responsive layout and keyboard-accessible detail panels. Use textual status and severity labels rather than color alone. Preserve the existing authoritative validation and projection semantics, including diagnostic-only mode, without client-side reevaluation, editing rules or waivers, quality scoring, external runtime requests or personal persistence."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-065}
+      - {type: derives_from, target: RSP-REQ-089}
+      - {type: derives_from, target: RSP-REQ-091}
+      - {type: derives_from, target: RSP-REQ-097}
+      - {type: derives_from, target: RSP-REQ-164}
+      - {type: addresses, target: RSP-UC-020}
+      - {type: allocated_to, target: RSP-CMP-008}
