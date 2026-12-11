@@ -423,14 +423,17 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 }
 :is(.graph-root-chips, .graph-result-note, .graph-copy-status):empty { display: none; }
 .graph-copy-status textarea { display: block; inline-size: 100%; }
-#interactive section.graph-explorer > .graph-region {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: start;
+#interactive section.graph-explorer > .graph-region { display: block; }
+.graph-plot[data-fullscreen] { position: fixed; inset: 0; z-index: 20; }
+.graph-plot:is(:fullscreen, [data-fullscreen]) {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: .7rem;
+  background: var(--surface);
+  color: var(--ink);
 }
-#interactive section.graph-explorer > .graph-region:has(.graph-context:not([hidden])) {
-  grid-template-columns: minmax(0, 1fr) minmax(12rem, 17rem);
-}
+.graph-plot:is(:fullscreen, [data-fullscreen]) .graph-viewport { flex: 1 1 0; min-block-size: 0; }
 .graph-camera, .graph-context-actions {
   display: flex;
   flex-wrap: wrap;
@@ -457,10 +460,23 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
   padding: .8rem;
   overflow-wrap: anywhere;
 }
-.graph-context h3 { font-size: 1rem; margin-block: 0 .35rem; }
+.graph-viewport > .graph-context {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: .55rem;
+  inset-inline-end: .55rem;
+  box-sizing: border-box;
+  inline-size: min(17rem, calc(100% - 1.1rem));
+  max-block-size: calc(100% - 1.1rem);
+  overflow: auto;
+  box-shadow: 0 .25rem .75rem #0003;
+}
+.graph-context { position: relative; }
+.graph-context h3 { font-size: 1rem; margin-block: 0 .35rem; padding-inline-end: 2rem; }
+.graph-context-close { position: absolute; inset-block-start: .4rem; inset-inline-end: .4rem; }
 .graph-context p { margin-block: 0 .5rem; }
 .graph-context h3 + p + p { color: var(--muted); font-size: .86rem; }
-.graph-context-actions a { padding: .35rem 0; margin-inline-end: .45rem; }
+
 .graph-disclosure { margin-block: .7rem; }
 .graph-disclosure > summary { inline-size: fit-content; }
 .graph-disclosure > .catalogue-scroll { margin-block: .5rem; }
@@ -492,7 +508,6 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
   padding: .2rem;
 }
 @media (max-width: 760px) {
-  #interactive section.graph-explorer > .graph-region:has(.graph-context:not([hidden])) { grid-template-columns: minmax(0, 1fr); }
   .graph-camera button { font-size: .85rem; }
   .graph-filters { position: static; }
   .graph-toolbar { position: relative; }

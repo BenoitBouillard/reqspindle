@@ -12,7 +12,7 @@ const icons = [
   "chevron-down", "chevron-right", "circle-check", "circle-question-mark", "circle-x", "clipboard-check", "columns-3",
   "copy", "crosshair", "download", "external-link", "file-code",
   "flask-conical", "git-pull-request", "info", "layout-dashboard", "library-big", "list-checks",
-  "list-filter", "list-tree", "menu", "minus", "network", "plug", "plus", "rotate-ccw", "search",
+  "list-filter", "list-tree", "maximize", "menu", "minus", "network", "plug", "plus", "rotate-ccw", "search",
   "shield-check", "shield-off", "tag", "triangle-exclamation-point", "users", "workflow", "x", "zoom-in",
 ];
 const shapes = new Set(["circle", "ellipse", "line", "path", "polygon", "polyline", "rect"]);

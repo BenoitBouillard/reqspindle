@@ -39,7 +39,10 @@ def test_status_pages_preserve_exact_selected_records_and_relative_routes():
     assert second.count('id="diagnostic-') == 3
     assert "Case 12 &lt;script&gt;literal&lt;/script&gt;" in second
     assert "Case 12 <script>" not in second
-    for html in (first, second, files["index.html"].decode()):
-        assert "Qualification if activated" in html
-        assert "Blocking errors" in html
-        assert "Git revision" in html
+    dashboard = files["index.html"].decode()
+    for label in ("Qualification if activated", "Blocking errors", "Git revision"):
+        assert label in dashboard
+        assert label not in first
+        assert label not in second
+    assert 'class="portal-status"' in dashboard
+    assert all('class="portal-status"' not in html for html in (first, second))

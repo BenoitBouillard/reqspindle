@@ -197,13 +197,14 @@
     {% endif %}
     {% if view in ("diagnostics", "rules", "waivers") %}</div>{% endif %}
     <footer class="portal-footer">
-      {% if not dashboard %}{{ facts(summary_facts) }}{% endif %}
+      {% if dashboard %}
       <details class="portal-status">
-        <summary class="icon-label disclosure">{{ icon("chevron-right") }}<span>{{ "Source and build information" if dashboard else "Validation and build details" }}</span></summary>
+        <summary class="icon-label disclosure">{{ icon("chevron-right") }}<span>Source and build information</span></summary>
         {{ facts(status | reject("in", summary_facts)) }}
         <p>Generation <code>{{ generation_id }}</code></p>
         <p><a class="icon-label" href="{{ href('provenance/index.html') }}">{{ icon("file-code") }}<span>Source provenance</span></a></p>
       </details>
+      {% endif %}
       <p class="tool-version">ReqSpindle {{ generator_version }} · <a href="{{ href(notices) }}">Third-party notices</a></p>
     </footer>
   </main>

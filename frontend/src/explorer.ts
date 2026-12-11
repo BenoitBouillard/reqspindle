@@ -230,7 +230,7 @@ export function graphView(parent: HTMLElement, { nodes, edges, page, hierarchy, 
   box.append(toolbar, chips, applied, viewNotice, feedback, info);
   if (hierarchy) box.append(branchActions, tree);
   else {
-    graphRegion.append(plot, context);
+    graphRegion.append(plot);
     box.append(graphRegion, textGraph);
   }
   box.append(edgeList.box, jump);
@@ -239,6 +239,8 @@ export function graphView(parent: HTMLElement, { nodes, edges, page, hierarchy, 
   if (!hierarchy && !canvas) {
     plot.append(element("p", "The graph renderer is unavailable. Use Visible artifacts and Exact directed edges."));
   }
+
+  if (!hierarchy) (canvas?.viewport ?? plot).append(context);
 
   function setRoots(roots: string[]) {
     const wanted = new Set(roots);
@@ -261,18 +263,17 @@ export function graphView(parent: HTMLElement, { nodes, edges, page, hierarchy, 
   function showContext() {
     context.replaceChildren();
     context.hidden = !selected;
-    canvas?.resize();
     canvas?.highlight(selected);
     if (!selected) return;
 
     const id = selected;
     const node = metadata.get(id);
-    const title = element("h3", id);
+    const title = element("h3");
+    title.append(artifactLink(id));
     title.tabIndex = -1;
     context.append(title, element("p", node?.title ?? "Metadata unavailable"));
     if (node) context.append(element("p", `${node.type} · ${node.lifecycle}`));
     const actions = element("div"); actions.className = "graph-context-actions";
-    actions.append(withIcon(link("Open artifact", artifact(id)), "external-link"));
     if (knownRoots.has(id) && (criteria.roots.length !== 1 || criteria.roots[0] !== id)) {
       const root = action("Set as root", "crosshair");
       root.addEventListener("click", () => {
@@ -291,13 +292,18 @@ export function graphView(parent: HTMLElement, { nodes, edges, page, hierarchy, 
       });
       actions.append(toggle);
     }
-    const dismiss = action("Clear selection", "x");
+    const dismiss = action("", "x");
+    dismiss.classList.add("graph-context-close");
+    dismiss.setAttribute("aria-label", "Close selected artifact");
+    dismiss.title = "Close selected artifact";
     dismiss.addEventListener("click", () => {
       select("", false);
-      (textGraph.open ? textNodes.querySelector("button") : plot.querySelector<HTMLElement>(".graph-viewport"))?.focus();
+      const trigger = textGraph.open && document.fullscreenElement !== plot && !plot.hasAttribute("data-fullscreen")
+        ? Array.from(textNodes.querySelectorAll("button")).find(button => button.textContent === "Select " + id)
+        : null;
+      (trigger || canvas?.viewport)?.focus();
     });
-    actions.append(dismiss);
-    context.append(actions);
+    context.append(dismiss, actions);
   }
   function renderTree(list: HTMLElement, rows: Occurrence[]) {
     for (const occurrence of rows) {

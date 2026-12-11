@@ -82,7 +82,36 @@ export function graphCanvas(parent: HTMLElement, select: (id: string) => void, o
     button.addEventListener("click", invoke);
     toolbar.append(button);
   }
+  const fullscreen = action("Fullscreen", "maximize");
+  fullscreen.setAttribute("aria-pressed", "false");
+  function syncFullscreen() {
+    fullscreen.setAttribute("aria-pressed", String(document.fullscreenElement === parent || parent.hasAttribute("data-fullscreen")));
+  }
+  fullscreen.addEventListener("click", async () => {
+    if (parent.hasAttribute("data-fullscreen")) {
+      parent.removeAttribute("data-fullscreen");
+    } else if (document.fullscreenElement === parent) {
+      await document.exitFullscreen();
+    } else {
+      try {
+        await parent.requestFullscreen();
+      } catch {
+        parent.setAttribute("data-fullscreen", "");
+      }
+    }
+    syncFullscreen();
+  });
+  parent.addEventListener("fullscreenchange", syncFullscreen);
+  parent.addEventListener("keydown", event => {
+    if (event.key === "Escape" && parent.hasAttribute("data-fullscreen")) {
+      parent.removeAttribute("data-fullscreen");
+      syncFullscreen();
+      fullscreen.focus();
+    }
+  });
+  toolbar.append(fullscreen);
   viewport.addEventListener("keydown", event => {
+    if (event.target !== viewport) return;
     const shift = 56;
     switch (event.key) {
       case "ArrowLeft": cy.panBy({ x: shift, y: 0 }); break;
@@ -108,7 +137,7 @@ export function graphCanvas(parent: HTMLElement, select: (id: string) => void, o
   new ResizeObserver(resize).observe(canvas);
 
   return {
-    resize,
+    viewport,
     highlight(id: string) {
       cy.nodes(".context").removeClass("context");
       cy.getElementById(id).addClass("context");
