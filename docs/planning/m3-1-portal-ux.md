@@ -66,3 +66,32 @@ Search, positive facets and default search ranking retain M3 semantics. Explicit
 I3 requirements: RSP-REQ-160–164. Acceptance cases: RSP-TST-129–132. Scope changes to artifact catalogues and minimal shared helpers needed for navigation. Do not redesign detail, graph or diagnostic pages yet. Validate engineering records, run relevant regression tests and generate the local portal for visual review. Record actual results. Do not publish.
 
 The interactive table uses bundled column definitions. The catalogue accepts the existing `q`, `status` and `ids` links and serializes facet choices as repeated `f.<facet>` entries. Sorting uses `sort` and `dir`, and `page` selects a result slice. Column visibility belongs to the current view.
+
+## I4 approved artifact detail design
+
+Owner decision, 2026-12-11: approved the proposed I4 design and requested a single GitHub specification commit ("je suis d'accord. Mets a jour les requirements dans le dépot GitHub (en un seul sommit)"). The design is approved; derived requirement and test texts remain in review pending formal approval.
+
+Reuse the shared shell, local Lucide icons and established visual language. Show the artifact ID, title, lifecycle and actions at the top. On desktop use a wider primary content column and a narrower properties/context column; stack them on narrow screens. Primary content includes description, Markdown body, contextual direct relationships and applicable type-specific fields. Secondary context includes type, lifecycle, authored milestone and tags, diagnostic context, logical source and expandable revision details. Keep normalized data in a secondary disclosure.
+
+| Type | Primary content and contextual sections |
+| --- | --- |
+| Actor | Description and associated use cases |
+| Use case | Description, actors and associated requirements |
+| Requirement | Description, parents, derived requirements, allocation and linked test cases |
+| Component | Description, allocated requirements and component relationships |
+| Interface | Description and applicable direct relationships |
+| Decision | Description, Markdown body, disposition and documented elements |
+| Risk | Description, severity and relationships |
+| Test case | Description, method, level, steps, expected results and verified requirements |
+| Test execution | Outcome, date, tested configuration, test-definition revision and authored evidence |
+| Release | Kind, version and source revisions |
+
+Use only authoritative authored fields and resolved direct tuples. On requirements, outgoing derives_from is Derived from; incoming derives_from is Derived requirements; outgoing addresses to use cases is Addresses use cases; outgoing allocated_to to components is Allocated to components; incoming verifies from test cases is Verified by. Preserve exact relation type, direction, source and target, related IDs, titles, types and lifecycle, including other relation groups. Keep existing filters, sorting and related-catalogue jumps. Linked test cases are not evidence of coverage or a passed test. Do not introduce M4 or M7 assessments.
+
+Actions: Copy ID, Copy link, Explore relationships (current artifact root), Decomposition where applicable, View source if explicitly configured, and exact normalized data inspection/copy. Preserve existing canonical URLs, section anchors and safe committed-source encoding. Retain all available diagnostic and provenance facts without cluttering the primary content.
+
+Render Markdown headings, tables, lists, quotes and code using controlled markup. Support resolvable local artifact/document links only where a generated authorized destination already exists. Display authorized local PNG/JPEG/WebP references and allow enlargement using accessible local interaction. Keep raw HTML, SVG, remote image loading and active embeds excluded. Resolve references relative to their authored source location, require explicit project-local resource authorization and enforce confinement, format validation and reasonable documented byte/pixel limits. Emit only referenced authorized bytes and bind their digests and logical origins to the generated inventory. An invalid or unauthorized image stays an inert labeled placeholder. Official publication requires committed-matching resource bytes and separate owner authority. Do not restore the former supplemental-resource or workspace framework. The exact optional build-only resource configuration, validation library and numeric bounds are implementation decisions; preserve existing configuration compatibility and engineering command semantics.
+
+I4 explicitly extends the released M3 inert-image rule (RSP-REQ-088) for the authorized local raster subset only; all other rendering restrictions remain. The historical M3 acceptance and deferred REQ-114/116 records are preserved; the new I4 requirements define the proposed narrow successor behavior. Before final approval, reconcile the active wording and applicable M3 acceptance checks with this explicitly approved scope change, without weakening unrelated security obligations.
+
+I4 requirements: RSP-REQ-167–172. Acceptance cases: RSP-TST-135–138. Follow the current local development and verification policy: local Python (existing venv where applicable) and Chrome, or the available Codex cloud environment; GitHub Linux/single Python fallback if needed. No mandatory Safari, JavaScript-disabled or cross-platform test campaign. Inspect portability according to REQ-165/166. Scope implementation to detail pages, controlled Markdown media and minimal shared navigation/configuration/inventory helpers. Do not redesign graph or diagnostic pages until I5/I6. No persistent personal data. Do not publish.

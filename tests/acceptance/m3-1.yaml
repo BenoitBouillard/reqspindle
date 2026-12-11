@@ -186,3 +186,61 @@ artifacts:
       - "Product code uses portable Python features and APIs; findings are documented and resolved before claiming compliance."
     relationships:
       - {type: verifies, target: RSP-REQ-166}
+  - id: RSP-TST-135
+    type: test_case
+    title: "Artifact layout and field fidelity"
+    status: in_review
+    tags: [M3.1, I4]
+    method: manual
+    level: acceptance
+    description: "M3.1 I4: Artifact layout and field fidelity"
+    steps:
+      - "Build a mixed fixture containing all ten types, long Markdown, optional missing fields, authored test steps and expected results, execution evidence and release sources. Inspect each canonical detail page at desktop and narrow widths in Chrome; compare displayed properties and normalized inspection with authoritative records."
+    expected:
+      - "Common shell and responsive two-column layout (stacked when narrow); all applicable authored values are readable without technical JSON as the primary presentation; exact canonical routes and existing anchors retained; absent, unavailable and inapplicable fields distinguished."
+    relationships:
+      - {type: verifies, target: RSP-REQ-167}
+  - id: RSP-TST-136
+    type: test_case
+    title: "Contextual relationship groups and detail actions"
+    status: in_review
+    tags: [M3.1, I4]
+    method: automated
+    level: acceptance
+    description: "M3.1 I4: Contextual relationship groups and detail actions"
+    steps:
+      - "Use a mixed fixture with incoming and outgoing edges, multiple parents, uncommon edge types, self-edges where valid, and clipped diagnostics. Inspect group membership and exact tuple metadata; exercise filters, sorts, catalogue jump, explorer and decomposition links, copy actions and source navigation on clean and dirty fixtures."
+    expected:
+      - "Every authoritative direct edge remains accessible with correct direction, type and related identity; no inferred edges or assessment; filtered jump and explorer root match selection; copied ID, canonical URL and normalized record are exact; configured source link and dirty caveat remain correct; incomplete diagnostics never imply absence."
+    relationships:
+      - {type: verifies, target: RSP-REQ-168}
+      - {type: verifies, target: RSP-REQ-169}
+  - id: RSP-TST-137
+    type: test_case
+    title: "Markdown and internal navigation"
+    status: in_review
+    tags: [M3.1, I4]
+    method: automated
+    level: acceptance
+    description: "M3.1 I4: Markdown and internal navigation"
+    steps:
+      - "Render representative headings, tables, lists, quotations, code, internal artifact/document references, missing links and hostile markup or URLs. Compare the rendered content and exact normalized values; monitor Chrome network requests."
+    expected:
+      - "Readable supported Markdown, correct authorized local routes, identifiable unresolved references; unsafe HTML, scripts, styles, active embeds and unsafe URLs inert; no automatic external requests or loss of authored values."
+    relationships:
+      - {type: verifies, target: RSP-REQ-170}
+  - id: RSP-TST-138
+    type: test_case
+    title: "Confined raster rendering and provenance"
+    status: in_review
+    tags: [M3.1, I4]
+    method: automated
+    level: acceptance
+    description: "M3.1 I4: Confined raster rendering and provenance"
+    steps:
+      - "Build clean and dirty fixtures with explicitly authorized referenced PNG, JPEG and WebP, unreferenced files, unauthorized references, traversal, symlink escape, malformed files, oversized inputs, unsupported formats and remote image references. Inspect emitted inventory, digests, logical provenance, repeatability, publication behavior and image enlargement in Chrome."
+    expected:
+      - "Only valid authorized referenced raster bytes are emitted and digest-bound; unsafe or missing references remain inert with clear explanations; no source mutation, external fetch or arbitrary repository copying; repeat builds match for fixed inputs; official publication cannot claim unestablished media as committed; existing legacy commands and security checks remain valid."
+    relationships:
+      - {type: verifies, target: RSP-REQ-171}
+      - {type: verifies, target: RSP-REQ-172}

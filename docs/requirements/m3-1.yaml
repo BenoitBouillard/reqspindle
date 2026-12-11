@@ -209,3 +209,87 @@ artifacts:
     relationships:
       - {type: addresses, target: RSP-UC-001}
       - {type: allocated_to, target: RSP-CMP-001}
+  - id: RSP-REQ-167
+    type: requirement
+    title: "Contextual artifact detail layout"
+    status: in_review
+    tags: [M3.1, I4]
+    description: "All ten artifact types shall use the common I1 shell and a responsive detail layout prioritizing the canonical ID, title, lifecycle, description and applicable authored content. The primary area shall show type-specific content and relationships; secondary properties, diagnostic context and source information shall remain readily accessible. Raw normalized data and technical details shall be secondary disclosures. Preserve exact authored fields, canonical routes and existing section anchors, distinguishing absent, unavailable and inapplicable values."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-071}
+      - {type: derives_from, target: RSP-REQ-072}
+      - {type: derives_from, target: RSP-REQ-125}
+      - {type: derives_from, target: RSP-REQ-154}
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-007}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-168
+    type: requirement
+    title: "Contextual direct relationships"
+    status: in_review
+    tags: [M3.1, I4]
+    description: "Artifact detail shall present all resolved direct edges in readable groups using exact relationship type and direction, with related canonical ID, title, type and lifecycle. Use the approved semantic labels for common relations, retain uncommon relations and self-edges without loss, and preserve existing filtering, sorting and exact related-catalogue navigation. Do not infer indirect relations, coverage, satisfaction or verification outcomes."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-073}
+      - {type: derives_from, target: RSP-REQ-126}
+      - {type: derives_from, target: RSP-REQ-127}
+      - {type: addresses, target: RSP-UC-019}
+      - {type: allocated_to, target: RSP-CMP-007}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-169
+    type: requirement
+    title: "Artifact detail navigation and copy actions"
+    status: in_review
+    tags: [M3.1, I4]
+    description: "Artifact detail shall provide copy ID, canonical page link and exact normalized record actions, navigation to the relationship explorer with the current artifact selected, and decomposition navigation where applicable. Show logical source information and configured committed-source links, preserving full revision and dirty-workspace caveat. Contextual diagnostic navigation shall preserve available records and completeness without implying absence from incomplete data. All actions shall be read-only and use safe local or explicitly authorized navigation."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-071}
+      - {type: derives_from, target: RSP-REQ-072}
+      - {type: derives_from, target: RSP-REQ-079}
+      - {type: derives_from, target: RSP-REQ-115}
+      - {type: derives_from, target: RSP-REQ-125}
+      - {type: derives_from, target: RSP-REQ-132}
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-007}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-170
+    type: requirement
+    title: "Readable Markdown and document navigation"
+    status: in_review
+    tags: [M3.1, I4]
+    description: "Render authored Markdown with consistent readable headings, tables, lists, quotations and code blocks. Resolve internal artifact or document links where an authorized generated destination exists; unavailable targets shall remain identifiable without inventing a route or copying unrelated files. Preserve authored values in normalized inspection and the existing security boundaries for HTML, scripts, styles, active embeds, external navigation and automatic external retrieval."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-088}
+      - {type: derives_from, target: RSP-REQ-089}
+      - {type: derives_from, target: RSP-REQ-112}
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-007}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-171
+    type: requirement
+    title: "Authorized local raster media"
+    status: in_review
+    tags: [M3.1, I4]
+    description: "For M3.1 I4, extend controlled Markdown rendering to display explicitly authorized referenced PNG, JPEG and WebP files confined to the configured project source. Validate file type and bounded size and dimensions, reject unsafe paths, symlink escapes, malformed or unsupported files and remote retrieval. Copy only authorized referenced raster bytes into the generated inventory with deterministic local URLs and digest verification. Missing, rejected and unauthorized references shall display an explanatory inert placeholder. Provide an accessible way to enlarge valid diagrams. No SVG, active embeds, arbitrary repository copying or supplemental resource exchange."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-088}
+      - {type: derives_from, target: RSP-REQ-089}
+      - {type: derives_from, target: RSP-REQ-094}
+      - {type: addresses, target: RSP-UC-017}
+      - {type: allocated_to, target: RSP-CMP-007}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-172
+    type: requirement
+    title: "Media provenance and publication safety"
+    status: in_review
+    tags: [M3.1, I4]
+    description: "Generated raster resources shall retain logical source identity and content digest, be included in deterministic output inventory and follow the existing publication eligibility and separate disclosure authority. Official release publication shall use committed-matching authorized resource bytes; dirty or otherwise unestablished media shall not be represented as committed content or silently authorized for publication. Preserve existing legacy configuration and validation semantics; any new resource authorization setting shall be optional, closed and build-only."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-079}
+      - {type: derives_from, target: RSP-REQ-087}
+      - {type: derives_from, target: RSP-REQ-093}
+      - {type: derives_from, target: RSP-REQ-096}
+      - {type: derives_from, target: RSP-REQ-113}
+      - {type: addresses, target: RSP-UC-021}
+      - {type: allocated_to, target: RSP-CMP-007}
+      - {type: allocated_to, target: RSP-CMP-008}
