@@ -44,3 +44,60 @@ artifacts:
     relationships:
       - {type: verifies, target: RSP-REQ-153}
       - {type: verifies, target: RSP-REQ-154}
+  - id: RSP-TST-125
+    type: test_case
+    title: "Authoritative overview counts and lifecycle"
+    status: in_review
+    tags: [M3.1, I2]
+    method: automated
+    level: acceptance
+    description: "M3.1 I2: Authoritative overview counts and lifecycle"
+    steps:
+      - "Build mixed, requirement-only and diagnostic-only fixtures, including known counts across all four lifecycle statuses and absent artifact types. Compare headline totals, type counts and lifecycle breakdown against the same-run normalized graph and validation facts."
+    expected:
+      - "Every available count and lifecycle proportion matches the independent fixture population; all ten types and all four statuses are represented; genuine zero is distinct from unavailable; no fabricated graph counts or coverage/progress indicators; no duplicate project search."
+    relationships:
+      - {type: verifies, target: RSP-REQ-155}
+      - {type: verifies, target: RSP-REQ-156}
+  - id: RSP-TST-126
+    type: test_case
+    title: "Overview drill-down links"
+    status: in_review
+    tags: [M3.1, I2]
+    method: automated
+    level: acceptance
+    description: "M3.1 I2: Overview drill-down links"
+    steps:
+      - "Follow each headline and artifact-type link and each lifecycle selection, including zero-count selections, at root and nested hosting paths; compare catalogue results with the expected fixture IDs."
+    expected:
+      - "Each link resolves to the intended existing view; filtered requirement membership and result count match the selected lifecycle population exactly; the relationship link opens the existing explorer; URL state is safe and nonpersonal."
+    relationships:
+      - {type: verifies, target: RSP-REQ-157}
+  - id: RSP-TST-127
+    type: test_case
+    title: "Project health and technical context"
+    status: in_review
+    tags: [M3.1, I2]
+    method: automated
+    level: acceptance
+    description: "M3.1 I2: Project health and technical context"
+    steps:
+      - "Build fixtures with successful compliant validation, successful validation with policy warnings, blocking policy errors and normal invalid data producing diagnostic-only output; include incomplete or clipped diagnostics. Inspect the summary, diagnostics link and technical disclosure."
+    expected:
+      - "Integrity, validation outcome, compliance, error/warning counts and evaluation completeness match same-run facts independently; diagnostic/projection completeness and provenance remain accessible; unavailable facts are explicit and not converted to zero; navigation reaches diagnostics."
+    relationships:
+      - {type: verifies, target: RSP-REQ-158}
+  - id: RSP-TST-128
+    type: test_case
+    title: "Dashboard usability and fallback"
+    status: in_review
+    tags: [M3.1, I2]
+    method: manual
+    level: acceptance
+    description: "M3.1 I2: Dashboard usability and fallback"
+    steps:
+      - "Review overview at desktop and narrow widths in Chromium and Safari, with system light/dark appearance and keyboard navigation. Disable JavaScript and inspect the essential counts, lifecycle labels, health facts, links and technical disclosure."
+    expected:
+      - "Readable layout, consistent I1 styling and local icons; lifecycle information is not color-only; essential facts and links remain accessible without JavaScript, with any script-dependent filtering clearly distinguished; no external runtime requests or personal persistence."
+    relationships:
+      - {type: verifies, target: RSP-REQ-159}

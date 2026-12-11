@@ -14,10 +14,25 @@ The main region retains existing page content until the respective later increme
 
 ## Engineering records
 
-[Requirements](../requirements/m3-1.yaml) and [acceptance cases](../../tests/acceptance/m3-1.yaml) use new IDs and tags M3.1/I1. The released artifact schema accepts only integer milestone labels; do not change it for this UX increment. No changes to the previously approved M3 records.
+[Requirements](../requirements/m3-1.yaml) and [acceptance cases](../../tests/acceptance/m3-1.yaml) use new IDs and tags M3.1/I1 or M3.1/I2. The released artifact schema accepts only integer milestone labels; do not change it for this UX increment. No changes to the previously approved M3 records.
 
 Validate the derived records with the installed released CLI before implementation. Apply existing M3 regression and security checks relevant to changed presentation. Record actual visual observations and test outcomes. Do not start I2 before its design is agreed; do not publish from this branch.
 
 ## I1 icon choice
 
 Use the Lucide outline icons for navigation, actions and status under [RSP-REQ-154](../requirements/m3-1.yaml). The frontend build produces a sprite containing only the icons used in the portal. The wheel ships the sprite and the upstream ISC and Feather MIT notices. Each generated portal includes the notices and uses the same local sprite from the static HTML and the enhanced controls. A shared sprite keeps the SVG geometry out of individual pages and supports navigation without JavaScript. Icons supplement the existing labels and stay outside the accessibility tree. Verify the presentation and fallback through [RSP-TST-124](../../tests/acceptance/m3-1.yaml).
+
+## I2 approved dashboard design
+
+Owner decision, 2026-12-11: approved the proposed dashboard and requested its requirements in GitHub ("je suis d'accord avec ta proposition. défini les requirements pour I2 dans github"). The design is approved; the derived engineering records remain in review pending formal approval.
+
+Reuse the I1 shell and remove the duplicate overview search. Organize the central region in this order:
+
+1. Project heading and four compact headline cards: Requirements, Test cases, Use cases and Relationships. Use actual authoritative totals, not the illustrative mockup values.
+2. Engineering artifacts: requirement lifecycle distribution with a labeled proportional bar and exact counts for draft, in review, approved and obsolete; links and counts for all artifact types, including those absent from the fixture. Avoid duplicate visual clutter between headline cards and the type list.
+3. Project health: independent integrity, error/warning counts, policy compliance, validation outcome and evaluation completeness; direct diagnostics navigation.
+4. Secondary source and build information disclosure retaining diagnostic/projection completeness and provenance and available technical facts.
+
+Use existing catalogue routes for drill-down, with shareable nonpersonal URL criteria for lifecycle selections. Count directed graph relationships once by their authoritative identity and use the existing relationship explorer as the destination, without promising an unbounded full-graph display. A diagnostic-only portal explicitly identifies unavailable graph populations rather than showing fictitious zeros. No coverage, progress, configurable widgets, personal preferences or persistence. Reuse local Lucide icons, system theme and responsive layout; keep essential static consultation. Design details such as precise card spacing and responsive column count are implementation choices under the common design system.
+
+I2 requirements: RSP-REQ-155–159. Acceptance cases: RSP-TST-125–128. Scope implementation to the overview and minimal shared navigation needed for drill-down; do not redesign the catalogues until I3. Preserve I1 and released M3 behavior. Validate the engineering records and record actual test results before visual review. Do not publish.

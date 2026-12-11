@@ -56,3 +56,69 @@ artifacts:
       - {type: derives_from, target: RSP-REQ-091}
       - {type: addresses, target: RSP-UC-018}
       - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-155
+    type: requirement
+    title: "Project overview and headline counts"
+    status: in_review
+    tags: [M3.1, I2]
+    description: "The overview shall prioritize engineering consultation, displaying the configured project name and exact counts of requirements, test cases, use cases and directed relationships from the available authoritative graph. Each headline count shall link to the corresponding catalogue or relationship exploration page. The overview shall reuse the shared global search rather than duplicate it."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-068}
+      - {type: derives_from, target: RSP-REQ-118}
+      - {type: derives_from, target: RSP-REQ-154}
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-007}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-156
+    type: requirement
+    title: "Artifact population and requirement lifecycle"
+    status: in_review
+    tags: [M3.1, I2]
+    description: "The overview shall show the exact count of each of the ten supported artifact types and a descriptive breakdown of requirements by draft, in_review, approved and obsolete status. Counts and proportions shall use the same authoritative population; zero counts shall remain distinguishable from unavailable data. No coverage, verification or implementation-progress assessment shall be inferred."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-068}
+      - {type: derives_from, target: RSP-REQ-118}
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-007}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-157
+    type: requirement
+    title: "Dashboard drill-down navigation"
+    status: in_review
+    tags: [M3.1, I2]
+    description: "Artifact-type counts and requirement lifecycle segments shall link to the corresponding catalogue and, where applicable, apply the exact lifecycle filter using nonpersonal URL state. The resulting membership shall match the displayed count, including zero-count selections. The relationship count shall open the existing relationship explorer without implying a new full-graph view."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-067}
+      - {type: derives_from, target: RSP-REQ-069}
+      - {type: derives_from, target: RSP-REQ-070}
+      - {type: derives_from, target: RSP-REQ-124}
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-007}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-158
+    type: requirement
+    title: "Compact project health summary"
+    status: in_review
+    tags: [M3.1, I2]
+    description: "The overview shall present engineering integrity, blocking errors, warnings, policy compliance, validation outcome and evaluation completeness as independent readable facts, with direct access to diagnostics. Diagnostic and projection completeness, provenance, source revision, workspace cleanliness, tool version and other available build details shall remain accessible in secondary sections. A successful validation shall not imply policy compliance, and incomplete or unavailable results shall not be represented as zero or successful."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-068}
+      - {type: derives_from, target: RSP-REQ-118}
+      - {type: derives_from, target: RSP-REQ-154}
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-007}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-159
+    type: requirement
+    title: "Accessible and consistent dashboard"
+    status: in_review
+    tags: [M3.1, I2]
+    description: "The overview shall use the I1 shell, consistent local icons, compact headline cards, readable lifecycle visualization with textual counts and labels, artifact links and a secondary technical-information disclosure. It shall adapt to narrow viewports, remain keyboard accessible, and preserve essential facts and navigation without JavaScript. No personal preferences, configurable widgets or persistent browser state shall be introduced."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-084}
+      - {type: derives_from, target: RSP-REQ-091}
+      - {type: derives_from, target: RSP-REQ-153}
+      - {type: derives_from, target: RSP-REQ-154}
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-007}
+      - {type: allocated_to, target: RSP-CMP-008}
