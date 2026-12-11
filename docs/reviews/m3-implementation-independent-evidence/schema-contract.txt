@@ -1,0 +1,5 @@
+(version: str, document: dict, bytes_used: int) -> None
+{'presentation': {'theme': 'dark'}} bundled schema accepts: True
+build rejects: PORTAL_CONFIG_INVALID
+{'resources': {'include': ['artifacts/*.png']}} bundled schema accepts: True
+build rejects: PORTAL_CONFIG_INVALID

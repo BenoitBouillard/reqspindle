@@ -1,0 +1,31 @@
+
+> typecheck
+> tsc
+
+
+> test
+> node --disable-warning=ExperimentalWarning --test test/*.test.mjs
+
+✔ nested HTTP loader admits exact shards and rejects stale or modified data (520.72961ms)
+✔ CT-06 and DET-02 literal preimages and digests (14.625985ms)
+✔ strict UTF-8 and exact canonical number tokens (514.737764ms)
+✔ decoded values are owned, immutable, and keep every JSON key (0.8513ms)
+✔ directed diamond, shared descendants, filter and disjoint roots (40.483346ms)
+✔ node, edge and examination limits report partial results (95.017502ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3996.167891
+
+> build
+> esbuild src/app.ts --bundle --platform=browser --target=es2022 --format=esm --minify --legal-comments=inline --outfile=../src/reqspindle/portal/templates/portal.js
+
+
+  ../src/reqspindle/portal/templates/portal.js  55.5kb
+
+⚡ Done in 17ms
+41f51c7c45805bae9785826469ca6376042ef4f4e333f1e20505f03b6346069c  ../src/reqspindle/portal/templates/portal.js

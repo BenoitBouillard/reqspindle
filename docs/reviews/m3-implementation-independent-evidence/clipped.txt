@@ -1,0 +1,5 @@
+Every selected engineering diagnostic equals the corresponding M2 record.
+{'detected': 1004, 'exported': 1000, 'omitted': 4} build exit 1 0f1ba1698ea337ba8caeb8a3c8433c07ace7ae56989dda5e1c5716473e828b78
+real	2m14.375s
+user	2m4.815s
+sys	0m0.265s

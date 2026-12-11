@@ -1,0 +1,53 @@
+Candidate serial isolated runs
+15 / 15 passed
+
+Candidate four-worker batch (parallel)
+1 failed in 1.88s
+1 passed in 2.74s
+1 failed in 1.34s
+1 failed in 0.30s
+1 failed in 1.42s
+1 failed in 0.78s
+1 passed in 2.41s
+1 failed in 1.62s
+1 passed in 2.58s
+1 passed in 2.95s
+1 passed in 2.98s
+1 passed in 3.16s
+
+Candidate four-worker batch (controlled)
+============================== 1 passed in 8.75s ===============================
+============================== 1 passed in 2.84s ===============================
+============================== 1 passed in 2.73s ===============================
+============================== 1 passed in 2.90s ===============================
+============================== 1 passed in 7.90s ===============================
+============================== 1 passed in 7.00s ===============================
+============================== 1 passed in 7.76s ===============================
+============================== 1 passed in 7.93s ===============================
+============================== 1 passed in 6.85s ===============================
+============================== 1 passed in 7.80s ===============================
+============================== 1 passed in 7.70s ===============================
+============================== 1 passed in 2.69s ===============================
+
+Candidate four-worker batch (verbose)
+============================== 1 passed in 7.70s ===============================
+============================== 1 passed in 8.32s ===============================
+============================== 1 passed in 7.79s ===============================
+============================== 1 passed in 7.07s ===============================
+============================== 1 passed in 5.79s ===============================
+============================== 1 passed in 8.38s ===============================
+============================== 1 passed in 8.12s ===============================
+============================== 1 passed in 6.91s ===============================
+
+Initial parallel failure with direct fixture race evidence
+E           shutil.Error: [('/tmp/pytest-of-agent/pytest-24/test_deterministic_reports0/project/.git/objects/maintenance.lock', '/tmp/pytest-of-agent/pytest-24/test_deterministic_reports0/second/.git/objects/maintenance.lock', "[Errno 2] No such file or directory: '/tmp/pytest-of-agent/pytest-24/test_deterministic_reports0/project/.git/objects/maintenance.lock'")]
+
+Released M1 uncontrolled and controlled suite summaries
+=========================== short test summary info ============================
+FAILED tests/acceptance/test_cli.py::test_deterministic_reports - assert b'{"...
+1 failed, 78 passed, 1 skipped in 8.39s
+.............................s.......................................... [ 90%]
+........                                                                 [100%]
+79 passed, 1 skipped in 22.92s
+
+Control used for fixture Git only: GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=maintenance.auto GIT_CONFIG_VALUE_0=false

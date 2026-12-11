@@ -1,0 +1,2 @@
+fixture {'artifacts': 13, 'errors': 0, 'files': 1, 'infos': 0, 'waived': 1, 'warnings': 1} 41 379996
+self {'artifacts': 339, 'errors': 0, 'files': 23, 'infos': 0, 'waived': 0, 'warnings': 68} 390 4614542

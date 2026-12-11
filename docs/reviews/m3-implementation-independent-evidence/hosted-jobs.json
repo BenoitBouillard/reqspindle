@@ -1,0 +1,121 @@
+{
+  "candidate": "1a37d56828c7460176dcc8d003bbceec9e9a5b55",
+  "runs": [
+    {
+      "id": 48713565067,
+      "jobs": [
+        {
+          "id": 149742533205,
+          "name": "Safari desktop consultation",
+          "conclusion": "success"
+        },
+        {
+          "id": 149742533523,
+          "name": "Acquire pinned Chromium",
+          "conclusion": "success"
+        },
+        {
+          "id": 149742533612,
+          "name": "Installed wheel on ubuntu-24.04",
+          "conclusion": "success"
+        },
+        {
+          "id": 149742533685,
+          "name": "Installed wheel on macos-15",
+          "conclusion": "success"
+        },
+        {
+          "id": 149742533705,
+          "name": "Read-only hosting rehearsal",
+          "conclusion": "success"
+        },
+        {
+          "id": 149742533839,
+          "name": "Installed wheel on windows-2025",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 48713565047,
+      "jobs": [
+        {
+          "id": 149742533140,
+          "name": "verify (macos-latest, 3.11)",
+          "conclusion": "success"
+        },
+        {
+          "id": 149742533403,
+          "name": "verify (ubuntu-latest, 3.11)",
+          "conclusion": "success"
+        },
+        {
+          "id": 149742533419,
+          "name": "verify (ubuntu-latest, 3.13)",
+          "conclusion": "success"
+        },
+        {
+          "id": 149742533435,
+          "name": "verify (windows-latest, 3.11)",
+          "conclusion": "success"
+        },
+        {
+          "id": 149742533439,
+          "name": "verify (macos-latest, 3.14)",
+          "conclusion": "success"
+        },
+        {
+          "id": 149742533454,
+          "name": "verify (windows-latest, 3.14)",
+          "conclusion": "success"
+        },
+        {
+          "id": 149742533491,
+          "name": "verify (ubuntu-latest, 3.14)",
+          "conclusion": "success"
+        },
+        {
+          "id": 149742533532,
+          "name": "verify (ubuntu-latest, 3.12)",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 48712215614,
+      "jobs": [
+        {
+          "id": 149738912851,
+          "name": "Safari desktop consultation",
+          "conclusion": "success"
+        },
+        {
+          "id": 149738916080,
+          "name": "Read-only hosting rehearsal",
+          "conclusion": "success"
+        },
+        {
+          "id": 149738916413,
+          "name": "Installed wheel on windows-2025",
+          "conclusion": "success"
+        },
+        {
+          "id": 149738953898,
+          "name": "Acquire pinned Chromium",
+          "conclusion": "success"
+        },
+        {
+          "id": 149738959981,
+          "name": "Installed wheel on ubuntu-24.04",
+          "conclusion": "success"
+        },
+        {
+          "id": 149738963205,
+          "name": "Installed wheel on macos-15",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "currentSafariLog": "2026-12-11T04:30:14.9319610Z {\"capabilities\": {\"safari:platformVersion\": \"15.8.2\", \"safari:automaticInspection\": false, \"webkit:WebRTC\": {\"DisableICECandidateFiltering\": false, \"DisableInsecureMediaCapture\": false}, \"webkit:alwaysAllowAutoplay\": false, \"browserVersion\": \"27.2\", \"strictFileInteractability\": false, \"browserName\": \"Safari\", \"safari:useSimulator\": false, \"safari:automaticProfiling\": false, \"setWindowRect\": true, \"acceptInsecureCerts\": false, \"safari:platformBuildVersion\": \"24H232\", \"safari:experimentalWebSocketUrl\": false, \"platformName\": \"macOS\", \"safari:diagnose\": false}, \"focused_skip_link\": true, \"script_blocked_static_detail\": true, \"elapsed_ms\": 4658}"
+}

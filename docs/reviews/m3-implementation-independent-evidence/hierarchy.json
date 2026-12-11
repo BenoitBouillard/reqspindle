@@ -1,0 +1,51 @@
+{
+  "browser": "156.0.8078.79",
+  "before": {
+    "status": "4 unique artifacts and 4 directed edges.",
+    "visible": [
+      "ALL-REQ-001",
+      "ALL-REQ-002",
+      "ALL-REQ-003",
+      "ALL-REQ-004"
+    ],
+    "occurrencesOfSharedLeaf": 2,
+    "listedEdges": 4,
+    "jumpIds": [
+      "ALL-REQ-002",
+      "ALL-REQ-003",
+      "ALL-REQ-004"
+    ]
+  },
+  "one": {
+    "status": "4 unique artifacts and 4 directed edges.",
+    "visible": [
+      "ALL-REQ-001",
+      "ALL-REQ-002",
+      "ALL-REQ-003",
+      "ALL-REQ-004"
+    ],
+    "occurrencesOfSharedLeaf": 1,
+    "listedEdges": 4,
+    "jumpIds": [
+      "ALL-REQ-002",
+      "ALL-REQ-003",
+      "ALL-REQ-004"
+    ]
+  },
+  "both": {
+    "status": "4 unique artifacts and 4 directed edges.",
+    "visible": [
+      "ALL-REQ-001",
+      "ALL-REQ-002",
+      "ALL-REQ-003"
+    ],
+    "occurrencesOfSharedLeaf": 0,
+    "listedEdges": 4,
+    "jumpIds": [
+      "ALL-REQ-002",
+      "ALL-REQ-003",
+      "ALL-REQ-004"
+    ]
+  },
+  "external": []
+}
