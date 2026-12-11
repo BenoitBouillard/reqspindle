@@ -68,6 +68,15 @@ async function acceptance(page, origin, output) {
   await panel.getByLabel("Sort directed edges by").selectOption("target");
   const edges = panel.getByRole("heading", {name: "Exact directed edges"}).locator("..").locator("ul").last();
   assert.deepEqual(await edges.getByRole("link").allTextContents(), ["ALL-REQ-003", "ALL-REQ-001"]);
+  await panel.getByLabel("Edge endpoint").fill("ALL-REQ-004");
+  await panel.getByLabel("Edge endpoint").press("Tab");
+  assert.deepEqual(await edges.getByRole("link").allTextContents(), []);
+  await panel.getByLabel("Edge endpoint").fill("ALL-REQ-001");
+  await panel.getByLabel("Edge endpoint").press("Tab");
+  await panel.getByLabel("Artifact type").selectOption("actor");
+  assert.deepEqual(await edges.getByRole("link").allTextContents(), []);
+  await panel.getByLabel("Artifact type").selectOption("requirement");
+  assert.deepEqual(await edges.getByRole("link").allTextContents(), ["ALL-REQ-003", "ALL-REQ-001"]);
   await panel.getByRole("link", {name: "Open the visible related artifacts in the catalogue"}).click();
   await panel.getByRole("status").waitFor();
   assert.deepEqual((await results()).map(label => label.split(" · ")[0]), ["ALL-REQ-001"]);

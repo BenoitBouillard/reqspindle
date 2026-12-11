@@ -285,14 +285,27 @@ function graphView(parent: HTMLElement, edges: Edge[], ids: string[], initial: s
   for (const [value, label] of [["source", "Source"], ["type", "Relationship type"], ["target", "Target"]]) {
     const option = element("option", label); option.value = value ?? ""; sort.append(option);
   }
-  const metadata = new Map(artifacts.map(row => [text(row.id), [row.title, row.type, row.status].map(text).join(" · ")]));
+  const metadata = new Map(artifacts.map(row => [text(row.id), row]));
+  const artifactType = element("select");
+  for (const value of ["", ...new Set(artifacts.map(row => text(row.type)))].sort(order)) {
+    const option = element("option", value || "All artifact types"); option.value = value; artifactType.append(option);
+  }
+  const endpoint = element("input"); endpoint.type = "text";
+  endpoint.placeholder = "Exact artifact ID";
+  function detail(id: string) {
+    const row = metadata.get(id);
+    return row ? [row.title, row.type, row.status].map(text).join(" · ") : "Metadata unavailable";
+  }
   const drawing = element("canvas");
   drawing.setAttribute("aria-label", "Directed graph of the visible artifacts");
   const diagram = element("div"); diagram.className = "diagram";
   diagram.append(drawing);
   const selection = element("div");
   selection.append(labeled(roots, "Roots"), labeled(direction, "Direction"), labeled(depth, "Depth"));
-  if (!hierarchy) selection.append(labeled(type, "Relationship type"));
+  if (!hierarchy) {
+    selection.append(labeled(type, "Relationship type"), labeled(artifactType, "Artifact type"),
+                     labeled(endpoint, "Edge endpoint"));
+  }
   selection.append(labeled(sort, "Sort directed edges by"));
   const info = status(), shown = element("ul"), table = element("ul");
   const jump = link("Open the visible related artifacts in the catalogue", catalogue.href);
@@ -312,7 +325,13 @@ function graphView(parent: HTMLElement, edges: Edge[], ids: string[], initial: s
   function draw() {
     const activeRoots = rootIds();
     const selectedDirection = direction.value as Direction;
-    const result = explore(edges, activeRoots, selectedDirection, clamp(), type.value, collapsed);
+    const rootSet = new Set(activeRoots);
+    const exactEndpoint = endpoint.value.trim();
+    const acceptsArtifact = (id: string) => !artifactType.value || rootSet.has(id) ||
+      metadata.get(id)?.type === artifactType.value;
+    const result = explore(edges, activeRoots, selectedDirection, clamp(), type.value, collapsed, edge =>
+      (!exactEndpoint || edge.source === exactEndpoint || edge.target === exactEndpoint) &&
+      acceptsArtifact(edge.source) && acceptsArtifact(edge.target));
     shown.replaceChildren(); table.replaceChildren();
     if (!hierarchy) drawGraph(drawing, result.nodes, result.edges, activeRoots);
     const related = new Set<string>();
@@ -320,9 +339,9 @@ function graphView(parent: HTMLElement, edges: Edge[], ids: string[], initial: s
     for (const edge of result.edges.sort((a, b) => order(a[key], b[key]) || compare(a, b))) {
       const row = element("li");
       row.append(link(edge.source, artifact(edge.source)),
-                 document.createTextNode(` (${metadata.get(edge.source) ?? ""}) · ${edge.type} · `),
+                 document.createTextNode(` (${detail(edge.source)}) · ${edge.type} · `),
                  link(edge.target, artifact(edge.target)),
-                 document.createTextNode(` (${metadata.get(edge.target) ?? ""})`));
+                 document.createTextNode(` (${detail(edge.target)})`));
       table.append(row);
       related.add(edge.source); related.add(edge.target);
     }

@@ -6,7 +6,8 @@ export const DEPTH_LIMIT = 8;
 const NODE_LIMIT = 200, EDGE_LIMIT = 500, WORK_LIMIT = 50_000;
 
 export function explore(edges: readonly Edge[], roots: readonly string[], direction: Direction,
-                        depth: number, kind: string, collapsed: ReadonlySet<string>) {
+                        depth: number, kind: string, collapsed: ReadonlySet<string>,
+                        permitsEdge: (edge: Edge) => boolean = () => true) {
   const adjacency = new Map<string, { edge: Edge; next: string }[]>();
   function add(id: string, edge: Edge, next: string) {
     const group = adjacency.get(id) ?? [];
@@ -17,7 +18,7 @@ export function explore(edges: readonly Edge[], roots: readonly string[], direct
   for (const edge of edges) {
     if (work === WORK_LIMIT) { partial = true; break; }
     work++;
-    if (kind && edge.type !== kind) continue;
+    if ((kind && edge.type !== kind) || !permitsEdge(edge)) continue;
     if (direction !== "incoming") add(edge.source, edge, edge.target);
     if (direction !== "outgoing") add(edge.target, edge, edge.source);
   }
