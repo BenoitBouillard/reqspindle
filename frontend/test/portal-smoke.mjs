@@ -11,7 +11,7 @@ const id = process.argv[3] ?? "ALL-EXE-001";
 const term = process.argv[4] ?? "illustrative readiness run";
 const assetTypes = {
   ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".json": "application/json",
-  ".svg": "image/svg+xml", ".txt": "text/plain",
+  ".svg": "image/svg+xml", ".txt": "text/plain", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp",
 };
 const archive = async () => {
   const manifest = JSON.parse(await readFile(resolve(project, "manifest.json"), "utf8"));
@@ -177,6 +177,21 @@ async function acceptance(page, origin, output) {
   assert.match(await page.locator("#authored").locator("..").textContent(), /<script>literal payload<\/script>/);
   assert.match(await page.locator("#normalized + pre").textContent(), /SAMPLE-NOT-A-KEY/);
   assert(!((await page.locator("body").textContent()).includes(output)));
+  await page.context().grantPermissions(["clipboard-read", "clipboard-write"], {origin});
+  for (const [label, expected] of [
+    ["Copy ID", "ALL-REQ-003"], ["Copy link", origin + route("ALL-REQ-003")],
+    ["Copy normalized record", await page.locator("#normalized + pre").textContent()],
+  ]) {
+    if (label === "Copy normalized record") await page.locator("#normalized").click();
+    await page.getByRole("button", {name: label, exact: true}).click();
+    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), expected);
+  }
+  await page.getByRole("link", {name: "Explore relationships", exact: true}).click();
+  assert.equal(await panel.getByLabel("Roots").inputValue(), "ALL-REQ-003");
+  await page.goto(origin + route("ALL-REQ-003"));
+  await page.getByLabel("Artifact actions").getByRole("link", {name: "Decomposition", exact: true}).click();
+  assert.equal(await panel.getByLabel("Roots").inputValue(), "ALL-REQ-003");
+  await page.goto(origin + route("ALL-REQ-003"));
   await panel.getByLabel("Direction").selectOption("outgoing");
   await panel.getByLabel("Relationship type").selectOption("derives_from");
   await panel.getByLabel("Sort directed edges by").selectOption("target");
@@ -519,7 +534,7 @@ try {
       await page.waitForURL(/\/artifacts\/[0-9a-f]{64}\.html$/);
       await page.locator("#overview").waitFor();
       if (process.env.RSP_ACCEPTANCE) {
-        await page.getByRole("heading", {name: "Tests that verify this requirement"}).waitFor();
+        await page.getByRole("heading", {name: "Verified by"}).waitFor();
         await page.locator("#relationships-incoming-verifies + ul")
           .getByRole("link", {name: /ALL-TST-001/}).click();
         assert.match(await page.locator("#overview").textContent(), /ALL-TST-001/);

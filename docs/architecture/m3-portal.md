@@ -24,7 +24,7 @@ Show every selected M2 diagnostic with every released field, clipping/completene
 
 ## Safety and quality
 
-Escape untrusted content in all sinks; controlled Markdown, safe links, no arbitrary executable HTML, scripts, styles or active embeds. Render image references as inert text or placeholders. Preserve authored values in normalized inspection, even when they resemble operational secrets or paths; exclude incidental technical data. Disclosure responsibility remains with the project owner. No personal data in generated engineering output.
+Escape untrusted content in all sinks; controlled Markdown, safe links, no arbitrary executable HTML, scripts, styles or active embeds. Render image references as inert text or placeholders, with the authorized I4 local raster exception described in the [M3.1 portal design](../planning/m3-1-portal-ux.md). Preserve authored values in normalized inspection, even when they resemble operational secrets or paths; exclude incidental technical data. Disclosure responsibility remains with the project owner. No personal data in generated engineering output.
 
 Repeat generation with identical inputs and fixed toolchain/environment produces identical paths and bytes. Use practical resource and interaction bounds, visible omission states and controlled failure; no added engineering validity ceilings. Keep basic keyboard access, semantic markup, visible focus, contrasts, readable responsive layouts and non-color-only status. Use the selected environment and Chrome under the verification execution policy. Measure real representative workloads; no contractual latency thresholds or cross-platform byte-parity campaign.
 

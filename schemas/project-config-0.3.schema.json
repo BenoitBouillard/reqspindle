@@ -1605,6 +1605,18 @@
           "required": [],
           "additionalProperties": false
         },
+        "resources": {
+          "type": "object",
+          "properties": {
+            "include": {
+              "type": "array",
+              "items": {"type": "string", "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))[^\\\\/\\x00-\\x1f*:?<>|\\[\\]\"]+(?:/[^\\\\/\\x00-\\x1f*:?<>|\\[\\]\"]+)*(?![\\s\\S])"},
+              "uniqueItems": true,
+              "maxItems": 256
+            }
+          },
+          "additionalProperties": false
+        },
         "source_links": {
           "type": "object",
           "properties": {

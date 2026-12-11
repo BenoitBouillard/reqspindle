@@ -9,6 +9,7 @@ class VerifiedGeneration:
     mode: str
     content_fingerprint: str
     manifest_digest: str
+    committed_media: bool = True
 
 
 VALIDATION_FIELDS = ("status", "integrity", "policy_compliance", "evaluation_complete",
@@ -27,7 +28,7 @@ def diagnostic(code):
 
 
 def publication_decision(*, policy, require_clean, gate_requested, validation, mode,
-                         cleanliness, active, failed):
+                         cleanliness, active, failed, committed_media=True):
     reasons = []
     if failed:
         reasons.append("BUILD_FAILURE")
@@ -47,6 +48,9 @@ def publication_decision(*, policy, require_clean, gate_requested, validation, m
             reasons.append("MODE_NOT_ALLOWED")
         if require_clean and cleanliness != "clean":
             reasons.append("CLEAN_REQUIRED_DIRTY" if cleanliness == "dirty" else "CLEAN_REQUIRED_UNKNOWN")
+
+        if not committed_media:
+            reasons.append("MEDIA_NOT_COMMITTED")
 
     exit_code = 2 if failed else int(gate_requested and bool(reasons))
     publication = {
@@ -71,6 +75,7 @@ def make_result(*, settings, report, validation_exit, generation, generation_sta
         require_clean=settings["publication.require_clean"]["value"] if settings else None,
         gate_requested=gate_requested, validation=validation, mode=mode,
         cleanliness=workspace, active=generation is not None, failed=generation is None or recovery,
+        committed_media=generation.committed_media if generation else True,
     )
     return code, {
         "build_version": "0.1", "tool_version": version("reqspindle"),

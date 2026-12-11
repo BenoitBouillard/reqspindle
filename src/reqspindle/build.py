@@ -10,6 +10,7 @@ from .configuration import CONFIG_PATH, read_common, resolve_engineering
 from .engine import authorize, evaluate_resolved
 from .evaluation import Evaluation
 from .portal.input import freeze_input
+from .portal.media import collect
 from .portal.options import PortalOverrides, resolve_portal_options
 from .portal.output import generate, open_output
 from .report import Problem, location, render_json
@@ -38,7 +39,7 @@ def _configuration(run, root):
     return None
 
 
-def _handoff(report, code, scope, usage, settings):
+def _handoff(report, code, scope, usage, settings, resources=()):
     sources = report["sources"]
     validation = {key: report[key] for key in (
         "status", "integrity", "policy_compliance", "evaluation_complete", "summary",
@@ -53,7 +54,7 @@ def _handoff(report, code, scope, usage, settings):
         "graph": report["graph"], "catalogue": catalogue(), "settings": report["effective_policies"],
         "waivers": report["waivers"], "results": report["policy_results"],
         "diagnostics": report["diagnostics"], "diagnostic_scope": scope, "waiver_usage": usage,
-        "portal_options": settings, "resources": [],
+        "portal_options": settings, "resources": list(resources),
     })
 
 
@@ -95,8 +96,12 @@ def _build(request, state):
             return
         state["generation_started"] = True
         try:
-            normalized = _handoff(report, code, scope, usage, settings)
-            generation = generate(output, normalized)
+            media, resources = collect(root, report, settings["resources.include"]["value"])
+            normalized = _handoff(report, code, scope, usage, settings, resources)
+            if media:
+                generation = generate(output, normalized, media=media)
+            else:
+                generation = generate(output, normalized)
         except Exception:
             state["portal"].append(diagnostic("GENERATION_FAILED"))
             return

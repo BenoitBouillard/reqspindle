@@ -79,16 +79,17 @@ def render_markdown(body: str, *, resolve_link: Callable[[str], str | None],
                               '" target="_blank" rel="noopener noreferrer">')
             else:
                 tag = "span"
-                pieces.append('<span class="unavailable-link">')
+                pieces.append('<span class="unavailable-link" title="Link unavailable">')
             link_tags.append(tag)
         elif kind == "link_close":
-            pieces.append("</" + link_tags.pop() + ">")
+            tag = link_tags.pop()
+            pieces.append((" (link unavailable)" if tag == "span" else "") + "</" + tag + ">")
         elif kind == "image":
             src = token.attrGet("src") or ""
             media = resolve_image(src)
             description = escape(token.content)
             if _local_url(media.url):
-                pieces.append('<img src="' + escape(media.url) + '" alt="' + description + '">')
+                pieces.append('<img loading="lazy" src="' + escape(media.url) + '" alt="' + description + '">')
             else:
                 label = escape(media.status or "Image unavailable")
                 pieces.append('<span class="unavailable-image">' + description + " (" + label + ")</span>")
@@ -101,7 +102,14 @@ def render_markdown(body: str, *, resolve_link: Callable[[str], str | None],
                 if isinstance(start, int) or (isinstance(start, str) and re.fullmatch(r"[0-9]+", start)):
                     attributes = f' start="{start}"'
             close = "/" if token.nesting == -1 else ""
-            pieces.append("<" + close + token.tag + attributes + ">")
+            tag = token.tag
+            if re.fullmatch(r"h[1-6]", tag):
+                tag = "h" + str(min(6, int(tag[1]) + 2))
+            if tag == "table" and not close:
+                pieces.append('<div class="markdown-table" role="region" aria-label="Markdown table" tabindex="0">')
+            pieces.append("<" + close + tag + attributes + ">")
+            if tag == "table" and close:
+                pieces.append("</div>")
         elif token.content:
             pieces.append(escape(token.content))
 

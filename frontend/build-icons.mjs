@@ -8,10 +8,10 @@ const {version} = JSON.parse(await read("package.json"));
 const icons = [
   "activity", "arrow-down", "arrow-right", "arrow-up", "arrow-up-down", "boxes", "chevron-left",
   "chevron-right", "circle-check", "circle-question-mark", "circle-x", "clipboard-check", "columns-3",
-  "crosshair", "download", "external-link", "file-code",
+  "copy", "crosshair", "download", "external-link", "file-code",
   "flask-conical", "git-pull-request", "info", "layout-dashboard", "library-big", "list-checks",
   "list-filter", "list-tree", "menu", "minus", "network", "plug", "plus", "rotate-ccw", "search",
-  "shield-check", "shield-off", "tag", "triangle-exclamation-point", "users", "workflow",
+  "shield-check", "shield-off", "tag", "triangle-exclamation-point", "users", "workflow", "zoom-in",
 ];
 const shapes = new Set(["circle", "ellipse", "line", "path", "polygon", "polyline", "rect"]);
 const geometry = new Set(["cx", "cy", "d", "height", "points", "r", "rx", "ry", "width", "x", "x1", "x2",

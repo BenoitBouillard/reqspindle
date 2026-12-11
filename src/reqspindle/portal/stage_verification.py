@@ -5,6 +5,7 @@ from hashlib import sha256
 import os
 import stat
 
+from .media import resource_route
 from ..filesystem import Directory, unsafe_stat
 from ..report import render_json
 from .canonical import json_value, read_json
@@ -82,8 +83,15 @@ def verify_staged_inventory(root: Directory, expected_proof: bytes,
         entry = indexed.get(asset["path"])
         if entry is None or entry.wire() != asset:
             raise ValueError("Staged asset differs from the generation proof")
-    if proof["input"]["resources"] or any(path.startswith("media/") for path in indexed):
-        raise ValueError("Embedded media is outside the read-only portal scope")
+    media = {}
+    for resource in proof["input"]["resources"]:
+        path = resource_route(resource)
+        entry = indexed.get(path)
+        if entry is None or (entry.size, entry.sha256) != (resource["size"], resource["sha256"]):
+            raise ValueError("Raster file differs from its logical resource")
+        media[path] = entry
+    if set(media) != {path for path in indexed if path.startswith("media/")}:
+        raise ValueError("Unexpected raster file")
     root_info = _directory_info(root)
     if unsafe_stat(root_info) or not stat.S_ISDIR(root_info.st_mode):
         raise ValueError("Stage root is not a trusted directory")

@@ -32,6 +32,21 @@
     <strong class="indicator-count">{{ row.count if row.count is not none else "Unavailable" }}</strong>
   </a>
   {%- endmacro %}
+  {% macro fields(values) %}
+    <dl class="detail-fields">
+    {% for name, value in values.items() %}
+      <div><dt>{{ name.replace("_", " ").capitalize() }}</dt><dd>{{ field_value(value) }}</dd></div>
+    {% endfor %}
+    </dl>
+  {% endmacro %}
+  {% macro field_value(value) %}
+    {%- if value is mapping -%}{{ fields(value) }}
+    {%- elif value is sequence and value is not string -%}
+      {% if value %}<ol>{% for item in value %}<li>{{ field_value(item) }}</li>{% endfor %}</ol>{% else %}Empty{% endif %}
+    {%- elif value is none -%}Unavailable
+    {%- else -%}{{ value }}
+    {%- endif -%}
+  {% endmacro %}
   <a class="skip" href="#main">Skip to content</a>
   <header class="portal-header">
     <a class="brand" href="{{ href('index.html') }}">{{ project }}</a>
@@ -96,35 +111,67 @@
       {{ facts(summary_facts) }}
     </section>
     {% endif %}
-    {% if record %}
+    {% if detail %}
     <p id="overview" class="metadata">{{ record.id }} · {{ record.type.replace("_", " ").capitalize() }} · {{ record.status }}</p>
-    {% endif %}
-    {% if view and not record %}
+    <div class="detail-actions" aria-label="Artifact actions">
+      <button type="button" class="icon-label" data-copy="id">{{ icon("copy") }}<span>Copy ID</span></button>
+      <button type="button" class="icon-label" data-copy="link">{{ icon("copy") }}<span>Copy link</span></button>
+      <a class="icon-label" href="{{ href(detail.explore) }}">{{ icon("network") }}<span>Explore relationships</span></a>
+      {% if detail.decomposition %}<a class="icon-label" href="{{ href(detail.decomposition) }}">{{ icon("list-tree") }}<span>Decomposition</span></a>{% endif %}
+      {% if source_urls %}<a class="icon-label" href="{{ source_urls[0][0] }}" rel="noopener noreferrer">{{ icon("external-link") }}<span>View source</span></a>{% endif %}
+    </div>
+    <p id="copy-status" role="status"></p>
+    <div class="artifact-detail">
+      <div class="detail-primary">
+        <section aria-labelledby="authored">
+          <h2 id="authored">Authored content</h2>
+          <p class="description">{{ record.description }}</p>
+          {% if detail.primary %}{{ fields(detail.primary) }}{% endif %}
+          {% for url, text in authored_urls %}<p><a href="{{ url }}" rel="noopener noreferrer" class="icon-label">{{ icon("external-link") }}<span>{{ text }}</span></a></p>{% endfor %}
+          <div class="artifact-markdown">{{ detail.body }}</div>
+        </section>
+        <section aria-labelledby="relationships">
+          <h2 id="relationships">Relationships</h2>
+          {% if not detail.groups %}<p>No direct relationships.</p>{% endif %}
+          {% for anchor, label, direction, kind, links in detail.groups %}
+          <h3 id="{{ anchor }}">{{ label }}</h3>
+          <ul class="detail-relationships">
+            {% for path, text, source, target in links %}
+            <li data-source="{{ source }}" data-target="{{ target }}" data-relation="{{ kind }}"><a href="{{ href(path) }}">{{ text }}</a><small>{{ direction }} · {{ kind }}</small></li>
+            {% endfor %}
+          </ul>
+          {% endfor %}
+        </section>
+        <div id="interactive"></div>
+      </div>
+      <aside class="detail-context" aria-label="Artifact context">
+        <section>
+          <h2>Properties</h2>
+          {{ fields({"Type": record.type, "Lifecycle": record.status, "Milestone": record.get("milestone", "Absent") if record.type in ("requirement", "test_case") else "Inapplicable", "Tags": record.get("tags", "Absent")}) }}
+        </section>
+        <section>
+          <h2 id="diagnostics">Selected diagnostics</h2>
+          {% if not detail.diagnostics_complete %}<p>Diagnostic selection is incomplete.</p>{% endif %}
+          {% if detail.diagnostics %}<ul>{% for path, text in detail.diagnostics %}<li><a href="{{ href(path) }}">{{ text }}</a></li>{% endfor %}</ul>
+          {% elif detail.diagnostics_complete %}<p>No selected diagnostics for this artifact.</p>{% endif %}
+        </section>
+        <section>
+          <h2 id="provenance">Provenance</h2>
+          <p>{{ detail.location.source }} · <code>{{ detail.location.path }}</code></p>
+          <details><summary>Source revision</summary>{{ fields(detail.location) }}</details>
+          <ul>
+            <li><a href="{{ href('provenance/index.html') }}">Project source provenance</a></li>
+            {% for url, text in source_urls %}<li><a href="{{ url }}" rel="noopener noreferrer">{{ text }}</a></li>{% endfor %}
+          </ul>
+          {% if detail.media %}<details><summary>Image provenance</summary>{% for resource in detail.media %}{{ fields(resource) }}{% endfor %}</details>{% endif %}
+        </section>
+        <details class="record-details"><summary id="availability">Field availability</summary>{{ fields(detail.availability) }}</details>
+        <details class="record-details"><summary id="normalized">Normalized record</summary><pre>{{ detail.normalized }}</pre><button type="button" class="icon-label" data-copy="record">{{ icon("copy") }}<span>Copy normalized record</span></button></details>
+      </aside>
+    </div>
+    {% elif view %}
     <div id="interactive">{% if columns and graph_available %}<p class="catalogue-scope">Loading catalogue…</p>{% endif %}</div>
     {% endif %}
-    {% for anchor, label, fragment, data, related in sections %}
-    {% if anchor in ("availability", "normalized") %}
-    <details class="record-details"><summary id="{{ anchor }}" class="icon-label disclosure">{{ icon("chevron-right") }}<span>{{ label }}</span></summary><pre>{{ data }}</pre></details>
-    {% else %}
-    <section aria-labelledby="{{ anchor }}">
-      <h2 id="{{ anchor }}">{{ label }}</h2>
-      {% if anchor == "authored" and record.description is defined %}<p class="description">{{ record.description }}</p>{% endif %}
-      {% if fragment %}{{ fragment }}{% endif %}
-      {% if anchor == "authored" and authored_urls %}<ul>{% for url, text in authored_urls %}<li><a href="{{ url }}" rel="noopener noreferrer" class="icon-label">{{ icon("external-link") }}<span>{{ text }}</span></a></li>{% endfor %}</ul>{% endif %}
-      {% if anchor == "provenance" %}
-      <ul><li><a class="icon-label" href="{{ href('provenance/index.html') }}">{{ icon("file-code") }}<span>Project source provenance</span></a></li>
-      {% for url, text in source_urls %}<li><a href="{{ url }}" rel="noopener noreferrer" class="icon-label">{{ icon("external-link") }}<span>{{ text }}</span></a></li>{% endfor %}</ul>
-      {% endif %}
-      {% if anchor == "relationships" and verifying_tests %}
-      <h3 id="relationships-incoming-verifies">Tests that verify this requirement</h3>
-      <ul>{% for path, text in verifying_tests %}<li><a href="{{ href(path) }}">{{ text }}</a></li>{% endfor %}</ul>
-      {% endif %}
-      {% if related %}<ul>{% for path, text in related %}<li><a href="{{ href(path) }}">{{ text }}</a></li>{% endfor %}</ul>{% endif %}
-      {% if data %}<details><summary class="icon-label disclosure">{{ icon("chevron-right") }}<span>Exact record</span></summary><pre>{{ data }}</pre></details>{% endif %}
-    </section>
-    {% endif %}
-    {% endfor %}
-    {% if record %}<div id="interactive"></div>{% endif %}
     {% if unavailable %}<p class="icon-label">{{ icon("info") }}<span>{{ unavailable }}</span></p>{% endif %}
     {% if view in ("diagnostics", "rules", "waivers") %}<div class="listing-fallback">{% endif %}
     {% if rows %}

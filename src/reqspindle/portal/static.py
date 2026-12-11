@@ -6,6 +6,7 @@ from hashlib import sha256
 from importlib.resources import files
 import json
 from posixpath import dirname, relpath
+from urllib.parse import urlencode
 
 from jinja2 import Environment, PackageLoader, StrictUndefined, select_autoescape
 
@@ -15,6 +16,7 @@ from ..schema import TYPES
 from .data import write_portal_data
 from .identity import GENERATION_FILE, generation_proof, route_for_artifact
 from .inventory import InventoryEntry, StageSink
+from .media import reference
 from .render import Media, render_markdown, safe_external_url
 from .options import source_link
 
@@ -238,7 +240,7 @@ def _catalogue_columns(specification, kind):
     ]
 
 
-def render_status_pages(normalized, sink: StageSink, *, generator_version):
+def render_status_pages(normalized, sink: StageSink, *, generator_version, media=None):
     """Emit portable no-script consultation pages into an owned sink."""
     css = _asset(sink, "status.css", "css")
     js = _asset(sink, "portal.js", "js")
@@ -270,8 +272,8 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version):
         raise ValueError("Artifact route collision")
 
     def page(path, title, *, unavailable=None, rows=(), first_row=1, pages=(),
-             rows_title="Records", sections=(), record=None, source_urls=(), authored_urls=(),
-             verifying_tests=(), dashboard=None, columns=None):
+             rows_title="Records", record=None, source_urls=(), authored_urls=(),
+             dashboard=None, columns=None, detail=None):
         segments = path.split("/")
         view = "artifact" if record else segments[0]
         artifact_type = segments[1] if view == "catalogue" and segments[1] in TYPES else ""
@@ -287,9 +289,9 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version):
             status_icons=status_icons, view=view, artifact_id=record["id"] if record else "",
             artifact_type=artifact_type, source_urls=source_urls, authored_urls=authored_urls,
             page=path, href=lambda target: relpath(target, dirname(path) or "."), status=status,
-            rows=rows, rows_title=rows_title, first_row=first_row, sections=sections,
+            rows=rows, rows_title=rows_title, first_row=first_row,
             pages=pages, unavailable=unavailable, record=record, graph_available=graph is not None,
-            verifying_tests=verifying_tests, page_size=size, columns=columns,
+            page_size=size, columns=columns, detail=detail,
         )
         sink.write(path, html.encode("utf-8"))
 
@@ -356,6 +358,10 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version):
     def identity_label(identity):
         return " · ".join(by_id[identity]["record"][key] for key in ("id", "title", "type", "status"))
 
+    documents = {}
+    for entry in entries:
+        documents.setdefault(entry["location"]["path"], []).append(entry["record"]["id"])
+    resource_rows = {row["path"]: row for row in semantic["resources"]}
     for identity, entry in by_id.items():
         path = routes[identity]
         record = entry["record"]
@@ -363,22 +369,43 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version):
         outgoing = record.get("relationships", ())
         incoming = graph["incoming"][identity]
         related_groups = {}
-        for edge in outgoing:
-            target = edge["target"]
-            related_groups.setdefault(("Outgoing", edge["type"]), []).append(
-                (routes[target], identity_label(target)))
 
+        def add_edge(direction, kind, source, target, peer):
+            label = {
+                ("actor", "Incoming", "involves"): "Associated use cases",
+                ("use_case", "Outgoing", "involves"): "Actors",
+                ("use_case", "Incoming", "addresses"): "Associated requirements",
+                ("component", "Incoming", "allocated_to"): "Allocated requirements",
+                ("decision", "Outgoing", "documents"): "Documented elements",
+                ("test_case", "Outgoing", "verifies"): "Verified requirements",
+                ("test_execution", "Outgoing", "executes"): "Test case",
+            }.get((record["type"], direction, kind))
+            if record["type"] == "requirement":
+                label = {
+                    ("Outgoing", "derives_from"): "Derived from",
+                    ("Incoming", "derives_from"): "Derived requirements",
+                    ("Incoming", "verifies"): "Verified by",
+                }.get((direction, kind))
+                if direction == "Outgoing" and kind == "addresses" and by_id[peer]["record"]["type"] == "use_case":
+                    label = "Addresses use cases"
+                if direction == "Outgoing" and kind == "allocated_to" and by_id[peer]["record"]["type"] == "component":
+                    label = "Allocated to components"
+            related_groups.setdefault((direction, kind, label or f"{direction} · {kind}"), []).append(
+                (routes[peer], identity_label(peer), source, target))
+
+        for edge in outgoing:
+            add_edge("Outgoing", edge["type"], identity, edge["target"], edge["target"])
         for edge in incoming:
             source = edge["source"]
             kind = by_id[source]["record"]["relationships"][edge["edge_index"]]["type"]
-            related_groups.setdefault(("Incoming", kind), []).append(
-                (routes[source], identity_label(source)))
-        verifying_tests = (related_groups.pop(("Incoming", "verifies"), ())
-                           if record["type"] == "requirement" else ())
-        related = tuple(
-            (f"relationships-{direction.lower()}-{kind}", f"{direction} · {kind}", None, None, links)
-            for (direction, kind), links in sorted(related_groups.items())
-        )
+            add_edge("Incoming", kind, source, identity, source)
+        groups = []
+        anchors = set()
+        for (direction, kind, label), links in sorted(related_groups.items()):
+            base = f"relationships-{direction.lower()}-{kind}"
+            anchor = base if base not in anchors else f"{base}-other"
+            anchors.add(anchor)
+            groups.append((anchor, label, direction, kind, links))
         diagnostic_links = [
             (("diagnostics/index.html" if ordinal < size else f"diagnostics/p/{ordinal // size + 1}.html")
              + f"#diagnostic-{ordinal}", diagnostic["code"])
@@ -395,8 +422,32 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version):
                 source_urls.append((url, label))
         if source["workspace"] == "dirty":
             provenance["notice"] = "The committed source may differ from the working tree."
-        body = render_markdown(record.get("body", ""), resolve_link=lambda _: None,
-                               resolve_image=lambda _: Media(None, "Image omitted"))
+        def resolve_link(value):
+            target, separator, anchor = value.partition("#")
+            if separator and anchor not in {"overview", "authored", "relationships", "diagnostics",
+                                           "provenance", "availability", "normalized"}:
+                return None
+            if target in routes:
+                destination = routes[target]
+            elif not target and separator:
+                destination = path
+            else:
+                logical = reference(location["path"], target, allow_parent=True)
+                matches = documents.get(logical, ())
+                if len(matches) != 1:
+                    return None
+                destination = routes[matches[0]]
+            return relpath(destination, dirname(path)) + separator + anchor
+
+        def resolve_image(value):
+            logical = reference(location["path"], value)
+            resolved = (media or {}).get(logical)
+            if resolved and resolved.url:
+                used_media[logical] = resource_rows[logical]
+            return resolved or Media(status="Image omitted: local raster authorization required")
+
+        used_media = {}
+        body = render_markdown(record.get("body", ""), resolve_link=resolve_link, resolve_image=resolve_image)
         authored_urls = []
         evidence = record.get("evidence")
         if isinstance(evidence, str) and safe_external_url(evidence):
@@ -409,14 +460,18 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version):
             if record["type"] == "test_execution" else "Inapplicable",
             "Policy evaluation": "Available" if semantic["results"] is not None else "Unavailable",
         }
+        selection = urlencode({"root": identity})
+        primary = {key: value for key, value in record.items()
+                   if key not in {"id", "title", "type", "status", "description", "body", "tags", "milestone",
+                                  "relationships"}}
+        detail = {
+            "primary": primary, "groups": groups, "body": body, "normalized": _json(record),
+            "explore": f"graph/index.html?{selection}",
+            "decomposition": f"decomposition/index.html?{selection}" if record["type"] == "requirement" else None,
+            "diagnostics": diagnostic_links,
+            "diagnostics_complete": semantic["facts"]["validation"]["restitution"]["diagnostics_complete"],
+            "location": {**provenance, "revision": source["commit"], "workspace": source["workspace"]},
+            "availability": availability, "media": list(used_media.values()),
+        }
         page(path, record["title"], record=record, source_urls=source_urls,
-             authored_urls=authored_urls, verifying_tests=verifying_tests, sections=(
-            ("authored", "Authored content", body, _json({key: value for key, value in record.items()
-                                                        if key not in {"body", "relationships"}}), ()),
-            ("relationships", "Relationships", None, _json({"outgoing": outgoing, "incoming": incoming}), ()),
-            *related,
-            ("diagnostics", "Selected diagnostics", None, None, diagnostic_links),
-            ("provenance", "Provenance", None, _json(provenance), ()),
-            ("availability", "Field availability", None, _json(availability), ()),
-            ("normalized", "Normalized record", None, _json(record), ()),
-        ))
+             authored_urls=authored_urls, detail=detail)

@@ -412,7 +412,7 @@ async function main(parent: HTMLElement) {
   }));
   if (graph) {
     const visibleEdges = view === "decomposition" ? edges.filter(edge => edge.type === "derives_from") : edges;
-    graphView(parent, visibleEdges, artifacts.map(row => text(row.id)).sort(order), artifactId ?? "",
+    graphView(parent, visibleEdges, artifacts.map(row => text(row.id)).sort(order), artifactId || (artifacts.some(row => row.id === page.searchParams.get("root")) ? page.searchParams.get("root")! : ""),
               view === "decomposition", artifacts, artifact, new URL("catalogue/index.html", address), incomplete);
     return;
   }
@@ -523,6 +523,52 @@ async function main(parent: HTMLElement) {
   if (!incomplete) {
     document.querySelector(".listing-fallback")?.setAttribute("data-enhanced", "");
   }
+}
+
+if (root.view === "artifact") {
+  const feedback = document.querySelector<HTMLElement>("#copy-status");
+  const values = {
+    id: root.artifactId ?? "",
+    link: location.href.split(/[?#]/, 1)[0] ?? location.href,
+    record: document.querySelector("#normalized + pre")?.textContent ?? "",
+  };
+  document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach(button => {
+    button.addEventListener("click", async () => {
+      const key = button.dataset.copy;
+      if (!feedback || (key !== "id" && key !== "link" && key !== "record")) return;
+      try {
+        await navigator.clipboard.writeText(values[key]);
+        feedback.textContent = "Copied to clipboard.";
+      } catch {
+        const field = element("textarea");
+        field.readOnly = true;
+        field.value = values[key];
+        field.setAttribute("aria-label", "Value to copy");
+        feedback.replaceChildren("Select and copy the value.", field);
+        field.select();
+      }
+    });
+  });
+  document.querySelectorAll<HTMLImageElement>(".artifact-markdown img").forEach(image => {
+    const enlarge = action("Enlarge image", "zoom-in");
+    if (image.alt) enlarge.setAttribute("aria-label", "Enlarge image: " + image.alt);
+    (image.closest("a") ?? image).after(enlarge);
+    enlarge.addEventListener("click", () => {
+      const dialog = element("dialog");
+      dialog.className = "detail-image-dialog";
+      dialog.setAttribute("aria-label", image.alt || "Enlarged image");
+      const copy = element("img");
+      copy.src = image.src;
+      copy.alt = image.alt;
+      const close = element("button", "Close image");
+      close.type = "button";
+      close.addEventListener("click", () => dialog.close());
+      dialog.addEventListener("close", () => { dialog.remove(); enlarge.focus(); }, {once: true});
+      dialog.append(close, copy);
+      document.body.append(dialog);
+      dialog.showModal();
+    });
+  });
 }
 
 if (panel) void main(panel).catch(() => {

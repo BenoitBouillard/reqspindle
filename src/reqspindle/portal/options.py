@@ -78,6 +78,10 @@ def resolve_portal_options(common: CommonConfiguration, overrides: PortalOverrid
     for candidate in (authored, cli):
         if not PORTAL_OPTIONS.is_valid(candidate):
             raise Problem("PORTAL_CONFIG_INVALID")
+    from .media import allowed_path
+
+    if not all(allowed_path(path) for path in authored.get("resources", {}).get("include", ())):
+        raise Problem("PORTAL_CONFIG_INVALID")
     try:
         links = authored.get("source_links", {})
         for key, template in links.items():

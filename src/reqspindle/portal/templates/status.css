@@ -358,3 +358,48 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 #interactive:not(:empty) { margin-block: 1rem; }
 .diagram { max-height: 32rem; overflow: auto; margin-block: .75rem; background: #fff; }
 .diagram canvas { display: block; }
+
+.artifact-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(15rem, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+.detail-primary, .detail-context { min-width: 0; }
+.artifact-detail section, .detail-context > details {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 1rem;
+  border-radius: .5rem;
+  margin-block: 0 .85rem;
+}
+.artifact-detail h2 { margin-block-start: 0; }
+.detail-actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-block-end: 1rem; }
+.detail-actions > *, .artifact-detail button {
+  font: inherit;
+  color: var(--accent);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+  padding: .35rem .65rem;
+}
+#copy-status:empty { display: none; }
+.detail-fields { margin: 0; }
+.detail-fields > div { padding: .45rem 0; border-block-end: 1px solid var(--line); }
+.detail-fields > div:last-child { border-block-end: 0; }
+.detail-fields ol, .detail-fields dl { margin-block: .2rem; }
+.detail-relationships { padding-inline-start: 1.2rem; }
+.detail-relationships li { margin-block: .45rem; }
+.detail-relationships small { display: block; color: var(--muted); }
+.artifact-markdown { line-height: 1.6; }
+.artifact-markdown blockquote { margin-inline: 0; padding-inline-start: 1rem; border-inline-start: .2rem solid var(--line); }
+.artifact-markdown pre { white-space: pre; overflow: auto; padding: .75rem; background: var(--canvas); }
+.markdown-table { overflow-x: auto; }
+.markdown-table table { border-collapse: collapse; }
+.markdown-table :is(th, td) { border: 1px solid var(--line); padding: .35rem .65rem; }
+.artifact-markdown img { display: block; max-width: 100%; height: auto; }
+.detail-image-dialog { max-width: 90vw; max-height: 90vh; color: var(--ink); background: var(--surface); }
+.detail-image-dialog img { display: block; max-width: 100%; max-height: 75vh; object-fit: contain; }
+@media (max-width: 62rem) {
+  .artifact-detail { grid-template-columns: minmax(0, 1fr); }
+}
