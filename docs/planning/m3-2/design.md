@@ -1,6 +1,6 @@
 # M3.2 technical design for independent review
 
-Baseline b46559127935af21b4a530c81282354bc5f2820b. This design incorporates the proposed [M3.2-20 amendment](../../reviews/m3-2-20-next-id-amendment.md) for I3. Unaffected behavior follows the approved contracts.
+Baseline b46559127935af21b4a530c81282354bc5f2820b. This design incorporates the approved [M3.2-20 amendment](../../reviews/m3-2-20-next-id-amendment.md) for I3. Unaffected behavior follows the approved contracts.
 
 ## CLI and compatibility
 

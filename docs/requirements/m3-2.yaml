@@ -77,7 +77,7 @@ artifacts:
   - id: RSP-REQ-207
     type: requirement
     title: "Candidate identifier discovery"
-    status: in_review
+    status: approved
     tags: [M3.2]
     description: "ReqSpindle shall return an advisory candidate ID using the exact numeric maximum plus one (001 if none) of canonical declarations in the current configured project files for the selected type and authorized namespace, with deterministic text and versioned JSON outputs per m3-2-cli.md and m3-2-next-id.md."
     relationships:
@@ -90,7 +90,7 @@ artifacts:
   - id: RSP-REQ-208
     type: requirement
     title: "Identifier scope and uncertainty"
-    status: in_review
+    status: approved
     tags: [M3.2]
     description: "Candidate discovery shall use the current reqspindle.yaml configuration and inspect eligible YAML and Markdown artifact files in the current filesystem. It shall include canonical IDs regardless of lifecycle, using strict envelope parsing and ID-based type selection per m3-2-next-id.md."
     relationships:
@@ -100,7 +100,7 @@ artifacts:
   - id: RSP-REQ-209
     type: requirement
     title: "Version-matched quick start"
-    status: in_review
+    status: approved
     tags: [M3.2]
     description: "ReqSpindle shall ship the version-matched Quick Start content specified in m3-2-guides.md, including command prerequisites, pinned installation, updates, validation and portal generation."
     relationships:
@@ -131,7 +131,7 @@ artifacts:
   - id: RSP-REQ-212
     type: requirement
     title: "Reusable agent onboarding guidance"
-    status: in_review
+    status: approved
     tags: [M3.2]
     description: "The Engineering Guide and Agent Guide shall provide the versioned human and agent content allocated in m3-2-guides.md, including explicit approval boundaries, provenance, unknowns, ID governance and linked tests versus executed evidence."
     relationships:
@@ -222,7 +222,7 @@ artifacts:
   - id: RSP-REQ-220
     type: requirement
     title: "Complete candidate inspection"
-    status: in_review
+    status: approved
     tags: [M3.2]
     description: "Candidate discovery shall refuse a candidate when required filesystem inspection cannot be completed reliably and report the scope and reasons per m3-2-next-id.md, including unsafe or unreadable inputs, invalid configuration, unreliable declaration extraction, detected changes or exceeded inspection limits."
     relationships:
@@ -233,7 +233,7 @@ artifacts:
   - id: RSP-REQ-221
     type: requirement
     title: "Read-only advisory identifier discovery"
-    status: in_review
+    status: approved
     tags: [M3.2]
     description: "Candidate discovery shall operate offline and read-only without requiring a Git repository or invoking Git. It shall disclose that a candidate carries no reservation or historical or global non-reuse guarantee, that concurrent allocation is possible and that IDs absent from the current configured project files may already exist elsewhere."
     relationships:
@@ -284,7 +284,7 @@ artifacts:
   - id: RSP-REQ-226
     type: requirement
     title: "New CLI outcome contract"
-    status: in_review
+    status: approved
     tags: [M3.2]
     description: "New commands shall expose the prerequisites, option combinations, stdout/stderr and exit outcomes of m3-2-cli.md. The filesystem-only next-id scope and candidate report follow M3.2-20. Existing command contracts are preserved except for explicit successor behavior."
     relationships:
@@ -296,7 +296,7 @@ artifacts:
   - id: RSP-REQ-227
     type: requirement
     title: "Explicit runtime transition"
-    status: in_review
+    status: approved
     tags: [M3.2]
     description: "M3.2 shall implement only the explicit successor obligations in m3-2-transition.md, preserve unaffected historical obligations and document asymmetric schema compatibility, retired diagnostic identity and empty publication consequences."
     relationships:

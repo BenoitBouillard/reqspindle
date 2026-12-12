@@ -1,6 +1,6 @@
 # M3.2 candidate identifier discovery
 
-Proposed M3.2-20 revision for targeted review. The [amendment record](../reviews/m3-2-20-next-id-amendment.md) identifies the approval gate.
+M3.2-20 approved after targeted independent review. See the [amendment record](../reviews/m3-2-20-next-id-amendment.md) and [owner approval](../reviews/m3-2-20-approval.md).
 
 ## Eligibility (REQ-207, 208, 220, 221)
 

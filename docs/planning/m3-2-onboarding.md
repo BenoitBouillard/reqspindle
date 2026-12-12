@@ -11,7 +11,7 @@ The [JJAB Maps pilot feedback](https://github.com/BenoitBouillard/reqspindle/blo
 ## Engineering artifacts
 
 - [Use cases](../use-cases/m3-2.yaml): RSP-UC-026–028.
-- [Requirements](../requirements/m3-2.yaml): RSP-REQ-200–227. All 28 IDs retained; the original specification was approved at 3d2a7e8. Following [renewed owner approval](../reviews/m3-2-amendment-approval.md), all 28 requirements and three use cases are approved; the eight affected requirements and UC-027 were returned to review during the amendment and subsequently promoted. M3.2-20 returns only the affected requirements and UC-027 to review. Unaffected approvals are preserved.
+- [Requirements](../requirements/m3-2.yaml): RSP-REQ-200–227. All 28 IDs retained; the original specification was approved at 3d2a7e8. Following [renewed owner approval](../reviews/m3-2-amendment-approval.md), all 28 requirements and three use cases are approved; the eight affected requirements and UC-027 were returned to review during the amendment and subsequently promoted. M3.2-20 returned only the affected requirements and UC-027 to review; following [renewed owner approval](../reviews/m3-2-20-approval.md), all 28 requirements and three use cases are approved. Unaffected approvals are preserved.
 - Reuse existing validation, policy and authoring use cases. M3.1 accepted artifacts remain unchanged.
 
 ## Owner functional decisions (2026-12-12)
@@ -44,9 +44,9 @@ The owner accepted the following functional decisions in discussion. This record
 
 19. **M3.2-19 (I1 report compatibility arbitration):** retain report 0.2; remove only minItems: 1 from the available graph artifacts array in the candidate report schema and packaged counterpart. Preserve unavailable null semantics and all other constraints. Explicitly accept and document the asymmetric compatibility of new empty-graph reports with the pinned v0.3.1 schema. Preserve existing requirement identities and verify the transition in TST-203/213. [Owner approval and rationale](../reviews/m3-2-19-report-schema-arbitration.md).
 
-20. **M3.2-20 (filesystem-only candidate IDs):** The owner limited next-id to canonical declarations in eligible files under current project configuration and accepted the risk of IDs used elsewhere. The command works outside Git and keeps strict declaration parsing, bounded confined inspection, and advisory-only semantics. See the [proposed amendment](../reviews/m3-2-20-next-id-amendment.md) for supersession and the I3 approval gate.
+20. **M3.2-20 (filesystem-only candidate IDs):** The owner limited next-id to canonical declarations in eligible files under current project configuration and accepted the risk of IDs used elsewhere. The command works outside Git and keeps strict declaration parsing, bounded confined inspection, and advisory-only semantics. See the [amendment](../reviews/m3-2-20-next-id-amendment.md) for supersession and [renewed owner approval](../reviews/m3-2-20-approval.md) for I3–I6 authorization.
 
-## Normative contracts (M3.2-20 proposed)
+## Normative contracts (M3.2-20 approved)
 
 - [Transition](../architecture/m3-2-transition.md)
 - [CLI](../architecture/m3-2-cli.md)
@@ -54,7 +54,7 @@ The owner accepted the following functional decisions in discussion. This record
 - [Candidate IDs](../architecture/m3-2-next-id.md)
 - [Guides](../architecture/m3-2-guides.md)
 
-[Review findings and proposed dispositions](../reviews/m3-2-specification-review-response.md). The [second review response](../reviews/m3-2-specification-review-2-response.md) records independent closure of earlier findings and proposed responses to F22–F31. The third review and original structural validation are recorded in [specification approval](../reviews/m3-2-specification-approval.md) and [validation](../reviews/m3-2-specification-validation.md). [Amendment 18](../reviews/m3-2-next-id-scope-amendment.md) passed targeted independent closure review and [structural validation](../reviews/m3-2-amendment-pre-approval-validation.md) before [renewed owner approval](../reviews/m3-2-amendment-approval.md). The approved scope and plan remain historical reference points for the proposed M3.2-20 revision.
+[Review findings and proposed dispositions](../reviews/m3-2-specification-review-response.md). The [second review response](../reviews/m3-2-specification-review-2-response.md) records independent closure of earlier findings and proposed responses to F22–F31. The third review and original structural validation are recorded in [specification approval](../reviews/m3-2-specification-approval.md) and [validation](../reviews/m3-2-specification-validation.md). [Amendment 18](../reviews/m3-2-next-id-scope-amendment.md) passed targeted independent closure review and [structural validation](../reviews/m3-2-amendment-pre-approval-validation.md) before [renewed owner approval](../reviews/m3-2-amendment-approval.md). The earlier scope and plan remain historical reference points; M3.2-20 passed targeted independent closure review and received [owner approval](../reviews/m3-2-20-approval.md).
 
 Preserve offline/read-only guarantees for existing commands, supported platforms, package constraints and French content. No localization, multi-repository resolution, external placeholders, structured source-reference or semantic coverage assessment, evidence import/assessment, release/change impact, linked-worktree support, automatic engineering records or AGENTS.md edits, project Git workflow management or portal redesign.
 

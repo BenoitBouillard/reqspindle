@@ -14,7 +14,7 @@ artifacts:
   - id: RSP-UC-027
     type: use_case
     title: "Discover a candidate artifact identifier"
-    status: in_review
+    status: approved
     tags: [M3.2]
     description: "An author or coding agent requests a candidate identifier in an authorized namespace and artifact type from the current configured project files, including in a project outside Git. The author handles incomplete-inspection refusal, checks for allocation conflicts through project governance, retains obsolete IDs and records the new artifact through the project workflow."
     relationships:
