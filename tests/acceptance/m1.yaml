@@ -48,7 +48,7 @@ artifacts:
   - id: RSP-TST-003
     type: test_case
     title: Normalize YAML and Markdown inputs
-    status: draft
+    status: approved
     description: Compare equivalent normalized content across accepted file formats and line endings.
     method: automated
     level: unit
