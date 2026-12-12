@@ -1,0 +1,3 @@
+promisor positive control invoked transport; lazy-fetch suppression and protocol denial independently blocked it; ('OBJECT_MISSING', 'artifact')
+writes: no-clobber, hard-link isolation, guide/manifest recheck, ancestor redirect controls OK
+recheck: detached HEAD moved across already selected commits and required ref added; both refused
