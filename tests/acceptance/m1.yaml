@@ -66,7 +66,7 @@ artifacts:
   - id: RSP-TST-004
     type: test_case
     title: Reject invalid records and unsupported versions
-    status: draft
+    status: approved
     description: Exercise structural, type and version validation independently.
     method: automated
     level: unit
