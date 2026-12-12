@@ -46,9 +46,6 @@ def discover_paths(root, run, git):
         return DiscoveryOutcome("failure")
     if rejected:
         return DiscoveryOutcome("rejected")
-    if not paths:
-        run.add("NO_ARTIFACTS", location(key))
-        return DiscoveryOutcome("rejected")
     return DiscoveryOutcome("usable", tuple(paths))
 
 
