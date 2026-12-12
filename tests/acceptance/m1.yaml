@@ -3,7 +3,7 @@ artifacts:
   - id: RSP-TST-001
     type: test_case
     title: Install and invoke from a clean environment
-    status: draft
+    status: approved
     description: Exercise the wheel and packaged schemas from outside the source tree.
     method: automated
     level: acceptance
