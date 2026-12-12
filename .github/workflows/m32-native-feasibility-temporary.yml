@@ -1,0 +1,40 @@
+name: Temporary M3.2 native feasibility
+on:
+  workflow_dispatch:
+    inputs:
+      probe_revision:
+        description: Exact SHA containing this temporary workflow and probes
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-15, windows-2025]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ inputs.probe_revision }}
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.10'
+      - name: Confirm exact revision and run native probes
+        shell: bash
+        env:
+          REQUESTED_SHA: ${{ inputs.probe_revision }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$REQUESTED_SHA"
+          test "$REQUESTED_SHA" = "$GITHUB_SHA"
+          python docs/planning/m3-2/evidence/revision-4/run-native.py native-results
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: m32-native-${{ matrix.runner }}-${{ github.sha }}
+          path: native-results/
+          if-no-files-found: warn
