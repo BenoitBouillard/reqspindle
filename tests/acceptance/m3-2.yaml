@@ -118,10 +118,10 @@ artifacts:
     level: acceptance
     description: "M3.2 acceptance procedure. Configuration selection and Git independence."
     steps:
-      - "Compare a configured directory outside Git with equivalent configured files inside a checkout. Vary Git metadata, ignore rules and the contents of files outside the include scope independently. Vary the current include scope and keep an independent path oracle."
+      - "Compare a configured directory outside Git with equivalent configured files inside a checkout. Vary Git metadata, ignore rules and the contents of files outside the include scope independently. Use a matched subdirectory fixture where only the presence of a nested .git marker changes. Vary the current include scope and keep an independent path oracle."
       - "Execute the mandatory fixture and oracle extensions for RSP-TST-206 in docs/verification/m3-2-subcases.md and record its evidence."
     expected:
-      - "The current configured paths alone determine the result, regardless of tracking or ignore rules. The command succeeds outside Git, starts no Git process and ignores larger IDs present only outside the required filesystem scope."
+      - "The current configured artifact population determines the result regardless of Git state, including the presence of nested .git markers. Equivalent populations produce identical candidates and equivalent results. Git metadata paths are excluded. The command succeeds outside Git, starts no Git process and ignores larger IDs present only outside the required filesystem scope."
     relationships:
       - {type: verifies, target: RSP-REQ-207}
       - {type: verifies, target: RSP-REQ-208}
@@ -136,7 +136,7 @@ artifacts:
     level: acceptance
     description: "M3.2 acceptance procedure. Filesystem refusal and inspection limits."
     steps:
-      - "Use invalid or missing configuration, malformed declaration envelopes, unsafe paths and unreadable required inputs. Test exact and one-over limits with independent fixture counts and record bytes and identities before and after."
+      - "Use invalid or missing configuration, malformed declaration envelopes, unsafe paths and unreadable required inputs. Exercise unsafe artifact paths both with and without a nested .git marker. Test exact and one-over limits with independent fixture counts and record bytes and identities before and after."
       - "Execute the mandatory fixture and oracle extensions for RSP-TST-207 in docs/verification/m3-2-subcases.md and record its evidence."
     expected:
       - "Unsafe selected paths, unreliable declarations and exhausted limits produce incomplete/1. Invalid configuration, unsafe root and required I/O failure produce failure/2. Every refusal suppresses the candidate. No project mutation occurs."
