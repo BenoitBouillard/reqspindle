@@ -170,7 +170,7 @@ artifacts:
   - id: RSP-TST-009
     type: test_case
     title: Honor process exit codes and strict JSON output
-    status: draft
+    status: approved
     description: Compare all process outcome shapes with the normative report examples.
     method: automated
     level: acceptance
