@@ -321,7 +321,7 @@ artifacts:
   - id: RSP-TST-015
     type: test_case
     title: Bound inputs and emitted diagnostics
-    status: draft
+    status: approved
     description: Verify exact limits and deterministic overflow handling.
     method: automated
     level: integration
