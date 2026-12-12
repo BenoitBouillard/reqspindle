@@ -141,9 +141,8 @@ artifacts:
   - id: RSP-UC-011
     type: use_case
     title: Consume engineering data in automation
-    status: draft
-    description: An AI coding agent consumes the exported validation report and collection graph with stable
-      IDs, typed edges and source references. In M1 it handles invalid and operational reports with no graph. In M2 it uses the report version and distinguishes policy-error graphs from absent graphs; missing issues in clipped or incomplete reports are unknown, not fixed.
+    status: approved
+    description: A developer, release engineer or AI coding agent consumes ReqSpindle machine-readable outputs to integrate engineering information into external tools and automated workflows. The consumer uses versioned output contracts, stable artifact and diagnostic identifiers, typed relationships and source provenance where applicable. It distinguishes available, unavailable and incomplete information and does not interpret missing diagnostics as resolved issues when evaluation or reporting is incomplete.
     relationships:
       - type: involves
         target: RSP-ACT-003
