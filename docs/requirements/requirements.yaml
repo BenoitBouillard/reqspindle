@@ -225,7 +225,7 @@ artifacts:
       - type: addresses
         target: RSP-UC-018
       - type: addresses
-        target: RSP-UC-007
+        target: RSP-UC-021
       - type: allocated_to
         target: RSP-CMP-007
   - id: RSP-REQ-017
@@ -326,6 +326,8 @@ artifacts:
     relationships:
       - type: addresses
         target: RSP-UC-007
+      - type: addresses
+        target: RSP-UC-021
       - type: allocated_to
         target: RSP-CMP-001
       - type: allocated_to
@@ -442,6 +444,8 @@ artifacts:
         target: RSP-UC-006
       - type: addresses
         target: RSP-UC-007
+      - type: addresses
+        target: RSP-UC-021
       - type: allocated_to
         target: RSP-CMP-002
   - id: RSP-REQ-032

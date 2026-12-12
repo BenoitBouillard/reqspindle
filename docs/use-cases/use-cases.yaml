@@ -90,10 +90,10 @@ artifacts:
         target: RSP-ACT-006
   - id: RSP-UC-007
     type: use_case
-    title: Validate and publish through CI
-    status: draft
-    description: The release engineer uses validation exit codes and JSON diagnostics as a CI gate. Later portal
-      milestones add a build and publication step after the gate succeeds.
+    title: Validate engineering artifacts through CI
+    status: approved
+    description: The release engineer integrates ReqSpindle validation into a CI workflow, uses exit codes
+      and machine-readable diagnostics to enforce engineering gates, and retains validation results for review.
     relationships:
       - type: involves
         target: RSP-ACT-005
