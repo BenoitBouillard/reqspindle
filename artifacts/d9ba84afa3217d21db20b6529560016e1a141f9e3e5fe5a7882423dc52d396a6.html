@@ -1,140 +1,318 @@
 <!doctype html>
-<html lang="en" data-theme="system" data-generation="d82a79a75ecc8791f80618216801f95f893a61fb6e37c95fe235d485ae1ad1e7" data-bootstrap="../portal.json" data-bootstrap-sha256="0bfeb4894216aae36c08761f23479bb9ac7c20e93983902bb0d9ae05cfcdca0f" data-bootstrap-size="1993" data-view="artifact" data-artifact-id="RSP-UC-001" data-artifact-type="" data-page-size="50">
+<html lang="en" data-theme="system" data-generation="a9701d7a9121c19ba94c683f370567471044eaf9795041ebafa34876c1c778e5" data-bootstrap="../portal.json" data-bootstrap-sha256="c107f12ea5ee95ea90a65626e6f534cb46915fd444c5174e258c9dba75943429" data-bootstrap-size="1994" data-icons="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg" data-view="artifact" data-artifact-id="RSP-UC-001" data-artifact-type="" data-page-size="50">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'">
   <title>Validate a local project · ReqSpindle</title>
-  <link rel="stylesheet" href="../assets/dbdfb8d260af7f06ea121e565c61db4187084fb1e5f6b21a44e000a82a66773d.css">
-  <script type="module" src="../assets/8f009519cc127f3d3e2bca27d49068b97ec413eace3420211aa25d62e5cfaa9f.js"></script>
+  
+  <link rel="stylesheet" href="../assets/083acebeb8fc9ca18f6ef1fa0043142d7b14b834bc5237d27cc2377c205502ba.css">
+  <script type="module" src="../assets/52d729a57064276f2585b154b33785788c95c584c41e1dd5f805662ecc8f5819.js"></script>
 </head>
 <body>
+  
+  
+  
+  
+  
+  
   <a class="skip" href="#main">Skip to content</a>
-  <header>
+  <header class="portal-header">
     <a class="brand" href="../index.html">ReqSpindle</a>
-    <nav aria-label="Portal">
-      <a href="../index.html">Overview</a>
-    
-      <a href="../catalogue/index.html" aria-current="location">Artifacts</a>
-    
-      <a href="../graph/index.html">Traceability</a>
-    
-      <a href="../diagnostics/index.html">Validation</a>
-    </nav>
+    <form class="global-search" role="search" aria-label="Project artifacts" method="get" action="../catalogue/index.html">
+      <label class="visually-hidden" for="global-query">Search artifacts</label>
+      <input id="global-query" type="search" name="q" maxlength="4096" placeholder="Search artifacts" autocomplete="off">
+      <button type="submit" class="icon-label"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#search"></use></svg><span>Search</span></button>
+    </form>
   </header>
-  <main id="main">
+  <div class="portal-layout">
+  <div class="portal-sidebar">
+    <div class="desktop-sidebar">
+  <nav class="domain-nav" aria-label="Portal">
+    <h2>Project</h2>
+    <ul>
+      <li><a class="icon-label" href="../index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#layout-dashboard"></use></svg><span>Overview</span></a></li>
     
+      <li><a class="icon-label" href="../catalogue/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#library-big"></use></svg><span>All artifacts</span></a></li>
+    </ul>
+  
+    <h2>Engineering</h2>
+    <ul>
+      <li><a class="icon-label" href="../catalogue/actor/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#users"></use></svg><span>Actors</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/use_case/index.html" aria-current="location"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#workflow"></use></svg><span>Use cases</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/requirement/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#list-checks"></use></svg><span>Requirements</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/component/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#boxes"></use></svg><span>Components</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/interface/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#plug"></use></svg><span>Interfaces</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/decision/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#git-pull-request"></use></svg><span>Decisions</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/risk/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#triangle-exclamation-point"></use></svg><span>Risks</span></a></li>
+    </ul>
+  
+    <h2>Verification</h2>
+    <ul>
+      <li><a class="icon-label" href="../catalogue/test_case/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#clipboard-check"></use></svg><span>Test cases</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/test_execution/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#flask-conical"></use></svg><span>Test executions</span></a></li>
+    </ul>
+  
+    <h2>Exploration</h2>
+    <ul>
+      <li><a class="icon-label" href="../graph/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#network"></use></svg><span>Relationships</span></a></li>
+    
+      <li><a class="icon-label" href="../decomposition/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#list-tree"></use></svg><span>Decomposition</span></a></li>
+    </ul>
+  
+    <h2>Project management</h2>
+    <ul>
+      <li><a class="icon-label" href="../catalogue/release/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#tag"></use></svg><span>Releases</span></a></li>
+    </ul>
+  
+    <h2>Project health</h2>
+    <ul>
+      <li><a class="icon-label" href="../diagnostics/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#activity"></use></svg><span>Diagnostics</span></a></li>
+    
+      <li><a class="icon-label" href="../rules/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#shield-check"></use></svg><span>Rules &amp; policies</span></a></li>
+    
+      <li><a class="icon-label" href="../waivers/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#shield-off"></use></svg><span>Waivers</span></a></li>
+    </ul>
+  </nav>
+  </div>
+    <details class="mobile-sidebar">
+      <summary><span class="icon-label"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#menu"></use></svg><span>Portal navigation</span></span></summary>
+      
+  <nav class="domain-nav" aria-label="Portal">
+    <h2>Project</h2>
+    <ul>
+      <li><a class="icon-label" href="../index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#layout-dashboard"></use></svg><span>Overview</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#library-big"></use></svg><span>All artifacts</span></a></li>
+    </ul>
+  
+    <h2>Engineering</h2>
+    <ul>
+      <li><a class="icon-label" href="../catalogue/actor/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#users"></use></svg><span>Actors</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/use_case/index.html" aria-current="location"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#workflow"></use></svg><span>Use cases</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/requirement/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#list-checks"></use></svg><span>Requirements</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/component/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#boxes"></use></svg><span>Components</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/interface/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#plug"></use></svg><span>Interfaces</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/decision/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#git-pull-request"></use></svg><span>Decisions</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/risk/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#triangle-exclamation-point"></use></svg><span>Risks</span></a></li>
+    </ul>
+  
+    <h2>Verification</h2>
+    <ul>
+      <li><a class="icon-label" href="../catalogue/test_case/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#clipboard-check"></use></svg><span>Test cases</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/test_execution/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#flask-conical"></use></svg><span>Test executions</span></a></li>
+    </ul>
+  
+    <h2>Exploration</h2>
+    <ul>
+      <li><a class="icon-label" href="../graph/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#network"></use></svg><span>Relationships</span></a></li>
+    
+      <li><a class="icon-label" href="../decomposition/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#list-tree"></use></svg><span>Decomposition</span></a></li>
+    </ul>
+  
+    <h2>Project management</h2>
+    <ul>
+      <li><a class="icon-label" href="../catalogue/release/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#tag"></use></svg><span>Releases</span></a></li>
+    </ul>
+  
+    <h2>Project health</h2>
+    <ul>
+      <li><a class="icon-label" href="../diagnostics/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#activity"></use></svg><span>Diagnostics</span></a></li>
+    
+      <li><a class="icon-label" href="../rules/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#shield-check"></use></svg><span>Rules &amp; policies</span></a></li>
+    
+      <li><a class="icon-label" href="../waivers/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#shield-off"></use></svg><span>Waivers</span></a></li>
+    </ul>
+  </nav>
+  
+    </details>
+  </div>
+  <main id="main" tabindex="-1">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol>
+      <li><a href="../index.html">Overview</a></li>
+    
+      <li><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#chevron-right"></use></svg><a href="../catalogue/index.html">All artifacts</a></li>
+    
+      <li><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#chevron-right"></use></svg><a href="../catalogue/use_case/index.html">Use cases</a></li>
+    
+      <li><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#chevron-right"></use></svg><span aria-current="page">RSP-UC-001</span></li>
+    </ol></nav>
     <h1>Validate a local project</h1>
     
     
-    <p id="overview" class="metadata">RSP-UC-001 · Use case · draft</p>
+    <p id="overview" class="metadata"><strong class="artifact-identity">RSP-UC-001</strong> · Use case · <span class="lifecycle-badge lifecycle-draft">draft</span></p>
+    <div class="detail-actions" aria-label="Artifact actions">
+      <button type="button" class="icon-label" data-copy="id"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#copy"></use></svg><span>Copy ID</span></button>
+      <button type="button" class="icon-label" data-copy="link"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#copy"></use></svg><span>Copy link</span></button>
+      <a class="icon-label" href="../graph/index.html?root=RSP-UC-001"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#network"></use></svg><span>Explore relationships</span></a>
+      
+      
+    </div>
+    <p id="copy-status" role="status"></p>
+    <div class="artifact-detail">
+      <div class="detail-primary">
+        <section aria-labelledby="authored">
+          <h2 id="authored">Description</h2>
+          <p class="description">The developer runs the installed CLI in a local project or selects its root explicitly. The command returns a text or JSON report and an exit status. The developer can fix invalid inputs identified by the report or restore unavailable local prerequisites before retrying.</p>
+          
+          
+          <div class="artifact-markdown"></div>
+        </section>
+        <section aria-labelledby="relationships">
+          <h2 id="relationships">Relationships</h2>
+          
+          
+          <h3 id="relationships-incoming-addresses" class="icon-label"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#network"></use></svg><span>Associated requirements</span><span class="relationship-count" aria-label="21 relationships">21</span></h3>
+          <ul class="detail-relationships">
+            
+            <li data-source="RSP-REQ-001" data-target="RSP-UC-001" data-relation="addresses"><a class="relationship-row" href="ef7d7511ab31ed160c8ef2c5b23848c504c7e5fd8f9de08f7a158b8a77907dff.html" aria-label="RSP-REQ-001 · Local command line · requirement · approved"><span class="artifact-identity">RSP-REQ-001</span><span>Local command line</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-002" data-target="RSP-UC-001" data-relation="addresses"><a class="relationship-row" href="390d5df817e02a711cbc6f46fcea3fc3e710ae26e99138b50f233d6db5a95883.html" aria-label="RSP-REQ-002 · Installable Python package · requirement · approved"><span class="artifact-identity">RSP-REQ-002</span><span>Installable Python package</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-003" data-target="RSP-UC-001" data-relation="addresses"><a class="relationship-row" href="ead36e0986506b521cef1dd36c9d8dab1fff4097f4c628a626874d1c5b903341.html" aria-label="RSP-REQ-003 · Versioned configuration and artifact locations · requirement · approved"><span class="artifact-identity">RSP-REQ-003</span><span>Versioned configuration and artifact locations</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-004" data-target="RSP-UC-001" data-relation="addresses"><a class="relationship-row" href="3717ec97e1024ab87cdda961dfa3ab52d2458e3b6c4b09e48cc1a1af99feccc6.html" aria-label="RSP-REQ-004 · YAML and Markdown ingestion · requirement · approved"><span class="artifact-identity">RSP-REQ-004</span><span>YAML and Markdown ingestion</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-005" data-target="RSP-UC-001" data-relation="addresses"><a class="relationship-row" href="0ee5858272a4121ed430be2831b918b0235ab71523df7d97b51cf360b6db335d.html" aria-label="RSP-REQ-005 · Versioned artifact schema validation · requirement · approved"><span class="artifact-identity">RSP-REQ-005</span><span>Versioned artifact schema validation</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-006" data-target="RSP-UC-001" data-relation="addresses"><a class="relationship-row" href="42364dd0b08625c76505bca8c85ea99710ee10369c6c6f494a73d6e1e9e5c1da.html" aria-label="RSP-REQ-006 · Unique artifact identifiers · requirement · approved"><span class="artifact-identity">RSP-REQ-006</span><span>Unique artifact identifiers</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-007" data-target="RSP-UC-001" data-relation="addresses"><a class="relationship-row" href="d0b772984fe738eb9708678639aeeae41902666c0a8a14986f292abad5bdaa26.html" aria-label="RSP-REQ-007 · Relationship validation · requirement · approved"><span class="artifact-identity">RSP-REQ-007</span><span>Relationship validation</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-008" data-target="RSP-UC-001" data-relation="addresses"><a class="relationship-row" href="ea3cd8fb6724be3b3dddfed6d9f88eb744b831e25fc620dcb840cee23c67b2ea.html" aria-label="RSP-REQ-008 · Validation diagnostics · requirement · approved"><span class="artifact-identity">RSP-REQ-008</span><span>Validation diagnostics</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-009" data-target="RSP-UC-001" data-relation="addresses"><a class="relationship-row" href="32ab4f2b67c5b1676da47e20ff88edb4af6614210e5cbc8d6ac7c369c62299f4.html" aria-label="RSP-REQ-009 · Validation exit codes · requirement · approved"><span class="artifact-identity">RSP-REQ-009</span><span>Validation exit codes</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-011" data-target="RSP-UC-001" data-relation="addresses"><a class="relationship-row" href="fb537e6f0d92daefec3b5cd40bb82cb390332f1ba78f3dc37256bb4621720b10.html" aria-label="RSP-REQ-011 · Source provenance · requirement · approved"><span class="artifact-identity">RSP-REQ-011</span><span>Source provenance</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-012" data-target="RSP-UC-001" data-relation="addresses"><a class="relationship-row" href="b8f0b2f8759762fb51e7487325aff659cf2232d57a317948e95a7c919f36ab25.html" aria-label="RSP-REQ-012 · Deterministic local reports · requirement · approved"><span class="artifact-identity">RSP-REQ-012</span><span>Deterministic local reports</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-041" data-target="RSP-UC-001" data-relation="addresses"><a class="relationship-row" href="ee5525b69833ffb76ac5727aa4ac073e6269df22fbfb22c7eb274ed741ceb2a1.html" aria-label="RSP-REQ-041 · Confine reads to the authorized project root · requirement · approved"><span class="artifact-identity">RSP-REQ-041</span><span>Confine reads to the authorized project root</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-042" data-target="RSP-UC-001" data-relation="addresses"><a class="relationship-row" href="f7b57772f7ac9c6d766cb98ac15648995488b420470e8d7a9581024ad2c112b1.html" aria-label="RSP-REQ-042 · Bound validation resources · requirement · approved"><span class="artifact-identity">RSP-REQ-042</span><span>Bound validation resources</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-043" data-target="RSP-UC-001" data-relation="addresses"><a class="relationship-row" href="dacd59f25a1cf29c191349c28e347b28846431ac494aa395d71e12231aa9f14c.html" aria-label="RSP-REQ-043 · Validate locally without executing project content · requirement · approved"><span class="artifact-identity">RSP-REQ-043</span><span>Validate locally without executing project content</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-047" data-target="RSP-UC-001" data-relation="addresses"><a class="relationship-row" href="dd24f5770a7264a598bdea4a8283a7871386944c81f8a64425c8f668ccfe3097.html" aria-label="RSP-REQ-047 · Contextual activation · requirement · approved"><span class="artifact-identity">RSP-REQ-047</span><span>Contextual activation</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-056" data-target="RSP-UC-001" data-relation="addresses"><a class="relationship-row" href="9e929af7ddd992e80ea97ae896a3b9bf994ad20bb6761549651b60a1266ae48f.html" aria-label="RSP-REQ-056 · Validation exit semantics · requirement · approved"><span class="artifact-identity">RSP-REQ-056</span><span>Validation exit semantics</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-058" data-target="RSP-UC-001" data-relation="addresses"><a class="relationship-row" href="d385c2a4f8f81cded0080653b0bb1b62dd92a3d8440dc2cf3e8b1a4659a1ce5b.html" aria-label="RSP-REQ-058 · Input compatibility · requirement · approved"><span class="artifact-identity">RSP-REQ-058</span><span>Input compatibility</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-061" data-target="RSP-UC-001" data-relation="addresses"><a class="relationship-row" href="5eea4998379cd86535470f8c7b48bea1401356b9cbe58d4698ab3a3128a31750.html" aria-label="RSP-REQ-061 · Incomplete evaluation · requirement · approved"><span class="artifact-identity">RSP-REQ-061</span><span>Incomplete evaluation</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-063" data-target="RSP-UC-001" data-relation="addresses"><a class="relationship-row" href="cd68a3e2f5444e8f6b2764201ef0fe4a632a8cc114daef2ef9a0c07fdb5c9003.html" aria-label="RSP-REQ-063 · Bounded local policy processing · requirement · approved"><span class="artifact-identity">RSP-REQ-063</span><span>Bounded local policy processing</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-165" data-target="RSP-UC-001" data-relation="addresses"><a class="relationship-row" href="714ccd1b8c112ee8256aae4670a8d04786f842262d44791e8e2dc003b016ab9d.html" aria-label="RSP-REQ-165 · Portable Python dependencies · requirement · approved"><span class="artifact-identity">RSP-REQ-165</span><span>Portable Python dependencies</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-166" data-target="RSP-UC-001" data-relation="addresses"><a class="relationship-row" href="3c8296efc8985957b91c9ed72d797b112d820a9abfedb7a6c431e0fd4604d3bf.html" aria-label="RSP-REQ-166 · Platform-independent Python implementation · requirement · approved"><span class="artifact-identity">RSP-REQ-166</span><span>Platform-independent Python implementation</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+          </ul>
+          <details class="relationship-technical"><summary>Relationship details</summary><p>Incoming · <code>addresses</code></p><ul><li>RSP-REQ-001 → RSP-UC-001</li><li>RSP-REQ-002 → RSP-UC-001</li><li>RSP-REQ-003 → RSP-UC-001</li><li>RSP-REQ-004 → RSP-UC-001</li><li>RSP-REQ-005 → RSP-UC-001</li><li>RSP-REQ-006 → RSP-UC-001</li><li>RSP-REQ-007 → RSP-UC-001</li><li>RSP-REQ-008 → RSP-UC-001</li><li>RSP-REQ-009 → RSP-UC-001</li><li>RSP-REQ-011 → RSP-UC-001</li><li>RSP-REQ-012 → RSP-UC-001</li><li>RSP-REQ-041 → RSP-UC-001</li><li>RSP-REQ-042 → RSP-UC-001</li><li>RSP-REQ-043 → RSP-UC-001</li><li>RSP-REQ-047 → RSP-UC-001</li><li>RSP-REQ-056 → RSP-UC-001</li><li>RSP-REQ-058 → RSP-UC-001</li><li>RSP-REQ-061 → RSP-UC-001</li><li>RSP-REQ-063 → RSP-UC-001</li><li>RSP-REQ-165 → RSP-UC-001</li><li>RSP-REQ-166 → RSP-UC-001</li></ul></details>
+          
+          <h3 id="relationships-outgoing-involves" class="icon-label"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#network"></use></svg><span>Actors</span><span class="relationship-count" aria-label="3 relationships">3</span></h3>
+          <ul class="detail-relationships">
+            
+            <li data-source="RSP-UC-001" data-target="RSP-ACT-003" data-relation="involves"><a class="relationship-row" href="c3bdfa00ca97b9a60a8b30372c9d4d135bb7f7e52c584da88073293d3844217c.html" aria-label="RSP-ACT-003 · Developer · actor · draft"><span class="artifact-identity">RSP-ACT-003</span><span>Developer</span><span class="lifecycle-badge lifecycle-draft">draft</span></a></li>
+            
+            <li data-source="RSP-UC-001" data-target="RSP-ACT-005" data-relation="involves"><a class="relationship-row" href="a82dc17f20bacd23afc6580b52fd3c658e468844d3cea971bfd62158cbdcd504.html" aria-label="RSP-ACT-005 · Release engineer · actor · draft"><span class="artifact-identity">RSP-ACT-005</span><span>Release engineer</span><span class="lifecycle-badge lifecycle-draft">draft</span></a></li>
+            
+            <li data-source="RSP-UC-001" data-target="RSP-ACT-007" data-relation="involves"><a class="relationship-row" href="11333825e7e11ca1766e071c5c36ad589ca707f8dfa1fa92cd3843d5954af5b4.html" aria-label="RSP-ACT-007 · AI coding agent · actor · draft"><span class="artifact-identity">RSP-ACT-007</span><span>AI coding agent</span><span class="lifecycle-badge lifecycle-draft">draft</span></a></li>
+            
+          </ul>
+          <details class="relationship-technical"><summary>Relationship details</summary><p>Outgoing · <code>involves</code></p><ul><li>RSP-UC-001 → RSP-ACT-003</li><li>RSP-UC-001 → RSP-ACT-005</li><li>RSP-UC-001 → RSP-ACT-007</li></ul></details>
+          
+        </section>
+      </div>
+      <aside class="detail-context" aria-label="Artifact context">
+        <section>
+          <h2>Properties</h2>
+          
+    <dl class="detail-fields">
+    
+      <div><dt>Type</dt><dd>use_case</dd></div>
+    
+      <div><dt>Lifecycle</dt><dd>draft</dd></div>
+    
+      <div><dt>Milestone</dt><dd>Inapplicable</dd></div>
+    
+      <div><dt>Tags</dt><dd>Absent</dd></div>
+    
+    </dl>
+  
+        </section>
+        <section>
+          <h2 id="diagnostics">Selected diagnostics</h2>
+          
+          <p>No selected diagnostics for this artifact.</p>
+          
+        </section>
+        <section>
+          <h2 id="provenance">Provenance</h2>
+          <p>reqspindle · <code>docs/use-cases/use-cases.yaml</code></p>
+          <details><summary>Source revision</summary>
+    <dl class="detail-fields">
+    
+      <div><dt>Source</dt><dd>reqspindle</dd></div>
+    
+      <div><dt>Path</dt><dd>docs/use-cases/use-cases.yaml</dd></div>
+    
+      <div><dt>Revision</dt><dd>5d34895ddcc8baf87bba279481fd09f6034d6b5f</dd></div>
+    
+      <div><dt>Workspace</dt><dd>clean</dd></div>
+    
+    </dl>
+  </details>
+          <ul>
+            <li><a href="../provenance/index.html">Project source provenance</a></li>
+            
+          </ul>
+          
+        </section>
+        <details class="record-details"><summary id="availability">Field availability</summary>
+    <dl class="detail-fields">
+    
+      <div><dt>Description</dt><dd>Present</dd></div>
+    
+      <div><dt>Markdown</dt><dd>Absent</dd></div>
+    
+      <div><dt>Tags</dt><dd>Absent</dd></div>
+    
+      <div><dt>Execution outcome</dt><dd>Inapplicable</dd></div>
+    
+      <div><dt>Policy evaluation</dt><dd>Available</dd></div>
+    
+    </dl>
+  </details>
+        <details class="record-details"><summary id="normalized">Normalized record</summary><pre>{&#34;description&#34;:&#34;The developer runs the installed CLI in a local project or selects its root explicitly. The command returns a text or JSON report and an exit status. The developer can fix invalid inputs identified by the report or restore unavailable local prerequisites before retrying.&#34;,&#34;id&#34;:&#34;RSP-UC-001&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-ACT-003&#34;,&#34;type&#34;:&#34;involves&#34;},{&#34;target&#34;:&#34;RSP-ACT-005&#34;,&#34;type&#34;:&#34;involves&#34;},{&#34;target&#34;:&#34;RSP-ACT-007&#34;,&#34;type&#34;:&#34;involves&#34;}],&#34;status&#34;:&#34;draft&#34;,&#34;title&#34;:&#34;Validate a local project&#34;,&#34;type&#34;:&#34;use_case&#34;}
+</pre><button type="button" class="icon-label" data-copy="record"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#copy"></use></svg><span>Copy normalized record</span></button></details>
+      </aside>
+    </div>
     
     
     
     
     
     
-    
-    <section aria-labelledby="authored">
-      <h2 id="authored">Authored content</h2>
-      <p class="description">The developer runs the installed CLI in a local project or selects its root explicitly. The command returns a text or JSON report and an exit status. The developer can fix invalid inputs identified by the report or restore unavailable local prerequisites before retrying.</p>
+    <footer class="portal-footer">
       
-      
-      
-      
-      
-      <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;The developer runs the installed CLI in a local project or selects its root explicitly. The command returns a text or JSON report and an exit status. The developer can fix invalid inputs identified by the report or restore unavailable local prerequisites before retrying.&#34;,&#34;id&#34;:&#34;RSP-UC-001&#34;,&#34;status&#34;:&#34;draft&#34;,&#34;title&#34;:&#34;Validate a local project&#34;,&#34;type&#34;:&#34;use_case&#34;}
-</pre></details>
-    </section>
-    
-    
-    
-    <section aria-labelledby="relationships">
-      <h2 id="relationships">Relationships</h2>
-      
-      
-      
-      
-      
-      
-      <details><summary>Exact record</summary><pre>{&#34;incoming&#34;:[{&#34;edge_index&#34;:0,&#34;source&#34;:&#34;RSP-REQ-001&#34;},{&#34;edge_index&#34;:0,&#34;source&#34;:&#34;RSP-REQ-002&#34;},{&#34;edge_index&#34;:0,&#34;source&#34;:&#34;RSP-REQ-003&#34;},{&#34;edge_index&#34;:0,&#34;source&#34;:&#34;RSP-REQ-004&#34;},{&#34;edge_index&#34;:0,&#34;source&#34;:&#34;RSP-REQ-005&#34;},{&#34;edge_index&#34;:0,&#34;source&#34;:&#34;RSP-REQ-006&#34;},{&#34;edge_index&#34;:0,&#34;source&#34;:&#34;RSP-REQ-007&#34;},{&#34;edge_index&#34;:0,&#34;source&#34;:&#34;RSP-REQ-008&#34;},{&#34;edge_index&#34;:0,&#34;source&#34;:&#34;RSP-REQ-009&#34;},{&#34;edge_index&#34;:0,&#34;source&#34;:&#34;RSP-REQ-011&#34;},{&#34;edge_index&#34;:0,&#34;source&#34;:&#34;RSP-REQ-012&#34;},{&#34;edge_index&#34;:0,&#34;source&#34;:&#34;RSP-REQ-041&#34;},{&#34;edge_index&#34;:0,&#34;source&#34;:&#34;RSP-REQ-042&#34;},{&#34;edge_index&#34;:0,&#34;source&#34;:&#34;RSP-REQ-043&#34;},{&#34;edge_index&#34;:0,&#34;source&#34;:&#34;RSP-REQ-047&#34;},{&#34;edge_index&#34;:0,&#34;source&#34;:&#34;RSP-REQ-056&#34;},{&#34;edge_index&#34;:0,&#34;source&#34;:&#34;RSP-REQ-058&#34;},{&#34;edge_index&#34;:0,&#34;source&#34;:&#34;RSP-REQ-061&#34;},{&#34;edge_index&#34;:0,&#34;source&#34;:&#34;RSP-REQ-063&#34;}],&#34;outgoing&#34;:[{&#34;target&#34;:&#34;RSP-ACT-003&#34;,&#34;type&#34;:&#34;involves&#34;},{&#34;target&#34;:&#34;RSP-ACT-005&#34;,&#34;type&#34;:&#34;involves&#34;},{&#34;target&#34;:&#34;RSP-ACT-007&#34;,&#34;type&#34;:&#34;involves&#34;}]}
-</pre></details>
-    </section>
-    
-    
-    
-    <section aria-labelledby="relationships-incoming-addresses">
-      <h2 id="relationships-incoming-addresses">Incoming · addresses</h2>
-      
-      
-      
-      
-      
-      <ul><li><a href="ef7d7511ab31ed160c8ef2c5b23848c504c7e5fd8f9de08f7a158b8a77907dff.html">RSP-REQ-001 · Local command line · requirement · approved</a></li><li><a href="390d5df817e02a711cbc6f46fcea3fc3e710ae26e99138b50f233d6db5a95883.html">RSP-REQ-002 · Installable Python package · requirement · approved</a></li><li><a href="ead36e0986506b521cef1dd36c9d8dab1fff4097f4c628a626874d1c5b903341.html">RSP-REQ-003 · Versioned configuration and artifact locations · requirement · approved</a></li><li><a href="3717ec97e1024ab87cdda961dfa3ab52d2458e3b6c4b09e48cc1a1af99feccc6.html">RSP-REQ-004 · YAML and Markdown ingestion · requirement · approved</a></li><li><a href="0ee5858272a4121ed430be2831b918b0235ab71523df7d97b51cf360b6db335d.html">RSP-REQ-005 · Versioned artifact schema validation · requirement · approved</a></li><li><a href="42364dd0b08625c76505bca8c85ea99710ee10369c6c6f494a73d6e1e9e5c1da.html">RSP-REQ-006 · Unique artifact identifiers · requirement · approved</a></li><li><a href="d0b772984fe738eb9708678639aeeae41902666c0a8a14986f292abad5bdaa26.html">RSP-REQ-007 · Relationship validation · requirement · approved</a></li><li><a href="ea3cd8fb6724be3b3dddfed6d9f88eb744b831e25fc620dcb840cee23c67b2ea.html">RSP-REQ-008 · Validation diagnostics · requirement · approved</a></li><li><a href="32ab4f2b67c5b1676da47e20ff88edb4af6614210e5cbc8d6ac7c369c62299f4.html">RSP-REQ-009 · Validation exit codes · requirement · approved</a></li><li><a href="fb537e6f0d92daefec3b5cd40bb82cb390332f1ba78f3dc37256bb4621720b10.html">RSP-REQ-011 · Source provenance · requirement · approved</a></li><li><a href="b8f0b2f8759762fb51e7487325aff659cf2232d57a317948e95a7c919f36ab25.html">RSP-REQ-012 · Deterministic local reports · requirement · approved</a></li><li><a href="ee5525b69833ffb76ac5727aa4ac073e6269df22fbfb22c7eb274ed741ceb2a1.html">RSP-REQ-041 · Confine reads to the authorized project root · requirement · approved</a></li><li><a href="f7b57772f7ac9c6d766cb98ac15648995488b420470e8d7a9581024ad2c112b1.html">RSP-REQ-042 · Bound validation resources · requirement · approved</a></li><li><a href="dacd59f25a1cf29c191349c28e347b28846431ac494aa395d71e12231aa9f14c.html">RSP-REQ-043 · Validate locally without executing project content · requirement · approved</a></li><li><a href="dd24f5770a7264a598bdea4a8283a7871386944c81f8a64425c8f668ccfe3097.html">RSP-REQ-047 · Contextual activation · requirement · approved</a></li><li><a href="9e929af7ddd992e80ea97ae896a3b9bf994ad20bb6761549651b60a1266ae48f.html">RSP-REQ-056 · Validation exit semantics · requirement · approved</a></li><li><a href="d385c2a4f8f81cded0080653b0bb1b62dd92a3d8440dc2cf3e8b1a4659a1ce5b.html">RSP-REQ-058 · Input compatibility · requirement · approved</a></li><li><a href="5eea4998379cd86535470f8c7b48bea1401356b9cbe58d4698ab3a3128a31750.html">RSP-REQ-061 · Incomplete evaluation · requirement · approved</a></li><li><a href="cd68a3e2f5444e8f6b2764201ef0fe4a632a8cc114daef2ef9a0c07fdb5c9003.html">RSP-REQ-063 · Bounded local policy processing · requirement · approved</a></li></ul>
-      
-    </section>
-    
-    
-    
-    <section aria-labelledby="relationships-outgoing-involves">
-      <h2 id="relationships-outgoing-involves">Outgoing · involves</h2>
-      
-      
-      
-      
-      
-      <ul><li><a href="c3bdfa00ca97b9a60a8b30372c9d4d135bb7f7e52c584da88073293d3844217c.html">RSP-ACT-003 · Developer · actor · draft</a></li><li><a href="a82dc17f20bacd23afc6580b52fd3c658e468844d3cea971bfd62158cbdcd504.html">RSP-ACT-005 · Release engineer · actor · draft</a></li><li><a href="11333825e7e11ca1766e071c5c36ad589ca707f8dfa1fa92cd3843d5954af5b4.html">RSP-ACT-007 · AI coding agent · actor · draft</a></li></ul>
-      
-    </section>
-    
-    
-    
-    <section aria-labelledby="diagnostics">
-      <h2 id="diagnostics">Selected diagnostics</h2>
-      
-      
-      
-      
-      
-      
-      
-    </section>
-    
-    
-    
-    <section aria-labelledby="provenance">
-      <h2 id="provenance">Provenance</h2>
-      
-      
-      
-      
-      <ul><li><a href="../provenance/index.html">Project source provenance</a></li>
-      </ul>
-      
-      
-      
-      <details><summary>Exact record</summary><pre>{&#34;path&#34;:&#34;docs/use-cases/use-cases.yaml&#34;,&#34;source&#34;:&#34;reqspindle&#34;}
-</pre></details>
-    </section>
-    
-    
-    
-    <details class="record-details"><summary id="availability">Field availability</summary><pre>{&#34;Description&#34;:&#34;Present&#34;,&#34;Execution outcome&#34;:&#34;Inapplicable&#34;,&#34;Markdown&#34;:&#34;Absent&#34;,&#34;Policy evaluation&#34;:&#34;Available&#34;,&#34;Tags&#34;:&#34;Absent&#34;}
-</pre></details>
-    
-    
-    
-    <details class="record-details"><summary id="normalized">Normalized record</summary><pre>{&#34;description&#34;:&#34;The developer runs the installed CLI in a local project or selects its root explicitly. The command returns a text or JSON report and an exit status. The developer can fix invalid inputs identified by the report or restore unavailable local prerequisites before retrying.&#34;,&#34;id&#34;:&#34;RSP-UC-001&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-ACT-003&#34;,&#34;type&#34;:&#34;involves&#34;},{&#34;target&#34;:&#34;RSP-ACT-005&#34;,&#34;type&#34;:&#34;involves&#34;},{&#34;target&#34;:&#34;RSP-ACT-007&#34;,&#34;type&#34;:&#34;involves&#34;}],&#34;status&#34;:&#34;draft&#34;,&#34;title&#34;:&#34;Validate a local project&#34;,&#34;type&#34;:&#34;use_case&#34;}
-</pre></details>
-    
-    
-    <div id="interactive"></div>
-    
-    
-    
-    
-    
+      <p class="tool-version">ReqSpindle 0.3.1 · <a href="../third-party-notices.txt">Third-party notices</a></p>
+    </footer>
   </main>
-  <footer>Generation <code>d82a79a75ecc8791f80618216801f95f893a61fb6e37c95fe235d485ae1ad1e7</code></footer>
+  </div>
 </body>
 </html>

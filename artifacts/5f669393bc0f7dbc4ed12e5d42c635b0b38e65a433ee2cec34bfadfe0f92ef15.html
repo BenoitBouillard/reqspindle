@@ -1,153 +1,440 @@
 <!doctype html>
-<html lang="en" data-theme="system" data-generation="d82a79a75ecc8791f80618216801f95f893a61fb6e37c95fe235d485ae1ad1e7" data-bootstrap="../portal.json" data-bootstrap-sha256="0bfeb4894216aae36c08761f23479bb9ac7c20e93983902bb0d9ae05cfcdca0f" data-bootstrap-size="1993" data-view="artifact" data-artifact-id="RSP-CMP-008" data-artifact-type="" data-page-size="50">
+<html lang="en" data-theme="system" data-generation="a9701d7a9121c19ba94c683f370567471044eaf9795041ebafa34876c1c778e5" data-bootstrap="../portal.json" data-bootstrap-sha256="c107f12ea5ee95ea90a65626e6f534cb46915fd444c5174e258c9dba75943429" data-bootstrap-size="1994" data-icons="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg" data-view="artifact" data-artifact-id="RSP-CMP-008" data-artifact-type="" data-page-size="50">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'">
   <title>Portal client runtime · ReqSpindle</title>
-  <link rel="stylesheet" href="../assets/dbdfb8d260af7f06ea121e565c61db4187084fb1e5f6b21a44e000a82a66773d.css">
-  <script type="module" src="../assets/8f009519cc127f3d3e2bca27d49068b97ec413eace3420211aa25d62e5cfaa9f.js"></script>
+  
+  <link rel="stylesheet" href="../assets/083acebeb8fc9ca18f6ef1fa0043142d7b14b834bc5237d27cc2377c205502ba.css">
+  <script type="module" src="../assets/52d729a57064276f2585b154b33785788c95c584c41e1dd5f805662ecc8f5819.js"></script>
 </head>
 <body>
+  
+  
+  
+  
+  
+  
   <a class="skip" href="#main">Skip to content</a>
-  <header>
+  <header class="portal-header">
     <a class="brand" href="../index.html">ReqSpindle</a>
-    <nav aria-label="Portal">
-      <a href="../index.html">Overview</a>
-    
-      <a href="../catalogue/index.html" aria-current="location">Artifacts</a>
-    
-      <a href="../graph/index.html">Traceability</a>
-    
-      <a href="../diagnostics/index.html">Validation</a>
-    </nav>
+    <form class="global-search" role="search" aria-label="Project artifacts" method="get" action="../catalogue/index.html">
+      <label class="visually-hidden" for="global-query">Search artifacts</label>
+      <input id="global-query" type="search" name="q" maxlength="4096" placeholder="Search artifacts" autocomplete="off">
+      <button type="submit" class="icon-label"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#search"></use></svg><span>Search</span></button>
+    </form>
   </header>
-  <main id="main">
+  <div class="portal-layout">
+  <div class="portal-sidebar">
+    <div class="desktop-sidebar">
+  <nav class="domain-nav" aria-label="Portal">
+    <h2>Project</h2>
+    <ul>
+      <li><a class="icon-label" href="../index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#layout-dashboard"></use></svg><span>Overview</span></a></li>
     
+      <li><a class="icon-label" href="../catalogue/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#library-big"></use></svg><span>All artifacts</span></a></li>
+    </ul>
+  
+    <h2>Engineering</h2>
+    <ul>
+      <li><a class="icon-label" href="../catalogue/actor/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#users"></use></svg><span>Actors</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/use_case/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#workflow"></use></svg><span>Use cases</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/requirement/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#list-checks"></use></svg><span>Requirements</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/component/index.html" aria-current="location"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#boxes"></use></svg><span>Components</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/interface/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#plug"></use></svg><span>Interfaces</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/decision/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#git-pull-request"></use></svg><span>Decisions</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/risk/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#triangle-exclamation-point"></use></svg><span>Risks</span></a></li>
+    </ul>
+  
+    <h2>Verification</h2>
+    <ul>
+      <li><a class="icon-label" href="../catalogue/test_case/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#clipboard-check"></use></svg><span>Test cases</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/test_execution/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#flask-conical"></use></svg><span>Test executions</span></a></li>
+    </ul>
+  
+    <h2>Exploration</h2>
+    <ul>
+      <li><a class="icon-label" href="../graph/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#network"></use></svg><span>Relationships</span></a></li>
+    
+      <li><a class="icon-label" href="../decomposition/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#list-tree"></use></svg><span>Decomposition</span></a></li>
+    </ul>
+  
+    <h2>Project management</h2>
+    <ul>
+      <li><a class="icon-label" href="../catalogue/release/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#tag"></use></svg><span>Releases</span></a></li>
+    </ul>
+  
+    <h2>Project health</h2>
+    <ul>
+      <li><a class="icon-label" href="../diagnostics/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#activity"></use></svg><span>Diagnostics</span></a></li>
+    
+      <li><a class="icon-label" href="../rules/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#shield-check"></use></svg><span>Rules &amp; policies</span></a></li>
+    
+      <li><a class="icon-label" href="../waivers/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#shield-off"></use></svg><span>Waivers</span></a></li>
+    </ul>
+  </nav>
+  </div>
+    <details class="mobile-sidebar">
+      <summary><span class="icon-label"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#menu"></use></svg><span>Portal navigation</span></span></summary>
+      
+  <nav class="domain-nav" aria-label="Portal">
+    <h2>Project</h2>
+    <ul>
+      <li><a class="icon-label" href="../index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#layout-dashboard"></use></svg><span>Overview</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#library-big"></use></svg><span>All artifacts</span></a></li>
+    </ul>
+  
+    <h2>Engineering</h2>
+    <ul>
+      <li><a class="icon-label" href="../catalogue/actor/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#users"></use></svg><span>Actors</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/use_case/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#workflow"></use></svg><span>Use cases</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/requirement/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#list-checks"></use></svg><span>Requirements</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/component/index.html" aria-current="location"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#boxes"></use></svg><span>Components</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/interface/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#plug"></use></svg><span>Interfaces</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/decision/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#git-pull-request"></use></svg><span>Decisions</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/risk/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#triangle-exclamation-point"></use></svg><span>Risks</span></a></li>
+    </ul>
+  
+    <h2>Verification</h2>
+    <ul>
+      <li><a class="icon-label" href="../catalogue/test_case/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#clipboard-check"></use></svg><span>Test cases</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/test_execution/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#flask-conical"></use></svg><span>Test executions</span></a></li>
+    </ul>
+  
+    <h2>Exploration</h2>
+    <ul>
+      <li><a class="icon-label" href="../graph/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#network"></use></svg><span>Relationships</span></a></li>
+    
+      <li><a class="icon-label" href="../decomposition/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#list-tree"></use></svg><span>Decomposition</span></a></li>
+    </ul>
+  
+    <h2>Project management</h2>
+    <ul>
+      <li><a class="icon-label" href="../catalogue/release/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#tag"></use></svg><span>Releases</span></a></li>
+    </ul>
+  
+    <h2>Project health</h2>
+    <ul>
+      <li><a class="icon-label" href="../diagnostics/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#activity"></use></svg><span>Diagnostics</span></a></li>
+    
+      <li><a class="icon-label" href="../rules/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#shield-check"></use></svg><span>Rules &amp; policies</span></a></li>
+    
+      <li><a class="icon-label" href="../waivers/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#shield-off"></use></svg><span>Waivers</span></a></li>
+    </ul>
+  </nav>
+  
+    </details>
+  </div>
+  <main id="main" tabindex="-1">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol>
+      <li><a href="../index.html">Overview</a></li>
+    
+      <li><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#chevron-right"></use></svg><a href="../catalogue/index.html">All artifacts</a></li>
+    
+      <li><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#chevron-right"></use></svg><a href="../catalogue/component/index.html">Components</a></li>
+    
+      <li><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#chevron-right"></use></svg><span aria-current="page">RSP-CMP-008</span></li>
+    </ol></nav>
     <h1>Portal client runtime</h1>
     
     
-    <p id="overview" class="metadata">RSP-CMP-008 · Component · draft</p>
+    <p id="overview" class="metadata"><strong class="artifact-identity">RSP-CMP-008</strong> · Component · <span class="lifecycle-badge lifecycle-draft">draft</span></p>
+    <div class="detail-actions" aria-label="Artifact actions">
+      <button type="button" class="icon-label" data-copy="id"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#copy"></use></svg><span>Copy ID</span></button>
+      <button type="button" class="icon-label" data-copy="link"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#copy"></use></svg><span>Copy link</span></button>
+      <a class="icon-label" href="../graph/index.html?root=RSP-CMP-008"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#network"></use></svg><span>Explore relationships</span></a>
+      
+      
+    </div>
+    <p id="copy-status" role="status"></p>
+    <div class="artifact-detail">
+      <div class="detail-primary">
+        <section aria-labelledby="authored">
+          <h2 id="authored">Description</h2>
+          <p class="description">Owns local consultation, search, graph and decomposition presentation, bounded interaction and accessible navigation; does not evaluate engineering semantics.</p>
+          
+          
+          <div class="artifact-markdown"></div>
+        </section>
+        <section aria-labelledby="relationships">
+          <h2 id="relationships">Relationships</h2>
+          
+          
+          <h3 id="relationships-incoming-allocated_to" class="icon-label"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#network"></use></svg><span>Allocated requirements</span><span class="relationship-count" aria-label="79 relationships">79</span></h3>
+          <ul class="detail-relationships">
+            
+            <li data-source="RSP-REQ-017" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="140f6324b86e2ee7bf01acd84ca22ab24ea31c8291fc4f27830295757f64784c.html" aria-label="RSP-REQ-017 · Project dashboard · requirement · approved"><span class="artifact-identity">RSP-REQ-017</span><span>Project dashboard</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-018" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="0aedeec331b4f15c9f982311e8be4b85fc15ade70d79703da2f58e37f91bbe74.html" aria-label="RSP-REQ-018 · Artifact catalogues, search and filters · requirement · approved"><span class="artifact-identity">RSP-REQ-018</span><span>Artifact catalogues, search and filters</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-019" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="c9aa85a9c67018208bbdc0a7747175a48070a503072fae250fb39284cf26c817.html" aria-label="RSP-REQ-019 · Artifact detail and relationship navigation · requirement · approved"><span class="artifact-identity">RSP-REQ-019</span><span>Artifact detail and relationship navigation</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-021" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="c1c98ffa733efdc005663472998ff86282638b7c13c4b414004eba1a518308a1.html" aria-label="RSP-REQ-021 · Portal validation issues · requirement · approved"><span class="artifact-identity">RSP-REQ-021</span><span>Portal validation issues</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-022" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="c738f49e28257d723bc7de1d57eacfe29060526c4c1838a5fb673f9b8abf1ac6.html" aria-label="RSP-REQ-022 · Interactive relationship graphs · requirement · approved"><span class="artifact-identity">RSP-REQ-022</span><span>Interactive relationship graphs</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-065" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="3d467c6cc361e2f9fe65e6b76fd8a813ae254dc3275ac3f4afa548cad3bd4711.html" aria-label="RSP-REQ-065 · Read-only engineering workbench · requirement · approved"><span class="artifact-identity">RSP-REQ-065</span><span>Read-only engineering workbench</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-067" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="d3dfec57ccd063e0982925f23b2a8ae0dd2cf1ad7d38c958ccc2a8e6bd13adc2.html" aria-label="RSP-REQ-067 · Hybrid navigation · requirement · approved"><span class="artifact-identity">RSP-REQ-067</span><span>Hybrid navigation</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-068" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="46e0d8adabdeb009afb1a35b8b2f04ab8870a71188e55f9ed5796cb2a025dab9.html" aria-label="RSP-REQ-068 · Project dashboard · requirement · approved"><span class="artifact-identity">RSP-REQ-068</span><span>Project dashboard</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-069" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="c78696cc89e36a13657667059e3070b68ab1500f29a60e58a8f4f94c44da1d03.html" aria-label="RSP-REQ-069 · Unified and specialized catalogues · requirement · approved"><span class="artifact-identity">RSP-REQ-069</span><span>Unified and specialized catalogues</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-070" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="67d8a97ef0599411a55b790ebb9aa9ddc474b18b83301e15f24f6894b6f7a4d4.html" aria-label="RSP-REQ-070 · Full-text search and positive filters · requirement · approved"><span class="artifact-identity">RSP-REQ-070</span><span>Full-text search and positive filters</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-071" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="1afa79928e069ac38f278896696e7d022847da021661c2389699e0f2c7d56f9e.html" aria-label="RSP-REQ-071 · Common artifact page · requirement · approved"><span class="artifact-identity">RSP-REQ-071</span><span>Common artifact page</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-073" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="cf59c4dc58efaca779923aa055d0866f52d50b388f2bda36a74587a60138b0c1.html" aria-label="RSP-REQ-073 · Semantic navigation with technical traceability · requirement · approved"><span class="artifact-identity">RSP-REQ-073</span><span>Semantic navigation with technical traceability</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-074" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="7f449bee9be32cfedac120635f9bb88766755bec174f96d052eca7b297720678.html" aria-label="RSP-REQ-074 · Progressive graph exploration · requirement · approved"><span class="artifact-identity">RSP-REQ-074</span><span>Progressive graph exploration</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-075" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="2ff30f2ada32bd09a293d8fdb96f20121846cc4f1c66b1a7877d08670a6ea8aa.html" aria-label="RSP-REQ-075 · Hierarchy and decomposition graph · requirement · approved"><span class="artifact-identity">RSP-REQ-075</span><span>Hierarchy and decomposition graph</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-076" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="e29de434673ccdb14730598c0e3f33223853fd79d4321ce37fd480d8fab70ce6.html" aria-label="RSP-REQ-076 · Diagnostic explorer · requirement · approved"><span class="artifact-identity">RSP-REQ-076</span><span>Diagnostic explorer</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-077" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="6940dc4f93cb47c1a33f58a047bf024acb17c8157080f3c4718edab7dc2ec134.html" aria-label="RSP-REQ-077 · Integrated rule and policy explorer · requirement · approved"><span class="artifact-identity">RSP-REQ-077</span><span>Integrated rule and policy explorer</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-078" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="df9607016741cceea50f25d601cdf30b0ae22c786d5185948742f99eb2deb758.html" aria-label="RSP-REQ-078 · Dedicated waiver explorer with contextual integration · requirement · approved"><span class="artifact-identity">RSP-REQ-078</span><span>Dedicated waiver explorer with contextual integration</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-079" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="d0e04a7cdeb6bd30d16ff27f3567b5fd92f5629faa056abe70dc9cabdcb10e78.html" aria-label="RSP-REQ-079 · Integrated provenance with configurable source links · requirement · approved"><span class="artifact-identity">RSP-REQ-079</span><span>Integrated provenance with configurable source links</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-088" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="28ff92e9855cb0e07b36d66b7d79f5b86d661faccb2bfd97180c1979209e3904.html" aria-label="RSP-REQ-088 · Safe Markdown rendering · requirement · approved"><span class="artifact-identity">RSP-REQ-088</span><span>Safe Markdown rendering</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-091" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="6c1e053a51444fde57d2484ceca545c4ef8564bac6a918584ccd800a973db2ab.html" aria-label="RSP-REQ-091 · Usable responsive portal · requirement · approved"><span class="artifact-identity">RSP-REQ-091</span><span>Usable responsive portal</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-092" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="d09717b0cb4921aba6d1d3a343eabe9b64a114fbcba43b742539bd8724614850.html" aria-label="RSP-REQ-092 · Practical bounded interaction · requirement · approved"><span class="artifact-identity">RSP-REQ-092</span><span>Practical bounded interaction</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-094" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="fecb3c8a1231b32ab1bb0265c624956085c16887822ece96ba4564d5bcd41c93.html" aria-label="RSP-REQ-094 · Relocatable static portal · requirement · approved"><span class="artifact-identity">RSP-REQ-094</span><span>Relocatable static portal</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-111" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="4d11ef264f1403ca46491ae3739285f9b0a4243f40633ef772690f4bb94f9020.html" aria-label="RSP-REQ-111 · Complete selected diagnostic projection · requirement · approved"><span class="artifact-identity">RSP-REQ-111</span><span>Complete selected diagnostic projection</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-112" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="74daf9d6089b1f4fc0dfbcd28571474484e64406638166e8647549e9e305d84c.html" aria-label="RSP-REQ-112 · Authored values versus incidental data · requirement · approved"><span class="artifact-identity">RSP-REQ-112</span><span>Authored values versus incidental data</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-114" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="f91672751990485730801eec093969f725fd9d42e824828375066c3e589955a5.html" aria-label="RSP-REQ-114 · Exact authorized raster bytes · requirement · draft"><span class="artifact-identity">RSP-REQ-114</span><span>Exact authorized raster bytes</span><span class="lifecycle-badge lifecycle-draft">draft</span></a></li>
+            
+            <li data-source="RSP-REQ-115" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="0759de5d29d6e2ca6d84222351afd26c39577e8e569dfc080a44253a328b9641.html" aria-label="RSP-REQ-115 · Committed source link encoding · requirement · approved"><span class="artifact-identity">RSP-REQ-115</span><span>Committed source link encoding</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-117" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="0380e13f1d5053b0b882e6470ccc554732b53a5b014ed402a55797bb448e1a8b.html" aria-label="RSP-REQ-117 · Hybrid domain navigation · requirement · approved"><span class="artifact-identity">RSP-REQ-117</span><span>Hybrid domain navigation</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-118" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="cab7943044797fc1527e7b49b05e66b4548af5f3abf0cc2d37f56f89221029fa.html" aria-label="RSP-REQ-118 · Descriptive dashboard counts · requirement · approved"><span class="artifact-identity">RSP-REQ-118</span><span>Descriptive dashboard counts</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-119" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="1532b35de82be4151da54df01e75010d4d0a14f1743d3ad6f4cbef5f18c28563.html" aria-label="RSP-REQ-119 · Specialized catalogue metadata · requirement · approved"><span class="artifact-identity">RSP-REQ-119</span><span>Specialized catalogue metadata</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-120" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="95fee5dfa59db7488b7927568a62c9483f791f3c551d18679a7dcc62f4974a2f.html" aria-label="RSP-REQ-120 · Catalogue personal actions · requirement · draft"><span class="artifact-identity">RSP-REQ-120</span><span>Catalogue personal actions</span><span class="lifecycle-badge lifecycle-draft">draft</span></a></li>
+            
+            <li data-source="RSP-REQ-121" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="f94e0d21e34c6b79846dcae4dbf389247c1f732a19e45736a89622119831cbd8.html" aria-label="RSP-REQ-121 · Deterministic authored text search · requirement · approved"><span class="artifact-identity">RSP-REQ-121</span><span>Deterministic authored text search</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-122" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="b1c735a09bb9e2bec025b689b946e55f066c01b4669a27bf26eaa746e4e633db.html" aria-label="RSP-REQ-122 · Positive filter combinations · requirement · approved"><span class="artifact-identity">RSP-REQ-122</span><span>Positive filter combinations</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-123" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="fec9fa2b82ca8d51ed2005d2cfdd63a14441a6b234a5c97c54ef84bb3203bd26.html" aria-label="RSP-REQ-123 · Scoped diagnostic negatives · requirement · draft"><span class="artifact-identity">RSP-REQ-123</span><span>Scoped diagnostic negatives</span><span class="lifecycle-badge lifecycle-draft">draft</span></a></li>
+            
+            <li data-source="RSP-REQ-124" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="06fcbe9449f629a35cbad0c94ff41d83fa5b62a5d5e0f01ffa79380ffe59a8c2.html" aria-label="RSP-REQ-124 · Search state reset · requirement · approved"><span class="artifact-identity">RSP-REQ-124</span><span>Search state reset</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-125" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="4ba0bde2a00dac4f0beb73da1cb8224ebba1538a52b3176bac8ff080b2dbb49c.html" aria-label="RSP-REQ-125 · Detail field availability and lossless copy · requirement · approved"><span class="artifact-identity">RSP-REQ-125</span><span>Detail field availability and lossless copy</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-126" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="02f3580b1f92094ba3d4c5e56fb1239514390930ccde304686a22f37e34e1ce4.html" aria-label="RSP-REQ-126 · Semantic direct-edge grouping · requirement · approved"><span class="artifact-identity">RSP-REQ-126</span><span>Semantic direct-edge grouping</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-127" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="b4218310a84f55d19e31dd398bad4205aaae196c8b823ab797c3626ae22cff9e.html" aria-label="RSP-REQ-127 · Direct edge filtering and catalogue jump · requirement · approved"><span class="artifact-identity">RSP-REQ-127</span><span>Direct edge filtering and catalogue jump</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-128" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="e2cacb5650ab74ee4d402a3c75ccc04c5b35b9757f802dda9e0ca01ea083fcf5.html" aria-label="RSP-REQ-128 · Shared-node collapse and recenter · requirement · approved"><span class="artifact-identity">RSP-REQ-128</span><span>Shared-node collapse and recenter</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-129" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="5fba2e82a6a9ef2fe2e14dabed2d4b7e00dbe852bf47d5d3293a53740b338c53.html" aria-label="RSP-REQ-129 · Graph settings save and share · requirement · draft"><span class="artifact-identity">RSP-REQ-129</span><span>Graph settings save and share</span><span class="lifecycle-badge lifecycle-draft">draft</span></a></li>
+            
+            <li data-source="RSP-REQ-130" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="33b72fa99060ae08afb3b9654429fa1581d52dd08215f3780906f98a952c86b3.html" aria-label="RSP-REQ-130 · Coordinated decomposition views · requirement · approved"><span class="artifact-identity">RSP-REQ-130</span><span>Coordinated decomposition views</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-131" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="5bd27232263ef1d9d2bd619580aadd8b775d30b5c9a94c5b4d781d69872a75b1.html" aria-label="RSP-REQ-131 · Diagnostic explorer dimensions · requirement · approved"><span class="artifact-identity">RSP-REQ-131</span><span>Diagnostic explorer dimensions</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-132" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="52103bd7706750b76d9f141044c52fb3cef80e047983bcd6bf1ac5a73a0f95ff.html" aria-label="RSP-REQ-132 · Diagnostic contextual navigation and export · requirement · approved"><span class="artifact-identity">RSP-REQ-132</span><span>Diagnostic contextual navigation and export</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-133" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="2edb823c21541da3089b000dc323bacc8c00ed9f67ab8d5682aee51524fe3acc.html" aria-label="RSP-REQ-133 · Exact rule and policy explorer · requirement · approved"><span class="artifact-identity">RSP-REQ-133</span><span>Exact rule and policy explorer</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-134" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="3116b03e15e1b310e5a7a2e07ba822f9ff223457e58b3c6b97439ae3636845c3.html" aria-label="RSP-REQ-134 · Waiver explorer search and drill-down · requirement · approved"><span class="artifact-identity">RSP-REQ-134</span><span>Waiver explorer search and drill-down</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-148" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="74ea593418dcfed8fc0d78663fb28f1e8ce9086b1c741a29402ec0b7f3a63cf7.html" aria-label="RSP-REQ-148 · Installed-wheel self-hosting and scope boundary · requirement · approved"><span class="artifact-identity">RSP-REQ-148</span><span>Installed-wheel self-hosting and scope boundary</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-150" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="98e7b235f0105f97afdadf2faf2c638df1700fa9af2408caee7e3d2f4be521e7.html" aria-label="RSP-REQ-150 · Consistent portal shell · requirement · approved"><span class="artifact-identity">RSP-REQ-150</span><span>Consistent portal shell</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-151" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="13772b06cec4d7631cab69ddeed196e15fb90fed57bf5be071145c4942966a2c.html" aria-label="RSP-REQ-151 · Domain navigation · requirement · approved"><span class="artifact-identity">RSP-REQ-151</span><span>Domain navigation</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-152" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="be62e02a1666a309a253be3f71d6845e692865bde0c5bca302863a54139b82bd.html" aria-label="RSP-REQ-152 · Global search entry · requirement · approved"><span class="artifact-identity">RSP-REQ-152</span><span>Global search entry</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-153" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="8ead69cc3f6fa260cad6af33e77bef6b59fa5fd5b3ef4345fe12c528d658d0c2.html" aria-label="RSP-REQ-153 · Responsive accessible shell · requirement · approved"><span class="artifact-identity">RSP-REQ-153</span><span>Responsive accessible shell</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-154" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="5aefdd591be80ee89c5cf301d72b3666d9e78c43d3af96121d7d9307b343d35b.html" aria-label="RSP-REQ-154 · Presentation and technical context · requirement · approved"><span class="artifact-identity">RSP-REQ-154</span><span>Presentation and technical context</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-155" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="9b04fd1deb580adde52c8c777d8082767ce8d189aac2962f8d0a3d0af3a0c068.html" aria-label="RSP-REQ-155 · Project overview and headline counts · requirement · approved"><span class="artifact-identity">RSP-REQ-155</span><span>Project overview and headline counts</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-156" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="bc32f600fd6c5eafb873f00cca2bdcd2bb78752d5b154af7488d5432736a56ca.html" aria-label="RSP-REQ-156 · Artifact population and requirement lifecycle · requirement · approved"><span class="artifact-identity">RSP-REQ-156</span><span>Artifact population and requirement lifecycle</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-157" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="a3263a1a91e7be09b4b159d32c01934f0d5548fcba85d24d4cab6b3f7b936f6e.html" aria-label="RSP-REQ-157 · Dashboard drill-down navigation · requirement · approved"><span class="artifact-identity">RSP-REQ-157</span><span>Dashboard drill-down navigation</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-158" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="8dc1da1909d5f783a10e75870b459bbc91f8a9df078ee2fd9718bef5b5c0979c.html" aria-label="RSP-REQ-158 · Compact project health summary · requirement · approved"><span class="artifact-identity">RSP-REQ-158</span><span>Compact project health summary</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-159" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="d8f1b723bc63d9d1cc995d0976a4f8110b3b1329f9a7d91a629196ac4c7b3f26.html" aria-label="RSP-REQ-159 · Accessible and consistent dashboard · requirement · approved"><span class="artifact-identity">RSP-REQ-159</span><span>Accessible and consistent dashboard</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-160" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="ccffef16464514d2e4f23c41d3d2d503276661a7a2414d5fc25a69fc6a566465.html" aria-label="RSP-REQ-160 · Shared compact catalogue tables · requirement · approved"><span class="artifact-identity">RSP-REQ-160</span><span>Shared compact catalogue tables</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-161" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="c7ee46cc9d41f207b0debc8e4272e13b9ba195e36ab28e24fdfb5de8bcf3624e.html" aria-label="RSP-REQ-161 · Type-specific columns and temporary selection · requirement · approved"><span class="artifact-identity">RSP-REQ-161</span><span>Type-specific columns and temporary selection</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-162" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="b1fb1ea16109db558f4c8cf1344be130b5bcf937480c1d7583f49b019f3437d8.html" aria-label="RSP-REQ-162 · Catalogue search, filters and sorting · requirement · approved"><span class="artifact-identity">RSP-REQ-162</span><span>Catalogue search, filters and sorting</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-163" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="f90353a79a351777100ffc6577a1a3162958f01556adb7455bad0aa5ea38ff38.html" aria-label="RSP-REQ-163 · Catalogue pagination and shareable navigation · requirement · approved"><span class="artifact-identity">RSP-REQ-163</span><span>Catalogue pagination and shareable navigation</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-164" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="5ec982000bf6da88230a50bb38f839fbc1006e6018a4aac6bf0510ea4f6744fc.html" aria-label="RSP-REQ-164 · Accessible catalogue presentation · requirement · approved"><span class="artifact-identity">RSP-REQ-164</span><span>Accessible catalogue presentation</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-167" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="2ff12ba7a93ba9857580115cd2bfcf0cefb3b1860b8a17679fc9b745840d7e09.html" aria-label="RSP-REQ-167 · Contextual artifact detail layout · requirement · approved"><span class="artifact-identity">RSP-REQ-167</span><span>Contextual artifact detail layout</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-168" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="50f94223e7bfc2b5318c94a784a4753d39e1af8dc66954224470770824017340.html" aria-label="RSP-REQ-168 · Contextual direct relationships · requirement · approved"><span class="artifact-identity">RSP-REQ-168</span><span>Contextual direct relationships</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-169" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="e946fc74afabf546a63f3a3649d790ce1c6e05370d2df7dc77029944bf5d225a.html" aria-label="RSP-REQ-169 · Artifact detail navigation and copy actions · requirement · approved"><span class="artifact-identity">RSP-REQ-169</span><span>Artifact detail navigation and copy actions</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-170" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="6dd1eb0a27dc47aab25a817f40a6aad61df3bb3f9dcdb2119743a8b61770f037.html" aria-label="RSP-REQ-170 · Readable Markdown and document navigation · requirement · approved"><span class="artifact-identity">RSP-REQ-170</span><span>Readable Markdown and document navigation</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-171" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="163d29ae2e9236a96be9f7f39cffda49d4991f1d4ac5b5f4be933a740dc0172e.html" aria-label="RSP-REQ-171 · Authorized local raster media · requirement · approved"><span class="artifact-identity">RSP-REQ-171</span><span>Authorized local raster media</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-172" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="a4a1893f1a51b7bdd5708d161d29b2421e4e0b3f150ecebf40367bbb65b169e7.html" aria-label="RSP-REQ-172 · Media provenance and publication safety · requirement · approved"><span class="artifact-identity">RSP-REQ-172</span><span>Media provenance and publication safety</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-173" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="7223b70e351723d5449cc67d013cea99d6b0755976ca753db77febd085f11aaf.html" aria-label="RSP-REQ-173 · Readable interactive relationship graph · requirement · approved"><span class="artifact-identity">RSP-REQ-173</span><span>Readable interactive relationship graph</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-174" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="14cc321137c515982b1995ec4cbc0a423c22e952cfe5aad2b866a461833239cd.html" aria-label="RSP-REQ-174 · Contextual graph navigation · requirement · approved"><span class="artifact-identity">RSP-REQ-174</span><span>Contextual graph navigation</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-175" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="f9bdeb952b320252b41afa64693dd80d3f1f7c4b710e646bd8c7c38490ac4ca6.html" aria-label="RSP-REQ-175 · Searchable roots and compact exploration controls · requirement · approved"><span class="artifact-identity">RSP-REQ-175</span><span>Searchable roots and compact exploration controls</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-176" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="7ecaab07350d778c0505dcc24e02c636d5283c223c1bad288287a8f8b3e0c93b.html" aria-label="RSP-REQ-176 · Readable decomposition tree · requirement · approved"><span class="artifact-identity">RSP-REQ-176</span><span>Readable decomposition tree</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-177" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="e143d7bdc29deae3108d93bb383550c10b0b32963663d0d8d5515fe230cd0a22.html" aria-label="RSP-REQ-177 · Consistent visible population and edge table · requirement · approved"><span class="artifact-identity">RSP-REQ-177</span><span>Consistent visible population and edge table</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-178" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="667d95a81d329ce43501ce58e34c5a6997ce25a2907e3058091abf54e2868195.html" aria-label="RSP-REQ-178 · Shareable exploration criteria · requirement · approved"><span class="artifact-identity">RSP-REQ-178</span><span>Shareable exploration criteria</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-179" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="af302cfa771387f5c409cb20142583352a5d6664e63bdea0beb0a6478daeb758.html" aria-label="RSP-REQ-179 · Read-only accessible graph presentation · requirement · approved"><span class="artifact-identity">RSP-REQ-179</span><span>Read-only accessible graph presentation</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-180" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="b653bcd816576136b2d1e573627a3d44be710f90eccc8f22839ed9b09aaa3b12.html" aria-label="RSP-REQ-180 · Compact diagnostic explorer · requirement · approved"><span class="artifact-identity">RSP-REQ-180</span><span>Compact diagnostic explorer</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-181" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="ad52ce3ba428b0a13e2b069960d391d034d828fddde7ab0c4849944d85bf4467.html" aria-label="RSP-REQ-181 · Diagnostic selection and contextual details · requirement · approved"><span class="artifact-identity">RSP-REQ-181</span><span>Diagnostic selection and contextual details</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-182" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="5d3c9619e7df7adc652d2de8af9a02a2c51c8b0327be808b199c0f28979e5db7.html" aria-label="RSP-REQ-182 · Readable rule and policy catalogue · requirement · approved"><span class="artifact-identity">RSP-REQ-182</span><span>Readable rule and policy catalogue</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-183" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="8fbb511aefc272853bba23179f841a52ae857ad6f326e623e12b8084d14284c5.html" aria-label="RSP-REQ-183 · Readable waiver catalogue · requirement · approved"><span class="artifact-identity">RSP-REQ-183</span><span>Readable waiver catalogue</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-184" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="295009f643732c58f3be226417b1cfb10f071d1b59083e1836d5b15a2548a79e.html" aria-label="RSP-REQ-184 · Contextual project health navigation · requirement · approved"><span class="artifact-identity">RSP-REQ-184</span><span>Contextual project health navigation</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+            <li data-source="RSP-REQ-185" data-target="RSP-CMP-008" data-relation="allocated_to"><a class="relationship-row" href="06c4ee6036586b07f16161893729cce4dae3976ef190e5f9cb78dbc5399564a7.html" aria-label="RSP-REQ-185 · Consistent read-only project health presentation · requirement · approved"><span class="artifact-identity">RSP-REQ-185</span><span>Consistent read-only project health presentation</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+          </ul>
+          <details class="relationship-technical"><summary>Relationship details</summary><p>Incoming · <code>allocated_to</code></p><ul><li>RSP-REQ-017 → RSP-CMP-008</li><li>RSP-REQ-018 → RSP-CMP-008</li><li>RSP-REQ-019 → RSP-CMP-008</li><li>RSP-REQ-021 → RSP-CMP-008</li><li>RSP-REQ-022 → RSP-CMP-008</li><li>RSP-REQ-065 → RSP-CMP-008</li><li>RSP-REQ-067 → RSP-CMP-008</li><li>RSP-REQ-068 → RSP-CMP-008</li><li>RSP-REQ-069 → RSP-CMP-008</li><li>RSP-REQ-070 → RSP-CMP-008</li><li>RSP-REQ-071 → RSP-CMP-008</li><li>RSP-REQ-073 → RSP-CMP-008</li><li>RSP-REQ-074 → RSP-CMP-008</li><li>RSP-REQ-075 → RSP-CMP-008</li><li>RSP-REQ-076 → RSP-CMP-008</li><li>RSP-REQ-077 → RSP-CMP-008</li><li>RSP-REQ-078 → RSP-CMP-008</li><li>RSP-REQ-079 → RSP-CMP-008</li><li>RSP-REQ-088 → RSP-CMP-008</li><li>RSP-REQ-091 → RSP-CMP-008</li><li>RSP-REQ-092 → RSP-CMP-008</li><li>RSP-REQ-094 → RSP-CMP-008</li><li>RSP-REQ-111 → RSP-CMP-008</li><li>RSP-REQ-112 → RSP-CMP-008</li><li>RSP-REQ-114 → RSP-CMP-008</li><li>RSP-REQ-115 → RSP-CMP-008</li><li>RSP-REQ-117 → RSP-CMP-008</li><li>RSP-REQ-118 → RSP-CMP-008</li><li>RSP-REQ-119 → RSP-CMP-008</li><li>RSP-REQ-120 → RSP-CMP-008</li><li>RSP-REQ-121 → RSP-CMP-008</li><li>RSP-REQ-122 → RSP-CMP-008</li><li>RSP-REQ-123 → RSP-CMP-008</li><li>RSP-REQ-124 → RSP-CMP-008</li><li>RSP-REQ-125 → RSP-CMP-008</li><li>RSP-REQ-126 → RSP-CMP-008</li><li>RSP-REQ-127 → RSP-CMP-008</li><li>RSP-REQ-128 → RSP-CMP-008</li><li>RSP-REQ-129 → RSP-CMP-008</li><li>RSP-REQ-130 → RSP-CMP-008</li><li>RSP-REQ-131 → RSP-CMP-008</li><li>RSP-REQ-132 → RSP-CMP-008</li><li>RSP-REQ-133 → RSP-CMP-008</li><li>RSP-REQ-134 → RSP-CMP-008</li><li>RSP-REQ-148 → RSP-CMP-008</li><li>RSP-REQ-150 → RSP-CMP-008</li><li>RSP-REQ-151 → RSP-CMP-008</li><li>RSP-REQ-152 → RSP-CMP-008</li><li>RSP-REQ-153 → RSP-CMP-008</li><li>RSP-REQ-154 → RSP-CMP-008</li><li>RSP-REQ-155 → RSP-CMP-008</li><li>RSP-REQ-156 → RSP-CMP-008</li><li>RSP-REQ-157 → RSP-CMP-008</li><li>RSP-REQ-158 → RSP-CMP-008</li><li>RSP-REQ-159 → RSP-CMP-008</li><li>RSP-REQ-160 → RSP-CMP-008</li><li>RSP-REQ-161 → RSP-CMP-008</li><li>RSP-REQ-162 → RSP-CMP-008</li><li>RSP-REQ-163 → RSP-CMP-008</li><li>RSP-REQ-164 → RSP-CMP-008</li><li>RSP-REQ-167 → RSP-CMP-008</li><li>RSP-REQ-168 → RSP-CMP-008</li><li>RSP-REQ-169 → RSP-CMP-008</li><li>RSP-REQ-170 → RSP-CMP-008</li><li>RSP-REQ-171 → RSP-CMP-008</li><li>RSP-REQ-172 → RSP-CMP-008</li><li>RSP-REQ-173 → RSP-CMP-008</li><li>RSP-REQ-174 → RSP-CMP-008</li><li>RSP-REQ-175 → RSP-CMP-008</li><li>RSP-REQ-176 → RSP-CMP-008</li><li>RSP-REQ-177 → RSP-CMP-008</li><li>RSP-REQ-178 → RSP-CMP-008</li><li>RSP-REQ-179 → RSP-CMP-008</li><li>RSP-REQ-180 → RSP-CMP-008</li><li>RSP-REQ-181 → RSP-CMP-008</li><li>RSP-REQ-182 → RSP-CMP-008</li><li>RSP-REQ-183 → RSP-CMP-008</li><li>RSP-REQ-184 → RSP-CMP-008</li><li>RSP-REQ-185 → RSP-CMP-008</li></ul></details>
+          
+          <h3 id="relationships-incoming-connects" class="icon-label"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#network"></use></svg><span>Connects</span><span class="relationship-count" aria-label="2 relationships">2</span></h3>
+          <ul class="detail-relationships">
+            
+            <li data-source="RSP-IFC-003" data-target="RSP-CMP-008" data-relation="connects"><a class="relationship-row" href="d1e36db8c52b1be53ca56b56f1abad25dcd855b76503e97c2f7e91e89eb5d014.html" aria-label="RSP-IFC-003 · Static presentation contract · interface · draft"><span class="artifact-identity">RSP-IFC-003</span><span>Static presentation contract</span><span class="lifecycle-badge lifecycle-draft">draft</span></a></li>
+            
+            <li data-source="RSP-IFC-004" data-target="RSP-CMP-008" data-relation="connects"><a class="relationship-row" href="9a3a9eba17f7bdd6586746790d462415379ec349bbd23bb476e2efb3e37a0b11.html" aria-label="RSP-IFC-004 · Personal workspace boundary · interface · draft"><span class="artifact-identity">RSP-IFC-004</span><span>Personal workspace boundary</span><span class="lifecycle-badge lifecycle-draft">draft</span></a></li>
+            
+          </ul>
+          <details class="relationship-technical"><summary>Relationship details</summary><p>Incoming · <code>connects</code></p><ul><li>RSP-IFC-003 → RSP-CMP-008</li><li>RSP-IFC-004 → RSP-CMP-008</li></ul></details>
+          
+          <h3 id="relationships-incoming-documents" class="icon-label"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#network"></use></svg><span>Documents</span><span class="relationship-count" aria-label="1 relationships">1</span></h3>
+          <ul class="detail-relationships">
+            
+            <li data-source="RSP-ADR-009" data-target="RSP-CMP-008" data-relation="documents"><a class="relationship-row" href="7c5499a64566c63730f1522df59451e6fa0391dcd21f28d50424ae507abb5266.html" aria-label="RSP-ADR-009 · Single-run static portal generation · decision · approved"><span class="artifact-identity">RSP-ADR-009</span><span>Single-run static portal generation</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+            
+          </ul>
+          <details class="relationship-technical"><summary>Relationship details</summary><p>Incoming · <code>documents</code></p><ul><li>RSP-ADR-009 → RSP-CMP-008</li></ul></details>
+          
+        </section>
+      </div>
+      <aside class="detail-context" aria-label="Artifact context">
+        <section>
+          <h2>Properties</h2>
+          
+    <dl class="detail-fields">
+    
+      <div><dt>Type</dt><dd>component</dd></div>
+    
+      <div><dt>Lifecycle</dt><dd>draft</dd></div>
+    
+      <div><dt>Milestone</dt><dd>Inapplicable</dd></div>
+    
+      <div><dt>Tags</dt><dd>Absent</dd></div>
+    
+    </dl>
+  
+        </section>
+        <section>
+          <h2 id="diagnostics">Selected diagnostics</h2>
+          
+          <p>No selected diagnostics for this artifact.</p>
+          
+        </section>
+        <section>
+          <h2 id="provenance">Provenance</h2>
+          <p>reqspindle · <code>docs/architecture/components.yaml</code></p>
+          <details><summary>Source revision</summary>
+    <dl class="detail-fields">
+    
+      <div><dt>Source</dt><dd>reqspindle</dd></div>
+    
+      <div><dt>Path</dt><dd>docs/architecture/components.yaml</dd></div>
+    
+      <div><dt>Revision</dt><dd>5d34895ddcc8baf87bba279481fd09f6034d6b5f</dd></div>
+    
+      <div><dt>Workspace</dt><dd>clean</dd></div>
+    
+    </dl>
+  </details>
+          <ul>
+            <li><a href="../provenance/index.html">Project source provenance</a></li>
+            
+          </ul>
+          
+        </section>
+        <details class="record-details"><summary id="availability">Field availability</summary>
+    <dl class="detail-fields">
+    
+      <div><dt>Description</dt><dd>Present</dd></div>
+    
+      <div><dt>Markdown</dt><dd>Absent</dd></div>
+    
+      <div><dt>Tags</dt><dd>Absent</dd></div>
+    
+      <div><dt>Execution outcome</dt><dd>Inapplicable</dd></div>
+    
+      <div><dt>Policy evaluation</dt><dd>Available</dd></div>
+    
+    </dl>
+  </details>
+        <details class="record-details"><summary id="normalized">Normalized record</summary><pre>{&#34;description&#34;:&#34;Owns local consultation, search, graph and decomposition presentation, bounded interaction and accessible navigation; does not evaluate engineering semantics.&#34;,&#34;id&#34;:&#34;RSP-CMP-008&#34;,&#34;status&#34;:&#34;draft&#34;,&#34;title&#34;:&#34;Portal client runtime&#34;,&#34;type&#34;:&#34;component&#34;}
+</pre><button type="button" class="icon-label" data-copy="record"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/dd5bbdfd128f93be33863b1f87ce69b755dcf52856cd915c6983105dd7d8af66.svg#copy"></use></svg><span>Copy normalized record</span></button></details>
+      </aside>
+    </div>
     
     
     
     
     
     
-    
-    <section aria-labelledby="authored">
-      <h2 id="authored">Authored content</h2>
-      <p class="description">Owns local consultation, search, graph and decomposition presentation, bounded interaction and accessible navigation; does not evaluate engineering semantics.</p>
+    <footer class="portal-footer">
       
-      
-      
-      
-      
-      <details><summary>Exact record</summary><pre>{&#34;description&#34;:&#34;Owns local consultation, search, graph and decomposition presentation, bounded interaction and accessible navigation; does not evaluate engineering semantics.&#34;,&#34;id&#34;:&#34;RSP-CMP-008&#34;,&#34;status&#34;:&#34;draft&#34;,&#34;title&#34;:&#34;Portal client runtime&#34;,&#34;type&#34;:&#34;component&#34;}
-</pre></details>
-    </section>
-    
-    
-    
-    <section aria-labelledby="relationships">
-      <h2 id="relationships">Relationships</h2>
-      
-      
-      
-      
-      
-      
-      <details><summary>Exact record</summary><pre>{&#34;incoming&#34;:[{&#34;edge_index&#34;:1,&#34;source&#34;:&#34;RSP-ADR-009&#34;},{&#34;edge_index&#34;:1,&#34;source&#34;:&#34;RSP-IFC-003&#34;},{&#34;edge_index&#34;:0,&#34;source&#34;:&#34;RSP-IFC-004&#34;},{&#34;edge_index&#34;:2,&#34;source&#34;:&#34;RSP-REQ-017&#34;},{&#34;edge_index&#34;:2,&#34;source&#34;:&#34;RSP-REQ-018&#34;},{&#34;edge_index&#34;:3,&#34;source&#34;:&#34;RSP-REQ-019&#34;},{&#34;edge_index&#34;:3,&#34;source&#34;:&#34;RSP-REQ-021&#34;},{&#34;edge_index&#34;:2,&#34;source&#34;:&#34;RSP-REQ-022&#34;},{&#34;edge_index&#34;:1,&#34;source&#34;:&#34;RSP-REQ-065&#34;},{&#34;edge_index&#34;:1,&#34;source&#34;:&#34;RSP-REQ-067&#34;},{&#34;edge_index&#34;:2,&#34;source&#34;:&#34;RSP-REQ-068&#34;},{&#34;edge_index&#34;:2,&#34;source&#34;:&#34;RSP-REQ-069&#34;},{&#34;edge_index&#34;:1,&#34;source&#34;:&#34;RSP-REQ-070&#34;},{&#34;edge_index&#34;:2,&#34;source&#34;:&#34;RSP-REQ-071&#34;},{&#34;edge_index&#34;:2,&#34;source&#34;:&#34;RSP-REQ-073&#34;},{&#34;edge_index&#34;:1,&#34;source&#34;:&#34;RSP-REQ-074&#34;},{&#34;edge_index&#34;:1,&#34;source&#34;:&#34;RSP-REQ-075&#34;},{&#34;edge_index&#34;:3,&#34;source&#34;:&#34;RSP-REQ-076&#34;},{&#34;edge_index&#34;:3,&#34;source&#34;:&#34;RSP-REQ-077&#34;},{&#34;edge_index&#34;:3,&#34;source&#34;:&#34;RSP-REQ-078&#34;},{&#34;edge_index&#34;:3,&#34;source&#34;:&#34;RSP-REQ-079&#34;},{&#34;edge_index&#34;:2,&#34;source&#34;:&#34;RSP-REQ-088&#34;},{&#34;edge_index&#34;:2,&#34;source&#34;:&#34;RSP-REQ-091&#34;},{&#34;edge_index&#34;:2,&#34;source&#34;:&#34;RSP-REQ-092&#34;},{&#34;edge_index&#34;:2,&#34;source&#34;:&#34;RSP-REQ-094&#34;},{&#34;edge_index&#34;:3,&#34;source&#34;:&#34;RSP-REQ-111&#34;},{&#34;edge_index&#34;:2,&#34;source&#34;:&#34;RSP-REQ-112&#34;},{&#34;edge_index&#34;:3,&#34;source&#34;:&#34;RSP-REQ-114&#34;},{&#34;edge_index&#34;:3,&#34;source&#34;:&#34;RSP-REQ-115&#34;},{&#34;edge_index&#34;:2,&#34;source&#34;:&#34;RSP-REQ-117&#34;},{&#34;edge_index&#34;:2,&#34;source&#34;:&#34;RSP-REQ-118&#34;},{&#34;edge_index&#34;:2,&#34;source&#34;:&#34;RSP-REQ-119&#34;},{&#34;edge_index&#34;:1,&#34;source&#34;:&#34;RSP-REQ-120&#34;},{&#34;edge_index&#34;:1,&#34;source&#34;:&#34;RSP-REQ-121&#34;},{&#34;edge_index&#34;:1,&#34;source&#34;:&#34;RSP-REQ-122&#34;},{&#34;edge_index&#34;:1,&#34;source&#34;:&#34;RSP-REQ-123&#34;},{&#34;edge_index&#34;:1,&#34;source&#34;:&#34;RSP-REQ-124&#34;},{&#34;edge_index&#34;:2,&#34;source&#34;:&#34;RSP-REQ-125&#34;},{&#34;edge_index&#34;:2,&#34;source&#34;:&#34;RSP-REQ-126&#34;},{&#34;edge_index&#34;:1,&#34;source&#34;:&#34;RSP-REQ-127&#34;},{&#34;edge_index&#34;:1,&#34;source&#34;:&#34;RSP-REQ-128&#34;},{&#34;edge_index&#34;:1,&#34;source&#34;:&#34;RSP-REQ-129&#34;},{&#34;edge_index&#34;:1,&#34;source&#34;:&#34;RSP-REQ-130&#34;},{&#34;edge_index&#34;:3,&#34;source&#34;:&#34;RSP-REQ-131&#34;},{&#34;edge_index&#34;:2,&#34;source&#34;:&#34;RSP-REQ-132&#34;},{&#34;edge_index&#34;:3,&#34;source&#34;:&#34;RSP-REQ-133&#34;},{&#34;edge_index&#34;:3,&#34;source&#34;:&#34;RSP-REQ-134&#34;},{&#34;edge_index&#34;:2,&#34;source&#34;:&#34;RSP-REQ-148&#34;}],&#34;outgoing&#34;:[]}
-</pre></details>
-    </section>
-    
-    
-    
-    <section aria-labelledby="relationships-incoming-allocated_to">
-      <h2 id="relationships-incoming-allocated_to">Incoming · allocated_to</h2>
-      
-      
-      
-      
-      
-      <ul><li><a href="140f6324b86e2ee7bf01acd84ca22ab24ea31c8291fc4f27830295757f64784c.html">RSP-REQ-017 · Project dashboard · requirement · approved</a></li><li><a href="0aedeec331b4f15c9f982311e8be4b85fc15ade70d79703da2f58e37f91bbe74.html">RSP-REQ-018 · Artifact catalogues, search and filters · requirement · approved</a></li><li><a href="c9aa85a9c67018208bbdc0a7747175a48070a503072fae250fb39284cf26c817.html">RSP-REQ-019 · Artifact detail and relationship navigation · requirement · approved</a></li><li><a href="c1c98ffa733efdc005663472998ff86282638b7c13c4b414004eba1a518308a1.html">RSP-REQ-021 · Portal validation issues · requirement · approved</a></li><li><a href="c738f49e28257d723bc7de1d57eacfe29060526c4c1838a5fb673f9b8abf1ac6.html">RSP-REQ-022 · Interactive relationship graphs · requirement · approved</a></li><li><a href="3d467c6cc361e2f9fe65e6b76fd8a813ae254dc3275ac3f4afa548cad3bd4711.html">RSP-REQ-065 · Read-only engineering workbench · requirement · approved</a></li><li><a href="d3dfec57ccd063e0982925f23b2a8ae0dd2cf1ad7d38c958ccc2a8e6bd13adc2.html">RSP-REQ-067 · Hybrid navigation · requirement · approved</a></li><li><a href="46e0d8adabdeb009afb1a35b8b2f04ab8870a71188e55f9ed5796cb2a025dab9.html">RSP-REQ-068 · Project dashboard · requirement · approved</a></li><li><a href="c78696cc89e36a13657667059e3070b68ab1500f29a60e58a8f4f94c44da1d03.html">RSP-REQ-069 · Unified and specialized catalogues · requirement · approved</a></li><li><a href="67d8a97ef0599411a55b790ebb9aa9ddc474b18b83301e15f24f6894b6f7a4d4.html">RSP-REQ-070 · Full-text search and positive filters · requirement · approved</a></li><li><a href="1afa79928e069ac38f278896696e7d022847da021661c2389699e0f2c7d56f9e.html">RSP-REQ-071 · Common artifact page · requirement · approved</a></li><li><a href="cf59c4dc58efaca779923aa055d0866f52d50b388f2bda36a74587a60138b0c1.html">RSP-REQ-073 · Semantic navigation with technical traceability · requirement · approved</a></li><li><a href="7f449bee9be32cfedac120635f9bb88766755bec174f96d052eca7b297720678.html">RSP-REQ-074 · Progressive graph exploration · requirement · approved</a></li><li><a href="2ff30f2ada32bd09a293d8fdb96f20121846cc4f1c66b1a7877d08670a6ea8aa.html">RSP-REQ-075 · Hierarchy and decomposition graph · requirement · approved</a></li><li><a href="e29de434673ccdb14730598c0e3f33223853fd79d4321ce37fd480d8fab70ce6.html">RSP-REQ-076 · Diagnostic explorer · requirement · approved</a></li><li><a href="6940dc4f93cb47c1a33f58a047bf024acb17c8157080f3c4718edab7dc2ec134.html">RSP-REQ-077 · Integrated rule and policy explorer · requirement · approved</a></li><li><a href="df9607016741cceea50f25d601cdf30b0ae22c786d5185948742f99eb2deb758.html">RSP-REQ-078 · Dedicated waiver explorer with contextual integration · requirement · approved</a></li><li><a href="d0e04a7cdeb6bd30d16ff27f3567b5fd92f5629faa056abe70dc9cabdcb10e78.html">RSP-REQ-079 · Integrated provenance with configurable source links · requirement · approved</a></li><li><a href="28ff92e9855cb0e07b36d66b7d79f5b86d661faccb2bfd97180c1979209e3904.html">RSP-REQ-088 · Safe Markdown rendering · requirement · approved</a></li><li><a href="6c1e053a51444fde57d2484ceca545c4ef8564bac6a918584ccd800a973db2ab.html">RSP-REQ-091 · Usable responsive portal · requirement · approved</a></li><li><a href="d09717b0cb4921aba6d1d3a343eabe9b64a114fbcba43b742539bd8724614850.html">RSP-REQ-092 · Practical bounded interaction · requirement · approved</a></li><li><a href="fecb3c8a1231b32ab1bb0265c624956085c16887822ece96ba4564d5bcd41c93.html">RSP-REQ-094 · Relocatable static portal · requirement · approved</a></li><li><a href="4d11ef264f1403ca46491ae3739285f9b0a4243f40633ef772690f4bb94f9020.html">RSP-REQ-111 · Complete selected diagnostic projection · requirement · approved</a></li><li><a href="74daf9d6089b1f4fc0dfbcd28571474484e64406638166e8647549e9e305d84c.html">RSP-REQ-112 · Authored values versus incidental data · requirement · approved</a></li><li><a href="f91672751990485730801eec093969f725fd9d42e824828375066c3e589955a5.html">RSP-REQ-114 · Exact authorized raster bytes · requirement · draft</a></li><li><a href="0759de5d29d6e2ca6d84222351afd26c39577e8e569dfc080a44253a328b9641.html">RSP-REQ-115 · Committed source link encoding · requirement · approved</a></li><li><a href="0380e13f1d5053b0b882e6470ccc554732b53a5b014ed402a55797bb448e1a8b.html">RSP-REQ-117 · Hybrid domain navigation · requirement · approved</a></li><li><a href="cab7943044797fc1527e7b49b05e66b4548af5f3abf0cc2d37f56f89221029fa.html">RSP-REQ-118 · Descriptive dashboard counts · requirement · approved</a></li><li><a href="1532b35de82be4151da54df01e75010d4d0a14f1743d3ad6f4cbef5f18c28563.html">RSP-REQ-119 · Specialized catalogue metadata · requirement · approved</a></li><li><a href="95fee5dfa59db7488b7927568a62c9483f791f3c551d18679a7dcc62f4974a2f.html">RSP-REQ-120 · Catalogue personal actions · requirement · draft</a></li><li><a href="f94e0d21e34c6b79846dcae4dbf389247c1f732a19e45736a89622119831cbd8.html">RSP-REQ-121 · Deterministic authored text search · requirement · approved</a></li><li><a href="b1c735a09bb9e2bec025b689b946e55f066c01b4669a27bf26eaa746e4e633db.html">RSP-REQ-122 · Positive filter combinations · requirement · approved</a></li><li><a href="fec9fa2b82ca8d51ed2005d2cfdd63a14441a6b234a5c97c54ef84bb3203bd26.html">RSP-REQ-123 · Scoped diagnostic negatives · requirement · draft</a></li><li><a href="06fcbe9449f629a35cbad0c94ff41d83fa5b62a5d5e0f01ffa79380ffe59a8c2.html">RSP-REQ-124 · Search state reset · requirement · approved</a></li><li><a href="4ba0bde2a00dac4f0beb73da1cb8224ebba1538a52b3176bac8ff080b2dbb49c.html">RSP-REQ-125 · Detail field availability and lossless copy · requirement · approved</a></li><li><a href="02f3580b1f92094ba3d4c5e56fb1239514390930ccde304686a22f37e34e1ce4.html">RSP-REQ-126 · Semantic direct-edge grouping · requirement · approved</a></li><li><a href="b4218310a84f55d19e31dd398bad4205aaae196c8b823ab797c3626ae22cff9e.html">RSP-REQ-127 · Direct edge filtering and catalogue jump · requirement · approved</a></li><li><a href="e2cacb5650ab74ee4d402a3c75ccc04c5b35b9757f802dda9e0ca01ea083fcf5.html">RSP-REQ-128 · Shared-node collapse and recenter · requirement · approved</a></li><li><a href="5fba2e82a6a9ef2fe2e14dabed2d4b7e00dbe852bf47d5d3293a53740b338c53.html">RSP-REQ-129 · Graph settings save and share · requirement · draft</a></li><li><a href="33b72fa99060ae08afb3b9654429fa1581d52dd08215f3780906f98a952c86b3.html">RSP-REQ-130 · Coordinated decomposition views · requirement · approved</a></li><li><a href="5bd27232263ef1d9d2bd619580aadd8b775d30b5c9a94c5b4d781d69872a75b1.html">RSP-REQ-131 · Diagnostic explorer dimensions · requirement · approved</a></li><li><a href="52103bd7706750b76d9f141044c52fb3cef80e047983bcd6bf1ac5a73a0f95ff.html">RSP-REQ-132 · Diagnostic contextual navigation and export · requirement · approved</a></li><li><a href="2edb823c21541da3089b000dc323bacc8c00ed9f67ab8d5682aee51524fe3acc.html">RSP-REQ-133 · Exact rule and policy explorer · requirement · approved</a></li><li><a href="3116b03e15e1b310e5a7a2e07ba822f9ff223457e58b3c6b97439ae3636845c3.html">RSP-REQ-134 · Waiver explorer search and drill-down · requirement · approved</a></li><li><a href="74ea593418dcfed8fc0d78663fb28f1e8ce9086b1c741a29402ec0b7f3a63cf7.html">RSP-REQ-148 · Installed-wheel self-hosting and scope boundary · requirement · approved</a></li></ul>
-      
-    </section>
-    
-    
-    
-    <section aria-labelledby="relationships-incoming-connects">
-      <h2 id="relationships-incoming-connects">Incoming · connects</h2>
-      
-      
-      
-      
-      
-      <ul><li><a href="d1e36db8c52b1be53ca56b56f1abad25dcd855b76503e97c2f7e91e89eb5d014.html">RSP-IFC-003 · Static presentation contract · interface · draft</a></li><li><a href="9a3a9eba17f7bdd6586746790d462415379ec349bbd23bb476e2efb3e37a0b11.html">RSP-IFC-004 · Personal workspace boundary · interface · draft</a></li></ul>
-      
-    </section>
-    
-    
-    
-    <section aria-labelledby="relationships-incoming-documents">
-      <h2 id="relationships-incoming-documents">Incoming · documents</h2>
-      
-      
-      
-      
-      
-      <ul><li><a href="7c5499a64566c63730f1522df59451e6fa0391dcd21f28d50424ae507abb5266.html">RSP-ADR-009 · Single-run static portal generation · decision · approved</a></li></ul>
-      
-    </section>
-    
-    
-    
-    <section aria-labelledby="diagnostics">
-      <h2 id="diagnostics">Selected diagnostics</h2>
-      
-      
-      
-      
-      
-      
-      
-    </section>
-    
-    
-    
-    <section aria-labelledby="provenance">
-      <h2 id="provenance">Provenance</h2>
-      
-      
-      
-      
-      <ul><li><a href="../provenance/index.html">Project source provenance</a></li>
-      </ul>
-      
-      
-      
-      <details><summary>Exact record</summary><pre>{&#34;path&#34;:&#34;docs/architecture/components.yaml&#34;,&#34;source&#34;:&#34;reqspindle&#34;}
-</pre></details>
-    </section>
-    
-    
-    
-    <details class="record-details"><summary id="availability">Field availability</summary><pre>{&#34;Description&#34;:&#34;Present&#34;,&#34;Execution outcome&#34;:&#34;Inapplicable&#34;,&#34;Markdown&#34;:&#34;Absent&#34;,&#34;Policy evaluation&#34;:&#34;Available&#34;,&#34;Tags&#34;:&#34;Absent&#34;}
-</pre></details>
-    
-    
-    
-    <details class="record-details"><summary id="normalized">Normalized record</summary><pre>{&#34;description&#34;:&#34;Owns local consultation, search, graph and decomposition presentation, bounded interaction and accessible navigation; does not evaluate engineering semantics.&#34;,&#34;id&#34;:&#34;RSP-CMP-008&#34;,&#34;status&#34;:&#34;draft&#34;,&#34;title&#34;:&#34;Portal client runtime&#34;,&#34;type&#34;:&#34;component&#34;}
-</pre></details>
-    
-    
-    <div id="interactive"></div>
-    
-    
-    
-    
-    
+      <p class="tool-version">ReqSpindle 0.3.1 · <a href="../third-party-notices.txt">Third-party notices</a></p>
+    </footer>
   </main>
-  <footer>Generation <code>d82a79a75ecc8791f80618216801f95f893a61fb6e37c95fe235d485ae1ad1e7</code></footer>
+  </div>
 </body>
 </html>
