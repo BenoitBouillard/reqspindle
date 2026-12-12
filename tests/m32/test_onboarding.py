@@ -151,7 +151,9 @@ def test_201_209_unborn_first_commit_and_installed_guide(tmp_path):
     exported = root / "docs" / "reqspindle"
     guide = package_guides()["quick-start.md"]
     assert guide == (exported / "quick-start.md").read_bytes()
-    start = guide.split(b"## Start a project", 1)[1].split(b"## Add your first artifact", 1)[0]
+    # Windows checkouts can use CRLF. The exported bytes were checked above.
+    normalized = guide.replace(b"\r\n", b"\n")
+    start = normalized.split(b"## Start a project", 1)[1].split(b"## Add your first artifact", 1)[0]
     assert (b"Portal generation with `reqspindle build` is supported on Linux and macOS.\n"
             b"Initialization, validation and guide management also work on Windows.\n\n"
             b"```sh\nreqspindle build\n```") in start
