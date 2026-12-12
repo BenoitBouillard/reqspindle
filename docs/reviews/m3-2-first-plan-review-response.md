@@ -18,17 +18,19 @@ Reviewed 16e223007b09cf8258a88439d020f9a68652dadd, tree 7126fce3f4075c5b78c4d872
 
 ## Design obligation matrix
 
-| Original obligation | Reconciled subject and design evidence | Remaining closure evidence |
+The second independent review supplied the original subjects below. This corrects the earlier reconstruction. See the [second review response](m3-2-second-plan-review-response.md) for updated evidence and open gates.
+
+| Original obligation | Correct subject | Second review disposition |
 | --- | --- | --- |
-| D-01 | CLI and presentation. Design and outcome matrix; 200/204. | Installed result/usage equivalence. |
-| D-02 | Selected scope, strict eligibility and declaration extraction. Design and object backend; 205/206. | Real storage admission and exact candidate fixtures. |
-| D-03 | Safe complete inspection and budgets. Object backend and observed-state design; 207/208 and F32. | Cross-pack and native integration and repeat/limit checks. |
-| D-04 | Candidate schema and restitution. Outcome matrix, draft schema and recovery proof. | End-to-end report delivery and invariants. |
-| D-05 | Initialization and confined writes. Native writes and 201/202. | Native guarantees and failure integration. |
-| D-06 | Guide package and managed replacement. Native writes and 209–211. | Windows sharing and actual installed update oracles. |
-| D-07 | Empty/YAML transition, schema/report, inactive identity, text and F31. Design and 203/204/213. | Full comparison of installed candidate and released consumers. |
-| D-08 | Portal gates and packaging/release readiness. Design and I5/I6 with 212. | Final package/Chrome evidence. |
-| D-09 | Historical transition and verification obligations. Regression map, typed artefacts and independent gates. | Independent review of traceability and final executable evidence. |
+| D-01 | Representative historical-search feasibility, superseded by selected-snapshot feasibility | Partial, F38/F49–F51 |
+| D-02 | Exact deterministic resource limits | Partial, F39/F51 |
+| D-03 | Candidate JSON schema, diagnostic inventory, ordering and bounded restitution | Partial, F41/F53 |
+| D-04 | Filesystem confinement, replacement and concurrent-state mechanisms | Partial, F40/F52 |
+| D-05 | Compatible inactive NO_ARTIFACTS representation | Closed at design level |
+| D-06 | Complete historical acceptance inventory and successor mapping | Closed at planning level |
+| D-07 | Executable artifact schema and report compatibility | Planned adequately; implementation verification outstanding |
+| D-08 | Detailed acceptance definitions and requirement-to-test traceability | Substantially resolved |
+| D-09 | Observed-state rechecks, including detached HEAD | Closed at design level |
 
 ## Requirement-by-requirement semantic assessment
 

@@ -158,7 +158,7 @@ artifacts:
       - "Pause at recheck; independently change/add/delete required refs, retarget symbolic remote HEAD, change detached HEAD to another already selected commit or change mode with same OID, edit worktree/config/index/ignore inputs or change discovery. Also use unchanged refs over restitution cap and inject output failures."
       - "Execute the mandatory fixture and oracle extensions for RSP-TST-208 in docs/verification/m3-2-subcases.md and record its evidence."
     expected:
-      - "Observed changes refuse, including F32 even with unchanged snapshot set. Stable runs with clipped refs remain complete and return the exact candidate and omission count. Unknown inventory differs from empty; enforce deterministic strict schema and JSON/text streams. Failure sends no candidate."
+      - "Observed changes refuse, including F32 even with unchanged snapshot set. Stable runs with clipped refs remain complete and return the exact candidate and omission count. Unknown inventory differs from empty; enforce deterministic strict schema and JSON/text streams. Consumers accept a candidate only after exit 0 and a complete valid result. Failure before delivery produces no candidate; failure after partial delivery appends no second report."
     relationships:
       - {type: verifies, target: RSP-REQ-207}
       - {type: verifies, target: RSP-REQ-220}

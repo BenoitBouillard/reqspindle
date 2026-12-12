@@ -1,0 +1,28 @@
+{
+  "tool_version": "0.3.1",
+  "report_version": "0.2",
+  "status": "success",
+  "integrity": "valid",
+  "sources": [
+    {
+      "commit": "a008dcc44db7b53d69c42b861fa002a5d85e5fab",
+      "key": "reqspindle",
+      "workspace": "clean"
+    }
+  ],
+  "summary": {
+    "artifacts": 445,
+    "errors": 0,
+    "files": 28,
+    "infos": 0,
+    "waived": 0,
+    "warnings": 81
+  },
+  "edges": 1247,
+  "diagnostic_counts": {
+    "detected": 81,
+    "exported": 81,
+    "omitted": 0
+  },
+  "policy_compliance": "non_compliant"
+}
