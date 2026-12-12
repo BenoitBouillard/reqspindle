@@ -3,7 +3,7 @@ artifacts:
   - id: RSP-UC-001
     type: use_case
     title: Validate a local project
-    status: draft
+    status: approved
     description: The developer runs the installed CLI in a local project or selects its root explicitly.
       The command returns a text or JSON report and an exit status. The developer can fix invalid inputs
       identified by the report or restore unavailable local prerequisites before retrying.
