@@ -74,7 +74,11 @@
     <ul class="dashboard-headline" aria-label="Project totals">
       {% for row in dashboard.headline %}<li>{{ indicator(row) }}</li>{% endfor %}
     </ul>
-    {% if not graph_available %}<p class="icon-label">{{ icon("info") }}<span>The engineering graph is unavailable in this build.</span></p>{% endif %}
+    {% if dashboard.empty %}
+    <p>No engineering artifacts have been declared.</p>
+    {% elif not graph_available %}
+    <p class="icon-label">{{ icon("info") }}<span>The engineering graph is unavailable in this build.</span></p>
+    {% endif %}
     <section class="dashboard-section" aria-labelledby="engineering-heading">
       <h2 id="engineering-heading">Engineering artifacts</h2>
       <div class="dashboard-engineering">
@@ -94,7 +98,6 @@
             <li><a href="{{ href(segment.route) }}" data-lifecycle="{{ segment.state }}"><span class="icon-label"><span class="lifecycle-swatch lifecycle-{{ segment.state }}" aria-hidden="true"></span>{{ segment.label }}</span><strong>{{ segment.count if segment.count is not none else "Unavailable" }}</strong></a></li>
             {% endfor %}
           </ul>
-          {% if graph_available %}<noscript><p>Lifecycle links open the requirements catalogue. Filtering by status requires JavaScript.</p></noscript>{% endif %}
         </section>
         <section class="dashboard-panel" aria-labelledby="types-heading">
           <h3 id="types-heading">Other artifact types</h3>
