@@ -162,7 +162,13 @@ def test_206_git_independence_and_nested_marker(project, monkeypatch):
     git(project, "init", "-q")
     bundle(project, "DEMO-REQ-800")
     commit(project)
-    git(project, "branch", "other")
+    branch = git(project, "symbolic-ref", "--short", "HEAD")
+    git(project, "switch", "-c", "other")
+    bundle(project, "DEMO-REQ-999")
+    commit(project)
+    git(project, "switch", branch)
+    bundle(project, "DEMO-REQ-007")
+    commit(project)
     bundle(project, "DEMO-REQ-900")
     git(project, "add", "inputs/a.yaml")
     bundle(project, "DEMO-REQ-007")
@@ -247,6 +253,24 @@ def test_207_budget_boundary(project, monkeypatch, limit):
     assert direct(project) == expected
     monkeypatch.setattr(module, limit, exact - 1)
     direct(project, 1, "LIMIT_EXCEEDED")
+
+
+def test_207_exact_depth_and_read_only(project):
+    path = project / "inputs/a.yaml"
+    raw = b'schema_version: "0.1"\nartifacts: ' + b"[" * 49 + b"]" * 49
+    path.write_bytes(raw)
+
+    def state():
+        return {entry.relative_to(project): (entry.stat().st_ino, entry.read_bytes())
+                for entry in project.rglob("*") if entry.is_file()}
+
+    before = state()
+    assert run(project)["candidate_id"] == "DEMO-REQ-001"
+    assert state() == before
+    path.write_bytes(raw.replace(b"[]", b"[[]]"))
+    before = state()
+    run(project, 1, "LIMIT_EXCEEDED")
+    assert state() == before
 
 
 @pytest.mark.parametrize("stage", ["read", "enumerate"])
@@ -350,7 +374,6 @@ def test_208_wire_boundaries(project, monkeypatch):
     data = next_id.json_bytes(report)
     monkeypatch.setattr(next_id, "REPORT_LIMIT", len(data))
     assert direct(project) == report
-    monkeypatch.setattr(next_id, "REPORT_LIMIT", len(data) - 1)
     # A real oversized candidate can still deliver a much smaller recovery report.
     bundle(project, "DEMO-REQ-" + "9" * 1000)
     monkeypatch.setattr(next_id, "REPORT_LIMIT", 800)
@@ -370,3 +393,24 @@ def test_208_wire_boundaries(project, monkeypatch):
     assert not validator.is_valid(dict(report, status="incomplete"))
     assert not validator.is_valid(dict(report, inspection=dict(report["inspection"], complete=False)))
     assert not validator.is_valid(dict(oversized, diagnostics=oversized["diagnostics"] * 33))
+
+
+def test_208_exact_wire_byte_ceiling(project):
+    bundle(project, "DEMO-REQ-100")
+    baseline = cli(project)
+    assert baseline.returncode == 0
+    # Each added suffix digit contributes one byte to the candidate and one
+    # to max_observed. Exercise the largest attainable ASCII success frame.
+    digits = 3 + (65_536 - len(baseline.stdout)) // 2
+    suffix = "1" + "0" * (digits - 1)
+    bundle(project, "DEMO-REQ-" + suffix)
+    exact = cli(project)
+    assert exact.returncode == 0
+    assert 65_535 <= len(exact.stdout) <= 65_536
+    result = json.loads(exact.stdout)
+    assert result["max_observed"] == suffix
+    assert result["candidate_id"] == f"DEMO-REQ-{suffix[:-1]}1"
+    bundle(project, "DEMO-REQ-" + suffix + "0")
+    overflow = cli(project)
+    failure = checked(overflow.returncode, overflow.stdout, 2, "REPORT_FAILED")
+    assert failure["max_observed"] == suffix + "0" and failure["inspection"]["complete"]

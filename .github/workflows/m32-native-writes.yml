@@ -7,6 +7,7 @@ on:
     branches: [work-m3.2]
     paths:
       - .github/workflows/m32-native-writes.yml
+      - pyproject.toml
       - src/reqspindle/filesystem.py
       - src/reqspindle/git_source.py
       - src/reqspindle/managed_files.py
