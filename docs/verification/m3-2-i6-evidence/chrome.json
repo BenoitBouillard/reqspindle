@@ -1,0 +1,92 @@
+{
+  "mixed": {
+    "browser": "159.0.8154.58",
+    "engine": "chromium",
+    "files": 43,
+    "timings": [
+      {
+        "prefix": "",
+        "elapsed_ms": 41938
+      },
+      {
+        "prefix": "/review/m3",
+        "elapsed_ms": 26814
+      }
+    ],
+    "external": []
+  },
+  "paginated": {
+    "browser": "159.0.8154.58",
+    "engine": "chromium",
+    "files": 171,
+    "timings": [
+      {
+        "prefix": "",
+        "elapsed_ms": 5067
+      },
+      {
+        "prefix": "/review/m3",
+        "elapsed_ms": 4090
+      }
+    ],
+    "external": []
+  },
+  "clipped": {
+    "browser": "159.0.8154.58",
+    "engine": "chromium",
+    "files": 48,
+    "timings": [
+      {
+        "prefix": "",
+        "elapsed_ms": 6433
+      },
+      {
+        "prefix": "/review/m3",
+        "elapsed_ms": 4568
+      }
+    ],
+    "external": []
+  },
+  "empty": [
+    {
+      "fixture": "zero",
+      "prefix": "/",
+      "local_requests": 82
+    },
+    {
+      "fixture": "zero",
+      "prefix": "/nested/project",
+      "local_requests": 82
+    },
+    {
+      "fixture": "nine",
+      "prefix": "/",
+      "local_requests": 82
+    },
+    {
+      "fixture": "nine",
+      "prefix": "/nested/project",
+      "local_requests": 82
+    },
+    {
+      "fixture": "partial",
+      "prefix": "/",
+      "local_requests": 92
+    },
+    {
+      "fixture": "partial",
+      "prefix": "/nested/project",
+      "local_requests": 88
+    },
+    {
+      "fixture": "diagnostic",
+      "prefix": "/",
+      "local_requests": 42
+    },
+    {
+      "fixture": "diagnostic",
+      "prefix": "/nested/project",
+      "local_requests": 42
+    }
+  ]
+}
