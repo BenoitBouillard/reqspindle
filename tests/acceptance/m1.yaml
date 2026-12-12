@@ -88,7 +88,7 @@ artifacts:
   - id: RSP-TST-005
     type: test_case
     title: Report duplicate IDs with all locations
-    status: draft
+    status: approved
     description: Check declaration grouping independently of discovery and edge validation.
     method: automated
     level: integration
@@ -110,7 +110,7 @@ artifacts:
   - id: RSP-TST-006
     type: test_case
     title: Apply relationship precedence and cardinality
-    status: draft
+    status: approved
     description: Exercise semantic failures including combined failures.
     method: automated
     level: unit
@@ -133,7 +133,7 @@ artifacts:
   - id: RSP-TST-007
     type: test_case
     title: Compute incoming references to authored edges
-    status: draft
+    status: approved
     description: Verify incoming and outgoing navigation with fan-in and an isolated artifact.
     method: automated
     level: integration
@@ -151,7 +151,7 @@ artifacts:
   - id: RSP-TST-008
     type: test_case
     title: Identify clean and dirty checkout states
-    status: draft
+    status: approved
     description: Verify provenance with staged, unstaged, ignored and untracked inputs.
     method: automated
     level: integration
@@ -200,7 +200,7 @@ artifacts:
   - id: RSP-TST-010
     type: test_case
     title: Emit deterministic success and failure reports
-    status: draft
+    status: approved
     description: Compare bytes across checkout paths and discovery orders.
     method: automated
     level: acceptance
@@ -250,7 +250,7 @@ artifacts:
   - id: RSP-TST-012
     type: test_case
     title: Reject invalid encoding, YAML and Markdown
-    status: draft
+    status: approved
     description: Exercise syntax and strict-profile rules without spawning the CLI repeatedly.
     method: automated
     level: unit
@@ -302,7 +302,7 @@ artifacts:
   - id: RSP-TST-014
     type: test_case
     title: Require canonical IDs and admitted namespaces
-    status: draft
+    status: approved
     description: Check exact input spelling and namespace membership.
     method: automated
     level: unit
@@ -345,7 +345,7 @@ artifacts:
   - id: RSP-TST-016
     type: test_case
     title: Classify invalid project configuration
-    status: draft
+    status: approved
     description: Check missing, malformed, unsupported and unreadable configuration cases.
     method: automated
     level: acceptance
@@ -369,7 +369,7 @@ artifacts:
   - id: RSP-TST-017
     type: test_case
     title: Classify unavailable Git and unsupported checkout state
-    status: draft
+    status: approved
     description: Exercise operational provenance failures before artifact parsing.
     method: automated
     level: acceptance
@@ -393,7 +393,7 @@ artifacts:
   - id: RSP-TST-018
     type: test_case
     title: Keep validation offline, inert and read-only
-    status: draft
+    status: approved
     description: Observe validation side effects across success or a fail-closed Git inspection.
     method: automated
     level: integration
