@@ -3,9 +3,8 @@ artifacts:
   - id: RSP-CMP-001
     type: component
     title: Command interface
-    status: draft
-    description: Orchestrates local commands and converts validation completion to documented process exit
-      codes. In M2 owns command-specific preconditions and outcome-to-exit mapping.
+    status: approved
+    description: Owns the public command-line interface, including argument parsing, command-specific preconditions, workflow orchestration and mapping of structured outcomes to documented process exit codes and output channels. Delegates engineering data collection, evaluation, report generation and portal rendering to their responsible components. Preserves command-specific access and side-effect boundaries.
   - id: RSP-CMP-002
     type: component
     title: Source collection
