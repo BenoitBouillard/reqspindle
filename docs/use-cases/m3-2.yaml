@@ -5,7 +5,7 @@ artifacts:
     title: "Start engineering in a new project"
     status: draft
     tags: [M3.2]
-    description: "An engineer or coding agent installs a known tool version, initializes a local Git project without inventing artifacts, and verifies that the empty engineering collection is structurally valid before adding the first real actor or use case."
+    description: "An engineer or coding agent installs a known tool version, initializes ReqSpindle in an ordinary Git worktree, including before the first commit, without inventing artifacts, commits through the project workflow, and verifies that the empty engineering collection is structurally valid before adding the first real actor or use case."
     relationships:
       - {type: involves, target: RSP-ACT-001}
       - {type: involves, target: RSP-ACT-002}
@@ -16,7 +16,7 @@ artifacts:
     title: "Identify and allocate an artifact identifier"
     status: draft
     tags: [M3.2]
-    description: "An author or coding agent requests a candidate identifier in an authorized namespace and artifact type, checks the scope and limitations of the result, and records the new artifact through Git review without silently reusing historical identifiers."
+    description: "An author or coding agent requests a candidate identifier in an authorized namespace and artifact type, checks the working-tree and all locally reachable ref history scope and limitations of the result, and records the new artifact through Git review without silently reusing historical identifiers."
     relationships:
       - {type: involves, target: RSP-ACT-001}
       - {type: involves, target: RSP-ACT-002}
@@ -27,7 +27,7 @@ artifacts:
     title: "Adopt ReqSpindle incrementally"
     status: draft
     tags: [M3.2]
-    description: "An engineer or coding agent follows version-matched guidance for either a new product or a bounded slice of an existing product, selects effective policies, and creates draft artifacts with explicit provenance and human review without confusing structural links with verification evidence."
+    description: "An engineer or coding agent exports, checks and updates version-matched guidance, preserving local edits unless explicitly forced, and follows that guidance for either a new product or a bounded slice of an existing product, selects effective policies, and creates draft artifacts with explicit provenance and human review without confusing structural links with verification evidence; the engineer can validate and build a portal throughout incremental adoption."
     relationships:
       - {type: involves, target: RSP-ACT-001}
       - {type: involves, target: RSP-ACT-002}

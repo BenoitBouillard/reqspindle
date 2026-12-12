@@ -231,7 +231,7 @@ artifacts:
     title: "Safe Markdown rendering"
     status: approved
     milestone: M3
-    description: "ReqSpindle shall render controlled Markdown with contextual escaping and allowlisted markup and links; no executable scripts, arbitrary HTML/styles, executable schemes, active embeds or automatic external retrieval. Image references are inert text or placeholders. Preserve authored values in normalized inspection."
+    description: "ReqSpindle shall render controlled Markdown with contextual escaping and allowlisted markup and links; no executable scripts, arbitrary HTML/styles, executable schemes, active embeds or automatic external retrieval. Image references are inert text or placeholders except the authorized, validated local raster subset specified by RSP-REQ-171 and RSP-REQ-172. Preserve authored values in normalized inspection."
     relationships:
       - {type: addresses, target: RSP-UC-017}
       - {type: allocated_to, target: RSP-CMP-007}
@@ -259,7 +259,7 @@ artifacts:
     title: "Usable responsive portal"
     status: approved
     milestone: M3
-    description: "ReqSpindle shall provide semantic HTML, keyboard navigation, visible focus, meaningful labels, adequate contrast, non-color-only status, readable responsive layouts, textual graph alternatives and fundamental static consultation. Prioritize desktop Safari and Chrome; English UI preserves authored language. No formal WCAG conformance claim or exhaustive physical-device campaign."
+    description: "ReqSpindle shall provide semantic HTML, keyboard navigation, visible focus, meaningful labels, adequate contrast, non-color-only status, readable responsive layouts, textual graph alternatives during JavaScript-enabled static HTTP consultation. Apply the approved simplified verification policy using Chrome; English UI preserves authored language. No formal WCAG conformance claim or exhaustive physical-device campaign."
     relationships:
       - {type: addresses, target: RSP-UC-018}
       - {type: allocated_to, target: RSP-CMP-007}

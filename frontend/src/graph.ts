@@ -26,6 +26,7 @@ export function explore(edges: readonly Edge[], roots: readonly string[], direct
   const nodes = new Set(roots.slice(0, NODE_LIMIT));
   const queue = [...nodes].map(id => ({ id, level: 0 }));
   const shown = new Set<Edge>();
+  const deferred = new Set<Edge>();
   const expandable = new Set<string>();
   const frontier: { id: string; edge: Edge; next: string }[] = [];
   outer: for (const { id, level } of queue) {
@@ -37,8 +38,8 @@ export function explore(edges: readonly Edge[], roots: readonly string[], direct
       if (work === WORK_LIMIT) { partial = true; break outer; }
       work++;
       if (!canTraverse) {
-        partial ||= !shown.has(edge);
-        if (level < DEPTH_LIMIT && !shown.has(edge)) frontier.push({ id, edge, next });
+        deferred.add(edge);
+        if (level < DEPTH_LIMIT) frontier.push({ id, edge, next });
         continue;
       }
       if (!shown.has(edge) && shown.size >= EDGE_LIMIT) { partial = true; continue; }
@@ -49,6 +50,10 @@ export function explore(edges: readonly Edge[], roots: readonly string[], direct
       }
       shown.add(edge);
     }
+  }
+  // An edge deferred at one endpoint may still be reached from the other.
+  for (const edge of deferred) {
+    if (!shown.has(edge)) { partial = true; break; }
   }
   const extendable = new Set<string>();
   if (work < WORK_LIMIT && shown.size < EDGE_LIMIT) {

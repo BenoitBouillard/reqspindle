@@ -1,4 +1,4 @@
-/** Installed portal workflows for RSP-TST-036/037/038/039/040/042/045/053/057/060/120/122–132. */
+/** Installed portal workflows for RSP-TST-036/037/038/039/040/042/045/053/057/060/120/122–132/143–146. */
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { createServer } from "node:http";
@@ -121,6 +121,21 @@ async function cataloguePages(page, base) {
   assert(await page.locator("html").evaluate(html => html.scrollWidth <= html.clientWidth));
   assert.deepEqual(await page.evaluate(async () =>
     [localStorage.length, sessionStorage.length, (await indexedDB.databases()).length]), [0, 0, 0]);
+  await page.goto(base + "/diagnostics/index.html");
+  await panel.getByRole("link", {name: /Information [1-9]/}).click();
+  await panel.getByRole("status").waitFor();
+  const severities = panel.locator('[data-column="Severity"]');
+  assert.equal(await severities.count(), 50);
+  assert.deepEqual([...new Set(await severities.allTextContents())], ["info"]);
+  await panel.getByRole("button", {name: "Next"}).click();
+  assert.equal(new URL(page.url()).searchParams.get("page"), "2");
+  await panel.getByRole("button", {name: "Previous"}).click();
+  await panel.getByRole("button", {name: "Artifact", exact: true}).click();
+  assert.equal(await panel.locator('th[aria-sort="ascending"]').textContent(), "Artifact");
+  await panel.getByText("Filters", {exact: true}).click();
+  await panel.getByRole("listbox", {name: "Artifact", exact: true}).selectOption(["ALL-REQ-101", "ALL-REQ-102"]);
+  assert.match(await panel.getByRole("status").textContent(), /^2 matches/);
+  assert.equal(await severities.count(), 2);
 }
 
 async function acceptance(page, origin, output) {
@@ -131,10 +146,12 @@ async function acceptance(page, origin, output) {
     assert.deepEqual(await diagnosticCodes(), expected);
   }
   async function results() {
-    return panel.locator("ol > li > a:first-child, ol > li > strong:first-child").allTextContents();
+    return panel.locator("tr[data-record]").evaluateAll(rows => rows.map(row =>
+      ["Rule", "Target"].map(key => row.querySelector(`[data-column="${key}"]`).textContent
+        .replace("Artifact ", "").replace(" (link unavailable)", "")).join(" · ")));
   }
   async function diagnosticCodes() {
-    return (await panel.locator("ol .metadata").allTextContents()).map(label => label.split(" · ")[1]);
+    return panel.locator('[data-column="Message / Rule"] .health-message > :last-child').allTextContents();
   }
   async function artifactIds(scope = panel) {
     return tableIds(scope);
@@ -198,12 +215,13 @@ async function acceptance(page, origin, output) {
   await page.goto(origin + "/diagnostics/index.html");
   await panel.getByRole("status").waitFor();
   await expectResults("non-obsolete artifact", ["ACTIVE_ARTIFACT_REFERENCES_OBSOLETE"]);
-  await panel.getByRole("link", {name: /non-obsolete artifact/i}).waitFor();
+  await panel.getByText(/non-obsolete artifact/i).first().waitFor();
   await panel.getByRole("link", {name: "Artifact ALL-REQ-001"}).waitFor();
   await expectResults("waiver_unused", ["WAIVER_UNUSED"]);
   await expectResults("nonexistent-message", []);
   await search.fill("");
-  await panel.getByLabel("Outcome", {exact: true}).selectOption("waived");
+  await panel.getByText("Filters", {exact: true}).click();
+  await panel.getByRole("listbox", {name: "Outcome", exact: true}).selectOption("waived");
   assert.deepEqual(await diagnosticCodes(), ["ACTIVE_ARTIFACT_REFERENCES_OBSOLETE"]);
   await panel.getByRole("button", {name: "Reset"}).click();
   const obsolete = "ACTIVE_ARTIFACT_REFERENCES_OBSOLETE", unused = "WAIVER_UNUSED";
@@ -221,22 +239,60 @@ async function acceptance(page, origin, output) {
     await panel.getByLabel("Sort by").selectOption(dimension + ":descending");
     assert.deepEqual(await diagnosticCodes(), descending, dimension);
     await panel.getByLabel("Group by").selectOption(dimension);
-    assert.deepEqual(await panel.locator("ol h3").allTextContents(),
+    assert.deepEqual(await panel.locator(".health-group").allTextContents(),
       groups.map(label => label + (groups.length === 1 ? " (2)" : " (1)")), dimension);
     assert.deepEqual((await diagnosticCodes()).sort(), [obsolete, unused]);
     await panel.getByLabel("Group by").selectOption("");
   }
 
+  await panel.getByRole("link", {name: "Waived 1", exact: true}).click();
+  await panel.getByRole("status").waitFor();
+  assert.deepEqual(await diagnosticCodes(), [obsolete]);
+  await panel.getByText("Columns", {exact: true}).click();
+  await panel.getByRole("checkbox", {name: "Outcome"}).check();
+  assert.equal(await panel.locator('[data-column="Outcome"]').textContent(), "waived");
+  await panel.getByRole("button", {name: /Details for ACTIVE_ARTIFACT/}).focus();
+  await page.keyboard.press("Enter");
+  await panel.getByRole("link", {name: "Open waiver"}).click();
+  await panel.getByRole("link", {name: "Matching diagnostic"}).waitFor();
+  assert.match(await panel.locator(".health-fields").textContent(), /Browser acceptance fixture/);
+  assert.match(await panel.locator(".health-fields").textContent(), /mitigates.*ALL-RSK-001/);
+  await panel.getByRole("link", {name: "Rule", exact: true}).click();
+  await panel.getByRole("link", {name: "Open rule"}).waitFor();
+  assert.match(await panel.locator(".health-fields").textContent(), /passed\d+violated0waived1disabled\d+not_applicable\d+/);
+  await panel.getByRole("link", {name: /Installed invariants/}).click();
+  await panel.getByRole("status").waitFor();
+  assert.equal(await panel.locator('[data-column="Violations"]').first().textContent(), "Inapplicable");
+  await panel.getByRole("button", {name: "Reset"}).click();
+  await search.fill("WAIVER_UNUSED");
+  await panel.getByRole("button", {name: "Details for WAIVER_UNUSED"}).click();
+  assert.match(await panel.locator(".health-fields").textContent(), /All · warning · global/);
+  await panel.locator('[data-column="Violations"] a').click();
+  await panel.getByRole("status").waitFor();
+  assert.deepEqual(await diagnosticCodes(), [unused]);
+  const shared = await page.context().newPage();
+  await shared.goto(page.url());
+  await shared.locator("#interactive").getByRole("status").waitFor();
+  assert.deepEqual(await shared.locator('[data-column="Message / Rule"] .health-message > :last-child').allTextContents(), [unused]);
+  await shared.goto(origin + "/diagnostics/index.html?group=unknown&page=invalid#diagnostic-99999");
+  await shared.getByText(/Some URL criteria could not be applied exactly/).waitFor();
+  await shared.getByText(/The linked record is unavailable/).waitFor();
+  await shared.close();
+
   await page.goto(origin + "/waivers/index.html");
   await panel.getByRole("status").waitFor();
   await search.fill("all-req-001");
   assert.deepEqual(await results(), ["ACTIVE_ARTIFACT_REFERENCES_OBSOLETE · ALL-REQ-001"]);
+  await panel.getByText("Filters", {exact: true}).click();
   await panel.getByLabel("Usage").selectOption("unused");
   assert.deepEqual(await results(), []);
   await search.fill("");
   assert.deepEqual(await results(), ["REQUIREMENT_WITHOUT_ALLOCATION · ALL-REQ-002"]);
   assert.equal(await panel.getByRole("link", {name: "Matching diagnostic"}).count(), 0);
-  await panel.getByLabel("Usage").selectOption("used");
+  await panel.getByRole("button", {name: /Details for REQUIREMENT_WITHOUT_ALLOCATION/}).click();
+  await panel.getByRole("link", {name: "Waiver hygiene diagnostic"}).waitFor();
+  await panel.getByRole("link", {name: "Used 1", exact: true}).click();
+  await panel.getByRole("button", {name: /Details for ACTIVE_ARTIFACT/}).click();
   const rule = panel.getByRole("link", {name: "Rule", exact: true});
   const target = panel.getByRole("link", {name: "Target", exact: true});
   const diagnostic = panel.getByRole("link", {name: "Matching diagnostic"});
@@ -246,6 +302,10 @@ async function acceptance(page, origin, output) {
   const hit = new URL(page.url()).hash;
   await page.locator(hit).waitFor();
   assert.match(await page.locator(hit).textContent(), /ACTIVE_ARTIFACT_REFERENCES_OBSOLETE/);
+  await page.locator(hit).getByRole("link", {name: "Artifact ALL-REQ-001"}).click();
+  await page.getByRole("link", {name: "Explore artifact diagnostics"}).click();
+  await panel.getByRole("status").waitFor();
+  assert.deepEqual(await diagnosticCodes(), [obsolete]);
 }
 
 async function openNavigation(page) {
@@ -363,19 +423,24 @@ async function diagnosticOnly(page, base) {
   await page.getByText("Engineering graph is unavailable.", {exact: true}).waitFor();
   await page.goto(base + "/index.html");
   await page.getByRole("link", {name: "View diagnostics"}).click();
-  assert.match(await page.locator("main").textContent(), /1000 of 1004 available/);
-  assert.match(await page.locator("main").textContent(), /Diagnostic completenessIncomplete/);
   const panel = page.locator("#interactive");
+  await panel.getByText(/1000 of 1004 available/).waitFor();
+  await panel.getByText(/Diagnostic selection incomplete/).waitFor();
   const search = panel.getByLabel("Search");
   for (const [term, count] of [["ARTIFACT_TYPE_UNKNOWN", 1000], ["type is unknown", 1000], ["no-such-diagnostic", 0]]) {
     await search.fill(term);
     assert.match(await panel.getByRole("status").textContent(), new RegExp(`^${count} matches`));
   }
   await search.fill("");
-  await checkIcon(panel.locator(".search-results .metadata").first(), "circle-x");
+  await checkIcon(panel.locator('[data-column="Severity"] .icon-label').first(), "circle-x");
+  await panel.getByRole("button", {name: "Next"}).click();
+  assert.match(await panel.getByRole("status").textContent(), /Page 2 of/);
+  await page.reload();
+  await panel.getByText(/Page 2 of/, {exact: false}).first().waitFor();
+  await panel.getByRole("button", {name: "Previous"}).click();
   for (const dimension of ["Artifact", "Outcome"]) {
     await panel.getByLabel("Group by").selectOption(dimension);
-    assert.deepEqual(await panel.locator("ol h3").allTextContents(), ["Unavailable (1000)"]);
+    assert.deepEqual(await panel.locator(".health-group").allTextContents(), [dimension === "Artifact" ? "No artifact (1000)" : "No outcome (1000)"]);
   }
   await panel.getByLabel("Select", {exact: true}).first().check();
   const [download] = await Promise.all([page.waitForEvent("download"),
@@ -388,13 +453,20 @@ async function diagnosticOnly(page, base) {
   assert.equal(exported.diagnostics[0].artifact_id, null);
   assert.equal(Object.hasOwn(exported.diagnostics[0], "outcome"), false);
   await page.goto(base + "/waivers/index.html");
-  await panel.getByLabel("Usage").selectOption("unknown");
-  const results = panel.locator("ol > li > strong");
+  await panel.getByRole("link", {name: "Unknown 2", exact: true}).click();
+  const results = panel.locator('[data-column="Rule"]');
+  await results.first().waitFor();
   assert.deepEqual(await results.allTextContents(),
-    ["ACTIVE_ARTIFACT_REFERENCES_OBSOLETE · ALL-REQ-001", "REQUIREMENT_WITHOUT_ALLOCATION · ALL-REQ-002"]);
+    ["ACTIVE_ARTIFACT_REFERENCES_OBSOLETE", "REQUIREMENT_WITHOUT_ALLOCATION"]);
   await panel.getByLabel("Search").fill("without_allocation");
-  assert.deepEqual(await results.allTextContents(), ["REQUIREMENT_WITHOUT_ALLOCATION · ALL-REQ-002"]);
+  assert.deepEqual(await results.allTextContents(), ["REQUIREMENT_WITHOUT_ALLOCATION"]);
   assert.equal(await panel.getByRole("link", {name: "Matching diagnostic"}).count(), 0);
+  await page.goto(base + "/rules/index.html");
+  await panel.getByLabel("Search").fill("WAIVER_UNUSED");
+  assert.equal(await panel.locator('[data-column="Violations"]').textContent(), "Unavailable");
+  assert(await page.locator("html").evaluate(html => html.scrollWidth <= html.clientWidth));
+  assert.deepEqual(await page.evaluate(async () =>
+    [localStorage.length, sessionStorage.length, (await indexedDB.databases()).length]), [0, 0, 0]);
 }
 
 const files = await archive();

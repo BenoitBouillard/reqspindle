@@ -141,3 +141,51 @@ Waivers: clickable Used, Unused and Unknown counts based on authoritative declar
 Use safe contextual links between all three pages and artifacts, preserving existing diagnostic anchors and routes where applicable. Share filter and navigation criteria through nonpersonal URLs. Use local Lucide icons, accessible labels, system theme and responsive controls. No persistent preferences, quality score, rule configuration editing, waiver creation, or client-side evaluation. Preserve diagnostic-only operation and completeness disclosures.
 
 I6 requirements: RSP-REQ-180–185. Acceptance cases: RSP-TST-143–146. Follow the current simplified verification policy (local Python/venv and Chrome, or agreed cloud/Linux fallback). Reuse existing M3 diagnostic and waiver regression checks rather than creating a parallel suite. Scope implementation to the project health pages and minimal contextual navigation helpers; preserve I1–I5. Generate the portal for visual review and record actual results. Do not start I7 or publish.
+
+## I7 integration candidate
+
+Review the complete shared shell, overview, catalogues, detail, explorers and project health views with local Chrome under the simplified verification policy. Use RSP-TST-124 for cross-view presentation checks, RSP-TST-122–146 for the integrated requirements and the applicable M1/M2/M3 regressions. Use RSP-TST-133/134 for portability inspection. Formal artifact approval and independent implementation review follow delivery of the candidate.
+
+The following wording revisions to the approved M3 baseline are proposed for review. The historical approved records keep their IDs and wording pending renewed approval.
+
+| Record | Proposed revision |
+| --- | --- |
+| RSP-REQ-088 | Keep all controlled-Markdown security and fidelity requirements. Render image references as inert text or placeholders except the authorized, validated local raster subset specified by RSP-REQ-171/172. |
+| RSP-REQ-091 | Require semantic HTML, keyboard navigation, visible focus, meaningful labels, adequate contrast, text status, responsive layout and textual graph alternatives during JavaScript-enabled static HTTP consultation. Apply the approved verification policy using Chrome. Preserve authored language and the existing accessibility scope. |
+| RSP-TST-057 | Keep the hostile input, browser request and exact-fidelity assertions. Apply RSP-TST-137/138 alongside this regression for local raster admission, rejection, inventory and publication checks. |
+
+## Approved portability disposition
+
+Owner decision, 2026-12-11: following the I7 independent review, the owner explicitly approved the proposed revisions to REQ-165 and REQ-166 ("je suis d'accord avec ces decisions"). These revisions and their corresponding acceptance criteria TST-133/134 are approved, preserving IDs and traceability. The previous wording remains in Git history.
+
+Prefer portable Python dependencies and APIs. Document actual incompatibilities and uncertainties rather than requiring affirmative upstream support declarations for every environment. Allow justified OS-specific implementations where needed for functionality or safety guarantees.
+
+The I7 report (docs/verification/m3-1-i7.md, archived at `07be0ab536a984f421ba13b7b3d14e1c310eae04`) identifies incomplete upstream support information for RFC validators, mdurl, markdown-it-py and jsonschema-specifications and incomplete native distribution coverage evidence for MarkupSafe, Pillow, PyYAML and rpds-py. These are accepted uncertainties for this milestone, not proof of incompatibility or verified compatibility. The existing macOS Python 3.11 verification remains the observed evidence.
+
+The OS-specific source confinement and portal output mechanisms are accepted exceptions because they preserve existing filesystem safety guarantees. The current portal generation backend supports Linux and macOS only; Windows portal generation remains a known limitation deferred to a separate evolution, with no change to existing Windows engineering-command behavior. Do not replace these mechanisms merely to meet an unconditional portability rule. Document the limitation in user-facing release documentation and confirm the revised inspection criteria against actual code and dependency evidence.
+
+The previous TST-133/134 findings remain historical observations; this approval does not retroactively convert them into passes. Record a fresh inspection disposition against the revised criteria during the targeted follow-up. No additional cross-platform campaign is required.
+
+This decision does not approve the separately proposed REQ-088, REQ-091 or TST-057 revisions, the remaining M3.1 requirements, implementation acceptance, release or publication.
+
+## Approved M3 baseline reconciliation
+
+Owner decision, 2026-12-11: the owner explicitly approved the three proposed revisions to RSP-REQ-088, RSP-REQ-091 and RSP-TST-057 ("j'approuve"). The revisions above are now incorporated into the approved M3 records, with IDs, traceability and lifecycle statuses preserved. The previous wording remains in Git history.
+
+The local raster exception is confined to RSP-REQ-171/172; all other controlled-Markdown security and exact-fidelity guarantees remain applicable. RSP-REQ-091 now specifies JavaScript-enabled static HTTP consultation and the approved Chrome verification policy without relaxing accessibility or authored-language requirements. RSP-TST-057 retains the hostile-input, external-request and fidelity assertions, complemented by RSP-TST-137/138.
+
+This approval is limited to the three baseline revisions and does not constitute approval of the remaining M3.1 in-review artifacts, independent review closure, implementation acceptance, release or publication. Confirm the revised baseline and portability reassessment during the final targeted independent review.
+
+## Formal M3.1 owner acceptance
+
+On 2026-12-11, project owner Benoît Bouillard explicitly approved RSP-REQ-150 through RSP-REQ-185 and RSP-TST-122 through RSP-TST-146 and formally accepted the M3.1 implementation at `ff5e0b4cd219de1033c69b0063b7735206f25855`, on the basis of the final independent review archived at `85fa7d1106d08823677c64b5bc62adfdef136a8a`, including the documented limitations.
+
+Recorded owner statement (original French):
+
+> J'approuve les exigences REQ-150 à REQ-185 et les cas d'acceptation TST-122 à TST-146. J'accepte officiellement l'implémentation M3.1 au commit ff5e0b4cd219de1033c69b0063b7735206f25855, sur la base de la revue indépendante finale archivée au commit 85fa7d1106d08823677c64b5bc62adfdef136a8a, avec les limitations documentées.
+
+All 36 requirements and 25 acceptance cases are approved; previously approved records retain their status. No normative wording, IDs, typed links, implementation or recorded execution evidence are changed by this acceptance. The final independent review closed all three prior findings. The accepted limitations include the Linux/macOS-only portal generation backend, documented dependency support uncertainties, the 64 MiB interactive loading ceiling not exercised in Chrome, and the hosted Linux workflow not dispatched (the corresponding clipped diagnostic procedure was exercised locally). No broader platform/interpreter verification is claimed.
+
+Evidence: [I7 verification](../verification/m3-1-i7.md), [targeted follow-up](../verification/m3-1-i7-followup.md), [portability reassessment](../verification/m3-1-portability-reassessment.md), and [final independent review](../reviews/m3-1-final-independent-review.md). Historical review and execution records are retained unchanged. Approval is not a new test execution.
+
+Disposition: M3.1 accepted by the owner; ready for release preparation on the basis of this accepted implementation. Validate the approved baseline before merging, preserve implementation and evidence identity, and record actual release verification. Integration into main, version/tag v0.3.1 and publication are separate release actions, not performed by this acceptance commit.

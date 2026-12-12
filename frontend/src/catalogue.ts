@@ -1,3 +1,4 @@
+import { compactPagination, compactTable } from "./table.ts";
 import { action, disclosure, element, labeled, link, status, withIcon } from "./controls.ts";
 import { catalogueUrl, emptyCatalogueState, lifecycleStatuses, readCatalogueState } from "./catalogue-state.ts";
 import type { CatalogueState } from "./catalogue-state.ts";
@@ -172,18 +173,9 @@ export function catalogue(parent: HTMLElement, rows: CatalogueRow[], artifacts: 
   results.className = "catalogue-count";
   const warnings = element("p");
   warnings.className = "catalogue-scope";
-  const scroll = element("div");
-  scroll.className = "catalogue-scroll";
-  scroll.tabIndex = 0;
-  scroll.setAttribute("role", "region");
+  const {scroll, headers, body} = compactTable(
+    parent.closest("main")?.querySelector("h1")?.textContent ?? "Artifacts");
   scroll.setAttribute("aria-label", "Artifact table");
-  const table = element("table");
-  table.className = "catalogue-table";
-  table.setAttribute("aria-label", parent.closest("main")?.querySelector("h1")?.textContent ?? "Artifacts");
-  const headers = element("tr"), thead = element("thead"), body = element("tbody");
-  thead.append(headers);
-  table.append(thead, body);
-  scroll.append(table);
 
   function rebuildHeader() {
     headers.replaceChildren();
@@ -205,15 +197,10 @@ export function catalogue(parent: HTMLElement, rows: CatalogueRow[], artifacts: 
     }
   }
 
-  const pagination = element("nav");
-  pagination.className = "catalogue-pagination";
-  pagination.setAttribute("aria-label", "Catalogue pagination");
-  const previous = action("Previous", "chevron-left"), next = action("Next", "chevron-right");
-  const position = element("span");
-  pagination.append(previous, position, next);
-  for (const [button, step] of [[previous, -1], [next, 1]] as const) {
-    button.addEventListener("click", () => { state.page += step; apply(); });
-  }
+  const {pagination, update: updatePagination} = compactPagination("Catalogue", step => {
+    state.page += step;
+    apply();
+  });
 
   function draw() {
     const matching = matchRows(indexedRows, state.query, state.facets, state.ids);
@@ -258,6 +245,7 @@ export function catalogue(parent: HTMLElement, rows: CatalogueRow[], artifacts: 
         const td = element("td");
         td.dataset.column = column.key;
         const content = cell(row, column);
+        if (column.key === "id" || content.links) td.classList.add("artifact-identity");
         for (const [index, value] of content.values.entries()) {
           if (index) td.append(", ");
           if (pinned.has(column.key)) td.append(link(value, row.url));
@@ -282,10 +270,7 @@ export function catalogue(parent: HTMLElement, rows: CatalogueRow[], artifacts: 
     }
     const sortMessage = sort ? " · " + byKey.get(sort.key)!.label + (sort.direction === "asc" ? " ↑" : " ↓") : "";
     results.textContent = `${matching.length} matches · ${rows.length} available${incomplete ? " in the partial view" : ""}${sortMessage}${pages === 1 ? " · Page 1 of 1" : ""}`;
-    position.textContent = `Page ${state.page} of ${pages}`;
-    previous.disabled = state.page === 1;
-    next.disabled = state.page === pages;
-    pagination.hidden = pages === 1;
+    updatePagination(state.page, pages);
     activeFilters.textContent = state.facets.size ? String(state.facets.size) : "";
     activeFilters.hidden = state.facets.size === 0;
     filterToggle.setAttribute("aria-label", state.facets.size ? `Filters (${state.facets.size} active)` : "Filters");

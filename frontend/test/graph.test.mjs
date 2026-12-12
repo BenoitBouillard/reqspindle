@@ -77,3 +77,17 @@ test("frontier expansion is local and stays inside the absolute depth limit", ()
   assert.equal(result.extendable.size, 0);
   assert(result.partial);
 });
+
+test("depth truncation depends on final edge coverage, regardless of traversal order", () => {
+  const edges = [parent("root", "left"), parent("root", "right"), parent("left", "right")];
+  const omitted = parent("left", "outside");
+  for (const ordered of [edges, [...edges].reverse()]) {
+    const view = (input, extended) => explore(input, ["root"], "both", 1, "", new Set(),
+      undefined, new Set(extended));
+    const complete = view(ordered, ["right"]);
+    assert.deepEqual(new Set(complete.edges), new Set(edges));
+    assert.equal(complete.partial, false);
+    assert.equal(view(ordered, []).partial, true);
+    assert.equal(view([...ordered, omitted], ["right"]).partial, true);
+  }
+});

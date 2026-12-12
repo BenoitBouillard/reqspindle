@@ -1,4 +1,4 @@
-"""Produce the initial no-JavaScript status and selected-diagnostic pages."""
+"""Render the portal shell, artifact pages and projected record indexes."""
 
 from collections import Counter
 from dataclasses import dataclass
@@ -455,6 +455,7 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version, media
             "explore": f"graph/index.html?{selection}",
             "decomposition": f"decomposition/index.html?{selection}" if record["type"] == "requirement" else None,
             "diagnostics": diagnostic_links,
+            "diagnostic_selection": "diagnostics/index.html?" + urlencode({"f.Artifact": identity}),
             "diagnostics_complete": semantic["facts"]["validation"]["restitution"]["diagnostics_complete"],
             "location": {**provenance, "revision": source["commit"], "workspace": source["workspace"]},
             "availability": availability, "media": list(used_media.values()),

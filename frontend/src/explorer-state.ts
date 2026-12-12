@@ -19,7 +19,7 @@ export function readCriteria(page: URL, defaults: Criteria, hierarchy: boolean, 
   let invalid = page.searchParams.has("root") &&
     (page.searchParams.getAll("root").length !== 1 || !roots.has(page.searchParams.get("root") ?? ""));
   const hash = new URLSearchParams(page.hash.slice(1));
-  if (!hash.has("view")) return { criteria: defaults, invalid };
+  if (!hash.has("view")) return { criteria: defaults, invalid, unavailableEndpoint: false };
   const allowedDirections = hierarchy ? ["outgoing", "incoming"] : ["outgoing", "incoming", "both"];
   try {
     const value = JSON.parse(hash.get("view") ?? "");
@@ -34,7 +34,10 @@ export function readCriteria(page: URL, defaults: Criteria, hierarchy: boolean, 
     const selectedRoots = selection(value.roots, id => roots.has(id), defaults.roots);
     const validDirection = allowedDirections.includes(value.direction);
     const validDepth = Number.isInteger(value.depth) && value.depth >= 0 && value.depth <= DEPTH_LIMIT;
-    const validEndpoint = typeof value.endpoint === "string" && (!hierarchy || value.endpoint === "");
+    const unavailableEndpoint = typeof value.endpoint === "string" &&
+      value.endpoint !== "" && !hierarchy && !ids.has(value.endpoint);
+    const validEndpoint = typeof value.endpoint === "string" &&
+      (value.endpoint === "" || (!hierarchy && !unavailableEndpoint));
     const validMode = typeof value.closeByDefault === "boolean" && (hierarchy || !value.closeByDefault);
     invalid ||= !validDirection || !validDepth || !validEndpoint || !validMode;
     const direction = validDirection ? value.direction as Direction : defaults.direction;
@@ -58,9 +61,9 @@ export function readCriteria(page: URL, defaults: Criteria, hierarchy: boolean, 
       closed, extended: selection(value.extended === undefined ? [] : value.extended,
         id => !hierarchy && ids.has(id), []),
       closeByDefault: validMode && value.closeByDefault,
-    }, invalid };
+    }, invalid, unavailableEndpoint };
   } catch {
-    return { criteria: defaults, invalid: true };
+    return { criteria: defaults, invalid: true, unavailableEndpoint: false };
   }
 }
 

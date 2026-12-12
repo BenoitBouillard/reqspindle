@@ -1,0 +1,13 @@
+# M3.1 independent review follow-up
+
+Verified `11ebff133ff44a8bb3a2caa51fa8fbf36753d934` against the findings on `07be0ab` on 2026-12-11. Used macOS 27.2 arm64, local Python 3.11.7, Node 26.15.0, npm 11.21.3 and Chrome 158.0.8127.108. The installed ReqSpindle 0.3.0 wheel had SHA-256 `c6f9446ef02ce8a3c4de4b37717fba4c166db0d51d153d523fb9d6e1c0cec9e6`.
+
+| Finding | Targeted verification |
+| --- | --- |
+| Truncation (RSP-TST-141, RSP-REQ-177) | The new Node regression exercised both visitation orders when a second endpoint reaches an edge deferred at the first one, and checked a genuinely omitted edge. The new assertion reproduced the false truncation result when run against the original `07be0ab` graph source. It passed on the candidate. Existing depth, node, edge and examination limit tests also passed. |
+| Shared endpoint (RSP-TST-140, RSP-REQ-175/178) | The mixed Chrome run restored the known endpoint, then opened a fresh tab with a syntactically valid but unavailable ID. The notice explicitly identified and cleared the unavailable endpoint. The remaining roots, direction and exact edge rows matched the no-endpoint selection. This passed at the HTTP root and `/review/m3`. |
+| Clipped fallback (RSP-TST-143/146, RSP-REQ-180/181/185) | The workflow YAML parsed and the extracted Bash commands passed syntax checking. The extracted commands built the clipped fixture and ran the existing diagnostic-only Chrome checks locally at the HTTP root and `/review/m3`. Those checks covered 1,000 selected records from 1,004 detected, artifactless groups and unavailable engineering data. The manual Linux workflow was not dispatched because local verification was available. |
+
+Type checking and asset generation passed. `npm --prefix frontend run test` passed all 12 tests. The installed-wheel run `python -m pytest -q tests/m3/test_portal_build.py tests/m3/test_portal_static.py` passed all 31 tests. `reqspindle validate --project . --format json` returned success with 400 artifacts, zero errors and 70 warnings. The broader unchanged regression evidence applies as recorded in the [I7 verification report](m3-1-i7.md).
+
+[Archived execution outputs](m3/evidence/m3-1-i7-followup/) contain the Node and Python test summaries and both Chrome results. The upstream owner portability disposition in `a9f6f52` arrived before delivery and was preserved by rebasing onto it. Git comparison showed only engineering-record changes between tested `11ebff1` and rebased implementation `aec2bcd`. Validation after the rebase again reported 400 artifacts, zero errors and 70 warnings. The revised portability inspections and the proposed M3 baseline revisions are outside this follow-up.

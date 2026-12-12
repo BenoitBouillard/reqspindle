@@ -1,0 +1,21 @@
+# M3.1 final independent review
+
+Reviewed `work-m3.1` at `ff5e0b4cd219de1033c69b0063b7735206f25855` on 2026-12-11. **Disposition: ready for human acceptance.** The three findings from the review of `07be0ab` are closed. Human acceptance and formal approval of the remaining in-review M3.1 records are pending.
+
+## Finding closure
+
+| Finding | Disposition and evidence |
+| --- | --- |
+| False graph truncation after frontier expansion, RSP-TST-141 | Closed. Traversal now determines depth omissions from the final edge population. The five targeted Node graph tests passed on the reviewed revision, including both traversal orders, genuine omissions and existing exploration bounds. |
+| Silent unavailable endpoint in a shared view, RSP-TST-140 | Closed. A targeted Node probe retained a known endpoint and cleared and flagged an unavailable one while preserving the other criteria. Archived Chrome evidence confirms the rendered warning, exact restored rows and behavior at the HTTP root and nested path. |
+| Clipped diagnostic-only coverage missing from the Linux fallback, RSP-TST-143/146 | Closed. The workflow builds a separate clipped fixture, runs the existing diagnostic-only browser procedure and archives its output. The workflow YAML parsed and the extracted Bash step passed syntax checking. Archived local Chrome evidence exercised the same procedure at both hosting paths, including 1,000 selected records out of 1,004 detected. The hosted workflow was not dispatched. |
+
+The implementation, frontend, workflow, scripts and package declarations match the tested `11ebff133ff44a8bb3a2caa51fa8fbf36753d934`. The [targeted follow-up and execution outputs](../verification/m3-1-i7-followup.md) therefore apply, including 31 installed-wheel packaging/build passes. The [I7 evidence](../verification/m3-1-i7.md) remains applicable to unchanged paths. The 64 MiB interactive loading ceiling was not exercised in Chrome.
+
+## Portability and approved M3 baseline
+
+- **RSP-TST-133 / RSP-REQ-165 passed by inspection under the revised criteria.** The Python product sources and dependency declarations match the prior inspection. Incomplete upstream interpreter declarations and native wheel coverage remain documented uncertainties with practical installation implications. The owner accepted these uncertainties in `a9f6f52`. The observed installed-wheel results apply to the resolved dependencies on macOS arm64 with Python 3.11.7. [Portability reassessment](../verification/m3-1-portability-reassessment.md)
+- **RSP-TST-134 / RSP-REQ-166 passed by inspection under the revised criteria.** All 34 product Python files parsed under the Python 3.11 grammar. Inspection confirmed the documented rationale for platform-specific source confinement, Git projection, binary output and protected portal writes. The approved output backend supports portal generation on Linux and macOS. The README documents the Windows generation limitation. This review ran no additional platform or interpreter campaign. [Portability reassessment](../verification/m3-1-portability-reassessment.md)
+- **The approved M3 baseline reconciliation is complete.** The explicit owner approval is recorded in `ff5e0b4`. RSP-REQ-088 limits the image exception to authorized, validated local raster files under RSP-REQ-171/172. RSP-REQ-091 retains its accessibility and authored-language obligations for JavaScript-enabled static HTTP consultation under the approved Chrome policy. RSP-TST-057 retains the hostile-input, external-fetch and exact-fidelity assertions and adds the companion RSP-TST-137/138 procedures. Comparison with `07be0ab` confirmed that IDs, approval statuses and typed links were preserved. The unchanged product and regression procedures support reuse of the recorded I7 evidence for these checks. [Owner decision](../planning/m3-1-portal-ux.md#approved-m3-baseline-reconciliation)
+
+The local checks used Python 3.11.7 and Node 26.15.0. Project validation succeeded with 400 artifacts, zero errors and 70 warnings. The validator recorded a dirty workspace because the README and reassessment documentation were present as local edits during the check. All 36 M3.1 requirements retain typed verification links from the 25 M3.1 cases.
