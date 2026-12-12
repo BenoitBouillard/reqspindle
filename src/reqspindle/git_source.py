@@ -178,7 +178,7 @@ def populate_index_snapshot(root, mirror, tracked, symlinks):
 
 
 @contextmanager
-def _isolated_git(root):
+def _isolated_git(root, *, allow_unborn=False):
     if not root.contains(".git"):
         raise Problem("GIT_ROOT_INVALID")
     info = root.stat(".git")
@@ -212,7 +212,17 @@ def _isolated_git(root):
             args = ("--git-dir", str(meta_path), "--work-tree", str(mirror))
             head = git(*args, "rev-parse", "--verify", "HEAD^{commit}", accepts=(0, 1, 128))
             if head.returncode or not OID.fullmatch(head.stdout.strip()):
-                raise Problem("GIT_HEAD_UNRESOLVED")
+                if not allow_unborn:
+                    raise Problem("GIT_HEAD_UNRESOLVED")
+                branch = git(*args, "symbolic-ref", "-q", "HEAD", accepts=(0, 1, 128))
+                ref = branch.stdout.rstrip(b"\n")
+                if branch.returncode or not ref.startswith(b"refs/heads/"):
+                    raise Problem("GIT_HEAD_UNRESOLVED")
+                git("check-ref-format", ref.decode("utf-8"))
+                # show-ref --exists distinguishes an absent branch from malformed refs.
+                if git(*args, "show-ref", "--exists", ref.decode("utf-8"),
+                       accepts=(0, 1, 2, 128)).returncode != 2:
+                    raise Problem("GIT_HEAD_UNRESOLVED")
             yield git, args, mirror, head.stdout.strip().decode("ascii"), symlinks
     except Problem as exc:
         if str(exc) != "PATH_UNSAFE":
@@ -220,6 +230,11 @@ def _isolated_git(root):
         raise Problem("GIT_INSPECTION_FAILED") from exc
     except (OSError, ValueError, UnicodeError) as exc:
         raise Problem("GIT_INSPECTION_FAILED") from exc
+
+
+def authorize_init(root):
+    with _isolated_git(root, allow_unborn=True):
+        pass
 
 
 def inspect(root):

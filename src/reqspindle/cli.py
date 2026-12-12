@@ -61,6 +61,18 @@ def main(argv=None):
     candidate.add_argument("--type", action=Once, required=True)
     candidate.add_argument("--namespace", action=Once)
     candidate.add_argument("--format", action=Once, choices=("text", "json"))
+    init = commands.add_parser("init", allow_abbrev=False)
+    init.add_argument("--project", action=Once, type=Path)
+    init.add_argument("--name", action=Once, required=True)
+    init.add_argument("--namespace", action=Once, required=True)
+    init.add_argument("--artifacts-dir", action=Once)
+    guides = commands.add_parser("docs", allow_abbrev=False)
+    guides.add_argument("--output-dir", action=Once, type=Path)
+    mode = guides.add_mutually_exclusive_group()
+    mode.add_argument("--check", action=OnceFlag, const=True)
+    mode.add_argument("--update", action=OnceFlag, const=True)
+    guides.add_argument("--force", action=OnceFlag, const=True,
+                        help="replace modified guides during update, permanently losing local edits")
     options = parser.parse_args(argv)
     if options.version:
         if options.command:
@@ -71,6 +83,20 @@ def main(argv=None):
         parser.error("a command or --version is required")
     if options.command == "validate" and options.verbose and options.format == "json":
         parser.error("--verbose is only available for text output")
+
+    if options.command == "docs":
+        if options.force and not options.update:
+            parser.error("--force requires --update")
+        from .onboarding import GUIDE_PATH, docs
+
+        return docs(options.output_dir or Path(*GUIDE_PATH),
+                    check=options.check, update=options.update, force=options.force)
+
+    if options.command == "init":
+        from .onboarding import initialize
+
+        return initialize(options.project or Path("."), options.name, options.namespace,
+                          options.artifacts_dir)
 
     if options.command == "next-id":
         from .next_id import command
