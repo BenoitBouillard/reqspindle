@@ -17,7 +17,7 @@ artifacts:
   - id: RSP-UC-002
     type: use_case
     title: Maintain engineering artifacts in Git
-    status: draft
+    status: approved
     description: The author creates stable IDs and typed links, checks the affected artifacts and submits
       the changes for Git review. An authorized human reviewer approves revisions explicitly. Retired IDs
       remain visible through complete obsolete records.
