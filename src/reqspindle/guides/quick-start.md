@@ -27,6 +27,12 @@ reqspindle init --name "My Project" --namespace DEMO
 git add reqspindle.yaml docs tests releases
 git commit -m "Initialize engineering artifacts"
 reqspindle validate
+```
+
+Portal generation with `reqspindle build` is supported on Linux and macOS.
+Initialization, validation and guide management also work on Windows.
+
+```sh
 reqspindle build
 ```
 

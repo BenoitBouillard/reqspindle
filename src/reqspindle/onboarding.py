@@ -140,7 +140,7 @@ def problem_message(exc):
     print(f"{message} ({path})" if path else message, file=sys.stderr)
 
 
-def new_files(tree, outputs, *, initializing=False):
+def new_files(tree, outputs, emit, *, initializing=False):
     try:
         tree.preflight_new(outputs)
     except Problem as exc:
@@ -179,13 +179,13 @@ def new_files(tree, outputs, *, initializing=False):
         status = 0
 
     for directory in tree.created:
-        print(f"Created directory {directory}")
+        emit(f"Created directory {directory}")
     for path in completed:
-        print(f"Created {'/'.join(path)}")
+        emit(f"Created {'/'.join(path)}")
     return status
 
 
-def initialize(project, name, namespace, custom):
+def initialize(project, name, namespace, custom, *, emit=print):
     try:
         outputs = starter(name, namespace, starter_custom(custom))
         tree = WriteTree(project, project=True)
@@ -196,7 +196,7 @@ def initialize(project, name, namespace, custom):
         data, entries = installed_guides()
         outputs.update({(*GUIDE_PATH, key): raw for key, raw in data.items()})
         outputs[(*GUIDE_PATH, MANIFEST)] = encode_manifest(entries)
-        return new_files(tree, outputs, initializing=True)
+        return new_files(tree, outputs, emit, initializing=True)
     except (Problem, OSError) as exc:
         problem_message(exc)
         return 1 if str(exc) == "DESTINATION_FORBIDDEN" else 2
@@ -210,23 +210,23 @@ def classify(state, previous, installed):
     return "current" if previous == installed else "outdated"
 
 
-def maintain_guides(tree, data, installed, *, update, force):
+def maintain_guides(tree, data, installed, emit, *, update, force):
     manifest_state, raw = tree.snapshot((MANIFEST,))
     entries = decode_manifest(raw)
     states = {name: tree.snapshot((name,))[0] for name in GUIDE_NAMES}
     outcomes = {name: classify(states[name], entries[name], installed[name]) for name in GUIDE_NAMES}
     if not update:
         for name, outcome in outcomes.items():
-            print(f"{name} {outcome}")
+            emit(f"{name} {outcome}")
         return int(any(outcome != "current" for outcome in outcomes.values()))
 
     preserved = False
     for index, (name, outcome) in enumerate(outcomes.items()):
         if outcome == "current":
-            print(f"{name} unchanged")
+            emit(f"{name} unchanged")
             continue
         if outcome == "modified" and not force:
-            print(f"{name} preserved local edits")
+            emit(f"{name} preserved local edits")
             print(f"Local edits to {name} require manual reconciliation or explicit --force.",
                   file=sys.stderr)
             preserved = True
@@ -247,19 +247,19 @@ def maintain_guides(tree, data, installed, *, update, force):
             print("Remaining " + ", ".join(GUIDE_NAMES[index:]), file=sys.stderr)
             return 2
         action = {"missing": "restored", "outdated": "updated", "modified": "replaced local edits"}
-        print(f"{name} {action[outcome]}")
+        emit(f"{name} {action[outcome]}")
     return int(preserved)
 
 
-def docs(destination, *, check, update, force):
+def docs(destination, *, check, update, force, emit=print):
     try:
         tree = WriteTree(destination)
         data, installed = installed_guides()
         if check or update:
-            return maintain_guides(tree, data, installed, update=update, force=force)
+            return maintain_guides(tree, data, installed, emit, update=update, force=force)
         outputs = {(name,): raw for name, raw in data.items()}
         outputs[(MANIFEST,)] = encode_manifest(installed)
-        return new_files(tree, outputs)
+        return new_files(tree, outputs, emit)
     except (Problem, OSError) as exc:
         problem_message(exc)
         return 2

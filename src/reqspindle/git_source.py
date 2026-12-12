@@ -177,6 +177,32 @@ def populate_index_snapshot(root, mirror, tracked, symlinks):
     return nested, changed
 
 
+def verify_unborn_head(git, args, metadata):
+    branch = git(*args, "symbolic-ref", "--no-recurse", "-q", "HEAD", accepts=(0, 1, 128))
+    ref = branch.stdout.rstrip(b"\n")
+    if branch.returncode or not ref.startswith(b"refs/heads/"):
+        raise Problem("GIT_HEAD_UNRESOLVED")
+    name = ref.decode("utf-8")
+    git("check-ref-format", name)
+
+    # A dangling symbolic ref can be omitted from show-ref. Check the
+    # confined loose entry as well as asking Git to enumerate packed and
+    # loose branches. The status for an empty listing is portable.
+    try:
+        info = (metadata / name).lstat()
+    except FileNotFoundError:
+        pass
+    else:
+        if not stat.S_ISDIR(info.st_mode):
+            raise Problem("GIT_HEAD_UNRESOLVED")
+    heads = git(*args, "show-ref", "--heads", accepts=(0, 1))
+    for line in heads.stdout.splitlines():
+        oid, _, observed = line.partition(b" ")
+        if (not OID.fullmatch(oid) or observed == ref
+                or observed.startswith(ref + b"/") or ref.startswith(observed + b"/")):
+            raise Problem("GIT_HEAD_UNRESOLVED")
+
+
 @contextmanager
 def _isolated_git(root, *, allow_unborn=False):
     if not root.contains(".git"):
@@ -214,15 +240,7 @@ def _isolated_git(root, *, allow_unborn=False):
             if head.returncode or not OID.fullmatch(head.stdout.strip()):
                 if not allow_unborn:
                     raise Problem("GIT_HEAD_UNRESOLVED")
-                branch = git(*args, "symbolic-ref", "-q", "HEAD", accepts=(0, 1, 128))
-                ref = branch.stdout.rstrip(b"\n")
-                if branch.returncode or not ref.startswith(b"refs/heads/"):
-                    raise Problem("GIT_HEAD_UNRESOLVED")
-                git("check-ref-format", ref.decode("utf-8"))
-                # show-ref --exists distinguishes an absent branch from malformed refs.
-                if git(*args, "show-ref", "--exists", ref.decode("utf-8"),
-                       accepts=(0, 1, 2, 128)).returncode != 2:
-                    raise Problem("GIT_HEAD_UNRESOLVED")
+                verify_unborn_head(git, args, meta_path)
             yield git, args, mirror, head.stdout.strip().decode("ascii"), symlinks
     except Problem as exc:
         if str(exc) != "PATH_UNSAFE":

@@ -34,6 +34,21 @@ def raw_stdout(data):
     return os.write(descriptor, data)
 
 
+def deliver_onboarding(operation):
+    lines = []
+
+    def build():
+        return operation(emit=lines.append), "".join(line + "\n" for line in lines)
+
+    def delivery_failed():
+        print("Could not deliver the operation summary to stdout.", file=sys.stderr, flush=True)
+        for line in lines:
+            print(line, file=sys.stderr, flush=True)
+
+    return deliver(build, None, lambda summary: summary.encode("utf-8"), raw_stdout,
+                   on_failure=delivery_failed)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="reqspindle", allow_abbrev=False)
     parser.add_argument("--version", action=OnceFlag, const=True, help="show the installed version")
@@ -89,14 +104,18 @@ def main(argv=None):
             parser.error("--force requires --update")
         from .onboarding import GUIDE_PATH, docs
 
-        return docs(options.output_dir or Path(*GUIDE_PATH),
-                    check=options.check, update=options.update, force=options.force)
+        return deliver_onboarding(partial(
+            docs, options.output_dir or Path(*GUIDE_PATH),
+            check=options.check, update=options.update, force=options.force,
+        ))
 
     if options.command == "init":
         from .onboarding import initialize
 
-        return initialize(options.project or Path("."), options.name, options.namespace,
-                          options.artifacts_dir)
+        return deliver_onboarding(partial(
+            initialize, options.project or Path("."), options.name, options.namespace,
+            options.artifacts_dir,
+        ))
 
     if options.command == "next-id":
         from .next_id import command

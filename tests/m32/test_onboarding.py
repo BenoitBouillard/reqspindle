@@ -25,13 +25,22 @@ STARTER = {
 }
 
 
-def run(cwd, *args, no_git=False, expect=0):
+def run(cwd, *args, no_git=False, expect=0, closed_stdout=False):
     executable = Path(sysconfig.get_path("scripts")) / (
         "reqspindle.exe" if os.name == "nt" else "reqspindle"
     )
-    result = subprocess.run([str(executable), *map(str, args)], cwd=cwd,
-                            env=dict(os.environ, PATH="") if no_git else None,
-                            capture_output=True)
+    command = [str(executable), *map(str, args)]
+    env = dict(os.environ, PATH="") if no_git else None
+    if closed_stdout:
+        read_end, write_end = os.pipe()
+        os.close(read_end)
+        try:
+            result = subprocess.run(command, cwd=cwd, env=env, stdout=write_end,
+                                    stderr=subprocess.PIPE)
+        finally:
+            os.close(write_end)
+    else:
+        result = subprocess.run(command, cwd=cwd, env=env, capture_output=True)
     assert result.returncode == expect, (result.args, result.stdout, result.stderr)
     return result
 
@@ -122,6 +131,110 @@ def test_200_201_prerequisites_and_usage(tmp_path):
     run(root, "validate", "--format", "json", expect=2)
     run(root, "build", "--format", "json", expect=2)
     assert b"DEMO-REQ-001" in run(root, "next-id", "--type", "requirement", no_git=True).stdout
+
+
+def test_201_209_unborn_first_commit_and_installed_guide(tmp_path):
+    root = tmp_path.resolve()
+    git(root, "init", "-q", "-b", "team/start")
+    metadata = inventory(root / ".git")
+    init(root)
+    assert inventory(root / ".git") == metadata
+    for command in ("validate", "build"):
+        result = run(root, command, "--format", "json", expect=2)
+        assert b"GIT_HEAD_UNRESOLVED" in result.stdout
+    commit(root)
+    result = json.loads(run(root, "validate", "--format", "json").stdout)
+    assert result["status"] == "success"
+    assert result["summary"]["files"] == 9 and result["summary"]["artifacts"] == 0
+    assert result["graph"] == {"artifacts": [], "incoming": {}}
+
+    exported = root / "docs" / "reqspindle"
+    guide = package_guides()["quick-start.md"]
+    assert guide == (exported / "quick-start.md").read_bytes()
+    start = guide.split(b"## Start a project", 1)[1].split(b"## Add your first artifact", 1)[0]
+    assert (b"Portal generation with `reqspindle build` is supported on Linux and macOS.\n"
+            b"Initialization, validation and guide management also work on Windows.\n\n"
+            b"```sh\nreqspindle build\n```") in start
+    run(root, "docs", "--check", no_git=True)
+
+
+@pytest.mark.parametrize("kind", ["loose", "symbolic", "packed", "packed_zero",
+                                  "malformed_packed", "nonbranch", "detached"])
+def test_201_unborn_rejects_broken_or_ambiguous_head(tmp_path, kind):
+    root = tmp_path.resolve()
+    git(root, "init", "-q", "-b", "starter")
+    metadata = root / ".git"
+    head = metadata / "HEAD"
+    ref = "refs/heads/starter"
+    if kind == "loose":
+        (metadata / ref).write_bytes(b"invalid object name\n")
+    elif kind == "symbolic":
+        (metadata / ref).write_bytes(b"ref: refs/heads/another\n")
+    elif kind in {"packed", "packed_zero", "malformed_packed"}:
+        oid = {"packed": "1" * 40, "packed_zero": "0" * 40, "malformed_packed": "bad"}[kind]
+        (metadata / "packed-refs").write_bytes(f"{oid} {ref}\n".encode())
+    elif kind == "nonbranch":
+        head.write_bytes(b"ref: refs/tags/starter\n")
+    else:
+        head.write_bytes(b"1" * 40 + b"\n")
+
+    before = inventory(root)
+    result = init(root, expect=2)
+    assert result.stdout == b"" and result.stderr
+    assert inventory(root) == before
+
+
+@pytest.mark.parametrize("mode", ["init", "export", "check", "update", "force"])
+def test_200_closed_stdout_retains_onboarding_outcomes(tmp_path, mode):
+    root = tmp_path.resolve()
+    guide_dir = root / "docs" / "reqspindle"
+    data = package_guides()
+    sentinel = root / "AGENTS.md"
+    sentinel.write_bytes(b"preserve")
+    options = ["docs"]
+    if mode == "init":
+        git(root, "init", "-q")
+        options = ["init", "--name", "Starter", "--namespace", "DEMO"]
+    elif mode != "export":
+        run(root, "docs")
+        if mode == "check":
+            options += ["--check"]
+        else:
+            guide = guide_dir / "quick-start.md"
+            options += ["--update"]
+            if mode == "force":
+                guide.write_bytes(b"local edit")
+                options += ["--force"]
+            else:
+                guide.unlink()
+
+    before = inventory(root)
+    result = run(root, *options, expect=2, closed_stdout=True)
+    assert result.stdout is None
+    assert b"Could not deliver the operation summary to stdout." in result.stderr
+    assert b"Traceback" not in result.stderr and b"BrokenPipeError" not in result.stderr
+    after = inventory(root)
+    assert after["AGENTS.md"] == before["AGENTS.md"]
+    assert (guide_dir / "manifest.json").read_bytes() == compact(expected_manifest(data))
+    assert {name: (guide_dir / name).read_bytes() for name in GUIDES} == data
+    assert {path.name for path in guide_dir.iterdir()} == {*GUIDES, "manifest.json"}
+
+    if mode == "check":
+        assert after == before
+        assert b"quick-start.md current" in result.stderr
+    elif mode == "update":
+        assert b"quick-start.md restored" in result.stderr
+    elif mode == "force":
+        assert b"quick-start.md replaced local edits" in result.stderr
+    elif mode == "init":
+        assert {k: v for k, v in after.items() if k.startswith(".git/")} == {
+            k: v for k, v in before.items() if k.startswith(".git/")
+        }
+        assert "reqspindle.yaml" in after
+        assert all(f"{parent}/{name}" in after for parent, name in STARTER.items())
+        assert b"Created reqspindle.yaml" in result.stderr
+    else:
+        assert b"Created manifest.json" in result.stderr
 
 
 def test_202_worktree_boundaries(tmp_path):

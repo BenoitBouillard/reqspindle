@@ -4,6 +4,7 @@ import importlib.resources
 import json
 import os
 from pathlib import Path
+import stat
 import subprocess
 import sysconfig
 
@@ -414,3 +415,37 @@ def test_208_exact_wire_byte_ceiling(project):
     overflow = cli(project)
     failure = checked(overflow.returncode, overflow.stdout, 2, "REPORT_FAILED")
     assert failure["max_observed"] == suffix + "0" and failure["inspection"]["complete"]
+
+
+@pytest.mark.skipif(os.name != "nt", reason="Requires a native Windows junction")
+def test_207_installed_windows_junction(project, tmp_path):
+    outside = tmp_path.resolve().with_name(tmp_path.name + "-outside")
+    outside.mkdir()
+    artifact = outside / "secret.yaml"
+    bundle(outside, "DEMO-REQ-999", path=artifact.name)
+    bundle(project, "DEMO-REQ-007")
+    config(project, includes=("inputs/*.yaml", "inputs/*/*.yaml"))
+    assert run(project)["candidate_id"] == "DEMO-REQ-008"
+
+    junction = project / "inputs" / "redirect"
+    subprocess.run(["cmd.exe", "/d", "/c", "mklink", "/J", str(junction), str(outside)],
+                   cwd=project, check=True, capture_output=True)
+    assert junction.lstat().st_reparse_tag == stat.IO_REPARSE_TAG_MOUNT_POINT
+
+    def snapshot():
+        return (sorted(path.name for path in project.iterdir()),
+                sorted(path.name for path in junction.parent.iterdir()),
+                sorted(path.name for path in outside.iterdir()),
+                junction.lstat().st_ino,
+                [(path.stat().st_ino, path.read_bytes()) for path in (
+                    artifact, project / "reqspindle.yaml", project / "inputs/a.yaml",
+                )])
+
+    before = snapshot()
+    refused = run(project, 1, "INPUT_PATH_UNSAFE")
+    assert refused["max_observed"] is None
+    reason = refused["diagnostics"][0]["message"]
+    assert "inputs/redirect" in reason and "secret.yaml" not in reason
+    assert snapshot() == before
+    junction.rmdir()
+    assert run(project)["candidate_id"] == "DEMO-REQ-008"

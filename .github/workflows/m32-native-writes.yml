@@ -15,6 +15,7 @@ on:
       - src/reqspindle/guides/**
       - src/reqspindle/cli.py
       - tests/m32/test_onboarding.py
+      - tests/m32/test_next_id.py
 
 permissions:
   contents: read
@@ -51,6 +52,12 @@ jobs:
           cat evidence/git.txt evidence/git-version.txt evidence/platform.txt evidence/filesystem.txt evidence/wheel.sha256
           python -m pip install evidence/wheel/*.whl
           python -m pytest -q -rs tests/m32/test_onboarding.py --junitxml=evidence/junit.xml | tee evidence/pytest.txt
+      - name: Verify installed next-id junction refusal
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m pytest -q -rs tests/m32/test_next_id.py::test_207_installed_windows_junction --junitxml=evidence/junction.xml | tee evidence/junction.txt
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
