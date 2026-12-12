@@ -2,10 +2,10 @@ schema_version: '0.1'
 artifacts:
   - id: RSP-UC-026
     type: use_case
-    title: "Start engineering in a new project"
+    title: "Start engineering in a new or existing project"
     status: draft
     tags: [M3.2]
-    description: "An engineer or coding agent installs a known tool version, initializes ReqSpindle in an ordinary Git worktree, including before the first commit, without inventing artifacts, commits through the project workflow, and verifies that the empty engineering collection is structurally valid before adding the first real actor or use case."
+    description: "An engineer or coding agent installs a known tool version, initializes ReqSpindle in an ordinary Git worktree, including before the first commit, without inventing artifacts, handles destination conflicts or partial initialization through manual recovery, commits through the project workflow, and verifies that the empty engineering collection is structurally valid before adding the first real actor or use case."
     relationships:
       - {type: involves, target: RSP-ACT-001}
       - {type: involves, target: RSP-ACT-002}
@@ -13,10 +13,10 @@ artifacts:
       - {type: involves, target: RSP-ACT-007}
   - id: RSP-UC-027
     type: use_case
-    title: "Identify and allocate an artifact identifier"
+    title: "Discover a candidate artifact identifier"
     status: draft
     tags: [M3.2]
-    description: "An author or coding agent requests a candidate identifier in an authorized namespace and artifact type, checks the working-tree and all locally reachable ref history scope and limitations of the result, and records the new artifact through Git review without silently reusing historical identifiers."
+    description: "An author or coding agent requests a candidate identifier in an authorized namespace and artifact type, checks the working-tree, index and locally reachable history scope, handles refusal when inspection is incomplete, and understands that a candidate is not an allocation, and records the new artifact through Git review without silently reusing historical identifiers."
     relationships:
       - {type: involves, target: RSP-ACT-001}
       - {type: involves, target: RSP-ACT-002}
@@ -27,7 +27,7 @@ artifacts:
     title: "Adopt ReqSpindle incrementally"
     status: draft
     tags: [M3.2]
-    description: "An engineer or coding agent exports, checks and updates version-matched guidance, preserving local edits unless explicitly forced, and follows that guidance for either a new product or a bounded slice of an existing product, selects effective policies, and creates draft artifacts with explicit provenance and human review without confusing structural links with verification evidence; the engineer can validate and build a portal throughout incremental adoption."
+    description: "An engineer or coding agent exports, checks and updates version-matched guidance, including outside Git, handling invalid manifests and mixed outcomes, preserving local edits unless explicitly forced, and follows that guidance for either a new product or a bounded slice of an existing product, selects effective policies, and creates draft artifacts with explicit provenance and human review without confusing structural links with verification evidence; the engineer can validate and build a portal throughout incremental adoption."
     relationships:
       - {type: involves, target: RSP-ACT-001}
       - {type: involves, target: RSP-ACT-002}

@@ -11,14 +11,14 @@ The [JJAB Maps pilot feedback](https://github.com/BenoitBouillard/reqspindle/blo
 ## Engineering artifacts
 
 - [Use cases](../use-cases/m3-2.yaml): RSP-UC-026–028.
-- [Requirements](../requirements/m3-2.yaml): RSP-REQ-200–217, all draft. Existing IDs retained; new IDs follow 213.
+- [Requirements](../requirements/m3-2.yaml): RSP-REQ-200–227, all draft. Existing IDs retained; new IDs follow 217.
 - Reuse existing validation, policy and authoring use cases. M3.1 accepted artifacts remain unchanged.
 
 ## Owner functional decisions (2026-12-12)
 
 The owner accepted the following functional decisions in discussion. This record is not formal approval of individual requirements or implementation authorization.
 
-1. **M3.2-01 — Standard initialization.** `reqspindle init --name "My Project" --namespace MYPROJ` creates root configuration, starter artifact layout and version-matched guides, without fictitious artifacts or edits to AGENTS.md.
+1. **M3.2-01 — Standard initialization.** `reqspindle init --name "My Project" --namespace MYPROJ` includes installed --version discovery and creates root configuration, starter artifact layout and version-matched guides, without fictitious artifacts or edits to AGENTS.md.
 2. **M3.2-02 — Git prerequisites.** Init requires an authorized ordinary Git worktree root but permits unborn HEAD. Validate and build retain resolvable HEAD requirements. No Git initialization, commits or branches are created by ReqSpindle.
 3. **M3.2-03 — Empty bundles.** Materialize starter artifact collections as YAML envelopes with schema_version '0.1' and artifacts: []. No .gitkeep or fake records are needed.
 4. **M3.2-04 — Conflicts and layout.** Reuse safe existing directories, preserve unrelated files, refuse any existing generated-file destination or unsafe path. Preflight all destinations before writes. Default layout uses docs/actors, docs/use-cases, docs/requirements, docs/architecture, docs/risks, docs/decisions, docs/verification, tests and releases. Support --artifacts-dir engineering to customize the artifact root; configuration remains at repository root. Exact file mapping and rollback on unexpected write failure require contract review.
@@ -26,14 +26,29 @@ The owner accepted the following functional decisions in discussion. This record
 6. **M3.2-06 — Validation presentation.** Concise text is default; --verbose includes detailed policies. Preserve emitted diagnostics, original severity, waiver distinction, rule IDs, locations, outcome, integrity/evaluation/diagnostic completeness, counts, JSON and exit codes. Color is optional and never conveys information alone. English messages remain actionable; rules and policies commands remain unchanged.
 7. **M3.2-07 — Guides.** Ship version-matched Quick Start, Engineering Guide and Agent Guide offline in the package. Init exports them; docs exports independently, with --output-dir for a custom destination. Never edit AGENTS.md. Guidance is agent-neutral and does not impose project Git governance.
 8. **M3.2-08 — Guide maintenance.** docs --check compares local guides to installed versions; docs --update replaces previously exported unmodified guides and restores missing guides, preserving locally modified guides with warnings. docs --update --force explicitly replaces modified managed guides and reports replacements. Force is valid only with update; no prompts or automatic backups. Document potential loss of uncommitted edits. Track version and fingerprints in a manifest; preserve unrelated files and AGENTS.md, enforce path safety even with force. Export and check work outside Git, offline. Exact manifest, default destination and check/partial-update exit semantics require contract review.
-9. **M3.2-09 — Empty and incremental portal.** Build a valid empty or partial collection under existing integrity and publication rules. Keep empty catalogues accessible, show explicit empty graph states and N/A for undefined coverage. Do not equate validation success with engineering completeness or synthesize records. Preserve accepted M3.1 behavior elsewhere.
+9. **M3.2-09 — Empty and incremental portal.** Build a valid empty or partial collection under existing integrity and publication rules. Keep empty catalogues accessible, show explicit empty graph states and N/A for undefined coverage (historical wording superseded by decision 15; no coverage indicators). Do not equate validation success with engineering completeness or synthesize records. Preserve accepted M3.1 behavior elsewhere.
 
-## Remaining contract and transition review
+## Owner review-resolution decisions (2026-12-12)
 
-- Specify starter file mapping, guide filenames/default destination, manifest trust and recovery, write-failure handling and command exit/output contracts.
-- Specify historical configuration/path handling, shallow or missing objects, malformed historical records and bounded inspection for next-id. No claim of global uniqueness.
-- Record successor behavior for NO_ARTIFACTS and empty YAML arrays without silently changing historical approved contracts; assess schema/report compatibility and regression mapping. No new nonempty CI gate is authorized by these decisions.
-- Preserve offline/read-only guarantees for existing commands, supported platforms, package constraints and French-authored content. No diagnostic localization, multi-repository resolution, external placeholder references, structured source-reference or semantic coverage assessment, evidence import/assessment, release/change impact, linked-worktree support, automatic engineering artifact creation, automatic AGENTS.md edits, project Git workflow management or portal redesign.
+10. **M3.2-10 (D01/D14):** retain schema 0.1 with explicit empty YAML relaxation, historical inactive NO_ARTIFACTS identity, other integrity rules and explicit successor/regression mapping.
+11. **M3.2-11 (D02–D06):** use historical configurations, count recoverable canonical IDs, fail closed for incomplete history, include index and unignored working-tree records, permit unborn HEAD. Check feasibility before plan approval.
+12. **M3.2-12 (D07):** preflight and write-time safety; stop on write failure and retain created output, report residuals and manual recovery; no rollback (owner selected option A), journal or init force.
+13. **M3.2-13 (D08–D10):** refuse missing/invalid manifest even with force; all docs modes independent of Git; exits 0/1/2; per-guide successful updates retained, no global transaction; conservative interruption recovery.
+14. **M3.2-14 (D12):** exact default layout and custom root including tests/releases; fixed root config and independent docs/reqspindle guides, explicit discovery patterns, default policies.
+15. **M3.2-15 (D11/D13):** replace earlier coverage wording in decision 09 with existing descriptive undefined values only; no coverage/progress indicators. Empty valid collection may qualify under unchanged publication gates; official publication separately authorized. Allocate portal requirement to CMP-007/008.
+16. **M3.2-16:** command prerequisites, exit conventions, candidate text/JSON, verbose text only and semantic report equivalence, three-guide content mapping, split composite obligations, preserve IDs and draft status, explicit --version onboarding.
+
+## Draft normative contracts
+
+- [Transition](../architecture/m3-2-transition.md)
+- [CLI](../architecture/m3-2-cli.md)
+- [Initialization](../architecture/m3-2-init.md)
+- [Candidate IDs](../architecture/m3-2-next-id.md)
+- [Guides](../architecture/m3-2-guides.md)
+
+[Review findings and proposed dispositions](../reviews/m3-2-specification-review-response.md). No finding is independently closed yet. Detailed historical test inventory, structural validation, historical-search feasibility and independent re-review remain outstanding. Exact resource bounds and command-local diagnostic inventory remain design review obligations. No implementation authorization.
+
+Preserve offline/read-only guarantees for existing commands, supported platforms, package constraints and French content. No localization, multi-repository resolution, external placeholders, structured source-reference or semantic coverage assessment, evidence import/assessment, release/change impact, linked-worktree support, automatic engineering records or AGENTS.md edits, project Git workflow management or portal redesign.
 
 ## Acceptance planning (not executed)
 

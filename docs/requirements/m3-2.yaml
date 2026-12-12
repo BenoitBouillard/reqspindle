@@ -5,7 +5,7 @@ artifacts:
     title: "Installed version identification"
     status: draft
     tags: [M3.2]
-    description: "ReqSpindle shall provide a global version option that reports the installed tool version and exits successfully without reading project configuration, artifacts or Git."
+    description: "ReqSpindle shall provide --version as specified in m3-2-cli.md, reporting the installed product version without project or Git access."
     relationships:
       - {type: addresses, target: RSP-UC-026}
       - {type: addresses, target: RSP-UC-028}
@@ -15,7 +15,7 @@ artifacts:
     title: "Safe project initialization"
     status: draft
     tags: [M3.2]
-    description: "ReqSpindle shall provide an explicit, noninteractive initialization command that creates a valid single-source project configuration and a documented starter layout of empty YAML bundles and version-matched guides for a supplied project name and namespace at the root of an authorized ordinary Git worktree, including before its first commit."
+    description: "ReqSpindle shall initialize an authorized ordinary Git worktree including unborn HEAD, noninteractively, using the exact configuration, starter layout and guides specified in m3-2-init.md."
     relationships:
       - {type: addresses, target: RSP-UC-026}
       - {type: allocated_to, target: RSP-CMP-001}
@@ -25,7 +25,7 @@ artifacts:
     title: "Non-destructive initialization"
     status: draft
     tags: [M3.2]
-    description: "Initialization shall preflight all destinations before writing, reuse safe existing directories, preserve unrelated files including AGENTS.md, and refuse conflicting existing file destinations and unsafe paths without overwriting existing files, executing project content, accessing the network, creating fake artifacts or committing changes."
+    description: "Initialization shall preflight all destinations, reuse safe directories and refuse existing generated-file conflicts without creating or changing any destination, as specified in m3-2-init.md."
     relationships:
       - {type: addresses, target: RSP-UC-026}
       - {type: allocated_to, target: RSP-CMP-001}
@@ -35,7 +35,7 @@ artifacts:
     title: "Validation of a genuinely empty collection"
     status: draft
     tags: [M3.2]
-    description: "ReqSpindle shall accept a valid configured single-source Git project with a resolvable HEAD and zero eligible artifacts as a complete empty collection, with zero nodes and edges, provided discovery and all applicable validation checks succeed."
+    description: "ReqSpindle shall treat successful discovery of zero eligible artifacts as a complete empty graph with authoritative zero counts, retaining resolvable HEAD for validate/build and all applicable integrity, policy and waiver checks per m3-2-transition.md."
     relationships:
       - {type: addresses, target: RSP-UC-001}
       - {type: addresses, target: RSP-UC-026}
@@ -47,7 +47,7 @@ artifacts:
     title: "Empty YAML artifact bundles"
     status: draft
     tags: [M3.2]
-    description: "ReqSpindle shall accept an explicitly empty artifacts sequence in a supported YAML envelope without creating any artifact or suppressing schema, discovery or relationship errors in other inputs."
+    description: "ReqSpindle shall accept explicitly empty artifacts sequences in YAML schema 0.1 while preserving all other input obligations including exactly one Markdown artifact, per m3-2-transition.md."
     relationships:
       - {type: addresses, target: RSP-UC-001}
       - {type: addresses, target: RSP-UC-026}
@@ -68,7 +68,7 @@ artifacts:
     title: "Concise validation presentation"
     status: draft
     tags: [M3.2]
-    description: "ReqSpindle shall default to a concise human-readable validation view and offer --verbose for full policy details that avoids repeating the full effective-policy table while preserving the validation outcome, integrity, evaluation and diagnostic completeness, counts, emitted diagnostics and access to detailed policy information."
+    description: "ReqSpindle shall default to concise text validation and offer --verbose for detailed policies, with semantically identical evaluation, selected diagnostics, counts, severity, waivers, codes, locations and completeness/omission facts, preserving JSON and exits per m3-2-cli.md."
     relationships:
       - {type: addresses, target: RSP-UC-001}
       - {type: addresses, target: RSP-UC-015}
@@ -79,18 +79,20 @@ artifacts:
     title: "Candidate identifier discovery"
     status: draft
     tags: [M3.2]
-    description: "ReqSpindle shall provide a read-only, deterministic command that returns the next candidate identifier for a selected artifact type and authorized namespace (implicit only when unique), using the maximum observed numeric suffix plus one, starting at 001, including obsolete and historically deleted artifacts, with text and JSON output."
+    description: "ReqSpindle shall return an advisory candidate ID using canonical numeric maximum plus one (001 if none) for the selected type and authorized namespace, with deterministic text and versioned JSON outputs per m3-2-cli.md and m3-2-next-id.md."
     relationships:
       - {type: addresses, target: RSP-UC-002}
       - {type: addresses, target: RSP-UC-027}
       - {type: allocated_to, target: RSP-CMP-001}
       - {type: allocated_to, target: RSP-CMP-002}
+      - {type: addresses, target: RSP-UC-011}
+
   - id: RSP-REQ-208
     type: requirement
     title: "Identifier scope and uncertainty"
     status: draft
     tags: [M3.2]
-    description: "Identifier discovery shall disclose the eligible working-tree records including uncommitted records and history reachable from all local refs including branches, remote-tracking refs and tags that were checked, refuse to claim a safe candidate if the required scope could not be inspected, perform no network access or writes, and state that a candidate is not a reservation or guarantee against concurrent allocation or unseen history."
+    description: "Candidate discovery shall inspect canonical declarations in eligible working-tree and index snapshots and all locally reachable commit history under applicable historical configurations, including obsolete, deleted and recoverable invalid records, per m3-2-next-id.md."
     relationships:
       - {type: addresses, target: RSP-UC-027}
       - {type: allocated_to, target: RSP-CMP-001}
@@ -100,7 +102,7 @@ artifacts:
     title: "Version-matched quick start"
     status: draft
     tags: [M3.2]
-    description: "ReqSpindle shall ship version-matched onboarding documentation describing supported Python and Git environments, reproducible version-pinned installation from a Git URL and a local checkout, installation verification, updates, initial project setup, validation, portal generation and exit codes, and supported Git layouts including the HEAD prerequisite."
+    description: "ReqSpindle shall ship the version-matched Quick Start content specified in m3-2-guides.md, including command prerequisites, pinned installation, updates, validation and portal generation."
     relationships:
       - {type: addresses, target: RSP-UC-026}
       - {type: addresses, target: RSP-UC-028}
@@ -110,7 +112,7 @@ artifacts:
     title: "Runnable single-source example"
     status: draft
     tags: [M3.2]
-    description: "ReqSpindle shall provide a reproducible single-source example with instructions to initialize an independent Git checkout and validate French-language draft actors and use cases without requiring requirements, architecture or tests; future multi-source examples shall be clearly identified as illustrative until supported."
+    description: "ReqSpindle shall provide a runnable independent single-source French-language draft actor and use-case example separate from the empty starter project, without requiring requirements, architecture or tests; unsupported multi-source examples shall be illustrative."
     relationships:
       - {type: addresses, target: RSP-UC-026}
       - {type: addresses, target: RSP-UC-028}
@@ -120,19 +122,18 @@ artifacts:
     title: "Policy activation guidance"
     status: draft
     tags: [M3.2]
-    description: "ReqSpindle shall document with a concrete before-and-after example the interaction between contextual activation, explicit severity overrides and lifecycle status, including how to inspect effective policies during progressive adoption."
+    description: "The Engineering Guide shall document contextual policy activation, explicit severity overrides and lifecycle status with a concrete before-and-after example and effective-policy inspection."
     relationships:
       - {type: addresses, target: RSP-UC-013}
       - {type: addresses, target: RSP-UC-014}
       - {type: addresses, target: RSP-UC-028}
       - {type: allocated_to, target: RSP-CMP-001}
-      - {type: allocated_to, target: RSP-CMP-003}
   - id: RSP-REQ-212
     type: requirement
     title: "Reusable agent onboarding guidance"
     status: draft
     tags: [M3.2]
-    description: "ReqSpindle shall provide versioned, reusable human and coding-agent guidance for new and existing projects, covering canonical relationship directions, namespace and identifier governance, draft and approval boundaries, source provenance, missing information and untracked behavior, and the distinction between linked tests and executed evidence."
+    description: "The Engineering Guide and Agent Guide shall provide the versioned human and agent content allocated in m3-2-guides.md, including explicit approval boundaries, provenance, unknowns, ID governance and linked tests versus executed evidence."
     relationships:
       - {type: addresses, target: RSP-UC-002}
       - {type: addresses, target: RSP-UC-028}
@@ -142,18 +143,20 @@ artifacts:
     title: "Diagnostic message quality"
     status: draft
     tags: [M3.2]
-    description: "ReqSpindle shall use grammatically correct and actionable English diagnostic messages, including correcting the reported wording 'A actor needs'; message-only corrections shall preserve stable rule identifiers and semantics."
+    description: "ReqSpindle shall produce grammatically correct actionable English diagnostics, including correction of 'A actor needs', preserving rule identifiers and semantics; producer and presentation ownership follow m3-2-cli.md."
     relationships:
       - {type: addresses, target: RSP-UC-001}
       - {type: addresses, target: RSP-UC-015}
       - {type: allocated_to, target: RSP-CMP-004}
+      - {type: allocated_to, target: RSP-CMP-003}
+
 
   - id: RSP-REQ-214
     type: requirement
     title: "Configurable starter layout"
     status: draft
     tags: [M3.2]
-    description: "Initialization shall support --artifacts-dir to select a safe artifact root while retaining reqspindle.yaml at the Git root; starter collections shall be valid empty YAML envelopes."
+    description: "Initialization shall support --artifacts-dir and generate the exact default or custom artifact layout and discovery scope of m3-2-init.md, retaining root configuration and excluding guides."
     relationships:
       - {type: addresses, target: RSP-UC-026}
       - {type: addresses, target: RSP-UC-028}
@@ -165,7 +168,7 @@ artifacts:
     title: "Version-matched guide export"
     status: draft
     tags: [M3.2]
-    description: "ReqSpindle shall ship offline Quick Start, Engineering Guide and Agent Guide documents matching the installed version, export them during init and independently via docs with an optional output directory, and never modify AGENTS.md or overwrite existing files during ordinary export."
+    description: "ReqSpindle shall ship and export the three version-matched offline guides and initial manifest via init or docs, using the destinations and conflict rules in m3-2-guides.md."
     relationships:
       - {type: addresses, target: RSP-UC-026}
       - {type: addresses, target: RSP-UC-028}
@@ -176,7 +179,7 @@ artifacts:
     title: "Managed guide maintenance"
     status: draft
     tags: [M3.2]
-    description: "ReqSpindle shall track exported guide versions and fingerprints in a manifest, support docs --check and docs --update, restore missing guides and update unmodified managed guides while warning and preserving locally modified guides unless --update --force is explicitly requested. Forced replacements shall be reported; no interactive confirmation or automatic backup shall occur. Unrelated files and AGENTS.md shall remain unchanged and path safety shall apply in all modes. Export and check shall work outside Git without network access."
+    description: "ReqSpindle shall record last exported version and byte fingerprint for each fixed managed guide in a versioned manifest, validate it before managed operations and refuse missing or invalid manifests even with force, per m3-2-guides.md."
     relationships:
       - {type: addresses, target: RSP-UC-028}
       - {type: allocated_to, target: RSP-CMP-001}
@@ -186,8 +189,123 @@ artifacts:
     title: "Portal for empty and partial collections"
     status: draft
     tags: [M3.2]
-    description: "ReqSpindle shall generate a portal for valid empty and partial collections under existing integrity and publication rules, retain accessible empty catalogues, identify empty graphs explicitly, display N/A for undefined coverage and distinguish validation success from engineering completeness without synthesizing artifacts or regressing accepted M3.1 behavior."
+    description: "ReqSpindle shall generate full portals for complete empty and partial graphs under existing generation and publication rules, retain accessible empty catalogues and explicit empty graph states, distinguish authoritative zeros, unavailable values and undefined existing descriptive proportions, and introduce no coverage or progress assessment, per m3-2-transition.md."
     relationships:
       - {type: addresses, target: RSP-UC-026}
       - {type: addresses, target: RSP-UC-028}
       - {type: addresses, target: RSP-UC-003}
+      - {type: allocated_to, target: RSP-CMP-007}
+      - {type: allocated_to, target: RSP-CMP-008}
+
+  - id: RSP-REQ-218
+    type: requirement
+    title: "Safe new write operations"
+    status: draft
+    tags: [M3.2]
+    description: "Init and all docs modes shall enforce destination confinement and identity at write time, preserve unrelated files and AGENTS.md, prevent unsafe redirects, shared-identity modifications and concurrent clobbering, and never mutate Git metadata, index or refs, per m3-2-init.md."
+    relationships:
+      - {type: addresses, target: RSP-UC-026}
+      - {type: addresses, target: RSP-UC-028}
+      - {type: allocated_to, target: RSP-CMP-001}
+      - {type: allocated_to, target: RSP-CMP-002}
+
+  - id: RSP-REQ-219
+    type: requirement
+    title: "Initialization failure reporting"
+    status: draft
+    tags: [M3.2]
+    description: "After a write failure init shall stop immediately, retain invocation-created output without rollback, return failure and report created and incomplete paths with manual recovery guidance, per m3-2-init.md."
+    relationships:
+      - {type: addresses, target: RSP-UC-026}
+      - {type: allocated_to, target: RSP-CMP-001}
+
+  - id: RSP-REQ-220
+    type: requirement
+    title: "Complete candidate inspection"
+    status: draft
+    tags: [M3.2]
+    description: "Candidate discovery shall refuse a candidate when required historical or current inspection is incomplete, including shallow ancestry, missing objects, changed inputs or resource limits, and report scope and reasons per m3-2-next-id.md."
+    relationships:
+      - {type: addresses, target: RSP-UC-027}
+      - {type: allocated_to, target: RSP-CMP-001}
+      - {type: allocated_to, target: RSP-CMP-002}
+
+  - id: RSP-REQ-221
+    type: requirement
+    title: "Read-only advisory identifier discovery"
+    status: draft
+    tags: [M3.2]
+    description: "Candidate discovery shall operate offline without writes or Git mutations, support genuine unborn HEAD and disclose that no ID is reserved or guaranteed against concurrent allocation or unseen history, per m3-2-next-id.md."
+    relationships:
+      - {type: addresses, target: RSP-UC-027}
+      - {type: allocated_to, target: RSP-CMP-001}
+      - {type: allocated_to, target: RSP-CMP-002}
+
+  - id: RSP-REQ-222
+    type: requirement
+    title: "Read-only guide checking"
+    status: draft
+    tags: [M3.2]
+    description: "Docs --check shall report per-guide current, outdated, missing or modified state without writes and return the aggregate outcome specified in m3-2-guides.md and m3-2-cli.md."
+    relationships:
+      - {type: addresses, target: RSP-UC-028}
+      - {type: allocated_to, target: RSP-CMP-001}
+
+  - id: RSP-REQ-223
+    type: requirement
+    title: "Conservative guide updating"
+    status: draft
+    tags: [M3.2]
+    description: "Docs --update shall restore missing managed guides and replace outdated unmodified guides, preserve local edits with warnings and report mixed outcomes per m3-2-guides.md."
+    relationships:
+      - {type: addresses, target: RSP-UC-028}
+      - {type: allocated_to, target: RSP-CMP-001}
+
+  - id: RSP-REQ-224
+    type: requirement
+    title: "Explicit forced guide replacement"
+    status: draft
+    tags: [M3.2]
+    description: "Docs --update --force shall replace and report locally modified managed guides only, without prompts or backups, preserving manifest/path safety; force shall be rejected outside update and potential uncommitted edit loss documented."
+    relationships:
+      - {type: addresses, target: RSP-UC-028}
+      - {type: allocated_to, target: RSP-CMP-001}
+
+  - id: RSP-REQ-225
+    type: requirement
+    title: "Guide maintenance failure and independence"
+    status: draft
+    tags: [M3.2]
+    description: "Guide operations shall work offline outside Git; update shall record successful replacements per guide, stop on operational failure without global rollback, preserve prior fingerprints for unchanged guides and conservatively handle interrupted state per m3-2-guides.md."
+    relationships:
+      - {type: addresses, target: RSP-UC-028}
+      - {type: allocated_to, target: RSP-CMP-001}
+
+  - id: RSP-REQ-226
+    type: requirement
+    title: "New CLI outcome contract"
+    status: draft
+    tags: [M3.2]
+    description: "New commands shall expose the prerequisites, option combinations, stdout/stderr and exit outcomes of m3-2-cli.md while preserving existing command contracts except explicitly superseded behavior."
+    relationships:
+      - {type: addresses, target: RSP-UC-026}
+      - {type: addresses, target: RSP-UC-027}
+      - {type: addresses, target: RSP-UC-028}
+      - {type: allocated_to, target: RSP-CMP-001}
+
+  - id: RSP-REQ-227
+    type: requirement
+    title: "Explicit runtime transition"
+    status: draft
+    tags: [M3.2]
+    description: "M3.2 shall implement only the explicit successor obligations in m3-2-transition.md, preserve unaffected historical obligations and document asymmetric schema compatibility, retired diagnostic identity and empty publication consequences."
+    relationships:
+      - {type: addresses, target: RSP-UC-001}
+      - {type: addresses, target: RSP-UC-003}
+      - {type: addresses, target: RSP-UC-026}
+      - {type: allocated_to, target: RSP-CMP-001}
+      - {type: allocated_to, target: RSP-CMP-002}
+      - {type: allocated_to, target: RSP-CMP-003}
+      - {type: allocated_to, target: RSP-CMP-004}
+      - {type: allocated_to, target: RSP-CMP-007}
+      - {type: allocated_to, target: RSP-CMP-010}
