@@ -285,14 +285,14 @@
               "type": "object",
               "properties": {
                 "maximum": {
-                  "const": 67108864
+                  "const": 134217728
                 },
                 "observed": {
                   "anyOf": [
                     {
                       "type": "integer",
                       "minimum": 0,
-                      "maximum": 67108864
+                      "maximum": 134217728
                     },
                     {
                       "type": "null"
@@ -680,6 +680,31 @@
                 "observed"
               ],
               "additionalProperties": false
+            },
+            "pack_catalog_entries": {
+              "type": "object",
+              "properties": {
+                "maximum": {
+                  "const": 2000000
+                },
+                "observed": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2000000
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "maximum",
+                "observed"
+              ],
+              "additionalProperties": false
             }
           },
           "required": [
@@ -703,7 +728,8 @@
             "slice_bytes",
             "frame_work_bytes",
             "parser_events",
-            "file_parser_events"
+            "file_parser_events",
+            "pack_catalog_entries"
           ],
           "additionalProperties": false
         },
