@@ -3,7 +3,7 @@ artifacts:
   - id: RSP-REQ-200
     type: requirement
     title: "Installed version identification"
-    status: draft
+    status: approved
     tags: [M3.2]
     description: "ReqSpindle shall provide --version as specified in m3-2-cli.md, reporting the installed product version without project or Git access."
     relationships:
@@ -13,7 +13,7 @@ artifacts:
   - id: RSP-REQ-201
     type: requirement
     title: "Safe project initialization"
-    status: draft
+    status: approved
     tags: [M3.2]
     description: "ReqSpindle shall initialize an authorized ordinary Git worktree including unborn HEAD, noninteractively, using the exact configuration, starter layout and guides specified in m3-2-init.md."
     relationships:
@@ -23,7 +23,7 @@ artifacts:
   - id: RSP-REQ-202
     type: requirement
     title: "Non-destructive initialization"
-    status: draft
+    status: approved
     tags: [M3.2]
     description: "Initialization shall preflight all destinations, reuse safe directories and refuse existing generated-file conflicts without creating or changing any destination, as specified in m3-2-init.md."
     relationships:
@@ -33,7 +33,7 @@ artifacts:
   - id: RSP-REQ-203
     type: requirement
     title: "Validation of a genuinely empty collection"
-    status: draft
+    status: approved
     tags: [M3.2]
     description: "ReqSpindle shall treat successful discovery of zero eligible artifacts as a complete empty graph with zero artifact records, nodes and edges, preserving authoritative file, diagnostic and policy populations, resolvable HEAD for validate/build and applicable integrity, policy and waiver checks per m3-2-transition.md."
     relationships:
@@ -45,7 +45,7 @@ artifacts:
   - id: RSP-REQ-204
     type: requirement
     title: "Empty YAML artifact bundles"
-    status: draft
+    status: approved
     tags: [M3.2]
     description: "ReqSpindle shall accept explicitly empty artifacts sequences in YAML schema 0.1 while preserving all other input obligations including exactly one Markdown artifact, per m3-2-transition.md."
     relationships:
@@ -56,7 +56,7 @@ artifacts:
   - id: RSP-REQ-205
     type: requirement
     title: "Diagnostic severity in text output"
-    status: draft
+    status: approved
     tags: [M3.2]
     description: "For each emitted diagnostic, the human-readable validation report shall identify its original severity and distinguish a waived policy violation from an unwaived one."
     relationships:
@@ -66,7 +66,7 @@ artifacts:
   - id: RSP-REQ-206
     type: requirement
     title: "Concise validation presentation"
-    status: draft
+    status: approved
     tags: [M3.2]
     description: "ReqSpindle shall default to concise text validation and offer --verbose for detailed policies, with semantically identical evaluation, selected diagnostics, counts, severity, waivers, codes, locations and completeness/omission facts, preserving JSON and exits per m3-2-cli.md."
     relationships:
@@ -77,7 +77,7 @@ artifacts:
   - id: RSP-REQ-207
     type: requirement
     title: "Candidate identifier discovery"
-    status: draft
+    status: approved
     tags: [M3.2]
     description: "ReqSpindle shall return an advisory candidate ID using canonical numeric maximum plus one (001 if none) for the selected type and authorized namespace, with deterministic text and versioned JSON outputs per m3-2-cli.md and m3-2-next-id.md."
     relationships:
@@ -90,7 +90,7 @@ artifacts:
   - id: RSP-REQ-208
     type: requirement
     title: "Identifier scope and uncertainty"
-    status: draft
+    status: approved
     tags: [M3.2]
     description: "Candidate discovery shall inspect canonical declarations in eligible working-tree files, the index using the union of current and valid indexed configuration scopes (current alone if indexed config absent), and all locally reachable commit history with a present valid historical configuration, including obsolete, deleted and reliably identifiable invalid records, using strict envelope parsing and ID-based type selection per m3-2-next-id.md. Configuration-free historical commits are excluded."
     relationships:
@@ -100,7 +100,7 @@ artifacts:
   - id: RSP-REQ-209
     type: requirement
     title: "Version-matched quick start"
-    status: draft
+    status: approved
     tags: [M3.2]
     description: "ReqSpindle shall ship the version-matched Quick Start content specified in m3-2-guides.md, including command prerequisites, pinned installation, updates, validation and portal generation."
     relationships:
@@ -110,7 +110,7 @@ artifacts:
   - id: RSP-REQ-210
     type: requirement
     title: "Runnable single-source example"
-    status: draft
+    status: approved
     tags: [M3.2]
     description: "ReqSpindle shall provide a runnable independent single-source French-language draft actor and use-case example separate from the empty starter project, without requiring requirements, architecture or tests; unsupported multi-source examples shall be illustrative."
     relationships:
@@ -120,7 +120,7 @@ artifacts:
   - id: RSP-REQ-211
     type: requirement
     title: "Policy activation guidance"
-    status: draft
+    status: approved
     tags: [M3.2]
     description: "The Engineering Guide shall document contextual policy activation, explicit severity overrides and lifecycle status with a concrete before-and-after example and effective-policy inspection."
     relationships:
@@ -131,7 +131,7 @@ artifacts:
   - id: RSP-REQ-212
     type: requirement
     title: "Reusable agent onboarding guidance"
-    status: draft
+    status: approved
     tags: [M3.2]
     description: "The Engineering Guide and Agent Guide shall provide the versioned human and agent content allocated in m3-2-guides.md, including explicit approval boundaries, provenance, unknowns, ID governance and linked tests versus executed evidence."
     relationships:
@@ -141,7 +141,7 @@ artifacts:
   - id: RSP-REQ-213
     type: requirement
     title: "Diagnostic message quality"
-    status: draft
+    status: approved
     tags: [M3.2]
     description: "ReqSpindle shall produce grammatically correct actionable English diagnostics, including correction of 'A actor needs', preserving rule identifiers and semantics; producer and presentation ownership follow m3-2-cli.md."
     relationships:
@@ -154,7 +154,7 @@ artifacts:
   - id: RSP-REQ-214
     type: requirement
     title: "Configurable starter layout"
-    status: draft
+    status: approved
     tags: [M3.2]
     description: "Initialization shall support --artifacts-dir and generate the exact default or custom artifact layout and discovery scope of m3-2-init.md, retaining root configuration and excluding guides."
     relationships:
@@ -166,7 +166,7 @@ artifacts:
   - id: RSP-REQ-215
     type: requirement
     title: "Version-matched guide export"
-    status: draft
+    status: approved
     tags: [M3.2]
     description: "ReqSpindle shall ship and export the three version-matched offline guides and initial manifest via init or docs, using the destinations and conflict rules in m3-2-guides.md."
     relationships:
@@ -177,7 +177,7 @@ artifacts:
   - id: RSP-REQ-216
     type: requirement
     title: "Managed guide maintenance"
-    status: draft
+    status: approved
     tags: [M3.2]
     description: "ReqSpindle shall record last exported version and byte fingerprint for each fixed managed guide in a versioned manifest, validate it before managed operations and refuse missing or invalid manifests even with force, per m3-2-guides.md."
     relationships:
@@ -187,7 +187,7 @@ artifacts:
   - id: RSP-REQ-217
     type: requirement
     title: "Portal for empty and partial collections"
-    status: draft
+    status: approved
     tags: [M3.2]
     description: "ReqSpindle shall generate full portals for complete empty and partial graphs under existing generation and publication rules, retain accessible empty catalogues and explicit empty graph states, distinguish authoritative zeros, unavailable values and undefined existing descriptive proportions, and introduce no coverage or progress assessment, per m3-2-transition.md."
     relationships:
@@ -200,7 +200,7 @@ artifacts:
   - id: RSP-REQ-218
     type: requirement
     title: "Safe new write operations"
-    status: draft
+    status: approved
     tags: [M3.2]
     description: "Init and all docs modes shall enforce destination and ancestor confinement and identity at write time, preserve unrelated files and AGENTS.md, prevent unsafe redirects, shared-identity modifications and concurrent clobbering, recheck observed guide content and manifest state before managed replacements, and never mutate Git metadata, index or refs, per m3-2-init.md and m3-2-guides.md."
     relationships:
@@ -212,7 +212,7 @@ artifacts:
   - id: RSP-REQ-219
     type: requirement
     title: "Initialization failure reporting"
-    status: draft
+    status: approved
     tags: [M3.2]
     description: "After a write failure init shall stop immediately, retain invocation-created output without rollback, return failure and report created and incomplete paths with manual recovery guidance, per m3-2-init.md."
     relationships:
@@ -222,7 +222,7 @@ artifacts:
   - id: RSP-REQ-220
     type: requirement
     title: "Complete candidate inspection"
-    status: draft
+    status: approved
     tags: [M3.2]
     description: "Candidate discovery shall refuse a candidate when required historical or current inspection is incomplete, including shallow ancestry, missing required objects, unresolved index conflicts, invalid relevant configurations/envelopes, changed inputs or resource limits, and report scope and reasons per m3-2-next-id.md."
     relationships:
@@ -233,7 +233,7 @@ artifacts:
   - id: RSP-REQ-221
     type: requirement
     title: "Read-only advisory identifier discovery"
-    status: draft
+    status: approved
     tags: [M3.2]
     description: "Candidate discovery shall operate offline without writes or Git mutations, support genuine unborn HEAD and disclose that no ID is reserved or guaranteed against concurrent allocation, unseen history or declarations outside the configured scope including configuration-free historical commits, per m3-2-next-id.md."
     relationships:
@@ -244,7 +244,7 @@ artifacts:
   - id: RSP-REQ-222
     type: requirement
     title: "Read-only guide checking"
-    status: draft
+    status: approved
     tags: [M3.2]
     description: "Docs --check shall report per-guide current, outdated, missing or modified state without writes and return the aggregate outcome specified in m3-2-guides.md and m3-2-cli.md."
     relationships:
@@ -254,7 +254,7 @@ artifacts:
   - id: RSP-REQ-223
     type: requirement
     title: "Conservative guide updating"
-    status: draft
+    status: approved
     tags: [M3.2]
     description: "Docs --update shall restore missing managed guides and replace outdated unmodified guides, preserve local edits with warnings and report mixed outcomes, stopping on detected concurrent content or manifest changes without overwriting conflicting state, per m3-2-guides.md."
     relationships:
@@ -264,7 +264,7 @@ artifacts:
   - id: RSP-REQ-224
     type: requirement
     title: "Explicit forced guide replacement"
-    status: draft
+    status: approved
     tags: [M3.2]
     description: "Docs --update --force shall perform ordinary guide update behavior and additionally replace and report locally modified recognized managed guides, without prompts or backups, preserving manifest, concurrent-state and destination safety; force shall be rejected outside update and potential uncommitted edit loss documented."
     relationships:
@@ -274,7 +274,7 @@ artifacts:
   - id: RSP-REQ-225
     type: requirement
     title: "Guide maintenance failure and independence"
-    status: draft
+    status: approved
     tags: [M3.2]
     description: "Guide operations shall work offline outside Git; update shall record successful replacements per guide, stop on operational failure without global rollback, preserve prior fingerprints for unchanged guides and conservatively handle interrupted state per m3-2-guides.md."
     relationships:
@@ -284,7 +284,7 @@ artifacts:
   - id: RSP-REQ-226
     type: requirement
     title: "New CLI outcome contract"
-    status: draft
+    status: approved
     tags: [M3.2]
     description: "New commands shall expose the prerequisites, option combinations, stdout/stderr and exit outcomes of m3-2-cli.md while preserving existing command contracts except explicitly superseded behavior."
     relationships:
@@ -296,7 +296,7 @@ artifacts:
   - id: RSP-REQ-227
     type: requirement
     title: "Explicit runtime transition"
-    status: draft
+    status: approved
     tags: [M3.2]
     description: "M3.2 shall implement only the explicit successor obligations in m3-2-transition.md, preserve unaffected historical obligations and document asymmetric schema compatibility, retired diagnostic identity and empty publication consequences."
     relationships:
