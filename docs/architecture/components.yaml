@@ -18,8 +18,8 @@ artifacts:
   - id: RSP-CMP-004
     type: component
     title: Engineering report generation
-    status: draft
-    description: Owns M1/M2 canonical public reports, exact count handoff and bounded restitution. M3 consumes committed restitution facts; static rendering belongs exclusively to CMP-007.
+    status: approved
+    description: Owns deterministic engineering report construction, versioned serialization, text presentation and bounded diagnostic restitution. Preserves authoritative evaluation outcomes, exact counts, diagnostic identities, completeness and omission information. Qualifies report and graph availability according to the applicable output contracts and provides established restitution facts to downstream consumers. Does not recompute engineering semantics or generate static portal content.
   - id: RSP-CMP-005
     type: component
     title: Verification assessment
