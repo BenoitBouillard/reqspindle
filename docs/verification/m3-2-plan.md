@@ -48,3 +48,11 @@ Suggested implementation fixture families are tests/m32/test_cli.py, test_empty.
 - RSP-UC-028: 209–213 and 200 through export, maintenance, bounded adoption, policy activation and full/diagnostic portal consultation.
 
 See [historical inventory and successor mapping](m3-2-regression.md). The verification lead checks coverage against the approved gates and preserves platform obligations. Any unavailable required capability stays incomplete in evidence.
+
+## Required final selection
+
+Use the installed candidate `python -m pytest --collect-only -q tests/m2 tests/m3 tests/m32` to capture a node manifest and fail the release evidence gate if any required path or new subcase is absent. Then execute `python -m pytest -q -rs tests/m2 tests/m3 tests/m32`. The repository default selects only tests/m2. Prior M1 nodes are incorporated through the current M2 adapter per the [exact mapping](m3-2-regression.md). Keep the pinned M1 suite/evidence for its historical release.
+
+Run `npm --prefix frontend run typecheck`, `npm --prefix frontend run build` and `npm --prefix frontend test` before rebuilding the wheel if generated assets change. Generate the mixed, paginated and clipped repositories using `python scripts/m3_acceptance_fixture.py <fresh-root>` with no flag, `--catalogue-pages` and `--clipped` respectively. Commit each fixture, build with the installed candidate into distinct explicit destinations, and run `node frontend/test/portal-smoke.mjs <generated-output>` on each with `RSP_BROWSER_EXECUTABLE` set to the selected Chrome and respectively `RSP_ACCEPTANCE=1`, `RSP_CATALOGUE_PAGES=1`, `RSP_DIAGNOSTIC=1`. The smoke harness includes its explorer checks. Execute the new installed empty-portal browser procedure and root/nested offline controls in 212, to be exposed as `frontend/test/m32-empty-smoke.mjs`, and record package/portal canonical and inventory evidence using existing verification harnesses. Execute the manual guide reading, adoption, publication boundary review and portal presentation checks in the subcases. Check mandatory mode presence explicitly. Reuse earlier revision evidence only under the accepted execution policy.
+
+The [fixture and oracle subcases](m3-2-subcases.md) refine all fourteen definitions and identify automation, manual review and evidence. Planning timings are descriptive and impose no latency criterion.

@@ -10,6 +10,7 @@ artifacts:
     description: "M3.2 acceptance procedure. Installed version and command boundaries."
     steps:
       - "From outside Git and without Git on PATH invoke version, help, rules, policies with valid config and all docs modes. Exercise every invalid CLI combination and compare accepted prior command syntax, exits and streams."
+      - "Execute the mandatory fixture and oracle extensions for RSP-TST-200 in docs/verification/m3-2-subcases.md and record its evidence."
     expected:
       - "Version is exactly the installed version plus LF, help succeeds, rules/policies and docs have the specified independence. Usage failures exit 2 with stderr and empty stdout. Validate/build still refuse unresolved HEAD."
     relationships:
@@ -25,6 +26,7 @@ artifacts:
     description: "M3.2 acceptance procedure. Default and custom starter."
     steps:
       - "Init an unborn ordinary repo with pre-existing safe directories, AGENTS.md and unrelated sentinels. Repeat in a fresh repo with engineering as artifacts-dir. Compare exact paths, config, nine YAML bundles, guide bytes and manifest. Retry, collide one destination, and try a root overlapping guide scope."
+      - "Execute the mandatory fixture and oracle extensions for RSP-TST-201 in docs/verification/m3-2-subcases.md and record its evidence."
     expected:
       - "Only the exact approved outputs are added, no fabricated artifacts or Git mutation. Conflicts and disallowed destinations exit 1 with unchanged tree. Bad inputs exit 2."
     relationships:
@@ -44,6 +46,7 @@ artifacts:
     description: "M3.2 acceptance procedure. Write confinement and partial init."
     steps:
       - "Inject symlink, junction where available, Git metadata/nested repository, moved ancestor, competing create and injected write failure after each publication boundary; inventory identities and bytes outside/inside target before and after."
+      - "Execute the mandatory fixture and oracle extensions for RSP-TST-202 in docs/verification/m3-2-subcases.md and record its evidence."
     expected:
       - "Preflight failures write nothing. Recheck refuses observed redirects/conflicts. A failed write stops with exit 2, lists created/incomplete paths and recovery, retains partial outputs without rollback; unrelated bytes and Git state remain intact."
     relationships:
@@ -61,6 +64,7 @@ artifacts:
     description: "M3.2 acceptance procedure. Empty discovery and YAML compatibility."
     steps:
       - "Commit fixtures with zero eligible files, nine selected empty bundles and one nonempty legacy bundle. Add valid waiver hygiene and policy fixtures. Independently test malformed/absent artifact keys, empty or multiple Markdown records, unreadable/unsafe files and unborn HEAD."
+      - "Execute the mandatory fixture and oracle extensions for RSP-TST-203 in docs/verification/m3-2-subcases.md and record its evidence."
     expected:
       - "Complete empty reports have valid integrity and zero graph populations, with exact file counts zero/nine respectively and preserved policy and waiver semantics. Historical valid inputs still work; only YAML cardinality relaxes. Unavailable inputs never produce a complete empty graph."
     relationships:
@@ -77,6 +81,7 @@ artifacts:
     description: "M3.2 acceptance procedure. Text restitution and grammar."
     steps:
       - "Run concise, verbose and JSON over the same warning, error, waived, clipped, invalid and failure fixtures. Check actor rule and emitted message text. Reject verbose JSON."
+      - "Execute the mandatory fixture and oracle extensions for RSP-TST-204 in docs/verification/m3-2-subcases.md and record its evidence."
     expected:
       - "Concise omits full policy table; verbose shows detail. Exit, selected diagnostic identities, logical locations, severity, waived status, counts and completeness agree. Actor grammar is corrected with rule identity and semantics unchanged."
     relationships:
@@ -95,6 +100,7 @@ artifacts:
     description: "M3.2 acceptance procedure. Candidate scope and declaration extraction."
     steps:
       - "Construct independent oracle fixtures for tracked/ignored and untracked paths, stage-only changes, staged/current include union and absent indexed config. Include obsolete highest ID, moved namespace, wrong authored type, invalid semantic fields, duplicates, malformed IDs and mentions. Try ambiguous namespace, empty population and exact very large suffix."
+      - "Execute the mandatory fixture and oracle extensions for RSP-TST-205 in docs/verification/m3-2-subcases.md and record its evidence."
     expected:
       - "Each population contributes its independently expected maximum. Obsolete and reliably identifiable invalid records count by canonical ID, mentions do not. Candidate advances exactly and starts at 001. Results are read-only and disclose all approved advisory limits."
     relationships:
@@ -113,6 +119,7 @@ artifacts:
     description: "M3.2 acceptance procedure. Selected refs and configuration."
     steps:
       - "Use main, remote symref, nested annotated and lightweight tags and detached HEAD. Put larger IDs only in an unselected ancestor and excluded stash/notes/pull/custom/reflog refs. Tag the old ancestor in a second run. Add configuration-free and differently configured selected refs; add a proven non-commit tag."
+      - "Execute the mandatory fixture and oracle extensions for RSP-TST-206 in docs/verification/m3-2-subcases.md and record its evidence."
     expected:
       - "Ancestor-only and excluded-only records never count. Tagged old record newly counts. Configuration-free snapshot is skipped and reported. Per-snapshot eligibility is exact; multiple refs at one OID retain ref rows with one snapshot inspection. Non-commit tag is reported with null commit."
     relationships:
@@ -130,6 +137,7 @@ artifacts:
     description: "M3.2 acceptance procedure. Offline incomplete scope and limits."
     steps:
       - "Run shallow with complete selected objects and with removed required commit/tag/tree/config/blob objects. Add partial clone with a transport tripwire, corrupt configurations/envelopes, unknown formats, nonzero index stage outside the includes and each one-over-bound limit via test seam. Include pre-enumeration operational failure."
+      - "Execute the mandatory fixture and oracle extensions for RSP-TST-207 in docs/verification/m3-2-subcases.md and record its evidence."
     expected:
       - "Shallow complete succeeds. Missing required objects, unreliable inputs, index conflicts and limits produce deterministic incomplete/1 and no candidate; invalid current input/unsafe Git produces failure/2. Tripwire stays silent and no Git or source mutation occurs."
     relationships:
@@ -148,6 +156,7 @@ artifacts:
     description: "M3.2 acceptance procedure. Concurrent candidate observations and bounded wire output."
     steps:
       - "Pause at recheck; independently change/add/delete required refs, retarget symbolic remote HEAD, change detached HEAD to another already selected commit or change mode with same OID, edit worktree/config/index/ignore inputs or change discovery. Also use unchanged refs over restitution cap and inject output failures."
+      - "Execute the mandatory fixture and oracle extensions for RSP-TST-208 in docs/verification/m3-2-subcases.md and record its evidence."
     expected:
       - "Observed changes refuse, including F32 even with unchanged snapshot set. Stable runs with clipped refs remain complete and return the exact candidate and omission count. Unknown inventory differs from empty; enforce deterministic strict schema and JSON/text streams. Failure sends no candidate."
     relationships:
@@ -165,6 +174,7 @@ artifacts:
     description: "M3.2 acceptance procedure. Packaged guide content and adoption."
     steps:
       - "Install the candidate wheel outside checkout. Export guides with network unavailable. Follow pinned installation instructions in a separate setup fixture and use the standalone French example, then adopt a bounded slice of an existing project. Exercise policies before and after context, override and status changes."
+      - "Execute the mandatory fixture and oracle extensions for RSP-TST-209 in docs/verification/m3-2-subcases.md and record its evidence."
     expected:
       - "Guide bytes/version and manifest match the package. French actor/use-case-only example builds and validates. Guidance covers prerequisites, sources, approval, provenance, uncertainty, retained obsolete records, historic non-reuse and branch coordination, distinguishing test links from execution and structural validity from completeness."
     relationships:
@@ -184,6 +194,7 @@ artifacts:
     description: "M3.2 acceptance procedure. Manifest and read-only state checks."
     steps:
       - "Export outside Git and produce mixed current/outdated/missing/modified states, including modified bytes equal to installed bytes. Run check, then try missing, duplicate-key, corrupt, extra-entry and unsupported manifests with check/update/force."
+      - "Execute the mandatory fixture and oracle extensions for RSP-TST-210 in docs/verification/m3-2-subcases.md and record its evidence."
     expected:
       - "Fixed names and per-file last-exported SHA/version are exact. Check writes nothing, reports each state and returns 0 only for all-current. Invalid/missing manifests refuse every managed mode with exit 2, unchanged state and manual recovery."
     relationships:
@@ -203,6 +214,7 @@ artifacts:
     description: "M3.2 acceptance procedure. Conservative and forced guide maintenance."
     steps:
       - "Update a mixed fixture, then force update. Pause before replacement and before manifest publication to change guide or manifest, including in force. Introduce links, shared inode and redirect controls. Fail and interrupt between guide and manifest writes."
+      - "Execute the mandatory fixture and oracle extensions for RSP-TST-211 in docs/verification/m3-2-subcases.md and record its evidence."
     expected:
       - "Missing is restored and outdated replaced; edits preserved with exit 1 unless forced. Force retains safety and reports replaced edits without backup/prompt. Stop on observed conflict or operational failure, keep earlier successes and old hashes for unrecorded/preserved guides; no changed state overwritten when conflict is observed."
     relationships:
@@ -222,6 +234,7 @@ artifacts:
     description: "M3.2 acceptance procedure. Full portal and existing gates."
     steps:
       - "Build complete empty and partial graphs for each validated/integrity_valid/diagnostic_allowed policy with clean and dirty provenance and clean requirement on/off, including a valid graph with blocking policy errors. Contrast invalid graph and operational failure. Consult in Chrome on local HTTP root and prefix."
+      - "Execute the mandatory fixture and oracle extensions for RSP-TST-212 in docs/verification/m3-2-subcases.md and record its evidence."
     expected:
       - "Gate outcomes follow existing truth table. Full portal shows accessible empty catalogues, graphs, zero counts and N/A for undefined proportions; diagnostic-only data remains explicitly unavailable. No new coverage or progress. Network stays local."
     relationships:
@@ -238,6 +251,7 @@ artifacts:
     description: "M3.2 acceptance procedure. Schema, catalogue and historical transition."
     steps:
       - "Validate released fixtures against candidate schema and candidate empty envelopes against v0.3.1. Compare 43-entry catalogue identities/capabilities and consumer handling of retained historical NO_ARTIFACTS with new active diagnostics. Execute applicable inventory and successor fixtures in verification plan."
+      - "Execute the mandatory fixture and oracle extensions for RSP-TST-213 in docs/verification/m3-2-subcases.md and record its evidence."
     expected:
       - "Only documented asymmetry and exact successor deltas occur. Existing report 0.2 consumers retain authority and available data. NO_ARTIFACTS remains inactive with compatible descriptive fields. Preserve unaffected regression assertions."
     relationships:

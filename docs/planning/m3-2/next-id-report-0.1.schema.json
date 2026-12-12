@@ -480,6 +480,206 @@
                 "observed"
               ],
               "additionalProperties": false
+            },
+            "pack_pairs": {
+              "type": "object",
+              "properties": {
+                "maximum": {
+                  "const": 4096
+                },
+                "observed": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 4096
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "maximum",
+                "observed"
+              ],
+              "additionalProperties": false
+            },
+            "inventory_entries": {
+              "type": "object",
+              "properties": {
+                "maximum": {
+                  "const": 100000
+                },
+                "observed": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 100000
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "maximum",
+                "observed"
+              ],
+              "additionalProperties": false
+            },
+            "packed_chain_frames": {
+              "type": "object",
+              "properties": {
+                "maximum": {
+                  "const": 64
+                },
+                "observed": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 64
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "maximum",
+                "observed"
+              ],
+              "additionalProperties": false
+            },
+            "packed_work_bytes": {
+              "type": "object",
+              "properties": {
+                "maximum": {
+                  "const": 536870912
+                },
+                "observed": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 536870912
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "maximum",
+                "observed"
+              ],
+              "additionalProperties": false
+            },
+            "slice_bytes": {
+              "type": "object",
+              "properties": {
+                "maximum": {
+                  "const": 16777216
+                },
+                "observed": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 16777216
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "maximum",
+                "observed"
+              ],
+              "additionalProperties": false
+            },
+            "frame_work_bytes": {
+              "type": "object",
+              "properties": {
+                "maximum": {
+                  "const": 16777216
+                },
+                "observed": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 16777216
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "maximum",
+                "observed"
+              ],
+              "additionalProperties": false
+            },
+            "parser_events": {
+              "type": "object",
+              "properties": {
+                "maximum": {
+                  "const": 2000000
+                },
+                "observed": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2000000
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "maximum",
+                "observed"
+              ],
+              "additionalProperties": false
+            },
+            "file_parser_events": {
+              "type": "object",
+              "properties": {
+                "maximum": {
+                  "const": 100000
+                },
+                "observed": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 100000
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "maximum",
+                "observed"
+              ],
+              "additionalProperties": false
             }
           },
           "required": [
@@ -495,7 +695,15 @@
             "declarations",
             "report_bytes",
             "report_refs",
-            "report_diagnostics"
+            "report_diagnostics",
+            "pack_pairs",
+            "inventory_entries",
+            "packed_chain_frames",
+            "packed_work_bytes",
+            "slice_bytes",
+            "frame_work_bytes",
+            "parser_events",
+            "file_parser_events"
           ],
           "additionalProperties": false
         },
@@ -527,7 +735,31 @@
         "limits",
         "omitted_diagnostic_count"
       ],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "complete": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "working_tree": {
+                "const": true
+              },
+              "index": {
+                "const": true
+              },
+              "selected_commit_snapshots": {
+                "const": true
+              }
+            }
+          }
+        }
+      ]
     },
     "diagnostics": {
       "type": "array",
@@ -554,7 +786,8 @@
               "LIMIT_EXCEEDED",
               "OBSERVED_STATE_CHANGED",
               "NON_COMMIT_TAG",
-              "REPORT_FAILED"
+              "REPORT_FAILED",
+              "SNAPSHOT_PATH_UNSAFE"
             ]
           },
           "message": {
