@@ -47,6 +47,7 @@ jobs:
           python -m pip install 'build==1.6.1' 'pytest==9.2.0' 'setuptools==82.0.1'
           python -m build --no-isolation --wheel --outdir evidence/wheel
           python -c 'from pathlib import Path; import hashlib; p, = Path("evidence/wheel").glob("*.whl"); print(hashlib.sha256(p.read_bytes()).hexdigest(), p.name)' > evidence/wheel.sha256
+          cat evidence/git.txt evidence/git-version.txt evidence/platform.txt evidence/filesystem.txt evidence/wheel.sha256
           python -m pip install evidence/wheel/*.whl
           python -m pytest -q -rs tests/m32/test_onboarding.py --junitxml=evidence/junit.xml | tee evidence/pytest.txt
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

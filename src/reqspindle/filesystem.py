@@ -47,7 +47,10 @@ if os.name == "nt":
         # Open the final entry itself. Denying share-delete pins the name
         # while callers inspect it and open descendants.
         flags = 0x00200000 | (0x02000000 if directory else 0)
-        handle = _create(str(path), 0x80 if directory else 0x80000000, 3, None, 3, flags, None)
+        # Attribute-only access does not enforce Windows file sharing. Request
+        # FILE_LIST_DIRECTORY so denying FILE_SHARE_DELETE actually pins the directory.
+        access = 0x81 if directory else 0x80000000
+        handle = _create(str(path), access, 3, None, 3, flags, None)
         if handle == _invalid:
             raise ctypes.WinError(ctypes.get_last_error())
         try:
