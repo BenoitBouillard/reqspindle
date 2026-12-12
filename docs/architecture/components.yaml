@@ -13,9 +13,8 @@ artifacts:
   - id: RSP-CMP-003
     type: component
     title: Artifact validation and graph
-    status: draft
-    description: Checks normalized records and typed edges and computes incoming adjacency and traceability
-      views. In M2 owns shared rule catalogue, declaration validation, effective settings, SCCs and policy evaluation.
+    status: approved
+    description: Owns structural and semantic validation of engineering artifacts and relationships, normalized graph construction and derived incoming references. Owns the engineering rule catalogue, policy configuration semantics, effective policy resolution, waiver validation and policy evaluation. Produces authoritative integrity, evaluation completeness, policy outcomes, waiver usage and diagnostic facts for downstream consumers. Remains independent of report serialization, presentation and rendering.
   - id: RSP-CMP-004
     type: component
     title: Engineering report generation
