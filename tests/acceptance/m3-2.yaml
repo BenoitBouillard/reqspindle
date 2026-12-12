@@ -99,10 +99,10 @@ artifacts:
     level: acceptance
     description: "M3.2 acceptance procedure. Candidate scope and declaration extraction."
     steps:
-      - "Construct independent oracle fixtures for tracked/ignored and untracked paths, stage-only changes, staged/current include union and absent indexed config. Include obsolete highest ID, moved namespace, wrong authored type, invalid semantic fields, duplicates, malformed IDs and mentions. Try ambiguous namespace, empty population and exact very large suffix."
+      - "Build configured YAML and Markdown fixtures with independently ranked canonical IDs. Include obsolete and invalid-but-identifiable records, wrong authored type, other namespaces and prefixes, duplicates, malformed IDs and mentions. Exercise empty and very large suffix populations and namespace selection."
       - "Execute the mandatory fixture and oracle extensions for RSP-TST-205 in docs/verification/m3-2-subcases.md and record its evidence."
     expected:
-      - "Each population contributes its independently expected maximum. Obsolete and reliably identifiable invalid records count by canonical ID, mentions do not. Candidate advances exactly and starts at 001. Results are read-only and disclose all approved advisory limits."
+      - "The exact current configured maximum advances by one or starts at 001. Lifecycle and unrelated field errors leave canonical declarations eligible. The candidate is read-only and the advisory describes scope and governance."
     relationships:
       - {type: verifies, target: RSP-REQ-207}
       - {type: verifies, target: RSP-REQ-208}
@@ -111,17 +111,17 @@ artifacts:
       - {type: verifies, target: RSP-REQ-226}
   - id: RSP-TST-206
     type: test_case
-    title: "Selected refs and configuration"
+    title: "Configuration selection and Git independence"
     status: draft
     tags: [M3.2]
     method: automated
     level: acceptance
-    description: "M3.2 acceptance procedure. Selected refs and configuration."
+    description: "M3.2 acceptance procedure. Configuration selection and Git independence."
     steps:
-      - "Use main, remote symref, nested annotated and lightweight tags and detached HEAD. Put larger IDs only in an unselected ancestor and excluded stash/notes/pull/custom/reflog refs. Tag the old ancestor in a second run. Add configuration-free and differently configured selected refs; add a proven non-commit tag."
+      - "Compare a configured directory outside Git with equivalent configured files inside a checkout. Vary Git metadata, ignore rules and the contents of files outside the include scope independently. Vary the current include scope and keep an independent path oracle."
       - "Execute the mandatory fixture and oracle extensions for RSP-TST-206 in docs/verification/m3-2-subcases.md and record its evidence."
     expected:
-      - "Ancestor-only and excluded-only records never count. Tagged old record newly counts. Configuration-free snapshot is skipped and reported. Per-snapshot eligibility is exact; multiple refs at one OID retain ref rows with one snapshot inspection. Non-commit tag is reported with null commit."
+      - "The current configured paths alone determine the result, regardless of tracking or ignore rules. The command succeeds outside Git, starts no Git process and ignores larger IDs present only outside the required filesystem scope."
     relationships:
       - {type: verifies, target: RSP-REQ-207}
       - {type: verifies, target: RSP-REQ-208}
@@ -129,17 +129,17 @@ artifacts:
       - {type: verifies, target: RSP-REQ-221}
   - id: RSP-TST-207
     type: test_case
-    title: "Offline incomplete scope and limits"
+    title: "Filesystem refusal and inspection limits"
     status: draft
     tags: [M3.2]
     method: automated
     level: acceptance
-    description: "M3.2 acceptance procedure. Offline incomplete scope and limits."
+    description: "M3.2 acceptance procedure. Filesystem refusal and inspection limits."
     steps:
-      - "Run shallow with complete selected objects and with removed required commit/tag/tree/config/blob objects. Add partial clone with a transport tripwire, corrupt configurations/envelopes, unknown formats, nonzero index stage outside the includes and each one-over-bound limit via test seam. Include pre-enumeration operational failure."
+      - "Use invalid or missing configuration, malformed declaration envelopes, unsafe paths and unreadable required inputs. Test exact and one-over limits with independent fixture counts and record bytes and identities before and after."
       - "Execute the mandatory fixture and oracle extensions for RSP-TST-207 in docs/verification/m3-2-subcases.md and record its evidence."
     expected:
-      - "Shallow complete succeeds. Missing required objects, unreliable inputs, index conflicts and limits produce deterministic incomplete/1 and no candidate; invalid current input/unsafe Git produces failure/2. Tripwire stays silent and no Git or source mutation occurs."
+      - "Unsafe selected paths, unreliable declarations and exhausted limits produce incomplete/1. Invalid configuration, unsafe root and required I/O failure produce failure/2. Every refusal suppresses the candidate. No project mutation occurs."
     relationships:
       - {type: verifies, target: RSP-REQ-207}
       - {type: verifies, target: RSP-REQ-208}
@@ -148,17 +148,17 @@ artifacts:
       - {type: verifies, target: RSP-REQ-226}
   - id: RSP-TST-208
     type: test_case
-    title: "Concurrent candidate observations and bounded wire output"
+    title: "Filesystem changes and bounded candidate wire output"
     status: draft
     tags: [M3.2]
     method: automated
     level: acceptance
-    description: "M3.2 acceptance procedure. Concurrent candidate observations and bounded wire output."
+    description: "M3.2 acceptance procedure. Filesystem changes and bounded candidate wire output."
     steps:
-      - "Pause at recheck; independently change/add/delete required refs, retarget symbolic remote HEAD, change detached HEAD to another already selected commit or change mode with same OID, edit worktree/config/index/ignore inputs or change discovery. Also use unchanged refs over restitution cap and inject output failures."
+      - "Inject config, path set, identity and content changes at the final filesystem recheck. Exercise deterministic text and strict JSON success/refusal/failure, including report construction and transport faults."
       - "Execute the mandatory fixture and oracle extensions for RSP-TST-208 in docs/verification/m3-2-subcases.md and record its evidence."
     expected:
-      - "Observed changes refuse, including F32 even with unchanged snapshot set. Stable runs with clipped refs remain complete and return the exact candidate and omission count. Unknown inventory differs from empty; enforce deterministic strict schema and JSON/text streams. Consumers accept a candidate only after exit 0 and a complete valid result. Failure before delivery produces no candidate; failure after partial delivery appends no second report."
+      - "Detected changes refuse the candidate. The report uses configured filesystem scope and truthful completeness. Consumers require exit 0 and a complete valid result. Recovery before delivery suppresses candidates and partial delivery produces no second report."
     relationships:
       - {type: verifies, target: RSP-REQ-207}
       - {type: verifies, target: RSP-REQ-220}
@@ -176,7 +176,7 @@ artifacts:
       - "Install the candidate wheel outside checkout. Export guides with network unavailable. Follow pinned installation instructions in a separate setup fixture and use the standalone French example, then adopt a bounded slice of an existing project. Exercise policies before and after context, override and status changes."
       - "Execute the mandatory fixture and oracle extensions for RSP-TST-209 in docs/verification/m3-2-subcases.md and record its evidence."
     expected:
-      - "Guide bytes/version and manifest match the package. French actor/use-case-only example builds and validates. Guidance covers prerequisites, sources, approval, provenance, uncertainty, retained obsolete records, historic non-reuse and branch coordination, distinguishing test links from execution and structural validity from completeness."
+      - "Guide bytes/version and manifest match the package. French actor/use-case-only example builds and validates. Guidance covers prerequisites, sources, approval, provenance and uncertainty. It explains filesystem-only candidate discovery and refusal, advisory-only results, retained obsolete records, historical non-reuse and branch coordination. It distinguishes test links from execution and structural validity from completeness."
     relationships:
       - {type: verifies, target: RSP-REQ-209}
       - {type: verifies, target: RSP-REQ-210}

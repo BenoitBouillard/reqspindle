@@ -1,10 +1,10 @@
 # M3.2 verification plan
 
-Target engineering baseline b46559127935af21b4a530c81282354bc5f2820b and accepted implementation v0.3.1. [Draft YAML definitions](../../tests/acceptance/m3-2.yaml) are procedures. Structural validation and [feasibility probes](../planning/m3-2/feasibility.md) are the only evidence produced during planning.
+Prior engineering baseline b46559127935af21b4a530c81282354bc5f2820b and accepted implementation v0.3.1. [Draft YAML definitions](../../tests/acceptance/m3-2.yaml) are procedures. Structural validation and schema contract checks support M3.2-20 review. Prior [feasibility evidence](../planning/m3-2/feasibility.md) is archived in place.
 
 ## Procedure and evidence
 
-Use one suitable environment per the [verification execution policy](../verification-execution-policy.md). Use targeted checks during increments. At final verification build and install the candidate wheel into an isolated environment, install dependencies during setup, and run offline command and local browser checks from ordinary independent fixtures outside the implementation checkout. Use Chrome with JavaScript enabled, local HTTP at root and nested host prefix. Exercise actual CLI JSON from an installed entry point and validate with installed schemas plus independently derived invariants. Isolate faults behind test seams and use deterministic barriers for race injections. Mutable fixtures and evidence outputs stay outside the tested source tree. Expected state comes from fixture intent, before/after hashes and independently enumerated OIDs, never from implementation reports alone.
+Use one suitable environment per the [verification execution policy](../verification-execution-policy.md). Use targeted checks during increments. At final verification build and install the candidate wheel into an isolated environment, install dependencies during setup, and run offline command and local browser checks from ordinary independent fixtures outside the implementation checkout. Use Chrome with JavaScript enabled, local HTTP at root and nested host prefix. Exercise actual CLI JSON from an installed entry point and validate with installed schemas plus independently derived invariants. Isolate faults behind test seams and use deterministic barriers for race injections. Mutable fixtures and evidence outputs stay outside the tested source tree. Expected state comes from fixture intent, before/after hashes and independently enumerated fixture paths and records for I3 or OIDs where existing Git-backed commands require them, never from implementation reports alone.
 
 Suggested implementation fixture families are tests/m32/test_cli.py, test_empty.py, test_next_id.py and test_guides.py, plus installed portal cases under tests/m3 and existing frontend smoke harnesses. Capture exact SHA/tree, wheel hash, installed version, environment, commands, observed output and exit, skipped/platform-only cases and independent oracle results for each procedure. Retain raw artifacts for failures, separate acceptance definitions from evidence, and chart any inherited evidence reuse by fixture and impact. End with installed pytest suites and applicable browser/node scripts from the historical inventory, plus package content and portal inventory readback. Record independent implementation review and owner decision separately. No historical definition needs modification.
 
@@ -44,10 +44,10 @@ Suggested implementation fixture families are tests/m32/test_cli.py, test_empty.
 ## Use-case threads
 
 - RSP-UC-026: 200–204, 209 and 212 from installation and unborn init through first commit, valid empty portal and first records.
-- RSP-UC-027: 205–208 from current namespace selection through audited snapshot limits, refusal and author-controlled ID use.
+- RSP-UC-027: 205–208 from current namespace selection through bounded configured filesystem inspection, refusal and author-controlled ID use.
 - RSP-UC-028: 209–213 and 200 through export, maintenance, bounded adoption, policy activation and full/diagnostic portal consultation.
 
-See [historical inventory and successor mapping](m3-2-regression.md). The verification lead checks coverage against the approved gates and preserves platform obligations. Any unavailable required capability stays incomplete in evidence.
+See [historical inventory and successor mapping](m3-2-regression.md). The verification lead checks coverage against the approved gates and preserves mandatory native macOS and Windows filesystem write verification for I4. Any unavailable required capability stays incomplete in evidence.
 
 ## Required final selection
 

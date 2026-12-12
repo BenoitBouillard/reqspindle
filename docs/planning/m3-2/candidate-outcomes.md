@@ -1,31 +1,23 @@
 # Candidate report 0.1 outcome matrix
 
-Applies to next-id. Worktree (W), index (I) and selected snapshots (S) complete only after their individual required inspections. Complete means W/I/S succeeded and recheck agreed. The order is argument parsing, current config and Git admission, W, I, required refs/HEAD, S, recheck, restitution and delivery. A stage failure freezes its flag false; earlier authoritative flags remain true. No work after a terminal fault except independent safety checks already in flight and safe output recovery.
+The command progresses through argument parsing, confined project/configuration admission, discovery and declaration extraction, filesystem recheck, restitution and delivery. A terminal inspection fault suppresses the candidate. Operational failures take precedence over incomplete results when both are established.
 
-| Cause | Exit / status | Primary code | Retained inspection facts |
+| Cause | Exit / status | Primary code | Retained facts |
 | --- | --- | --- | --- |
-| Invocation rejected by argument parser | 2 / no envelope | usage on stderr | No inspection or stdout. |
-| Parsed arguments invalid (unknown type, invalid or ambiguous namespace) | 2 / failure | INVALID_INPUT | Available validated selection fields only, all stage flags false. |
-| Missing, unsupported or invalid current configuration | 2 / failure | CURRENT_CONFIG_INVALID | Namespace null unless authoritatively established. No inspection stages complete. |
-| Git executable unavailable, unsafe repository/storage, or other Git operation fails | 2 / failure | GIT_UNAVAILABLE, GIT_UNSAFE, GIT_INSPECTION_FAILED respectively | Retain completed stages, reliable inventory or prefix and known HEAD facts. |
-| Authorized population cannot be read due to an I/O fault | 2 / failure | INPUT_IO_FAILED | Stage that was reading the file stays false; no candidate. |
-| Relevant worktree candidate or its inspected ancestor violates input path rules after Git/config admission | 1 / incomplete | WORKTREE_PATH_UNSAFE | W false. Unsafe Git root or metadata remains GIT_UNSAFE / 2. |
-| Relevant worktree artifact cannot be recognized or declarations extracted reliably | 1 / incomplete | DECLARATION_UNRELIABLE | W false. |
-| Index nonzero stages, invalid staged configuration, unsafe selected path or invalid declaration envelope | 1 / incomplete | INDEX_CONFLICT, INDEX_CONFIG_INVALID, SNAPSHOT_PATH_UNSAFE, DECLARATION_UNRELIABLE | I false, preserve W. Unreadable/unsupported index storage unable to be safely admitted is GIT_INSPECTION_FAILED / 2. |
-| Required ref or HEAD syntax/target cannot be resolved in otherwise admitted storage | 1 / incomplete | REF_UNRESOLVED or HEAD_UNRESOLVED | S false. HEAD unavailable if unresolved. Never label unexpected missing branch state as unborn. Corruption preventing storage authorization is GIT_UNSAFE / 2. |
-| Required commit/tree/blob/tag/base is absent from admitted loose paths and structurally verified pack catalogs, with no established concurrent change | 1 / incomplete | REQUIRED_OBJECT_MISSING | S false when within S, I false when within I. Preserve reliable name/commit pairs. A miss never proves a non-commit tag or configuration absence. |
-| Selected representation, matched index, index inventory, CRC, object hash or reconstruction framing is malformed or unreadable | 2 / failure | GIT_INSPECTION_FAILED | Stop the active stage; preserve earlier reliable facts. Never downgrade a malformed source to a reliable miss or recover through another physical copy. |
-| Unsafe metadata ancestor, prohibited redirect, symbolic object file or unsupported unsafe storage layout | 2 / failure | GIT_UNSAFE | Preserve earlier reliably established facts only. |
-| Snapshot configuration invalid, unsafe selected path, unreliable envelope | 1 / incomplete | SNAPSHOT_CONFIG_INVALID, SNAPSHOT_PATH_UNSAFE, DECLARATION_UNRELIABLE | S false, retain reliable inventories and earlier stages. |
-| Trusted inspection budget exceeded | 1 / incomplete | LIMIT_EXCEEDED | Last admitted counters and completed earlier stages. |
-| Observed state differs on recheck | 1 / incomplete | OBSERVED_STATE_CHANGED | W/I/S may all be true, complete false. Keep original reliable inspection facts describing the attempted snapshot. |
-| Successful recheck and output | 0 / success | optional NON_COMMIT_TAG notices | W/I/S and complete true. Canonical exact max, candidate and fixed advisory. Clip ref/diagnostic rows independently of completeness. |
-| Report construction fails after completed inspection | 2 / failure | REPORT_FAILED | Preserve reliable complete/stage facts and max only if they fit together. Candidate null. Constant envelope is allowed when facts cannot be reliably represented. |
-| Output failure before any bytes are delivered | 2 / failure | REPORT_FAILED | Attempt constant JSON recovery once on still-writable transport; text mode has no candidate stdout on a recoverable failure. |
-| Transport fails after partial delivery, or no recovery is possible | 2 / failure | REPORT_FAILED on stderr if possible | No second stdout document. Partial bytes never count as a candidate. Consumer requires exit 0 and a complete valid envelope or text line. |
+| Invocation rejected by argument parser | 2 / usage | Usage on stderr | Empty stdout. |
+| Invalid parsed selection | 2 / failure | INVALID_INPUT | Validated selection fields when known. |
+| Missing, unsupported or invalid current configuration | 2 / failure | CURRENT_CONFIG_INVALID | Inspection incomplete. |
+| Unsafe project root or root ancestor | 2 / failure | PROJECT_PATH_UNSAFE | Inspection incomplete. |
+| Required enumeration or read fails | 2 / failure | INPUT_IO_FAILED | Inspection incomplete. |
+| Unsafe path in required artifact scope | 1 / incomplete | INPUT_PATH_UNSAFE | Inspection incomplete. |
+| Unreliable artifact envelope or declaration extraction | 1 / incomplete | DECLARATION_UNRELIABLE | Inspection incomplete. |
+| Trusted inspection budget exceeded | 1 / incomplete | LIMIT_EXCEEDED | Inspection incomplete. |
+| Relevant filesystem observation differs on recheck | 1 / incomplete | OBSERVED_STATE_CHANGED | Inspection incomplete. |
+| Required inspection and recheck succeed | 0 / success | Empty diagnostics | Exact max and incremented candidate. |
+| Report construction fails | 2 / failure | REPORT_FAILED | Preserve reliable selection, completeness and exact maximum when representable. |
+| Delivery fails before any bytes | 2 / failure | REPORT_FAILED | Attempt minimal JSON failure recovery once on still-writable transport. |
+| Partial delivery or failed recovery | 2 / failure | REPORT_FAILED on stderr if possible | End stdout delivery without a second document. |
 
-Within established outcomes, operational failures outrank incomplete causes; incomplete causes outrank notices. Sort by class, stage, code and original logical subject. Ref rows list only established commit-resolving names or confirmed non-commit tags with null commit. Known enumeration with unresolved rows retains reliable rows and exact omitted count if the total is known. Unknown total means omitted_ref_count=null. Before any reliable population refs=null. Set ref_inventory_complete only when every required named row is resolved/classified and exported. Clipping is a wire property. A partial selection never becomes success. Skipped configuration-free count is authoritative once S is complete; retain null otherwise unless proven exact. HEAD absent genuinely unborn uses null/unborn. Ref and HEAD identities are initial observations, including after a changed-state result.
+When inspection is incomplete, the maximum is null. A minimal recovery envelope has null selection, candidate and maximum, configured scope with complete=false, one REPORT_FAILED reason and the fixed advisory. Consumers require exit 0 and a complete valid envelope or text line.
 
-Verify semantic invariants independently of schema: canonical type-to-prefix and namespace binding; exact decimal max plus one; correct order and uniqueness by original ref name; only proven non-commit tag rows have null commit; bounded bytes including newline; exact omission counts when totals known; primary diagnostic under clipping; stage provenance and whole recheck; counter accumulation/peak rules; no absolute paths; no candidate on nonzero process exit. Copy or reorder inputs preserving observations and require identical JSON bytes. Failed ref name resolution must remain distinguishable from a proven non-commit tag and a reliably absent unborn branch.
-
-The [probe](evidence/revision-2/report_check.py) checks the schema and constructs the constant recovery envelope from null facts, all flags false, one REPORT_FAILED reason and fixed advisory.
+Use one terminal reason for the implementation's fail-fast path. If multiple causes are established, order by exit class (2 before 1), then inspection stage, code and logical subject. Bound JSON to 65,536 bytes including LF and at most 32 diagnostic rows. Use a short deterministic primary message when variable detail cannot fit. A result whose essential fields cannot fit becomes REPORT_FAILED. Independently check type/prefix/namespace binding, exact decimal increment, completeness semantics, diagnostic ordering, output budgets, no absolute paths and transport behavior in TST-205–208.

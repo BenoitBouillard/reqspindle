@@ -1,5 +1,7 @@
 # M3.2 feasibility and recovery record
 
+The campaign below records the prior plan. Under proposed M3.2-20, Git inspection probes and the former candidate-wire probe are historical evidence. Reproduce the former report probe with its matching schema from 14f9eb3. The native write evidence remains relevant to I4, with required macOS and Windows verification still pending.
+
 ## Reconciliation
 
 The existing workspace checkout was clean on work at 5d34895, without a stash, M3.2 branch, M3.2 reflog entries or unreachable M3.2 commits found. No suspended planning drafts or experiments were available among the workspace/scratch files examined or in work-m3.2 history. A separate normal clone checked out the verified remote tip b465591. The existing checkout was preserved.

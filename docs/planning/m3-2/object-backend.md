@@ -1,5 +1,7 @@
 # Confined object backend and admission budgets
 
+Historical M3.2-18 design. Proposed M3.2-20 removes this backend from active I3 planning.
+
 Proposed F38/F39 correction. Read source bytes through the released confined filesystem adapter. Give trusted Git only admitted objects in a private scratch repository.
 
 | Alternative | Disposition |
