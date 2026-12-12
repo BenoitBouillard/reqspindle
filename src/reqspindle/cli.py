@@ -56,6 +56,11 @@ def main(argv=None):
     cleanliness.add_argument("--require-clean", action=OnceFlag, dest="require_clean", const=True)
     cleanliness.add_argument("--allow-dirty", action=OnceFlag, dest="require_clean", const=False)
     portal.add_argument("--require-publishable", action=OnceFlag, const=True)
+    candidate = commands.add_parser("next-id", allow_abbrev=False)
+    candidate.add_argument("--project", action=Once, type=Path)
+    candidate.add_argument("--type", action=Once, required=True)
+    candidate.add_argument("--namespace", action=Once)
+    candidate.add_argument("--format", action=Once, choices=("text", "json"))
     options = parser.parse_args(argv)
     if options.version:
         if options.command:
@@ -66,6 +71,12 @@ def main(argv=None):
         parser.error("a command or --version is required")
     if options.command == "validate" and options.verbose and options.format == "json":
         parser.error("--verbose is only available for text output")
+
+    if options.command == "next-id":
+        from .next_id import command
+
+        return command(options.project or Path("."), options.type, options.namespace,
+                       options.format, raw_stdout)
 
     if options.command == "build":
         from .build import BuildRequest, build_project

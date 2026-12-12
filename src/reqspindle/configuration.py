@@ -32,7 +32,11 @@ def identity_key(identity):
 
 def read_common(root):
     raw = read_input(root, CONFIG_PATH, TOTAL_LIMIT)
-    document = parse(raw)
+    return decode_common(raw)
+
+
+def decode_common(raw, **parse_limits):
+    document = parse(raw, **parse_limits)
     if not isinstance(document, dict) or not isinstance(document.get("config_version"), str):
         raise Problem("CONFIG_INVALID")
     revision = document["config_version"]

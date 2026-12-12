@@ -1,6 +1,6 @@
 """Confined file reads and case-sensitive, segment-based discovery."""
 
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 from fnmatch import fnmatchcase
 import os
 from pathlib import Path
@@ -67,6 +67,16 @@ class Directory:
 
     def names(self):
         return os.listdir(self.path if os.name == "nt" else self.descriptor)
+
+    def entries(self):
+        target = self.path if os.name == "nt" else self.descriptor
+        with os.scandir(target) as entries:
+            for entry in entries:
+                yield entry.name
+
+    def identity(self):
+        info = self.path.lstat() if os.name == "nt" else os.fstat(self.descriptor)
+        return file_identity(info)
 
     def stat(self, name):
         if os.name == "nt":
@@ -153,12 +163,45 @@ def patterns(includes):
     return result
 
 
-def discover(root, includes, eligible, forbidden, on_error):
-    """Visit matching paths only. Git eligibility gates regular artifact files."""
+def file_identity(info):
+    if not info.st_ino:
+        raise Problem("PATH_UNSAFE")
+    return info.st_dev, info.st_ino
+
+
+def anchor_directory(path, stack):
+    """Pin each component without resolving symbolic links or reparse points."""
+    path = Path(path).absolute()
+    if any(not safe_segment(part) or not safe_windows_entry(part) for part in path.parts[1:]):
+        raise Problem("PATH_UNSAFE")
+    directory = stack.enter_context(open_directory(Path(path.anchor)))
+    for part in path.parts[1:]:
+        directory = stack.enter_context(directory.directory(part))
+    return directory
+
+
+def discover(root, includes, eligible, forbidden, on_error, *,
+             check_git=True, entry_limit=None, observe=None):
+    """Visit matching paths using either Git eligibility or configured filenames."""
+    entries_seen = 0
+
+    def names(directory):
+        nonlocal entries_seen
+        if entry_limit is None:
+            yield from directory.names()
+            return
+        with closing(directory.entries()) as entries:
+            for name in entries:
+                if name.casefold() == ".git":
+                    continue
+                entries_seen += 1
+                if entries_seen > entry_limit:
+                    raise Problem("INPUT_ENTRY_LIMIT")
+                yield name
     selected = set()
 
     def visit(directory, prefix, pending):
-        for name in sorted(directory.names()):
+        for name in sorted(names(directory)):
             if name.casefold() == ".git":
                 continue
             matching = [parts[1:] for parts in pending if fnmatchcase(name, parts[0])]
@@ -175,14 +218,18 @@ def discover(root, includes, eligible, forbidden, on_error):
                     raise Problem("PATH_UNSAFE")
                 if stat.S_ISDIR(info.st_mode) and continuations:
                     with directory.directory(name) as subdir:
-                        if subdir.contains(".git"):
+                        if check_git and subdir.contains(".git"):
                             raise Problem("PATH_UNSAFE")
+                        if observe is not None:
+                            observe(logical, subdir.identity())
                         visit(subdir, (*prefix, name), continuations)
                 elif final:
                     if not stat.S_ISREG(info.st_mode):
                         raise Problem("PATH_UNSAFE")
-                    if logical in eligible:
+                    if eligible is None or logical in eligible:
                         selected.add(logical)
+                        if observe is not None:
+                            observe(logical, file_identity(info))
                         if len(selected) > FILE_COUNT:
                             raise Problem("INPUT_COUNT_LIMIT")
             except Problem as exc:
@@ -196,15 +243,17 @@ def discover(root, includes, eligible, forbidden, on_error):
     return sorted(selected)
 
 
-def read_input(root, logical, remaining, *, file_limit=FILE_LIMIT):
+def read_input(root, logical, remaining, *, file_limit=FILE_LIMIT, check_git=True, observe=None):
     parts = logical.split("/")
 
     def read(directory, index):
         name = parts[index]
         if index < len(parts) - 1:
             with directory.directory(name) as child:
-                if child.contains(".git"):
+                if check_git and child.contains(".git"):
                     raise Problem("PATH_UNSAFE")
+                if observe is not None:
+                    observe("/".join(parts[:index + 1]), child.identity())
                 return read(child, index + 1)
         with directory.file(name) as (stream, info):
             if info.st_size > file_limit:
@@ -219,6 +268,8 @@ def read_input(root, logical, remaining, *, file_limit=FILE_LIMIT):
                 raise Problem("INPUT_FILE_LIMIT")
             if len(raw) > remaining:
                 raise Problem("INPUT_TOTAL_LIMIT")
+            if observe is not None:
+                observe(logical, file_identity(info))
             return raw
 
     return read(root, 0)
