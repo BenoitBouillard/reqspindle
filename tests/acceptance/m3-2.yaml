@@ -66,7 +66,7 @@ artifacts:
       - "Commit fixtures with zero eligible files, nine selected empty bundles and one nonempty legacy bundle. Add valid waiver hygiene and policy fixtures. Independently test malformed/absent artifact keys, empty or multiple Markdown records, unreadable/unsafe files and unborn HEAD."
       - "Execute the mandatory fixture and oracle extensions for RSP-TST-203 in docs/verification/m3-2-subcases.md and record its evidence."
     expected:
-      - "Complete empty reports have valid integrity and zero graph populations, with exact file counts zero/nine respectively and preserved policy and waiver semantics. Historical valid inputs still work; only YAML cardinality relaxes. Unavailable inputs never produce a complete empty graph."
+      - "Complete empty reports have valid integrity and zero graph populations, with exact file counts zero/nine respectively and preserved policy and waiver semantics. Historical valid inputs still work; only YAML input cardinality and the report graph artifacts cardinality relax under M3.2-19. Complete empty reports retain report version 0.2 and are valid under the candidate report schema but rejected by the pinned v0.3.1 report schema. Unavailable inputs never produce a complete empty graph."
     relationships:
       - {type: verifies, target: RSP-REQ-203}
       - {type: verifies, target: RSP-REQ-204}
@@ -250,7 +250,7 @@ artifacts:
     level: acceptance
     description: "M3.2 acceptance procedure. Schema, catalogue and historical transition."
     steps:
-      - "Validate released fixtures against candidate schema and candidate empty envelopes against v0.3.1. Compare 43-entry catalogue identities/capabilities and consumer handling of retained historical NO_ARTIFACTS with new active diagnostics. Execute applicable inventory and successor fixtures in verification plan."
+      - "Validate released input and report fixtures against candidate schemas and candidate empty envelopes and complete empty reports against pinned v0.3.1 schemas; compare exact schema deltas and packaged copies under M3.2-19. Compare 43-entry catalogue identities/capabilities and consumer handling of retained historical NO_ARTIFACTS with new active diagnostics. Execute applicable inventory and successor fixtures in verification plan."
       - "Execute the mandatory fixture and oracle extensions for RSP-TST-213 in docs/verification/m3-2-subcases.md and record its evidence."
     expected:
       - "Only documented asymmetry and exact successor deltas occur. Existing report 0.2 consumers retain authority and available data. NO_ARTIFACTS remains inactive with compatible descriptive fields. Preserve unaffected regression assertions."

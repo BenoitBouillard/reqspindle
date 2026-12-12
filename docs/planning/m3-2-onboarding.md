@@ -42,7 +42,9 @@ The owner accepted the following functional decisions in discussion. This record
 
 18. **M3.2-18 (A4–A5, targeted amendment):** The owner accepted selected-snapshot discovery and the exact ref population (A4): refs/heads/*, refs/remotes/*, commit-resolving refs/tags/* and detached HEAD, alongside working tree and index. Exclude stashes, notes, pull/custom refs, reflogs and all ancestors not directly selected. Inspect each distinct selected commit using its own configuration; skip reliably configuration-free selected snapshots. A5: shallow repositories are permitted when all required selected objects are locally available; no lazy fetching, and missing required objects still cause refusal. Retain M3.2-17/A2 and A3. This supersedes exhaustive ancestry, deleted-record discovery beyond selected populations and shallow refusal in decisions 05, 11 and 17/A1; decision 16's candidate report metadata becomes snapshot-oriented. The owner accepts the possibility of missing IDs absent from every inspected population, including those retained only in uninspected ancestors. Obsolete record retention, historical non-reuse and branch coordination remain governance obligations. F32 rechecks include detached HEAD identity. Functional arbitration is accepted. The formalized specification amendment passed independent closure review and structural validation and received renewed explicit owner approval; see the approval record below.
 
-## Normative contracts (amendment 18 approved)
+19. **M3.2-19 (I1 report compatibility arbitration):** retain report 0.2; remove only minItems: 1 from the available graph artifacts array in the candidate report schema and packaged counterpart. Preserve unavailable null semantics and all other constraints. Explicitly accept and document the asymmetric compatibility of new empty-graph reports with the pinned v0.3.1 schema. Preserve existing requirement identities and verify the transition in TST-203/213. [Owner approval and rationale](../reviews/m3-2-19-report-schema-arbitration.md).
+
+## Normative contracts (amendments 18 and 19 approved)
 
 - [Transition](../architecture/m3-2-transition.md)
 - [CLI](../architecture/m3-2-cli.md)
