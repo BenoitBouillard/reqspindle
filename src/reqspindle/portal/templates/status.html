@@ -1,97 +1,190 @@
 <!doctype html>
-<html lang="en" data-theme="{{ theme }}" data-generation="{{ generation_id }}" data-bootstrap="{{ href(bootstrap.path) }}" data-bootstrap-sha256="{{ bootstrap.sha256 }}" data-bootstrap-size="{{ bootstrap.size }}" data-view="{{ view }}" data-artifact-id="{{ artifact_id }}" data-artifact-type="{{ artifact_type }}" data-page-size="{{ page_size }}">
+<html lang="en" data-theme="{{ theme }}" data-generation="{{ generation_id }}" data-bootstrap="{{ href(bootstrap.path) }}" data-bootstrap-sha256="{{ bootstrap.sha256 }}" data-bootstrap-size="{{ bootstrap.size }}" data-icons="{{ href(icons) }}" data-view="{{ view }}" data-artifact-id="{{ artifact_id }}" data-artifact-type="{{ artifact_type }}" data-page-size="{{ page_size }}"{% if view == "graph" %} data-graph-asset="{{ href(graph_js) }}"{% endif %}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'">
   <title>{{ title }} · ReqSpindle</title>
-  <link rel="stylesheet" href="{{ href(css) }}">
-  {% if view and not (view == "global" and not graph_available) %}<script type="module" src="{{ href(js) }}"></script>{% endif %}
+  {# The shared CSS positions the Cytoscape container without injecting an inline stylesheet. #}
+  <link rel="stylesheet" href="{{ href(css) }}"{% if view == "graph" %} id="__________cytoscape_stylesheet"{% endif %}>
+  {% if view and (graph_available or view in ("diagnostics", "rules", "waivers")) %}<script type="module" src="{{ href(js) }}"></script>{% endif %}
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header>
-    <a class="brand" href="{{ href('index.html') }}">ReqSpindle</a>
-    <nav aria-label="Portal">{% for path, label, contexts in navigation %}
-      <a href="{{ href(path) }}"{% if path == page %} aria-current="page"{% elif context in contexts %} aria-current="location"{% endif %}>{{ label }}</a>
-    {% endfor %}</nav>
-  </header>
-  <main id="main">
-    {% if subnavigation %}
-    <nav class="section-nav" aria-label="Section">{% for path, label in subnavigation %}
-      <a href="{{ href(path) }}"{% if path == page %} aria-current="page"{% elif path.split("/")[0] == context %} aria-current="location"{% endif %}>{{ label }}</a>
-    {% endfor %}</nav>
-    {% endif %}
-    <h1>{{ title }}</h1>
-    {% if page == "index.html" %}
-    {% if graph_available %}<div id="interactive"></div>{% endif %}
-    <div class="journeys">
-      {% if graph_available %}
-      <a href="{{ href('catalogue/requirement/index.html') }}"><strong>Browse requirements</strong><span>Open requirements and their linked artifacts.</span></a>
-      <a href="{{ href('graph/index.html') }}"><strong>Trace requirements and tests</strong><span>Follow direct links between artifacts.</span></a>
-      {% endif %}
-      <a href="{{ href('diagnostics/index.html') }}"><strong>Review validation</strong><span>Inspect errors, warnings and other diagnostics.</span></a>
-    </div>
-    {% if not graph_available %}<p>Validation data is available. The engineering graph is unavailable in this build.</p>{% endif %}
-    <section class="validation-summary" aria-labelledby="validation-heading">
-      <h2 id="validation-heading">Validation summary</h2>
-      <dl class="facts">{% for name in ("Validation outcome", "Blocking errors", "Warnings") %}
-        <div><dt>{{ name }}</dt><dd>{{ status[name] }}</dd></div>
-      {% endfor %}</dl>
-    </section>
-    {% endif %}
-    {% if record %}
-    <p id="overview" class="metadata">{{ record.id }} · {{ record.type.replace("_", " ").capitalize() }} · {{ record.status }}</p>
-    {% endif %}
-    {% if not record %}
-    <details class="portal-status">
-      <summary>Validation details</summary>
-      <dl class="facts">{% for name, value in status.items() if page != "index.html" or name not in ("Validation outcome", "Blocking errors", "Warnings") %}
-        <div><dt>{{ name }}</dt><dd>{{ value }}</dd></div>
-      {% endfor %}</dl>
-    </details>
-    {% endif %}
-    {% if page == "index.html" %}<p><a href="{{ href('provenance/index.html') }}">Source provenance</a></p>{% endif %}
-    {% if view and not record and page != "index.html" %}<div id="interactive"></div>{% endif %}
-    {% if links %}
-    <nav class="type-nav" aria-label="Artifact types">{% for path, label in links %}
-      <a href="{{ href(path) }}"{% if path == page %} aria-current="page"{% elif artifact_type and path.split("/")[1] == artifact_type %} aria-current="location"{% endif %}>{{ label }}</a>
-    {% endfor %}</nav>
-    {% endif %}
-    {% for anchor, label, fragment, data, related in sections %}
-    {% if anchor in ("availability", "normalized") %}
-    <details class="record-details"><summary id="{{ anchor }}">{{ label }}</summary><pre>{{ data }}</pre></details>
-    {% else %}
-    <section aria-labelledby="{{ anchor }}">
-      <h2 id="{{ anchor }}">{{ label }}</h2>
-      {% if anchor == "authored" and record.description is defined %}<p class="description">{{ record.description }}</p>{% endif %}
-      {% if fragment %}{{ fragment }}{% endif %}
-      {% if anchor == "authored" and authored_urls %}<ul>{% for url, text in authored_urls %}<li><a href="{{ url }}" rel="noopener noreferrer">{{ text }}</a></li>{% endfor %}</ul>{% endif %}
-      {% if anchor == "provenance" %}
-      <ul><li><a href="{{ href('provenance/index.html') }}">Project source provenance</a></li>
-      {% for url, text in source_urls %}<li><a href="{{ url }}" rel="noopener noreferrer">{{ text }}</a></li>{% endfor %}</ul>
-      {% endif %}
-      {% if anchor == "relationships" and verifying_tests %}
-      <h3 id="relationships-incoming-verifies">Tests that verify this requirement</h3>
-      <ul>{% for path, text in verifying_tests %}<li><a href="{{ href(path) }}">{{ text }}</a></li>{% endfor %}</ul>
-      {% endif %}
-      {% if related %}<ul>{% for path, text in related %}<li><a href="{{ href(path) }}">{{ text }}</a></li>{% endfor %}</ul>{% endif %}
-      {% if data %}<details><summary>Exact record</summary><pre>{{ data }}</pre></details>{% endif %}
-    </section>
-    {% endif %}
+  {% macro icon(name) -%}
+  <svg class="portal-icon" aria-hidden="true" focusable="false"><use href="{{ href(icons) }}#{{ name }}"></use></svg>
+  {%- endmacro %}
+  {% macro sidebar() %}
+  <nav class="domain-nav" aria-label="Portal">{% for group, links in navigation %}
+    <h2>{{ group }}</h2>
+    <ul>{% for path, label, name in links %}
+      <li><a class="icon-label" href="{{ href(path) }}"{% if path == page %} aria-current="page"{% elif path == active_section %} aria-current="location"{% endif %}>{{ icon(name) }}<span>{{ label }}</span></a></li>
+    {% endfor %}</ul>
+  {% endfor %}</nav>
+  {% endmacro %}
+  {% macro facts(names) %}
+  <dl class="facts">{% for name in names %}
+    {% set value = status[name] if status[name] is not none else "Unavailable" %}
+    <div{% if name in ("Blocking errors", "Warnings") %} data-diagnostic-tone="{{ {"Blocking errors": "error", "Warnings": "warning"}[name] }}"{% endif %}><dt>{{ name }}</dt><dd>{% if name in status_icons %}<span class="icon-label">{{ icon(status_icons[name]) }}<span>{{ value }}</span></span>{% else %}{{ value }}{% endif %}</dd></div>
+  {% endfor %}</dl>
+  {% endmacro %}
+  {% macro indicator(row) -%}
+  <a href="{{ href(row.route) }}" data-indicator="{{ row.kind }}">
+    <span class="icon-label">{{ icon(row.icon) }}<span>{{ row.label }}</span></span>
+    <strong class="indicator-count">{{ row.count if row.count is not none else "Unavailable" }}</strong>
+  </a>
+  {%- endmacro %}
+  {% macro fields(values) %}
+    <dl class="detail-fields">
+    {% for name, value in values.items() %}
+      <div><dt>{{ name.replace("_", " ").capitalize() }}</dt><dd>{{ field_value(value) }}</dd></div>
     {% endfor %}
-    {% if record %}<div id="interactive"></div>{% endif %}
-    {% if unavailable %}<p>{{ unavailable }}</p>{% endif %}
-    {% if view == "catalogue" %}<div id="catalogue-fallback">{% endif %}
+    </dl>
+  {% endmacro %}
+  {% macro field_value(value) %}
+    {%- if value is mapping -%}{{ fields(value) }}
+    {%- elif value is sequence and value is not string -%}
+      {% if value %}<ol>{% for item in value %}<li>{{ field_value(item) }}</li>{% endfor %}</ol>{% else %}Empty{% endif %}
+    {%- elif value is none -%}Unavailable
+    {%- else -%}{{ value }}
+    {%- endif -%}
+  {% endmacro %}
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="portal-header">
+    <a class="brand" href="{{ href('index.html') }}">{{ project }}</a>
+    <form class="global-search" role="search" aria-label="Project artifacts" method="get" action="{{ href('catalogue/index.html') }}">
+      <label class="visually-hidden" for="global-query">Search artifacts</label>
+      <input id="global-query" type="search" name="q" maxlength="4096" placeholder="Search artifacts" autocomplete="off">
+      <button type="submit" class="icon-label">{{ icon("search") }}<span>Search</span></button>
+    </form>
+  </header>
+  <div class="portal-layout">
+  <div class="portal-sidebar">
+    <div class="desktop-sidebar">{{ sidebar() }}</div>
+    <details class="mobile-sidebar">
+      <summary><span class="icon-label">{{ icon("menu") }}<span>Portal navigation</span></span></summary>
+      {{ sidebar() }}
+    </details>
+  </div>
+  <main id="main" tabindex="-1"{% if columns %} data-catalogue-columns="{{ columns | tojson | forceescape }}"{% endif %}>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol>{% for path, label in breadcrumbs %}
+      <li>{% if not loop.first %}{{ icon("chevron-right") }}{% endif %}{% if path %}<a href="{{ href(path) }}">{{ label }}</a>{% else %}<span aria-current="page">{{ label }}</span>{% endif %}</li>
+    {% endfor %}</ol></nav>
+    <h1>{{ title }}</h1>
+    {% if dashboard %}
+    <ul class="dashboard-headline" aria-label="Project totals">
+      {% for row in dashboard.headline %}<li>{{ indicator(row) }}</li>{% endfor %}
+    </ul>
+    {% if not graph_available %}<p class="icon-label">{{ icon("info") }}<span>The engineering graph is unavailable in this build.</span></p>{% endif %}
+    <section class="dashboard-section" aria-labelledby="engineering-heading">
+      <h2 id="engineering-heading">Engineering artifacts</h2>
+      <div class="dashboard-engineering">
+        <section class="dashboard-panel" aria-labelledby="lifecycle-heading">
+          <h3 id="lifecycle-heading">Requirement lifecycle</h3>
+          {% if dashboard.requirement_total %}
+          <svg class="lifecycle-bar" viewBox="0 0 {{ dashboard.requirement_total }} 10" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            {% for segment in dashboard.lifecycle if segment.count %}
+            <a href="{{ href(segment.route) }}" tabindex="-1">
+              <rect class="lifecycle-{{ segment.state }}" x="{{ segment.start }}" width="{{ segment.count }}" height="10"></rect>
+            </a>
+            {% endfor %}
+          </svg>
+          {% endif %}
+          <ul class="lifecycle-legend">
+            {% for segment in dashboard.lifecycle %}
+            <li><a href="{{ href(segment.route) }}" data-lifecycle="{{ segment.state }}"><span class="icon-label"><span class="lifecycle-swatch lifecycle-{{ segment.state }}" aria-hidden="true"></span>{{ segment.label }}</span><strong>{{ segment.count if segment.count is not none else "Unavailable" }}</strong></a></li>
+            {% endfor %}
+          </ul>
+          {% if graph_available %}<noscript><p>Lifecycle links open the requirements catalogue. Filtering by status requires JavaScript.</p></noscript>{% endif %}
+        </section>
+        <section class="dashboard-panel" aria-labelledby="types-heading">
+          <h3 id="types-heading">Other artifact types</h3>
+          <ul class="dashboard-types">
+            {% for row in dashboard.other_types %}<li>{{ indicator(row) }}</li>{% endfor %}
+          </ul>
+        </section>
+      </div>
+    </section>
+    <section class="dashboard-section dashboard-health" aria-labelledby="health-heading">
+      <div class="dashboard-health-heading">
+        <h2 id="health-heading">Project health</h2>
+        <a class="icon-label" href="{{ href('diagnostics/index.html') }}">{{ icon("activity") }}<span>View diagnostics</span></a>
+      </div>
+      {{ facts(summary_facts) }}
+    </section>
+    {% endif %}
+    {% if detail %}
+    <p id="overview" class="metadata"><strong class="artifact-identity">{{ record.id }}</strong> · {{ record.type.replace("_", " ").capitalize() }} · <span class="lifecycle-badge lifecycle-{{ record.status }}">{{ record.status }}</span></p>
+    <div class="detail-actions" aria-label="Artifact actions">
+      <button type="button" class="icon-label" data-copy="id">{{ icon("copy") }}<span>Copy ID</span></button>
+      <button type="button" class="icon-label" data-copy="link">{{ icon("copy") }}<span>Copy link</span></button>
+      <a class="icon-label" href="{{ href(detail.explore) }}">{{ icon("network") }}<span>Explore relationships</span></a>
+      {% if detail.decomposition %}<a class="icon-label" href="{{ href(detail.decomposition) }}">{{ icon("list-tree") }}<span>Decomposition</span></a>{% endif %}
+      {% if source_urls %}<a class="icon-label" href="{{ source_urls[0][0] }}" rel="noopener noreferrer">{{ icon("external-link") }}<span>View source</span></a>{% endif %}
+    </div>
+    <p id="copy-status" role="status"></p>
+    <div class="artifact-detail">
+      <div class="detail-primary">
+        <section aria-labelledby="authored">
+          <h2 id="authored">Description</h2>
+          <p class="description">{{ record.description }}</p>
+          {% if detail.primary %}{{ fields(detail.primary) }}{% endif %}
+          {% for url, text in authored_urls %}<p><a href="{{ url }}" rel="noopener noreferrer" class="icon-label">{{ icon("external-link") }}<span>{{ text }}</span></a></p>{% endfor %}
+          <div class="artifact-markdown">{{ detail.body }}</div>
+        </section>
+        <section aria-labelledby="relationships">
+          <h2 id="relationships">Relationships</h2>
+          {% if not detail.groups %}<p>No direct relationships.</p>{% endif %}
+          {% for anchor, label, direction, kind, links in detail.groups %}
+          <h3 id="{{ anchor }}" class="icon-label">{{ icon("network") }}<span>{{ label }}</span><span class="relationship-count" aria-label="{{ links|length }} relationships">{{ links|length }}</span></h3>
+          <ul class="detail-relationships">
+            {% for path, peer, source, target in links %}
+            <li data-source="{{ source }}" data-target="{{ target }}" data-relation="{{ kind }}"><a class="relationship-row" href="{{ href(path) }}" aria-label="{{ peer.id }} · {{ peer.title }} · {{ peer.type }} · {{ peer.status }}"><span class="artifact-identity">{{ peer.id }}</span><span>{{ peer.title }}</span><span class="lifecycle-badge lifecycle-{{ peer.status }}">{{ peer.status }}</span></a></li>
+            {% endfor %}
+          </ul>
+          <details class="relationship-technical"><summary>Relationship details</summary><p>{{ direction }} · <code>{{ kind }}</code></p><ul>{% for path, peer, source, target in links %}<li>{{ source }} → {{ target }}</li>{% endfor %}</ul></details>
+          {% endfor %}
+        </section>
+      </div>
+      <aside class="detail-context" aria-label="Artifact context">
+        <section>
+          <h2>Properties</h2>
+          {{ fields({"Type": record.type, "Lifecycle": record.status, "Milestone": record.get("milestone", "Absent") if record.type in ("requirement", "test_case") else "Inapplicable", "Tags": record.get("tags", "Absent")}) }}
+        </section>
+        <section>
+          <h2 id="diagnostics">Selected diagnostics</h2>
+          {% if not detail.diagnostics_complete %}<p>Diagnostic selection is incomplete.</p>{% endif %}
+          {% if detail.diagnostics %}<ul class="detail-diagnostics">{% for path, diagnostic, glyph in detail.diagnostics %}<li><span class="icon-label diagnostic-label" data-diagnostic-tone="{{ diagnostic.severity }}">{{ icon(glyph) }}<strong>{{ diagnostic.severity|capitalize }}</strong></span><a href="{{ href(path) }}">{{ diagnostic.message }}</a><code>{{ diagnostic.code }}</code></li>{% endfor %}</ul>
+          {% elif detail.diagnostics_complete %}<p>No selected diagnostics for this artifact.</p>{% endif %}
+          {% if detail.diagnostics or not detail.diagnostics_complete %}<a class="icon-label" href="{{ href(detail.diagnostic_selection) }}">{{ icon("activity") }}<span>Explore artifact diagnostics</span></a>{% endif %}
+        </section>
+        <section>
+          <h2 id="provenance">Provenance</h2>
+          <p>{{ detail.location.source }} · <code>{{ detail.location.path }}</code></p>
+          <details><summary>Source revision</summary>{{ fields(detail.location) }}</details>
+          <ul>
+            <li><a href="{{ href('provenance/index.html') }}">Project source provenance</a></li>
+            {% for url, text in source_urls %}<li><a href="{{ url }}" rel="noopener noreferrer">{{ text }}</a></li>{% endfor %}
+          </ul>
+          {% if detail.media %}<details><summary>Image provenance</summary>{% for resource in detail.media %}{{ fields(resource) }}{% endfor %}</details>{% endif %}
+        </section>
+        <details class="record-details"><summary id="availability">Field availability</summary>{{ fields(detail.availability) }}</details>
+        <details class="record-details"><summary id="normalized">Normalized record</summary><pre>{{ detail.normalized }}</pre><button type="button" class="icon-label" data-copy="record">{{ icon("copy") }}<span>Copy normalized record</span></button></details>
+      </aside>
+    </div>
+    {% elif view %}
+    <div id="interactive">{% if columns and graph_available %}<p class="catalogue-scope">Loading catalogue…</p>{% endif %}</div>
+    {% endif %}
+    {% if unavailable %}<p class="icon-label">{{ icon("info") }}<span>{{ unavailable }}</span></p>{% endif %}
+    {% if view in ("diagnostics", "rules", "waivers") %}<div class="listing-fallback">{% endif %}
     {% if rows %}
     <section aria-labelledby="records">
       <h2 id="records">{{ rows_title }}</h2>
       <ol class="records" start="{{ first_row }}">{% for row in rows %}
         <li id="{{ row.anchor }}">
           <h3>{% if row.url %}<a href="{{ href(row.url) }}">{{ row.title }}</a>{% else %}{{ row.title }}{% endif %}</h3>
-          {% if row.subtitle %}<p>{{ row.subtitle }}</p>{% endif %}
+          {% if row.subtitle %}<p{% if row.icon %} class="icon-label"{% endif %}>{% if row.icon %}{{ icon(row.icon) }}<span>{{ row.subtitle }}</span>{% else %}{{ row.subtitle }}{% endif %}</p>{% endif %}
           {% if row.related %}<p>Artifact <a href="{{ href(row.related[0]) }}">{{ row.related[1] }}</a></p>{% endif %}
-          {% if row.data %}<details><summary>Exact record</summary><pre>{{ row.data }}</pre></details>{% endif %}
+          {% if row.data %}<details><summary class="icon-label disclosure">{{ icon("chevron-right") }}<span>Exact record</span></summary><pre>{{ row.data }}</pre></details>{% endif %}
         </li>
       {% endfor %}</ol>
     </section>
@@ -103,8 +196,19 @@
       {% endfor %}
     </nav>
     {% endif %}
-    {% if view == "catalogue" %}</div>{% endif %}
+    {% if view in ("diagnostics", "rules", "waivers") %}</div>{% endif %}
+    <footer class="portal-footer">
+      {% if dashboard %}
+      <details class="portal-status">
+        <summary class="icon-label disclosure">{{ icon("chevron-right") }}<span>Source and build information</span></summary>
+        {{ facts(status | reject("in", summary_facts)) }}
+        <p>Generation <code>{{ generation_id }}</code></p>
+        <p><a class="icon-label" href="{{ href('provenance/index.html') }}">{{ icon("file-code") }}<span>Source provenance</span></a></p>
+      </details>
+      {% endif %}
+      <p class="tool-version">ReqSpindle {{ generator_version }} · <a href="{{ href(notices) }}">Third-party notices</a></p>
+    </footer>
   </main>
-  <footer>Generation <code>{{ generation_id }}</code></footer>
+  </div>
 </body>
 </html>

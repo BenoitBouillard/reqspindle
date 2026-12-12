@@ -1,0 +1,3 @@
+# Owner approval — JavaScript-required portal
+
+2026-12-11: the owner requested removal of no-JavaScript portal requirements and explicitly instructed the repository update in one commit. Approved scope: revise RSP-REQ-084, remove no-script clauses from RSP-REQ-153/159/164 (retain their existing review statuses), align acceptance cases and current architecture, and stop executing the no-script browser smoke campaign. Static hosting, offline local HTTP, local assets, accessibility and direct links remain required. Existing fallback implementation may be removed incrementally; no immediate rewrite of I1/I2 or SPA migration is required. Historical evidence is preserved. Baseline validation and independent review remain pending; no new execution results are claimed.

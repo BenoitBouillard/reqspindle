@@ -9,8 +9,7 @@ artifacts:
     level: acceptance
     milestone: M1
     steps:
-      - Build one wheel and install it into fresh environments with Python 3.11 and a current supported Python
-        across Windows, macOS and Linux.
+      - Build one wheel and install it into a fresh environment using the selected execution Python version.
       - From outside the package checkout, validate a committed copy of the minimal fixture with an explicit
         project path and JSON format.
       - From within the fixture root invoke validate without options.

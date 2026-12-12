@@ -1,0 +1,462 @@
+schema_version: '0.1'
+artifacts:
+  - id: RSP-REQ-150
+    type: requirement
+    title: "Consistent portal shell"
+    status: approved
+    tags: [M3.1, I1]
+    description: "All generated portal pages shall use a common header, domain sidebar, contextual breadcrumb and main content region. The header shall identify the configured project, offer global artifact search and expose the repository link only if explicitly configured."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-067}
+      - {type: derives_from, target: RSP-REQ-117}
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-151
+    type: requirement
+    title: "Domain navigation"
+    status: approved
+    tags: [M3.1, I1]
+    description: "The sidebar shall expose Overview and All artifacts; Actors, Use cases, Requirements, Components, Interfaces, Decisions and Risks; Test cases and Test executions; Relationships and Decomposition; Releases; Diagnostics, Rules & policies and Waivers, in the approved domain grouping. The current page or applicable parent section shall be clearly identified. Empty and unavailable populations shall remain distinguishable."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-067}
+      - {type: derives_from, target: RSP-REQ-117}
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-152
+    type: requirement
+    title: "Global search entry"
+    status: approved
+    tags: [M3.1, I1]
+    description: "Global search from the shared header shall navigate to the unified catalogue with the entered query applied using existing search semantics. The query shall be encoded safely and shall not require persistent browser storage."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-070}
+      - {type: derives_from, target: RSP-REQ-124}
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-153
+    type: requirement
+    title: "Responsive accessible shell"
+    status: approved
+    tags: [M3.1, I1]
+    description: "The shell shall preserve readable content and keyboard navigation at desktop and narrow viewport widths; the sidebar shall be collapsible on narrow screens with an accessible control. Light and dark appearance shall follow the system setting."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-091}
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-154
+    type: requirement
+    title: "Presentation and technical context"
+    status: approved
+    tags: [M3.1, I1]
+    description: "The shell shall use consistent typography, spacing, controls and active navigation styles. Technical validation and build details shall remain accessible but shall not dominate ordinary consultation pages. Integrity, policy compliance and completeness shall remain independently distinguishable. Consultation requires JavaScript. Avoid duplicate listings and preserve explicit feedback when consultation data is unavailable."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-065}
+      - {type: derives_from, target: RSP-REQ-068}
+      - {type: derives_from, target: RSP-REQ-084}
+      - {type: derives_from, target: RSP-REQ-091}
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-155
+    type: requirement
+    title: "Project overview and headline counts"
+    status: approved
+    tags: [M3.1, I2]
+    description: "The overview shall prioritize engineering consultation, displaying the configured project name and exact counts of requirements, test cases, use cases and directed relationships from the available authoritative graph. Each headline count shall link to the corresponding catalogue or relationship exploration page. The overview shall reuse the shared global search rather than duplicate it."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-068}
+      - {type: derives_from, target: RSP-REQ-118}
+      - {type: derives_from, target: RSP-REQ-154}
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-007}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-156
+    type: requirement
+    title: "Artifact population and requirement lifecycle"
+    status: approved
+    tags: [M3.1, I2]
+    description: "The overview shall show the exact count of each of the ten supported artifact types and a descriptive breakdown of requirements by draft, in_review, approved and obsolete status. Counts and proportions shall use the same authoritative population; zero counts shall remain distinguishable from unavailable data. No coverage, verification or implementation-progress assessment shall be inferred."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-068}
+      - {type: derives_from, target: RSP-REQ-118}
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-007}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-157
+    type: requirement
+    title: "Dashboard drill-down navigation"
+    status: approved
+    tags: [M3.1, I2]
+    description: "Artifact-type counts and requirement lifecycle segments shall link to the corresponding catalogue and, where applicable, apply the exact lifecycle filter using nonpersonal URL state. The resulting membership shall match the displayed count, including zero-count selections. The relationship count shall open the existing relationship explorer without implying a new full-graph view."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-067}
+      - {type: derives_from, target: RSP-REQ-069}
+      - {type: derives_from, target: RSP-REQ-070}
+      - {type: derives_from, target: RSP-REQ-124}
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-007}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-158
+    type: requirement
+    title: "Compact project health summary"
+    status: approved
+    tags: [M3.1, I2]
+    description: "The overview shall present engineering integrity, blocking errors, warnings, policy compliance, validation outcome and evaluation completeness as independent readable facts, with direct access to diagnostics. Diagnostic and projection completeness, provenance, source revision, workspace cleanliness, tool version and other available build details shall remain accessible in secondary sections. A successful validation shall not imply policy compliance, and incomplete or unavailable results shall not be represented as zero or successful."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-068}
+      - {type: derives_from, target: RSP-REQ-118}
+      - {type: derives_from, target: RSP-REQ-154}
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-007}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-159
+    type: requirement
+    title: "Accessible and consistent dashboard"
+    status: approved
+    tags: [M3.1, I2]
+    description: "The overview shall use the I1 shell, consistent local icons, compact headline cards, readable lifecycle visualization with textual counts and labels, artifact links and a secondary technical-information disclosure. It shall adapt to narrow viewports, remain keyboard accessible. No personal preferences, configurable widgets or persistent browser state shall be introduced."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-084}
+      - {type: derives_from, target: RSP-REQ-091}
+      - {type: derives_from, target: RSP-REQ-153}
+      - {type: derives_from, target: RSP-REQ-154}
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-007}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-160
+    type: requirement
+    title: "Shared compact catalogue tables"
+    status: approved
+    tags: [M3.1, I3]
+    description: "The unified catalogue and all ten specialized artifact catalogues shall use a common compact table presentation with canonical ID and title links, a consistent toolbar and readable type-specific columns. Default columns shall follow the approved I3 catalogue design."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-069}
+      - {type: derives_from, target: RSP-REQ-119}
+      - {type: derives_from, target: RSP-REQ-154}
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-007}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-161
+    type: requirement
+    title: "Type-specific columns and temporary selection"
+    status: approved
+    tags: [M3.1, I3]
+    description: "The catalogue shall allow readers to show or hide applicable optional columns for the current view, including description, tags and relevant authored or resolved relationship fields. ID and title shall remain visible. Values shall reflect authoritative data, distinguish absent, unavailable and inapplicable fields, and retain exact linked identities when multiple related artifacts exist. Column selection shall not persist beyond the current view except through explicit nonpersonal URL state."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-069}
+      - {type: derives_from, target: RSP-REQ-119}
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-007}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-162
+    type: requirement
+    title: "Catalogue search, filters and sorting"
+    status: approved
+    tags: [M3.1, I3]
+    description: "The catalogue toolbar shall provide search within the current population, combinable applicable filters, reset and column-header sorting with visible direction. Preserve M3 search normalization, relevance ranking when searching without an explicit sort, positive facet semantics, exact relationship and diagnostic filters, and deterministic ordering with canonical ID tie-breaking. Filtering and sorting shall apply to the entire available matching population before pagination; unavailable or bounded results shall be explicit."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-070}
+      - {type: derives_from, target: RSP-REQ-121}
+      - {type: derives_from, target: RSP-REQ-122}
+      - {type: derives_from, target: RSP-REQ-124}
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-007}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-163
+    type: requirement
+    title: "Catalogue pagination and shareable navigation"
+    status: approved
+    tags: [M3.1, I3]
+    description: "The catalogue shall display matching and available population counts, current page and compact pagination. Changing query or filters shall return to a valid page. Nonpersonal URL state shall support sharing and restoring search, filters, sorting and page selection, including existing dashboard lifecycle links and graph or artifact related-ID selections. Back and forward navigation shall restore the corresponding view. Invalid or unavailable selections shall not silently imply exact results."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-067}
+      - {type: derives_from, target: RSP-REQ-069}
+      - {type: derives_from, target: RSP-REQ-070}
+      - {type: derives_from, target: RSP-REQ-124}
+      - {type: derives_from, target: RSP-REQ-126}
+      - {type: derives_from, target: RSP-REQ-157}
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-007}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-164
+    type: requirement
+    title: "Accessible catalogue presentation"
+    status: approved
+    tags: [M3.1, I3]
+    description: "The catalogue shall present a single interactive table. Tables and controls shall be keyboard accessible, responsive and readable in system light and dark themes. No personal persistence, coverage calculation or verification assessment shall be introduced."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-084}
+      - {type: derives_from, target: RSP-REQ-091}
+      - {type: derives_from, target: RSP-REQ-153}
+      - {type: derives_from, target: RSP-REQ-154}
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-007}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-165
+    type: requirement
+    title: "Portable Python dependencies"
+    status: approved
+    tags: [M3.1]
+    description: "ReqSpindle shall prefer third-party Python dependencies portable across Windows, macOS and Linux and Python 3.11 through 3.14. Inspect available upstream support information for direct and transitive dependencies; document known incompatibilities and uncertainties, their affected environments and practical consequences. Missing explicit upstream support declarations alone do not establish incompatibility. No mandatory cross-platform execution."
+    relationships:
+      - {type: addresses, target: RSP-UC-001}
+      - {type: allocated_to, target: RSP-CMP-001}
+  - id: RSP-REQ-166
+    type: requirement
+    title: "Platform-independent Python implementation"
+    status: approved
+    tags: [M3.1]
+    description: "ReqSpindle shall prefer platform-independent Python language features and portable APIs. Platform-specific APIs may be used where justified by necessary functionality or safety guarantees; document the rationale, affected operations and supported platforms, and any resulting limitations. Verify by code review without mandatory cross-platform execution."
+    relationships:
+      - {type: addresses, target: RSP-UC-001}
+      - {type: allocated_to, target: RSP-CMP-001}
+  - id: RSP-REQ-167
+    type: requirement
+    title: "Contextual artifact detail layout"
+    status: approved
+    tags: [M3.1, I4]
+    description: "All ten artifact types shall use the common I1 shell and a responsive detail layout prioritizing the canonical ID, title, lifecycle, description and applicable authored content. The primary area shall show type-specific content and relationships; secondary properties, diagnostic context and source information shall remain readily accessible. Raw normalized data and technical details shall be secondary disclosures. Preserve exact authored fields, canonical routes and existing section anchors, distinguishing absent, unavailable and inapplicable values."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-071}
+      - {type: derives_from, target: RSP-REQ-072}
+      - {type: derives_from, target: RSP-REQ-125}
+      - {type: derives_from, target: RSP-REQ-154}
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-007}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-168
+    type: requirement
+    title: "Contextual direct relationships"
+    status: approved
+    tags: [M3.1, I4]
+    description: "Artifact detail shall present all resolved direct edges in readable groups using exact relationship type and direction, with related canonical ID, title, type and lifecycle. Use the approved semantic labels for common relations, retain uncommon relations and self-edges without loss, and preserve existing filtering, sorting and exact related-catalogue navigation. Do not infer indirect relations, coverage, satisfaction or verification outcomes."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-073}
+      - {type: derives_from, target: RSP-REQ-126}
+      - {type: derives_from, target: RSP-REQ-127}
+      - {type: addresses, target: RSP-UC-019}
+      - {type: allocated_to, target: RSP-CMP-007}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-169
+    type: requirement
+    title: "Artifact detail navigation and copy actions"
+    status: approved
+    tags: [M3.1, I4]
+    description: "Artifact detail shall provide copy ID, canonical page link and exact normalized record actions, navigation to the relationship explorer with the current artifact selected, and decomposition navigation where applicable. Show logical source information and configured committed-source links, preserving full revision and dirty-workspace caveat. Contextual diagnostic navigation shall preserve available records and completeness without implying absence from incomplete data. All actions shall be read-only and use safe local or explicitly authorized navigation."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-071}
+      - {type: derives_from, target: RSP-REQ-072}
+      - {type: derives_from, target: RSP-REQ-079}
+      - {type: derives_from, target: RSP-REQ-115}
+      - {type: derives_from, target: RSP-REQ-125}
+      - {type: derives_from, target: RSP-REQ-132}
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-007}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-170
+    type: requirement
+    title: "Readable Markdown and document navigation"
+    status: approved
+    tags: [M3.1, I4]
+    description: "Render authored Markdown with consistent readable headings, tables, lists, quotations and code blocks. Resolve internal artifact or document links where an authorized generated destination exists; unavailable targets shall remain identifiable without inventing a route or copying unrelated files. Preserve authored values in normalized inspection and the existing security boundaries for HTML, scripts, styles, active embeds, external navigation and automatic external retrieval."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-088}
+      - {type: derives_from, target: RSP-REQ-089}
+      - {type: derives_from, target: RSP-REQ-112}
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-007}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-171
+    type: requirement
+    title: "Authorized local raster media"
+    status: approved
+    tags: [M3.1, I4]
+    description: "For M3.1 I4, extend controlled Markdown rendering to display explicitly authorized referenced PNG, JPEG and WebP files confined to the configured project source. Validate file type and bounded size and dimensions, reject unsafe paths, symlink escapes, malformed or unsupported files and remote retrieval. Copy only authorized referenced raster bytes into the generated inventory with deterministic local URLs and digest verification. Missing, rejected and unauthorized references shall display an explanatory inert placeholder. Provide an accessible way to enlarge valid diagrams. No SVG, active embeds, arbitrary repository copying or supplemental resource exchange."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-088}
+      - {type: derives_from, target: RSP-REQ-089}
+      - {type: derives_from, target: RSP-REQ-094}
+      - {type: addresses, target: RSP-UC-017}
+      - {type: allocated_to, target: RSP-CMP-007}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-172
+    type: requirement
+    title: "Media provenance and publication safety"
+    status: approved
+    tags: [M3.1, I4]
+    description: "Generated raster resources shall retain logical source identity and content digest, be included in deterministic output inventory and follow the existing publication eligibility and separate disclosure authority. Official release publication shall use committed-matching authorized resource bytes; dirty or otherwise unestablished media shall not be represented as committed content or silently authorized for publication. Preserve existing legacy configuration and validation semantics; any new resource authorization setting shall be optional, closed and build-only."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-079}
+      - {type: derives_from, target: RSP-REQ-087}
+      - {type: derives_from, target: RSP-REQ-093}
+      - {type: derives_from, target: RSP-REQ-096}
+      - {type: derives_from, target: RSP-REQ-113}
+      - {type: addresses, target: RSP-UC-021}
+      - {type: allocated_to, target: RSP-CMP-007}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-173
+    type: requirement
+    title: "Readable interactive relationship graph"
+    status: approved
+    tags: [M3.1, I5]
+    description: "The relationship explorer shall display the existing bounded authoritative graph using interactive nodes labeled with canonical ID and readable title, distinguish artifact types and selected roots using visible labels or a legend, and show exact directed relationships with arrowheads and relationship types. Automatic layout, zoom, pan and fit-to-view shall support consultation without changing graph membership or authored data. Incremental exploration shall preserve existing node positions and camera. Dragging adjusts positions within the page; Re-layout recomputes positions and fits the view. Neither positions nor camera are share criteria. Retain a keyboard-accessible textual alternative."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-074}
+      - {type: derives_from, target: RSP-REQ-091}
+      - {type: derives_from, target: RSP-REQ-154}
+      - {type: addresses, target: RSP-UC-019}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-174
+    type: requirement
+    title: "Contextual graph navigation"
+    status: approved
+    tags: [M3.1, I5]
+    description: "Selecting a visible node shall expose its ID, title, type and lifecycle and contextual actions to open its canonical detail, set it as a root, and expand or collapse exploration where applicable. Double-click shall open Relationships with the clicked node as the sole root. Provide explicit keyboard-accessible actions for canonical artifact detail and root selection. Retain multiple roots, canonical branch collapse semantics and recentering without losing nodes reachable through another enabled branch."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-074}
+      - {type: derives_from, target: RSP-REQ-128}
+      - {type: derives_from, target: RSP-REQ-169}
+      - {type: addresses, target: RSP-UC-019}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-175
+    type: requirement
+    title: "Searchable roots and compact exploration controls"
+    status: approved
+    tags: [M3.1, I5]
+    description: "The relationship and decomposition explorers shall provide root selection by ID or title with multiple roots, compact direction and depth controls, and reset to the entry view defaults. The relationship explorer shall provide combinable positive multi-selection filters for artifact and relationship types and retain the exact endpoint filter. Selected filter state shall be visible; advanced controls may be grouped in a disclosure. Use OR within each multi-selection facet and AND across facets, retaining selected roots and existing traversal semantics and bounds. Expanding a selected relationship node at the configured depth shall reveal one additional level on that branch within the existing exploration budgets and eight-hop ceiling. The configured depth continues to apply to other branches."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-074}
+      - {type: derives_from, target: RSP-REQ-075}
+      - {type: derives_from, target: RSP-REQ-127}
+      - {type: addresses, target: RSP-UC-019}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-176
+    type: requirement
+    title: "Readable decomposition tree"
+    status: approved
+    tags: [M3.1, I5]
+    description: "The decomposition explorer shall display the derives_from hierarchy as an indented tree with canonical ID, readable title, navigable artifact links and independently expandable occurrences. Support parent and child exploration, multiple roots and expand-all and collapse-all within existing bounds. A shared descendant shall remain visible through any enabled occurrence and shall count once by canonical ID. Preserve authored edge direction and distinguish omissions from absent children."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-075}
+      - {type: derives_from, target: RSP-REQ-128}
+      - {type: derives_from, target: RSP-REQ-130}
+      - {type: addresses, target: RSP-UC-019}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-177
+    type: requirement
+    title: "Consistent visible population and edge table"
+    status: approved
+    tags: [M3.1, I5]
+    description: "The graph or hierarchy, visible unique-artifact count, directed-edge count, sortable exact edge table and related-artifact catalogue jump shall refer to the same exploration population after every selection, filter, expansion or collapse. The edge table shall expose exact source, type and target with related metadata and canonical links. Exclude selected roots from the related-artifact jump as in the existing behavior. Viewport zoom, pan and node selection alone shall not change the exploration population. Explicitly label bounded or unavailable results and preserve existing exploration limits."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-073}
+      - {type: derives_from, target: RSP-REQ-074}
+      - {type: derives_from, target: RSP-REQ-127}
+      - {type: derives_from, target: RSP-REQ-128}
+      - {type: derives_from, target: RSP-REQ-130}
+      - {type: addresses, target: RSP-UC-019}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-178
+    type: requirement
+    title: "Shareable exploration criteria"
+    status: approved
+    tags: [M3.1, I5]
+    description: "The graph and hierarchy shall support copying a safe nonpersonal URL encoding the current exploration roots, direction, depth, applicable filters and branch visibility state (including selected-node expansion) needed to reproduce the bounded population. Opening the URL on the same generated portal shall restore the corresponding exploration selection; invalid or unavailable state shall be indicated without unsafe navigation or silently claiming exact restoration. Preserve existing single-root links from artifact pages. No personal persistence or saved-view storage is introduced."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-074}
+      - {type: derives_from, target: RSP-REQ-124}
+      - {type: derives_from, target: RSP-REQ-163}
+      - {type: derives_from, target: RSP-REQ-169}
+      - {type: addresses, target: RSP-UC-019}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-179
+    type: requirement
+    title: "Read-only accessible graph presentation"
+    status: approved
+    tags: [M3.1, I5]
+    description: "Both exploration pages shall reuse the shared portal shell, local icons, system theme and responsive controls. Provide keyboard-operable alternatives to graphical actions and readable exact textual relationships. Any visualization dependency shall be bundled locally with applicable notices, consume only the bounded authoritative exploration result, and introduce no external runtime requests, persistent personal state, inferred edges, editing, export or impact assessment."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-065}
+      - {type: derives_from, target: RSP-REQ-074}
+      - {type: derives_from, target: RSP-REQ-091}
+      - {type: derives_from, target: RSP-REQ-094}
+      - {type: derives_from, target: RSP-REQ-097}
+      - {type: derives_from, target: RSP-REQ-153}
+      - {type: addresses, target: RSP-UC-019}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-180
+    type: requirement
+    title: "Compact diagnostic explorer"
+    status: approved
+    tags: [M3.1, I6]
+    description: "The diagnostics page shall use the shared table and toolbar design with clickable authoritative severity and waived-outcome counters, readable message, exact rule code and affected artifact links. Distinguish waived outcomes from severity and overall counts from available selected records; expose evaluation, restitution and detail completeness, including artifactless diagnostics and unavailable values."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-076}
+      - {type: derives_from, target: RSP-REQ-111}
+      - {type: derives_from, target: RSP-REQ-131}
+      - {type: derives_from, target: RSP-REQ-158}
+      - {type: addresses, target: RSP-UC-020}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-181
+    type: requirement
+    title: "Diagnostic selection and contextual details"
+    status: approved
+    tags: [M3.1, I6]
+    description: "The diagnostic explorer shall preserve search, positive combinable filters, sorting and grouping by rule, category, severity, outcome, artifact and source location, with pagination and temporary optional column selection. Provide contextual detail exposing every released field of each available record and its applicable exact references. Export the exact selected records and scope completeness using the existing export contract, without inferring resolution or modifying data."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-076}
+      - {type: derives_from, target: RSP-REQ-111}
+      - {type: derives_from, target: RSP-REQ-131}
+      - {type: derives_from, target: RSP-REQ-132}
+      - {type: derives_from, target: RSP-REQ-162}
+      - {type: addresses, target: RSP-UC-020}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-182
+    type: requirement
+    title: "Readable rule and policy catalogue"
+    status: approved
+    tags: [M3.1, I6]
+    description: "The rules and policies page shall distinguish installed invariants and configurable policies and provide searchable, filterable, sortable paginated tables with authoritative membership counts. Show rule definition, applicability, activation, default and effective severity, configuration origin, waiver capability and available evaluation aggregates in readable contextual details. Preserve exact aggregate outcomes passed, violated, waived, disabled and not_applicable; never fabricate per-candidate results or treat unavailable aggregates as zero."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-077}
+      - {type: derives_from, target: RSP-REQ-133}
+      - {type: addresses, target: RSP-UC-020}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-183
+    type: requirement
+    title: "Readable waiver catalogue"
+    status: approved
+    tags: [M3.1, I6]
+    description: "The waiver page shall provide clickable counts of available declared waivers by used, unused and unknown usage, searchable and filterable paginated tables, and contextual details with exact waiver identity, complete rationale, rule, target and applicable relationship scope. Distinguish matching waived diagnostics from hygiene diagnostics, retain severity and never infer usage from missing diagnostic records."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-078}
+      - {type: derives_from, target: RSP-REQ-134}
+      - {type: addresses, target: RSP-UC-020}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-184
+    type: requirement
+    title: "Contextual project health navigation"
+    status: approved
+    tags: [M3.1, I6]
+    description: "Diagnostics, rules, waivers and artifact pages shall support direct navigation to applicable existing exact records and filtered populations. Rule violation counts may open matching available violated diagnostics, but shall explicitly distinguish aggregate results from clipped or unavailable diagnostic records. Preserve existing contextual links and use safe shareable URL criteria for search, filters, sort, grouping where applicable, and pagination; no invented cross-references or persistent personal data."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-132}
+      - {type: derives_from, target: RSP-REQ-133}
+      - {type: derives_from, target: RSP-REQ-134}
+      - {type: derives_from, target: RSP-REQ-163}
+      - {type: derives_from, target: RSP-REQ-169}
+      - {type: addresses, target: RSP-UC-020}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-185
+    type: requirement
+    title: "Consistent read-only project health presentation"
+    status: approved
+    tags: [M3.1, I6]
+    description: "The three project health pages shall reuse the shared portal shell, compact table controls, local icons, system theme, responsive layout and keyboard-accessible detail panels. Use textual status and severity labels rather than color alone. Preserve the existing authoritative validation and projection semantics, including diagnostic-only mode, without client-side reevaluation, editing rules or waivers, quality scoring, external runtime requests or personal persistence."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-065}
+      - {type: derives_from, target: RSP-REQ-089}
+      - {type: derives_from, target: RSP-REQ-091}
+      - {type: derives_from, target: RSP-REQ-097}
+      - {type: derives_from, target: RSP-REQ-164}
+      - {type: addresses, target: RSP-UC-020}
+      - {type: allocated_to, target: RSP-CMP-008}

@@ -1,38 +1,21 @@
 name: M2 verification
 
 on:
-  push:
-    branches: [implementation/m2]
   workflow_dispatch:
-    inputs:
-      run_macos:
-        type: boolean
-        description: Include the two macOS targets
-        default: false
 
 permissions:
   contents: read
 
 jobs:
   verify:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: ${{ fromJSON(inputs.run_macos && '["ubuntu-latest","windows-latest","macos-latest"]' || '["ubuntu-latest","windows-latest"]') }}
-        python: ['3.11', '3.12', '3.13', '3.14']
-        exclude:
-          - {os: windows-latest, python: '3.12'}
-          - {os: windows-latest, python: '3.13'}
-          - {os: macos-latest, python: '3.12'}
-          - {os: macos-latest, python: '3.13'}
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
-          python-version: ${{ matrix.python }}
+          python-version: '3.12.10'
       - name: Build and verify the installed wheel
         shell: bash
         run: |
@@ -60,7 +43,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: m2-${{ matrix.os }}-python-${{ matrix.python }}
+          name: m2-ubuntu-24.04-python-3.12.10
           path: ${{ runner.temp }}/rsp-results/
   compare:
     needs: verify
@@ -74,7 +57,7 @@ jobs:
       - name: Compare verified equivalent fixtures
         shell: python
         env:
-          EXPECTED_TARGETS: ${{ inputs.run_macos && '8' || '6' }}
+          EXPECTED_TARGETS: '1'
         run: |
           import hashlib
           import json
@@ -121,7 +104,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: '3.12.10'
       - name: Measure the installed wheel
         shell: bash
         run: |

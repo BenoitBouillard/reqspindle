@@ -79,6 +79,7 @@ def test_invalid_authored_options_are_not_repaired_by_cli(authored):
     ({"project_id": "12345678-0000-4000-8000-000000000001"}, False),
     ({"presentation": {"theme": "light"}}, False),
     ({"resources": {"include": ["docs/*.png"]}}, False),
+    ({"resources": {"include": ["docs/diagram.png"]}}, True),
     ({"publication": {"require_clean": "yes"}}, False),
     ({"source_links": {"unknown": "https://example.invalid/"}}, False),
     ({"output_dir": " "}, False),

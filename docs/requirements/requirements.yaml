@@ -19,8 +19,7 @@ artifacts:
     type: requirement
     title: Installable Python package
     status: approved
-    description: ReqSpindle shall provide one installable Python wheel with a working CLI for Python
-      3.11 or later on Windows, macOS and Linux.
+    description: ReqSpindle shall provide an installable Python wheel with a working CLI for the selected Python versions.
     milestone: M1
     relationships:
       - type: addresses

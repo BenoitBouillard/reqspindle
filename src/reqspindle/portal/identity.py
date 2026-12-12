@@ -29,6 +29,8 @@ def generation_proof(normalized, *, generator_version, assets=(), templates=()):
         policy=policy, require_clean=require_clean, gate_requested=False,
         validation=source["evaluation"], mode=mode, cleanliness=source["provenance"]["cleanliness"],
         active=True, failed=False,
+        committed_media=all(item["resource"]["provenance"] == "committed_match"
+                            for item in source["resources"] if item["status"] == "included"),
     )
     facts = {
         "validation": source["evaluation"],

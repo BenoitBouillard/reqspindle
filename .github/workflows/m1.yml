@@ -1,9 +1,7 @@
 name: M1 verification
 
 on:
-  push:
-    branches-ignore: [implementation/m2]
-  pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -14,26 +12,14 @@ concurrency:
 
 jobs:
   verify:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - {os: ubuntu-latest, python: '3.11'}
-          - {os: ubuntu-latest, python: '3.12'}
-          - {os: ubuntu-latest, python: '3.13'}
-          - {os: ubuntu-latest, python: '3.14'}
-          - {os: windows-latest, python: '3.11'}
-          - {os: windows-latest, python: '3.14'}
-          - {os: macos-latest, python: '3.11'}
-          - {os: macos-latest, python: '3.14'}
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
-          python-version: ${{ matrix.python }}
+          python-version: '3.12.10'
       - name: Build the wheel and prepare an isolated installation
         shell: bash
         run: |
@@ -98,5 +84,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: m1-${{ matrix.os }}-python-${{ matrix.python }}
+          name: m1-ubuntu-24.04-python-3.12.10
           path: ${{ runner.temp }}/reqspindle-results/

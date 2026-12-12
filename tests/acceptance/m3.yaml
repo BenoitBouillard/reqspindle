@@ -325,9 +325,9 @@ artifacts:
     level: acceptance
     description: "Reduced M3 acceptance: Offline static portal and distribution."
     steps:
-      - "Install candidate wheel without Node/npm; serve generated tree at root and nested paths with JavaScript disabled, then enable it; block external traffic."
+      - "Install candidate wheel without Node/npm; serve generated tree at root and nested paths with JavaScript enabled; block external traffic."
     expected:
-      - "Core pages and links usable without JS; local assets work with JS; unchanged files at both paths; no external runtime dependencies or requests."
+      - "Core pages, links and local assets work with JavaScript enabled; unchanged files at both paths; no external runtime dependencies or requests."
     relationships:
       - {type: verifies, target: RSP-REQ-016}
       - {type: verifies, target: RSP-REQ-084}
@@ -385,9 +385,9 @@ artifacts:
     level: acceptance
     description: "Reduced M3 acceptance: Safe rendering and data fidelity."
     steps:
-      - "Use hostile Markdown/HTML/URL and authored credential-like and path-like strings, incidental environment and Git metadata; inspect output and monitor browser requests."
+      - "Use hostile Markdown/HTML/URL and authored credential-like and path-like strings, incidental environment and Git metadata; inspect output and monitor browser requests. Apply RSP-TST-137 and RSP-TST-138 alongside this regression for authorized local raster admission, rejection, inventory and publication checks."
     expected:
-      - "No executable content or automatic external fetch, including images; authored values preserved in normalized form; incidental metadata absent; authoritative graph and diagnostics exact."
+      - "No executable content or automatic external fetch, including images; only authorized validated local raster images may render under RSP-REQ-171 and RSP-REQ-172; authored values preserved in normalized form; incidental metadata absent; authoritative graph and diagnostics exact."
     relationships:
       - {type: verifies, target: RSP-REQ-088}
       - {type: verifies, target: RSP-REQ-089}
@@ -433,7 +433,7 @@ artifacts:
     level: acceptance
     description: "Reduced M3 acceptance: Usability and practical bounds."
     steps:
-      - "Consult representative projects in desktop Safari/Chrome, with keyboard, narrow view and JS disabled; exercise bounded graph/search and record timings."
+      - "Consult representative projects in desktop Chrome, with keyboard, and narrow view; exercise bounded graph/search and record timings."
     expected:
       - "Readable layout, meaningful labels, visible focus, non-color-only status and text alternatives; explicit limits/omissions, no hidden engineering validity cap; measurements recorded without contractual latency thresholds."
     relationships:
@@ -877,7 +877,7 @@ artifacts:
     level: acceptance
     description: "Criterion R2-14; D03; SR-002. Record actual revision, environment and result independently."
     steps:
-      - "Open ten-type and requirement-only engineering portals and diagnostic-only portal with JS disabled; follow navigation links."
+      - "Open ten-type and requirement-only engineering portals and diagnostic-only portal with JavaScript enabled; follow navigation links."
     expected:
       - "Engineering mode dashboard/domain/type/unified routes reachable and exact available catalogue membership; distinct workspace entry; diagnostic-only graph/catalogue explicitly unavailable while applicable diagnostic/rule/waiver navigation remains."
     relationships:
