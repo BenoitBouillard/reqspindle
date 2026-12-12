@@ -223,7 +223,7 @@ artifacts:
   - id: RSP-TST-011
     type: test_case
     title: Reject unsafe paths before reading content
-    status: draft
+    status: approved
     description: Exercise confinement for config, discovery and filesystem redirects.
     method: automated
     level: integration
