@@ -101,7 +101,7 @@ artifacts:
       - type: addresses
         target: RSP-UC-002
       - type: addresses
-        target: RSP-UC-004
+        target: RSP-UC-019
       - type: allocated_to
         target: RSP-CMP-003
   - id: RSP-REQ-008
@@ -145,7 +145,7 @@ artifacts:
       - type: addresses
         target: RSP-UC-002
       - type: addresses
-        target: RSP-UC-004
+        target: RSP-UC-019
       - type: addresses
         target: RSP-UC-011
       - type: allocated_to
@@ -211,7 +211,7 @@ artifacts:
     description: "ReqSpindle shall reject every cyclic strongly connected component of derives_from relationships after successful M1 integrity checks, detecting one diagnostic per component with exact counts and canonical details subject to documented restitution budgets."
     milestone: M2
     relationships:
-      - {type: addresses, target: RSP-UC-004}
+      - {type: addresses, target: RSP-UC-019}
       - {type: addresses, target: RSP-UC-015}
       - {type: allocated_to, target: RSP-CMP-003}
   - id: RSP-REQ-016
@@ -267,7 +267,7 @@ artifacts:
       - type: addresses
         target: RSP-UC-018
       - type: addresses
-        target: RSP-UC-004
+        target: RSP-UC-019
       - type: allocated_to
         target: RSP-CMP-007
       - type: allocated_to
@@ -313,7 +313,7 @@ artifacts:
       - type: addresses
         target: RSP-UC-018
       - type: addresses
-        target: RSP-UC-004
+        target: RSP-UC-019
       - type: allocated_to
         target: RSP-CMP-008
   - id: RSP-REQ-023
@@ -367,7 +367,7 @@ artifacts:
     milestone: M4
     relationships:
       - type: addresses
-        target: RSP-UC-004
+        target: RSP-UC-019
       - type: addresses
         target: RSP-UC-005
       - type: allocated_to
@@ -409,7 +409,7 @@ artifacts:
     milestone: M5
     relationships:
       - type: addresses
-        target: RSP-UC-004
+        target: RSP-UC-019
       - type: addresses
         target: RSP-UC-006
       - type: allocated_to
@@ -519,7 +519,7 @@ artifacts:
     milestone: M8
     relationships:
       - type: addresses
-        target: RSP-UC-004
+        target: RSP-UC-019
       - type: addresses
         target: RSP-UC-009
       - type: allocated_to
@@ -643,7 +643,7 @@ artifacts:
     description: "ReqSpindle shall evaluate the ten completeness policies in the normative M2 catalogue using direct typed edges and non-obsolete linked artifacts."
     milestone: M2
     relationships:
-      - {type: addresses, target: RSP-UC-004}
+      - {type: addresses, target: RSP-UC-019}
       - {type: addresses, target: RSP-UC-015}
       - {type: allocated_to, target: RSP-CMP-003}
   - id: RSP-REQ-049

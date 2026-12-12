@@ -51,9 +51,10 @@ artifacts:
   - id: RSP-UC-004
     type: use_case
     title: Review decomposition and allocation
-    status: draft
+    status: obsolete
     description: The architect follows child requirements and allocated components or interfaces and reviews
       the effect of a proposed change.
+      Superseded by RSP-UC-019 to consolidate engineering relationship exploration.
     relationships:
       - type: involves
         target: RSP-ACT-001

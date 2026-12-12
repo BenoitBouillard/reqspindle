@@ -23,10 +23,11 @@ artifacts:
       - {type: involves, target: RSP-ACT-008}
   - id: RSP-UC-019
     type: use_case
-    title: "Explore relationships and decomposition"
+    title: "Explore engineering relationships, decomposition and allocation"
     status: approved
-    description: "Reader selects roots and explores directed edges or derives_from hierarchy, expands and filters; when limits reached uses textual navigation."
+    description: "The reader explores relationships between engineering artifacts, reviews requirement decomposition and allocation to components or interfaces, and examines dependencies to understand the engineering structure and assess potential changes. The reader can navigate, expand and filter relationships and use textual navigation when visualization limits are reached."
     relationships:
+      - {type: involves, target: RSP-ACT-001}
       - {type: involves, target: RSP-ACT-002}
       - {type: involves, target: RSP-ACT-004}
       - {type: involves, target: RSP-ACT-006}
