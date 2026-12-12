@@ -49,3 +49,7 @@ Both jobs in the [exact-candidate native run](https://github.com/BenoitBouillard
 The exact-candidate results confirm the corrected Windows ancestor pin, reparse and junction refusal, guide and manifest interference controls, no-clobber publication, and hard-link/interruption behavior. The [I4 record](m3-2-i4-results.md#native-execution) preserves the initial failure and corrective rerun. Chrome and the complete M2/M3/M3.2 regression used Linux under the approved execution policy.
 
 Candidates remain advisory and concurrent modifications can escape observed filesystem checks. Independent implementation review and owner acceptance remain separate gates.
+
+## Independent implementation review follow-up
+
+The independent review returned REVISION_REQUIRED on this evidence. The [targeted response](../reviews/m3-2-implementation-review-response.md) describes the four corrections. The [closure verification record](m3-2-closure-results.md) binds the reruns, native results and package hashes to the corrected revision and identifies the earlier evidence that still applies.
