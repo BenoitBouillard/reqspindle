@@ -13,7 +13,7 @@ artifacts:
     type: use_case
     title: "Consult and search engineering information"
     status: approved
-    description: "Reader opens hosted portal, inspects dashboard, searches and filters, opens canonical artifact and follows provenance. Absent or incomplete information is explicitly identified."
+    description: "The reader opens the generated engineering portal, inspects the dashboard, searches and filters catalogues, opens artifact detail pages, navigates related artifacts and follows source provenance. Absent or incomplete engineering information is explicitly identified."
     relationships:
       - {type: involves, target: RSP-ACT-001}
       - {type: involves, target: RSP-ACT-002}

@@ -193,7 +193,7 @@ artifacts:
     relationships:
       - {type: addresses, target: RSP-UC-026}
       - {type: addresses, target: RSP-UC-028}
-      - {type: addresses, target: RSP-UC-003}
+      - {type: addresses, target: RSP-UC-018}
       - {type: allocated_to, target: RSP-CMP-007}
       - {type: allocated_to, target: RSP-CMP-008}
 
@@ -301,7 +301,7 @@ artifacts:
     description: "M3.2 shall implement only the explicit successor obligations in m3-2-transition.md, preserve unaffected historical obligations and document asymmetric schema compatibility, retired diagnostic identity and empty publication consequences."
     relationships:
       - {type: addresses, target: RSP-UC-001}
-      - {type: addresses, target: RSP-UC-003}
+      - {type: addresses, target: RSP-UC-018}
       - {type: addresses, target: RSP-UC-026}
       - {type: allocated_to, target: RSP-CMP-001}
       - {type: allocated_to, target: RSP-CMP-002}

@@ -223,7 +223,7 @@ artifacts:
     milestone: M3
     relationships:
       - type: addresses
-        target: RSP-UC-003
+        target: RSP-UC-018
       - type: addresses
         target: RSP-UC-007
       - type: allocated_to
@@ -237,7 +237,7 @@ artifacts:
     milestone: M3
     relationships:
       - type: addresses
-        target: RSP-UC-003
+        target: RSP-UC-018
       - type: allocated_to
         target: RSP-CMP-007
       - type: allocated_to
@@ -251,7 +251,7 @@ artifacts:
     milestone: M3
     relationships:
       - type: addresses
-        target: RSP-UC-003
+        target: RSP-UC-018
       - type: allocated_to
         target: RSP-CMP-007
       - type: allocated_to
@@ -265,7 +265,7 @@ artifacts:
     milestone: M3
     relationships:
       - type: addresses
-        target: RSP-UC-003
+        target: RSP-UC-018
       - type: addresses
         target: RSP-UC-004
       - type: allocated_to
@@ -281,8 +281,6 @@ artifacts:
     milestone: M3
     relationships:
       - type: addresses
-        target: RSP-UC-003
-      - type: addresses
         target: RSP-UC-018
       - type: allocated_to
         target: RSP-CMP-002
@@ -297,7 +295,7 @@ artifacts:
     milestone: M3
     relationships:
       - type: addresses
-        target: RSP-UC-003
+        target: RSP-UC-018
       - type: allocated_to
         target: RSP-CMP-004
       - type: allocated_to
@@ -313,7 +311,7 @@ artifacts:
     milestone: M3
     relationships:
       - type: addresses
-        target: RSP-UC-003
+        target: RSP-UC-018
       - type: addresses
         target: RSP-UC-004
       - type: allocated_to
@@ -383,7 +381,7 @@ artifacts:
     milestone: M4
     relationships:
       - type: addresses
-        target: RSP-UC-003
+        target: RSP-UC-018
       - type: addresses
         target: RSP-UC-005
       - type: addresses
@@ -559,7 +557,7 @@ artifacts:
     milestone: M8
     relationships:
       - type: addresses
-        target: RSP-UC-003
+        target: RSP-UC-018
       - type: addresses
         target: RSP-UC-010
       - type: allocated_to

@@ -35,9 +35,10 @@ artifacts:
   - id: RSP-UC-003
     type: use_case
     title: Read a generated engineering portal
-    status: draft
+    status: obsolete
     description: The reviewer opens the site, searches or filters catalogues, inspects an artifact and follows
       its relationships and provenance.
+      Superseded by RSP-UC-018 to consolidate overlapping portal consultation use cases.
     relationships:
       - type: involves
         target: RSP-ACT-002
