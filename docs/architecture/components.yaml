@@ -8,9 +8,8 @@ artifacts:
   - id: RSP-CMP-002
     type: component
     title: Source collection
-    status: draft
-    description: Discovers selected files within local Git checkouts and records source identity, revision
-      and workspace state. In M2 owns confined config loading, version dispatch and validate-only Git/collection.
+    status: approved
+    description: Owns confined project configuration loading, input version dispatch, source discovery, safe content retrieval and normalization of engineering records. Records authoritative source identity, Git provenance, collection completeness and input diagnostics. Enforces applicable input limits and command-specific source access boundaries. Provides collected data to downstream components without evaluating engineering relationships or policies.
   - id: RSP-CMP-003
     type: component
     title: Artifact validation and graph
