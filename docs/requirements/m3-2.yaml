@@ -35,7 +35,7 @@ artifacts:
     title: "Validation of a genuinely empty collection"
     status: draft
     tags: [M3.2]
-    description: "ReqSpindle shall treat successful discovery of zero eligible artifacts as a complete empty graph with authoritative zero counts, retaining resolvable HEAD for validate/build and all applicable integrity, policy and waiver checks per m3-2-transition.md."
+    description: "ReqSpindle shall treat successful discovery of zero eligible artifacts as a complete empty graph with zero artifact records, nodes and edges, preserving authoritative file, diagnostic and policy populations, resolvable HEAD for validate/build and applicable integrity, policy and waiver checks per m3-2-transition.md."
     relationships:
       - {type: addresses, target: RSP-UC-001}
       - {type: addresses, target: RSP-UC-026}
@@ -92,7 +92,7 @@ artifacts:
     title: "Identifier scope and uncertainty"
     status: draft
     tags: [M3.2]
-    description: "Candidate discovery shall inspect canonical declarations in eligible working-tree and index snapshots and all locally reachable commit history under applicable historical configurations, including obsolete, deleted and recoverable invalid records, per m3-2-next-id.md."
+    description: "Candidate discovery shall inspect canonical declarations in eligible working-tree files, the index using the union of current and valid indexed configuration scopes (current alone if indexed config absent), and all locally reachable commit history with a present valid historical configuration, including obsolete, deleted and reliably identifiable invalid records, using strict envelope parsing and ID-based type selection per m3-2-next-id.md. Configuration-free historical commits are excluded."
     relationships:
       - {type: addresses, target: RSP-UC-027}
       - {type: allocated_to, target: RSP-CMP-001}
@@ -202,7 +202,7 @@ artifacts:
     title: "Safe new write operations"
     status: draft
     tags: [M3.2]
-    description: "Init and all docs modes shall enforce destination confinement and identity at write time, preserve unrelated files and AGENTS.md, prevent unsafe redirects, shared-identity modifications and concurrent clobbering, and never mutate Git metadata, index or refs, per m3-2-init.md."
+    description: "Init and all docs modes shall enforce destination and ancestor confinement and identity at write time, preserve unrelated files and AGENTS.md, prevent unsafe redirects, shared-identity modifications and concurrent clobbering, recheck observed guide content and manifest state before managed replacements, and never mutate Git metadata, index or refs, per m3-2-init.md and m3-2-guides.md."
     relationships:
       - {type: addresses, target: RSP-UC-026}
       - {type: addresses, target: RSP-UC-028}
@@ -224,7 +224,7 @@ artifacts:
     title: "Complete candidate inspection"
     status: draft
     tags: [M3.2]
-    description: "Candidate discovery shall refuse a candidate when required historical or current inspection is incomplete, including shallow ancestry, missing objects, changed inputs or resource limits, and report scope and reasons per m3-2-next-id.md."
+    description: "Candidate discovery shall refuse a candidate when required historical or current inspection is incomplete, including shallow ancestry, missing required objects, unresolved index conflicts, invalid relevant configurations/envelopes, changed inputs or resource limits, and report scope and reasons per m3-2-next-id.md."
     relationships:
       - {type: addresses, target: RSP-UC-027}
       - {type: allocated_to, target: RSP-CMP-001}
@@ -235,7 +235,7 @@ artifacts:
     title: "Read-only advisory identifier discovery"
     status: draft
     tags: [M3.2]
-    description: "Candidate discovery shall operate offline without writes or Git mutations, support genuine unborn HEAD and disclose that no ID is reserved or guaranteed against concurrent allocation or unseen history, per m3-2-next-id.md."
+    description: "Candidate discovery shall operate offline without writes or Git mutations, support genuine unborn HEAD and disclose that no ID is reserved or guaranteed against concurrent allocation, unseen history or declarations outside the configured scope including configuration-free historical commits, per m3-2-next-id.md."
     relationships:
       - {type: addresses, target: RSP-UC-027}
       - {type: allocated_to, target: RSP-CMP-001}
@@ -256,7 +256,7 @@ artifacts:
     title: "Conservative guide updating"
     status: draft
     tags: [M3.2]
-    description: "Docs --update shall restore missing managed guides and replace outdated unmodified guides, preserve local edits with warnings and report mixed outcomes per m3-2-guides.md."
+    description: "Docs --update shall restore missing managed guides and replace outdated unmodified guides, preserve local edits with warnings and report mixed outcomes, stopping on detected concurrent content or manifest changes without overwriting conflicting state, per m3-2-guides.md."
     relationships:
       - {type: addresses, target: RSP-UC-028}
       - {type: allocated_to, target: RSP-CMP-001}
@@ -266,7 +266,7 @@ artifacts:
     title: "Explicit forced guide replacement"
     status: draft
     tags: [M3.2]
-    description: "Docs --update --force shall replace and report locally modified managed guides only, without prompts or backups, preserving manifest/path safety; force shall be rejected outside update and potential uncommitted edit loss documented."
+    description: "Docs --update --force shall perform ordinary guide update behavior and additionally replace and report locally modified recognized managed guides, without prompts or backups, preserving manifest, concurrent-state and destination safety; force shall be rejected outside update and potential uncommitted edit loss documented."
     relationships:
       - {type: addresses, target: RSP-UC-028}
       - {type: allocated_to, target: RSP-CMP-001}
