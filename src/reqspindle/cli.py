@@ -2,6 +2,7 @@
 
 import argparse
 from functools import partial
+from importlib.metadata import version
 import os
 from pathlib import Path
 import sys
@@ -35,12 +36,16 @@ def raw_stdout(data):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="reqspindle", allow_abbrev=False)
-    commands = parser.add_subparsers(dest="command", required=True)
+    parser.add_argument("--version", action=OnceFlag, const=True, help="show the installed version")
+    commands = parser.add_subparsers(dest="command")
     for name in ("validate", "rules", "policies"):
         command = commands.add_parser(name, allow_abbrev=False)
         if name != "rules":
             command.add_argument("--project", action=Once, type=Path)
         command.add_argument("--format", action=Once, choices=("text", "json"))
+        if name == "validate":
+            command.add_argument("--verbose", action=OnceFlag, const=True,
+                                 help="show detailed policy settings and results")
     portal = commands.add_parser("build", allow_abbrev=False)
     portal.add_argument("--project", action=Once, type=Path)
     portal.add_argument("--output-dir", action=Once)
@@ -52,6 +57,15 @@ def main(argv=None):
     cleanliness.add_argument("--allow-dirty", action=OnceFlag, dest="require_clean", const=False)
     portal.add_argument("--require-publishable", action=OnceFlag, const=True)
     options = parser.parse_args(argv)
+    if options.version:
+        if options.command:
+            parser.error("--version must be used alone")
+        return deliver(lambda: (0, version("reqspindle")), None,
+                       lambda value: (value + "\n").encode("utf-8"), raw_stdout)
+    if not options.command:
+        parser.error("a command or --version is required")
+    if options.command == "validate" and options.verbose and options.format == "json":
+        parser.error("--verbose is only available for text output")
 
     if options.command == "build":
         from .build import BuildRequest, build_project
@@ -69,6 +83,8 @@ def main(argv=None):
 
     encode = render_json if options.format == "json" else render_m2_text
     if options.command == "validate":
+        if options.verbose:
+            encode = partial(render_m2_text, verbose=True)
         from .engine import validate_project
 
         snapshot, cleanup_failed = validate_project(options.project or Path("."))

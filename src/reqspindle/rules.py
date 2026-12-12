@@ -73,7 +73,8 @@ INTEGRITY = {
 
 
 def completeness(code, kind, direction, kinds, context, enabled=True):
-    description = f"A {kind} needs a direct {direction} link ({', '.join(kinds)}) to a non-obsolete artifact."
+    article = "An" if kind in ("actor", "interface") else "A"
+    description = f"{article} {kind} needs a direct {direction} link ({', '.join(kinds)}) to a non-obsolete artifact."
     levels = ("off", "warning", "warning", "off") if enabled else ("off",) * 4
     return Rule(code, "completeness", "artifact", f"All {kind} artifacts.", description,
                 tuple(zip(STATUSES, levels)), context, kind, direction, kinds)

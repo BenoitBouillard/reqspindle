@@ -164,6 +164,9 @@ def test_installed_v031_compatibility(empty_project, project_factory):
     for field in ("description", "intrinsic_applicability"):
         assert old["NO_ARTIFACTS"][field] != new["NO_ARTIFACTS"].pop(field)
         old["NO_ARTIFACTS"].pop(field)
+    for code in ("ACTOR_UNUSED", "INTERFACE_WITHOUT_COMPONENT", "INTERFACE_WITHOUT_REQUIREMENT"):
+        assert old[code]["description"].startswith("A ")
+        old[code]["description"] = "An " + old[code]["description"][2:]
     assert new == old
     pinned = {}
     for kind, version, path in (
