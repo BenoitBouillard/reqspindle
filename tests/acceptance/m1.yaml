@@ -275,7 +275,7 @@ artifacts:
   - id: RSP-TST-013
     type: test_case
     title: Collect the full M1 vocabulary without later interpretation
-    status: draft
+    status: approved
     description: Exercise all ten artifact types and every allowed endpoint pair in one installed-command
       run.
     method: automated
