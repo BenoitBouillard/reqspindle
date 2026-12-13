@@ -1,6 +1,27 @@
 # REQ-096 baseline publication verification
 
-**Disposition: ready for independent review and human acceptance.** The [owner approval](portal-baseline-publication-approval.md) authorizes the relaxation from accepted releases to accepted engineering baselines. It leaves the acceptance, provenance, generator identification, exact-payload authority, resource provenance, security and ordering gates in force. It grants no official activation or integration authority.
+## Independent review corrections
+
+**Disposition: targeted independent re-review requested.** Review input `58f0b949132aee09784ab11b7e0a0f6a7a30a89c`. Corrective and executable verification revision `d0961f8c1d6e037641ea9d40a28f13bfcfa8aa62`.
+
+1. The technical consumer rejects absent validation and publication fields, incorrect JSON types, inconsistent status/exit/integrity/graph/evaluation facts, inconsistent counts and completeness, failed cleanliness or policy checks, and contradictions with the verified generation proof. A successful gate requires literal boolean acceptance and an empty rejection-reason list. The checker binds the operational validation and publication decision to the verified payload. Regression cases cover both verifier entry points and preserve genuinely eligible results under the existing alternative policies.
+2. The publication contract separates active official resource-provenance, reproducibility, trusted publication and CI review clauses from the historical managed-destination, identity, resource model and FS/DET clauses. This clarification preserves reduced M3 scope and the approved wording of REQ-096.
+3. The reduced portal contract explicitly requires independent implementation review and human acceptance before both integration and product release. Official dissemination also requires exact-payload authorization.
+
+### Correction evidence
+
+- Installed v0.3.2 `reqspindle validate --project <ordinary clean Git clone> --format json` exited 0 on both the review input and corrected baseline in Codex Cloud (Linux x86_64, Python 3.12.14, Git 2.56.1). All 445 artifact identities and normalized records, the graph and effective policies were identical. Both reports had zero errors, warnings and omissions, valid integrity, and complete diagnostics and evaluation. Runtime, schemas, requirements and acceptance definitions were unchanged.
+- `python -m pytest -q -rs tests/m3/test_publication_review.py tests/m3/test_portal_build.py tests/m3/test_stage_verification.py` returned **46 passed**. The separately added positive compatibility checks, run with `python -m pytest -q -rs tests/m3/test_publication_review.py -k selected_policy`, returned **2 passed and 8 deselected**. These commands ran disjoint cases on the same verifier. Earlier product and hosted evidence remains scoped to its original revision and is reused for unchanged runtime behavior.
+- Replayed the verifier against the recorded official-wheel rehearsal output. The eligible untagged fixture reproduced the exact review evidence byte for byte. The rejected fixture still returned a nonzero verifier result.
+- [GitHub Actions checkpoint 49110127545](https://github.com/BenoitBouillard/reqspindle/actions/runs/49110127545) at the corrective revision completed successfully. Both the installed-wheel regression job and the read-only hosting rehearsal passed. The rehearsal workflow runs Chrome smoke checks for the eligible, paginated and clipped-diagnostics fixtures at root and nested mounts. GitHub API job status was available. The Cloud network refused log and artifact downloads, so the exact browser version, browser timings and hosted test totals could not be independently extracted here.
+
+### Gates for re-review
+
+Please independently re-review the rejection oracles and proof binding, the active versus historical scope split, and the restored integration and release gates. The corrected branch is prepared for this review. Integration still requires independent closure, explicit human acceptance and integration authorization. Publication remains separately gated by an accepted exact baseline, isolated trusted activation and ordering evidence, independent permissions review, and explicit exact-payload authorization. TST-065 and TST-075 remain draft. These changes do not authorize deployment, release or merge.
+
+## Prior evidence for the approved REQ-096 revision
+
+The prior correction reached independent review before the findings above. The [owner approval](portal-baseline-publication-approval.md) authorizes the relaxation from accepted releases to accepted engineering baselines. It leaves the acceptance, provenance, generator identification, exact-payload authority, resource provenance, security and ordering gates in force. It grants no official activation or integration authority.
 
 The reviewed input is `1d4dbf903dfa6133f22035330af9fb3f7b36fab1`. The corrective and tested revision is `2656c25e910a864be511dad4f5f695169473faca`. ADR-011 now describes the approved prerequisite, and the publication contracts and procedure apply the same controls to release and non-release publication. TST-064, TST-065 and TST-075 retain their identities, statuses, criterion references and typed links. Historical M3 and release evidence remains tied to its original revision.
 
