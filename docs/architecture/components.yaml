@@ -33,9 +33,8 @@ artifacts:
   - id: RSP-IFC-001
     type: interface
     title: Collection and diagnostic exchange
-    status: draft
-    description: Exchanges normalized records with canonical authored edges, incoming references, provenance and
-      diagnostics. The M1 serializer publishes one versioned report with a graph only on success. M2 exchanges established stage facts, resolved settings, declared waivers, detected counts and a complete integrity-valid graph on normal completed evaluation; report generation never recomputes policy semantics.
+    status: approved
+    description: Exchanges authoritative collection and evaluation facts, normalized records, canonical authored edges, derived incoming references, source provenance, effective settings, declared waivers, diagnostic identities, counts and completeness information. Distinguishes complete available graphs, including empty graphs, from unavailable graphs according to the applicable integrity, evaluation and restitution contracts. Consumers shall not recompute engineering semantics or infer unavailable information.
     relationships:
       - type: connects
         target: RSP-CMP-001
@@ -49,13 +48,13 @@ artifacts:
   - id: RSP-CMP-007
     type: component
     title: "Static portal generator"
-    status: draft
+    status: approved
     description: "Consumes one immutable normalized evaluation input; owns portal projections, static rendering, safe new-directory output and generation completeness. CLI owns command dispatch and result; collection owns confined inputs."
 
   - id: RSP-CMP-008
     type: component
     title: "Portal client runtime"
-    status: draft
+    status: approved
     description: "Owns local consultation, search, graph and decomposition presentation, bounded interaction and accessible navigation; does not evaluate engineering semantics."
 
   - id: RSP-CMP-009
@@ -67,13 +66,13 @@ artifacts:
   - id: RSP-CMP-010
     type: component
     title: "Publication and verification integration"
-    status: draft
+    status: approved
     description: "Owns reference CI workflows, package/self-hosting verification and external deployment contract; never performs remote deployment in core."
 
   - id: RSP-IFC-002
     type: interface
     title: "Normalized portal input"
-    status: draft
+    status: approved
     description: "Evaluator-owned immutable single-run handoff; report restitution qualification, exact waiver usage, diagnostic completeness and authoritative provenance. Contract: m3-normalized-input.md."
     relationships:
       - {type: connects, target: RSP-CMP-001}
@@ -85,7 +84,7 @@ artifacts:
   - id: RSP-IFC-003
     type: interface
     title: "Static presentation contract"
-    status: draft
+    status: approved
     description: "Relative HTML, versioned local projections and generation inventory; no client policy evaluation."
     relationships:
       - {type: connects, target: RSP-CMP-007}
@@ -103,7 +102,7 @@ artifacts:
   - id: RSP-IFC-005
     type: interface
     title: "Build automation contract"
-    status: draft
+    status: approved
     description: "Independent validation, generation and eligibility results; operational artifacts separate from publishable tree."
     relationships:
       - {type: connects, target: RSP-CMP-001}
