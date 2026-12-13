@@ -316,7 +316,7 @@ artifacts:
     title: "Self-hosting and release portal"
     status: approved
     milestone: M3
-    description: "ReqSpindle shall generate and consult its own project using the installed package and retain review artifacts. Any official public portal shall represent an explicitly authorized accepted release, with visible provenance and version. Generated output shall not become engineering source input."
+    description: "ReqSpindle shall generate and consult its own project using the installed package and retain review artifacts. Any official public portal shall represent an explicitly authorized and accepted engineering baseline, with visible source revision and generator version. Generated output shall not become engineering source input."
     relationships:
       - {type: addresses, target: RSP-UC-021}
       - {type: allocated_to, target: RSP-CMP-010}
