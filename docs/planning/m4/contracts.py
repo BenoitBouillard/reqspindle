@@ -167,19 +167,30 @@ def generate():
     normalized = generated["normalized-input-2"]
     attach_facts(normalized, authority=True)
     amend_usage(normalized["properties"]["waiver_usage"])
-    normalized["allOf"].append(state("mode", "engineering", {
-        "graph": {"type": "object"}, "evaluation": {"properties":{
-            "graph_available":const(True), "evaluation_complete":const(True), "integrity":const("valid"),
-        }},
-    }, {"graph": const(None), "evaluation": {"properties":{
-        "graph_available":const(False), "evaluation_complete":const(False),
-    }}}))
+    evaluation = {"properties": {
+        "graph_available": const(True), "evaluation_complete": const(True), "integrity": const("valid"),
+    }, "oneOf": [
+        {"properties":{"status":const("success"),"exit_code":const(0)}},
+        {"properties":{"status":const("invalid"),"exit_code":const(1)}},
+    ]}
+    diagnostic_only = {"properties": {
+        "graph_available": const(False), "evaluation_complete": const(False),
+        "status": const("invalid"), "exit_code": const(1), "integrity":{"enum":["invalid","not_evaluated"]},
+    }}
+    definitive = nullable(array({"properties":{"usage":{"enum":["used","unused"]}}}))
+    incomplete = nullable(array({"properties":{"usage":{"enum":["used","unknown"]}}}))
+    normalized["allOf"].append(state("mode", "engineering",
+        {"graph":{"type":"object"},"evaluation":evaluation,"waiver_usage":definitive},
+        {"graph":const(None),"evaluation":diagnostic_only,"waiver_usage":incomplete,"results":const(None)}))
     identity = generated["identities-2"]
     identity["oneOf"][0]["properties"]["domain"] = const("reqspindle-generation-v2")
     for published in (identity["oneOf"][0]["properties"]["input"], identity["$defs"]["published_input"]):
         attach_facts(published, authority=True)
         amend_usage(published["properties"]["waiver_usage"])
-        published["allOf"].append(state("mode", "engineering", {"graph": {"type": "object"}}, {"graph": const(None)}))
+        published["allOf"].append(state("mode", "engineering",
+            {"graph":{"type":"object"},"facts":{"properties":{"validation":evaluation}},"waiver_usage":definitive},
+            {"graph":const(None),"facts":{"properties":{"validation":diagnostic_only}},
+             "waiver_usage":incomplete,"results":const(None)}))
     portal = generated["portal-data-0.2"]
     kinds = {}
     for shard in portal["oneOf"]:
@@ -194,24 +205,44 @@ def generate():
     authority = authority_schema()
     digest = deepcopy(bootstrap["properties"]["generation_id"])
     path = {"type": "string", "pattern": "^trace/[0-9a-f]{64}\\.json$"}
-    size = {"type": "integer", "minimum": 1, "maximum": 1048576}
-    lane = {"enum": ["requirement", "verifies", "allocates", "scopes", "descendants"]}
-    key = {"type": "string", "minLength": 1}
+    size = {"type": "integer", "minimum": 1, "maximum": 16 * 1024 * 1024}
+    lane = {"enum": ["records", "requirement", "verifies", "allocates", "scopes", "descendants"]}
+    # Ordinals and n-of-artifacts counts are bounded by the released total authored byte budget.
+    number = {"type":"integer","minimum":0,"maximum":100 * 1024 * 1024}
+    key = dict(array(number),minItems=2,maxItems=2)
     pointer = obj(lane=lane, first=key, last=key, path=path, size=size, sha256=digest)
     add_fields(bootstrap, traceability_index=nullable(obj(path=path, size=size, sha256=digest)))
-    bootstrap["allOf"].append(state("mode", "engineering", {"traceability_index": {"type": "object"}}, {"traceability_index": const(None)}))
-    req = authority["$defs"]["row"]["properties"]["requirement_id"]
-    tst = authority["$defs"]["row"]["properties"]["verifies"]["items"]["properties"]["test_id"]
+    bootstrap["allOf"].append(state("mode", "engineering", {
+        "traceability_index":{"type":"object"},"facts":{"properties":{"validation":evaluation}},
+    }, {"traceability_index":const(None),"facts":{"properties":{"validation":diagnostic_only}}}))
+    facts = read(HERE / "schemas/facts.schema.json")["$defs"]
+    fact = deepcopy(facts["fact"])
+    policy = deepcopy(facts["policy"])
+    for shape in (fact,policy):
+        del shape["properties"]["requirement_id"]
+        shape["required"].remove("requirement_id")
+    fact["properties"]["descendant_coverage"] = ref("facts","#/$defs/ratio")
+    for k in ("assessed","covered"):
+        facts["ratio"]["properties"][k] = number
+    fact["properties"]["descendant_coverage"] = facts["ratio"]
+    fact["properties"]["eligible_test_count"] = number
+    policy["properties"]["waiver_identity"] = nullable(number)
+    for variant in policy["allOf"]:
+        assigned = variant.get("then",{}).get("properties",{})
+        if "waiver_identity" in assigned:
+            assigned["waiver_identity"] = number
+    artifact_pointer = obj(path={"type":"string","pattern":r"^data/[a-f0-9]{64}\.json$"},size=size,sha256=digest,
+                           kind={"enum":["artifact","assembly"]})
     partition = obj(schema_version=const("0.2"), generation_id=digest, kind=const("traceability"), lane=lane,
                     rows={"type": "array", "minItems": 1})
-    id_schema = {"$ref": "https://reqspindle.invalid/schema/artifacts-0.1.schema.json#/$defs/artifactId"}
     partition["allOf"] = [
         state("lane", name, {"rows": array(shape)}) for name, shape in {
-            "requirement": obj(fact=ref("facts", "#/$defs/fact"), policy=ref("facts", "#/$defs/policy"), method_mask={"enum":[0,1,2,3]}),
-            "verifies": obj(requirement_id=req, test_id=tst, eligible={"type":"boolean"}),
-            "allocates": obj(requirement_id=req, target_id=id_schema),
-            "scopes": obj(artifact_id=id_schema, requirement_id=req),
-            "descendants": obj(parent_id=req, child_id=req),
+            "records":obj(ordinal=number,slot=number,artifact=artifact_pointer),
+            "requirement": obj(ordinal=number,fact=fact,policy=policy,method_mask={"enum":[0,1,2,3]}),
+            "verifies": obj(requirement=number,test=number,eligible={"type":"boolean"}),
+            "allocates": obj(requirement=number,target=number),
+            "scopes": obj(artifact=number,seed=number),
+            "descendants": obj(parent=number,child=number),
         }.items()
     ]
     ordered_index = obj(schema_version=const("0.2"), generation_id=digest, kind=const("traceability-index"),

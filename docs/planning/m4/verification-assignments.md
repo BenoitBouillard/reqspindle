@@ -17,6 +17,7 @@ Record exact assertion outcomes, candidate SHA, configuration, commands, environ
 | 235 installed examples | I5 → I6 | V-model, deliberate successor restriction and historical evidence use, walkthrough against installed guide bytes. | I5 package owner; I6 record result |
 | 236/237 closure and approval sequencing | I6 | Original, amended pre-implementation and closure complete facts; exact scoped policy migration and per-ID disposition; owner actions separately recorded. | I6 verification lead, independent reviewer and owner at their gates |
 | 238–240 historical assertion transitions | I3 → I6 | Current exact report/restitution, all-types and inert evidence, fixed limits and clipping vectors. Frozen old fixtures and historical adapters keep their matching outputs. | I3 producer; I6 installed successor evidence |
+| 217/233 installed M4 Quick Start platform wording | I5 → I6 | Export the guide using the installed M4 wheel. Check Linux and macOS runtime support and the historical boundary on any Windows wording. | I5 guide source, package contents and installed export assertion |
 | 243 | Historical only | Platform scope withdrawn. Keep old evidence/definitions; no candidate pass inferred. | Historical record |
 
 ## Adopted baseline and changed assertions

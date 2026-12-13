@@ -45,10 +45,10 @@ async function scan(term, pageSize, after = "", failed = -1) {
   return {page, matches, bytes, heap};
 }
 
-async function downloadVectors() {
+async function downloadVectors(extra = {}) {
   const fixture = await (await fetch("/vectors")).json();
   const output = {};
-  for (const [mode, doc] of Object.entries(fixture.documents)) {
+  for (const [mode, doc] of Object.entries({...fixture.documents, ...extra})) {
     const {requirements, ...meta} = doc;
     const jsonChunks = ["{"];
     const keys = Object.keys(doc).sort(cmp);
@@ -60,7 +60,21 @@ async function downloadVectors() {
         jsonChunks.push("[");
         for (const [j,row] of requirements.entries()) {
           if (j) jsonChunks.push(",");
-          jsonChunks.push(canonical(row));
+          jsonChunks.push("{");
+          for (const [k, field] of Object.keys(row).sort(cmp).entries()) {
+            if (k) jsonChunks.push(",");
+            jsonChunks.push(JSON.stringify(field) + ":");
+            if (field !== "targets") jsonChunks.push(canonical(row[field]));
+            else {
+              jsonChunks.push("[");
+              for (const [l, target] of row.targets.entries()) {
+                if (l) jsonChunks.push(",");
+                jsonChunks.push(canonical(target));
+              }
+              jsonChunks.push("]");
+            }
+          }
+          jsonChunks.push("}");
         }
         jsonChunks.push("]");
       }
@@ -69,6 +83,10 @@ async function downloadVectors() {
     const csvChunks = [line(fixture.header),line(["metadata",canonical(meta),...Array(17).fill("")])];
     for (const row of requirements) {
       const d = row.descendant_coverage;
+      if (!row.targets.length) {
+        csvChunks.push(line(["relationship","",row.id,guard(row.title),row.status,row.assessed,row.direct_covered,
+          d.covered,d.assessed,d.percent,row.target_count,row.target_count ? "hidden" : "absent", ...Array(7).fill("")]));
+      }
       for (const t of row.targets) {
         csvChunks.push(line(["relationship","",row.id,guard(row.title),row.status,row.assessed,row.direct_covered,
           d.covered,d.assessed,d.percent,row.target_count,"visible",t.id,guard(t.title),t.type,t.status,t.method,t.level,t.eligible]));

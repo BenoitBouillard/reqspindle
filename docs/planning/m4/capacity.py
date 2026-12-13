@@ -112,6 +112,31 @@ def wire(value):
     return "" if value is None else str(value).lower() if isinstance(value,bool) else str(value)
 
 
+def json_requirement(row):
+    """Emit the logical row without holding its serialized target array."""
+    yield b"{"
+    for i, key in enumerate(sorted(row)):
+        if i:
+            yield b","
+        yield canonical(key)[:-1]+b":"
+        if key != "targets":
+            yield canonical(row[key])[:-1]
+            continue
+        yield b"["
+        last = ""
+        shown = 0
+        for target in row[key]:
+            assert target["id"] > last
+            if shown:
+                yield b","
+            yield canonical(target)[:-1]
+            shown += 1
+            last = target["id"]
+        assert shown <= row["target_count"]
+        yield b"]"
+    yield b"}"
+
+
 def output(metadata, rows, fmt):
     if fmt=="json":
         yield b"{"
@@ -122,7 +147,9 @@ def output(metadata, rows, fmt):
             if key=="requirements":
                 yield b"["
                 for i,row in enumerate(rows()):
-                    yield (b"," if i else b"")+canonical(row)[:-1]
+                    if i:
+                        yield b","
+                    yield from json_requirement(row)
                 yield b"]"
             else:
                 yield canonical(metadata[key])[:-1]
@@ -141,6 +168,9 @@ def output(metadata, rows, fmt):
             d=row["descendant_coverage"]
             fields=[row["id"],guard(row["title"]),row["status"],row["assessed"],row["direct_covered"],
                     d["covered"],d["assessed"],d["percent"],row["target_count"]]
+            if not row["targets"]:
+                visibility = "hidden" if row["target_count"] else "absent"
+                yield line(["relationship","",*fields,visibility,*([""]*7)])
             for t in row["targets"]:
                 yield line(["relationship","",*fields,"visible",t["id"],guard(t["title"]),t["type"],
                             t["status"],t["method"],t["level"],t["eligible"]])
@@ -223,12 +253,18 @@ def exports():
                     parsed=csv.reader(io.TextIOWrapper(staging,encoding="utf-8",newline=""))
                     assert next(parsed)==HEADER
                     first=next(parsed)
-                    assert first[0]=="metadata" and json.loads(first[1])==metadata
+                    assert first==["metadata",canonical(metadata)[:-1].decode(),*([""]*17)]
                     for row in rows():
+                        d=row["descendant_coverage"]
                         for target in row["targets"]:
                             cells=next(parsed)
-                            assert cells[2]==row["id"] and cells[3].removeprefix("'")==row["title"]
-                            assert cells[12]==target["id"] and cells[13].removeprefix("'")==target["title"]
+                            expected=["relationship","",row["id"],guard(row["title"]),row["status"],
+                                      str(row["assessed"]).lower(),str(row["direct_covered"]).lower(),
+                                      str(d["covered"]),str(d["assessed"]),d["percent"] or "",
+                                      str(row["target_count"]),"visible",target["id"],guard(target["title"]),
+                                      target["type"],target["status"],target["method"] or "",target["level"] or "",
+                                      "" if target["eligible"] is None else str(target["eligible"]).lower()]
+                            assert cells==expected
                     assert next(parsed,None) is None
             print(mode,fmt,size,digest.hexdigest(),round(time.perf_counter()-start,3),flush=True)
 

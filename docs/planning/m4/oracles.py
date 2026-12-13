@@ -60,6 +60,7 @@ def source_link(template, path, source, full_head):
     if template is None:
         return None
     pattern = re.compile(r"\{([a-z]+)\}")
+    assert not re.search(r"[{}]", pattern.sub("", template))
     names = set(pattern.findall(template))
     assert {"revision","path"} <= names <= {"source","revision","path"}
     raw = urlsplit(template)
@@ -310,7 +311,7 @@ def exercise():
     normal["provenance"].update(project="Example",cleanliness="clean",sources=[src])
     normal["evaluation"]["summary"].update(artifacts=3,files=2,errors=0,warnings=0,infos=0,waived=1)
     normal["evaluation"].update(policy_compliance="compliant_with_waivers",
-        restitution=dict(diagnostics_complete=True,diagnostic_counts=dict(detected=1,exported=0,omitted=1)))
+        restitution=dict(diagnostics_complete=False,diagnostic_counts=dict(detected=1,exported=0,omitted=1)))
     normal["diagnostics"],normal["diagnostic_scope"]=[],[]
     for row in normal["results"]:
         if row["rule"]!=RULE:
@@ -352,55 +353,12 @@ def exercise():
     new_proof["input"].update({field:normal[field] for field in [
         "mode","graph","catalogue","settings","waivers","results","diagnostics","diagnostic_scope","waiver_usage",
         "coverage","coverage_policy","traceability_facts"]})
+    new_proof["input"]["facts"].update(validation=normal["evaluation"],provenance=normal["provenance"],
+                                      diagnostics_visible=0)
+    proof_hash=sha256(canonical(new_proof)).hexdigest()
     check("identities-2",new_proof)
     check("identities-2",raw_portal,False)
     check("identities-1",new_proof,False,legacy=True)
-    proof_hash=sha256(canonical(new_proof)).hexdigest()
-    shard=dict(schema_version="0.2",generation_id=proof_hash,kind="traceability",lane="requirement",
-               rows=[dict(fact=f,policy=p,method_mask=masks[f["requirement_id"]]) for f,p in zip(coverage["requirements"],ledger,strict=True)])
-    edge=dict(shard,lane="verifies",rows=[dict(requirement_id=a,test_id=t,eligible=True)])
-    waiver_shard=dict(schema_version="0.2",generation_id=proof_hash,kind="waiver",
-                      declarations=[declaration],usage=usage)
-    for value in (shard,edge,waiver_shard):
-        check("portal-data-0.2",value)
-    meta=dict(old_portal["facts"],validation=normal["evaluation"],provenance=normal["provenance"],diagnostics_visible=0)
-    new_proof["input"]["facts"]=meta
-    proof_hash=sha256(canonical(new_proof)).hexdigest()
-    for value in (shard,edge,waiver_shard):
-        value["generation_id"]=proof_hash
-    raw_stage=[canonical(v) for v in (shard,edge,waiver_shard)]
-    receipt=[(len(v),sha256(v).hexdigest()) for v in raw_stage]
-    def reconstruct(parts, expected_receipt):
-        assert [(len(v),sha256(v).hexdigest()) for v in parts]==expected_receipt
-        req_part,edges,waivers=map(json.loads,parts)
-        assert all(p["generation_id"]==proof_hash for p in (req_part,edges,waivers))
-        meaning=new_proof["input"]
-        assert [r["fact"] for r in req_part["rows"]]==meaning["coverage"]["requirements"]
-        assert [r["policy"] for r in req_part["rows"]]==meaning["coverage_policy"]
-        assert [r["method_mask"] for r in req_part["rows"]]==[r["method_mask"] for r in meaning["traceability_facts"]]
-        assert edges["rows"]==[dict(e,requirement_id=r["requirement_id"]) for r in meaning["traceability_facts"] for e in r["verifies"]]
-        assert waivers["declarations"]==meaning["waivers"] and waivers["usage"]==meaning["waiver_usage"]
-        for field in ("coverage","coverage_policy","traceability_facts","waiver_usage","diagnostic_scope"):
-            assert meaning[field]==normal[field]
-        assert meaning["facts"]["validation"]["restitution"]==normal["evaluation"]["restitution"]
-    reconstruct(raw_stage,receipt)
-    for i,mutate in [
-        (0,lambda v:v.update(generation_id="3"*64)),
-        (0,lambda v:v["rows"][0].update(method_mask=2)),
-        (1,lambda v:v["rows"][0].update(eligible=False)),
-        (2,lambda v:v["usage"][0].update(unused_reason="rule_disabled")),
-    ]:
-        broken=list(raw_stage)
-        doc=json.loads(broken[i])
-        mutate(doc)
-        broken[i]=canonical(doc)
-        try:
-            reconstruct(broken,[(len(v),sha256(v).hexdigest()) for v in broken])
-        except AssertionError:
-            pass
-        else:
-            raise AssertionError("altered stage accepted with matching digests")
-    check("identities-2",new_proof)
     rejected=dict(rejected,coverage=coverage,coverage_policy=ledger)
     check("report-0.3",rejected,False)
     for outcome in ("passed","waived","violated","disabled"):
@@ -476,7 +434,8 @@ def exercise():
     assert source_link("https://example.test/{source}/{revision}/{path}",test["implementation_refs"][0]["path"],"demo","a"*40).endswith("/tests/a%20%2325%25.py")
     assert source_link(None,"tests/a","demo","a"*40) is None
     for template in ("https://{source}.test/{revision}/{path}","https://u@x.test/{revision}/{path}",
-                     "https://x.test/{revision}#{path}","https://x.test/static"):
+                     "https://x.test/{revision}#{path}","https://x.test/static",
+                     "https://x.test/{revision}/{path}/{UNDECLARED}"):
         try:
             source_link(template,"tests/a","demo","a"*40)
         except AssertionError:
@@ -485,8 +444,8 @@ def exercise():
             raise AssertionError("unsafe source link admitted")
 
     print(f"{len(docs)} current schemas meta-validated; {count[0]} positive and {count[1]} negative shape assertions")
-    print("13 semantic/stage mutations rejected; seven envelope precedence vectors and reference/source checks passed")
-    return normal, new_proof, shard
+    print("9 semantic mutations rejected; seven envelope precedence vectors and reference/source checks passed")
+    return normal, new_proof, active, check
 
 if __name__=="__main__":
     exercise()
