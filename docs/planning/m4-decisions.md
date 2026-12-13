@@ -25,11 +25,19 @@ Requirement test coverage expresses the existence of eligible test definitions e
 
 Coverage is structural. Semantic adequacy remains an engineering review and approval responsibility. Definition approval is distinct from execution evidence.
 
-## Pending detailed decisions
+## M4-D02 — Test definition eligibility (approved)
+
+On 2026-12-13, Benoît Bouillard, project owner, explicitly approved the M4-D02 proposal (“J’approuve”) presented in the functional discussion against decision-register revision `7506a8fa339dfd8748faa1b13ebda26cb0df4dc8`.
+
+A test case is eligible for requirement test coverage if and only if its lifecycle status is approved and it has a valid, explicit verifies relationship to the requirement. Eligibility is independent of test method, level, milestone, implementation, source references, execution evidence and policy configuration.
+
+Only direct resolved relationships from test_case artifacts qualify. Draft, in_review and obsolete test definitions are ineligible. Policy configuration and waivers cannot change eligibility. Requirement assessment populations are a separate decision. This approval does not authorize implementation or artifact lifecycle changes.
+
+## Decision register
 
 | ID | Topic | Status |
 | --- | --- | --- |
-| M4-D02 | Test definition eligibility | Pending |
+| M4-D02 | Test definition eligibility | Approved |
 | M4-D03 | Decomposed requirements | Pending |
 | M4-D04 | Test definition structure and authoring | Pending |
 | M4-D05 | Automated test source references | Pending |
