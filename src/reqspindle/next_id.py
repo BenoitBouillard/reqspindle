@@ -150,7 +150,7 @@ class Inspection:
                 if rechecking:
                     continue
                 try:
-                    records = envelope(parse(raw, path.endswith(".md"), **parse_limits))
+                    _, records = envelope(parse(raw, path.endswith(".md"), **parse_limits))
                 except Problem as exc:
                     if str(exc).endswith("_LIMIT"):
                         raise

@@ -10,6 +10,8 @@ from referencing.exceptions import NoSuchResource
 from rfc3339_validator import validate_rfc3339
 from rfc3986_validator import validate_rfc3986
 
+from .references import safe_implementation_path, safe_implementation_selector
+
 
 def _load_schema(name):
     return json.loads(files("reqspindle").joinpath("schemas", f"{name}.schema.json").read_bytes())
@@ -18,7 +20,7 @@ def _load_schema(name):
 VERSIONED_SCHEMAS = {
     (kind, revision): _load_schema(f"{kind}-{revision}")
     for kind, revision in (
-        ("artifacts", "0.1"), ("config", "0.1"), ("config", "0.2"),
+        ("artifacts", "0.1"), ("artifacts", "0.2"), ("config", "0.1"), ("config", "0.2"),
         ("report", "0.1"), ("report", "0.2"), ("rules", "0.1"), ("policies", "0.1"),
     )
 }
@@ -55,6 +57,12 @@ REGISTRY = Registry(retrieve=_retrieve_portal_schema).with_resources(
     (schema["$id"], Resource.from_contents(schema)) for schema in VERSIONED_SCHEMAS.values()
 )
 FORMATS = FormatChecker()
+FORMATS.checks("implementation-reference-path")(
+    lambda value: not isinstance(value, str) or safe_implementation_path(value)
+)
+FORMATS.checks("implementation-reference-selector")(
+    lambda value: not isinstance(value, str) or safe_implementation_selector(value)
+)
 
 
 @FORMATS.checks("date-time")
@@ -72,7 +80,10 @@ def validator(schema):
 
 
 CONFIG = validator(SCHEMAS["config"])
-ARTIFACT = validator({"$ref": SCHEMAS["artifacts"]["$id"] + "#/$defs/artifact"})
+ARTIFACT_VALIDATORS = {
+    revision: validator({"$ref": schema["$id"] + "#/$defs/artifact"})
+    for (kind, revision), schema in VERSIONED_SCHEMAS.items() if kind == "artifacts"
+}
 ARTIFACT_ID = SCHEMAS["artifacts"]["$defs"]["artifactId"]["pattern"]
 TYPES = {
     variant["properties"]["type"]["const"]: variant["properties"]["id"]["pattern"]

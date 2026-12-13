@@ -73,7 +73,7 @@ def collect_graph(root, paths, run):
         used += len(raw)
         run.files += 1
         try:
-            records = envelope(parse(raw, logical.endswith(".md")))
+            version, records = envelope(parse(raw, logical.endswith(".md")))
         except Problem as exc:
             code = str(exc)
             if code == "INPUT_DEPTH_LIMIT":
@@ -81,7 +81,7 @@ def collect_graph(root, paths, run):
             else:
                 collection.finding(code, loc, None)
         else:
-            collection.add(records, loc)
+            collection.add(records, loc, version)
     graph = collection.resolve()
     # A rejected artifact document can prevent completion without proving
     # a structural violation, for example when it exceeds YAML depth.
