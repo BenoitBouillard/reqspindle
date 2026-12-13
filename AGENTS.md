@@ -15,6 +15,16 @@
 - Prefer simple, testable and maintainable solutions. Preserve backward compatibility of supported data formats unless an explicit architecture decision authorizes a breaking change and documents migration.
 - Write source code, engineering artifacts and project documentation in English.
 
+## Pragmatism and proportionality
+
+- Prefer the simplest solution that satisfies the approved requirements.
+- Keep engineering effort proportional to actual risks, expected benefits and project maturity.
+- Avoid speculative complexity, unnecessary abstractions and premature optimization.
+- Do not turn design prototypes into parallel product implementations.
+- Distinguish what must be established before implementation from what can be resolved during implementation and verified at acceptance.
+- Stop refining a design when it is sufficiently defined, feasible and testable to proceed.
+- Preserve approved requirements, security obligations and verification rigor. Pragmatism does not justify weakening acceptance criteria.
+
 ## Execution policies
 
 - Follow [AI execution policy](docs/ai-execution-policy.md) and [Verification execution policy](docs/verification-execution-policy.md) from M3.1 onward.
