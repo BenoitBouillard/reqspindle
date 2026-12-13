@@ -1,6 +1,6 @@
 # M3 — Engineering Portal (approved reduced specification)
 
-See the [owner's scope reduction](../planning/m3-scope-reduction.md), [requirements](../requirements/m3.yaml) and [acceptance catalogue](../../tests/acceptance/m3.yaml). This contract replaces the original detailed M3 architecture contracts for the revised milestone. M1/M2 public behavior and limits remain unchanged.
+See the [owner's scope reduction](../planning/m3-scope-reduction.md), [requirements](../requirements/m3.yaml) and [acceptance catalogue](../../tests/acceptance/m3.yaml). This contract replaces the original detailed M3 architecture contracts for the revised milestone. The [active official publication clauses](m3-output-publication.md#active-official-publication-clauses) govern official dissemination. M1/M2 public behavior and limits remain unchanged.
 
 ## Build and configuration
 
@@ -32,4 +32,4 @@ Repeat generation with identical inputs and fixed toolchain/environment produces
 
 Distribute local assets in the Python wheel. Document ordinary local HTTP serving and a simple provider-neutral CI contract with GitHub Actions/Pages examples. Verify ReqSpindle and an independent execution-bearing fixture, historical M1/M2 regressions, safety and core workflows. Preserve review output separately; official publication remains a separate explicit decision for an immutable accepted engineering baseline, including a product release when applicable. Show the exact source revision and generator version. Follow the [publication contract](m3-output-publication.md) and the [owner approval of revised RSP-REQ-096](../reviews/portal-baseline-publication-approval.md). Never publish from failed or untrusted workflows.
 
-The [active acceptance cases](../../tests/acceptance/m3.yaml) define the grouped checks. Record actual candidate revision, package, environment and outcomes; no inference from skipped or unexecuted tests. One combined baseline/plan review precedes renewed authorization; independent implementation review and human acceptance precede integration. Official dissemination also requires exact-payload authorization.
+The [active acceptance cases](../../tests/acceptance/m3.yaml) define the grouped checks. Record actual candidate revision, package, environment and outcomes; no inference from skipped or unexecuted tests. One combined baseline/plan review precedes renewed authorization. Independent implementation review and explicit human acceptance are required before both integration and product release. Official dissemination also requires exact-payload authorization.
