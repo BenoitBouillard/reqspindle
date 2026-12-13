@@ -6,6 +6,7 @@ from .report import MESSAGES
 
 STATUSES = ("draft", "in_review", "approved", "obsolete")
 HYGIENE = "WAIVER_UNUSED"
+TEST_COVERAGE = "REQUIREMENT_WITHOUT_TEST_COVERAGE"
 OBSOLETE_REFERENCE = "ACTIVE_ARTIFACT_REFERENCES_OBSOLETE"
 
 
@@ -103,6 +104,9 @@ POLICIES = tuple(sorted((
     completeness("INTERFACE_WITHOUT_REQUIREMENT", "interface", "incoming", ("allocated_to",), ("requirement",), False),
     completeness("RISK_WITHOUT_MITIGATION", "risk", "incoming", ("mitigates",), ("requirement",), False),
     completeness("DECISION_WITHOUT_SUBJECT", "decision", "outgoing", ("documents",), ("requirement", "component", "interface"), False),
+    Rule(TEST_COVERAGE, "completeness", "artifact", "Approved requirements only.",
+         "An approved requirement lacks an approved directly verifying test.",
+         (("approved", "warning"),), ("test_case",), "requirement"),
     lifecycle(OBSOLETE_REFERENCE, None, "warning"),
     lifecycle("APPROVED_REQUIREMENT_FROM_UNAPPROVED", "derives_from", "warning"),
     lifecycle("APPROVED_REQUIREMENT_UNAPPROVED_ALLOCATION", "allocated_to", "off"),

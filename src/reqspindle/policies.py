@@ -1,7 +1,7 @@
 """Evaluate policy candidates and exact waivers against a valid graph."""
 
 from .configuration import identity_key
-from .rules import HYGIENE, OBSOLETE_REFERENCE, POLICIES
+from .rules import HYGIENE, OBSOLETE_REFERENCE, POLICIES, TEST_COVERAGE
 
 
 def result(rule):
@@ -25,7 +25,7 @@ def record_outcome(run, row, outcome, severity=None, entry=None, identity=None, 
                 run.matched_waivers.add(identity_key(identity))
 
 
-def evaluate_policies(graph, run):
+def evaluate_policies(graph, run, coverage):
     entries = {entry["record"]["id"]: entry for entry in graph["artifacts"]}
     records = {key: entry["record"] for key, entry in entries.items()}
     active_types = {record["type"] for record in records.values() if record["status"] != "obsolete"}
@@ -36,20 +36,24 @@ def evaluate_policies(graph, run):
     rows = {code: result(rule) for code, rule in rules.items()}
     matched = set()
     unmatched = {}
+    coverage_ledger = []
+    coverage_usage = []
 
     def adjudicate(rule, source, applicable, condition, edge=None):
         code = rule.code
-        severity = None
+        severity = origin = policy_reason = None
         source_status = records[source]["status"]
         if not applicable:
             outcome, reason = "not_applicable", "rule_not_applicable"
+            policy_reason = "intrinsic"
         else:
             setting = settings[code][source_status]
-            severity = setting["severity"]
+            severity, origin = setting["severity"], setting["origin"]
             if severity == "off":
                 outcome, reason = "disabled", "rule_disabled"
             elif rule.context and not setting["bypass_context"] and active_types.isdisjoint(rule.context):
                 outcome, reason = "not_applicable", "rule_not_applicable"
+                policy_reason = "context"
             elif condition():
                 outcome, reason = "passed", "violation_absent"
             else:
@@ -71,6 +75,14 @@ def evaluate_policies(graph, run):
                 identity["relationship"] = edge
         record_outcome(run, rows[code], outcome, severity, entries[source], identity,
                        source_status=source_status, **details)
+        if code == TEST_COVERAGE:
+            coverage_ledger.append({
+                "requirement_id": source, "outcome": outcome, "reason": policy_reason,
+                "severity": severity, "origin": origin,
+                "waiver_identity": identity if outcome == "waived" else None,
+            })
+            if outcome == "waived":
+                run.matched_waivers.add(key)
 
     def has_link(rule, identity):
         if rule.direction == "incoming":
@@ -86,10 +98,13 @@ def evaluate_policies(graph, run):
     completeness = {}
     lifecycle = {}
     for rule in POLICIES:
-        if rule.category == "completeness":
+        if rule.category == "completeness" and rule.code != TEST_COVERAGE:
             completeness.setdefault(rule.candidate_type, []).append(rule)
         elif rule.category == "lifecycle" and rule.kinds:
             lifecycle[rule.kinds[0]] = rule
+
+    for source, fact in coverage.items():
+        adjudicate(rules[TEST_COVERAGE], source, fact.assessed, lambda: bool(fact.mask))
 
     for source, record in records.items():
         for rule in completeness.get(record["type"], ()):
@@ -106,14 +121,22 @@ def evaluate_policies(graph, run):
     severity = settings[HYGIENE][None]["severity"]
     for key, decl in waivers.items():
         source = entries.get(decl["artifact"])
+        used = key in matched
+        reason = None
+        if not used:
+            reason = "artifact_missing" if source is None else unmatched.get(key, "relationship_missing")
+        if decl["rule"] == TEST_COVERAGE:
+            coverage_usage.append({
+                "key": {"rule": TEST_COVERAGE, "artifact": decl["artifact"]},
+                "usage": "used" if used else "unused", "unused_reason": reason,
+            })
         if severity == "off":
             record_outcome(run, rows[HYGIENE], "disabled")
-        elif key in matched:
+        elif used:
             record_outcome(run, rows[HYGIENE], "passed")
         else:
-            reason = "artifact_missing" if source is None else unmatched.get(key, "relationship_missing")
             identity = {"rule": HYGIENE, "artifact": decl["artifact"], "waiver_rule": decl["rule"]}
             if "relationship" in decl:
                 identity["relationship"] = decl["relationship"]
             record_outcome(run, rows[HYGIENE], "violated", severity, source, identity, reason=reason)
-    return list(rows.values())
+    return list(rows.values()), tuple(coverage_ledger), tuple(coverage_usage)
