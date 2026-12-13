@@ -184,6 +184,26 @@ Include all directly selected requirements irrespective of status; use D07 for a
 
 This approval does not authorize implementation or artifact lifecycle changes.
 
+## M4-D11 — Historical test transitions and self-hosting coverage (approved)
+
+On 2026-12-13, Benoît Bouillard, project owner, explicitly approved M4-D11 (“Oui”) in the functional discussion against decision-register revision `c1c845851c467bb071f66a0baabf6256215dd6c2`.
+
+The ReqSpindle project shall review the historical test definitions deferred to M4 and preserve all applicable verification obligations during their transition.
+
+Successor definitions shall be approved before or simultaneously with the obsolescence of historical definitions. Structural coverage continuity and semantic adequacy shall be reviewed independently.
+
+All missing coverage affecting approved ReqSpindle requirements shall be resolved or explicitly dispositioned through human-approved waivers before M4 acceptance.
+
+Historical definitions, identifiers, relationships and execution evidence shall be preserved.
+
+Review RSP-TST-009, RSP-TST-013 and RSP-TST-015 against their documented applicability limits and the current approved contracts. Inventory individual obligations; classify retained, superseded and no-longer-applicable assertions with rationale; identify successor definitions and gaps; propose revisions or additional definitions as needed; obtain independent review and explicit human approval before lifecycle transitions. Compare before/after coverage by requirement identity, not merely aggregate percentages. Retain unaffected regression obligations and disclose outstanding execution limitations, including direct native Windows validate junction confinement. Do not equate definition approval with execution evidence. Do not reopen the completed TST-002/TST-203 transition without justification.
+
+Adopt approach B: review and disposition every missing coverage item rather than require an unconditional 100% structural coverage rate. At M4 closure configure REQUIREMENT_WITHOUT_TEST_COVERAGE with severity error for the ReqSpindle project itself; this does not change the generic product default. Any remaining missing coverage requires an exact, justified, explicitly human-approved waiver; do not create artificial tests or links to improve the metric. Use coverage exports for before/after comparisons; no new baseline-comparison command in M4.
+
+Add a test-replacement example to the engineering guide alongside the V-model example from M4-D03.
+
+This approval establishes the process and acceptance criterion, not approval of any particular successor, waiver, obsolescence, configuration edit or implementation.
+
 ## Decision register
 
 | ID | Topic | Status |
@@ -197,7 +217,7 @@ This approval does not authorize implementation or artifact lifecycle changes.
 | M4-D08 | Traceability matrices and exports | Approved |
 | M4-D09 | Portal integration | Approved |
 | M4-D10 | CLI and format compatibility | Approved |
-| M4-D11 | Historical test transitions | Pending |
+| M4-D11 | Historical test transitions | Approved |
 | M4-D12 | Final requirements and acceptance criteria | Pending |
 
 Detailed decisions require explicit human approval. Specification approval and implementation authorization remain separate gates.
