@@ -45,13 +45,29 @@ Documentation follow-up: include an illustrative V-model example showing direct 
 
 This approval does not authorize implementation or artifact lifecycle changes.
 
+## M4-D04 — Test definition structure and authoring (approved)
+
+On 2026-12-13, Benoît Bouillard, project owner, explicitly approved the M4-D04 proposal (“J’approuve”) presented in the functional discussion against decision-register revision `c8a8b1b01af8ec8c82de8f5b8f62403261fe93ff`.
+
+A test case definition shall describe its verification objective, applicable preconditions, procedure and observable expected outcomes independently of its implementation and execution results.
+
+A test case may verify multiple requirements and may be implemented by multiple executable tests. Each verifies relationship shall be justified by the verification criteria defined in the test case.
+
+Semantic adequacy shall be assessed through engineering review and approval, not inferred from structural validation.
+
+Retain the existing artifact structure for these authoring rules. The engineering guide shall explain clear objectives, applicable preconditions and configurations, implementable procedures, observable and unambiguous expected results, relevant nominal, boundary and error scenarios, justification of each verifies link, and independence from execution outcomes. Include manual and automated examples. These are engineering review criteria, not automatic semantic checks.
+
+Retain stable IDs for editorial corrections, procedure refinements, framework changes and additional scenarios addressing the same verification obligation, with appropriate review. Fundamental changes in verification purpose require a new ID. Approve successors before or simultaneously with obsolescence, preserving historical records and unaffected obligations.
+
+Automated source references remain M4-D05. This approval does not authorize implementation or artifact lifecycle changes.
+
 ## Decision register
 
 | ID | Topic | Status |
 | --- | --- | --- |
 | M4-D02 | Test definition eligibility | Approved |
 | M4-D03 | Decomposed requirements | Approved |
-| M4-D04 | Test definition structure and authoring | Pending |
+| M4-D04 | Test definition structure and authoring | Approved |
 | M4-D05 | Automated test source references | Pending |
 | M4-D06 | Policies, severities and waivers | Pending |
 | M4-D07 | Indicators and calculation populations | Pending |
