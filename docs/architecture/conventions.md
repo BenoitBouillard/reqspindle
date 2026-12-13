@@ -6,7 +6,21 @@ Use `NAMESPACE-TYPE-NUMBER`, with uppercase ASCII namespace and type code, a let
 
 Lifecycle states are `draft`, `in_review`, `approved` and `obsolete`. Review gates and approvals are represented through the Git review process and explicit status changes. Implementation progress belongs in development tracking. Verification status is derived from evidence. Retain complete obsolete records with their original IDs. Use prose to record the reason and successor IDs. M1 validates lifecycle labels and preserves links to obsolete records. The project owner and explicitly designated maintainers are the approval authorities. AI coding agents may propose revisions. Normative changes to approved requirements require renewed human approval. Record an explicit, attributable human approval in Git before changing an artifact to `approved`. Accepted ADRs carry both `status: approved` and `disposition: accepted`. A push or passing check does not confer approval. A major change in meaning calls for a new ID and a review of incoming links.
 
-Write one independently verifiable obligation per requirement. Use “shall” for the observable behavior, state relevant constraints, and give acceptance conditions in linked cases. Keep rationale and design trade-offs in the body or a decision record. The [M1 approval record](../reviews/m1-baseline-approval.md) lists the approved requirements. Later-milestone requirements remain drafts.
+### Approval and transition discipline
+
+All artifact approvals require explicit, attributable human authorization. An approval may cover a precisely identified group of artifacts and authorize an agent to apply approved review criteria. Record the authorization, reviewed revision, affected artifact IDs and resulting decisions in Git. Passing validation, successful tests or a commit do not independently confer approval.
+
+Before approving an engineering baseline, inspect the lifecycle and semantic consistency of its linked artifacts. Review newly introduced diagnostics and existing unresolved diagnostics. Correct inconsistencies or explicitly document their disposition; do not approve unrelated artifacts solely to eliminate warnings.
+
+When an artifact requires a successor, approve the successor before or simultaneously with the obsolescence of the original artifact. Preserve the original record and ID, document the successor and review affected incoming relationships. During a transition, explicitly document known applicability limitations and preserve unaffected verification obligations.
+
+Artifact approval establishes acceptance of its definition, not implementation completion or successful verification. Historical evidence remains bound to its tested revision and configuration. Reuse it only after documented applicability and change-impact review. Risk definition approval does not establish mitigation effectiveness or residual risk acceptance.
+
+Compare validation diagnostics before and after engineering changes using stable diagnostic identities, not counts alone. Investigate newly introduced errors and warnings. Resolve or explicitly disposition remaining diagnostics before baseline acceptance. Do not weaken policies, acceptance criteria or traceability solely to obtain a clean report.
+
+Keep intentionally deferred artifacts in draft until their scope and definition are explicitly approved. Document the reason for deferral. Approval of an actor, component or interface does not authorize implementation of all future requirements associated with it.
+
+Write one independently verifiable obligation per requirement. Use “shall” for the observable behavior, state relevant constraints, and give acceptance conditions in linked cases. Keep rationale and design trade-offs in the body or a decision record. The [M1 approval record](../reviews/m1-baseline-approval.md) lists the approved requirements. Later-milestone requirements retain their individually approved or draft status according to the applicable baseline and recorded decisions.
 
 ## Tests and verification
 
