@@ -125,6 +125,26 @@ CSV uses normalized relationship rows, retaining a row with an absent target for
 
 This approval does not authorize implementation or artifact lifecycle changes.
 
+## M4-D09 — Engineering Portal integration (approved)
+
+On 2026-12-13, Benoît Bouillard, project owner, explicitly approved the M4-D09 proposal (“Oui”) in the functional discussion against decision-register revision `98da2f5f8fb6090bfd1a57d5b9d5af1c8a9acdc9`.
+
+The Engineering Portal shall expose requirement test coverage through its existing dashboard, requirement catalogue, requirement detail pages and test case detail pages.
+
+The portal shall provide a dedicated traceability section containing requirement-to-test and requirement-to-allocation matrices, including their associated filters and exports.
+
+Coverage policy diagnostics and waivers shall be integrated into the existing project health and policy views.
+
+All portal coverage information shall derive from authoritative ReqSpindle evaluation facts. Presentation, filtering and aggregation shall not introduce independent eligibility or policy evaluation semantics.
+
+The portal shall clearly distinguish requirement test coverage from execution-based verification assessment.
+
+Keep the dashboard concise, with global coverage and navigation to covered/uncovered requirements. Reuse the requirement catalogue, including configurable columns, sorting and filters for coverage, eligible test counts and reasons for missing coverage. Requirement details distinguish direct coverage, linked tests and their eligibility, descendant coverage and policy outcomes. Test case details expose procedures, expected outcomes, linked requirements and declared implementation references without claiming their existence or execution. The dedicated Traceability navigation section contains both approved matrices and the detailed D07 indicators. Reuse existing project health and policy views for diagnostics, severity configuration information and waivers.
+
+Preserve M3/M3.1 static hosting, offline consultation, responsive layouts, light/dark themes, accessibility, navigation and provenance. Browser-side filtering, sorting and aggregation may operate on authoritative facts without recomputing eligibility or policies. Exports and indicators must remain consistent with those facts. The illustrative mockups are not normative visual designs. No standalone test-management module or general portal redesign is authorized.
+
+This approval does not authorize implementation or artifact lifecycle changes.
+
 ## Decision register
 
 | ID | Topic | Status |
@@ -136,7 +156,7 @@ This approval does not authorize implementation or artifact lifecycle changes.
 | M4-D06 | Policies, severities and waivers | Approved |
 | M4-D07 | Indicators and calculation populations | Approved |
 | M4-D08 | Traceability matrices and exports | Approved |
-| M4-D09 | Portal integration | Pending |
+| M4-D09 | Portal integration | Approved |
 | M4-D10 | CLI and format compatibility | Pending |
 | M4-D11 | Historical test transitions | Pending |
 | M4-D12 | Final requirements and acceptance criteria | Pending |
