@@ -61,6 +61,20 @@ Retain stable IDs for editorial corrections, procedure refinements, framework ch
 
 Automated source references remain M4-D05. This approval does not authorize implementation or artifact lifecycle changes.
 
+## M4-D05 — Automated test source references (approved)
+
+On 2026-12-13, Benoît Bouillard, project owner, explicitly approved approach B (“Oui pour B”) presented in the functional discussion against decision-register revision `e9e3f7d8427f6de8d5ec44b3ec93d9d46d3f13be`.
+
+Test case definitions may contain optional structured references to their executable implementations. Each reference shall identify a source-relative file path and may provide an opaque test selector.
+
+ReqSpindle shall remain independent of programming languages and test frameworks. Implementation references shall not affect requirement test coverage or imply implementation completeness, execution or successful verification.
+
+The test case artifact shall remain the authoritative source of its verification relationships.
+
+Support multiple optional references. The proposed field name is implementation_refs, with required path and optional selector per reference; final schema naming, versioning and compatibility are subject to M4-D10. Paths are relative to the owning source repository root. Validate reference structure and syntactic path safety; display references in the portal and provide source navigation only when allowed by the existing provenance configuration. Do not inspect source code, execute tests, or require files or selectors to exist. Do not introduce source annotation adapters in M4. Mapping automated execution results remains an independent M7 decision.
+
+This approval does not authorize implementation or artifact lifecycle changes.
+
 ## Decision register
 
 | ID | Topic | Status |
@@ -68,7 +82,7 @@ Automated source references remain M4-D05. This approval does not authorize impl
 | M4-D02 | Test definition eligibility | Approved |
 | M4-D03 | Decomposed requirements | Approved |
 | M4-D04 | Test definition structure and authoring | Approved |
-| M4-D05 | Automated test source references | Pending |
+| M4-D05 | Automated test source references | Approved |
 | M4-D06 | Policies, severities and waivers | Pending |
 | M4-D07 | Indicators and calculation populations | Pending |
 | M4-D08 | Traceability matrices and exports | Pending |
