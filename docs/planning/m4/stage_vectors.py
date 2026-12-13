@@ -70,10 +70,30 @@ def qualification(normal, receipt, retained_used):
     full=mode=="engineering"
     assert (evaluation["evaluation_complete"],evaluation["graph_available"]) == (full,full)
     assert (evaluation["integrity"]=="valid") == full
-    assert (evaluation["status"],evaluation["exit_code"]) in (
-        {("success",0),("invalid",1)} if full else {("invalid",1)})
     assert all((normal[field] is not None)==full for field in (
         "graph","results","coverage","coverage_policy","traceability_facts"))
+    summary=evaluation["summary"]
+    if full:
+        errors=summary["errors"]
+        terminal=("invalid",1) if errors else ("success",0)
+        noncompliant=any(summary[k] for k in ("errors","warnings","infos"))
+        compliance="non_compliant" if noncompliant else (
+            "compliant_with_waivers" if summary["waived"] else "compliant")
+        records=graph_records(normal["graph"])
+        ledger={row["requirement_id"]:row for row in normal["coverage_policy"]}
+        semantic(normal,records)
+        assert summary["artifacts"]==len(records)
+        # Policy findings feed the same-run summary before clipping. At a minimum
+        # every established unwaived policy finding must be included at its severity.
+        for severity,count in (("error","errors"),("warning","warnings"),("info","infos")):
+            assert sum(r["violations_by_severity"][severity] for r in normal["results"])<=summary[count], "policy severity vs summary"
+    else:
+        terminal=("invalid",1)
+        compliance="not_evaluated"
+        records,ledger={},{}
+        assert summary["errors"]>0
+    assert (evaluation["status"],evaluation["exit_code"])==terminal, "terminal outcome"
+    assert evaluation["policy_compliance"]==compliance, "policy compliance"
     diagnostics=normal["diagnostics"]
     scopes=normal["diagnostic_scope"]
     restitution=evaluation["restitution"]
@@ -86,7 +106,31 @@ def qualification(normal, receipt, retained_used):
         assert scope["ordinal"]==i and scope["record_sha256"]==digest(canonical(diagnostic))
         fact=scope["fact"]
         if fact["availability"]=="established":
-            assert fact["candidate"]==diagnostic["identity"]
+            candidate=diagnostic["identity"]
+            assert candidate==fact["candidate"] and candidate["rule"]==diagnostic["code"]
+            if fact["kind"]=="lifecycle_policy":
+                identity=candidate["artifact"]
+                assert diagnostic["outcome"] in {"waived","violated"}
+                assert fact["original_lifecycle"]==fact["context_key"], "lifecycle context"
+                if identity in records:
+                    assert fact["context_key"]==records[identity]["status"], "graph lifecycle context"
+                    if "relationship" in candidate:
+                        assert candidate["relationship"] in records[identity].get("relationships",[])
+                if candidate["rule"]==RULE and full:
+                    row=ledger[identity]
+                    assert row["outcome"]==diagnostic["outcome"] and row["severity"]==diagnostic["severity"], "diagnostic coverage candidate"
+                    if row["outcome"]=="waived":
+                        assert row["waiver_identity"]==candidate
+            else:
+                assert fact["kind"]=="waiver_hygiene" and candidate["rule"]=="WAIVER_UNUSED"
+                declaration={k:v for k,v in candidate.items() if k not in {"rule","waiver_rule"}}
+                declaration["rule"]=candidate["waiver_rule"]
+                matching=[r for r in normal["waiver_usage"] or () if r["key"]==declaration]
+                assert len(matching)==1
+                if full:
+                    assert matching[0]["usage"]=="unused"
+                    if declaration["rule"]==RULE:
+                        assert matching[0]["unused_reason"]==diagnostic["reason"]
     assert (diagnostics,scopes,restitution)==receipt
     declarations=normal["waivers"]
     usage=normal["waiver_usage"]
@@ -103,10 +147,6 @@ def qualification(normal, receipt, retained_used):
             else:
                 assert row["usage"]==("used" if key(row["key"]) in retained_used else "unknown")
                 assert row.get("unused_reason") is None
-    if full:
-        records=graph_records(normal["graph"])
-        assert evaluation["summary"]["artifacts"]==len(records)
-        semantic(normal,records)
 
 def rows_for(normal, artifact):
     graph=normal["graph"]
@@ -171,7 +211,7 @@ def package(proof, normal, patch=lambda name,doc:None):
     files={"generation.json":proof_bytes}
     inventory=[]
     def shard(name, kind, **body):
-        doc=dict(schema_version="0.2",generation_id=generation,kind=kind,**body)
+        doc=dict(schema_version="0.2",generation_id=generation,kind=kind,**deepcopy(body))
         patch(name,doc)
         raw=canonical(doc)
         hash_=digest(raw)
@@ -221,7 +261,18 @@ def package(proof, normal, patch=lambda name,doc:None):
         ownership={"project_id":provenance["project_id"]})
     return manifest,files
 
-def read_stage(manifest, files, normal, receipt, retained_used, check, checkpoint=lambda _:None):
+def resolve_locator(locator, slot, representation):
+    """Use a decoded artifact only after the stage authenticates its representation kind."""
+    actual_kind, document=representation
+    assert locator["kind"]==actual_kind, "locator kind"
+    assert document["kind"]=="artifact", "locator row kind"
+    records=document["records"]
+    if actual_kind=="assembly":
+        assert slot==0 and len(records)==1, "assembled locator slot"
+    assert 0<=slot<len(records), "locator slot"
+    return records[slot]
+
+def read_stage(manifest, files, normal, receipt, retained_used, check, *, authorized):
     """Validate bytes and rebuild proof-bound populations, without trusting writer traversal."""
     check("portal-manifest-0.1",manifest,legacy=True)
     entries={row["path"]:row for row in manifest["inventory"]}
@@ -232,7 +283,6 @@ def read_stage(manifest, files, normal, receipt, retained_used, check, checkpoin
         dict(domain="reqspindle-content-v1",inventory=list(entries.values()))))
     seen=set()
     def pull(path, pointer=None):
-        checkpoint(path)
         assert path not in seen
         raw=files[path]
         expected=dict(path=path,size=len(raw),sha256=digest(raw))
@@ -250,7 +300,16 @@ def read_stage(manifest, files, normal, receipt, retained_used, check, checkpoin
     qualification(reconstructed,receipt,retained_used)
     for field in (*GRAPH_FIELDS,"evaluation"):
         assert reconstructed[field]==normal[field]
-    assert source["facts"]["provenance"]==manifest["provenance"]==normal["provenance"]
+    provenance=normal["provenance"]
+    ownership={"project_id":provenance["project_id"]}
+    if ownership["project_id"] is None:
+        project,sources=provenance["project"],provenance["sources"]
+        ownership["project_key"]={"project":project,"source":sources[0]["key"]} if project and sources else None
+    assert manifest["generation_proof"]=="generation.json"
+    assert source["facts"]["provenance"]==manifest["provenance"]==provenance, "manifest provenance"
+    assert manifest["ownership"]==ownership, "manifest ownership"
+    for field in ("generator_version","resources"):
+        assert manifest[field]==source[field]==authorized[field], f"manifest {field}"
 
     def shard(path,pointer=None,kind=None):
         value=pull(path,pointer)
@@ -276,7 +335,7 @@ def read_stage(manifest, files, normal, receipt, retained_used, check, checkpoin
                 case "directory":
                     visit_directory(doc["children"])
                 case "artifact":
-                    artifact_shards[pointer["path"]]=doc["records"]
+                    artifact_shards[pointer["path"]]=("artifact",doc)
                 case "diagnostic":
                     stage_diagnostics.extend(doc["records"])
                 case "waiver":
@@ -295,7 +354,9 @@ def read_stage(manifest, files, normal, receipt, retained_used, check, checkpoin
         node=shard(pointer["path"],pointer,"traceability-index")
         previous={}
         spans={}
-        for p in node["children"] or node["partitions"]:
+        pointers=node["children"] or node["partitions"]
+        assert pointers==sorted(pointers,key=lambda p:(LANES.index(p["lane"]),p["first"])), "pointer order"
+        for p in pointers:
             lane=p["lane"]
             assert inherited is None or inherited==lane
             assert p["first"]<=p["last"] and (lane not in previous or previous[lane]<p["first"])
@@ -317,7 +378,7 @@ def read_stage(manifest, files, normal, receipt, retained_used, check, checkpoin
         for i,row in enumerate(lanes["records"]):
             locator=row["artifact"]
             assert row["ordinal"]==i and all(entries[locator["path"]][k]==locator[k] for k in ("size","sha256"))
-            population.append(artifact_shards[locator["path"]][row["slot"]])
+            population.append(resolve_locator(locator,row["slot"],artifact_shards[locator["path"]]))
         assert population==source["graph"]["artifacts"]
         ids=[r["record"]["id"] for r in population]
         complete=bool(ids)
@@ -339,7 +400,6 @@ def read_stage(manifest, files, normal, receipt, retained_used, check, checkpoin
     else:
         assert bootstrap["mode"]=="diagnostic_only" and not artifact_shards
     assert seen==set(files)
-    checkpoint("publish")
     return lanes
 
 def cases():
@@ -371,7 +431,11 @@ def cases():
     violation={k:v for k,v in waived.items() if k!="rationale"}
     violation.update(severity="error",artifact_id=C,identity=dict(rule=RULE,artifact=C),outcome="violated")
     # Both are severity error. The fixture ranks the unwaived error ahead of the waiver.
-    full_receipt=bind_selection(normal,[waived,violation],1)
+    bind_selection(normal,[waived,violation],1)
+    normal["diagnostic_scope"][0]["fact"]=dict(availability="established",kind="lifecycle_policy",
+        origin="same_run_policy_adjudicator",candidate=dict(rule=RULE,artifact=C),
+        context_key="approved",original_lifecycle="approved")
+    full_receipt=deepcopy((normal["diagnostics"],normal["diagnostic_scope"],normal["evaluation"]["restitution"]))
     check("normalized-input-2",normal)
 
     empty=deepcopy(normal)
@@ -434,7 +498,7 @@ def run():
     bounded_units(check)
     for normal,receipt,retained in states:
         check("normalized-input-2",normal)
-        read_stage(*package(make_proof(template,normal),normal),normal,receipt,retained,check)
+        read_stage(*package(make_proof(template,normal),normal),normal,receipt,retained,check,authorized=template["input"])
     normal,receipt,retained=states[0]
     proof=make_proof(template,normal)
     def refusals(patches, proof_level=False):
@@ -446,7 +510,7 @@ def run():
                 if not proof_level and key==name:
                     mutation(value)
             try:
-                read_stage(*package(p,normal,patch),normal,receipt,retained,check)
+                read_stage(*package(p,normal,patch),normal,receipt,retained,check,authorized=template["input"])
             except AssertionError:
                 continue
             raise AssertionError("Contradiction survived rehashing: "+name)
@@ -459,6 +523,94 @@ def run():
         ("waiver",lambda d:d["usage"][0].update(usage="unknown")),
         ("diagnostic:0",lambda d:d["records"][0]["record"].update(message="Substitution")),
     ])
+    def reject(expected, operation):
+        try:
+            operation()
+        except AssertionError as error:
+            assert expected in str(error),(expected,str(error))
+        else:
+            raise AssertionError("Contradiction survived rehashing: "+expected)
+
+    def verify(case, selected_receipt=receipt, *, proof=None, patch=lambda name,doc:None, manifest_patch=lambda m:None):
+        proof=make_proof(template,case) if proof is None else proof
+        manifest,files=package(proof,case,patch)
+        manifest_patch(manifest)
+        read_stage(manifest,files,case,selected_receipt,retained,check,authorized=template["input"])
+
+    # Non-compliance can be nonblocking. Prove warning-only exit 0.
+    warning=deepcopy(normal)
+    warning["evaluation"].update(status="success",exit_code=0)
+    warning["evaluation"]["summary"].update(errors=0,warnings=1)
+    next(r for r in warning["settings"] if r["rule"]==RULE)["settings"][0]["severity"]="warning"
+    for row in warning["coverage_policy"]:
+        row["severity"]="warning"
+    next(r for r in warning["results"] if r["rule"]==RULE)["violations_by_severity"].update(error=0,warning=1)
+    diagnostic=warning["diagnostics"][0]
+    diagnostic["severity"]="warning"
+    warning["diagnostic_scope"][0]["record_sha256"]=digest(canonical(diagnostic))
+    warning_receipt=(warning["diagnostics"],warning["diagnostic_scope"],receipt[2])
+    verify(warning,warning_receipt)
+    wrong_compliance=deepcopy(warning)
+    wrong_compliance["evaluation"]["policy_compliance"]="compliant_with_waivers"
+    check("normalized-input-2",wrong_compliance,False)
+    reject("policy compliance",lambda:qualification(wrong_compliance,warning_receipt,retained))
+
+    false_success=deepcopy(normal)
+    false_success["evaluation"].update(status="success",exit_code=0)
+    check("normalized-input-2",false_success,False)
+    check("identities-2",make_proof(template,false_success),False)
+    reject("terminal outcome",lambda:qualification(false_success,receipt,retained))
+
+    dropped_blocking=deepcopy(false_success)
+    dropped_blocking["evaluation"].update(policy_compliance="compliant_with_waivers")
+    dropped_blocking["evaluation"]["summary"]["errors"]=0
+    dropped_blocking["evaluation"]["restitution"]["diagnostic_counts"].update(detected=1,exported=0,omitted=1)
+    dropped_blocking["diagnostics"],dropped_blocking["diagnostic_scope"]=[],[]
+    fake_receipt=([],[],dropped_blocking["evaluation"]["restitution"])
+    # The producer, selected-prefix receipt, proof, manifest and stage hashes
+    # agree, but a surviving authoritative error outcome still blocks success.
+    check("normalized-input-2",dropped_blocking)
+    reject("policy severity vs summary",lambda:verify(dropped_blocking,fake_receipt))
+
+    reject("manifest generator_version",lambda:verify(normal,manifest_patch=lambda m:m.update(generator_version="99.0.0")))
+    changed_proof=make_proof(template,normal)
+    changed_proof["input"]["generator_version"]="99.0.0"
+    reject("manifest generator_version",lambda:verify(normal,proof=changed_proof))
+    reject("manifest ownership",lambda:verify(normal,manifest_patch=lambda m:m["ownership"].update(
+        project_id="87654321-0000-4000-8000-000000000001")))
+
+    unavailable=deepcopy(normal)
+    unavailable["diagnostic_scope"][0]["fact"]={"availability":"unavailable"}
+    verify(unavailable,(unavailable["diagnostics"],unavailable["diagnostic_scope"],receipt[2]))
+
+    wrong_lifecycle=deepcopy(normal)
+    wrong_lifecycle["diagnostic_scope"][0]["fact"].update(context_key="draft",original_lifecycle="draft")
+    wrong_receipt=(wrong_lifecycle["diagnostics"],wrong_lifecycle["diagnostic_scope"],receipt[2])
+    reject("graph lifecycle context",lambda:verify(wrong_lifecycle,wrong_receipt))
+    wrong_buckets=deepcopy(normal)
+    next(r for r in wrong_buckets["results"] if r["rule"]==RULE)["violations_by_severity"].update(error=0,warning=1)
+    reject("coverage severity buckets",lambda:verify(wrong_buckets))
+
+    def patch_locator(name,doc):
+        if name=="records:0":
+            doc["rows"][0]["artifact"]["kind"]="assembly"
+    reject("locator kind",lambda:verify(normal,patch=patch_locator))
+    def reverse_pointers(name,doc,*, wanted, field):
+        if name==wanted:
+            doc[field].reverse()
+    reject("pointer order",lambda:verify(normal,patch=lambda n,d:reverse_pointers(n,d,wanted="root",field="children")))
+    reject("pointer order",lambda:verify(normal,patch=lambda n,d:reverse_pointers(n,d,wanted="scopes",field="partitions")))
+
+    # Equivalent locator-unit vector. Upstream authentication/reassembly supplies
+    # its outer kind independently of the already decoded one-row artifact payload.
+    # No large or artificial split payload is needed to exercise this join.
+    one={"kind":"artifact","records":[normal["graph"]["artifacts"][0]]}
+    for actual_kind in ("artifact","assembly"):
+        locator={"kind":actual_kind}
+        assert resolve_locator(locator,0,(actual_kind,one))==one["records"][0]
+        other="assembly" if actual_kind=="artifact" else "artifact"
+        reject("locator kind",lambda:resolve_locator(dict(kind=other),0,(actual_kind,one)))
+    print("Round 3 semantic, manifest, locator and pointer-order contradictions refused")
     def substituted_prefix(source):
         source["diagnostics"][0].update(artifact_id=B,identity=dict(rule=RULE,artifact=B))
         source["diagnostic_scope"][0]["record_sha256"]=digest(canonical(source["diagnostics"][0]))
@@ -480,7 +632,7 @@ def run():
         bogus=deepcopy(incomplete)
         bogus["waiver_usage"][-1].update(usage=usage,unused_reason=reason)
         try:
-            read_stage(*package(make_proof(template,bogus),bogus),incomplete,selected,matched,check)
+            read_stage(*package(make_proof(template,bogus),bogus),incomplete,selected,matched,check,authorized=template["input"])
         except AssertionError:
             pass
         else:

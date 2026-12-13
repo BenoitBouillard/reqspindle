@@ -188,8 +188,13 @@ def semantic(snapshot, records):
         assert row["unused_reason"] == {None:"artifact_missing", "not_applicable":"rule_not_applicable",
             "disabled":"rule_disabled", "passed":"violation_absent", "waived":None}[outcome]
     assert snapshot["coverage"]["global"] == aggregate(facts, masks, req)
-    outcomes = next(r["summary"] for r in snapshot["results"] if r["rule"] == RULE)
+    result = next(r for r in snapshot["results"] if r["rule"] == RULE)
+    outcomes = result["summary"]
     assert outcomes == {name: sum(row["outcome"] == name for row in ledger.values()) for name in outcomes}
+
+    buckets = {severity: sum(row["outcome"]=="violated" and row["severity"]==severity for row in ledger.values())
+               for severity in ("error","warning","info")}
+    assert result["violations_by_severity"]==buckets, "coverage severity buckets"
 
 
 def exercise():

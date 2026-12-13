@@ -2,6 +2,7 @@
 import csv
 from hashlib import sha256
 import io
+from itertools import zip_longest
 import json
 import os
 from pathlib import Path
@@ -168,12 +169,51 @@ def output(metadata, rows, fmt):
             d=row["descendant_coverage"]
             fields=[row["id"],guard(row["title"]),row["status"],row["assessed"],row["direct_covered"],
                     d["covered"],d["assessed"],d["percent"],row["target_count"]]
-            if not row["targets"]:
-                visibility = "hidden" if row["target_count"] else "absent"
-                yield line(["relationship","",*fields,visibility,*([""]*7)])
+            shown = False
             for t in row["targets"]:
+                shown = True
                 yield line(["relationship","",*fields,"visible",t["id"],guard(t["title"]),t["type"],
                             t["status"],t["method"],t["level"],t["eligible"]])
+            if not shown:
+                visibility = "hidden" if row["target_count"] else "absent"
+                yield line(["relationship","",*fields,visibility,*([""]*7)])
+
+
+class ProjectionMismatch(ValueError):
+    """The staged rendition does not account for the authorized projection."""
+
+
+def verified_rows(rows, expected_rows):
+    """Compare two independent cursors without collecting a full row or target list."""
+    missing = object()
+    previous = ""
+    for row, expected in zip_longest(rows, expected_rows, fillvalue=missing):
+        if row is missing or expected is missing:
+            raise ProjectionMismatch("row population")
+        if ({k:v for k,v in row.items() if k != "targets"}
+                != {k:v for k,v in expected.items() if k != "targets"} or row["id"] <= previous):
+            raise ProjectionMismatch("row identity, order or values")
+        previous = row["id"]
+        def targets(actual, authorized, total):
+            last = ""
+            count = 0
+            for target, wanted in zip_longest(actual, authorized, fillvalue=missing):
+                if target is missing or wanted is missing or target != wanted or target["id"] <= last:
+                    raise ProjectionMismatch("visible target population")
+                last = target["id"]
+                count += 1
+                if count > total:
+                    raise ProjectionMismatch("authoritative target count")
+                yield target
+        yield dict(row,targets=targets(row["targets"],expected["targets"],row["target_count"]))
+
+
+def deliver_projection(metadata, rows, expected_rows, fmt, stdout, stderr, factory=tempfile.TemporaryFile):
+    payload = output(metadata,lambda:verified_rows(rows(),expected_rows()),fmt)
+    result = staged_delivery(payload,stdout,factory)
+    if result:
+        stderr.write(b"Traceability output could not be delivered.\n")
+    return result
 
 
 def checked_write(sink,data):
@@ -195,7 +235,7 @@ def staged_delivery(payload, sink, factory=tempfile.TemporaryFile):
             while chunk:=staging.read(65536):
                 checked_write(sink,chunk)
             sink.flush()
-    except OSError:
+    except (OSError, ProjectionMismatch):
         return 2
     return 0
 

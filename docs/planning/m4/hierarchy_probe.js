@@ -27,12 +27,16 @@ async function hierarchicalSelection(scopeId, cancelGate) {
   need(proofPointer.sha256 === manifest.generation_id, "generation mismatch");
   const proof = await get(proofPointer);
   need(proof.domain === "reqspindle-generation-v2", "wrong proof domain");
+  need(manifest.generator_version === proof.input.generator_version &&
+    canonical(manifest.resources) === canonical(proof.input.resources) &&
+    canonical(manifest.provenance) === canonical(proof.input.facts.provenance), "manifest facts mismatch");
   const bootstrap = await get(index.get("portal.json"), "bootstrap");
   need(canonical(bootstrap.global_coverage) === canonical(proof.input.coverage.global), "coverage provenance mismatch");
 
   const lanes = {};
   const positions = {records:["ordinal"], requirement:["ordinal"], verifies:["requirement","test"],
     allocates:["requirement","target"], scopes:["artifact","seed"], descendants:["parent","child"]};
+  const laneOrder = Object.keys(positions);
   const keyOf = (lane,row) => {
     const keys = positions[lane].map(k => row[k]);
     if (keys.length === 1) keys.push(0);
@@ -44,7 +48,11 @@ async function hierarchicalSelection(scopeId, cancelGate) {
     if (cancelGate && parent.partitions.some(p=>p.lane==="descendants")) await cancelGate();
     live();
     const spans = new Map();
+    let previousLane = -1;
     for (const p of parent.children.length ? parent.children : parent.partitions) {
+      const currentLane = laneOrder.indexOf(p.lane);
+      need(currentLane >= 0 && currentLane >= previousLane, "lane order mismatch");
+      previousLane = currentLane;
       const earlier = spans.get(p.lane);
       need(!earlier || less(earlier[1],p.first), "index order mismatch");
       if (parent.children.length) {
@@ -66,6 +74,9 @@ async function hierarchicalSelection(scopeId, cancelGate) {
   let previousPath;
   let previousRecords;
   for (const item of lanes.records) {
+    // This small browser vector supplies ordinary carriers. The standalone
+    // locator vector exercises the checked assembly-reader handoff as well.
+    need(item.artifact.kind === "artifact", "fixture has a nonordinary locator");
     if (item.artifact.path!==previousPath) {
       previousRecords=(await get(item.artifact,"artifact")).records;
       previousPath=item.artifact.path;

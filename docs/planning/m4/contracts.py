@@ -173,9 +173,20 @@ def generate():
         {"properties":{"status":const("success"),"exit_code":const(0)}},
         {"properties":{"status":const("invalid"),"exit_code":const(1)}},
     ]}
+    evaluation["allOf"] = [
+        {"if": {"properties":{"summary":test_field("errors",const(0))}},
+         "then":{"properties":{"status":const("success"),"exit_code":const(0)}},
+         "else":{"properties":{"status":const("invalid"),"exit_code":const(1)}}},
+        {"if":{"properties":{"summary":{"anyOf":[test_field(k,{"minimum":1}) for k in ("errors","warnings","infos")]}}},
+         "then":{"properties":{"policy_compliance":const("non_compliant")}},
+         "else":{"if":{"properties":{"summary":test_field("waived",{"minimum":1})}},
+                 "then":{"properties":{"policy_compliance":const("compliant_with_waivers")}},
+                 "else":{"properties":{"policy_compliance":const("compliant")}}}},
+    ]
     diagnostic_only = {"properties": {
         "graph_available": const(False), "evaluation_complete": const(False),
         "status": const("invalid"), "exit_code": const(1), "integrity":{"enum":["invalid","not_evaluated"]},
+        "policy_compliance": const("not_evaluated"), "summary": test_field("errors",{"minimum":1}),
     }}
     definitive = nullable(array({"properties":{"usage":{"enum":["used","unused"]}}}))
     incomplete = nullable(array({"properties":{"usage":{"enum":["used","unknown"]}}}))
