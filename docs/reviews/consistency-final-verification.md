@@ -1,6 +1,32 @@
 # Engineering consistency verification
 
-**Disposition: READY_FOR_SUCCESSOR_APPROVAL.** The independent review of `679bb3f15e099a0665d94b4ede472d2b55165acc` concluded HUMAN_DECISION_REQUIRED. The [explicit owner approval](consistency-final-owner-approval.md) is in `81eb0debcb7f72aa384ae40aabc53cffa1a1d4a2`, followed by the status-only commit `19cea7572e59a544ab927d217697aa2993d0cb17`. The corrective and tested revision is `b45843dd1edf11c4b6c1b3ec03f945e52b22523a`.
+**Disposition: Accepted and validated for integration.** The project owner approved the final proposal at `2b56afa94a4279e5448eb2c709ea216f5b60c9d7`, including the documented evidence limitations. The [acceptance record](consistency-final-owner-acceptance.md) is in `765700aba0e9fc01249de091ace0b818d51e7838`. Atomic lifecycle commit `10f39d4e7c6a2f6d8db050385b84cf96ea6dbc22` approves TST-203 and makes TST-002 obsolete, retaining both complete definitions and their relationships. All fourteen M3.2 acceptance definitions are approved. [Historical record and successor](consistency-tst-002-approval.md)
+
+## Final owner acceptance validation
+
+Installed v0.3.2 ran `reqspindle validate --project <clean ordinary Git clone> --format json` on the atomic transition revision. It exited 0 with valid integrity, compliant policy outcome, complete evaluation and diagnostics, and 445 artifacts across 28 files. Errors, warnings, detected diagnostics, exported diagnostics, omitted diagnostics and waivers were all zero. The artifact identity set, incoming relationship index and effective policies match the reviewed baseline. TST-002 has no incoming artifact links. Comparison of normalized artifact records and the exact YAML diffs confirmed that the two authorized statuses are the only artifact changes. Requirements, policy defaults, acceptance criteria, executable tests and accepted runtime behavior match the reviewed baseline. `git diff --check` passed.
+
+| Type | Approved | Draft | In review | Obsolete | Total |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Actor | 8 | 0 | 0 | 0 | 8 |
+| Use case | 18 | 8 | 0 | 2 | 28 |
+| Requirement | 169 | 44 | 0 | 0 | 213 |
+| Component | 7 | 3 | 0 | 0 | 10 |
+| Interface | 4 | 1 | 0 | 0 | 5 |
+| Decision | 8 | 3 | 0 | 0 | 11 |
+| Risk | 7 | 2 | 0 | 0 | 9 |
+| Test case | 94 | 65 | 0 | 1 | 160 |
+| Test execution | 0 | 0 | 0 | 0 | 0 |
+| Release | 0 | 1 | 0 | 0 | 1 |
+| **Total** | **315** | **127** | **0** | **3** | **445** |
+
+Software verification evidence was reused under the approved execution policy because the changes are limited to lifecycle statuses and review records. Current direct Windows validate junction confinement remains unverified. Historical and separate Windows next-id and write evidence retains its original scope. The additional historical successors for TST-009, TST-013 and TST-015 remain deferred to the M4 requirements-to-test traceability review.
+
+At the integration gate, fetched main matched the previously integrated revision `a683191e45ec4ff4c92a9fc6d36dd1ecd337afa4`. The owner authorized a non-fast-forward merge after validation, with the working branch retained. The acceptance has no corrective product release or official portal deployment. The updated bundled guides are scheduled for a future authorized release.
+
+## Independent review and correction history
+
+The correction report reached READY_FOR_SUCCESSOR_APPROVAL before final owner acceptance. The independent review of `679bb3f15e099a0665d94b4ede472d2b55165acc` concluded HUMAN_DECISION_REQUIRED. The [explicit owner approval](consistency-final-owner-approval.md) is in `81eb0debcb7f72aa384ae40aabc53cffa1a1d4a2`, followed by the status-only commit `19cea7572e59a544ab927d217697aa2993d0cb17`. The corrective and tested revision is `b45843dd1edf11c4b6c1b3ec03f945e52b22523a`.
 
 ## Final corrections and evidence
 
@@ -8,7 +34,7 @@ Exactly thirteen definitions, RSP-TST-200–202 and RSP-TST-204–213, moved fro
 
 Installed v0.3.2 ran `reqspindle validate --project <ordinary local clone> --format json` on the reviewed and corrected trees. Both exited 0 with valid integrity, 28 files, all 445 identical artifact IDs, zero errors and zero warnings. Both reports were compliant, without diagnostics, waivers or omissions. Comparison of normalized artifact records and of the approval and lifecycle commit trees confirmed the exact status-only changes and the preservation of every historical record. The corrected counts are 315 approved, 128 draft and two obsolete, with zero in review. `git diff --check` passed. Runtime, schemas, portal code and policy defaults are byte-identical to reviewed and accepted M3.2. The previously reconciled bundled guide text accompanies a future authorized release.
 
-### Draft TST-203 coverage
+### TST-203 coverage
 
 The [complete definition](../../tests/acceptance/m3-2.yaml) and [mandatory subcases](../verification/m3-2-subcases.md) cover REQ-003, REQ-011, REQ-203, REQ-204 and REQ-227.
 
@@ -19,7 +45,7 @@ The [complete definition](../../tests/acceptance/m3-2.yaml) and [mandatory subca
 | REQ-203/204, unavailable collection | `test_bad_input_is_not_empty` and `test_unborn_head_is_not_empty` cover malformed YAML, absent/scalar artifact sequences, empty/multiple Markdown records and unresolved HEAD with null graph. `tests/integration/test_local_input.py` supplies null-graph checks for unsafe includes, redirects, nested Git, POSIX FIFO and unreadable inputs. The native Windows validate junction obligation remains open as described below. |
 | REQ-204/227, M3.2-19 compatibility | `test_installed_v031_compatibility` compares packaged and source schemas to the pinned v0.3.1 install, asserts that the only structural changes are the two minimum cardinalities, and checks version 0.2 reports. Both schemas accept nonempty and unavailable controls. The candidate schema accepts both complete empty reports and the pinned schema rejects their graph artifact cardinality. The old executable rejects the empty YAML bundles; strict Markdown handling is preserved. |
 
-TST-203 remains draft. After separate explicit owner approval, change TST-203 to approved and TST-002 to obsolete in one commit, retaining the full historical TST-002 record. The historical zero-match failure applies through v0.3.1. The accepted M3.2 transition governs current successful no-match discovery.
+The historical zero-match failure in TST-002 applies through v0.3.1. Its approved successor TST-203 applies the M3.2 transition to current successful no-match discovery.
 
 ### Execution applicability
 
