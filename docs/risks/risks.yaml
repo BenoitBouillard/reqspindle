@@ -2,10 +2,9 @@ schema_version: '0.1'
 artifacts:
   - id: RSP-RSK-001
     type: risk
-    title: Cross-repository identifier collisions
-    status: draft
-    description: Independent teams may allocate the same ID. Assign namespace ownership before collection
-      and reject duplicates with both source locations.
+    title: Artifact identifier collisions
+    status: approved
+    description: Independent contributors may allocate conflicting artifact identifiers within or across repositories. Define namespace ownership, enforce canonical identifier uniqueness and report duplicate declarations. Candidate identifier discovery is advisory and does not reserve identifiers or guarantee uniqueness against concurrent allocation or unseen history.
     severity: high
   - id: RSP-RSK-002
     type: risk
@@ -16,24 +15,22 @@ artifacts:
     severity: high
   - id: RSP-RSK-003
     type: risk
-    title: Unsafe artifact content in generated output
-    status: draft
-    description: Markdown and metadata may contain active content or malicious links. Escape templates, define
-      a Markdown safety policy and test rendering with untrusted input.
+    title: Unsafe processing of engineering content
+    status: approved
+    description: Untrusted engineering content, configuration, paths, Git data and authored links may cause unauthorized access, code execution or unsafe generated content. Confine source access, enforce strict input validation, prevent execution of repository-controlled content, sanitize rendering and verify security boundaries with hostile-input scenarios.
     severity: high
   - id: RSP-RSK-004
     type: risk
     title: Portal output drift
-    status: draft
+    status: approved
     description: Absolute paths, timestamps and unordered data can make repeated builds differ. Specify canonical
       output and check reproducibility on representative inputs.
     severity: medium
   - id: RSP-RSK-005
     type: risk
-    title: Excessive initial scope
-    status: draft
-    description: Graph visualization and evidence evaluation could delay a usable validator. Keep M1 limited
-      to local collection, validation and machine-readable output.
+    title: Uncontrolled scope expansion
+    status: approved
+    description: Uncontrolled feature expansion and disproportionate implementation or verification effort may delay usable releases. Define explicit milestone boundaries, prioritize independently valuable increments, defer unrelated capabilities and apply proportionate requirements-based verification.
     severity: medium
   - id: RSP-RSK-006
     type: risk
@@ -43,19 +40,19 @@ artifacts:
     description: Owner CMP-009. Same-origin applications share storage authority; identity mismatch, failed migrations and conflicting imports can disclose or lose personal information. Apply D41, D48 and D49; verify isolation assumptions, explicit transfer and transactional recovery.
   - id: RSP-RSK-007
     type: risk
-    title: Destructive or interrupted output replacement
-    status: draft
+    title: Unsafe or interrupted filesystem writes
+    status: approved
     severity: high
-    description: Owner CMP-007. Staging and replacement can affect unrelated files or expose incomplete generations. Apply D44 verified inventory, confined output, overlap protection and recovery; verify injected failures on every supported OS.
+    description: Generated output, project initialization and managed documentation operations may overwrite unrelated content, follow unsafe filesystem redirects or leave incomplete output after failure. Enforce destination confinement, conflict detection, command-specific write boundaries and explicit failure reporting. Verify affected platform-specific mechanisms and preserve unrelated files.
   - id: RSP-RSK-008
     type: risk
     title: Unauthorized or stale official publication
-    status: draft
+    status: approved
     severity: high
     description: Owner CMP-010. Technical eligibility may be mistaken for disclosure authority or outdated payload may overwrite an authorized release. Apply D40 and D43 exact payload authorization, distinct trust boundaries and ordered publication; test negative cases on isolated host.
   - id: RSP-RSK-009
     type: risk
     title: Misleading incomplete engineering information
-    status: draft
+    status: approved
     severity: high
     description: Owners CMP-003, CMP-004, CMP-007 and CMP-008. Missing diagnostics, unknown waiver usage or incompatible generation resources can be mistaken for established facts. Preserve independent completeness and exact authoritative populations; verify clipped, interrupted and mixed-generation cases.

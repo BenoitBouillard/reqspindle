@@ -278,6 +278,7 @@ artifacts:
       - {type: addresses, target: RSP-UC-017}
       - {type: allocated_to, target: RSP-CMP-007}
       - {type: allocated_to, target: RSP-CMP-008}
+      - {type: mitigates, target: RSP-RSK-003}
   - id: RSP-REQ-172
     type: requirement
     title: "Media provenance and publication safety"
@@ -293,6 +294,7 @@ artifacts:
       - {type: addresses, target: RSP-UC-021}
       - {type: allocated_to, target: RSP-CMP-007}
       - {type: allocated_to, target: RSP-CMP-008}
+      - {type: mitigates, target: RSP-RSK-003}
   - id: RSP-REQ-173
     type: requirement
     title: "Readable interactive relationship graph"

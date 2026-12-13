@@ -699,6 +699,7 @@ artifacts:
       - {type: addresses, target: RSP-UC-015}
       - {type: addresses, target: RSP-UC-011}
       - {type: allocated_to, target: RSP-CMP-004}
+      - {type: mitigates, target: RSP-RSK-009}
   - id: RSP-REQ-054
     type: requirement
     title: "Stable policy diagnostics"
@@ -770,6 +771,7 @@ artifacts:
       - {type: addresses, target: RSP-UC-007}
       - {type: addresses, target: RSP-UC-015}
       - {type: allocated_to, target: RSP-CMP-004}
+      - {type: mitigates, target: RSP-RSK-009}
   - id: RSP-REQ-061
     type: requirement
     title: "Incomplete evaluation"
@@ -781,6 +783,7 @@ artifacts:
       - {type: addresses, target: RSP-UC-007}
       - {type: addresses, target: RSP-UC-011}
       - {type: allocated_to, target: RSP-CMP-004}
+      - {type: mitigates, target: RSP-RSK-009}
   - id: RSP-REQ-062
     type: requirement
     title: "Deterministic M2 outputs"
@@ -791,6 +794,7 @@ artifacts:
       - {type: addresses, target: RSP-UC-007}
       - {type: addresses, target: RSP-UC-011}
       - {type: allocated_to, target: RSP-CMP-004}
+      - {type: mitigates, target: RSP-RSK-004}
   - id: RSP-REQ-063
     type: requirement
     title: "Bounded local policy processing"
