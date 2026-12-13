@@ -253,6 +253,83 @@
               }
             }
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "id": {
+                "const": null
+              },
+              "include_descendants": {
+                "const": false
+              },
+              "population": {
+                "properties": {
+                  "namespace": {
+                    "maxItems": 0
+                  },
+                  "milestone": {
+                    "maxItems": 0
+                  },
+                  "tag": {
+                    "maxItems": 0
+                  },
+                  "allocated_to": {
+                    "maxItems": 0
+                  },
+                  "addresses": {
+                    "maxItems": 0
+                  }
+                }
+              },
+              "rows": {
+                "properties": {
+                  "status": {
+                    "maxItems": 0
+                  },
+                  "coverage": {
+                    "maxItems": 0
+                  },
+                  "search": {
+                    "const": null
+                  }
+                }
+              },
+              "targets": {
+                "properties": {
+                  "status": {
+                    "maxItems": 0
+                  },
+                  "method": {
+                    "maxItems": 0
+                  },
+                  "level": {
+                    "maxItems": 0
+                  },
+                  "id": {
+                    "maxItems": 0
+                  },
+                  "type": {
+                    "maxItems": 0
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "kind": {
+                "const": "complete"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "kind": {
+                "const": "filtered"
+              }
+            }
+          }
         }
       ]
     },
@@ -456,7 +533,48 @@
               ]
             }
           }
-        }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "target_count": {
+                  "const": 0
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "targets": {
+                  "maxItems": 0
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "approved"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "assessed": {
+                  "const": true
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "assessed": {
+                  "const": false
+                }
+              }
+            }
+          }
+        ]
       }
     }
   },

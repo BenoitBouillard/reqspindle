@@ -265,7 +265,69 @@
         "descendant_coverage": {
           "$ref": "#/$defs/ratio"
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "eligible_test_count": {
+                "const": 0
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "direct_covered": {
+                "const": false
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "direct_covered": {
+                "const": true
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "allOf": [
+              {
+                "properties": {
+                  "assessed": {
+                    "const": true
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "direct_covered": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          },
+          "then": {
+            "properties": {
+              "missing_reason": {
+                "enum": [
+                  "no_test_links",
+                  "ineligible_only"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "missing_reason": {
+                "const": null
+              }
+            }
+          }
+        }
+      ]
     },
     "policy": {
       "type": "object",
@@ -498,6 +560,65 @@
               }
             }
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "outcome": {
+                "const": "disabled"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "origin": {
+                "enum": [
+                  "global",
+                  "status"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "outcome": {
+                "enum": [
+                  "passed",
+                  "waived",
+                  "violated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "severity": {
+                "enum": [
+                  "error",
+                  "warning",
+                  "info"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "origin": {
+                "const": "built_in"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "severity": {
+                "const": "warning"
+              }
+            }
+          }
         }
       ]
     },
@@ -631,5 +752,30 @@
         }
       ]
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "coverage": {
+            "const": null
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "coverage_policy": {
+            "const": null
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "coverage_policy": {
+            "type": "array"
+          }
+        }
+      }
+    }
+  ]
 }

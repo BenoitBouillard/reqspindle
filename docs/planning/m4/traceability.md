@@ -19,11 +19,11 @@ Typed targets from the approved M4 definitions are copied below. Increment assig
 | RSP-TST-226 | I5 | RSP-REQ-240 |
 | RSP-TST-227 | I5 | RSP-REQ-241 |
 | RSP-TST-228 | I1/I5 | RSP-REQ-242 |
-| RSP-TST-229 | I2/I3/I5 | RSP-REQ-243 |
+| RSP-TST-229 | I2/I3/I5/I6 | RSP-REQ-243 |
 | RSP-TST-230 | I4/I5 | RSP-REQ-244 |
 | RSP-TST-231 | I4 | RSP-REQ-245 |
 | RSP-TST-232 | I1 | RSP-REQ-246 |
-| RSP-TST-233 | I3 | RSP-REQ-247 |
+| RSP-TST-233 | I1/I3/I4/I5/I6 | RSP-REQ-247 |
 | RSP-TST-234 | I4/I5 | RSP-REQ-248 |
 | RSP-TST-235 | I5 | RSP-REQ-249 |
 | RSP-TST-236 | I6 | RSP-REQ-250 |
@@ -34,3 +34,5 @@ Typed targets from the approved M4 definitions are copied below. Increment assig
 | RSP-TST-241 | I4/I5 | RSP-REQ-252 |
 | RSP-TST-242 | I5 | RSP-REQ-253 |
 | RSP-TST-243 (obsolete) | Historical only | RSP-REQ-254 |
+
+See the [assertion-level assignments and adopted executable inventory](verification-assignments.md). The historical edge remains recorded for obsolete TST-243 and REQ-254.
