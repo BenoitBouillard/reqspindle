@@ -3,7 +3,7 @@ artifacts:
   - id: RSP-TST-200
     type: test_case
     title: "Installed version and command boundaries"
-    status: draft
+    status: approved
     tags: [M3.2]
     method: automated
     level: acceptance
@@ -19,7 +19,7 @@ artifacts:
   - id: RSP-TST-201
     type: test_case
     title: "Default and custom starter"
-    status: draft
+    status: approved
     tags: [M3.2]
     method: automated
     level: acceptance
@@ -39,7 +39,7 @@ artifacts:
   - id: RSP-TST-202
     type: test_case
     title: "Write confinement and partial init"
-    status: draft
+    status: approved
     tags: [M3.2]
     method: automated
     level: acceptance
@@ -74,7 +74,7 @@ artifacts:
   - id: RSP-TST-204
     type: test_case
     title: "Text restitution and grammar"
-    status: draft
+    status: approved
     tags: [M3.2]
     method: automated
     level: acceptance
@@ -93,7 +93,7 @@ artifacts:
   - id: RSP-TST-205
     type: test_case
     title: "Candidate scope and declaration extraction"
-    status: draft
+    status: approved
     tags: [M3.2]
     method: automated
     level: acceptance
@@ -112,7 +112,7 @@ artifacts:
   - id: RSP-TST-206
     type: test_case
     title: "Configuration selection and Git independence"
-    status: draft
+    status: approved
     tags: [M3.2]
     method: automated
     level: acceptance
@@ -130,7 +130,7 @@ artifacts:
   - id: RSP-TST-207
     type: test_case
     title: "Filesystem refusal and inspection limits"
-    status: draft
+    status: approved
     tags: [M3.2]
     method: automated
     level: acceptance
@@ -149,7 +149,7 @@ artifacts:
   - id: RSP-TST-208
     type: test_case
     title: "Filesystem changes and bounded candidate wire output"
-    status: draft
+    status: approved
     tags: [M3.2]
     method: automated
     level: acceptance
@@ -167,7 +167,7 @@ artifacts:
   - id: RSP-TST-209
     type: test_case
     title: "Packaged guide content and adoption"
-    status: draft
+    status: approved
     tags: [M3.2]
     method: manual
     level: acceptance
@@ -187,7 +187,7 @@ artifacts:
   - id: RSP-TST-210
     type: test_case
     title: "Manifest and read-only state checks"
-    status: draft
+    status: approved
     tags: [M3.2]
     method: automated
     level: acceptance
@@ -207,7 +207,7 @@ artifacts:
   - id: RSP-TST-211
     type: test_case
     title: "Conservative and forced guide maintenance"
-    status: draft
+    status: approved
     tags: [M3.2]
     method: automated
     level: acceptance
@@ -227,7 +227,7 @@ artifacts:
   - id: RSP-TST-212
     type: test_case
     title: "Full portal and existing gates"
-    status: draft
+    status: approved
     tags: [M3.2]
     method: manual
     level: acceptance
@@ -244,7 +244,7 @@ artifacts:
   - id: RSP-TST-213
     type: test_case
     title: "Schema, catalogue and historical transition"
-    status: draft
+    status: approved
     tags: [M3.2]
     method: automated
     level: acceptance
