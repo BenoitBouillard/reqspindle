@@ -57,7 +57,7 @@ artifacts:
   - id: RSP-TST-203
     type: test_case
     title: "Configured discovery, empty collections and schema compatibility"
-    status: draft
+    status: approved
     tags: [M3.2]
     method: automated
     level: acceptance

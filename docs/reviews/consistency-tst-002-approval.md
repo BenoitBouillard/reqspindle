@@ -19,3 +19,7 @@ Proposed successor: Discover only configured files and accept empty collections 
 An approved test case should not be made obsolete solely because its replacement is planned. When a successor is required, the successor shall be approved before or simultaneously with the obsolescence of the original test case. Known applicability limitations shall be explicitly documented during the transition. Consider the analogous principle for superseded requirements during the later engineering guidance review; no general normative guidance is amended here.
 
 Only the status of TST-002 is authorized to change now. No procedure, expected result, relationship, implementation, policy, waiver or historical baseline changes. No tests were rerun. Codex will validate coherence and coordinate successor coverage before integration.
+
+## Approved successor transition
+
+Following [final owner acceptance](consistency-final-owner-acceptance.md), RSP-TST-203 succeeds RSP-TST-002. The two status changes are atomic. The new procedure carries forward configured discovery and source provenance, and applies the accepted M3.2 complete-empty behavior to successful no-match discovery. TST-002 preserves the historical no-match failure assertion and its evidence through v0.3.1. Its identifier, procedure, expected results and verifies relationships are retained in the historical record.
