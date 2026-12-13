@@ -9,8 +9,20 @@ from .canonical import json_value
 from .inventory import content_fingerprint
 
 GENERATION_FILE = "generation.json"
-GENERATION_DOMAIN = "reqspindle-generation-v1"
-PROOF_SCHEMA = validator(portal_schema("identities-1"))
+HISTORICAL_DOMAIN = "reqspindle-generation-v1"
+GENERATION_DOMAIN = "reqspindle-generation-v2"
+PROOF_SCHEMAS = {
+    HISTORICAL_DOMAIN: validator(portal_schema("identities-1")),
+    GENERATION_DOMAIN: validator(portal_schema("identities-2")),
+}
+
+
+def validate_proof(proof):
+    domain = proof.get("domain") if isinstance(proof, dict) else None
+    if not isinstance(domain, str) or domain not in PROOF_SCHEMAS:
+        raise ValueError("Unsupported generation proof domain")
+    PROOF_SCHEMAS[domain].validate(proof)
+
 MANIFEST_SCHEMA = validator(portal_schema("portal-manifest-0.1"))
 
 
@@ -55,6 +67,7 @@ def generation_proof(normalized, *, generator_version, assets=(), templates=()):
             **{name: source[name] for name in (
                 "mode", "graph", "catalogue", "settings", "waivers", "results",
                 "diagnostics", "diagnostic_scope", "waiver_usage",
+                "coverage", "coverage_policy", "traceability_facts",
             )},
             "facts": facts,
             "options": options,
@@ -65,7 +78,7 @@ def generation_proof(normalized, *, generator_version, assets=(), templates=()):
             "templates": [file.wire() for file in sorted(templates, key=lambda row: row.path)],
         },
     }
-    PROOF_SCHEMA.validate(proof)
+    validate_proof(proof)
     raw = render_json(proof)
     return proof, raw, sha256(raw).hexdigest()
 

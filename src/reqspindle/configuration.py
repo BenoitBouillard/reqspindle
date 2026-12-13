@@ -10,11 +10,13 @@ from .rules import effective_settings
 from .schema import VERSIONED_SCHEMAS, portal_schema, validator
 
 CONFIG_PATH = "reqspindle.yaml"
-VALIDATORS = {revision: validator(VERSIONED_SCHEMAS["config", revision])
-              for revision in ("0.1", "0.2")}
+VALIDATORS = {
+    "0.1": validator(VERSIONED_SCHEMAS["config", "0.1"]),
+    "0.2": validator(portal_schema("m4-config-0.2")),
+}
 COMMON_KEYS = frozenset({"config_version", "project", "sources"})
 SUPPORTED_VERSIONS = frozenset({"0.1", "0.2", "0.3"})
-V03 = portal_schema("project-config-0.3")
+V03 = portal_schema("m4-project-config-0.3")
 COMMON_V03 = validator({"$ref": V03["$id"] + "#/$defs/common"})
 
 

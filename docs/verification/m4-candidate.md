@@ -11,3 +11,9 @@ Pending integration assertions for RSP-TST-217/218/228/232: I3 owns current grap
 On the same Cloud environment, installed the I2 wheel and ran `python -m pytest -q -rs tests/m4/test_coverage.py tests/m2/test_integrity.py`. Result 24 passed. Checked exact diamond rows and method masks, evidence invariance for all four outcomes, integer rounding boundaries, waiver/config identities in 0.2/0.3, independent coverage and policy settings, context/bypass, and clipping of a 1,002-diagnostic run with an exact invisible waiver and an invisible error. Retained the original root configuration and test lifecycle states.
 
 I3 owns installed wire contracts and readback, recovery/null facts, waiver reason and diagnostic scope joins, and agreement between the selected diagnostic prefix and the same run's receipt. I4/I5 own scope and display parity. I6 owns complete baseline reconciliation and D11.
+
+## I3 Versioned producer boundaries
+
+On Cloud Linux x86_64/Python 3.12.14, installed the development wheel, refreshed the corrected package and schema files, and ran `python -m pytest -q -rs tests/m4 tests/m2/test_integrity.py`. Result 75 passed. Covered installed validate 0.3, rules 0.2 (44), policies 0.2 (16), build-result 0.2, proof v2 and portal 0.2. Observed complete policy rejection with retained facts, each publication policy with the requested gate, occupied-destination byte preservation, diagnostic-only generation, and null coverage on restitution recovery with retained policy totals. The planning build-result prototype described unreleased fields; the packaged schemas follow the reduced executable envelope with only the version and diagnostic contract changing.
+
+Remaining candidate assignments include packaged wheel rerun, independent historical stage readback, rehashed kind, slot and range mutations, actual split assembly, diagnostic clipping/receipt tampering, finite-volume/resource measurements, and browser consumption of portal 0.2 in I5.

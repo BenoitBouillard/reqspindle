@@ -30,7 +30,7 @@ class RequirementCoverage:
 
     @property
     def missing_reason(self):
-        if self.mask:
+        if self.mask or not self.assessed:
             return None
         return "ineligible_only" if self.tests else "no_test_links"
 

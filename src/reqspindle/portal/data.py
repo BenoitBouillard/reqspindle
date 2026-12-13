@@ -4,13 +4,16 @@ from hashlib import sha256
 
 from ..report import render_json
 from ..schema import portal_schema, validator
+from .trace_data import write_trace
 
 SHARD_TARGET = 256 * 1024
 SHARD_LIMIT = 16 * 1024 * 1024
 BOOTSTRAP_LIMIT = 8 * 1024 * 1024
 ASSEMBLY_LIMIT = 64 * 1024 * 1024
 PART_SIZE = 1024 * 1024
-SCHEMA = validator(portal_schema("portal-data-0.1"))
+SCHEMAS = {revision: validator(portal_schema(f"portal-data-{revision}"))
+           for revision in ("0.1", "0.2")}
+SCHEMA = SCHEMAS["0.2"]
 
 
 def write_portal_data(proof, generation, sink):
@@ -20,7 +23,7 @@ def write_portal_data(proof, generation, sink):
     semantic = proof["input"]
 
     def wrap(kind, **data):
-        return {"schema_version": "0.1", "generation_id": generation, "kind": kind, **data}
+        return {"schema_version": "0.2", "generation_id": generation, "kind": kind, **data}
 
     def emit(document, key=None):
         SCHEMA.validate(document)
@@ -41,6 +44,15 @@ def write_portal_data(proof, generation, sink):
         entry = sink.write(f"data/{digest}.json", raw)
         return {**entry.wire(), "kind": kind}
 
+    locators = {}
+
+    def emit_batch(kind, member, rows, key=None):
+        descriptor = emit(wrap(kind, **{member: rows}), key)
+        if kind == "artifact":
+            for slot, row in enumerate(rows):
+                locators[row["record"]["id"]] = descriptor, slot
+        return descriptor
+
     def partition(kind, member, values, identify=None):
         descriptors = []
         batch = []
@@ -49,17 +61,17 @@ def write_portal_data(proof, generation, sink):
         for row in values:
             row_size = len(render_json(row)) - 1
             if batch and size + row_size + 1 > SHARD_TARGET:
-                descriptors.append(emit(wrap(kind, **{member: batch})))
+                descriptors.append(emit_batch(kind, member, batch))
                 batch = []
                 size = shell_size
             if shell_size + row_size > SHARD_LIMIT:
                 key = None if identify is None else identify(row)
-                descriptors.append(emit(wrap(kind, **{member: [row]}), key))
+                descriptors.append(emit_batch(kind, member, [row], key))
                 continue
             size += row_size + bool(batch)
             batch.append(row)
         if batch:
-            descriptors.append(emit(wrap(kind, **{member: batch})))
+            descriptors.append(emit_batch(kind, member, batch))
         return descriptors
 
     rows = ({"ordinal": ordinal, "record": record, "scope": scope}
@@ -83,7 +95,10 @@ def write_portal_data(proof, generation, sink):
     while len(render_json(directory)) > SHARD_TARGET:
         directory = partition("directory", "children", directory)
         directory.sort(key=lambda descriptor: descriptor["path"])
-    bootstrap = wrap("bootstrap", mode=semantic["mode"], facts=semantic["facts"], directory=directory)
+    trace = None if graph is None else write_trace(semantic, locators, wrap, sink, SCHEMA)
+    bootstrap = wrap("bootstrap", mode=semantic["mode"], facts=semantic["facts"], directory=directory,
+                     traceability_index=trace, global_coverage=(
+                         semantic["coverage"]["global"] if graph is not None else None))
     SCHEMA.validate(bootstrap)
     raw = render_json(bootstrap)
     if len(raw) > BOOTSTRAP_LIMIT:
