@@ -92,7 +92,8 @@ jobs:
           google-chrome --version
           npm --prefix frontend run typecheck
           npm --prefix frontend run test
-      - name: Build and verify accepted and rejected review output
+      # This job produces review evidence using repository read permission.
+      - name: Rehearse technical eligibility for an exact untagged baseline
         run: |
           set -euo pipefail
           python -m pip install 'build==1.6.1' 'setuptools==82.0.1'
@@ -100,12 +101,19 @@ jobs:
           mkdir "$review"
           git rev-parse HEAD HEAD^{tree} > "$review/git.txt"
           python -m build --no-isolation --wheel --outdir "$RUNNER_TEMP/m3-wheel"
-          python -m pip install "$RUNNER_TEMP"/m3-wheel/*.whl
-          sha256sum "$RUNNER_TEMP"/m3-wheel/*.whl > "$review/wheel.sha256"
+          wheels=("$RUNNER_TEMP"/m3-wheel/*.whl)
+          test "${#wheels[@]}" -eq 1
+          wheel="${wheels[0]}"
+          sha256sum "$wheel" > "$review/wheel.sha256"
+          python -m pip install "$wheel"
+          sha256sum -c "$review/wheel.sha256"
           fixture="$RUNNER_TEMP/fixture"
           python scripts/m3_acceptance_fixture.py "$fixture"
-          reqspindle build --project "$fixture" --output-dir "$review/accepted" --require-publishable --format json > "$review/accepted.json"
-          python scripts/verify_m3_output.py 0 "$review/accepted.json" "$review/accepted"
+          source_revision="$(git -C "$fixture" rev-parse --verify HEAD)"
+          test -z "$(git -C "$fixture" tag --points-at "$source_revision")"
+          reqspindle build --project "$fixture" --output-dir "$review/accepted" --publication-policy validated --require-clean --require-publishable --format json > "$review/accepted.json"
+          python scripts/verify_m3_output.py 0 "$review/accepted.json" "$review/accepted" \
+            --source-revision "$source_revision" --wheel "$wheel" > "$review/baseline-review.json"
           printf '[ invalid\n' > "$fixture/artifacts/invalid.yaml"
           status=0
           reqspindle build --project "$fixture" --output-dir "$review/rejected" --require-publishable --format json > "$review/rejected.json" || status=$?

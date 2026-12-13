@@ -494,9 +494,9 @@ artifacts:
     level: acceptance
     description: "Reduced M3 acceptance: CI and hosting."
     steps:
-      - "Run the documented offline build workflow on accepted and rejected fixtures; retain review output; inspect workflow permissions and public deployment gate."
+      - "Run the documented offline build workflow on eligible and rejected fixtures. Rehearse a clean exact revision without a release tag, retain review output separately, and check the bound source, installed generator, wheel digest and payload evidence. Inspect review permissions and the separate public deployment gate."
     expected:
-      - "Noninteractive wheel build, review artifact retained separately; generated output excluded from source inputs; failed or unauthorized output never published; no provider-specific core dependency."
+      - "Noninteractive wheel build, review evidence retained separately and generated output excluded from source inputs. Technical eligibility and verified bytes are checked for the exact revision independently of a release tag. Failed or unauthorized output never publishes. No provider-specific core dependency."
     relationships:
       - {type: verifies, target: RSP-REQ-023}
       - {type: verifies, target: RSP-REQ-095}
@@ -509,7 +509,7 @@ artifacts:
     level: acceptance
     description: "Verify M3-D32 against the approved contract; record actual revision, environment and evidence."
     steps:
-      - "Build installed candidate wheel, generate own portal, compare M2 results; demonstrate authorized deployment in test environment before acceptance."
+      - "Use an installed candidate wheel to self-host and compare M2 results. In an isolated deployment rehearsal exercise both accepted release and accepted non-release baselines, with exact authorization separate from technical eligibility. Challenge mismatched identities, absent or superseded authorization, stale ordering, an untrusted source and failed activation."
     expected:
       - "Criterion BLD-A08: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
       - "Criterion SEC-07: exact independently specified oracle in docs/verification/m3-acceptance-matrix.md and linked contract; record criterion-level observed result and evidence."
@@ -693,7 +693,7 @@ artifacts:
     level: acceptance
     description: "Independent manual evidence for BASE-05; record exact revision, environment and reviewer."
     steps:
-      - "Execute BASE-05 in docs/verification/m3-acceptance-matrix.md and retain observations."
+      - "Execute BASE-05 in docs/verification/m3-acceptance-matrix.md. Independently inspect authority for the accepted exact revision and payload, pins, least privilege, audience, destination and ordering for both publication paths. Retain observations."
     expected:
       - "Every applicable independently specified BASE-05 oracle is met; deviations explicitly dispositioned, not counted as passes."
     relationships:
