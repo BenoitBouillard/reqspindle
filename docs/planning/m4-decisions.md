@@ -145,6 +145,45 @@ Preserve M3/M3.1 static hosting, offline consultation, responsive layouts, light
 
 This approval does not authorize implementation or artifact lifecycle changes.
 
+## M4-D10 — CLI interfaces and format compatibility (approved)
+
+On 2026-12-13, Benoît Bouillard, project owner, explicitly approved M4-D10 including the artifact-ID selection extension (“Oui”) in the functional discussion against decision-register revision `7ee93b08bad6a3cceccef8015ce2d968df0ff0a9`.
+
+ReqSpindle shall preserve existing CLI command syntax and supported input formats while introducing a dedicated traceability command supporting text, CSV and JSON output.
+
+Traceability generation shall be independent of policy compliance when a complete, integrity-valid graph is available.
+
+ReqSpindle shall support artifact schema versions 0.1 and 0.2 within the same project, without requiring migration of existing artifacts.
+
+Machine-readable output contracts shall be independently versioned. New output contracts shall be documented, deterministic and explicitly validated.
+
+Traceability operations shall preserve existing read-only, offline, security, provenance and resource-boundary guarantees.
+
+Retain validate, rules, policies, build, init, next-id and docs command syntax; extend relevant outputs and guidance. The traceability command writes to stdout, with proposed --project, --matrix (requirement-to-test by default, or requirement-to-allocation), --format (text by default, csv or json) and scope filters. Exit 0 for successful consultation even when coverage is missing or policy compliance fails; exit 1 for invalid graph or rejected input; exit 2 for invocation or operational failure. Never represent interrupted generation or export as complete. Address spreadsheet formula injection in CSV exports.
+
+Artifact schema 0.2 introduces optional implementation_refs on test_case only; retain 0.1 and allow mixed-version files. No mandatory migration or forward-compatibility promise for older tools. Preserve configuration versions 0.1, 0.2 and 0.3. Proposed output versions: validation report 0.3, traceability report 0.1, portal data 0.2; rules/policies and next-id reports remain 0.1 where compatible. Confirm exact output contracts and versions during detailed design. Do not maintain multiple historical validation report generators; consumers check output versions and may pin the tool version.
+
+### Artifact-centred traceability extension
+
+The traceability command shall support selecting a requirement population from a canonical artifact identifier, using predefined typed relationship paths appropriate to the selected artifact type.
+
+The command shall optionally include descendant requirements. Each selected requirement shall be counted once.
+
+The selected scope shall be explicitly identified in the generated report. Artifact-based selection shall not alter requirement test coverage semantics.
+
+Proposed CLI options: --id, --include-descendants and --coverage. Default selection paths (relationship directions refer to authored edges):
+- ACT: incoming involves to use cases, then incoming addresses to requirements.
+- UC: incoming addresses.
+- REQ: the selected requirement itself.
+- CMP and IFC: incoming allocated_to.
+- TST: outgoing verifies.
+- RSK: incoming mitigates.
+- ADR: outgoing documents to requirements only.
+
+Include all directly selected requirements irrespective of status; use D07 for assessment population. Optional descendant expansion follows D03 decomposition semantics, deduplicating the selected population. No arbitrary graph traversal or impact analysis in M4. EXE and REL selection remain deferred to M7/M8 consideration. Provide a View traceability entry from supported artifact detail pages in the portal. Exact option names, path contracts, filter combinations, error cases and report schemas remain to be formalized in detailed specification/design.
+
+This approval does not authorize implementation or artifact lifecycle changes.
+
 ## Decision register
 
 | ID | Topic | Status |
@@ -157,7 +196,7 @@ This approval does not authorize implementation or artifact lifecycle changes.
 | M4-D07 | Indicators and calculation populations | Approved |
 | M4-D08 | Traceability matrices and exports | Approved |
 | M4-D09 | Portal integration | Approved |
-| M4-D10 | CLI and format compatibility | Pending |
+| M4-D10 | CLI and format compatibility | Approved |
 | M4-D11 | Historical test transitions | Pending |
 | M4-D12 | Final requirements and acceptance criteria | Pending |
 
