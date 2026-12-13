@@ -1,0 +1,12 @@
+Linux-6.18.64-x86_64-with-glibc2.41 3.12.14 /usr/local/bin/git git version 2.56.1
+ReqSpindle 0.3.1
+NOT_APPLICABLE Windows junction and share-delete
+pack and index SHA256 ad64543df8f14e7e1cc7d6906b860a4b553ceb5b4710afb96a7ff485860b815f b76627df692a1123a17e33ac11821a4cfe0a711536c2d544339708b7bc2621d8
+PASS source_regular_pair_and_recheck
+PASS source_symlink
+PASS guide_readback_after_process_interruption
+PASS observed_guide_interference
+PASS observed_manifest_interference
+staged link published complete bytes, competitor preserved, stage removed in both cases
+PASS native_missing_and_no_clobber
+PASS native_exclusive_replace_hardlink_relocation

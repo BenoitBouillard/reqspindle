@@ -10,8 +10,7 @@
       "type": "array",
       "items": {
         "$ref": "#/$defs/artifact"
-      },
-      "minItems": 1
+      }
     }
   },
   "required": [

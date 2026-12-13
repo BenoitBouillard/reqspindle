@@ -1,0 +1,2 @@
+POSIX exclusive collision, shared inode, interrupted invocation + retry/force,
+concurrent guide/manifest edits and relocated ancestor with redirect verified

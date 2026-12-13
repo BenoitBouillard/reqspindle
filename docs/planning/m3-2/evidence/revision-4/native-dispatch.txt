@@ -1,0 +1,23 @@
+Repository: BenoitBouillard/reqspindle
+Temporary workflow commit: 60cadecd4de58eac98a95cd3d170ef8c19460e9f
+Tree: 20e495de48b4bccb30c55e2bc20d1dc93ac10ec6
+Workflow path: .github/workflows/m32-native-feasibility-temporary.yml
+Default branch (gh api repos/BenoitBouillard/reqspindle --jq '.default_branch'): main
+
+git push origin HEAD:refs/heads/work-m3.2
+  3d02ace..60cadec  HEAD -> work-m3.2
+gh workflow run m32-native-feasibility-temporary.yml --repo BenoitBouillard/reqspindle --ref work-m3.2 -f probe_revision=60cadecd4de58eac98a95cd3d170ef8c19460e9f
+  exit 1, HTTP 404 Not Found
+gh api repos/BenoitBouillard/reqspindle/actions/workflows --jq '.workflows[]|[.name,.path]|@tsv'
+  M1 verification (.github/workflows/m1.yml)
+  M2 verification (.github/workflows/m2.yml)
+  M3 checkpoint verification (.github/workflows/m3-checkpoint.yml)
+  pages-build-deployment (dynamic/pages/pages-build-deployment)
+gh api 'repos/BenoitBouillard/reqspindle/actions/runs?head_sha=60cadecd4de58eac98a95cd3d170ef8c19460e9f' --jq '.total_count'
+  0
+gh api 'repos/BenoitBouillard/reqspindle/contents/.github/workflows/m32-native-feasibility-temporary.yml?ref=work-m3.2' --jq '.sha'
+  fbb6b1e88d9de787efe15b2f3506ac6839af48a2
+gh api --method POST repos/BenoitBouillard/reqspindle/actions/workflows/m32-native-feasibility-temporary.yml/dispatches -f ref=work-m3.2 -f 'inputs[probe_revision]=60cadecd4de58eac98a95cd3d170ef8c19460e9f'
+  exit 1, HTTP 404 Not Found
+macOS: unexecuted, zero mechanism results
+Windows: unexecuted, zero mechanism results

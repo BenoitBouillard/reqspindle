@@ -1,0 +1,5 @@
+observation 1 entries 180000 retained_bytes 7201072 admission_seconds 0.2483 parent_peak_kib 30224
+observation 2 entries 180000 retained_bytes 7201072 admission_seconds 0.2622 parent_peak_kib 36904
+scale source_pack_bytes 3597621 ledger {'entries_limit': 360000, 'metadata_limit': 10082208, 'entries': 360000, 'metadata': 10082208, 'requests': 1, 'physical_frames': 40, 'compressed': 808, 'inflated': 410, 'reconstructed': 4400, 'packed_work': 5618, 'delivered': 55, 'scratch': 1581, 'child_calls': 3, 'child_peak_kib': 30224, 'child_cpu_seconds': 0.007494} seconds 0.5225 child_high_water_kib 30224
+one-over refusal LIMIT_EXCEEDED:entries last_admitted 180000
+one-over refusal LIMIT_EXCEEDED:metadata last_admitted 5041136

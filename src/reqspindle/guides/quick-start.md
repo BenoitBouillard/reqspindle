@@ -1,0 +1,85 @@
+# ReqSpindle Quick Start
+
+## Install or update
+
+Use Python 3.11–3.14 in a virtual environment and Git on PATH for project
+initialization, validation and builds. Use an ordinary single-source Git worktree.
+Linked worktrees and multi-source project configurations are outside this layout.
+Activate your virtual environment, then pin the version you want. The v0.3.2 tag
+is available only after release.
+
+```sh
+python -m pip install "reqspindle @ git+https://github.com/BenoitBouillard/reqspindle.git@v0.3.2"
+reqspindle --version
+```
+
+For a local checkout, select the reviewed revision with Git, then run
+`python -m pip install --upgrade /path/to/reqspindle` and check
+`reqspindle --version` again. To update a pinned Git installation, select the
+new tag in the URL, rerun with `--upgrade`, and verify the installed version.
+Commands run offline after setup.
+
+## Start a project
+
+```sh
+git init
+reqspindle init --name "My Project" --namespace DEMO
+git add reqspindle.yaml docs tests releases
+git commit -m "Initialize engineering artifacts"
+reqspindle validate
+```
+
+Portal generation with `reqspindle build` is supported on Linux and macOS.
+Initialization, validation and guide management also work on Windows.
+
+```sh
+reqspindle build
+```
+
+Run init from the ordinary project root, even before its first commit, or pass
+`--project PATH`. Use `--artifacts-dir engineering` to place the starter
+collections under a different project-relative directory. Both layouts keep
+`reqspindle.yaml` at the root and the guides in `docs/reqspindle`. A regular
+project Markdown document directly inside a generated artifact directory is
+selected by the configured includes and must use the artifact front matter
+envelope. Keep prose-only documents outside those collections.
+
+Validate and build require a Git commit. They can accept an empty collection
+under the configured policy. Read the build report to confirm publication
+eligibility. Review the portal locally with JavaScript enabled.
+
+## Add your first artifact
+
+`reqspindle next-id --type actor` uses current configured project files, including
+outside Git, and refuses a candidate if required inspection is incomplete. Use
+`--namespace DEMO` if more than one namespace is authorized. A candidate is
+advisory and reserves nothing. IDs absent from these files may exist in other
+branches or history. See the Engineering Guide for allocation governance.
+
+The installed package contains a separate runnable French draft example. Copy
+it to a fresh directory, initialize and commit it, and validate it.
+
+```sh
+python -c "from importlib.resources import files; from shutil import copytree; from pathlib import Path; path = files('reqspindle').joinpath('guides', 'french-example'); copytree(str(path), Path('french-example'))"
+git -C french-example init
+git -C french-example add .
+git -C french-example commit -m "Ajouter les exemples"
+reqspindle validate --project french-example
+```
+
+## Maintain the guides
+
+`reqspindle docs` exports the guides and manifest to `docs/reqspindle` outside
+or inside Git. Set `--output-dir PATH` to select another destination.
+Use `reqspindle docs --check` to inspect installed versus local state and
+`reqspindle docs --update` to refresh unmodified guides or restore missing
+ones. Local edits are preserved in an ordinary update. An explicit
+`reqspindle docs --update --force` permanently discards recognized local edits
+without prompting or making backups. Preserve edits elsewhere first. For an
+invalid manifest, move the managed files and manifest aside, then export again.
+
+For init, docs and next-id, exit 0 means success, 1 means refusal or action
+required, and 2 means invalid input or an operational failure. Validate and
+build also use 0 for success, 1 for rejection and 2 for operational failure.
+Version, rules, docs and next-id have no Git prerequisite. Policies reads
+project configuration and has no Git prerequisite.

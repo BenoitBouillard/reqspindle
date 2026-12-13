@@ -29,7 +29,7 @@ def load_regressions(relative, exclude):
 
 globals().update(load_regressions("integration/test_local_input.py", {
     "test_overflow_preserves_diagnostic_order", "test_warning_only_report_is_success",
-    "test_limit_boundaries_and_partial_counts",
+    "test_limit_boundaries_and_partial_counts", "test_discovery_eligibility_and_unique_paths",
 }))
 globals().update(load_regressions("acceptance/test_cli.py", {
     "test_normative_installed_reports", "test_all_types_have_no_future_policy",

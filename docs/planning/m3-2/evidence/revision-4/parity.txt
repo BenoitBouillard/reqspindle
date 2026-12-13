@@ -1,0 +1,6 @@
+parity sha1 idx-v1 REF entries 12 bytes 52001 physical_frames 2 verified_loose 52002
+parity sha1 idx-v2 OFS entries 12 bytes 52001 physical_frames 2 verified_loose 52002
+OFS physical corruption refused despite verified logical duplicate sha1
+parity sha256 idx-v2 OFS entries 12 bytes 52001 physical_frames 2 verified_loose 52002
+OFS physical corruption refused despite verified logical duplicate sha256
+parity sha256 idx-v2 REF entries 12 bytes 52001 physical_frames 2 verified_loose 52002

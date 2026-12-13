@@ -212,26 +212,49 @@ def discovery_report(command, snapshot, catalogue=None, recovery=False):
     }
 
 
-def render_m2_text(payload):
+def render_m2_text(payload, *, verbose=False):
     lines = [payload["status"].capitalize()]
     if "project" in payload and payload["project"] is not None:
         lines.append(payload["project"])
-    if "summary" in payload:
+    validation = "report_version" in payload
+    if validation:
         summary = payload["summary"]
         lines.append(", ".join(f"{value} {name}" for name, value in summary.items()))
         lines.append(f'Integrity {payload["integrity"]}, compliance {payload["policy_compliance"]}.')
-        if payload["diagnostic_counts"]["omitted"]:
+        evaluation = "complete" if payload["evaluation_complete"] else "incomplete"
+        diagnostics = "complete" if payload["diagnostics_complete"] else "incomplete"
+        counts = payload["diagnostic_counts"]
+        lines.append(f"Evaluation {evaluation}. Diagnostics {diagnostics}: "
+                     f'{counts["detected"]} detected, {counts["exported"]} exported, '
+                     f'{counts["omitted"]} omitted.')
+        if counts["omitted"]:
             lines.append(f'{payload["diagnostic_counts"]["omitted"]} diagnostics omitted.')
     for entry in payload.get("rules") or []:
         lines.append(f'{entry["code"]}: {entry["description"]}')
-    for entry in payload.get("effective_policies") or []:
-        settings = ", ".join(
-            f'{item["status"] or "all"}={item["severity"]} ({item["origin"]})'
-            for item in entry["settings"])
-        lines.append(f'{entry["rule"]}: {settings}')
+    if verbose or not validation:
+        for entry in payload.get("effective_policies") or []:
+            settings = ", ".join(
+                f'{item["status"] or "all"}={item["severity"]} ({item["origin"]}'
+                f'{", bypass context" if verbose and item["bypass_context"] else ""})'
+                for item in entry["settings"]
+            )
+            lines.append(f'{entry["rule"]}: {settings}')
+    if verbose and payload.get("policy_results") is not None:
+        for row in payload["policy_results"]:
+            counts = ", ".join(f"{count} {outcome}" for outcome, count in row["summary"].items())
+            violations = ", ".join(f"{count} {severity}"
+                                   for severity, count in row["violations_by_severity"].items())
+            lines.append(f'{row["rule"]} ({row["unit"]}): {counts}; violations {violations}.')
     for item in payload["diagnostics"]:
         loc = item["location"] or {}
-        place = loc.get("path") or loc.get("source")
+        if validation:
+            place = "/".join(loc[field] for field in ("source", "path") if loc.get(field))
+            label = item["severity"]
+            if item.get("outcome") == "waived":
+                label += ", waived"
+        else:
+            place = loc.get("path") or loc.get("source")
+            label = item.get("outcome", item["severity"])
         prefix = f"{place}: " if place else ""
-        lines.append(f'{prefix}{item["code"]} ({item.get("outcome", item["severity"])}): {item["message"]}')
+        lines.append(f'{prefix}{item["code"]} ({label}): {item["message"]}')
     return ("\n".join(lines) + "\n").encode("utf-8")

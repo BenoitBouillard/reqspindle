@@ -8520,8 +8520,7 @@
               "record"
             ],
             "additionalProperties": false
-          },
-          "minItems": 1
+          }
         },
         "incoming": {
           "type": "object",

@@ -73,7 +73,8 @@ INTEGRITY = {
 
 
 def completeness(code, kind, direction, kinds, context, enabled=True):
-    description = f"A {kind} needs a direct {direction} link ({', '.join(kinds)}) to a non-obsolete artifact."
+    article = "An" if kind in ("actor", "interface") else "A"
+    description = f"{article} {kind} needs a direct {direction} link ({', '.join(kinds)}) to a non-obsolete artifact."
     levels = ("off", "warning", "warning", "off") if enabled else ("off",) * 4
     return Rule(code, "completeness", "artifact", f"All {kind} artifacts.", description,
                 tuple(zip(STATUSES, levels)), context, kind, direction, kinds)
@@ -116,8 +117,10 @@ def catalogue():
     invariants = [
         Rule(code, "integrity", unit,
              "Maximal cyclic groups of requirements connected by derives_from."
-             if unit == "group" else f"Mandatory {unit} integrity check.",
-             MESSAGES[code], ((None, "error"),))
+             if unit == "group" else "Historical reports only (inactive)."
+             if code == "NO_ARTIFACTS" else f"Mandatory {unit} integrity check.",
+             "Historically reported when no eligible artifacts were found."
+             if code == "NO_ARTIFACTS" else MESSAGES[code], ((None, "error"),))
         for unit, codes in INTEGRITY.items() for code in codes
     ]
     return [rule.metadata() for rule in sorted((*invariants, *POLICIES), key=lambda rule: rule.code)]

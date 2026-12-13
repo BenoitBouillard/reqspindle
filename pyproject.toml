@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "reqspindle"
-version = "0.3.1"
+version = "0.3.2rc1"
 description = "Local engineering artifact validation"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -34,3 +34,4 @@ testpaths = ["tests/m2"]
 
 [tool.setuptools.package-data]
 "reqspindle.portal" = ["templates/*.html", "templates/*.css", "templates/*.js", "templates/*.svg", "templates/*.json", "templates/*NOTICE*"]
+"reqspindle" = ["guides/*.md", "guides/french-example/*.yaml"]

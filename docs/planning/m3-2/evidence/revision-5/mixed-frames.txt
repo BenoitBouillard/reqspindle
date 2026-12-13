@@ -1,0 +1,11 @@
+Ordinary source packs verified by Git: dbb0c3eaaaadec0e0957c7a961bc2ecf980d1582 dead8ee5fa2192aacbd54ebccbf9cacfb6fd09f9
+Physical base-first chain A1/B1/A2/C2: [12, 29, 29, 69]
+C bytes 6f626a6563742043 OID fbfbeedbd3aba92047abc9d36424b78df3f531d8 scratch bytes 112 packed work 204 frame work 73 children 4
+Exact chain, frame-work, packed-work and scratch caps admitted
+chain-over LIMIT_EXCEEDED:packed_chain_frames scratch_children 0
+frame-over LIMIT_EXCEEDED:frame_work_bytes scratch_children 0
+work-over LIMIT_EXCEEDED:packed_work scratch_children 0
+slice-over LIMIT_EXCEEDED:slice_bytes scratch_children 0
+physical-crc GIT_INSPECTION_FAILED scratch_children 0
+physical-wrong-oid GIT_INSPECTION_FAILED scratch_children 3
+cycle-refused GIT_INSPECTION_FAILED scratch_children 0

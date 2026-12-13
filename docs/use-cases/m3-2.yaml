@@ -1,0 +1,37 @@
+schema_version: '0.1'
+artifacts:
+  - id: RSP-UC-026
+    type: use_case
+    title: "Start engineering in a new or existing project"
+    status: approved
+    tags: [M3.2]
+    description: "An engineer or coding agent installs a known tool version, initializes ReqSpindle in an ordinary Git worktree, including before the first commit, without inventing artifacts, handles destination conflicts or partial initialization through manual recovery, commits through the project workflow, and verifies that the empty engineering collection is structurally valid before adding the first real actor or use case."
+    relationships:
+      - {type: involves, target: RSP-ACT-001}
+      - {type: involves, target: RSP-ACT-002}
+      - {type: involves, target: RSP-ACT-003}
+      - {type: involves, target: RSP-ACT-007}
+  - id: RSP-UC-027
+    type: use_case
+    title: "Discover a candidate artifact identifier"
+    status: approved
+    tags: [M3.2]
+    description: "An author or coding agent requests a candidate identifier in an authorized namespace and artifact type from the current configured project files, including in a project outside Git. The author handles incomplete-inspection refusal, checks for allocation conflicts through project governance, retains obsolete IDs and records the new artifact through the project workflow."
+    relationships:
+      - {type: involves, target: RSP-ACT-001}
+      - {type: involves, target: RSP-ACT-002}
+      - {type: involves, target: RSP-ACT-003}
+      - {type: involves, target: RSP-ACT-007}
+  - id: RSP-UC-028
+    type: use_case
+    title: "Adopt ReqSpindle incrementally"
+    status: approved
+    tags: [M3.2]
+    description: "An engineer or coding agent exports, checks and updates version-matched guidance, including outside Git, handling invalid manifests and mixed outcomes, preserving local edits unless explicitly forced, and follows that guidance for either a new product or a bounded slice of an existing product, selects effective policies, and creates draft artifacts with explicit provenance and human review without confusing structural links with verification evidence; the engineer can validate and build a portal throughout incremental adoption."
+    relationships:
+      - {type: involves, target: RSP-ACT-001}
+      - {type: involves, target: RSP-ACT-002}
+      - {type: involves, target: RSP-ACT-003}
+      - {type: involves, target: RSP-ACT-004}
+      - {type: involves, target: RSP-ACT-006}
+      - {type: involves, target: RSP-ACT-007}

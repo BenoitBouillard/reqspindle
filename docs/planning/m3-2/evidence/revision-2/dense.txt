@@ -1,0 +1,3 @@
+files 40 records 610 bytes 139867 seconds 0.3547 parent_peak_kib 21616 git_peak_kib 21232 git_user_seconds 0.0052 fixture_payload_sha256 3d1007b315d9d01a4165eb1c0cbb02d9d55b347551d399660f44819a8fcab38d
+files 120 records 18030 bytes 4133094 seconds 10.2116 parent_peak_kib 23772 git_peak_kib 21340 git_user_seconds 0.0114 fixture_payload_sha256 eb484767a384535ab2894dd1724bc6f0a4dd71a485c677c9469487d1d742df47
+files 4 records 4501 bytes 1026582 seconds 3.2067 parent_peak_kib 39000 git_peak_kib 22800 git_user_seconds 0.0046 fixture_payload_sha256 914a33385aa1292b35bca90ac3799b8f407ece64f9536f6e36161b0c791d53b4

@@ -1,0 +1,17 @@
+# M3.2-20 — Filesystem-only next-id
+
+Status **READY_FOR_TARGETED_SPECIFICATION_REVIEW**. The project owner's scope direction is recorded here as the basis for this proposal. The revised specification and plan require targeted review and formal owner approval before production I3 work resumes.
+
+## Decision and rationale
+
+Use the current project's fixed `reqspindle.yaml` and eligible local YAML and Markdown files as the entire candidate population. Compute exact maximum plus one (001 when none) over canonical declared IDs in the selected namespace and type, including obsolete records. Keep confined bounded reads, strict parsing, detection of relevant filesystem changes and refusal when required inspection is unreliable. The command works outside Git and gives an advisory candidate only.
+
+M3.2-20 replaces the next-id portions of M3.2-18 and earlier decisions 05, 11, 16 and 17. It retains M3.2-17/A3 strict declaration extraction and supersedes the earlier snapshot and index populations. The former alternatives of exhaustive ancestry and selected commit snapshots required more data, Git dependencies and extensive storage-specific safety work. The owner accepts that IDs absent from configured project files may exist in other branches or history. Retention of obsolete IDs, historical non-reuse and contributor coordination remain project governance.
+
+## Review and implementation impact
+
+- RSP-REQ-207–208, 209, 212, 220–221 and 226–227 and RSP-UC-027 retain their identities and return to review for the revised next-id obligations. RSP-TST-205–208 retain their identities and typed links with revised procedures. RSP-TST-209's guide review covers revised disclosure. Earlier approvals and procedures remain available at their historical revisions.
+- The [architecture](../architecture/m3-2-next-id.md), [CLI](../architecture/m3-2-cli.md) and [guide contracts](../architecture/m3-2-guides.md) describe the filesystem scope, success/refusal semantics and governance. The [unreleased report 0.1 schema](../planning/m3-2/next-id-report-0.1.schema.json) removes Git and per-population metadata, retaining scope and completeness with deterministic diagnostics and exact decimal output. Consumers of the planning schema must use the revised schema.
+- The [implementation plan](../planning/m3-2/implementation.md) retires I3 index, ref, HEAD, snapshot and object-store design, limits, rechecks, and native Git-storage feasibility and verification. [Historical probes](../planning/m3-2/feasibility.md), backend design, review dispositions and earlier approvals are retained. The plan keeps native macOS and Windows filesystem write feasibility and conformity for I4 as mandatory. I3 retains confined filesystem and parser checks under the applicable verification policy.
+- Configured files count regardless of tracking or ignore rules. Temporary generated YAML or Markdown in an include scope can therefore affect the result or cause refusal. Candidate discovery requires the current configuration even outside Git. Concurrent contributors can receive identical candidates. A subsequent edit or deletion can lower the observed maximum. Future installed guides and release notes must communicate the scope and advisory behavior.
+- I1 at d0356bf, I2 at 14f9eb3, and their evidence are preserved. The amendment changes specification and planning only. Existing validate, build, init, guide management and portal behavior retain their contracts, including M3.2-19 report 0.2 compatibility arbitration.

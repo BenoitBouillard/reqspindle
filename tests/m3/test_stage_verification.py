@@ -13,6 +13,7 @@ from reqspindle.portal.inventory import StageSink
 from reqspindle.portal.stage_verification import verify_staged_inventory
 from reqspindle.portal.static import render_status_pages
 from reqspindle.report import render_json
+from reqspindle.rules import catalogue
 
 FIXTURE = (Path(__file__).resolve().parents[2] /
            "docs/planning/m3-implementation/fixtures/normalized-input-1.valid.json")
@@ -26,7 +27,10 @@ def stage(tmp_path):
         file.write_bytes(data)
 
     sink = StageSink(write)
-    render_status_pages(freeze_input(json.loads(FIXTURE.read_bytes())), sink, generator_version="0.3.0")
+    data = json.loads(FIXTURE.read_bytes())
+    # The staging tests consume an evaluator result with the current catalogue.
+    data["catalogue"] = catalogue()
+    render_status_pages(freeze_input(data), sink, generator_version="0.3.0")
     proof = (tmp_path / "generation.json").read_bytes()
     manifest = render_json(manifest_for_proof(json.loads(proof), sink.entries()))
     write("manifest.json", manifest)

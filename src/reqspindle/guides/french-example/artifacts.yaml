@@ -1,0 +1,15 @@
+schema_version: '0.1'
+artifacts:
+  - id: EXEMPLE-ACT-001
+    type: actor
+    title: Opératrice
+    status: draft
+    description: Consulte les demandes en attente.
+  - id: EXEMPLE-UC-001
+    type: use_case
+    title: Consulter les demandes
+    status: draft
+    description: L’opératrice consulte la liste des demandes ouvertes.
+    relationships:
+      - type: involves
+        target: EXEMPLE-ACT-001
