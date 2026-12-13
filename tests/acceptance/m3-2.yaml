@@ -56,18 +56,22 @@ artifacts:
       - {type: verifies, target: RSP-REQ-226}
   - id: RSP-TST-203
     type: test_case
-    title: "Empty discovery and YAML compatibility"
+    title: "Configured discovery, empty collections and schema compatibility"
     status: draft
     tags: [M3.2]
     method: automated
     level: acceptance
-    description: "M3.2 acceptance procedure. Empty discovery and YAML compatibility."
+    description: "M3.2 acceptance procedure. Configured discovery, empty collections and schema compatibility."
     steps:
+      - "From outside a committed fixture repository, run installed validate with its explicit project path and JSON output. Configure overlapping includes and an unmatched pattern. Include eligible YAML and Markdown, a case-mismatched file, an ignored untracked file and malformed YAML outside the includes. Remove only eligible matches and repeat before and after committing."
       - "Commit fixtures with zero eligible files, nine selected empty bundles and one nonempty legacy bundle. Add valid waiver hygiene and policy fixtures. Independently test malformed/absent artifact keys, empty or multiple Markdown records, unreadable/unsafe files and unborn HEAD."
       - "Execute the mandatory fixture and oracle extensions for RSP-TST-203 in docs/verification/m3-2-subcases.md and record its evidence."
     expected:
+      - "Only eligible records appear, once each. File and artifact counts are exact. Locations identify the configured source key and forward-slash repository-relative paths with exact on-disk spelling. Source provenance reports the full Git HEAD and exact clean or dirty state. Unmatched patterns are allowed. Removing all eligible matches yields a complete empty graph with no NO_ARTIFACTS diagnostic."
       - "Complete empty reports have valid integrity and zero graph populations, with exact file counts zero/nine respectively and preserved policy and waiver semantics. Historical valid inputs still work; only YAML input cardinality and the report graph artifacts cardinality relax under M3.2-19. Complete empty reports retain report version 0.2 and are valid under the candidate report schema but rejected by the pinned v0.3.1 report schema. Unavailable inputs never produce a complete empty graph."
     relationships:
+      - {type: verifies, target: RSP-REQ-003}
+      - {type: verifies, target: RSP-REQ-011}
       - {type: verifies, target: RSP-REQ-203}
       - {type: verifies, target: RSP-REQ-204}
       - {type: verifies, target: RSP-REQ-227}

@@ -303,11 +303,16 @@ def test_202_210_creation_faults(tmp_path, monkeypatch, capsys):
     root = tmp_path.resolve()
     original_open = managed_files.exclusive_file
     original_write = managed_files.write_bytes
-    for operation, names in (
-        ("init", ["reqspindle.yaml", *STARTER.values(), *GUIDES, "manifest.json"]),
+    for operation, paths in (
+        ("init", [
+            "reqspindle.yaml",
+            *(f"{parent}/{name}" for parent, name in STARTER.items()),
+            *(f"docs/reqspindle/{name}" for name in (*GUIDES, "manifest.json")),
+        ]),
         ("docs", [*GUIDES, "manifest.json"]),
     ):
-        for index, name in enumerate(names):
+        for index, failed_path in enumerate(paths):
+            name = Path(failed_path).name
             for fault in ("collision", "write"):
                 fixture = root / f"{operation}-{index}-{fault}"
                 fixture.mkdir()
@@ -338,14 +343,30 @@ def test_202_210_creation_faults(tmp_path, monkeypatch, capsys):
                         status = onboarding.docs(fixture / "guides", check=False,
                                                  update=False, force=False)
                 assert status == 2
-                assert [path.name for path in visited] == names[:index + 1]
+                output_root = fixture if operation == "init" else fixture / "guides"
+                assert [path.relative_to(output_root).as_posix() for path in visited] == paths[:index + 1]
                 output = capsys.readouterr()
-                assert "Remaining " in output.err and "move partial output aside" in output.err
-                assert output.out.count("Created ") >= index
+                created = [
+                    line.removeprefix("Created ") for line in output.out.splitlines()
+                    if line.startswith("Created ") and not line.startswith("Created directory ")
+                ]
+                errors = output.err.splitlines()
+                assert created == paths[:index]
+                assert [line for line in errors if line.startswith("Failed output ")] == [
+                    f"Failed output {failed_path}.",
+                ]
+                assert [line for line in errors if line.startswith("Remaining ")] == [
+                    "Remaining " + ", ".join(paths[index:]),
+                ]
+                assert "move partial output aside" in output.err
+                incomplete = [line for line in errors if line.startswith("Possibly incomplete ")]
                 if fault == "collision":
+                    assert incomplete == []
                     assert visited[-1].read_bytes() == b"competing bytes"
                 else:
-                    assert len(visited[-1].read_bytes()) == 3 and "3 bytes written" in output.err
+                    assert incomplete == [f"Possibly incomplete {failed_path} (3 bytes written)."]
+                    assert len(visited[-1].read_bytes()) == 3
+
 
 
 @pytest.fixture

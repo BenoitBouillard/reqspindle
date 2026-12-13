@@ -12,7 +12,7 @@ import sysconfig
 
 import pytest
 
-from conftest import ROOT, cli, codes, commit
+from conftest import ROOT, cli, codes, commit, git
 from reqspindle.schema import VERSIONED_SCHEMAS, validator
 
 EMPTY = b'schema_version: "0.1"\nartifacts: []\n'
@@ -50,13 +50,35 @@ def test_discovery_successor(project_factory):
     (project / ".gitignore").write_bytes(b"ignored.yaml\n")
     (project / "artifacts/ignored.yaml").write_bytes(b"not valid: [")
     (project / "artifacts/UPPER.YAML").write_bytes(b"not valid: [")
+    (project / "artifacts/use-cases.yaml").rename(project / "artifacts/Use-Cases.yaml")
+    commit(project)
     report = validate(project, 0)
-    assert report["summary"]["files"] == 2
-    assert [row["location"]["path"] for row in report["graph"]["artifacts"]] == [
-        "artifacts/health-check.md", "artifacts/use-cases.yaml",
+    assert report["summary"]["files"] == report["summary"]["artifacts"] == 2
+    assert report["diagnostics"] == []
+    assert report["sources"] == [{
+        "key": "minimal", "commit": git(project, "rev-parse", "HEAD"), "workspace": "clean",
+    }]
+    assert [(row["record"]["id"], row["location"]) for row in report["graph"]["artifacts"]] == [
+        ("DEMO-REQ-001", {"source": "minimal", "path": "artifacts/health-check.md"}),
+        ("DEMO-UC-001", {"source": "minimal", "path": "artifacts/Use-Cases.yaml"}),
     ]
-    shutil.rmtree(project / "artifacts")
-    assert_empty(validate(project, 0), 0)
+
+    (project / "artifacts/health-check.md").unlink()
+    (project / "artifacts/Use-Cases.yaml").unlink()
+    report = validate(project, 0)
+    assert_empty(report, 0)
+    assert report["diagnostics"] == []
+    assert report["sources"] == [{
+        "key": "minimal", "commit": git(project, "rev-parse", "HEAD"), "workspace": "dirty",
+    }]
+    commit(project)
+    report = validate(project, 0)
+    assert_empty(report, 0)
+    assert report["diagnostics"] == []
+    assert report["sources"] == [{
+        "key": "minimal", "commit": git(project, "rev-parse", "HEAD"), "workspace": "clean",
+    }]
+
 
 
 @pytest.fixture
