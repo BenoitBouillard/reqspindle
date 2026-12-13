@@ -33,12 +33,24 @@ A test case is eligible for requirement test coverage if and only if its lifecyc
 
 Only direct resolved relationships from test_case artifacts qualify. Draft, in_review and obsolete test definitions are ineligible. Policy configuration and waivers cannot change eligibility. Requirement assessment populations are a separate decision. This approval does not authorize implementation or artifact lifecycle changes.
 
+## M4-D03 — Decomposed requirements (approved)
+
+On 2026-12-13, Benoît Bouillard, project owner, explicitly approved approach C (“Je valide ! Peut être qu’il faudra donner en exemple dans la documentation, le cycle en V ?”) in the functional discussion against decision-register revision `8ed43db168c33564c8ea6ecca57c2efab006393e`.
+
+Requirement test coverage shall not be inherited through requirement decomposition relationships. ReqSpindle shall expose descendant requirement coverage as a separate informational indicator, counting each approved descendant requirement once. Descendant coverage shall not alter direct requirement coverage or missing coverage policy evaluation.
+
+Traverse decomposition descendants at all levels using derives_from relationships in reverse direction; count unique approved descendant requirements and exclude the selected requirement itself. If there are no approved descendants, the indicator is not applicable. A test may explicitly verify requirements at multiple levels. No rigid correspondence between requirement and test levels is imposed.
+
+Documentation follow-up: include an illustrative V-model example showing direct verification traceability at system, subsystem and detailed requirement levels, and why complete descendant coverage does not imply direct parent coverage. Present the V-model as an example, not a mandated development process. Other lifecycle approaches remain supported. The exact documentation placement and presentation remain to be determined.
+
+This approval does not authorize implementation or artifact lifecycle changes.
+
 ## Decision register
 
 | ID | Topic | Status |
 | --- | --- | --- |
 | M4-D02 | Test definition eligibility | Approved |
-| M4-D03 | Decomposed requirements | Pending |
+| M4-D03 | Decomposed requirements | Approved |
 | M4-D04 | Test definition structure and authoring | Pending |
 | M4-D05 | Automated test source references | Pending |
 | M4-D06 | Policies, severities and waivers | Pending |
