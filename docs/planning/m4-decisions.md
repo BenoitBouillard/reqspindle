@@ -75,6 +75,20 @@ Support multiple optional references. The proposed field name is implementation_
 
 This approval does not authorize implementation or artifact lifecycle changes.
 
+## M4-D06 — Coverage policies, severities and waivers (approved)
+
+On 2026-12-13, Benoît Bouillard, project owner, explicitly approved the M4-D06 proposal, including contextual default activation (approach B), with the statement “Je suis d’accord” in the functional discussion against decision-register revision `c3d1b9bb0dae76ec96287a74d3e5eb62e3b977b2`.
+
+ReqSpindle shall provide a configurable and waivable policy identifying approved requirements without eligible test cases.
+
+The default policy severity shall be warning. Default activation shall require the presence of at least one non-obsolete test case in the project. Explicit configuration shall override contextual activation in accordance with the existing policy evaluation mechanism.
+
+Policy configuration, activation, severity and waivers shall not alter requirement test coverage or coverage indicators.
+
+Introduce one new completeness policy, REQUIREMENT_WITHOUT_TEST_COVERAGE, with one candidate per requirement and intrinsic applicability restricted to approved requirements. Draft, in_review and obsolete requirements remain outside its intrinsic domain, irrespective of configuration. An applicable, enabled policy passes if at least one eligible direct test exists; otherwise it violates or is waived according to the existing evaluation contract. Reuse existing severity configuration, exact artifact-level waivers with rationale, unused-waiver hygiene and evaluation precedence. Explicit severity configuration bypasses contextual activation, not intrinsic applicability. A disabled or contextually inactive policy does not disable coverage calculation. Neither descendant coverage nor waivers establish direct coverage. Existing policies remain applicable.
+
+This approval does not authorize implementation or artifact lifecycle changes.
+
 ## Decision register
 
 | ID | Topic | Status |
@@ -83,7 +97,7 @@ This approval does not authorize implementation or artifact lifecycle changes.
 | M4-D03 | Decomposed requirements | Approved |
 | M4-D04 | Test definition structure and authoring | Approved |
 | M4-D05 | Automated test source references | Approved |
-| M4-D06 | Policies, severities and waivers | Pending |
+| M4-D06 | Policies, severities and waivers | Approved |
 | M4-D07 | Indicators and calculation populations | Pending |
 | M4-D08 | Traceability matrices and exports | Pending |
 | M4-D09 | Portal integration | Pending |
