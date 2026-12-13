@@ -15,6 +15,8 @@ artifacts:
     automated definition and consult both direct links. Remove the approved edge, then corrupt its endpoint
     and validate again.
   - Execute the applicable fixture oracles for this case in docs/verification/m4-acceptance-oracles.md.
+  - Consult the exact requirement/test lists, statuses and eligibility from manual and automated definitions
+    and the unlinked requirement on both matrix and detail views.
   expected:
   - Only approved direct links count and each verified requirement has its own fact. Removing the approved
     link removes direct coverage. Invalid edges cause unavailable graph facts.
@@ -37,6 +39,8 @@ artifacts:
     using differing revisions, environments and inert evidence URIs. Independently vary test level, milestone
     and implementation references.
   - Execute the applicable fixture oracles for this case in docs/verification/m4-acceptance-oracles.md.
+  - Establish the exact global, scoped and descendant counts before varying evidence; compare the exact indicators
+    after each change.
   expected:
   - Exact direct, descendant and aggregate facts remain equal and no implementation or success claim appears.
     A structurally invalid execution still follows existing graph-integrity rules.
@@ -79,6 +83,8 @@ artifacts:
   - Review the draft guide examples against the authoring checklist. Review the multi-target example once with
     each corresponding criterion, then consider removing one criterion. Compare an editorial correction with
     a change of purpose.
+  - Export installed engineering guidance via reqspindle docs. Apply the review checklist to the shipped single-target
+    and multi-target examples, then remove only one criterion from the multi-target example.
   expected:
   - Each verifies edge is supported by observable criteria; removing its criterion fails semantic review without
     inventing a validator semantic error. Editorial corrections retain identity and changed purpose requires
@@ -168,6 +174,8 @@ artifacts:
   relationships:
   - type: verifies
     target: RSP-REQ-235
+  - type: verifies
+    target: RSP-REQ-027
 - id: RSP-TST-222
   type: test_case
   title: Filtered requirement coverage
@@ -403,7 +411,7 @@ artifacts:
     result and unchanged schema families plus version dispatch.
   - Execute the applicable fixture oracles for this case in docs/verification/m4-acceptance-oracles.md.
   expected:
-  - Only documented additive catalog, guide and output-version changes occur. CLI syntax, usage/exits, graph
+  - Only the documented catalogue, format and guidance changes occur. CLI syntax, usage/exits, graph
     gating, starter behavior, build safety and existing config versions remain supported.
   relationships:
   - type: verifies
@@ -418,10 +426,10 @@ artifacts:
   method: automated
   level: acceptance
   steps:
-  - Exercise confined and unsafe input paths, nested Git, native junction where applicable, symlink, POSIX
-    FIFO, permission failure, input exact/one-past limits, dense graph and output interruption. Track file/Git
-    writes, outbound access and leaked paths.
+  - Exercise confined and unsafe input paths, nested Git, symlink, POSIX FIFO, permission failure, input exact/one-past
+    limits, dense graph and output interruption. Track file/Git writes, outbound access and leaked paths.
   - Execute the applicable fixture oracles for this case in docs/verification/m4-acceptance-oracles.md.
+  - The outstanding direct native Windows validate obligation is specified independently by RSP-TST-243.
   expected:
   - No unauthorized reads/writes or fetches, no host paths in public export, inherited error boundaries apply,
     dense valid graphs are not rejected by a display bound and incomplete serialization is never a successful
@@ -441,6 +449,8 @@ artifacts:
   steps:
   - Walk through the V-model example by ID, first without and then with a parent-level explicit test. Walk
     through the successor example and try premature retirement and stale evidence reuse.
+  - Export the installed engineering guide and execute the V-model and replacement example review against the
+    released guide text.
   expected:
   - Example counts and links agree with the contract. The example permits other lifecycles and demonstrates
     that review and approval, structural continuity and evidence applicability are separately evaluated.
@@ -452,14 +462,16 @@ artifacts:
   title: Self-hosting closure gate
   status: draft
   milestone: M4
-  description: Acceptance objective for RSP-REQ-250. Use isolated versioned fixtures or the specified engineering
-    review inputs and record the observed results.
+  description: Engineering closure gate review procedure for RSP-REQ-250. Reconcile authoritative facts and
+    human approval records.
   method: manual
   level: acceptance
   steps:
   - Compare baseline/candidate complete exports including every approved ID, then exercise uncovered error,
     exact human-reviewed waiver, stale waiver, unauthorized waiver, removed/added lifecycle IDs and missing
     graph.
+  - Execute the gate fixtures in docs/verification/m4-transition-draft.md. Confirm every decision on coverage regression, configured
+    severity, waiver identity and approval, clipped results and open Windows evidence.
   expected:
   - Only complete identity reconciliation and authorized exact waivers or genuine eligible links meet the gate.
     Percent remains factual; an unauthorized waiver or unavailable graph blocks acceptance.
@@ -471,9 +483,8 @@ artifacts:
   title: Independent engineering gates
   status: draft
   milestone: M4
-  description: Acceptance objective for RSP-REQ-251. Use isolated versioned fixtures or the specified engineering
-    review inputs and record the observed results.
-  method: automated
+  description: Engineering gate review procedure for RSP-REQ-251. Inspect explicit human decision records.
+  method: manual
   level: acceptance
   steps:
   - Review the draft and decision-to-test inventory for complete links and sufficient oracles. At each subsequent
@@ -499,6 +510,8 @@ artifacts:
   - Execute installed validate JSON for minimal valid input, duplicate IDs, unborn HEAD, warning-only and blocking
     policy error; exercise invalid format and missing option value. Check applicable report schema and both
     streams.
+  - Execute the exact installed report state and stream vectors in docs/verification/m4-transition-draft.md, including the report
+    0.3 envelope.
   expected:
   - Exits respectively 0, 1, 2, 0 and 1. Success/warning and blocking policy cases have full graphs; duplicate/HEAD
     have null graph. Operational HEAD failure preserves available facts under the current report contract.
@@ -513,6 +526,14 @@ artifacts:
     target: RSP-REQ-009
   - type: verifies
     target: RSP-REQ-010
+  - type: verifies
+    target: RSP-REQ-056
+  - type: verifies
+    target: RSP-REQ-057
+  - type: verifies
+    target: RSP-REQ-059
+  - type: verifies
+    target: RSP-REQ-061
 - id: RSP-TST-239
   type: test_case
   title: Retained vocabulary and inert evidence
@@ -526,6 +547,8 @@ artifacts:
   - Validate the historical all-types fixture and check all authored endpoint pairs plus incoming references
     and complete obsolete risk. Compare equivalent graphs with changed execution/evidence and synthetic release
     data while monitoring outbound access and subprocess activity.
+  - Execute the all-types and independent negative SCC vectors in docs/verification/m4-transition-draft.md, comparing full graph
+    record values and exact diagnostics.
   expected:
   - All eleven artifacts, ten types and twelve valid authored edges remain with exact reverse references. Obsolete
     risk and link are retained. External release pins/evidence are inert; no fetch or assessment occurs and
@@ -540,6 +563,8 @@ artifacts:
     target: RSP-REQ-010
   - type: verifies
     target: RSP-REQ-043
+  - type: verifies
+    target: RSP-REQ-015
 - id: RSP-TST-240
   type: test_case
   title: Fixed validation limits and diagnostic bounds
@@ -555,6 +580,7 @@ artifacts:
     and generate 1000 and 1001 distinguishable diagnostics plus a diagnostic byte-budget boundary in reversed
     discovery order.
   - Execute the applicable fixture oracles for this case in docs/verification/m4-acceptance-oracles.md.
+  - Execute the fixed-limit, diagnostic-prefix and omission vectors in docs/verification/m4-transition-draft.md.
   expected:
   - Each excess is rejected with its matching input limit code and exit 1; boundary alone triggers no limit.
     Config overrides are rejected. Current canonical selection, exact detected/emitted/omitted counts and independent
@@ -564,3 +590,65 @@ artifacts:
     target: RSP-REQ-009
   - type: verifies
     target: RSP-REQ-042
+  - type: verifies
+    target: RSP-REQ-053
+  - type: verifies
+    target: RSP-REQ-056
+  - type: verifies
+    target: RSP-REQ-060
+  - type: verifies
+    target: RSP-REQ-061
+- id: RSP-TST-241
+  type: test_case
+  title: Artifact scope descendant expansion
+  status: draft
+  milestone: M4
+  description: Verification objective for RSP-REQ-252.
+  method: automated
+  level: acceptance
+  steps:
+  - Execute both columns of the artifact scope vectors; apply a facet after expansion and select the draft-only
+    G subset. Compare CLI and portal scope.
+  expected:
+  - Both columns return the exact unique ID sets including nonapproved reaches, with truthful scope metadata
+    and independently assessed population. Expansion without an artifact ID is rejected.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-252
+- id: RSP-TST-242
+  type: test_case
+  title: Portal detail traceability entry
+  status: draft
+  milestone: M4
+  description: Verification objective for RSP-REQ-253.
+  method: manual
+  level: acceptance
+  steps:
+  - Open each of the eight detail types in the static portal and activate View traceability by keyboard. Compare
+    exact canonical scope and result to the corresponding default CLI invocation. Inspect EXE and REL, and
+    an eligible type yielding an empty set.
+  expected:
+  - Focus reaches and activates the link, the route preserves the ID and displays the same selected IDs and
+    scope as CLI, EXE and REL offer no selector, and an empty supported scope gives a visible complete empty
+    state.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-253
+- id: RSP-TST-243
+  type: test_case
+  title: Native Windows validate confinement gate
+  status: draft
+  milestone: M4
+  description: Verification objective for RSP-REQ-254.
+  method: manual
+  level: acceptance
+  steps:
+  - Execute or disposition the native Windows vector in docs/verification/m4-transition-draft.md and record platform, executable,
+    revision, invocation, report and confinement observations.
+  expected:
+  - Applicable direct validate evidence establishes the exact confined rejection, or an attributable owner
+    disposition identifies the undischarged limitation and reviewed revision. A skip, generic verification
+    result or next-id/write-only evidence cannot close the obligation.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-254

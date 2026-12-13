@@ -2,13 +2,15 @@
 
 Status **draft**. Starting branch `work-m4`, baseline `44406c14f060d50afcb96c7efcb757a710c2e7c8`. The [functional decision record](../planning/m4-decisions.md) is authoritative. All new structured artifacts are draft. RSP-REQ-024–027 remain the high-level draft requirements. The detailed obligations derive from these records using typed links. There are no lifecycle changes, policy configuration edits or waivers.
 
+The [Round 1 resolution](m4-specification-review-round-1-resolution.md) records the current review disposition and validation delta.
+
 ## Inventory and affected engineering baseline
 
 | Artifact | Scope |
 | --- | --- |
-| [Detailed requirements](../requirements/m4.yaml) | RSP-REQ-228–251, 24 draft requirements with typed derivation, use-case, allocation and mitigation links |
-| [Acceptance definitions](../../tests/acceptance/m4.yaml) | RSP-TST-214–240, 27 draft tests, including three proposed successors covering historical assertions |
-| [Traceability contracts](../architecture/m4-traceability.md) and [ADR-012](../decisions/adr-012-authoritative-traceability.md) | Draft functional and architectural interfaces, proposed shared authoritative facts boundary |
+| [Detailed requirements](../requirements/m4.yaml) | RSP-REQ-228–254, 27 draft requirements with typed derivation, use-case, allocation and mitigation links |
+| [Acceptance definitions](../../tests/acceptance/m4.yaml) | RSP-TST-214–243, 30 draft tests, including three proposed successors covering historical assertions |
+| [Traceability contracts](../architecture/m4-traceability.md) and [ADR-012](../decisions/adr-012-authoritative-traceability.md) | Draft functional and architectural interfaces and [scoped compatibility proposal](../architecture/m4-compatibility.md) |
 | [Acceptance oracles](../verification/m4-acceptance-oracles.md) | Representative synthetic graph, path, boundary, availability and security cases |
 | [Historical review and coverage gate](../verification/m4-transition-draft.md) | Applicability and transition review plus identity-level self-hosting gate |
 | [Guide examples](../verification/m4-engineering-guide-draft.md) | Draft authoring, V-model, test-replacement and scoped consultation material |
@@ -17,15 +19,15 @@ Inventory at the requested revision used configured artifact sources and Git his
 
 | Existing artifacts | Review disposition |
 | --- | --- |
-| RSP-UC-005 | Draft coverage review fits test authoring, structural gaps, policy diagnostics and matrix consultation. “Verification coverage” in the title should be read as planned requirement test coverage for M4. Owner review may clarify the title before approval. |
-| RSP-UC-008 | Draft execution workflow remains deferred. M4 uses it only as a boundary for separating structural facts from evidence; import and assessment stay M7. |
+| RSP-UC-005 | Draft title and description now explicitly cover planned coverage, structural gaps, policy dispositions and matrix consultation. |
+| RSP-UC-008 | Draft execution workflow remains deferred. M4 has no addresses edges to this deferred evidence workflow; import and assessment stay M7. |
 | RSP-UC-018 and RSP-UC-019 | Existing approved consultation and relationship goals accommodate the new catalogue, detail and matrix views. Preserve routes, related navigation, textual fallback for bounded cross-matrices and precise unavailable states. No reapproval of existing use cases is implied. |
 | RSP-UC-001/007/020 | Existing validation, CI and evaluation views remain applicable to compatibility, configured failure and coverage diagnostics. |
-| RSP-CMP-001/002/003/004/007/008/010 and RSP-IFC-001/002/003/005 | Reviewed command, collection, evaluation, report, portal and publication boundaries in the contract. Reuse existing components; Contract additions remain drafts. RSP-CMP-005/006/009 and RSP-IFC-004 gain no scope. |
-| RSP-ADR-001/002/003/004/005/006/007/008/009/010/011 | Plaintext, typed edges, static hosting, CLI, graph validity, policies, report semantics and generation/publication remain in force subject to their recorded lifecycles. Reuse the planned/evidence distinction in draft ADR-004; leave evidence design deferred. The draft ADR-012 records the new projection rationale without superseding existing decisions. |
+| RSP-CMP-001/002/003/004/007/008/010 and RSP-IFC-001/002/003/005 | Reviewed command, collection, evaluation, report, portal and publication boundaries in the contract. Reuse existing components. Contract additions remain drafts. RSP-CMP-005/006/009 and RSP-IFC-004 gain no scope. |
+| RSP-ADR-001/002/003/004/005/006/007/008/009/010/011 | Plaintext, typed edges, static hosting, CLI, graph validity, policies, report semantics and generation/publication remain in force subject to their recorded lifecycles. Reuse the planned/evidence distinction in draft ADR-004; leave evidence design deferred. Draft ADR-012 proposes scoped interface supersessions for owner approval. |
 | RSP-RSK-001/002/003/004/005/006/007/008/009 | Use canonical IDs and review allocations; prevent execution claims, unsafe processing and falsely complete exports; check deterministic bytes and portal parity; preserve existing authorization and confinement. No new workspace disclosure path or publication authority. Draft evidence risk RSK-002 remains deferred for evidence applicability, with M4 independence limiting misleading claims. Mitigation links do not establish effectiveness or residual risk acceptance. |
 
-Cross-cutting obligations include RSP-REQ-003/005–011/015/042/043 for collection, integrity, public validation, input boundaries and inert evidence; existing M3/M3.1 consultation, generation and publication contracts; and M3.2 installed command, empty-graph, next-id and guide contracts. Historical successors carry typed links to the original verification obligations. For report 0.1 and success-only graph wording in REQ-008/010, apply the recorded M2 supersession pending artifact-text reconciliation.
+Cross-cutting obligations include RSP-REQ-003/005–011/015/042/043 for collection, integrity, public validation, input boundaries and inert evidence; existing M3/M3.1 consultation, generation and publication contracts; and M3.2 installed command, empty-graph, next-id and guide contracts. Historical successors carry typed links to the original verification obligations. For report 0.1 and success-only graph wording in REQ-008/010, apply the recorded M2 supersession and the proposed M4 transition on its own approved baseline.
 
 ## Decision to requirement to test traceability
 
@@ -40,7 +42,7 @@ Each test below has an explicit typed `verifies` link to the listed requirements
 | M4-D05, M4-D10 | RSP-REQ-232 | RSP-TST-218 | Structured implementation references |
 | M4-D06 | RSP-REQ-233, RSP-REQ-025 | RSP-TST-219 | Coverage policy activation |
 | M4-D06, M4-D07 | RSP-REQ-234 | RSP-TST-220 | Coverage waiver independence |
-| M4-D07 | RSP-REQ-235 | RSP-TST-221 | Coverage populations |
+| M4-D07 | RSP-REQ-235, RSP-REQ-027 | RSP-TST-221 | Coverage populations |
 | M4-D07 | RSP-REQ-236 | RSP-TST-222 | Filtered requirement coverage |
 | M4-D08 | RSP-REQ-237 | RSP-TST-223 | Requirement-to-test matrix |
 | M4-D08 | RSP-REQ-238 | RSP-TST-224 | Requirement-to-allocation matrix |
@@ -57,21 +59,18 @@ Each test below has an explicit typed `verifies` link to the listed requirements
 | M4-D03, M4-D04, M4-D11 | RSP-REQ-249 | RSP-TST-235 | Engineering examples |
 | M4-D11 | RSP-REQ-250 | RSP-TST-236 | Self-hosting closure gate |
 | M4-D12 | RSP-REQ-251 | RSP-TST-237 | Independent engineering gates |
-| M4-D11 | RSP-REQ-001, RSP-REQ-008, RSP-REQ-009, RSP-REQ-010 | RSP-TST-238 | Historical validate outcomes |
-| M4-D11 | RSP-REQ-005, RSP-REQ-007, RSP-REQ-010, RSP-REQ-043 | RSP-TST-239 | Retained vocabulary and inert evidence |
-| M4-D11 | RSP-REQ-009, RSP-REQ-042 | RSP-TST-240 | Fixed validation limits and diagnostic bounds |
+| M4-D10, M4-D11 | RSP-REQ-001, RSP-REQ-008, RSP-REQ-009, RSP-REQ-010, RSP-REQ-056, RSP-REQ-057, RSP-REQ-059, RSP-REQ-061 | RSP-TST-238 | Historical validate outcomes |
+| M4-D11 | RSP-REQ-005, RSP-REQ-007, RSP-REQ-010, RSP-REQ-043, RSP-REQ-015 | RSP-TST-239 | Retained vocabulary and inert evidence |
+| M4-D11 | RSP-REQ-009, RSP-REQ-042, RSP-REQ-053, RSP-REQ-056, RSP-REQ-060, RSP-REQ-061 | RSP-TST-240 | Fixed validation limits and diagnostic bounds |
+| M4-D03, M4-D10 | RSP-REQ-252 | RSP-TST-241 | Artifact scope descendant expansion |
+| M4-D09, M4-D10 | RSP-REQ-253 | RSP-TST-242 | Portal detail traceability entry |
+| M4-D10, M4-D11 | RSP-REQ-254 | RSP-TST-243 | Native Windows validate confinement gate |
 
-## Questions for owner review
+## Review and approval
 
-1. **Output format compatibility, D10.** The released rules 0.1 and policies 0.1 schemas enumerate exact rule vocabulary and populations (43 and 15). The additional rule is incompatible with the released validators even if field shapes remain stable. Propose rules and policies 0.2 alongside validation 0.3, traceability 0.1 and portal data 0.2. Confirm versioning of any affected normalized handoff and derived build projections. Preserve next-id 0.1 if its report contract remains valid. Review independently versioned output schemas before implementation authorization.
-2. **Proposed interface choices, D07–D10.** Review the CLI spellings and missing-ID error partition, the separation of population and target filters, the two-decimal convention, the 100×50 display bound, and the CSV metadata row and reversible formula protection. These settle ambiguities for draft test review. Confirm supported spreadsheet consumption assumptions, including importer behavior with leading characters, before freezing CSV.
-3. **Milestone facet and source path rules, D05/D07/D10.** The draft matches the explicit milestone field. Existing M3.2 artifacts commonly use M3.2 as a tag. Confirm whether milestone should remain an authored-field facet with tag filtering available, or whether the owner wants a separate, explicitly defined alias rule. Confirm reuse of literal portable path restrictions plus encoded traversal and Git metadata exclusions, and allowance of optional references on any test case. Broader legal filename support or framework-specific selectors would require an explicit contract.
-4. **Historical requirement wording, D11.** REQ-008/010 still contain the M1 report 0.1 and success-only graph wording while accepted M2 contracts and current executable behavior have superseded those portions. Confirm whether to issue separate reviewable requirement text revisions as part of the future baseline. Historical evidence remains attached to its original definitions and no current successor is approved here. Direct native Windows validate junction confinement remains open, with targeted evidence or explicit owner disposition still required.
-5. **Scope and approval, D11/D12.** Confirm successor semantic adequacy, parent requirement intent and applicable use-case wording in independent review. The projected set of missing coverage at closure depends on which draft definitions and requirements the owner later approves. This draft proposes no specific waiver or retirement. There are no identified deviations from the twelve approved decisions; the details above remain proposals where the register delegates specification choices.
+Review the scoped contract supersessions, draft interface choices and verification gates in the [Round 1 resolution](m4-specification-review-round-1-resolution.md). The next gate is independent Round 2 specification review, followed by any corrections and separate attributable human baseline approval. Implementation authorization, implementation acceptance and release authorization are separate decisions.
 
-The next gate is independent specification review, followed by corrections and separate attributable human baseline approval. Implementation authorization, implementation acceptance and release authorization are separate decisions. The draft is review input only.
-
-## Validation
+## Original draft validation at 3cc3351
 
 Installed ReqSpindle 0.3.2 from the tagged release source at `a683191e45ec4ff4c92a9fc6d36dd1ecd337afa4` in an isolated temporary virtual environment on Codex Cloud Linux with Python 3.12. Ran `reqspindle --version` and `reqspindle validate --project <ordinary-clone> --format json` on the requested clean baseline and the same clone with the draft artifact additions. Direct validation in the managed checkout returned `GIT_INSPECTION_FAILED`. The ordinary clone resolved that environment limitation.
 

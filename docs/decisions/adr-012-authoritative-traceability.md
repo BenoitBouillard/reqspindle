@@ -23,6 +23,10 @@ M4-D01–D03 and D06–D10 require reusable planned coverage, policy independenc
 
 Use one resolved graph and an authoritative coverage projection. Policy consumes direct eligibility facts. CLI and portal consume equivalent matrix facts; the browser can filter, sort and aggregate committed facts. Source references are inert data and executions never enter coverage evaluation. Preserve explicit edges; keep descendant coverage informational and separately scoped.
 
+## Scoped transition proposed for M4
+
+Adopt the exact version and compatibility boundaries in the [scoped transition](../architecture/m4-compatibility.md). It proposes superseding the M2 output version/population clauses and the M3 coverage exclusion only for the authorised M4 coverage and traceability behavior. It also replaces incompatible normalized and generation inputs and the build-result diagnostic vocabulary. Keep historical artifacts and output readers bound to their published formats. No approval or historical ADR disposition change follows from this proposal.
+
 ## Alternatives and consequences
 
 Independent CLI and browser evaluation would make eligibility, diagnostic clipping and graph availability prone to drift. Deriving coverage from emitted policy diagnostics would lose facts for disabled, waived or clipped candidates. Inherited coverage would hide the parent's direct verification obligation. A shared projection needs explicit versioning and consistency checks at presentation and export boundaries. It preserves current source and publication authority. Execution applicability remains the subject of draft RSP-ADR-004.
