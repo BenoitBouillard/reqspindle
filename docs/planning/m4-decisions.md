@@ -89,6 +89,24 @@ Introduce one new completeness policy, REQUIREMENT_WITHOUT_TEST_COVERAGE, with o
 
 This approval does not authorize implementation or artifact lifecycle changes.
 
+## M4-D07 — Coverage indicators and assessment populations (approved)
+
+On 2026-12-13, Benoît Bouillard, project owner, explicitly approved the M4-D07 proposal (“Oui”) in the functional discussion against decision-register revision `438bf627cda7baf6263185673881ee0a77871573`.
+
+ReqSpindle shall calculate requirement test coverage using the population of approved requirements, counting each requirement once regardless of the number of eligible test cases or relationships.
+
+ReqSpindle shall expose exact covered and uncovered requirement counts, coverage percentages, requirements outside the assessed population, and the distinction between absent test definitions and exclusively ineligible test definitions.
+
+Coverage indicators shall support filtered populations and test method breakdowns without implying implementation or execution status.
+
+Empty assessment populations shall be reported as not applicable. Unavailable or incomplete authoritative graphs shall not produce misleading coverage indicators. Policy settings and waivers shall not affect coverage calculations.
+
+The coverage ratio is covered approved requirements divided by all approved requirements. Parent and descendant requirements are assessed individually. Non-approved requirements remain consultable with their relationships and are excluded from the denominator; expose their lifecycle counts. Distinguish no directly linked test cases from directly linked but exclusively ineligible test cases among uncovered approved requirements. Distinguish eligible manual-only, automated-only, and both-method coverage from uncovered requirements; this is planned coverage, not an automation implementation rate. The final specification must account for the complete supported method vocabulary.
+
+Support filtered requirement populations by namespace, milestone, tags, directly allocated component or interface, and directly addressed use case. Count each selected requirement once; distinguish global and filtered indicators. Filters select requirements, not their eligible tests. A complete graph with no approved requirements yields not applicable, whereas a nonempty approved population without eligible tests yields zero percent. Invalid or incomplete authoritative graphs yield unavailable, not zero or not applicable. Retain the independent descendant indicator from M4-D03.
+
+This approval does not authorize implementation or artifact lifecycle changes.
+
 ## Decision register
 
 | ID | Topic | Status |
@@ -98,7 +116,7 @@ This approval does not authorize implementation or artifact lifecycle changes.
 | M4-D04 | Test definition structure and authoring | Approved |
 | M4-D05 | Automated test source references | Approved |
 | M4-D06 | Policies, severities and waivers | Approved |
-| M4-D07 | Indicators and calculation populations | Pending |
+| M4-D07 | Indicators and calculation populations | Approved |
 | M4-D08 | Traceability matrices and exports | Pending |
 | M4-D09 | Portal integration | Pending |
 | M4-D10 | CLI and format compatibility | Pending |
