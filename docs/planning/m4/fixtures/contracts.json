@@ -1,0 +1,424 @@
+[
+  {
+    "name": "complete empty export",
+    "schema": "https://reqspindle.invalid/planning/m4/traceability-0.1.schema.json",
+    "document": {
+      "traceability_version": "0.1",
+      "tool_version": "0.4.0-design-fixture",
+      "project": "Example",
+      "matrix": "requirement-to-test",
+      "sources": [
+        {
+          "key": "demo",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "workspace": "clean"
+        }
+      ],
+      "scope": {
+        "kind": "complete",
+        "id": null,
+        "include_descendants": false,
+        "population": {
+          "namespace": [],
+          "milestone": [],
+          "tag": [],
+          "allocated_to": [],
+          "addresses": []
+        },
+        "rows": {
+          "status": [],
+          "coverage": [],
+          "search": null
+        },
+        "targets": {
+          "status": [],
+          "method": [],
+          "level": [],
+          "id": [],
+          "type": []
+        }
+      },
+      "global_coverage": {
+        "state": "not_applicable",
+        "assessed": 0,
+        "covered": 0,
+        "uncovered": 0,
+        "excluded": {
+          "draft": 0,
+          "in_review": 0,
+          "obsolete": 0
+        },
+        "missing": {
+          "no_test_links": 0,
+          "ineligible_only": 0
+        },
+        "methods": {
+          "manual_only": 0,
+          "automated_only": 0,
+          "both": 0,
+          "uncovered": 0
+        },
+        "percent": null
+      },
+      "scoped_coverage": {
+        "state": "not_applicable",
+        "assessed": 0,
+        "covered": 0,
+        "uncovered": 0,
+        "excluded": {
+          "draft": 0,
+          "in_review": 0,
+          "obsolete": 0
+        },
+        "missing": {
+          "no_test_links": 0,
+          "ineligible_only": 0
+        },
+        "methods": {
+          "manual_only": 0,
+          "automated_only": 0,
+          "both": 0,
+          "uncovered": 0
+        },
+        "percent": null
+      },
+      "requirements": []
+    },
+    "valid": true
+  },
+  {
+    "name": "missing required rows",
+    "schema": "https://reqspindle.invalid/planning/m4/traceability-0.1.schema.json",
+    "document": {
+      "traceability_version": "0.1",
+      "tool_version": "0.4.0-design-fixture",
+      "project": "Example",
+      "matrix": "requirement-to-test",
+      "sources": [
+        {
+          "key": "demo",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "workspace": "clean"
+        }
+      ],
+      "scope": {
+        "kind": "complete",
+        "id": null,
+        "include_descendants": false,
+        "population": {
+          "namespace": [],
+          "milestone": [],
+          "tag": [],
+          "allocated_to": [],
+          "addresses": []
+        },
+        "rows": {
+          "status": [],
+          "coverage": [],
+          "search": null
+        },
+        "targets": {
+          "status": [],
+          "method": [],
+          "level": [],
+          "id": [],
+          "type": []
+        }
+      },
+      "global_coverage": {
+        "state": "not_applicable",
+        "assessed": 0,
+        "covered": 0,
+        "uncovered": 0,
+        "excluded": {
+          "draft": 0,
+          "in_review": 0,
+          "obsolete": 0
+        },
+        "missing": {
+          "no_test_links": 0,
+          "ineligible_only": 0
+        },
+        "methods": {
+          "manual_only": 0,
+          "automated_only": 0,
+          "both": 0,
+          "uncovered": 0
+        },
+        "percent": null
+      },
+      "scoped_coverage": {
+        "state": "not_applicable",
+        "assessed": 0,
+        "covered": 0,
+        "uncovered": 0,
+        "excluded": {
+          "draft": 0,
+          "in_review": 0,
+          "obsolete": 0
+        },
+        "missing": {
+          "no_test_links": 0,
+          "ineligible_only": 0
+        },
+        "methods": {
+          "manual_only": 0,
+          "automated_only": 0,
+          "both": 0,
+          "uncovered": 0
+        },
+        "percent": null
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "zero denominator with percentage",
+    "schema": "https://reqspindle.invalid/planning/m4/traceability-0.1.schema.json",
+    "document": {
+      "traceability_version": "0.1",
+      "tool_version": "0.4.0-design-fixture",
+      "project": "Example",
+      "matrix": "requirement-to-test",
+      "sources": [
+        {
+          "key": "demo",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "workspace": "clean"
+        }
+      ],
+      "scope": {
+        "kind": "complete",
+        "id": null,
+        "include_descendants": false,
+        "population": {
+          "namespace": [],
+          "milestone": [],
+          "tag": [],
+          "allocated_to": [],
+          "addresses": []
+        },
+        "rows": {
+          "status": [],
+          "coverage": [],
+          "search": null
+        },
+        "targets": {
+          "status": [],
+          "method": [],
+          "level": [],
+          "id": [],
+          "type": []
+        }
+      },
+      "global_coverage": {
+        "state": "not_applicable",
+        "assessed": 0,
+        "covered": 0,
+        "uncovered": 0,
+        "excluded": {
+          "draft": 0,
+          "in_review": 0,
+          "obsolete": 0
+        },
+        "missing": {
+          "no_test_links": 0,
+          "ineligible_only": 0
+        },
+        "methods": {
+          "manual_only": 0,
+          "automated_only": 0,
+          "both": 0,
+          "uncovered": 0
+        },
+        "percent": null
+      },
+      "scoped_coverage": {
+        "state": "not_applicable",
+        "assessed": 0,
+        "covered": 0,
+        "uncovered": 0,
+        "excluded": {
+          "draft": 0,
+          "in_review": 0,
+          "obsolete": 0
+        },
+        "missing": {
+          "no_test_links": 0,
+          "ineligible_only": 0
+        },
+        "methods": {
+          "manual_only": 0,
+          "automated_only": 0,
+          "both": 0,
+          "uncovered": 0
+        },
+        "percent": "0.00"
+      },
+      "requirements": []
+    },
+    "valid": false
+  },
+  {
+    "name": "empty artifact bundle",
+    "schema": "https://reqspindle.invalid/planning/m4/artifacts-0.2.schema.json",
+    "document": {
+      "schema_version": "0.2",
+      "artifacts": []
+    },
+    "valid": true
+  },
+  {
+    "name": "old envelope rejected by new discriminator",
+    "schema": "https://reqspindle.invalid/planning/m4/artifacts-0.2.schema.json",
+    "document": {
+      "schema_version": "0.1",
+      "artifacts": []
+    },
+    "valid": false
+  },
+  {
+    "name": "inert reference",
+    "schema": "https://reqspindle.invalid/planning/m4/artifacts-0.2.schema.json#/$defs/implementationRef",
+    "document": {
+      "path": "tests/example #1.py",
+      "selector": "case[blue]"
+    },
+    "valid": true
+  },
+  {
+    "name": "blank selector",
+    "schema": "https://reqspindle.invalid/planning/m4/artifacts-0.2.schema.json#/$defs/implementationRef",
+    "document": {
+      "path": "tests/example.py",
+      "selector": " "
+    },
+    "valid": false
+  },
+  {
+    "name": "known absent waiver target",
+    "schema": "https://reqspindle.invalid/planning/m4/facts.schema.json#/$defs/coverageWaiverUsage",
+    "document": {
+      "key": {
+        "rule": "REQUIREMENT_WITHOUT_TEST_COVERAGE",
+        "artifact": "DEMO-REQ-001"
+      },
+      "usage": "unused",
+      "unused_reason": "artifact_missing"
+    },
+    "valid": true
+  },
+  {
+    "name": "unknown usage with invented absence",
+    "schema": "https://reqspindle.invalid/planning/m4/facts.schema.json#/$defs/coverageWaiverUsage",
+    "document": {
+      "key": {
+        "rule": "REQUIREMENT_WITHOUT_TEST_COVERAGE",
+        "artifact": "DEMO-REQ-001"
+      },
+      "usage": "unknown",
+      "unused_reason": "artifact_missing"
+    },
+    "valid": false
+  },
+  {
+    "name": "used with null reason",
+    "schema": "https://reqspindle.invalid/planning/m4/facts.schema.json#/$defs/coverageWaiverUsage",
+    "document": {
+      "key": {
+        "rule": "REQUIREMENT_WITHOUT_TEST_COVERAGE",
+        "artifact": "DEMO-REQ-001"
+      },
+      "usage": "used",
+      "unused_reason": null
+    },
+    "valid": true
+  },
+  {
+    "name": "used with missing reason field",
+    "schema": "https://reqspindle.invalid/planning/m4/facts.schema.json#/$defs/coverageWaiverUsage",
+    "document": {
+      "key": {
+        "rule": "REQUIREMENT_WITHOUT_TEST_COVERAGE",
+        "artifact": "DEMO-REQ-001"
+      },
+      "usage": "used"
+    },
+    "valid": false
+  },
+  {
+    "name": "complete empty population",
+    "schema": "https://reqspindle.invalid/planning/m4/facts.schema.json",
+    "document": {
+      "coverage": {
+        "global_": {
+          "state": "not_applicable",
+          "assessed": 0,
+          "covered": 0,
+          "uncovered": 0,
+          "excluded": {
+            "draft": 0,
+            "in_review": 0,
+            "obsolete": 0
+          },
+          "missing": {
+            "no_test_links": 0,
+            "ineligible_only": 0
+          },
+          "methods": {
+            "manual_only": 0,
+            "automated_only": 0,
+            "both": 0,
+            "uncovered": 0
+          },
+          "percent": null
+        },
+        "requirements": []
+      },
+      "coverage_policy": []
+    },
+    "valid": false
+  },
+  {
+    "name": "unavailable facts",
+    "schema": "https://reqspindle.invalid/planning/m4/facts.schema.json",
+    "document": {
+      "coverage": null,
+      "coverage_policy": null
+    },
+    "valid": true
+  },
+  {
+    "name": "complete empty graph facts",
+    "schema": "https://reqspindle.invalid/planning/m4/facts.schema.json",
+    "document": {
+      "coverage": {
+        "global": {
+          "state": "not_applicable",
+          "assessed": 0,
+          "covered": 0,
+          "uncovered": 0,
+          "excluded": {
+            "draft": 0,
+            "in_review": 0,
+            "obsolete": 0
+          },
+          "missing": {
+            "no_test_links": 0,
+            "ineligible_only": 0
+          },
+          "methods": {
+            "manual_only": 0,
+            "automated_only": 0,
+            "both": 0,
+            "uncovered": 0
+          },
+          "percent": null
+        },
+        "requirements": []
+      },
+      "coverage_policy": []
+    },
+    "valid": true
+  }
+]

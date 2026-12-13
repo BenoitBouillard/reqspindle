@@ -1,0 +1,5 @@
+# Executable design schemas
+
+Validate with `python docs/planning/m4/probe.py`. The probe builds an offline registry from these design schemas and the released schemas at the root. The artifacts 0.2 schema extends the frozen 0.1 record vocabulary. Traceability 0.1 covers the closed success document and matrix-specific target and scope shapes. The facts schema defines reusable coverage, ledger and coverage-rule usage shapes. These are review inputs under planning, so packaging does not make them runtime contracts.
+
+Semantic checks complete the shape contracts. These include portable segments, percent escapes, exact Unicode controls, ID ordering and uniqueness by key, source provenance, aggregates and half-up rounding, graph correspondence, complete scope, and exact declaration/ledger joins. The version transition table in the design specifies required full-envelope changes for report, discovery, configuration, normalized input, identities, portal data and build-result. Their executable full-envelope schemas and fixtures remain to be completed during the versioned producer increments.
