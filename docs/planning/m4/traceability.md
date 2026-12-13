@@ -33,4 +33,4 @@ Typed targets from the approved M4 definitions are copied below. Increment assig
 | RSP-TST-240 | I3/I6 | RSP-REQ-009, RSP-REQ-042, RSP-REQ-053, RSP-REQ-056, RSP-REQ-060, RSP-REQ-061 |
 | RSP-TST-241 | I4/I5 | RSP-REQ-252 |
 | RSP-TST-242 | I5 | RSP-REQ-253 |
-| RSP-TST-243 | I6 | RSP-REQ-254 |
+| RSP-TST-243 (obsolete) | Historical only | RSP-REQ-254 |

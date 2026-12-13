@@ -9,7 +9,7 @@ Use one suitable environment, in this order:
 2. Codex cloud: its available OS and supported Python, Chrome for browser tests when available.
 3. GitHub Actions fallback when required verification cannot be completed in the preceding environment: Linux, one supported Python version, Chrome for browser tests.
 
-These are alternatives, not mandatory successive campaigns. Use the fallback for missing capabilities rather than repeating valid evidence. Do not routinely run Windows/macOS/Linux matrices, multiple Python versions or other browsers. Explicit compatibility requirements, approved verification obligations or owner requests override this default. Do not claim compatibility that has not been verified. Report unavailable required capabilities as incomplete verification.
+These are alternatives, not mandatory successive campaigns. Use the fallback for missing capabilities rather than repeating valid evidence. Do not routinely run macOS/Linux matrices, multiple Python versions or other browsers. Explicit compatibility requirements, approved verification obligations or owner requests override this default. Do not claim compatibility that has not been verified. Report unavailable required capabilities as incomplete verification.
 
 ## Execution by phase
 
@@ -35,6 +35,8 @@ Artifact approval establishes acceptance of its definition, not implementation c
 When a later approved contract supersedes an assertion, identify the historical test ID, affected assertion, applicable baseline and approved successor tests. Preserve complete historical definitions and unaffected regression assertions. Do not treat an approved historical test as fully applicable to the current executable merely because its status is approved. Verify successor coverage before retiring a replaced test; follow the [engineering conventions](architecture/conventions.md). Explicit platform-specific safety obligations require targeted evidence when affected, not a routine matrix. Document reuse rationale, unexecuted checks and incomplete coverage.
 
 ## CI and portability
+
+M4 supports Linux and macOS. The [owner amendment](reviews/m4-windows-platform-scope-approval.md) withdraws native Windows execution from current applicability. Preserve historical Windows evidence at the tested revision and portable syntax/security vectors on supported hosts.
 
 Use manual GitHub Actions fallback on Linux with Python 3.12.10 and Chrome. No routine OS or Python matrix. Selected design versions are Python 3.11 through 3.14; inspect dependency support and review portable Python APIs rather than claiming tested compatibility. Historical acceptance evidence remains unchanged. Preserve functional regression and security checks.
 

@@ -433,7 +433,6 @@ artifacts:
   - Exercise confined and unsafe input paths, nested Git, symlink, POSIX FIFO, permission failure, input exact/one-past
     limits, dense graph and output interruption. Track file/Git writes, outbound access and leaked paths.
   - Execute the applicable fixture oracles for this case in docs/verification/m4-acceptance-oracles.md.
-  - The outstanding direct native Windows validate obligation is specified independently by RSP-TST-243.
   expected:
   - No unauthorized reads/writes or fetches, no host paths in public export, inherited error boundaries apply,
     dense valid graphs are not rejected by a display bound and incomplete serialization is never a successful
@@ -475,7 +474,7 @@ artifacts:
     exact human-reviewed waiver, stale waiver, unauthorized waiver, removed/added lifecycle IDs and missing
     graph.
   - Execute the gate fixtures in docs/verification/m4-transition-draft.md. Confirm every decision on coverage regression, configured
-    severity, waiver identity and approval, clipped results and open Windows evidence.
+    severity, waiver identity and approval, and clipped results.
   expected:
   - Only complete identity reconciliation and authorized exact waivers or genuine eligible links meet the gate.
     Percent remains factual; an unauthorized waiver or unavailable graph blocks acceptance.
@@ -641,7 +640,7 @@ artifacts:
 - id: RSP-TST-243
   type: test_case
   title: Native Windows validate confinement gate
-  status: approved
+  status: obsolete
   milestone: M4
   description: Verification objective for RSP-REQ-254.
   method: manual

@@ -238,7 +238,7 @@ artifacts:
       - Invalid source and include forms exit 1 with CONFIG_INVALID. Unsafe selected paths and a redirected
         config exit 1 with PATH_UNSAFE.
       - Forbidden targets are never read and the report contains no external content or host paths.
-      - Exercise junctions on Windows and special files on compatible Unix runners; record platform omissions
+      - Exercise special files on compatible supported Unix runners; record platform omissions
         explicitly.
     relationships:
       - type: verifies

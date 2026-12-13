@@ -435,7 +435,7 @@ artifacts:
   milestone: M4
   description: M4 acceptance shall require identity-level reconciliation of all approved ReqSpindle requirements
     with effective approved-status coverage policy severity error, exact human-approved waiver disposition
-    of every uncovered requirement, and compliance with the open Windows evidence gate.
+    of every uncovered requirement.
   relationships:
   - type: derives_from
     target: RSP-REQ-025
@@ -500,7 +500,7 @@ artifacts:
 - id: RSP-REQ-254
   type: requirement
   title: Native Windows validate confinement gate
-  status: approved
+  status: obsolete
   milestone: M4
   description: M4 acceptance shall require applicable passing native Windows validate junction confinement
     evidence or an explicit owner disposition that records the unresolved verification limitation.
