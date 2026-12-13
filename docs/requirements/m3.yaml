@@ -114,6 +114,7 @@ artifacts:
       - {type: allocated_to, target: RSP-CMP-004}
       - {type: allocated_to, target: RSP-CMP-007}
       - {type: allocated_to, target: RSP-CMP-008}
+      - {type: mitigates, target: RSP-RSK-009}
   - id: RSP-REQ-077
     type: requirement
     title: "Integrated rule and policy explorer"
@@ -136,6 +137,7 @@ artifacts:
       - {type: allocated_to, target: RSP-CMP-003}
       - {type: allocated_to, target: RSP-CMP-007}
       - {type: allocated_to, target: RSP-CMP-008}
+      - {type: mitigates, target: RSP-RSK-009}
   - id: RSP-REQ-079
     type: requirement
     title: "Integrated provenance with configurable source links"
@@ -166,6 +168,7 @@ artifacts:
       - {type: addresses, target: RSP-UC-021}
       - {type: allocated_to, target: RSP-CMP-001}
       - {type: allocated_to, target: RSP-CMP-007}
+      - {type: mitigates, target: RSP-RSK-008}
   - id: RSP-REQ-082
     type: requirement
     title: "Public build command"
@@ -236,6 +239,7 @@ artifacts:
       - {type: addresses, target: RSP-UC-017}
       - {type: allocated_to, target: RSP-CMP-007}
       - {type: allocated_to, target: RSP-CMP-008}
+      - {type: mitigates, target: RSP-RSK-003}
   - id: RSP-REQ-089
     type: requirement
     title: "Faithful engineering data"
@@ -245,6 +249,7 @@ artifacts:
     relationships:
       - {type: addresses, target: RSP-UC-017}
       - {type: allocated_to, target: RSP-CMP-007}
+      - {type: mitigates, target: RSP-RSK-009}
   - id: RSP-REQ-090
     type: requirement
     title: "Safe new output directory"
@@ -254,6 +259,7 @@ artifacts:
     relationships:
       - {type: addresses, target: RSP-UC-017}
       - {type: allocated_to, target: RSP-CMP-007}
+      - {type: mitigates, target: RSP-RSK-007}
   - id: RSP-REQ-091
     type: requirement
     title: "Usable responsive portal"
@@ -283,6 +289,7 @@ artifacts:
     relationships:
       - {type: addresses, target: RSP-UC-017}
       - {type: allocated_to, target: RSP-CMP-007}
+      - {type: mitigates, target: RSP-RSK-004}
   - id: RSP-REQ-094
     type: requirement
     title: "Relocatable static portal"
@@ -303,6 +310,7 @@ artifacts:
     relationships:
       - {type: addresses, target: RSP-UC-021}
       - {type: allocated_to, target: RSP-CMP-010}
+      - {type: mitigates, target: RSP-RSK-008}
   - id: RSP-REQ-096
     type: requirement
     title: "Self-hosting and release portal"
@@ -321,6 +329,7 @@ artifacts:
     relationships:
       - {type: addresses, target: RSP-UC-025}
       - {type: allocated_to, target: RSP-CMP-010}
+      - {type: mitigates, target: RSP-RSK-005}
   - id: RSP-REQ-098
     type: requirement
     title: "Proportionate requirements-based verification"
@@ -330,6 +339,7 @@ artifacts:
     relationships:
       - {type: addresses, target: RSP-UC-025}
       - {type: allocated_to, target: RSP-CMP-010}
+      - {type: mitigates, target: RSP-RSK-005}
   - id: RSP-REQ-099
     type: requirement
     title: "Structured personal workspace with lightweight review organization"
@@ -418,6 +428,7 @@ artifacts:
       - {type: allocated_to, target: RSP-CMP-001}
       - {type: allocated_to, target: RSP-CMP-007}
       - {type: allocated_to, target: RSP-CMP-010}
+      - {type: mitigates, target: RSP-RSK-008}
   - id: RSP-REQ-108
     type: requirement
     title: "Transport failure cannot authorize publication"
@@ -430,6 +441,7 @@ artifacts:
       - {type: allocated_to, target: RSP-CMP-001}
       - {type: allocated_to, target: RSP-CMP-004}
       - {type: allocated_to, target: RSP-CMP-007}
+      - {type: mitigates, target: RSP-RSK-008}
   - id: RSP-REQ-109
     type: requirement
     title: "Managed destination project compatibility"
@@ -460,6 +472,7 @@ artifacts:
       - {type: allocated_to, target: RSP-CMP-004}
       - {type: allocated_to, target: RSP-CMP-007}
       - {type: allocated_to, target: RSP-CMP-008}
+      - {type: mitigates, target: RSP-RSK-009}
   - id: RSP-REQ-112
     type: requirement
     title: "Authored values versus incidental data"
@@ -482,6 +495,7 @@ artifacts:
       - {type: addresses, target: RSP-UC-021}
       - {type: allocated_to, target: RSP-CMP-007}
       - {type: allocated_to, target: RSP-CMP-010}
+      - {type: mitigates, target: RSP-RSK-008}
   - id: RSP-REQ-114
     type: requirement
     title: "Exact authorized raster bytes"

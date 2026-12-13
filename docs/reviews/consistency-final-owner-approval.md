@@ -1,0 +1,9 @@
+# Owner approval for final engineering consistency corrections
+
+On 2026-12-13 the project owner explicitly approved the three grouped decisions (“Je valide”) following the independent review (`HUMAN_DECISION_REQUIRED`) of `679bb3f15e099a0665d94b4ede472d2b55165acc` on `work-engineering-consistency`.
+
+1. Approve the existing definitions of RSP-TST-200, RSP-TST-201, RSP-TST-202, RSP-TST-204, RSP-TST-205, RSP-TST-206, RSP-TST-207, RSP-TST-208, RSP-TST-209, RSP-TST-210, RSP-TST-211, RSP-TST-212 and RSP-TST-213, preserving their content and relationships. Preserve evidence limitations for TST-202/210 and verify exact created, failed and remaining path lists at applicable fault boundaries. Approval accepts the definitions only. Execution and verification require their own evidence.
+2. Prepare the complete draft TST-203 successor, carrying forward explicit project selection, overlap and deduplication, case and ignore controls, exclusion and exact logical source paths and applicable provenance. Add verifies links to REQ-003 and REQ-011 and retain all M3.2 obligations. Present the definition, coverage and results for separate owner approval. Keep TST-203 draft and TST-002 approved until then. After that approval, approve TST-203 and obsolete TST-002 in the same commit, preserving the complete historical TST-002 record.
+3. Retain the approved definitions of TST-005, TST-009, TST-011, TST-013, TST-015 and TST-028 and document their historical applicability limitations. Retain the direct Windows validate confinement obligation. Defer additional TST-009/013/015 successors to the M4 requirements-to-test traceability review.
+
+The owner authorized verification and a push of the correction branch. Integration, tagging, package publication and official portal deployment are outside this approval. Bundle the updated guides with a future authorized release.

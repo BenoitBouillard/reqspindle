@@ -1,6 +1,6 @@
 # M3.2 explicit transition from v0.3.1
 
-Draft M3.2 normative proposal; effective only after explicit owner approval. Accepted v0.3.1 contracts remain unchanged except for the explicit successor obligations in [transition](m3-2-transition.md).
+This contract applies to the [accepted M3.2 baseline](../reviews/m3-2-acceptance.md). The explicit successor obligations in the M3.2 transition govern changes from v0.3.1.
 
 Accepted baseline 5d34895ddcc8baf87bba279481fd09f6034d6b5f remains historical. After explicit M3.2 approval, only the following runtime obligations change; all unlisted obligations remain in force.
 

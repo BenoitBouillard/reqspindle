@@ -30,6 +30,7 @@ artifacts:
       - {type: addresses, target: RSP-UC-026}
       - {type: allocated_to, target: RSP-CMP-001}
       - {type: allocated_to, target: RSP-CMP-002}
+      - {type: mitigates, target: RSP-RSK-007}
   - id: RSP-REQ-203
     type: requirement
     title: "Validation of a genuinely empty collection"
@@ -42,6 +43,7 @@ artifacts:
       - {type: allocated_to, target: RSP-CMP-002}
       - {type: allocated_to, target: RSP-CMP-003}
       - {type: allocated_to, target: RSP-CMP-004}
+      - {type: mitigates, target: RSP-RSK-009}
   - id: RSP-REQ-204
     type: requirement
     title: "Empty YAML artifact bundles"
@@ -74,6 +76,7 @@ artifacts:
       - {type: addresses, target: RSP-UC-015}
       - {type: allocated_to, target: RSP-CMP-001}
       - {type: allocated_to, target: RSP-CMP-004}
+      - {type: mitigates, target: RSP-RSK-009}
   - id: RSP-REQ-207
     type: requirement
     title: "Candidate identifier discovery"
@@ -86,6 +89,7 @@ artifacts:
       - {type: allocated_to, target: RSP-CMP-001}
       - {type: allocated_to, target: RSP-CMP-002}
       - {type: addresses, target: RSP-UC-011}
+      - {type: mitigates, target: RSP-RSK-001}
 
   - id: RSP-REQ-208
     type: requirement
@@ -97,6 +101,7 @@ artifacts:
       - {type: addresses, target: RSP-UC-027}
       - {type: allocated_to, target: RSP-CMP-001}
       - {type: allocated_to, target: RSP-CMP-002}
+      - {type: mitigates, target: RSP-RSK-001}
   - id: RSP-REQ-209
     type: requirement
     title: "Version-matched quick start"
@@ -193,7 +198,7 @@ artifacts:
     relationships:
       - {type: addresses, target: RSP-UC-026}
       - {type: addresses, target: RSP-UC-028}
-      - {type: addresses, target: RSP-UC-003}
+      - {type: addresses, target: RSP-UC-018}
       - {type: allocated_to, target: RSP-CMP-007}
       - {type: allocated_to, target: RSP-CMP-008}
 
@@ -208,6 +213,8 @@ artifacts:
       - {type: addresses, target: RSP-UC-028}
       - {type: allocated_to, target: RSP-CMP-001}
       - {type: allocated_to, target: RSP-CMP-002}
+      - {type: mitigates, target: RSP-RSK-003}
+      - {type: mitigates, target: RSP-RSK-007}
 
   - id: RSP-REQ-219
     type: requirement
@@ -218,6 +225,7 @@ artifacts:
     relationships:
       - {type: addresses, target: RSP-UC-026}
       - {type: allocated_to, target: RSP-CMP-001}
+      - {type: mitigates, target: RSP-RSK-007}
 
   - id: RSP-REQ-220
     type: requirement
@@ -229,6 +237,7 @@ artifacts:
       - {type: addresses, target: RSP-UC-027}
       - {type: allocated_to, target: RSP-CMP-001}
       - {type: allocated_to, target: RSP-CMP-002}
+      - {type: mitigates, target: RSP-RSK-001}
 
   - id: RSP-REQ-221
     type: requirement
@@ -240,6 +249,7 @@ artifacts:
       - {type: addresses, target: RSP-UC-027}
       - {type: allocated_to, target: RSP-CMP-001}
       - {type: allocated_to, target: RSP-CMP-002}
+      - {type: mitigates, target: RSP-RSK-001}
 
   - id: RSP-REQ-222
     type: requirement
@@ -260,6 +270,7 @@ artifacts:
     relationships:
       - {type: addresses, target: RSP-UC-028}
       - {type: allocated_to, target: RSP-CMP-001}
+      - {type: mitigates, target: RSP-RSK-007}
 
   - id: RSP-REQ-224
     type: requirement
@@ -270,6 +281,7 @@ artifacts:
     relationships:
       - {type: addresses, target: RSP-UC-028}
       - {type: allocated_to, target: RSP-CMP-001}
+      - {type: mitigates, target: RSP-RSK-007}
 
   - id: RSP-REQ-225
     type: requirement
@@ -280,6 +292,7 @@ artifacts:
     relationships:
       - {type: addresses, target: RSP-UC-028}
       - {type: allocated_to, target: RSP-CMP-001}
+      - {type: mitigates, target: RSP-RSK-007}
 
   - id: RSP-REQ-226
     type: requirement
@@ -301,7 +314,7 @@ artifacts:
     description: "M3.2 shall implement only the explicit successor obligations in m3-2-transition.md, preserve unaffected historical obligations and document asymmetric schema compatibility, retired diagnostic identity and empty publication consequences."
     relationships:
       - {type: addresses, target: RSP-UC-001}
-      - {type: addresses, target: RSP-UC-003}
+      - {type: addresses, target: RSP-UC-018}
       - {type: addresses, target: RSP-UC-026}
       - {type: allocated_to, target: RSP-CMP-001}
       - {type: allocated_to, target: RSP-CMP-002}
@@ -309,3 +322,4 @@ artifacts:
       - {type: allocated_to, target: RSP-CMP-004}
       - {type: allocated_to, target: RSP-CMP-007}
       - {type: allocated_to, target: RSP-CMP-010}
+      - {type: mitigates, target: RSP-RSK-005}

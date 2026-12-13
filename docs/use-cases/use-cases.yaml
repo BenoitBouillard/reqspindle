@@ -3,7 +3,7 @@ artifacts:
   - id: RSP-UC-001
     type: use_case
     title: Validate a local project
-    status: draft
+    status: approved
     description: The developer runs the installed CLI in a local project or selects its root explicitly.
       The command returns a text or JSON report and an exit status. The developer can fix invalid inputs
       identified by the report or restore unavailable local prerequisites before retrying.
@@ -17,7 +17,7 @@ artifacts:
   - id: RSP-UC-002
     type: use_case
     title: Maintain engineering artifacts in Git
-    status: draft
+    status: approved
     description: The author creates stable IDs and typed links, checks the affected artifacts and submits
       the changes for Git review. An authorized human reviewer approves revisions explicitly. Retired IDs
       remain visible through complete obsolete records.
@@ -35,9 +35,10 @@ artifacts:
   - id: RSP-UC-003
     type: use_case
     title: Read a generated engineering portal
-    status: draft
+    status: obsolete
     description: The reviewer opens the site, searches or filters catalogues, inspects an artifact and follows
       its relationships and provenance.
+      Superseded by RSP-UC-018 to consolidate overlapping portal consultation use cases.
     relationships:
       - type: involves
         target: RSP-ACT-002
@@ -50,9 +51,10 @@ artifacts:
   - id: RSP-UC-004
     type: use_case
     title: Review decomposition and allocation
-    status: draft
+    status: obsolete
     description: The architect follows child requirements and allocated components or interfaces and reviews
       the effect of a proposed change.
+      Superseded by RSP-UC-019 to consolidate engineering relationship exploration.
     relationships:
       - type: involves
         target: RSP-ACT-001
@@ -88,10 +90,10 @@ artifacts:
         target: RSP-ACT-006
   - id: RSP-UC-007
     type: use_case
-    title: Validate and publish through CI
-    status: draft
-    description: The release engineer uses validation exit codes and JSON diagnostics as a CI gate. Later portal
-      milestones add a build and publication step after the gate succeeds.
+    title: Validate engineering artifacts through CI
+    status: approved
+    description: The release engineer integrates ReqSpindle validation into a CI workflow, uses exit codes
+      and machine-readable diagnostics to enforce engineering gates, and retains validation results for review.
     relationships:
       - type: involves
         target: RSP-ACT-005
@@ -139,9 +141,8 @@ artifacts:
   - id: RSP-UC-011
     type: use_case
     title: Consume engineering data in automation
-    status: draft
-    description: An AI coding agent consumes the exported validation report and collection graph with stable
-      IDs, typed edges and source references. In M1 it handles invalid and operational reports with no graph. In M2 it uses the report version and distinguishes policy-error graphs from absent graphs; missing issues in clipped or incomplete reports are unknown, not fixed.
+    status: approved
+    description: A developer, release engineer or AI coding agent consumes ReqSpindle machine-readable outputs to integrate engineering information into external tools and automated workflows. The consumer uses versioned output contracts, stable artifact and diagnostic identifiers, typed relationships and source provenance where applicable. It distinguishes available, unavailable and incomplete information and does not interpret missing diagnostics as resolved issues when evaluation or reporting is incomplete.
     relationships:
       - type: involves
         target: RSP-ACT-003

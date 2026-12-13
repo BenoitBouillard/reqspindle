@@ -28,6 +28,12 @@ These are alternatives, not mandatory successive campaigns. Use the fallback for
 
 Record tested revision, environment, commands, results and skipped/not-run tests. Reuse evidence only after checking revision, change impact, environment and acceptance obligations; document the rationale. Independent review does not require independent repetition of every test. Never weaken tests to obtain a pass or report unexecuted tests as passed. Preserve requirement-to-test traceability, independent review and human approval gates.
 
+## Historical and successor verification
+
+Artifact approval establishes acceptance of its definition, not implementation completion or successful verification. Historical evidence remains bound to its tested revision and configuration. Reuse it only after documented applicability and change-impact review. Risk definition approval does not establish mitigation effectiveness or residual risk acceptance.
+
+When a later approved contract supersedes an assertion, identify the historical test ID, affected assertion, applicable baseline and approved successor tests. Preserve complete historical definitions and unaffected regression assertions. Do not treat an approved historical test as fully applicable to the current executable merely because its status is approved. Verify successor coverage before retiring a replaced test; follow the [engineering conventions](architecture/conventions.md). Explicit platform-specific safety obligations require targeted evidence when affected, not a routine matrix. Document reuse rationale, unexecuted checks and incomplete coverage.
+
 ## CI and portability
 
 Use manual GitHub Actions fallback on Linux with Python 3.12.10 and Chrome. No routine OS or Python matrix. Selected design versions are Python 3.11 through 3.14; inspect dependency support and review portable Python APIs rather than claiming tested compatibility. Historical acceptance evidence remains unchanged. Preserve functional regression and security checks.

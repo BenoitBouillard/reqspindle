@@ -2,11 +2,12 @@
 
 - Read the applicable requirements, architecture and decision records before changing implementation. Use the README to locate the engineering baseline.
 - Identify affected requirement and test IDs before implementing a change. Associate new functionality with an existing or proposed requirement and keep the work within the agreed scope.
-- Only the project owner and explicitly designated maintainers approve requirements and architecture decisions. AI coding agents may propose changes and must record explicit human approval in Git before changing a requirement to `approved` or an ADR to `approved` and `accepted`. Do not infer approval from a commit, push or passing check.
-- Propose changes to approved artifacts as reviewable revisions. Normative changes to approved requirements require renewed human approval. Keep deferred artifacts in draft until explicitly approved.
-- Begin M1 implementation only after human review and integration of the approval commit into `main`. Keep that checkpoint separate from implementation.
-- Never reuse an artifact ID. Preserve IDs and relevant references through relocation and obsolescence.
-- Maintain typed requirement-to-test traceability whenever you create, change or retire tests. Keep test definitions and execution evidence distinct.
+- Only the project owner and explicitly designated maintainers approve engineering artifacts and decisions. Agents may propose changes and apply explicitly authorized, scoped approval criteria; record the authorization, reviewed revision, affected IDs and resulting decisions in Git before applying approval status changes. ADR acceptance requires both `approved` and `accepted`. Do not infer approval from a commit, push, validation or passing test.
+- Propose changes to approved artifacts as reviewable revisions. Normative changes to approved requirements require renewed human approval. Keep intentionally deferred artifacts in draft and document their deferral. Approval of an actor, component or interface does not authorize future implementation scope.
+- For each milestone, record the applicable human specification approval and implementation authorization as separate gates from implementation and verification.
+- Never reuse an artifact ID. Preserve complete obsolete records and relevant references. When replacement is required, approve the successor before or in the same commit as obsolescence; document applicability limits and review incoming links.
+- Maintain typed requirement-to-test traceability whenever you create, change or retire tests. Keep definition approval, implementation and execution evidence distinct; preserve unaffected regression obligations. Risk approval does not establish mitigation effectiveness or residual risk acceptance.
+- Before baseline approval, review lifecycle and semantic consistency of linked artifacts. Compare diagnostics by stable identity, not counts alone, and resolve or explicitly disposition outstanding findings. Never approve unrelated artifacts or weaken policies solely to suppress warnings. Follow the [engineering conventions](docs/architecture/conventions.md).
 - Never weaken acceptance criteria solely to make a failing test pass. Never report that a test passed unless you actually ran it and observed that outcome.
 - Report unresolved questions, assumptions and incomplete verification. Identify the version or revision tested when reporting outcomes.
 - Generate reports from source artifacts. Never edit generated reports by hand.

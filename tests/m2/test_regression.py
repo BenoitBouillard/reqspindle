@@ -53,6 +53,21 @@ def test_all_types_and_cycle_successor(project_factory):
     records = [entry["record"] for entry in result["graph"]["artifacts"]]
     assert len(records) == 11 and len({record["type"] for record in records}) == 10
     assert sum(len(record.get("relationships", [])) for record in records) == 12
+    expected_incoming = {record["id"]: [] for record in records}
+    for record in records:
+        for index, edge in enumerate(record.get("relationships", [])):
+            expected_incoming[edge["target"]].append({"source": record["id"], "edge_index": index})
+    assert result["graph"]["incoming"] == expected_incoming
+    risk = next(record for record in records if record["id"] == "ALL-RSK-001")
+    assert risk == {
+        "id": "ALL-RSK-001",
+        "type": "risk",
+        "title": "Readiness is ambiguous",
+        "status": "obsolete",
+        "description": "Retired after the readiness workflow changed. Kept for historical traceability.",
+        "severity": "low",
+    }
+    assert expected_incoming[risk["id"]] == [{"source": "ALL-REQ-001", "edge_index": 3}]
     file = project / "artifacts/catalogue.yaml"
     text = file.read_text(encoding="utf-8").replace(
         "      - {type: addresses, target: ALL-UC-001}",
@@ -101,3 +116,9 @@ def test_limit_boundaries_and_partial_counts(project_factory, monkeypatch):
     code, data = evaluate()
     assert code == 1 and codes(data) == ["INPUT_TOTAL_LIMIT"] and data["summary"]["files"] == 1
     assert data["integrity"] == "not_evaluated"
+
+    config = project / "reqspindle.yaml"
+    with config.open("a", encoding="utf-8") as file:
+        file.write("limits: {artifact_files: 3}\n")
+    code, data = evaluate()
+    assert code == 1 and codes(data) == ["CONFIG_INVALID"]

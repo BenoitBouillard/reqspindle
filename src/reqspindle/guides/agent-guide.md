@@ -15,8 +15,11 @@ commit, release and publication permissions.
 Adopt one bounded collection or subsystem at a time. Review upstream and
 downstream impact before changing an ID, requirement, component or test.
 Use canonical IDs and existing typed links between artifacts. Preserve
-lifecycle states until the authorized human approval is recorded. Keep
-complete obsolete records, their original IDs and their relevant links.
+lifecycle states until attributable human authorization is recorded with its
+reviewed revision, affected IDs and decisions. Apply group approvals within
+their authorized scope. Keep deferred artifacts in draft and record why.
+Follow the successor and historical record guidance in the Engineering Guide
+when proposing obsolescence.
 
 Current configured files are the only population for `reqspindle next-id`.
 Its candidate is advisory and does not reserve anything. IDs absent from the
@@ -29,7 +32,10 @@ parallel branches. Structural validation does not prove historical non-reuse.
 Connect test-case definitions to requirements through typed verification links.
 Keep those definitions separate from execution records, specifying revision,
 environment, command, actual result and any unexecuted checks. Use validation
-and a targeted check before review, and describe the scope and limits of the
+and targeted checks before review. Compare diagnostics by stable identity and
+investigate new findings while preserving existing acceptance criteria.
+Document change impact and applicability when reusing earlier evidence.
+Describe the scope and limits of the
 work without asserting that empty or structurally valid input is complete
 engineering. Use project-specific instructions to choose review and Git
 actions. This guide applies independently of the editing environment.

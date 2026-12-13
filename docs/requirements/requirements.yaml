@@ -101,7 +101,7 @@ artifacts:
       - type: addresses
         target: RSP-UC-002
       - type: addresses
-        target: RSP-UC-004
+        target: RSP-UC-019
       - type: allocated_to
         target: RSP-CMP-003
   - id: RSP-REQ-008
@@ -145,7 +145,7 @@ artifacts:
       - type: addresses
         target: RSP-UC-002
       - type: addresses
-        target: RSP-UC-004
+        target: RSP-UC-019
       - type: addresses
         target: RSP-UC-011
       - type: allocated_to
@@ -211,7 +211,7 @@ artifacts:
     description: "ReqSpindle shall reject every cyclic strongly connected component of derives_from relationships after successful M1 integrity checks, detecting one diagnostic per component with exact counts and canonical details subject to documented restitution budgets."
     milestone: M2
     relationships:
-      - {type: addresses, target: RSP-UC-004}
+      - {type: addresses, target: RSP-UC-019}
       - {type: addresses, target: RSP-UC-015}
       - {type: allocated_to, target: RSP-CMP-003}
   - id: RSP-REQ-016
@@ -223,9 +223,9 @@ artifacts:
     milestone: M3
     relationships:
       - type: addresses
-        target: RSP-UC-003
+        target: RSP-UC-018
       - type: addresses
-        target: RSP-UC-007
+        target: RSP-UC-021
       - type: allocated_to
         target: RSP-CMP-007
   - id: RSP-REQ-017
@@ -237,7 +237,7 @@ artifacts:
     milestone: M3
     relationships:
       - type: addresses
-        target: RSP-UC-003
+        target: RSP-UC-018
       - type: allocated_to
         target: RSP-CMP-007
       - type: allocated_to
@@ -251,7 +251,7 @@ artifacts:
     milestone: M3
     relationships:
       - type: addresses
-        target: RSP-UC-003
+        target: RSP-UC-018
       - type: allocated_to
         target: RSP-CMP-007
       - type: allocated_to
@@ -265,9 +265,9 @@ artifacts:
     milestone: M3
     relationships:
       - type: addresses
-        target: RSP-UC-003
+        target: RSP-UC-018
       - type: addresses
-        target: RSP-UC-004
+        target: RSP-UC-019
       - type: allocated_to
         target: RSP-CMP-007
       - type: allocated_to
@@ -280,8 +280,6 @@ artifacts:
       and source locations on artifact pages.
     milestone: M3
     relationships:
-      - type: addresses
-        target: RSP-UC-003
       - type: addresses
         target: RSP-UC-018
       - type: allocated_to
@@ -297,7 +295,7 @@ artifacts:
     milestone: M3
     relationships:
       - type: addresses
-        target: RSP-UC-003
+        target: RSP-UC-018
       - type: allocated_to
         target: RSP-CMP-004
       - type: allocated_to
@@ -313,9 +311,9 @@ artifacts:
     milestone: M3
     relationships:
       - type: addresses
-        target: RSP-UC-003
+        target: RSP-UC-018
       - type: addresses
-        target: RSP-UC-004
+        target: RSP-UC-019
       - type: allocated_to
         target: RSP-CMP-008
   - id: RSP-REQ-023
@@ -328,6 +326,8 @@ artifacts:
     relationships:
       - type: addresses
         target: RSP-UC-007
+      - type: addresses
+        target: RSP-UC-021
       - type: allocated_to
         target: RSP-CMP-001
       - type: allocated_to
@@ -369,7 +369,7 @@ artifacts:
     milestone: M4
     relationships:
       - type: addresses
-        target: RSP-UC-004
+        target: RSP-UC-019
       - type: addresses
         target: RSP-UC-005
       - type: allocated_to
@@ -383,7 +383,7 @@ artifacts:
     milestone: M4
     relationships:
       - type: addresses
-        target: RSP-UC-003
+        target: RSP-UC-018
       - type: addresses
         target: RSP-UC-005
       - type: addresses
@@ -411,7 +411,7 @@ artifacts:
     milestone: M5
     relationships:
       - type: addresses
-        target: RSP-UC-004
+        target: RSP-UC-019
       - type: addresses
         target: RSP-UC-006
       - type: allocated_to
@@ -444,6 +444,8 @@ artifacts:
         target: RSP-UC-006
       - type: addresses
         target: RSP-UC-007
+      - type: addresses
+        target: RSP-UC-021
       - type: allocated_to
         target: RSP-CMP-002
   - id: RSP-REQ-032
@@ -521,7 +523,7 @@ artifacts:
     milestone: M8
     relationships:
       - type: addresses
-        target: RSP-UC-004
+        target: RSP-UC-019
       - type: addresses
         target: RSP-UC-009
       - type: allocated_to
@@ -559,7 +561,7 @@ artifacts:
     milestone: M8
     relationships:
       - type: addresses
-        target: RSP-UC-003
+        target: RSP-UC-018
       - type: addresses
         target: RSP-UC-010
       - type: allocated_to
@@ -645,7 +647,7 @@ artifacts:
     description: "ReqSpindle shall evaluate the ten completeness policies in the normative M2 catalogue using direct typed edges and non-obsolete linked artifacts."
     milestone: M2
     relationships:
-      - {type: addresses, target: RSP-UC-004}
+      - {type: addresses, target: RSP-UC-019}
       - {type: addresses, target: RSP-UC-015}
       - {type: allocated_to, target: RSP-CMP-003}
   - id: RSP-REQ-049
@@ -697,6 +699,7 @@ artifacts:
       - {type: addresses, target: RSP-UC-015}
       - {type: addresses, target: RSP-UC-011}
       - {type: allocated_to, target: RSP-CMP-004}
+      - {type: mitigates, target: RSP-RSK-009}
   - id: RSP-REQ-054
     type: requirement
     title: "Stable policy diagnostics"
@@ -768,6 +771,7 @@ artifacts:
       - {type: addresses, target: RSP-UC-007}
       - {type: addresses, target: RSP-UC-015}
       - {type: allocated_to, target: RSP-CMP-004}
+      - {type: mitigates, target: RSP-RSK-009}
   - id: RSP-REQ-061
     type: requirement
     title: "Incomplete evaluation"
@@ -779,6 +783,7 @@ artifacts:
       - {type: addresses, target: RSP-UC-007}
       - {type: addresses, target: RSP-UC-011}
       - {type: allocated_to, target: RSP-CMP-004}
+      - {type: mitigates, target: RSP-RSK-009}
   - id: RSP-REQ-062
     type: requirement
     title: "Deterministic M2 outputs"
@@ -789,6 +794,7 @@ artifacts:
       - {type: addresses, target: RSP-UC-007}
       - {type: addresses, target: RSP-UC-011}
       - {type: allocated_to, target: RSP-CMP-004}
+      - {type: mitigates, target: RSP-RSK-004}
   - id: RSP-REQ-063
     type: requirement
     title: "Bounded local policy processing"

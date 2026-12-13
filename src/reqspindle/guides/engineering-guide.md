@@ -13,9 +13,22 @@ the tested revision, environment, commands, observed outcomes and omissions.
 
 Start with draft records, record source provenance and mark open questions
 explicitly. Move records through review using project governance. Record
-explicit human approval before promoting to approved and obtain renewed
-approval for normative changes. Retain complete obsolete records with their
-original IDs and relevant links.
+explicit, attributable human approval before promoting records to approved.
+Record the authorization, reviewed revision, affected IDs and resulting
+decisions in version control. An authorization may cover a defined group
+under documented review criteria. Seek renewed approval for normative changes.
+Keep deferred records in draft and record the reason.
+
+Review linked artifacts for lifecycle and semantic consistency before approving
+a baseline. Approve a required successor before or together with obsolescence.
+Retain the complete historical record, original ID and relevant links,
+identify the successor, and review incoming links. Document applicability
+limits and preserve unaffected verification obligations.
+
+Approval accepts a definition. Implementation, verification, mitigation
+effectiveness and residual risk acceptance each need their own evidence or
+decision. Reuse earlier test evidence after reviewing the tested revision,
+configuration and impact of the change.
 
 `reqspindle next-id` scans current configured files only and returns an
 advisory candidate without reservation. IDs absent from that scope may already
@@ -60,5 +73,8 @@ policies:
 
 The status override takes precedence for the in-review actor, so the same
 violation is now an info. Recheck effective settings and validate before
-expanding scope. Record the rationale for policy changes and the actual
+expanding scope. Compare diagnostics by stable identity across revisions.
+Investigate new findings and record the disposition of unresolved findings
+before baseline acceptance. Preserve policy strength, acceptance criteria
+and traceability when resolving diagnostics. Record the rationale for policy changes and the actual
 verification results.

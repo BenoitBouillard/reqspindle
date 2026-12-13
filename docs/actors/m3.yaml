@@ -3,5 +3,5 @@ artifacts:
   - id: RSP-ACT-008
     type: actor
     title: External engineering stakeholder
-    status: draft
+    status: approved
     description: Consults a hosted read-only portal without repository access; has no implied engineering approval authority.
