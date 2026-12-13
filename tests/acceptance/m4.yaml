@@ -1,0 +1,566 @@
+schema_version: '0.1'
+artifacts:
+- id: RSP-TST-214
+  type: test_case
+  title: Direct eligible test links
+  status: draft
+  milestone: M4
+  description: Acceptance objective for RSP-REQ-228. Use isolated versioned fixtures or the specified engineering
+    review inputs and record the observed results.
+  method: automated
+  level: acceptance
+  steps:
+  - On a complete synthetic graph, link one requirement separately to each test lifecycle, and a second to
+    one approved test with multiple verifies targets. Include an approved manual definition and an approved
+    automated definition and consult both direct links. Remove the approved edge, then corrupt its endpoint
+    and validate again.
+  - Execute the applicable fixture oracles for this case in docs/verification/m4-acceptance-oracles.md.
+  expected:
+  - Only approved direct links count and each verified requirement has its own fact. Removing the approved
+    link removes direct coverage. Invalid edges cause unavailable graph facts.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-228
+  - type: verifies
+    target: RSP-REQ-024
+- id: RSP-TST-215
+  type: test_case
+  title: Execution independence
+  status: draft
+  milestone: M4
+  description: Acceptance objective for RSP-REQ-229. Use isolated versioned fixtures or the specified engineering
+    review inputs and record the observed results.
+  method: automated
+  level: acceptance
+  steps:
+  - Hold definitions and edges fixed. Compare absent executions with pass, fail, skipped and error executions
+    using differing revisions, environments and inert evidence URIs. Independently vary test level, milestone
+    and implementation references.
+  - Execute the applicable fixture oracles for this case in docs/verification/m4-acceptance-oracles.md.
+  expected:
+  - Exact direct, descendant and aggregate facts remain equal and no implementation or success claim appears.
+    A structurally invalid execution still follows existing graph-integrity rules.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-229
+  - type: verifies
+    target: RSP-REQ-027
+- id: RSP-TST-216
+  type: test_case
+  title: Descendant coverage
+  status: draft
+  milestone: M4
+  description: Acceptance objective for RSP-REQ-230. Use isolated versioned fixtures or the specified engineering
+    review inputs and record the observed results.
+  method: automated
+  level: acceptance
+  steps:
+  - Build a multi-level diamond with a draft bridge, a shared approved leaf, an obsolete descendant and an
+    approved parent. Cover all approved descendants but leave the parent unlinked, then add a separate parent
+    verifies edge. Also test a leaf and a derivation cycle.
+  - Execute the applicable fixture oracles for this case in docs/verification/m4-acceptance-oracles.md.
+  expected:
+  - The shared leaf counts once and traversal reaches approved nodes through nonapproved nodes. The parent
+    stays directly uncovered until its own edge exists; the leaf indicator is not applicable and the invalid
+    cycle yields unavailable.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-230
+- id: RSP-TST-217
+  type: test_case
+  title: Reviewable definitions
+  status: draft
+  milestone: M4
+  description: Acceptance objective for RSP-REQ-231. Use isolated versioned fixtures or the specified engineering
+    review inputs and record the observed results.
+  method: manual
+  level: acceptance
+  steps:
+  - Review the draft guide examples against the authoring checklist. Review the multi-target example once with
+    each corresponding criterion, then consider removing one criterion. Compare an editorial correction with
+    a change of purpose.
+  expected:
+  - Each verifies edge is supported by observable criteria; removing its criterion fails semantic review without
+    inventing a validator semantic error. Editorial corrections retain identity and changed purpose requires
+    a fresh ID.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-231
+- id: RSP-TST-218
+  type: test_case
+  title: Structured implementation references
+  status: draft
+  milestone: M4
+  description: Acceptance objective for RSP-REQ-232. Use isolated versioned fixtures or the specified engineering
+    review inputs and record the observed results.
+  method: automated
+  level: acceptance
+  steps:
+  - Validate omitted, empty and multiple references, with a missing file and a non-resolving selector. Independently
+    exercise malformed objects, extra keys, wrong artifact type, unsafe paths and an unsupported version. Observe
+    file opens and outbound requests.
+  - Execute the applicable fixture oracles for this case in docs/verification/m4-acceptance-oracles.md.
+  expected:
+  - Only the specified shapes and safe path strings pass. References are kept in authored order and neither
+    files nor selectors are read, resolved, executed or fetched.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-232
+- id: RSP-TST-219
+  type: test_case
+  title: Coverage policy activation
+  status: draft
+  milestone: M4
+  description: Acceptance objective for RSP-REQ-233. Use isolated versioned fixtures or the specified engineering
+    review inputs and record the observed results.
+  method: automated
+  level: acceptance
+  steps:
+  - Use no tests, obsolete tests only, then an unrelated draft test. Repeat with explicit error, warning, info
+    and off, and with conflicting explicit global and approved status settings. Include all four requirement
+    statuses, covered/uncovered approved requirements and a parent with complete descendant coverage.
+  - Execute the applicable fixture oracles for this case in docs/verification/m4-acceptance-oracles.md.
+  expected:
+  - Default warning applies only to approved requirements when a nonobsolete test exists. Explicit severity
+    bypasses context with status override precedence; off disables. Nonapproved remains not_applicable. Only
+    direct eligible coverage passes.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-233
+  - type: verifies
+    target: RSP-REQ-025
+- id: RSP-TST-220
+  type: test_case
+  title: Coverage waiver independence
+  status: draft
+  milestone: M4
+  description: Acceptance objective for RSP-REQ-234. Use isolated versioned fixtures or the specified engineering
+    review inputs and record the observed results.
+  method: automated
+  level: acceptance
+  steps:
+  - Compare an unwaived error, its exact waiver, a waiver on another requirement or rule, an unused waiver
+    after coverage is added, and invalid wildcard, duplicate, relationship-qualified or blank-rationale declarations.
+  - Execute the applicable fixture oracles for this case in docs/verification/m4-acceptance-oracles.md.
+  expected:
+  - Only the matching violation is waived, retaining severity and rationale. Exact coverage stays fixed under
+    configuration-only changes. Hygiene and invalid declarations follow M2 precedence.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-234
+- id: RSP-TST-221
+  type: test_case
+  title: Coverage populations
+  status: draft
+  milestone: M4
+  description: Acceptance objective for RSP-REQ-235. Use isolated versioned fixtures or the specified engineering
+    review inputs and record the observed results.
+  method: automated
+  level: acceptance
+  steps:
+  - Use approved requirements with many eligible tests, none, and exclusively draft or obsolete direct tests.
+    Include draft, in_review and obsolete requirements. Repeat with all approved uncovered, then no approved
+    requirements, then an empty, invalid and interrupted collection.
+  - Execute the applicable fixture oracles for this case in docs/verification/m4-acceptance-oracles.md.
+  expected:
+  - One count per approved ID. Missing links and ineligible-only are distinct. Explicit zero percent, not applicable
+    and unavailable are distinguishable; no incomplete counts appear complete.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-235
+- id: RSP-TST-222
+  type: test_case
+  title: Filtered requirement coverage
+  status: draft
+  milestone: M4
+  description: Acceptance objective for RSP-REQ-236. Use isolated versioned fixtures or the specified engineering
+    review inputs and record the observed results.
+  method: automated
+  level: acceptance
+  steps:
+  - Build known target sets for namespace, milestone, tag, direct component/interface and direct use-case filters;
+    include repeated and intersecting values, case differences, an inherited-only allocation and tests in other
+    milestones. Include requirements with each of the four method partitions.
+  - Execute the applicable fixture oracles for this case in docs/verification/m4-acceptance-oracles.md.
+  expected:
+  - OR within a facet and AND across facets selects unique requirements; only direct allocation/origin matches.
+    Test eligibility survives filtering and each indicator is labelled global or scoped. Partition counts sum
+    to assessed.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-236
+- id: RSP-TST-223
+  type: test_case
+  title: Requirement-to-test matrix
+  status: draft
+  milestone: M4
+  description: Acceptance objective for RSP-REQ-237. Use isolated versioned fixtures or the specified engineering
+    review inputs and record the observed results.
+  method: automated
+  level: acceptance
+  steps:
+  - Collect requirements of all lifecycles including one unlinked and another linked to tests of all statuses
+    and levels. Filter target columns to hide all eligible tests, then clear the filter.
+  - Execute the applicable fixture oracles for this case in docs/verification/m4-acceptance-oracles.md.
+  expected:
+  - Rows retain requirement IDs, titles and status, link status and eligibility; absent and hidden targets
+    are distinguishable. Direct and descendant facts do not change with projection.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-237
+- id: RSP-TST-224
+  type: test_case
+  title: Requirement-to-allocation matrix
+  status: draft
+  milestone: M4
+  description: Acceptance objective for RSP-REQ-238. Use isolated versioned fixtures or the specified engineering
+    review inputs and record the observed results.
+  method: automated
+  level: acceptance
+  steps:
+  - Give a parent an approved component and an obsolete interface; connect that interface to a second component.
+    Give the child no allocation. Apply target and status filters.
+  - Execute the applicable fixture oracles for this case in docs/verification/m4-acceptance-oracles.md.
+  expected:
+  - Only the parent's authored allocations appear; no derived or connected allocation is created. The child
+    remains and hidden target scope is disclosed.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-238
+- id: RSP-TST-225
+  type: test_case
+  title: Deterministic matrix exports
+  status: draft
+  milestone: M4
+  description: Acceptance objective for RSP-REQ-239. Use isolated versioned fixtures or the specified engineering
+    review inputs and record the observed results.
+  method: automated
+  level: acceptance
+  steps:
+  - Compare both exports and CSV/JSON projections for complete and filtered scopes across path, discovery ordering
+    and repeated runs. Use Unicode, empty targets, quotes, delimiters, newlines and formula-like text. Validate
+    positive and malformed samples against the output contracts.
+  - Execute the applicable fixture oracles for this case in docs/verification/m4-acceptance-oracles.md.
+  expected:
+  - Bytes are stable for identical effective inputs. Scope and provenance accompany zero-row exports. CSV quoting
+    and formula encoding round trip; JSON preserves original values and hidden targets are never treated as
+    absent.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-239
+  - type: verifies
+    target: RSP-REQ-026
+- id: RSP-TST-226
+  type: test_case
+  title: Bounded matrix consultation
+  status: draft
+  milestone: M4
+  description: Acceptance objective for RSP-REQ-240. Use isolated versioned fixtures or the specified engineering
+    review inputs and record the observed results.
+  method: manual
+  level: acceptance
+  steps:
+  - Open both views in the portal, apply status, method, level, coverage and allocation filters, and navigate
+    to linked artifacts. Load threshold and one-over fixtures at both display axes.
+  - Execute the applicable fixture oracles for this case in docs/verification/m4-acceptance-oracles.md.
+  expected:
+  - Default list can reach every row and link. Fitting cross-matrices agree with the list; over-limit views
+    show bounds and a clear narrowing/list route without silently clipping exports or counts.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-240
+- id: RSP-TST-227
+  type: test_case
+  title: Coverage on portal surfaces
+  status: draft
+  milestone: M4
+  description: Acceptance objective for RSP-REQ-241. Use isolated versioned fixtures or the specified engineering
+    review inputs and record the observed results.
+  method: manual
+  level: acceptance
+  steps:
+  - Serve generated output offline with JavaScript and no external network. Follow global covered/uncovered
+    links, configure and sort catalogue columns, inspect requirements and tests with ineligible links or absent
+    references, and load a diagnostic-only build.
+  - Execute the applicable fixture oracles for this case in docs/verification/m4-acceptance-oracles.md.
+  expected:
+  - Surfaces agree with backend facts, show the distinct coverage indicators, eligibility, procedures, results
+    expected by the definition, and declarations. Unavailable data is labelled. No execution assessment, and
+    established accessibility, themes and responsive navigation remain usable.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-241
+- id: RSP-TST-228
+  type: test_case
+  title: Implementation reference provenance
+  status: draft
+  milestone: M4
+  description: Acceptance objective for RSP-REQ-242. Use isolated versioned fixtures or the specified engineering
+    review inputs and record the observed results.
+  method: manual
+  level: acceptance
+  steps:
+  - Open test detail for safe references with source URL configuration absent, allowed and rejected. Use path
+    components with spaces where permitted, HTML-like selector text and a non-resolving selector.
+  - Execute the applicable fixture oracles for this case in docs/verification/m4-acceptance-oracles.md.
+  expected:
+  - Paths/selectors display as inert text; only authorized fixed-revision path navigation links are enabled.
+    Selector text never changes the link behavior; no existence or execution claim.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-242
+- id: RSP-TST-229
+  type: test_case
+  title: Coverage policy health views
+  status: draft
+  milestone: M4
+  description: Acceptance objective for RSP-REQ-243. Use isolated versioned fixtures or the specified engineering
+    review inputs and record the observed results.
+  method: manual
+  level: acceptance
+  steps:
+  - Build with warning, disabled, waived error, blocking error and clipped diagnostics. Inspect diagnostics,
+    policy catalogue, requirement detail and waiver records.
+  expected:
+  - Existing policy/projection rules apply, including clipped populations and declared waiver usage. Coverage
+    stays the same and blocking failure never grants publication eligibility.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-243
+- id: RSP-TST-230
+  type: test_case
+  title: Artifact-centred selection
+  status: draft
+  milestone: M4
+  description: Acceptance objective for RSP-REQ-244. Use isolated versioned fixtures or the specified engineering
+    review inputs and record the observed results.
+  method: automated
+  level: acceptance
+  steps:
+  - For ACT, UC, REQ, CMP, IFC, TST, RSK and ADR construct matching and one-hop/direction decoys, including
+    a nonapproved requirement and an obsolete test. Query CLI and follow each detail entry; expand descendants
+    over a diamond and intersect facets.
+  - Execute the applicable fixture oracles for this case in docs/verification/m4-acceptance-oracles.md.
+  expected:
+  - All eight paths match exact expected sets, no lifecycle gating before assessment and no inferred edges.
+    Scope identifies ID, descendant mode and facets. Both surfaces agree even when scope yields zero requirements.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-244
+- id: RSP-TST-231
+  type: test_case
+  title: Traceability command outcomes
+  status: draft
+  milestone: M4
+  description: Acceptance objective for RSP-REQ-245. Use isolated versioned fixtures or the specified engineering
+    review inputs and record the observed results.
+  method: automated
+  level: acceptance
+  steps:
+  - Invoke default and explicit matrix/format arguments and coverage switch, then exercise unavailable input,
+    invalid integrity, malformed ID, unsupported type, missing valid ID, empty result, CLI misuse, policy-only
+    error, read failure and broken output.
+  - Execute the applicable fixture oracles for this case in docs/verification/m4-acceptance-oracles.md.
+  expected:
+  - Only complete valid consultation returns 0, including policy-only errors and valid empty scopes. Rejected
+    input returns 1 and misuse or operational failure returns 2, using the specified channels and no success
+    on failed transport.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-245
+- id: RSP-TST-232
+  type: test_case
+  title: Mixed artifact versions
+  status: draft
+  milestone: M4
+  description: Acceptance objective for RSP-REQ-246. Use isolated versioned fixtures or the specified engineering
+    review inputs and record the observed results.
+  method: automated
+  level: acceptance
+  steps:
+  - Mix YAML bundles and single-artifact Markdown front matter at both versions, include an empty YAML bundle,
+    and cross-link 0.1 and 0.2 artifacts. Exercise 0.1 implementation_refs, unknown version, invalid Markdown
+    cardinality and next-id across the mixed collection.
+  - Execute the applicable fixture oracles for this case in docs/verification/m4-acceptance-oracles.md.
+  expected:
+  - Both supported versions share graph identities and endpoint rules. Invalid variants retain the contract
+    diagnostics and next-id counts canonical declarations across supported envelopes without reserving them.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-246
+- id: RSP-TST-233
+  type: test_case
+  title: Existing public command compatibility
+  status: draft
+  milestone: M4
+  description: Acceptance objective for RSP-REQ-247. Use isolated versioned fixtures or the specified engineering
+    review inputs and record the observed results.
+  method: automated
+  level: acceptance
+  steps:
+  - Replay representative installed v0.3.2 and candidate validate, rules, policies, build, init, next-id and
+    docs examples, including legacy supported configurations, empty projects and invalid invocations. Check
+    result and unchanged schema families plus version dispatch.
+  - Execute the applicable fixture oracles for this case in docs/verification/m4-acceptance-oracles.md.
+  expected:
+  - Only documented additive catalog, guide and output-version changes occur. CLI syntax, usage/exits, graph
+    gating, starter behavior, build safety and existing config versions remain supported.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-247
+- id: RSP-TST-234
+  type: test_case
+  title: Secure bounded consultation
+  status: draft
+  milestone: M4
+  description: Acceptance objective for RSP-REQ-248. Use isolated versioned fixtures or the specified engineering
+    review inputs and record the observed results.
+  method: automated
+  level: acceptance
+  steps:
+  - Exercise confined and unsafe input paths, nested Git, native junction where applicable, symlink, POSIX
+    FIFO, permission failure, input exact/one-past limits, dense graph and output interruption. Track file/Git
+    writes, outbound access and leaked paths.
+  - Execute the applicable fixture oracles for this case in docs/verification/m4-acceptance-oracles.md.
+  expected:
+  - No unauthorized reads/writes or fetches, no host paths in public export, inherited error boundaries apply,
+    dense valid graphs are not rejected by a display bound and incomplete serialization is never a successful
+    export.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-248
+- id: RSP-TST-235
+  type: test_case
+  title: Engineering examples
+  status: draft
+  milestone: M4
+  description: Acceptance objective for RSP-REQ-249. Use isolated versioned fixtures or the specified engineering
+    review inputs and record the observed results.
+  method: manual
+  level: acceptance
+  steps:
+  - Walk through the V-model example by ID, first without and then with a parent-level explicit test. Walk
+    through the successor example and try premature retirement and stale evidence reuse.
+  expected:
+  - Example counts and links agree with the contract. The example permits other lifecycles and demonstrates
+    that review and approval, structural continuity and evidence applicability are separately evaluated.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-249
+- id: RSP-TST-236
+  type: test_case
+  title: Self-hosting closure gate
+  status: draft
+  milestone: M4
+  description: Acceptance objective for RSP-REQ-250. Use isolated versioned fixtures or the specified engineering
+    review inputs and record the observed results.
+  method: manual
+  level: acceptance
+  steps:
+  - Compare baseline/candidate complete exports including every approved ID, then exercise uncovered error,
+    exact human-reviewed waiver, stale waiver, unauthorized waiver, removed/added lifecycle IDs and missing
+    graph.
+  expected:
+  - Only complete identity reconciliation and authorized exact waivers or genuine eligible links meet the gate.
+    Percent remains factual; an unauthorized waiver or unavailable graph blocks acceptance.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-250
+- id: RSP-TST-237
+  type: test_case
+  title: Independent engineering gates
+  status: draft
+  milestone: M4
+  description: Acceptance objective for RSP-REQ-251. Use isolated versioned fixtures or the specified engineering
+    review inputs and record the observed results.
+  method: automated
+  level: acceptance
+  steps:
+  - Review the draft and decision-to-test inventory for complete links and sufficient oracles. At each subsequent
+    gate inspect the attributable human record, exact reviewed revision and scope, and check sequencing and
+    independent review.
+  expected:
+  - Every approved decision is represented by linked verifiable criteria or an explicit engineering gate. The
+    draft confers no lifecycle or implementation authority. Approval of one gate never acts as authorization
+    for a later gate.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-251
+- id: RSP-TST-238
+  type: test_case
+  title: Historical validate outcomes
+  status: draft
+  milestone: M4
+  description: 'Acceptance objective: preserve applicable assertions from the historical definition under the
+    current contract.'
+  method: automated
+  level: acceptance
+  steps:
+  - Execute installed validate JSON for minimal valid input, duplicate IDs, unborn HEAD, warning-only and blocking
+    policy error; exercise invalid format and missing option value. Check applicable report schema and both
+    streams.
+  expected:
+  - Exits respectively 0, 1, 2, 0 and 1. Success/warning and blocking policy cases have full graphs; duplicate/HEAD
+    have null graph. Operational HEAD failure preserves available facts under the current report contract.
+    Every validation outcome has one schema-valid JSON document and empty stderr where recoverable; usage failures
+    have empty stdout and usage on stderr.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-001
+  - type: verifies
+    target: RSP-REQ-008
+  - type: verifies
+    target: RSP-REQ-009
+  - type: verifies
+    target: RSP-REQ-010
+- id: RSP-TST-239
+  type: test_case
+  title: Retained vocabulary and inert evidence
+  status: draft
+  milestone: M4
+  description: 'Acceptance objective: preserve applicable assertions from the historical definition under the
+    current contract.'
+  method: automated
+  level: acceptance
+  steps:
+  - Validate the historical all-types fixture and check all authored endpoint pairs plus incoming references
+    and complete obsolete risk. Compare equivalent graphs with changed execution/evidence and synthetic release
+    data while monitoring outbound access and subprocess activity.
+  expected:
+  - All eleven artifacts, ten types and twelve valid authored edges remain with exact reverse references. Obsolete
+    risk and link are retained. External release pins/evidence are inert; no fetch or assessment occurs and
+    coverage follows only eligible definitions. Current negative cycle behavior remains separately covered
+    by RSP-TST-024.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-005
+  - type: verifies
+    target: RSP-REQ-007
+  - type: verifies
+    target: RSP-REQ-010
+  - type: verifies
+    target: RSP-REQ-043
+- id: RSP-TST-240
+  type: test_case
+  title: Fixed validation limits and diagnostic bounds
+  status: draft
+  milestone: M4
+  description: 'Acceptance objective: preserve applicable assertions from the historical definition under the
+    current contract.'
+  method: automated
+  level: acceptance
+  steps:
+  - Use one exact and one over case each for 5 MiB file, 100 MiB total, 10000 selected artifact files and nesting
+    depth 50; include config bytes in total but exclude config from artifact file count. Try a config override
+    and generate 1000 and 1001 distinguishable diagnostics plus a diagnostic byte-budget boundary in reversed
+    discovery order.
+  - Execute the applicable fixture oracles for this case in docs/verification/m4-acceptance-oracles.md.
+  expected:
+  - Each excess is rejected with its matching input limit code and exit 1; boundary alone triggers no limit.
+    Config overrides are rejected. Current canonical selection, exact detected/emitted/omitted counts and independent
+    exit survive both inclusive diagnostic budgets; the M1 marker is absent.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-009
+  - type: verifies
+    target: RSP-REQ-042

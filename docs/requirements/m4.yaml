@@ -1,0 +1,468 @@
+schema_version: '0.1'
+artifacts:
+- id: RSP-REQ-228
+  type: requirement
+  title: Direct eligible test links
+  status: draft
+  milestone: M4
+  description: ReqSpindle shall establish direct coverage only from approved test_case definitions with resolved
+    valid explicit verifies edges.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-024
+  - type: addresses
+    target: RSP-UC-005
+  - type: allocated_to
+    target: RSP-CMP-003
+  - type: mitigates
+    target: RSP-RSK-009
+- id: RSP-REQ-229
+  type: requirement
+  title: Execution independence
+  status: draft
+  milestone: M4
+  description: ReqSpindle shall keep coverage facts invariant under changes limited to valid execution or implementation
+    metadata.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-024
+  - type: addresses
+    target: RSP-UC-005
+  - type: addresses
+    target: RSP-UC-008
+  - type: allocated_to
+    target: RSP-CMP-003
+  - type: mitigates
+    target: RSP-RSK-002
+  - type: mitigates
+    target: RSP-RSK-009
+- id: RSP-REQ-230
+  type: requirement
+  title: Descendant coverage
+  status: draft
+  milestone: M4
+  description: ReqSpindle shall report unique approved descendant coverage independently of direct coverage
+    and policy.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-027
+  - type: addresses
+    target: RSP-UC-005
+  - type: addresses
+    target: RSP-UC-019
+  - type: allocated_to
+    target: RSP-CMP-003
+  - type: mitigates
+    target: RSP-RSK-009
+- id: RSP-REQ-231
+  type: requirement
+  title: Reviewable definitions
+  status: draft
+  milestone: M4
+  description: The engineering guide shall specify test definition and relationship review criteria using the
+    existing objective, procedure and outcome fields.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-024
+  - type: addresses
+    target: RSP-UC-005
+  - type: allocated_to
+    target: RSP-CMP-003
+  - type: mitigates
+    target: RSP-RSK-005
+- id: RSP-REQ-232
+  type: requirement
+  title: Structured implementation references
+  status: draft
+  milestone: M4
+  description: ReqSpindle shall accept optional structured executable source references only on schema 0.2
+    test cases under the reference contract.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-024
+  - type: addresses
+    target: RSP-UC-005
+  - type: allocated_to
+    target: RSP-CMP-002
+  - type: allocated_to
+    target: RSP-CMP-003
+  - type: mitigates
+    target: RSP-RSK-003
+- id: RSP-REQ-233
+  type: requirement
+  title: Coverage policy activation
+  status: draft
+  milestone: M4
+  description: ReqSpindle shall evaluate REQUIREMENT_WITHOUT_TEST_COVERAGE once per requirement using the approved
+    intrinsic domain and contextual defaults.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-025
+  - type: addresses
+    target: RSP-UC-005
+  - type: addresses
+    target: RSP-UC-020
+  - type: allocated_to
+    target: RSP-CMP-003
+  - type: mitigates
+    target: RSP-RSK-009
+- id: RSP-REQ-234
+  type: requirement
+  title: Coverage waiver independence
+  status: draft
+  milestone: M4
+  description: ReqSpindle shall apply only exact existing artifact-waiver semantics to coverage violations
+    without changing coverage facts.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-025
+  - type: addresses
+    target: RSP-UC-005
+  - type: addresses
+    target: RSP-UC-020
+  - type: allocated_to
+    target: RSP-CMP-003
+  - type: allocated_to
+    target: RSP-CMP-004
+  - type: mitigates
+    target: RSP-RSK-009
+- id: RSP-REQ-235
+  type: requirement
+  title: Coverage populations
+  status: draft
+  milestone: M4
+  description: ReqSpindle shall report exact approved-only coverage counts, uncovered reasons and excluded
+    requirement lifecycle counts.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-027
+  - type: addresses
+    target: RSP-UC-005
+  - type: addresses
+    target: RSP-UC-018
+  - type: allocated_to
+    target: RSP-CMP-004
+  - type: mitigates
+    target: RSP-RSK-009
+- id: RSP-REQ-236
+  type: requirement
+  title: Filtered requirement coverage
+  status: draft
+  milestone: M4
+  description: ReqSpindle shall report scoped coverage and the exact manual-only, automated-only, both and
+    uncovered partition of the approved population.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-027
+  - type: addresses
+    target: RSP-UC-005
+  - type: addresses
+    target: RSP-UC-018
+  - type: allocated_to
+    target: RSP-CMP-004
+  - type: mitigates
+    target: RSP-RSK-009
+- id: RSP-REQ-237
+  type: requirement
+  title: Requirement-to-test matrix
+  status: draft
+  milestone: M4
+  description: ReqSpindle shall preserve each requirement and every explicit valid direct test link in the
+    unfiltered test matrix.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-026
+  - type: addresses
+    target: RSP-UC-005
+  - type: addresses
+    target: RSP-UC-019
+  - type: allocated_to
+    target: RSP-CMP-003
+  - type: allocated_to
+    target: RSP-CMP-004
+  - type: mitigates
+    target: RSP-RSK-009
+- id: RSP-REQ-238
+  type: requirement
+  title: Requirement-to-allocation matrix
+  status: draft
+  milestone: M4
+  description: ReqSpindle shall represent explicit allocated_to edges to components and interfaces in the allocation
+    matrix.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-026
+  - type: addresses
+    target: RSP-UC-005
+  - type: addresses
+    target: RSP-UC-019
+  - type: allocated_to
+    target: RSP-CMP-003
+  - type: allocated_to
+    target: RSP-CMP-004
+  - type: mitigates
+    target: RSP-RSK-009
+- id: RSP-REQ-239
+  type: requirement
+  title: Deterministic matrix exports
+  status: draft
+  milestone: M4
+  description: ReqSpindle shall serialize both matrix types with explicit scope, deterministic ordering and
+    safe, versioned exports.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-026
+  - type: addresses
+    target: RSP-UC-005
+  - type: addresses
+    target: RSP-UC-019
+  - type: allocated_to
+    target: RSP-CMP-004
+  - type: allocated_to
+    target: RSP-CMP-008
+  - type: mitigates
+    target: RSP-RSK-003
+  - type: mitigates
+    target: RSP-RSK-004
+- id: RSP-REQ-240
+  type: requirement
+  title: Bounded matrix consultation
+  status: draft
+  milestone: M4
+  description: The portal shall provide an exhaustive default list and a bounded cross-matrix of either matrix
+    type over the same authoritative facts.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-026
+  - type: addresses
+    target: RSP-UC-018
+  - type: addresses
+    target: RSP-UC-019
+  - type: allocated_to
+    target: RSP-CMP-007
+  - type: allocated_to
+    target: RSP-CMP-008
+  - type: mitigates
+    target: RSP-RSK-004
+  - type: mitigates
+    target: RSP-RSK-009
+- id: RSP-REQ-241
+  type: requirement
+  title: Coverage on portal surfaces
+  status: draft
+  milestone: M4
+  description: The portal shall expose authoritative coverage at dashboard, requirement catalogue and requirement
+    and test detail entry points.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-027
+  - type: addresses
+    target: RSP-UC-018
+  - type: allocated_to
+    target: RSP-CMP-007
+  - type: allocated_to
+    target: RSP-CMP-008
+  - type: mitigates
+    target: RSP-RSK-004
+  - type: mitigates
+    target: RSP-RSK-009
+- id: RSP-REQ-242
+  type: requirement
+  title: Implementation reference provenance
+  status: draft
+  milestone: M4
+  description: The portal shall present declared implementation references with explicit source navigation
+    only under existing provenance authorization.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-024
+  - type: addresses
+    target: RSP-UC-018
+  - type: allocated_to
+    target: RSP-CMP-007
+  - type: allocated_to
+    target: RSP-CMP-008
+  - type: mitigates
+    target: RSP-RSK-003
+- id: RSP-REQ-243
+  type: requirement
+  title: Coverage policy health views
+  status: draft
+  milestone: M4
+  description: The portal shall expose authoritative coverage policy diagnostics, severity and waiver outcomes
+    through existing health and policy views.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-025
+  - type: addresses
+    target: RSP-UC-020
+  - type: allocated_to
+    target: RSP-CMP-004
+  - type: allocated_to
+    target: RSP-CMP-007
+  - type: allocated_to
+    target: RSP-CMP-008
+  - type: mitigates
+    target: RSP-RSK-009
+- id: RSP-REQ-244
+  type: requirement
+  title: Artifact-centred selection
+  status: draft
+  milestone: M4
+  description: ReqSpindle shall select unique requirement IDs by the predefined typed path for each supported
+    artifact type.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-026
+  - type: addresses
+    target: RSP-UC-018
+  - type: addresses
+    target: RSP-UC-019
+  - type: allocated_to
+    target: RSP-CMP-001
+  - type: allocated_to
+    target: RSP-CMP-003
+  - type: allocated_to
+    target: RSP-CMP-008
+  - type: mitigates
+    target: RSP-RSK-009
+- id: RSP-REQ-245
+  type: requirement
+  title: Traceability command outcomes
+  status: draft
+  milestone: M4
+  description: The traceability command shall expose documented stdout formats and consultation exit categories.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-026
+  - type: addresses
+    target: RSP-UC-005
+  - type: addresses
+    target: RSP-UC-019
+  - type: allocated_to
+    target: RSP-CMP-001
+  - type: allocated_to
+    target: RSP-CMP-004
+  - type: mitigates
+    target: RSP-RSK-009
+- id: RSP-REQ-246
+  type: requirement
+  title: Mixed artifact versions
+  status: draft
+  milestone: M4
+  description: ReqSpindle shall accept schema 0.1 and 0.2 bundles concurrently without rewriting existing inputs.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-024
+  - type: addresses
+    target: RSP-UC-005
+  - type: allocated_to
+    target: RSP-CMP-002
+  - type: allocated_to
+    target: RSP-CMP-003
+  - type: mitigates
+    target: RSP-RSK-003
+- id: RSP-REQ-247
+  type: requirement
+  title: Existing public command compatibility
+  status: draft
+  milestone: M4
+  description: ReqSpindle shall preserve accepted pre-M4 command and configuration behavior outside the approved
+    output changes.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-026
+  - type: addresses
+    target: RSP-UC-001
+  - type: addresses
+    target: RSP-UC-007
+  - type: addresses
+    target: RSP-UC-020
+  - type: allocated_to
+    target: RSP-CMP-001
+  - type: allocated_to
+    target: RSP-CMP-004
+  - type: allocated_to
+    target: RSP-CMP-010
+  - type: mitigates
+    target: RSP-RSK-004
+  - type: mitigates
+    target: RSP-RSK-005
+- id: RSP-REQ-248
+  type: requirement
+  title: Secure bounded consultation
+  status: draft
+  milestone: M4
+  description: Traceability shall preserve existing input and output confinement, offline operation and resource-boundary
+    guarantees.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-026
+  - type: addresses
+    target: RSP-UC-001
+  - type: addresses
+    target: RSP-UC-019
+  - type: allocated_to
+    target: RSP-CMP-001
+  - type: allocated_to
+    target: RSP-CMP-002
+  - type: allocated_to
+    target: RSP-CMP-004
+  - type: mitigates
+    target: RSP-RSK-003
+  - type: mitigates
+    target: RSP-RSK-007
+- id: RSP-REQ-249
+  type: requirement
+  title: Engineering examples
+  status: draft
+  milestone: M4
+  description: Draft guide material shall explain direct V-model traceability and historical test replacement
+    with independent definition and evidence lifecycles.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-024
+  - type: addresses
+    target: RSP-UC-005
+  - type: allocated_to
+    target: RSP-CMP-004
+  - type: mitigates
+    target: RSP-RSK-005
+  - type: mitigates
+    target: RSP-RSK-009
+- id: RSP-REQ-250
+  type: requirement
+  title: Self-hosting closure gate
+  status: draft
+  milestone: M4
+  description: M4 acceptance shall require identity-level disposition of every uncovered approved ReqSpindle
+    requirement under an explicitly configured error policy.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-025
+  - type: addresses
+    target: RSP-UC-005
+  - type: addresses
+    target: RSP-UC-007
+  - type: allocated_to
+    target: RSP-CMP-004
+  - type: mitigates
+    target: RSP-RSK-005
+  - type: mitigates
+    target: RSP-RSK-009
+- id: RSP-REQ-251
+  type: requirement
+  title: Independent engineering gates
+  status: draft
+  milestone: M4
+  description: The ReqSpindle project shall record distinct human decisions for specification approval, implementation
+    authorization, implementation acceptance and release authorization.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-024
+  - type: addresses
+    target: RSP-UC-005
+  - type: allocated_to
+    target: RSP-CMP-010
+  - type: mitigates
+    target: RSP-RSK-005
