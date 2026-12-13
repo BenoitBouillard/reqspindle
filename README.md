@@ -21,9 +21,13 @@ reqspindle policies --project . --format json
 
 The project directory must be the top level of an ordinary Git worktree with a resolvable HEAD and a root `reqspindle.yaml`. The current directory and text output are the defaults. Exit 0 means success, 1 means invalid project data or an unwaived policy error, and 2 means invocation or operational failure. Rules discovery works outside a project. Policy inspection reads the root configuration without using Git or opening artifacts. The project root and its artifacts are read-only to the validator. File links, nested repositories and external Git metadata are outside the authorized source layout. Git is inspected in a disposable, local projection with sanitized settings. Use a temporary location outside the project with enough room for the Git metadata and tracked content. [Local input contract](docs/architecture/m1-local-input.md) · [M2 report contract](docs/architecture/m2-report.md)
 
-## Build and consult the M3 portal
+## Initialize and maintain a project
 
-Portal generation with `reqspindle build` is supported on Linux and macOS. Windows portal generation is unsupported because the protected output backend relies on POSIX filesystem operations. On Windows, `validate`, `rules` and `policies` remain available, and you can consult a portal generated on Linux or macOS by serving it over HTTP.
+ReqSpindle v0.3.2 adds empty starter projects, versioned guides and advisory identifier discovery. Run `reqspindle init --name NAME --namespace NAMESPACE` in an ordinary Git worktree, including an unborn branch. Commit the starter before validating or building. Use `reqspindle docs` to export the installed guides and `reqspindle next-id --type TYPE` to inspect the current configured files for a candidate identifier. Use `reqspindle validate --verbose` for policy details. [v0.3.2 release notes](releases/v0.3.2.md)
+
+## Build and consult the portal
+
+Portal generation with `reqspindle build` is supported on Linux and macOS. Windows portal generation is unsupported because the protected output backend relies on POSIX filesystem operations. On Windows, the engineering commands, initialization and guide management are available. Serve a portal generated on Linux or macOS over HTTP to consult it on any supported platform.
 
 Use an installed wheel with Git and Python. By default, the build writes to the new or empty `build/portal` directory beneath the project. Serve the result over local HTTP from its root or a nested path.
 
@@ -34,7 +38,7 @@ python -m http.server 8000 --bind 127.0.0.1 --directory build/portal
 
 Open `http://127.0.0.1:8000/`. The catalogue, detail pages and selected diagnostics are available as HTML. Search, filters and graph controls load local assets. The output tree is a standalone artifact. A second build requires another new or empty directory.
 
-For a CI gate, pass `--require-publishable`, capture stdout outside the project, and inspect both the exit code and the build result. Exit 0 means verified generation and a successful requested gate. Exit 1 means a verified local artifact with a rejected gate. Exit 2 means invocation, configuration, generation or result delivery failed. Verify the manifest digest, content fingerprint and inventory before consuming eligible output. The [restricted GitHub Actions rehearsal](.github/workflows/m3-checkpoint.yml) runs the same checks, keeps accepted and rejected review output distinct, and serves the accepted tree at root and nested paths. For GitHub Pages, an explicitly authorized release workflow would upload only the independently verified eligible tree and deploy from a protected environment.
+For a CI gate, pass `--require-publishable`, capture stdout outside the project, and inspect both the exit code and the build result. Exit 0 means verified generation and a successful requested gate. Exit 1 means a verified local artifact with a rejected gate. Exit 2 means invocation, configuration, generation or result delivery failed. Verify the manifest digest, content fingerprint and inventory before consuming eligible output. The [restricted GitHub Actions rehearsal](.github/workflows/m3-checkpoint.yml) runs the same checks, keeps accepted and rejected review output distinct, and serves the accepted tree at root and nested paths. The official GitHub Pages portal uses verified eligible output generated from the clean release revision. [Official Engineering Portal](https://benoitbouillard.github.io/reqspindle/)
 
 ## Develop and verify
 
