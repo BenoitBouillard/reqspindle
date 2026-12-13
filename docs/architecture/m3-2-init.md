@@ -1,6 +1,6 @@
 # M3.2 initialization and write safety
 
-Draft M3.2 normative proposal; effective only after explicit owner approval. Accepted v0.3.1 contracts remain unchanged except for the explicit successor obligations in [transition](m3-2-transition.md).
+This contract applies to the [accepted M3.2 baseline](../reviews/m3-2-acceptance.md). The explicit successor obligations in the [M3.2 transition](m3-2-transition.md) govern changes from v0.3.1.
 
 ## Starter layout (REQ-201, 202, 214, 218, 219)
 

@@ -1,0 +1,65 @@
+name: M3.2 native filesystem writes
+
+# The native protocol requires these two platforms. A branch-only push can
+# schedule the checks before a workflow exists on the default branch.
+on:
+  push:
+    branches: [work-m3.2]
+    paths:
+      - .github/workflows/m32-native-writes.yml
+      - pyproject.toml
+      - src/reqspindle/filesystem.py
+      - src/reqspindle/git_source.py
+      - src/reqspindle/managed_files.py
+      - src/reqspindle/onboarding.py
+      - src/reqspindle/guides/**
+      - src/reqspindle/cli.py
+      - tests/m32/test_onboarding.py
+      - tests/m32/test_next_id.py
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, windows-2025]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.10'
+      - name: Verify the installed wheel and record native results
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir evidence
+          git rev-parse HEAD HEAD^{tree} > evidence/git.txt
+          git --version > evidence/git-version.txt
+          python -c 'import platform,sys; print(platform.platform()); print(sys.version)' > evidence/platform.txt
+          case "$RUNNER_OS" in
+            macOS) df "$RUNNER_TEMP"; diskutil info / ;;
+            Windows) fsutil fsinfo volumeinfo "${RUNNER_TEMP:0:2}" ;;
+          esac > evidence/filesystem.txt 2>&1 || true
+          python -m pip install 'build==1.6.1' 'pytest==9.2.0' 'setuptools==82.0.1'
+          python -m build --no-isolation --wheel --outdir evidence/wheel
+          python -c 'from pathlib import Path; import hashlib; p, = Path("evidence/wheel").glob("*.whl"); print(hashlib.sha256(p.read_bytes()).hexdigest(), p.name)' > evidence/wheel.sha256
+          cat evidence/git.txt evidence/git-version.txt evidence/platform.txt evidence/filesystem.txt evidence/wheel.sha256
+          python -m pip install evidence/wheel/*.whl
+          python -m pytest -q -rs tests/m32/test_onboarding.py --junitxml=evidence/junit.xml | tee evidence/pytest.txt
+      - name: Verify installed next-id junction refusal
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m pytest -q -rs tests/m32/test_next_id.py::test_207_installed_windows_junction --junitxml=evidence/junction.xml | tee evidence/junction.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: native-writes-${{ matrix.os }}
+          path: evidence/

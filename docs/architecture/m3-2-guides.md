@@ -1,6 +1,6 @@
 # M3.2 bundled guides and maintenance
 
-Draft M3.2 normative proposal; effective only after explicit owner approval. Accepted v0.3.1 contracts remain unchanged except for the explicit successor obligations in [transition](m3-2-transition.md).
+This contract applies to the [accepted M3.2 baseline](../reviews/m3-2-acceptance.md). The explicit successor obligations in the [M3.2 transition](m3-2-transition.md) govern changes from v0.3.1.
 
 ## Managed destination and content (REQ-209–212, 215, 216, 222–225)
 
@@ -13,7 +13,7 @@ Default destination docs/reqspindle relative to current directory (init uses pro
 | agent-guide.md | Canonical links and IDs, draft/human approval boundaries, source provenance, missing information and untracked behavior, bounded adoption, impact review, obsolete retention, linked tests versus evidence, project Git governance and agent-neutral instructions |
 | manifest.json | Versioned managed-file inventory |
 
-Explain that ordinary Markdown documents directly inside generated artifact directories are selected by discovery and must satisfy the artifact envelope contract. The example is not part of init; future multi-source examples clearly illustrative. Ship guide bytes in the installed package matching tool version. No AGENTS.md edits or agent-specific integration.
+Explain that ordinary Markdown documents directly inside generated artifact directories are selected by discovery and must satisfy the artifact envelope contract. The Quick Start shall show next-id using the current configured project files, including outside Git, and explain refusal when required inspection is incomplete. The Engineering Guide and Agent Guide shall explicitly require retention of complete obsolete records with original IDs, historical non-reuse even if an old ID is suggested, and coordination across parallel branches. Explain that next-id offers an advisory candidate without reserving it. IDs absent from the current configured project files may already exist in other branches or history. Successful structural validation does not establish historical non-reuse. No tombstone format, registry or additional enforcement policy is introduced. The example is not part of init; future multi-source examples clearly illustrative. Ship guide bytes in the installed package matching tool version. No AGENTS.md edits or agent-specific integration.
 
 ## Manifest contract
 

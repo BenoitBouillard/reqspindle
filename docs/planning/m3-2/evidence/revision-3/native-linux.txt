@@ -1,0 +1,2 @@
+platform posix Linux
+staged link published complete bytes, competitor preserved, stage removed in both cases

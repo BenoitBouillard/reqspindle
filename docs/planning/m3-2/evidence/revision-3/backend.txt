@@ -1,0 +1,15 @@
+cross-pack REF + loose + duplicate frames 3 slice 204 work 6422607 blob 3145729
+exact frame/work/slice limits admitted
+refused LIMIT_EXCEEDED:frame_work_bytes before child
+refused LIMIT_EXCEEDED:slice_bytes before child
+refused LIMIT_EXCEEDED:packed_chain_frames before child
+refused REQUIRED_OBJECT_MISSING before child
+refused GIT_INSPECTION_FAILED before child
+refused GIT_INSPECTION_FAILED before child
+refused LIMIT_EXCEEDED:frame_work_bytes before child
+checksum-valid malformed object-name order refused before lookup
+alternates refused at source admission
+redirected objects ancestor refused by confined directory gate
+24-frame dependency chain admitted slice 847 work 439
+24-frame dependency chain refused under 23-frame cap before child
+packed selected snapshot 4b70cf368030622950856e6e94f4c878d73cdc13 files 32 declarations 1928 bytes 336966 max 1928 verified_objects 36 metadata 2112 compressed_reads 52166 git_children 72 peak_slice 3337 peak_chain 6 peak_frame_work 103898 seconds 0.9789 parent_peak_kib 35064 child_high_water_kib 35064

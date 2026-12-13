@@ -124,7 +124,8 @@ def _dashboard(graph):
                          "count": count if available else None,
                          "route": f"catalogue/requirement/index.html?status={state}"})
         start += count
-    return {"headline": headline, "other_types": [row for kind, row in types.items() if kind not in HEADLINE_TYPES],
+    return {"empty": available and not graph["artifacts"],
+            "headline": headline, "other_types": [row for kind, row in types.items() if kind not in HEADLINE_TYPES],
             "lifecycle": segments, "requirement_total": counts["requirement"] if available else None}
 
 

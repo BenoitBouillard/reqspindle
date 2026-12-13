@@ -1,0 +1,1 @@
+minimum failure bytes 2042 cap 65536 sha256 58226bb1b775b1958f438980c8cf07246f92bb6e8a6988e09d4a6a489726f1a8 negative mutations rejected: candidate_on_failure, impossible_stage_flags

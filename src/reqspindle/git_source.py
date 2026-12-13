@@ -177,8 +177,34 @@ def populate_index_snapshot(root, mirror, tracked, symlinks):
     return nested, changed
 
 
+def verify_unborn_head(git, args, metadata):
+    branch = git(*args, "symbolic-ref", "--no-recurse", "-q", "HEAD", accepts=(0, 1, 128))
+    ref = branch.stdout.rstrip(b"\n")
+    if branch.returncode or not ref.startswith(b"refs/heads/"):
+        raise Problem("GIT_HEAD_UNRESOLVED")
+    name = ref.decode("utf-8")
+    git("check-ref-format", name)
+
+    # A dangling symbolic ref can be omitted from show-ref. Check the
+    # confined loose entry as well as asking Git to enumerate packed and
+    # loose branches. The status for an empty listing is portable.
+    try:
+        info = (metadata / name).lstat()
+    except FileNotFoundError:
+        pass
+    else:
+        if not stat.S_ISDIR(info.st_mode):
+            raise Problem("GIT_HEAD_UNRESOLVED")
+    heads = git(*args, "show-ref", "--heads", accepts=(0, 1))
+    for line in heads.stdout.splitlines():
+        oid, _, observed = line.partition(b" ")
+        if (not OID.fullmatch(oid) or observed == ref
+                or observed.startswith(ref + b"/") or ref.startswith(observed + b"/")):
+            raise Problem("GIT_HEAD_UNRESOLVED")
+
+
 @contextmanager
-def _isolated_git(root):
+def _isolated_git(root, *, allow_unborn=False):
     if not root.contains(".git"):
         raise Problem("GIT_ROOT_INVALID")
     info = root.stat(".git")
@@ -212,7 +238,9 @@ def _isolated_git(root):
             args = ("--git-dir", str(meta_path), "--work-tree", str(mirror))
             head = git(*args, "rev-parse", "--verify", "HEAD^{commit}", accepts=(0, 1, 128))
             if head.returncode or not OID.fullmatch(head.stdout.strip()):
-                raise Problem("GIT_HEAD_UNRESOLVED")
+                if not allow_unborn:
+                    raise Problem("GIT_HEAD_UNRESOLVED")
+                verify_unborn_head(git, args, meta_path)
             yield git, args, mirror, head.stdout.strip().decode("ascii"), symlinks
     except Problem as exc:
         if str(exc) != "PATH_UNSAFE":
@@ -220,6 +248,11 @@ def _isolated_git(root):
         raise Problem("GIT_INSPECTION_FAILED") from exc
     except (OSError, ValueError, UnicodeError) as exc:
         raise Problem("GIT_INSPECTION_FAILED") from exc
+
+
+def authorize_init(root):
+    with _isolated_git(root, allow_unborn=True):
+        pass
 
 
 def inspect(root):

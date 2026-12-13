@@ -1,0 +1,5 @@
+sha1 idx-v2 OFS source_pack 1180141 source_index 2976 slice 154198 entries 2 inflated_frames 266270 blob 266242 oid 201867816548498c1b47418ede08e3d793ae25fc
+sha1 idx-v2 REF source_pack 1180736 source_index 2976 slice 154215 entries 2 inflated_frames 266270 blob 266242 oid 201867816548498c1b47418ede08e3d793ae25fc
+sha256 idx-v2 OFS source_pack 1180153 source_index 3816 slice 154210 entries 2 inflated_frames 266270 blob 266242 oid b74d802cdeb76e64dc0c2aea7eac75b8e390d6a34e607192766c5ec0bac077af
+sha1 idx-v1 REF source_pack 1180736 source_index 2696 slice 154215 entries 2 inflated_frames 266270 blob 266242 oid 201867816548498c1b47418ede08e3d793ae25fc
+loose sha1 verified exact blob and digest; missing local source object detected

@@ -59,10 +59,16 @@ def convert(node):
     raise Problem("YAML_INVALID")
 
 
-def yaml_data(text):
-    depth = documents = 0
+def yaml_data(text, *, event_limit=None, charge_event=None):
+    depth = documents = event_count = 0
     try:
         for event in yaml.parse(text, Loader=yaml.BaseLoader):
+            if event_limit is not None:
+                event_count += 1
+                if event_count > event_limit:
+                    raise Problem("INPUT_EVENT_LIMIT")
+            if charge_event is not None:
+                charge_event()
             if getattr(event, "anchor", None) is not None or getattr(event, "tag", None) is not None:
                 raise Problem("YAML_INVALID")
             if isinstance(event, DocumentStartEvent):
@@ -80,7 +86,7 @@ def yaml_data(text):
         raise Problem("YAML_INVALID") from exc
 
 
-def parse(raw, markdown=False):
+def parse(raw, markdown=False, *, event_limit=None, charge_event=None):
     try:
         text = raw.decode("utf-8").replace("\r\n", "\n").replace("\r", "\n")
     except UnicodeError as exc:
@@ -88,7 +94,7 @@ def parse(raw, markdown=False):
     if text.startswith("\ufeff"):
         raise Problem("INPUT_ENCODING_INVALID")
     if not markdown:
-        return yaml_data(text)
+        return yaml_data(text, event_limit=event_limit, charge_event=charge_event)
     lines = text.split("\n")
     if lines[0] != "---":
         raise Problem("MARKDOWN_INVALID")
@@ -96,7 +102,7 @@ def parse(raw, markdown=False):
         end = lines.index("---", 1)
     except ValueError as exc:
         raise Problem("MARKDOWN_INVALID") from exc
-    data = yaml_data("\n".join(lines[1:end]))
+    data = yaml_data("\n".join(lines[1:end]), event_limit=event_limit, charge_event=charge_event)
     records = data.get("artifacts") if isinstance(data, dict) else None
     if not isinstance(records, list) or len(records) != 1:
         raise Problem("MARKDOWN_INVALID")

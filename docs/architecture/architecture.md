@@ -1,6 +1,6 @@
-# Proposed software architecture
+# Software architecture
 
-One installable Python package, targeting Python 3.11 or later on Windows, macOS and Linux for M1/M2; new M3 verification prioritizes Linux and macOS, coordinates a local, provider-neutral engineering data pipeline. Git supplies checkout identity. JSON Schema validates document structure. The normalized collection and typed-edge model are independent of any renderer.
+One installable Python package coordinates the local, provider-neutral engineering data pipeline. The portability and verification policies below govern current design and execution. Git supplies checkout identity. JSON Schema validates document structure. The normalized collection and typed-edge model are independent of any renderer.
 
 1. The **command interface** reads options and invokes the requested workflow. Validation and generation share a collection pipeline. The interface maps structured outcomes to CLI exit codes.
 2. **Source collection** reads project configuration, discovers selected files inside each checkout, and parses YAML or Markdown metadata. It annotates records with source keys and logical paths and the collection with Git provenance.
@@ -13,11 +13,11 @@ One installable Python package, targeting Python 3.11 or later on Windows, macOS
 9. **Personal workspace (CMP-009)** is deferred beyond reduced M3; no browser-local personal state or exchange in the current portal.
 10. **Publication and verification integration (CMP-010)** owns simple reference CI, external publication conditions and acceptance evidence. It does not grant authorization or deploy from the core.
 
-The [component catalogue](components.yaml) gives stable IDs and the [requirement catalogue](../requirements/requirements.yaml) records allocation. M1 uses one in-process collection and can use ordinary Python mappings and adjacency indexes. Keep the normalized model independent of YAML and Markdown loaders so future test adapters can yield equivalent records and remain the sole author of their verification links. M3 adds only static portal generation and interactive read-only consultation. Authoritative test traceability/coverage belong to M4, multiple repositories to M5, ApiScale application to M6, evidence applicability to M7, suspect links, impact analysis and release reconstruction to M8. None is a prerequisite or implied outcome of M3. No generalized or executable plugin infrastructure is needed. Keep parsing, schema validation and graph semantics independently testable. Use pathlib and invoke Git with an argument list. Keep runtime dependencies lean.
+The [component catalogue](components.yaml) gives stable IDs and the [requirement catalogue](../requirements/requirements.yaml) records allocation. M1 uses one in-process collection and can use ordinary Python mappings and adjacency indexes. Keep the normalized model independent of YAML and Markdown loaders so future test adapters can yield equivalent records and remain the sole author of their verification links. Reduced M3 added static generation and interactive read-only portal consultation. M3.2 added command-specific initialization, managed guide operations, advisory ID discovery and support for complete empty collections. The [M3.2 transition](m3-2-transition.md) defines the compatibility boundaries. Authoritative test traceability/coverage belong to M4, multiple repositories to M5, ApiScale application to M6, evidence applicability to M7, suspect links, impact analysis and release reconstruction to M8. None is a prerequisite or implied outcome of M3. No generalized or executable plugin infrastructure is needed. Keep parsing, schema validation and graph semantics independently testable. Use pathlib and invoke Git with an argument list. Keep runtime dependencies lean.
 
-The [reduced M3 portal contract](m3-portal.md) defines the active proposed portal architecture and interfaces. The [scope reduction](../planning/m3-scope-reduction.md) supersedes the earlier detailed contracts.
+The [reduced M3 portal contract](m3-portal.md) defines the accepted portal architecture and interfaces. The [scope reduction](../planning/m3-scope-reduction.md) supersedes the earlier detailed contracts.
 
-## Initial dependency evaluation
+## Historical dependency evaluation
 
 | Candidate | Proposed use and decision criteria |
 | --- | --- |

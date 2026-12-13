@@ -27,7 +27,7 @@ def envelope(document):
     if document["schema_version"] != "0.1":
         raise Problem("ARTIFACT_VERSION_UNSUPPORTED")
     records = document.get("artifacts")
-    if set(document) != {"schema_version", "artifacts"} or not isinstance(records, list) or not records:
+    if set(document) != {"schema_version", "artifacts"} or not isinstance(records, list):
         raise Problem("ARTIFACT_SCHEMA_INVALID")
     return records
 

@@ -8,6 +8,7 @@ from reqspindle.portal.input import freeze_input
 from reqspindle.portal.inventory import StageSink
 from reqspindle.portal.static import render_status_pages
 from reqspindle.report import render_json
+from reqspindle.rules import catalogue
 
 FIXTURES = (Path(__file__).resolve().parents[2] /
             "docs/planning/m3-implementation/fixtures")
@@ -15,6 +16,9 @@ FIXTURES = (Path(__file__).resolve().parents[2] /
 
 def test_status_pages_preserve_exact_selected_records_and_relative_routes():
     data = json.loads((FIXTURES / "normalized-input-1.valid.json").read_bytes())
+    # The historical fixture's diagnostic records are the oracle. The current
+    # evaluator supplies its installed catalogue independently of those records.
+    data["catalogue"] = catalogue()
     original = data["diagnostics"][0]
     data["diagnostics"] = [{**original, "message": f"Case {ordinal} <script>literal</script>"}
                            for ordinal in range(13)]
