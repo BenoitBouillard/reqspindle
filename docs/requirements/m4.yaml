@@ -287,8 +287,8 @@ artifacts:
   title: Coverage policy health views
   status: draft
   milestone: M4
-  description: The portal shall expose the evaluator-owned coverage policy outcome, severity and waiver usage
-    independent of whether the corresponding diagnostic is emitted.
+  description: The portal shall expose the evaluator-owned coverage policy outcome, severity and waiver usage,
+    including authoritative unused reasons for coverage-rule declarations, independently of diagnostic emission.
   relationships:
   - type: derives_from
     target: RSP-REQ-025
@@ -502,11 +502,13 @@ artifacts:
   title: Native Windows validate confinement gate
   status: draft
   milestone: M4
-  description: M4 acceptance shall require direct native Windows validate junction confinement evidence on
-    the applicable installed candidate or explicit owner disposition of that open obligation.
+  description: M4 acceptance shall require applicable passing native Windows validate junction confinement
+    evidence or an explicit owner disposition that records the unresolved verification limitation.
   relationships:
   - type: derives_from
-    target: RSP-REQ-026
+    target: RSP-REQ-041
+  - type: derives_from
+    target: RSP-REQ-247
   - type: addresses
     target: RSP-UC-001
   - type: allocated_to

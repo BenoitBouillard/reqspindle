@@ -328,10 +328,14 @@ artifacts:
   level: acceptance
   steps:
   - Build with warning, disabled, waived error, blocking error and clipped diagnostics. Inspect diagnostics,
-    policy catalogue, requirement detail and waiver records.
+    policy catalogue, requirement detail and waiver records. Execute the exact waiver and publication cases
+    in docs/verification/m4-acceptance-oracles.md.
   expected:
-  - Existing policy/projection rules apply, including clipped populations and declared waiver usage. Coverage
-    stays the same and blocking failure never grants publication eligibility.
+  - Coverage facts remain invariant. Waiver usage and coverage-rule unused reasons match the authoritative
+    declarations and adjudication, including artifact_missing when evaluation completes without a candidate.
+  - For a verified full portal from the same complete, integrity-valid graph with a blocking validation
+    policy error and all other conditions met, validated denies eligibility while integrity_valid and
+    diagnostic_allowed allow it. Operational failure denies eligibility under all three policies.
   relationships:
   - type: verifies
     target: RSP-REQ-243
@@ -643,12 +647,14 @@ artifacts:
   method: manual
   level: acceptance
   steps:
-  - Execute or disposition the native Windows vector in docs/verification/m4-transition-draft.md and record platform, executable,
-    revision, invocation, report and confinement observations.
+  - Exercise the native Windows vector in docs/verification/m4-transition-draft.md and record platform,
+    executable, revision, invocation, report and confinement observations. If unresolved, inspect the
+    scoped owner disposition for the exact revision and limitation.
   expected:
-  - Applicable direct validate evidence establishes the exact confined rejection, or an attributable owner
-    disposition identifies the undischarged limitation and reviewed revision. A skip, generic verification
-    result or next-id/write-only evidence cannot close the obligation.
+  - Applicable passing direct validate evidence establishes the confined rejection for the tested fixture.
+    A scoped owner disposition satisfies only the disposition path of the acceptance gate and records
+    confinement verification as unresolved. A skip, generic verification or next-id/write-only evidence
+    is insufficient for either path.
   relationships:
   - type: verifies
     target: RSP-REQ-254

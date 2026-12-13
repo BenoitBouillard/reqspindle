@@ -25,7 +25,7 @@ Use one resolved graph and an authoritative coverage projection. Policy consumes
 
 ## Scoped transition proposed for M4
 
-Adopt the exact version and compatibility boundaries in the [scoped transition](../architecture/m4-compatibility.md). It proposes superseding the M2 output version/population clauses and the M3 coverage exclusion only for the authorised M4 coverage and traceability behavior. It also replaces incompatible normalized and generation inputs and the build-result diagnostic vocabulary. Keep historical artifacts and output readers bound to their published formats. No approval or historical ADR disposition change follows from this proposal.
+Adopt the exact version and compatibility boundaries in the [scoped transition](../architecture/m4-compatibility.md). It proposes superseding the M2 output version/population clauses and the M3 coverage exclusion only for the authorised M4 coverage and traceability behavior. It also replaces incompatible normalized and generation inputs and the build-result diagnostic vocabulary. The authoritative unused reason extends waiver usage only for the new coverage rule and remains bound to its declaration key in the proof and portal. REQ-090 and the reduced M3 publication policies retain their existing scope. Build still requires a new or empty destination, and verification of historical output confers no write authority. Keep historical artifacts and output readers bound to their published formats. No approval or historical ADR disposition change follows from this proposal.
 
 ## Alternatives and consequences
 

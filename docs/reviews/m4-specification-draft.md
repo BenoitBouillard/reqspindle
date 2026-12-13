@@ -2,7 +2,7 @@
 
 Status **draft**. Starting branch `work-m4`, baseline `44406c14f060d50afcb96c7efcb757a710c2e7c8`. The [functional decision record](../planning/m4-decisions.md) is authoritative. All new structured artifacts are draft. RSP-REQ-024–027 remain the high-level draft requirements. The detailed obligations derive from these records using typed links. There are no lifecycle changes, policy configuration edits or waivers.
 
-The [Round 1 resolution](m4-specification-review-round-1-resolution.md) records the current review disposition and validation delta.
+The [Round 1 resolution](m4-specification-review-round-1-resolution.md) records the first correction. The [Round 2 resolution](m4-specification-review-round-2-resolution.md) records the current dispositions and validation delta.
 
 ## Inventory and affected engineering baseline
 
@@ -31,7 +31,7 @@ Cross-cutting obligations include RSP-REQ-003/005–011/015/042/043 for collecti
 
 ## Decision to requirement to test traceability
 
-Each test below has an explicit typed `verifies` link to the listed requirements. Each detailed requirement has a typed `derives_from` link to its high-level parent. Direct tests of the parents are separately linked; descendant coverage alone never creates direct parent coverage.
+Each test below has an explicit typed `verifies` link to the listed requirements. The product requirements derive from RSP-REQ-024–027. The native Windows acceptance gate RSP-REQ-254 derives from RSP-REQ-041 and RSP-REQ-247, with the original RSP-TST-011 safety mapping preserved. Direct tests of the parents are separately linked; descendant coverage alone never creates direct parent coverage.
 
 | Decision | Requirements | Test definition | Observable obligation |
 | --- | --- | --- | --- |
@@ -64,11 +64,11 @@ Each test below has an explicit typed `verifies` link to the listed requirements
 | M4-D11 | RSP-REQ-009, RSP-REQ-042, RSP-REQ-053, RSP-REQ-056, RSP-REQ-060, RSP-REQ-061 | RSP-TST-240 | Fixed validation limits and diagnostic bounds |
 | M4-D03, M4-D10 | RSP-REQ-252 | RSP-TST-241 | Artifact scope descendant expansion |
 | M4-D09, M4-D10 | RSP-REQ-253 | RSP-TST-242 | Portal detail traceability entry |
-| M4-D10, M4-D11 | RSP-REQ-254 | RSP-TST-243 | Native Windows validate confinement gate |
+| M4-D10, M4-D11, M4-D12 | RSP-REQ-254 | RSP-TST-243 | Native Windows validate confinement gate |
 
 ## Review and approval
 
-Review the scoped contract supersessions, draft interface choices and verification gates in the [Round 1 resolution](m4-specification-review-round-1-resolution.md). The next gate is independent Round 2 specification review, followed by any corrections and separate attributable human baseline approval. Implementation authorization, implementation acceptance and release authorization are separate decisions.
+Review the scoped contract supersessions, draft interface choices and verification gates in the [Round 2 resolution](m4-specification-review-round-2-resolution.md). The next gate is targeted independent Round 3 specification review, followed by any corrections and separate attributable human baseline approval. Implementation authorization, implementation acceptance and release authorization are separate decisions.
 
 ## Original draft validation at 3cc3351
 
