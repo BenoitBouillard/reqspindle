@@ -65,7 +65,7 @@ artifacts:
   - id: RSP-UC-005
     type: use_case
     title: Review planned requirement test coverage
-    status: draft
+    status: approved
     description: The verification engineer links manual and automated test definitions, consults direct and
       descendant coverage and traceability matrices, and reviews structural gaps and their policy dispositions.
     relationships:

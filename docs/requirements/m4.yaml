@@ -3,7 +3,7 @@ artifacts:
 - id: RSP-REQ-228
   type: requirement
   title: Direct eligible test links
-  status: draft
+  status: approved
   milestone: M4
   description: ReqSpindle shall report a requirement as directly covered if and only if at least one approved
     test case has a valid, explicit, resolved verifies relationship to that requirement.
@@ -19,7 +19,7 @@ artifacts:
 - id: RSP-REQ-229
   type: requirement
   title: Execution independence
-  status: draft
+  status: approved
   milestone: M4
   description: ReqSpindle shall keep coverage facts invariant under changes limited to valid execution or implementation
     metadata.
@@ -37,7 +37,7 @@ artifacts:
 - id: RSP-REQ-230
   type: requirement
   title: Descendant coverage
-  status: draft
+  status: approved
   milestone: M4
   description: ReqSpindle shall report unique approved descendant coverage independently of direct coverage
     and policy.
@@ -55,7 +55,7 @@ artifacts:
 - id: RSP-REQ-231
   type: requirement
   title: Reviewable definitions
-  status: draft
+  status: approved
   milestone: M4
   description: The installed engineering guide shall explain reviewable objectives, preconditions, procedures,
     observable outcomes and justification of each verifies link, with single-target and multi-target test definitions.
@@ -71,7 +71,7 @@ artifacts:
 - id: RSP-REQ-232
   type: requirement
   title: Structured implementation references
-  status: draft
+  status: approved
   milestone: M4
   description: ReqSpindle shall accept optional structured executable source references only on schema 0.2
     test cases under the reference contract.
@@ -89,7 +89,7 @@ artifacts:
 - id: RSP-REQ-233
   type: requirement
   title: Coverage policy activation
-  status: draft
+  status: approved
   milestone: M4
   description: ReqSpindle shall evaluate REQUIREMENT_WITHOUT_TEST_COVERAGE once per requirement using the approved
     intrinsic domain and contextual defaults.
@@ -107,7 +107,7 @@ artifacts:
 - id: RSP-REQ-234
   type: requirement
   title: Coverage waiver independence
-  status: draft
+  status: approved
   milestone: M4
   description: ReqSpindle shall apply only exact existing artifact-waiver semantics to coverage violations
     without changing coverage facts.
@@ -127,7 +127,7 @@ artifacts:
 - id: RSP-REQ-235
   type: requirement
   title: Coverage populations
-  status: draft
+  status: approved
   milestone: M4
   description: ReqSpindle shall report exact approved-only coverage counts, uncovered reasons and excluded
     requirement lifecycle counts.
@@ -145,7 +145,7 @@ artifacts:
 - id: RSP-REQ-236
   type: requirement
   title: Filtered requirement coverage
-  status: draft
+  status: approved
   milestone: M4
   description: ReqSpindle shall report scoped coverage and the exact manual-only, automated-only, both and
     uncovered partition of the approved population.
@@ -163,7 +163,7 @@ artifacts:
 - id: RSP-REQ-237
   type: requirement
   title: Requirement-to-test matrix
-  status: draft
+  status: approved
   milestone: M4
   description: ReqSpindle shall preserve each requirement and every explicit valid direct test link in the
     unfiltered test matrix.
@@ -183,7 +183,7 @@ artifacts:
 - id: RSP-REQ-238
   type: requirement
   title: Requirement-to-allocation matrix
-  status: draft
+  status: approved
   milestone: M4
   description: ReqSpindle shall represent explicit allocated_to edges to components and interfaces in the allocation
     matrix.
@@ -203,7 +203,7 @@ artifacts:
 - id: RSP-REQ-239
   type: requirement
   title: Deterministic matrix exports
-  status: draft
+  status: approved
   milestone: M4
   description: ReqSpindle shall produce complete scope-identified, deterministic and safely consumable JSON
     and CSV matrix exports under the draft versioned export contract.
@@ -225,7 +225,7 @@ artifacts:
 - id: RSP-REQ-240
   type: requirement
   title: Bounded matrix consultation
-  status: draft
+  status: approved
   milestone: M4
   description: The portal shall provide an exhaustive default list and a bounded cross-matrix of either matrix
     type over the same authoritative facts.
@@ -247,7 +247,7 @@ artifacts:
 - id: RSP-REQ-241
   type: requirement
   title: Coverage on portal surfaces
-  status: draft
+  status: approved
   milestone: M4
   description: The portal shall expose authoritative coverage at dashboard, requirement catalogue and requirement
     and test detail entry points.
@@ -267,7 +267,7 @@ artifacts:
 - id: RSP-REQ-242
   type: requirement
   title: Implementation reference provenance
-  status: draft
+  status: approved
   milestone: M4
   description: The portal shall present declared implementation references with explicit source navigation
     only under existing provenance authorization.
@@ -285,7 +285,7 @@ artifacts:
 - id: RSP-REQ-243
   type: requirement
   title: Coverage policy health views
-  status: draft
+  status: approved
   milestone: M4
   description: The portal shall expose the evaluator-owned coverage policy outcome, severity and waiver usage,
     including authoritative unused reasons for coverage-rule declarations, independently of diagnostic emission.
@@ -305,7 +305,7 @@ artifacts:
 - id: RSP-REQ-244
   type: requirement
   title: Artifact-centred selection
-  status: draft
+  status: approved
   milestone: M4
   description: ReqSpindle shall select unique requirement IDs by the predefined typed path for each supported
     artifact type.
@@ -327,7 +327,7 @@ artifacts:
 - id: RSP-REQ-245
   type: requirement
   title: Traceability command outcomes
-  status: draft
+  status: approved
   milestone: M4
   description: The traceability command shall expose documented stdout formats and consultation exit categories.
   relationships:
@@ -346,7 +346,7 @@ artifacts:
 - id: RSP-REQ-246
   type: requirement
   title: Mixed artifact versions
-  status: draft
+  status: approved
   milestone: M4
   description: ReqSpindle shall accept schema 0.1 and 0.2 bundles concurrently without rewriting existing inputs.
   relationships:
@@ -363,7 +363,7 @@ artifacts:
 - id: RSP-REQ-247
   type: requirement
   title: Existing public command compatibility
-  status: draft
+  status: approved
   milestone: M4
   description: ReqSpindle shall preserve existing input and CLI compatibility and emit the versioned outputs
     defined by the scoped M4 compatibility and supersession contract.
@@ -389,7 +389,7 @@ artifacts:
 - id: RSP-REQ-248
   type: requirement
   title: Secure bounded consultation
-  status: draft
+  status: approved
   milestone: M4
   description: Traceability shall preserve existing input and output confinement, offline operation and resource-boundary
     guarantees.
@@ -413,7 +413,7 @@ artifacts:
 - id: RSP-REQ-249
   type: requirement
   title: Engineering examples
-  status: draft
+  status: approved
   milestone: M4
   description: The installed engineering guide shall include examples of direct verification across V-model
     levels and of replacing a historical test while preserving its applicable obligations and evidence history.
@@ -431,7 +431,7 @@ artifacts:
 - id: RSP-REQ-250
   type: requirement
   title: Self-hosting closure gate
-  status: draft
+  status: approved
   milestone: M4
   description: M4 acceptance shall require identity-level reconciliation of all approved ReqSpindle requirements
     with effective approved-status coverage policy severity error, exact human-approved waiver disposition
@@ -452,7 +452,7 @@ artifacts:
 - id: RSP-REQ-251
   type: requirement
   title: Independent engineering gates
-  status: draft
+  status: approved
   milestone: M4
   description: The ReqSpindle project shall record distinct human decisions for specification approval, implementation
     authorization, implementation acceptance and release authorization.
@@ -468,7 +468,7 @@ artifacts:
 - id: RSP-REQ-252
   type: requirement
   title: Artifact scope descendant expansion
-  status: draft
+  status: approved
   milestone: M4
   description: ReqSpindle shall optionally expand an artifact-centred requirement scope by all reachable descendant
     requirements, deduplicate canonical IDs and disclose whether expansion was applied.
@@ -484,7 +484,7 @@ artifacts:
 - id: RSP-REQ-253
   type: requirement
   title: Portal detail traceability entry
-  status: draft
+  status: approved
   milestone: M4
   description: The portal shall offer a View traceability entry on every supported artifact detail type that
     opens the corresponding canonical artifact scope.
@@ -500,7 +500,7 @@ artifacts:
 - id: RSP-REQ-254
   type: requirement
   title: Native Windows validate confinement gate
-  status: draft
+  status: approved
   milestone: M4
   description: M4 acceptance shall require applicable passing native Windows validate junction confinement
     evidence or an explicit owner disposition that records the unresolved verification limitation.

@@ -3,7 +3,7 @@ artifacts:
 - id: RSP-TST-214
   type: test_case
   title: Direct eligible test links
-  status: draft
+  status: approved
   milestone: M4
   description: Acceptance objective for RSP-REQ-228. Use isolated versioned fixtures or the specified engineering
     review inputs and record the observed results.
@@ -28,7 +28,7 @@ artifacts:
 - id: RSP-TST-215
   type: test_case
   title: Execution independence
-  status: draft
+  status: approved
   milestone: M4
   description: Acceptance objective for RSP-REQ-229. Use isolated versioned fixtures or the specified engineering
     review inputs and record the observed results.
@@ -52,7 +52,7 @@ artifacts:
 - id: RSP-TST-216
   type: test_case
   title: Descendant coverage
-  status: draft
+  status: approved
   milestone: M4
   description: Acceptance objective for RSP-REQ-230. Use isolated versioned fixtures or the specified engineering
     review inputs and record the observed results.
@@ -73,7 +73,7 @@ artifacts:
 - id: RSP-TST-217
   type: test_case
   title: Reviewable definitions
-  status: draft
+  status: approved
   milestone: M4
   description: Acceptance objective for RSP-REQ-231. Use isolated versioned fixtures or the specified engineering
     review inputs and record the observed results.
@@ -95,7 +95,7 @@ artifacts:
 - id: RSP-TST-218
   type: test_case
   title: Structured implementation references
-  status: draft
+  status: approved
   milestone: M4
   description: Acceptance objective for RSP-REQ-232. Use isolated versioned fixtures or the specified engineering
     review inputs and record the observed results.
@@ -115,7 +115,7 @@ artifacts:
 - id: RSP-TST-219
   type: test_case
   title: Coverage policy activation
-  status: draft
+  status: approved
   milestone: M4
   description: Acceptance objective for RSP-REQ-233. Use isolated versioned fixtures or the specified engineering
     review inputs and record the observed results.
@@ -138,7 +138,7 @@ artifacts:
 - id: RSP-TST-220
   type: test_case
   title: Coverage waiver independence
-  status: draft
+  status: approved
   milestone: M4
   description: Acceptance objective for RSP-REQ-234. Use isolated versioned fixtures or the specified engineering
     review inputs and record the observed results.
@@ -157,7 +157,7 @@ artifacts:
 - id: RSP-TST-221
   type: test_case
   title: Coverage populations
-  status: draft
+  status: approved
   milestone: M4
   description: Acceptance objective for RSP-REQ-235. Use isolated versioned fixtures or the specified engineering
     review inputs and record the observed results.
@@ -179,7 +179,7 @@ artifacts:
 - id: RSP-TST-222
   type: test_case
   title: Filtered requirement coverage
-  status: draft
+  status: approved
   milestone: M4
   description: Acceptance objective for RSP-REQ-236. Use isolated versioned fixtures or the specified engineering
     review inputs and record the observed results.
@@ -200,7 +200,7 @@ artifacts:
 - id: RSP-TST-223
   type: test_case
   title: Requirement-to-test matrix
-  status: draft
+  status: approved
   milestone: M4
   description: Acceptance objective for RSP-REQ-237. Use isolated versioned fixtures or the specified engineering
     review inputs and record the observed results.
@@ -219,7 +219,7 @@ artifacts:
 - id: RSP-TST-224
   type: test_case
   title: Requirement-to-allocation matrix
-  status: draft
+  status: approved
   milestone: M4
   description: Acceptance objective for RSP-REQ-238. Use isolated versioned fixtures or the specified engineering
     review inputs and record the observed results.
@@ -238,7 +238,7 @@ artifacts:
 - id: RSP-TST-225
   type: test_case
   title: Deterministic matrix exports
-  status: draft
+  status: approved
   milestone: M4
   description: Acceptance objective for RSP-REQ-239. Use isolated versioned fixtures or the specified engineering
     review inputs and record the observed results.
@@ -261,7 +261,7 @@ artifacts:
 - id: RSP-TST-226
   type: test_case
   title: Bounded matrix consultation
-  status: draft
+  status: approved
   milestone: M4
   description: Acceptance objective for RSP-REQ-240. Use isolated versioned fixtures or the specified engineering
     review inputs and record the observed results.
@@ -280,7 +280,7 @@ artifacts:
 - id: RSP-TST-227
   type: test_case
   title: Coverage on portal surfaces
-  status: draft
+  status: approved
   milestone: M4
   description: Acceptance objective for RSP-REQ-241. Use isolated versioned fixtures or the specified engineering
     review inputs and record the observed results.
@@ -301,7 +301,7 @@ artifacts:
 - id: RSP-TST-228
   type: test_case
   title: Implementation reference provenance
-  status: draft
+  status: approved
   milestone: M4
   description: Acceptance objective for RSP-REQ-242. Use isolated versioned fixtures or the specified engineering
     review inputs and record the observed results.
@@ -320,7 +320,7 @@ artifacts:
 - id: RSP-TST-229
   type: test_case
   title: Coverage policy health views
-  status: draft
+  status: approved
   milestone: M4
   description: Acceptance objective for RSP-REQ-243. Use isolated versioned fixtures or the specified engineering
     review inputs and record the observed results.
@@ -342,7 +342,7 @@ artifacts:
 - id: RSP-TST-230
   type: test_case
   title: Artifact-centred selection
-  status: draft
+  status: approved
   milestone: M4
   description: Acceptance objective for RSP-REQ-244. Use isolated versioned fixtures or the specified engineering
     review inputs and record the observed results.
@@ -362,7 +362,7 @@ artifacts:
 - id: RSP-TST-231
   type: test_case
   title: Traceability command outcomes
-  status: draft
+  status: approved
   milestone: M4
   description: Acceptance objective for RSP-REQ-245. Use isolated versioned fixtures or the specified engineering
     review inputs and record the observed results.
@@ -383,7 +383,7 @@ artifacts:
 - id: RSP-TST-232
   type: test_case
   title: Mixed artifact versions
-  status: draft
+  status: approved
   milestone: M4
   description: Acceptance objective for RSP-REQ-246. Use isolated versioned fixtures or the specified engineering
     review inputs and record the observed results.
@@ -403,7 +403,7 @@ artifacts:
 - id: RSP-TST-233
   type: test_case
   title: Existing public command compatibility
-  status: draft
+  status: approved
   milestone: M4
   description: Acceptance objective for RSP-REQ-247. Use isolated versioned fixtures or the specified engineering
     review inputs and record the observed results.
@@ -423,7 +423,7 @@ artifacts:
 - id: RSP-TST-234
   type: test_case
   title: Secure bounded consultation
-  status: draft
+  status: approved
   milestone: M4
   description: Acceptance objective for RSP-REQ-248. Use isolated versioned fixtures or the specified engineering
     review inputs and record the observed results.
@@ -444,7 +444,7 @@ artifacts:
 - id: RSP-TST-235
   type: test_case
   title: Engineering examples
-  status: draft
+  status: approved
   milestone: M4
   description: Acceptance objective for RSP-REQ-249. Use isolated versioned fixtures or the specified engineering
     review inputs and record the observed results.
@@ -464,7 +464,7 @@ artifacts:
 - id: RSP-TST-236
   type: test_case
   title: Self-hosting closure gate
-  status: draft
+  status: approved
   milestone: M4
   description: Engineering closure gate review procedure for RSP-REQ-250. Reconcile authoritative facts and
     human approval records.
@@ -485,7 +485,7 @@ artifacts:
 - id: RSP-TST-237
   type: test_case
   title: Independent engineering gates
-  status: draft
+  status: approved
   milestone: M4
   description: Engineering gate review procedure for RSP-REQ-251. Inspect explicit human decision records.
   method: manual
@@ -504,7 +504,7 @@ artifacts:
 - id: RSP-TST-238
   type: test_case
   title: Historical validate outcomes
-  status: draft
+  status: approved
   milestone: M4
   description: 'Acceptance objective: preserve applicable assertions from the historical definition under the
     current contract.'
@@ -541,7 +541,7 @@ artifacts:
 - id: RSP-TST-239
   type: test_case
   title: Retained vocabulary and inert evidence
-  status: draft
+  status: approved
   milestone: M4
   description: 'Acceptance objective: preserve applicable assertions from the historical definition under the
     current contract.'
@@ -572,7 +572,7 @@ artifacts:
 - id: RSP-TST-240
   type: test_case
   title: Fixed validation limits and diagnostic bounds
-  status: draft
+  status: approved
   milestone: M4
   description: 'Acceptance objective: preserve applicable assertions from the historical definition under the
     current contract.'
@@ -605,7 +605,7 @@ artifacts:
 - id: RSP-TST-241
   type: test_case
   title: Artifact scope descendant expansion
-  status: draft
+  status: approved
   milestone: M4
   description: Verification objective for RSP-REQ-252.
   method: automated
@@ -622,7 +622,7 @@ artifacts:
 - id: RSP-TST-242
   type: test_case
   title: Portal detail traceability entry
-  status: draft
+  status: approved
   milestone: M4
   description: Verification objective for RSP-REQ-253.
   method: manual
@@ -641,7 +641,7 @@ artifacts:
 - id: RSP-TST-243
   type: test_case
   title: Native Windows validate confinement gate
-  status: draft
+  status: approved
   milestone: M4
   description: Verification objective for RSP-REQ-254.
   method: manual

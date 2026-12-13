@@ -4,8 +4,8 @@ artifacts:
   - id: RSP-ADR-012
     type: decision
     title: Derive traceability from one authoritative resolved graph
-    status: draft
-    disposition: proposed
+    status: approved
+    disposition: accepted
     description: Project planned coverage and explicit relationship matrices from authoritative graph facts shared by the CLI and Engineering Portal.
     relationships:
       - {type: documents, target: RSP-REQ-228}
