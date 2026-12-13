@@ -107,6 +107,24 @@ Support filtered requirement populations by namespace, milestone, tags, directly
 
 This approval does not authorize implementation or artifact lifecycle changes.
 
+## M4-D08 — Traceability matrices and exports (approved)
+
+On 2026-12-13, Benoît Bouillard, project owner, explicitly approved the M4-D08 proposal (“Oui”) in the functional discussion against decision-register revision `9ae7be1bd18268d582a74f62796b8e102e8e0333`.
+
+ReqSpindle shall generate requirement-to-test and requirement-to-allocation traceability matrices from explicit, valid typed relationships.
+
+Matrices shall preserve requirements without relationships and expose linked artifacts independently of their lifecycle status, while distinguishing eligible test coverage from other traceability links.
+
+The portal shall provide both a scalable list representation and a bounded cross-matrix representation, with filtering and artifact navigation.
+
+Traceability matrices shall support deterministic CSV and JSON exports. Presentation filters shall not alter authoritative coverage or allocation facts.
+
+The list is the default representation; the cross-matrix is bounded and intended for selected populations. Requirement-to-test data includes requirement ID, title and status, directly linked tests and their statuses and eligibility, direct coverage and descendant coverage. Requirement-to-allocation uses only explicit allocated_to edges to components and interfaces, without inherited allocations. Preserve unlinked requirements and links to non-eligible or obsolete artifacts. Reuse D07 requirement population filters and existing portal search, sorting and navigation; support artifact status, test method and level, coverage and allocation target filters. Hiding test columns or links must not change coverage facts.
+
+CSV uses normalized relationship rows, retaining a row with an absent target for requirements without relationships. JSON and CSV exports identify their scope and distinguish complete from filtered exports. Exact export contracts, display limits and CLI interfaces remain to be specified. Prefer reusable internal matrix construction without user-defined matrix engines or additional matrix types in M4.
+
+This approval does not authorize implementation or artifact lifecycle changes.
+
 ## Decision register
 
 | ID | Topic | Status |
@@ -117,7 +135,7 @@ This approval does not authorize implementation or artifact lifecycle changes.
 | M4-D05 | Automated test source references | Approved |
 | M4-D06 | Policies, severities and waivers | Approved |
 | M4-D07 | Indicators and calculation populations | Approved |
-| M4-D08 | Traceability matrices and exports | Pending |
+| M4-D08 | Traceability matrices and exports | Approved |
 | M4-D09 | Portal integration | Pending |
 | M4-D10 | CLI and format compatibility | Pending |
 | M4-D11 | Historical test transitions | Pending |
