@@ -204,6 +204,26 @@ Add a test-replacement example to the engineering guide alongside the V-model ex
 
 This approval establishes the process and acceptance criterion, not approval of any particular successor, waiver, obsolescence, configuration edit or implementation.
 
+## M4-D12 — Final requirements and acceptance criteria (approved)
+
+On 2026-12-13, Benoît Bouillard, project owner, explicitly approved M4-D12 (“Oui”) in the functional discussion against decision-register revision `2776aabe3708a7e39a8e8e70575926a6861bff05`.
+
+The M4 functional specification shall be derived from the approved M4 decisions and maintain explicit traceability between requirements, use cases, architecture and test definitions.
+
+Functional acceptance criteria shall cover normal behavior, boundary conditions, failure cases, compatibility, security and the independence of coverage from execution evidence.
+
+Specification approval, implementation authorization, implementation acceptance and release authorization shall remain distinct engineering gates.
+
+Retain RSP-REQ-024–027 as high-level requirements and derive independently verifiable detailed obligations, with appropriate links to existing cross-cutting requirements, use cases and architectural components. Inventory existing IDs before assigning new ones; never reuse IDs. Prepare draft specification artifacts and acceptance definitions in English. Review UC-005, UC-008, UC-018, UC-019 and ADR-004 in accordance with the approved scope and lifecycle rules.
+
+The preliminary acceptance families are: direct coverage; test eligibility and lifecycle; decomposition; test definition structure and compatibility; implementation references; policy activation and severity; waivers and coverage independence; counts and assessment populations; filtered populations and method breakdown; requirement-to-test matrix; requirement-to-allocation matrix; CSV/JSON exports; portal integration; artifact-ID selection; CLI and exit/error behavior; format compatibility and mixed versions; security, determinism and resource boundaries; independence from execution evidence; documentation and engineering examples. Group or subdivide these into appropriate test definitions based on independently verifiable obligations. Include synthetic fixtures for lifecycle transitions, multiple relationships, decomposition, allocation, waivers, ID selection and inert execution evidence.
+
+Proposed documentation organization: docs/requirements/m4.yaml, docs/architecture/m4-traceability.md, tests/acceptance/m4.yaml, followed by docs/planning/m4-implementation-plan.md, versioned schemas and updated engineering/CLI guides. Exact file subdivision, acceptance case IDs and release version remain subject to later review.
+
+The next step is draft functional specification authoring, followed by independent specification review, correction and explicit human baseline approval. Detailed design and implementation planning, independent plan review and explicit implementation authorization follow separately. Implementation verification includes applicable M1–M3.2 regressions, M4 acceptance tests, historical test transitions and self-hosting coverage closure per D11. Preserve the existing independent final review, human acceptance, integration and separate release/publication authorization gates. Document unresolved limitations and dispositions.
+
+All twelve functional decisions are now owner-approved. This closes the functional decision discussion, not specification approval. No implementation, artifact status transitions, individual waivers or release are authorized by this decision.
+
 ## Decision register
 
 | ID | Topic | Status |
@@ -218,6 +238,6 @@ This approval establishes the process and acceptance criterion, not approval of 
 | M4-D09 | Portal integration | Approved |
 | M4-D10 | CLI and format compatibility | Approved |
 | M4-D11 | Historical test transitions | Approved |
-| M4-D12 | Final requirements and acceptance criteria | Pending |
+| M4-D12 | Final requirements and acceptance criteria | Approved |
 
 Detailed decisions require explicit human approval. Specification approval and implementation authorization remain separate gates.
