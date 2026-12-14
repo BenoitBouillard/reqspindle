@@ -86,6 +86,21 @@ local Git checkout. Keep the existing single source entry, set its path to
 `.`, and declare the namespaces that the checkout owns. The source key must
 match the key in the integration configuration.
 
+For a synthetic system source, place this configuration in
+`controller-system/reqspindle.yaml`. Use matching keys and distinct owned
+namespaces for the server and firmware.
+
+```yaml
+config_version: "0.4"
+context: federated-source
+project: Controller system
+sources:
+  - key: system
+    path: .
+    namespaces: [SYS, AUX]
+    include: [records/*.yaml]
+```
+
 Place a separate `reqspindle.yaml` in the integration directory. For example:
 
 ```yaml
@@ -102,11 +117,16 @@ All declared roots are required. Relative paths start at the integration
 directory. Each source supplies its own selectors, policies and waivers. Transfer
 a whole namespace by moving its records and ownership together. Existing artifact
 IDs and authored typed references continue to identify the transferred records.
+For example, to transfer SYS to the server, keep AUX in the system
+configuration, add SYS to the server configuration, and move all SYS records
+into files selected by the server. Validate the integration after changing
+both configurations, then query the moved ID and compare source ownership.
 
 ```sh
 reqspindle validate --project integration --source system --format json
 reqspindle policies --project integration --source server
 reqspindle traceability --project integration --source system --matrix source-verification --format json
+reqspindle next-id --project controller-firmware --type requirement --namespace FW
 ```
 
 Validation filters displayed diagnostics after collection. Traceability filters
@@ -135,6 +155,20 @@ integration config. Each source authorizes its own resource paths and committed
 source link templates. The Sources page shows observed revisions, workspace
 state, collection outcomes and directed source dependencies. Serve output
 statically over HTTP, including on nested routes.
+
+```sh
+reqspindle build --project controller-firmware --output-dir build/local --format json
+reqspindle build --project integration --output-dir build/unified --format json --require-publishable
+```
+
+In CI, keep the validation and build result files outside selected engineering
+inputs. Check the process exit and the indicated validation, generation and
+publication states. Use a fresh output directory for each build. Local
+consultation can succeed with external references and unavailable global
+coverage. A source-local portal is ineligible for official federation
+publication. On Linux and macOS, agents can rehearse these commands with
+independently committed local fixtures and an integration directory outside
+Git. Existing standalone projects can keep their current configuration.
 
 Official federation publication requires complete collection, known clean
 sources and the selected publication policy. A complete invalid collection can
