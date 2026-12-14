@@ -30,3 +30,17 @@ On 2026-12-14, the project owner selected option B ("Plutôt B pour rester pragm
 This decision relaxes the location restriction, not the security boundary within each admitted source. Existing confined collection, safe Git inspection and resource limits remain applicable; precise root admission, redirection, duplicate or overlapping root handling and failure behavior are to be specified. Local source configurations do not acquire authority to discover additional repositories implicitly.
 
 This approval is a functional decision, not approval of a complete security contract, specification or implementation authorization.
+
+## M5-D03 — Exclusive namespace ownership (approved)
+
+On 2026-12-14, the project owner selected option B ("Ok, donc B") in the functional discussion against revision `30439953ee78d0471f9a71b4f9bb0dda7f69b7e5`, following clarification of cross-repository reading and relationships.
+
+- A source repository may own multiple namespaces; each namespace has exactly one owning source within a complete federated project. The local engineering configuration declares owned namespaces.
+- An artifact declaration must belong to a namespace owned by its source. Detect conflicting namespace ownership during global validation.
+- Namespace ownership restricts artifact declarations, not consultation or relationship targets. All collected artifacts are available through the unified graph, and existing typed relationships can cross namespace and repository boundaries.
+- Namespace ownership is not a filesystem or Git write-permission mechanism. The federation determines which repositories are collected.
+- Exclusive ownership permits local candidate-ID discovery without inspecting other repositories; the exact multi-source next-id interface and behavior remain subject to a subsequent decision.
+
+Explicit dependency declarations versus dependency information derived from authored relationships were discussed; the latter was proposed to avoid redundant configuration. The final dependency and incomplete-collection semantics remain open. Global identifier uniqueness, diagnostic details and configuration format are addressed separately.
+
+This is functional decision approval only, not specification approval or implementation authorization.
