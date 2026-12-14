@@ -46,8 +46,7 @@ try {
   const leaks = [];
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
-  await context.route("**/*", route => {
-    if (route.request().url().startsWith(url + "/")) return route.continue();
+  await context.route(target => !target.href.startsWith(url + "/"), route => {
     leaks.push(route.request().url());
     return route.abort();
   });

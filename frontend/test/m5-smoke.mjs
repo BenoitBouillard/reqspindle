@@ -36,9 +36,8 @@ const browser = await chromium.launch({executablePath: process.env.CHROME_BIN, a
 try {
   const context = await browser.newContext({acceptDownloads: true, viewport: {width: 760, height: 900}});
   const requests = [], errors = [];
-  await context.route("**/*", route => {
+  await context.route(target => target.origin !== origin, route => {
     const target = route.request().url();
-    if (new URL(target).origin === origin) return route.continue();
     requests.push(target);
     return route.abort();
   });

@@ -499,8 +499,7 @@ try {
       colorScheme: prefix ? "dark" : "light", viewport: {width: prefix ? 390 : 1120, height: 900},
     });
     try {
-      await context.route("**/*", route => {
-        if (new URL(route.request().url()).origin === origin) return route.continue();
+      await context.route(target => target.origin !== origin, route => {
         external.push(route.request().url());
         return route.abort();
       });
