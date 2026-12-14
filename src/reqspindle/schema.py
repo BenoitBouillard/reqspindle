@@ -11,10 +11,15 @@ from rfc3339_validator import validate_rfc3339
 from rfc3986_validator import validate_rfc3986
 
 from .references import safe_implementation_path, safe_implementation_selector
+from .report import InstalledSchemaError
 
 
 def _load_schema(name):
-    return json.loads(files("reqspindle").joinpath("schemas", f"{name}.schema.json").read_bytes())
+    try:
+        raw = files("reqspindle").joinpath("schemas", f"{name}.schema.json").read_bytes()
+        return json.loads(raw)
+    except (OSError, ValueError) as exc:
+        raise InstalledSchemaError from exc
 
 
 VERSIONED_SCHEMAS = {

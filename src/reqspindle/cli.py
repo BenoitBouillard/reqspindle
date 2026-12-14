@@ -7,7 +7,7 @@ import os
 from pathlib import Path
 import sys
 
-from .report import render_json
+from .report import InstalledSchemaError, render_json
 from .transport import deliver
 
 
@@ -109,6 +109,14 @@ def main(argv=None):
     if options.command == "validate" and options.verbose and options.format == "json":
         parser.error("--verbose is only available for text output")
 
+    try:
+        return dispatch(options, parser, trace)
+    except InstalledSchemaError:
+        print("Installed engineering schemas are unavailable.", file=sys.stderr, flush=True)
+        return 2
+
+
+def dispatch(options, parser, trace):
     if options.command == "traceability":
         from .traceability import cli_scope, command
 

@@ -2,8 +2,11 @@
 
 from collections import Counter
 import json
+import os
 from pathlib import Path
+import shutil
 import subprocess
+import sys
 import sysconfig
 
 import pytest
@@ -126,3 +129,19 @@ def test_installed_next_id_retains_the_original_contract(project_factory):
     data = json.loads(proc.stdout)
     assert data["report_version"] == "0.1"
     assert data["candidate_id"] == "DEMO-TST-403"
+
+
+def test_missing_installed_schema_is_an_operational_failure(tmp_path):
+    import reqspindle
+
+    installed = Path(reqspindle.__file__).parent
+    isolated = tmp_path / "reqspindle"
+    shutil.copytree(installed, isolated)
+    (isolated / "schemas" / "artifacts-0.2.schema.json").unlink()
+    result = subprocess.run(
+        [sys.executable, "-m", "reqspindle", "validate", "--format", "json"],
+        cwd=tmp_path, env={**os.environ, "PYTHONPATH": str(tmp_path)}, capture_output=True,
+    )
+    assert result.returncode == 2
+    assert result.stdout == b""
+    assert result.stderr == b"Installed engineering schemas are unavailable.\n"
