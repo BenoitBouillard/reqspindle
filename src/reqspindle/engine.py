@@ -3,9 +3,9 @@
 from contextlib import ExitStack
 from pathlib import Path
 
-from .configuration import resolve_configuration
+from .configuration import CONFIG_PATH, read_common, resolve_engineering
 from .decomposition import check_cycles
-from .evaluation import DiscoveryOutcome, Evaluation, evaluate_resolved_stages, evaluate_stages
+from .evaluation import DiscoveryOutcome, Evaluation, evaluate_resolved_stages
 from .filesystem import TOTAL_LIMIT, discover, open_directory, read_input
 from .git_source import inspect
 from .graph import Collection, envelope
@@ -99,26 +99,33 @@ def authorize(project, stack, run):
     return None
 
 
-def inspect_policies(project):
+class SourceSelectionError(ValueError):
+    pass
+
+
+def inspect_policies(project, sources=()):
     run = Evaluation()
     try:
         with ExitStack() as stack:
             root = authorize(project, stack, run)
             if root is not None:
-                run.configuration = resolve_configuration(root, run)
+                evaluate_context(root, run, stack, settings_only=True, sources=sources)
+    except SourceSelectionError:
+        raise
     except Exception:
         run.add("INTERNAL_FAILURE")
     return run.snapshot()
 
 
-def validate_project(project):
+def validate_project(project, sources=()):
     run = Evaluation()
     try:
         with ExitStack() as stack:
             root = authorize(project, stack, run)
             if root is not None:
-                evaluate_stages(run, root, resolve_configuration, inspect_source, discover_paths,
-                                collect_graph, check_cycles, evaluate_policies)
+                evaluate_context(root, run, stack, sources=sources)
+    except SourceSelectionError:
+        raise
     except Exception:
         # Cleanup failure after completed evaluation is a restitution failure:
         # retain completed policy state and use the fixed recovery diagnostic.
@@ -127,6 +134,34 @@ def validate_project(project):
             return snapshot, True
         run.add("INTERNAL_FAILURE")
     return run.snapshot(), False
+
+
+def evaluate_context(root, run, stack, *, settings_only=False, sources=()):
+    try:
+        common = read_common(root)
+        if sources and (common.context != "federated-project"
+                        or not set(sources) <= common.document["sources"].keys()):
+            raise SourceSelectionError("Select declared --source keys in a federated project.")
+        if common.context != "standalone":
+            from .federation import collect_federation
+            from .federated_graph import evaluate_graph
+
+            bindings = collect_federation(root, common, run, stack, settings_only=settings_only)
+            if not settings_only:
+                evaluate_graph(run)
+            return bindings
+        run.configuration = resolve_engineering(common)
+    except FileNotFoundError:
+        run.add("CONFIG_MISSING", location(None, CONFIG_PATH))
+    except Problem as exc:
+        run.add(str(exc), location(None, exc.path or CONFIG_PATH))
+    except OSError:
+        run.add("INPUT_UNREADABLE", location(None, CONFIG_PATH))
+    else:
+        if not settings_only:
+            evaluate_resolved_stages(run, root, inspect_source, discover_paths,
+                                     collect_graph, check_cycles, evaluate_policies)
+    return None
 
 
 def evaluate_resolved(root, resolved, run):

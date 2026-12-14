@@ -18,6 +18,7 @@ from .transport import write_all
 TEST_MATRIX = "requirement-to-test"
 ALLOCATION_MATRIX = "requirement-to-allocation"
 ID_TYPES = ("actor", "use_case", "requirement", "component", "interface", "test_case", "risk", "decision")
+SOURCE_MATRIX = "source-verification"
 FACETS = ("namespace", "milestone", "tag", "allocated_to", "addresses")
 CSV_HEADER = (
     "record_kind", "metadata", "requirement_id", "requirement_title", "requirement_status",
@@ -69,6 +70,8 @@ class Matrix:
         self.matrix = matrix
         self.scope = scope
         self.records = {entry["record"]["id"]: entry["record"] for entry in self.graph["artifacts"]}
+        self.owners = {entry["record"]["id"]: entry["location"]["source"] for entry in self.graph["artifacts"]}
+        self.selected_owners = set(scope.get("sources", ()))
         self.facets = {key: set(values) for key, values in scope["population"].items()}
 
     def incoming(self, identity, relation):
@@ -104,7 +107,8 @@ class Matrix:
         record = self.records[identity]
         facets = self.facets
         return (
-            (not facets["namespace"] or identity.split("-", 1)[0] in facets["namespace"])
+            (not self.selected_owners or self.owners[identity] in self.selected_owners)
+            and (not facets["namespace"] or identity.split("-", 1)[0] in facets["namespace"])
             and (not facets["milestone"] or record.get("milestone") in facets["milestone"])
             and (not facets["tag"] or not facets["tag"].isdisjoint(record.get("tags", ())))
             and (not facets["allocated_to"] or not facets["allocated_to"].isdisjoint(
@@ -158,7 +162,7 @@ class Matrix:
                             candidates.add(child)
                             queue.append(child)
         for identity in self.facts:
-            if identity not in candidates:
+            if identity not in candidates or (self.selected_owners and self.owners[identity] not in self.selected_owners):
                 continue
             record = self.records[identity]
             facets = self.facets
@@ -386,9 +390,20 @@ def deliver_matrix(snapshot, project, scope, matrix, fmt, show_coverage, write):
 
 
 def command(options, scope, write, error):
+    from .engine import SourceSelectionError
+
     project = options.project or Path(".")
     try:
-        snapshot, cleanup_failed = validate_project(project)
+        sources = getattr(options, "source", None) or ()
+        selected = validate_project(project, sources) if sources else validate_project(project)
+        snapshot, cleanup_failed = selected
+        if snapshot.federation is not None and not cleanup_failed:
+            from .federated_trace import deliver_query
+
+            return deliver_query(snapshot, options, scope, project, write, error)
+        if options.matrix == SOURCE_MATRIX and not cleanup_failed and snapshot.configuration is not None:
+            error("Select a federated project or source for the source-verification matrix.")
+            return 2
         if cleanup_failed or snapshot.operational:
             error("Traceability could not complete project evaluation.")
             return 2
@@ -401,6 +416,9 @@ def command(options, scope, write, error):
             return 1
         deliver_matrix(snapshot, project, scope, matrix, options.format or "text",
                        options.coverage, write)
+    except SourceSelectionError as exc:
+        error(str(exc))
+        return 2
     except Exception:
         error("Traceability output could not be delivered.")
         return 2

@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass
 
-from .report import MESSAGES
+from .report import FEDERATION_MESSAGES, MESSAGES
 
 STATUSES = ("draft", "in_review", "approved", "obsolete")
 HYGIENE = "WAIVER_UNUSED"
@@ -117,7 +117,7 @@ POLICIES = tuple(sorted((
 MESSAGES.update((rule.code, rule.description) for rule in POLICIES)
 
 
-def catalogue():
+def catalogue(*, federated=False):
     invariants = [
         Rule(code, "integrity", unit,
              "Maximal cyclic groups of requirements connected by derives_from."
@@ -127,6 +127,12 @@ def catalogue():
              if code == "NO_ARTIFACTS" else MESSAGES[code], ((None, "error"),))
         for unit, codes in INTEGRITY.items() for code in codes
     ]
+    if federated:
+        invariants.extend(
+            Rule(code, "integrity", "project", "Mandatory project integrity check.",
+                 message, ((None, "error"),))
+            for code, message in FEDERATION_MESSAGES.items()
+        )
     return [rule.metadata() for rule in sorted((*invariants, *POLICIES), key=lambda rule: rule.code)]
 
 

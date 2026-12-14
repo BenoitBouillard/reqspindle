@@ -173,8 +173,12 @@ def configuration_fields(config):
     }
 
 
-def validation_report(snapshot, recovery=False):
+def validation_report(snapshot, recovery=False, selected=()):
     diagnostics = [RECOVERY] if recovery else select_diagnostics(snapshot.diagnostics)
+    if snapshot.federation is not None:
+        from .federated_report import reports
+
+        return reports("validate", snapshot, diagnostics, recovery, selected)
     return _validation_report(snapshot, diagnostics, recovery)
 
 
@@ -209,19 +213,27 @@ def _validation_report(snapshot, diagnostics, recovery):
     }
 
 
-def discovery_report(command, snapshot, catalogue=None, recovery=False):
+def discovery_report(command, snapshot, catalogue=None, recovery=False, selected=(), installed=False):
     diagnostics = [RECOVERY] if recovery else select_diagnostics(snapshot.diagnostics)
+    if snapshot.federation is not None:
+        from .federated_report import reports
+
+        return reports(command, snapshot, diagnostics, recovery, selected)
     code = 2 if recovery or snapshot.operational else int(bool(snapshot.errors))
     fields = configuration_fields(snapshot.configuration if not code else None)
     if command == "rules":
         fields = {"rules": catalogue if not code else None}
     return code, {
-        f"{command}_version": "0.2", "tool_version": version("reqspindle"),
+        f"{command}_version": "0.3" if installed else "0.2", "tool_version": version("reqspindle"),
         "status": STATUS[code], "diagnostics": diagnostics, **fields,
     }
 
 
 def render_m2_text(payload, *, verbose=False):
+    if "context" in payload:
+        from .federated_report import render_text
+
+        return render_text(payload)
     lines = [payload["status"].capitalize()]
     if "project" in payload and payload["project"] is not None:
         lines.append(payload["project"])

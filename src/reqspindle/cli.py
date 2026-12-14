@@ -5,6 +5,7 @@ from functools import partial
 from importlib.metadata import version
 import os
 from pathlib import Path
+import re
 import sys
 
 from .report import InstalledSchemaError, render_json
@@ -57,6 +58,7 @@ def main(argv=None):
         command = commands.add_parser(name, allow_abbrev=False)
         if name != "rules":
             command.add_argument("--project", action=Once, type=Path)
+            command.add_argument("--source", action="append")
         command.add_argument("--format", action=Once, choices=("text", "json"))
         if name == "validate":
             command.add_argument("--verbose", action=OnceFlag, const=True,
@@ -64,7 +66,8 @@ def main(argv=None):
     trace = commands.add_parser("traceability", allow_abbrev=False)
     trace.add_argument("--project", action=Once, type=Path)
     trace.add_argument("--matrix", action=Once,
-                       choices=("requirement-to-test", "requirement-to-allocation"))
+                       choices=("requirement-to-test", "requirement-to-allocation", "source-verification"))
+    trace.add_argument("--source", action="append")
     trace.add_argument("--format", action=Once, choices=("text", "csv", "json"))
     trace.add_argument("--id", action=Once)
     trace.add_argument("--include-descendants", action=OnceFlag, const=True)
@@ -117,6 +120,9 @@ def main(argv=None):
 
 
 def dispatch(options, parser, trace):
+    sources = getattr(options, "source", None) or ()
+    if any(not re.fullmatch(r"[a-z][a-z0-9-]*", source) for source in sources):
+        parser.error("Select canonical --source keys.")
     if options.command == "traceability":
         from .traceability import cli_scope, command
 
@@ -163,29 +169,37 @@ def dispatch(options, parser, trace):
                              encode=render_json if options.format == "json" else render_text)
 
     from .evaluation import Evaluation
+    from .engine import SourceSelectionError
+    from .federated_report import encode as versioned_json
     from .restitution import discovery_report, render_m2_text, validation_report
 
-    encode = render_json if options.format == "json" else render_m2_text
+    encode = versioned_json if options.format == "json" else render_m2_text
     if options.command == "validate":
         if options.verbose:
             encode = partial(render_m2_text, verbose=True)
         from .engine import validate_project
 
-        snapshot, cleanup_failed = validate_project(options.project or Path("."))
-        build = partial(validation_report, snapshot, recovery=cleanup_failed)
-        recover = partial(validation_report, snapshot, recovery=True)
+        try:
+            snapshot, cleanup_failed = validate_project(options.project or Path("."), sources)
+        except SourceSelectionError as exc:
+            parser.error(str(exc))
+        build = partial(validation_report, snapshot, recovery=cleanup_failed, selected=sources)
+        recover = partial(validation_report, snapshot, recovery=True, selected=sources)
         if cleanup_failed:
             return deliver(build, None, encode, raw_stdout)
     elif options.command == "policies":
         from .engine import inspect_policies
 
-        snapshot = inspect_policies(options.project or Path("."))
-        build = partial(discovery_report, "policies", snapshot)
-        recover = partial(discovery_report, "policies", snapshot, recovery=True)
+        try:
+            snapshot = inspect_policies(options.project or Path("."), sources)
+        except SourceSelectionError as exc:
+            parser.error(str(exc))
+        build = partial(discovery_report, "policies", snapshot, selected=sources)
+        recover = partial(discovery_report, "policies", snapshot, recovery=True, selected=sources)
     else:
         from .rules import catalogue
 
         snapshot = Evaluation().snapshot()
-        build = lambda: discovery_report("rules", snapshot, catalogue())
-        recover = partial(discovery_report, "rules", snapshot, recovery=True)
+        build = lambda: discovery_report("rules", snapshot, catalogue(federated=True), installed=True)
+        recover = partial(discovery_report, "rules", snapshot, recovery=True, installed=True)
     return deliver(build, recover, encode, raw_stdout)

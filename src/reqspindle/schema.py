@@ -30,6 +30,7 @@ VERSIONED_SCHEMAS = {
         ("report", "0.1"), ("report", "0.2"), ("report", "0.3"),
         ("rules", "0.1"), ("rules", "0.2"), ("policies", "0.1"), ("policies", "0.2"),
         ("build-result", "0.1"), ("build-result", "0.2"), ("next-id-report", "0.1"),
+        ("report", "0.4"), ("policies", "0.3"), ("rules", "0.3"), ("traceability", "0.2"),
     )
 }
 SCHEMAS = {kind: VERSIONED_SCHEMAS[kind, "0.1"] for kind in ("artifacts", "config", "report")}

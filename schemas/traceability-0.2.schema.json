@@ -1,0 +1,678 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reqspindle.invalid/schema/traceability-0.2.schema.json",
+  "type": "object",
+  "properties": {
+    "traceability_version": {
+      "const": "0.2"
+    },
+    "tool_version": {
+      "$ref": "https://reqspindle.invalid/planning/m4/traceability-0.1.schema.json#/properties/tool_version"
+    },
+    "project": {
+      "type": "string"
+    },
+    "context": {
+      "enum": [
+        "federated-source",
+        "federated-project"
+      ]
+    },
+    "matrix": {
+      "enum": [
+        "requirement-to-test",
+        "requirement-to-allocation",
+        "source-verification"
+      ]
+    },
+    "outcome": {
+      "enum": [
+        "success",
+        "unavailable",
+        "collection_invalid",
+        "collection_failed"
+      ]
+    },
+    "reason": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "collection_complete": {
+      "type": "boolean"
+    },
+    "projection": {
+      "enum": [
+        "authoritative",
+        "observed",
+        "unavailable"
+      ]
+    },
+    "coverage": {
+      "enum": [
+        "authoritative",
+        "unavailable"
+      ]
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "$ref": "https://reqspindle.invalid/planning/m4/traceability-0.1.schema.json#/properties/scope/properties/kind"
+        },
+        "id": {
+          "$ref": "https://reqspindle.invalid/planning/m4/traceability-0.1.schema.json#/properties/scope/properties/id"
+        },
+        "include_descendants": {
+          "$ref": "https://reqspindle.invalid/planning/m4/traceability-0.1.schema.json#/properties/scope/properties/include_descendants"
+        },
+        "population": {
+          "$ref": "https://reqspindle.invalid/planning/m4/traceability-0.1.schema.json#/properties/scope/properties/population"
+        },
+        "rows": {
+          "$ref": "https://reqspindle.invalid/planning/m4/traceability-0.1.schema.json#/properties/scope/properties/rows"
+        },
+        "targets": {
+          "$ref": "https://reqspindle.invalid/planning/m4/traceability-0.1.schema.json#/properties/scope/properties/targets"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "include_descendants",
+        "population",
+        "rows",
+        "targets",
+        "sources"
+      ],
+      "additionalProperties": false
+    },
+    "sources": {
+      "$ref": "https://reqspindle.invalid/schema/report-0.4.schema.json#/properties/sources"
+    },
+    "requirement_owners": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
+      },
+      "uniqueItems": true
+    },
+    "target_owners": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
+      },
+      "uniqueItems": true
+    },
+    "global_coverage": {
+      "oneOf": [
+        {
+          "$ref": "https://reqspindle.invalid/planning/m4/traceability-0.1.schema.json#/properties/global_coverage"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "scoped_coverage": {
+      "oneOf": [
+        {
+          "$ref": "https://reqspindle.invalid/planning/m4/traceability-0.1.schema.json#/properties/scoped_coverage"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "requirements": {
+      "oneOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "$ref": "https://reqspindle.invalid/planning/m4/traceability-0.1.schema.json#/properties/requirements/items/properties/id"
+              },
+              "title": {
+                "$ref": "https://reqspindle.invalid/planning/m4/traceability-0.1.schema.json#/properties/requirements/items/properties/title"
+              },
+              "status": {
+                "$ref": "https://reqspindle.invalid/planning/m4/traceability-0.1.schema.json#/properties/requirements/items/properties/status"
+              },
+              "assessed": {
+                "oneOf": [
+                  {
+                    "$ref": "https://reqspindle.invalid/planning/m4/traceability-0.1.schema.json#/properties/requirements/items/properties/assessed"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "direct_covered": {
+                "oneOf": [
+                  {
+                    "$ref": "https://reqspindle.invalid/planning/m4/traceability-0.1.schema.json#/properties/requirements/items/properties/direct_covered"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "descendant_coverage": {
+                "oneOf": [
+                  {
+                    "$ref": "https://reqspindle.invalid/planning/m4/traceability-0.1.schema.json#/properties/requirements/items/properties/descendant_coverage"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "target_count": {
+                "oneOf": [
+                  {
+                    "$ref": "https://reqspindle.invalid/planning/m4/traceability-0.1.schema.json#/properties/requirements/items/properties/target_count"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "source": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
+              },
+              "targets": {
+                "type": "array",
+                "items": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "pattern": "^[A-Z][A-Z0-9]*-(?:TST)-(?:00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})(?![\\s\\S])"
+                        },
+                        "title": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "type": {
+                          "const": "test_case"
+                        },
+                        "status": {
+                          "enum": [
+                            "draft",
+                            "in_review",
+                            "approved",
+                            "obsolete"
+                          ]
+                        },
+                        "method": {
+                          "enum": [
+                            "manual",
+                            "automated"
+                          ]
+                        },
+                        "level": {
+                          "enum": [
+                            "unit",
+                            "integration",
+                            "system",
+                            "acceptance",
+                            "production"
+                          ]
+                        },
+                        "eligible": {
+                          "type": "boolean"
+                        },
+                        "source": {
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "title",
+                        "type",
+                        "status",
+                        "method",
+                        "level",
+                        "eligible",
+                        "source"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "pattern": "^[A-Z][A-Z0-9]*-(?:CMP)-(?:00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})(?![\\s\\S])"
+                        },
+                        "title": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "type": {
+                          "const": "component"
+                        },
+                        "status": {
+                          "enum": [
+                            "draft",
+                            "in_review",
+                            "approved",
+                            "obsolete"
+                          ]
+                        },
+                        "method": {
+                          "const": null
+                        },
+                        "level": {
+                          "const": null
+                        },
+                        "eligible": {
+                          "const": null
+                        },
+                        "source": {
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "title",
+                        "type",
+                        "status",
+                        "method",
+                        "level",
+                        "eligible",
+                        "source"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "pattern": "^[A-Z][A-Z0-9]*-(?:IFC)-(?:00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})(?![\\s\\S])"
+                        },
+                        "title": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "type": {
+                          "const": "interface"
+                        },
+                        "status": {
+                          "enum": [
+                            "draft",
+                            "in_review",
+                            "approved",
+                            "obsolete"
+                          ]
+                        },
+                        "method": {
+                          "const": null
+                        },
+                        "level": {
+                          "const": null
+                        },
+                        "eligible": {
+                          "const": null
+                        },
+                        "source": {
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "title",
+                        "type",
+                        "status",
+                        "method",
+                        "level",
+                        "eligible",
+                        "source"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              }
+            },
+            "required": [
+              "id",
+              "title",
+              "status",
+              "assessed",
+              "direct_covered",
+              "descendant_coverage",
+              "target_count",
+              "source",
+              "targets"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "observed_requirements": {
+      "oneOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "$ref": "https://reqspindle.invalid/planning/m4/traceability-0.1.schema.json#/properties/requirements/items/properties/id"
+              },
+              "title": {
+                "$ref": "https://reqspindle.invalid/planning/m4/traceability-0.1.schema.json#/properties/requirements/items/properties/title"
+              },
+              "status": {
+                "$ref": "https://reqspindle.invalid/planning/m4/traceability-0.1.schema.json#/properties/requirements/items/properties/status"
+              },
+              "assessed": {
+                "oneOf": [
+                  {
+                    "$ref": "https://reqspindle.invalid/planning/m4/traceability-0.1.schema.json#/properties/requirements/items/properties/assessed"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "direct_covered": {
+                "oneOf": [
+                  {
+                    "$ref": "https://reqspindle.invalid/planning/m4/traceability-0.1.schema.json#/properties/requirements/items/properties/direct_covered"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "descendant_coverage": {
+                "oneOf": [
+                  {
+                    "$ref": "https://reqspindle.invalid/planning/m4/traceability-0.1.schema.json#/properties/requirements/items/properties/descendant_coverage"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "target_count": {
+                "oneOf": [
+                  {
+                    "$ref": "https://reqspindle.invalid/planning/m4/traceability-0.1.schema.json#/properties/requirements/items/properties/target_count"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "source": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
+              },
+              "targets": {
+                "type": "array",
+                "items": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "pattern": "^[A-Z][A-Z0-9]*-(?:TST)-(?:00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})(?![\\s\\S])"
+                        },
+                        "title": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "type": {
+                          "const": "test_case"
+                        },
+                        "status": {
+                          "enum": [
+                            "draft",
+                            "in_review",
+                            "approved",
+                            "obsolete"
+                          ]
+                        },
+                        "method": {
+                          "enum": [
+                            "manual",
+                            "automated"
+                          ]
+                        },
+                        "level": {
+                          "enum": [
+                            "unit",
+                            "integration",
+                            "system",
+                            "acceptance",
+                            "production"
+                          ]
+                        },
+                        "eligible": {
+                          "type": "boolean"
+                        },
+                        "source": {
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "title",
+                        "type",
+                        "status",
+                        "method",
+                        "level",
+                        "eligible",
+                        "source"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "pattern": "^[A-Z][A-Z0-9]*-(?:CMP)-(?:00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})(?![\\s\\S])"
+                        },
+                        "title": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "type": {
+                          "const": "component"
+                        },
+                        "status": {
+                          "enum": [
+                            "draft",
+                            "in_review",
+                            "approved",
+                            "obsolete"
+                          ]
+                        },
+                        "method": {
+                          "const": null
+                        },
+                        "level": {
+                          "const": null
+                        },
+                        "eligible": {
+                          "const": null
+                        },
+                        "source": {
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "title",
+                        "type",
+                        "status",
+                        "method",
+                        "level",
+                        "eligible",
+                        "source"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "pattern": "^[A-Z][A-Z0-9]*-(?:IFC)-(?:00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})(?![\\s\\S])"
+                        },
+                        "title": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "type": {
+                          "const": "interface"
+                        },
+                        "status": {
+                          "enum": [
+                            "draft",
+                            "in_review",
+                            "approved",
+                            "obsolete"
+                          ]
+                        },
+                        "method": {
+                          "const": null
+                        },
+                        "level": {
+                          "const": null
+                        },
+                        "eligible": {
+                          "const": null
+                        },
+                        "source": {
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "title",
+                        "type",
+                        "status",
+                        "method",
+                        "level",
+                        "eligible",
+                        "source"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              }
+            },
+            "required": [
+              "id",
+              "title",
+              "status",
+              "assessed",
+              "direct_covered",
+              "descendant_coverage",
+              "target_count",
+              "source",
+              "targets"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "source_pairs": {
+      "oneOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "requirement_source": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
+              },
+              "test_source": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "requirement_source",
+              "test_source",
+              "count"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "traceability_version",
+    "tool_version",
+    "project",
+    "context",
+    "matrix",
+    "outcome",
+    "reason",
+    "collection_complete",
+    "projection",
+    "coverage",
+    "scope",
+    "sources",
+    "requirement_owners",
+    "target_owners",
+    "global_coverage",
+    "scoped_coverage",
+    "requirements",
+    "observed_requirements",
+    "source_pairs"
+  ],
+  "additionalProperties": false
+}

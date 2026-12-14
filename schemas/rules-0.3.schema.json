@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reqspindle.invalid/schema/rules-0.3.schema.json",
+  "type": "object",
+  "properties": {
+    "tool_version": {
+      "$ref": "https://reqspindle.invalid/planning/m4/rules-0.2.schema.json#/properties/tool_version"
+    },
+    "status": {
+      "$ref": "https://reqspindle.invalid/planning/m4/rules-0.2.schema.json#/properties/status"
+    },
+    "diagnostics": {
+      "$ref": "https://reqspindle.invalid/planning/m4/rules-0.2.schema.json#/properties/diagnostics"
+    },
+    "rules_version": {
+      "const": "0.3"
+    },
+    "rules": {
+      "oneOf": [
+        {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "https://reqspindle.invalid/planning/m4/rules-0.2.schema.json#/properties/rules/oneOf/0/items"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "$ref": "https://reqspindle.invalid/planning/m4/rules-0.2.schema.json#/properties/rules/oneOf/0/items/properties/title"
+                  },
+                  "description": {
+                    "$ref": "https://reqspindle.invalid/planning/m4/rules-0.2.schema.json#/properties/rules/oneOf/0/items/properties/description"
+                  },
+                  "category": {
+                    "$ref": "https://reqspindle.invalid/planning/m4/rules-0.2.schema.json#/properties/rules/oneOf/0/items/properties/category"
+                  },
+                  "unit": {
+                    "$ref": "https://reqspindle.invalid/planning/m4/rules-0.2.schema.json#/properties/rules/oneOf/0/items/properties/unit"
+                  },
+                  "intrinsic_applicability": {
+                    "$ref": "https://reqspindle.invalid/planning/m4/rules-0.2.schema.json#/properties/rules/oneOf/0/items/properties/intrinsic_applicability"
+                  },
+                  "contextual_activation": {
+                    "$ref": "https://reqspindle.invalid/planning/m4/rules-0.2.schema.json#/properties/rules/oneOf/0/items/properties/contextual_activation"
+                  },
+                  "defaults": {
+                    "$ref": "https://reqspindle.invalid/planning/m4/rules-0.2.schema.json#/properties/rules/oneOf/0/items/properties/defaults"
+                  },
+                  "configurable": {
+                    "$ref": "https://reqspindle.invalid/planning/m4/rules-0.2.schema.json#/properties/rules/oneOf/0/items/properties/configurable"
+                  },
+                  "by_status": {
+                    "$ref": "https://reqspindle.invalid/planning/m4/rules-0.2.schema.json#/properties/rules/oneOf/0/items/properties/by_status"
+                  },
+                  "waivable": {
+                    "$ref": "https://reqspindle.invalid/planning/m4/rules-0.2.schema.json#/properties/rules/oneOf/0/items/properties/waivable"
+                  },
+                  "code": {
+                    "enum": [
+                      "FEDERATION_ROOT_ALIAS",
+                      "FEDERATION_ROOT_OVERLAP",
+                      "FEDERATION_ROOT_REDIRECTED",
+                      "NAMESPACE_OWNERSHIP_CONFLICT"
+                    ]
+                  }
+                },
+                "required": [
+                  "title",
+                  "description",
+                  "category",
+                  "unit",
+                  "intrinsic_applicability",
+                  "contextual_activation",
+                  "defaults",
+                  "configurable",
+                  "by_status",
+                  "waivable",
+                  "code"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "tool_version",
+    "status",
+    "diagnostics",
+    "rules_version",
+    "rules"
+  ],
+  "additionalProperties": false
+}

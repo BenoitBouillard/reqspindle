@@ -240,3 +240,55 @@ def test_duplicate_and_owner_errors_survive_incomplete_graph(roots):
     assert snapshot.integrity == "invalid"
     assert snapshot.graph is None
     assert all(source.policy_results is None for source in snapshot.federation.sources.values())
+
+
+def test_federated_wire_versions_and_qualified_traceability(roots):
+    import csv
+    import io
+    import json
+    from pathlib import Path
+    import subprocess
+    import sys
+
+    integration, members = roots
+    source = requirement("FIRST-REQ-001", relationships=[
+        {"type": "derives_from", "target": "SECOND-REQ-001"},
+    ])
+    write_requirements(members["first"], [source])
+    write_requirements(members["second"], [requirement("SECOND-REQ-001")])
+
+    def invoke(command, *args, project=integration, code=0, fmt="json"):
+        result = subprocess.run(
+            [sys.executable, "-m", "reqspindle", command, "--project", str(project), "--format", fmt, *args],
+            cwd=Path(project).parent, capture_output=True,
+        )
+        assert result.returncode == code, (result.stdout, result.stderr)
+        assert not result.stderr
+        return json.loads(result.stdout) if fmt == "json" else result.stdout
+
+    report = invoke("validate", "--source", "first")
+    assert report["report_version"] == "0.4"
+    assert report["graph_availability"] == "authoritative"
+    assert report["selection"] == ["first"]
+    assert report["dependencies"] == [{"source": "first", "target": "second"}]
+    policies = invoke("policies", "--source", "second")
+    assert policies["policies_version"] == "0.3"
+    assert [row["key"] for row in policies["sources"]] == ["second"]
+    assert "workspace" not in policies["sources"][0]
+
+    result = invoke("traceability", "--source", "first")
+    assert result["traceability_version"] == "0.2"
+    assert result["projection"] == "authoritative"
+    assert [row["id"] for row in result["requirements"]] == ["FIRST-REQ-001"]
+    result = invoke("traceability", "--coverage", project=members["first"], code=1)
+    assert result["projection"] == "observed"
+    assert result["coverage"] == "unavailable"
+    assert result["global_coverage"] is None
+
+    shutil.rmtree(members["third"])
+    raw = invoke("traceability", "--matrix", "source-verification", code=2, fmt="csv")
+    assert raw.endswith(b"\n")
+    rows = list(csv.reader(io.StringIO(raw.decode("utf-8"), newline=""), strict=True))
+    assert [row[1] for row in rows] == ["record", "metadata", "end"]
+    assert rows[-1][:8] == ["0.2", "end", "federated-project", "collection_failed",
+                            "false", "unavailable", "unavailable", "0"]
