@@ -177,9 +177,30 @@ Owner authorization (verbatim):
 
 See [Change Set detailed design](../architecture/m5-1-change-set-design.md) and [draft proposal schema](../architecture/m5-1-change-set-0.1.schema.json). Additional exact syntax and defaults remain reviewable design refinements. The schema does not authorize destinations or replace engineering validation. No implementation authorization.
 
+## Identity and preview design decisions A25–A32
+
+On 2026-12-14 the owner agreed to A25–A32 and authorized formalizing the identity and preview contracts before CLI design.
+
+Owner authorization (verbatim):
+
+> Je valide les décisions de conception M5.1 suivantes : A25, A26, A27, A28, A29, A30, A31, A32. Enregistre-les et formalise les contrats d'identité et de preview, puis poursuivons avec les commandes CLI.
+
+| ID | Owner-agreed direction |
+| --- | --- |
+| M5.1-A25 | Distinguish snapshot_id, change_set_id and preview_id, independently of Git commit identity. |
+| M5.1-A26 | Use SHA-256 over versioned canonical JSON with identity-kind domain separation. |
+| M5.1-A27 | Bind snapshot identity to observed inputs, effective configuration, authorized documents and observed provenance. |
+| M5.1-A28 | Exclude physical path spelling and local authorization from the logical snapshot ID; bind physical authority separately. |
+| M5.1-A29 | Hash normalized change-set proposals independently of YAML/JSON spelling; normalize independent operation ordering, preserve authored values. |
+| M5.1-A30 | Bind preview ID to the snapshot, proposal, independently selected physical authority and destinations, candidate mapping and simulated result. |
+| M5.1-A31 | Introduce a versioned preview result contract, preview_version 0.1. |
+| M5.1-A32 | Independently reconstruct/check the eligible reviewed plan before applying; no digest alone grants authority. |
+
+See [identity and preview detailed design](../architecture/m5-1-identities.md) and [draft preview result schema](../architecture/m5-1-preview-0.1.schema.json). Exact manifest normalization, local native identities and review report projections remain design review items. The report and digest are not authority. No implementation authorization.
+
 ## Remaining definition
 
-The functional direction D01–D30 is agreed. Round-one corrections passed reported deterministic validation and targeted independent review. The owner formally approved the functional specification and authorized promotion of 69 artifacts in [the approval record](../reviews/m5-1-specification-approval.md). Architecture direction A01–A24 is agreed; component and interface definitions remain draft. Detailed allocations are approved and integrated; MCP wire and Change Set syntax designs are recorded as draft. Identity serialization, trusted CLI selection, preview result schema, exact MCP nested schema composition, numerical limit calibration and implementation mechanisms remain design tasks. Confirm actual local MCP client compatibility before implementation authorization. Architecture approval and implementation authorization remain separate.
+The functional direction D01–D30 is agreed. Round-one corrections passed reported deterministic validation and targeted independent review. The owner formally approved the functional specification and authorized promotion of 69 artifacts in [the approval record](../reviews/m5-1-specification-approval.md). Architecture direction A01–A32 is agreed; component and interface definitions remain draft. Detailed allocations are approved and integrated; MCP wire, Change Set syntax, identity and preview designs are recorded as draft. Trusted CLI selection, exact nested schema composition, identity normalization details, numerical limit calibration and implementation/recovery mechanisms remain design tasks. Confirm actual local MCP client compatibility before implementation authorization. Architecture approval and implementation authorization remain separate.
 
 Reuse the existing engineering model, validation rules and policies, M4 coverage semantics and M5 federation contract. The new actor, use cases, requirements and acceptance cases have definitive IDs and are approved; the six new architecture artifacts remain draft pending architecture review and approval. The detailed commands, schemas and implementation techniques remain proposals until reviewed and approved.
 

@@ -1,0 +1,907 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reqspindle.invalid/planning/m5-1/preview-0.1.schema.json",
+  "title": "Draft M5.1 preview result 0.1",
+  "description": "Local review report, not write authority. Resolve referenced schemas offline. Identity and eligibility invariants require semantic validation.",
+  "type": "object",
+  "properties": {
+    "preview_version": {
+      "const": "0.1"
+    },
+    "tool_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "eligible",
+        "ineligible",
+        "rejected",
+        "failure"
+      ]
+    },
+    "eligible": {
+      "type": "boolean"
+    },
+    "project": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "target_source": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "snapshot_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}(?![\\s\\S])"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "change_set_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}(?![\\s\\S])"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "preview_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}(?![\\s\\S])"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "proposal": {
+      "anyOf": [
+        {
+          "$ref": "https://reqspindle.invalid/planning/m5-1/change-set-0.1.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "id_mapping": {
+      "anyOf": [
+        {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^@[a-zA-Z0-9][a-zA-Z0-9_-]*(?![\\s\\S])",
+            "maxLength": 64
+          },
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9]*-[A-Z]+-(?:00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})(?![\\s\\S])"
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "files": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
+              },
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "operation": {
+                "enum": [
+                  "create",
+                  "update"
+                ]
+              },
+              "before": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/fileState"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "after": {
+                "$ref": "#/$defs/fileState"
+              }
+            },
+            "required": [
+              "source",
+              "path",
+              "operation",
+              "before",
+              "after"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "artifacts": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9]*-[A-Z]+-(?:00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})(?![\\s\\S])"
+              },
+              "source": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
+              },
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "operation": {
+                "enum": [
+                  "create",
+                  "update"
+                ]
+              },
+              "before": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/artifactRecord"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "after": {
+                "$ref": "#/$defs/artifactRecord"
+              }
+            },
+            "required": [
+              "id",
+              "source",
+              "path",
+              "operation",
+              "before",
+              "after"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "relationships": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "added": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/edge"
+              }
+            },
+            "removed": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/edge"
+              }
+            }
+          },
+          "required": [
+            "added",
+            "removed"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "no_ops": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "operation_index": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "operation_index",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "validation": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "reference": {
+              "$ref": "#/$defs/evaluation"
+            },
+            "simulated": {
+              "$ref": "#/$defs/evaluation"
+            },
+            "new_blocking_diagnostics": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/policyIdentity"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "removed_blocking_diagnostics": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/policyIdentity"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "retained_blocking_diagnostics": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/policyIdentity"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "policy_changes": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "subject": {
+                        "$ref": "#/$defs/policyIdentity"
+                      },
+                      "before": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "severity": {
+                                "enum": [
+                                  "error",
+                                  "warning",
+                                  "info"
+                                ]
+                              },
+                              "outcome": {
+                                "enum": [
+                                  "violated",
+                                  "waived"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "severity",
+                              "outcome"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "after": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "severity": {
+                                "enum": [
+                                  "error",
+                                  "warning",
+                                  "info"
+                                ]
+                              },
+                              "outcome": {
+                                "enum": [
+                                  "violated",
+                                  "waived"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "severity",
+                              "outcome"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "subject",
+                      "before",
+                      "after"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "coverage_comparison": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "description": "Authoritative M4/M5 coverage comparison projection; exact nested shape to be refined during design."
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "diagnostics": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "$ref": "https://reqspindle.invalid/schema/report-0.4.schema.json#/$defs/diagnostic"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "reference",
+            "simulated",
+            "new_blocking_diagnostics",
+            "removed_blocking_diagnostics",
+            "retained_blocking_diagnostics",
+            "policy_changes",
+            "coverage_comparison",
+            "diagnostics"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "reasons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "minLength": 1
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "preview_version",
+    "tool_version",
+    "status",
+    "eligible",
+    "project",
+    "target_source",
+    "snapshot_id",
+    "change_set_id",
+    "preview_id",
+    "proposal",
+    "id_mapping",
+    "files",
+    "artifacts",
+    "relationships",
+    "no_ops",
+    "validation",
+    "reasons"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "eligible"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "eligible": {
+            "const": true
+          },
+          "project": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "target_source": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "snapshot_id": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "change_set_id": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "preview_id": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "proposal": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "id_mapping": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "files": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "artifacts": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "relationships": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "no_ops": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "validation": {
+            "not": {
+              "type": "null"
+            }
+          }
+        },
+        "allOf": [
+          {
+            "properties": {
+              "validation": {
+                "properties": {
+                  "reference": {
+                    "properties": {
+                      "collection_complete": {
+                        "const": true
+                      },
+                      "integrity": {
+                        "const": "valid"
+                      },
+                      "evaluation_complete": {
+                        "const": true
+                      },
+                      "semantic_digest": {
+                        "not": {
+                          "type": "null"
+                        }
+                      },
+                      "blocking_identities": {
+                        "not": {
+                          "type": "null"
+                        }
+                      }
+                    }
+                  },
+                  "simulated": {
+                    "properties": {
+                      "collection_complete": {
+                        "const": true
+                      },
+                      "integrity": {
+                        "const": "valid"
+                      },
+                      "evaluation_complete": {
+                        "const": true
+                      },
+                      "semantic_digest": {
+                        "not": {
+                          "type": "null"
+                        }
+                      },
+                      "blocking_identities": {
+                        "not": {
+                          "type": "null"
+                        }
+                      }
+                    }
+                  },
+                  "new_blocking_diagnostics": {
+                    "type": "array",
+                    "maxItems": 0
+                  },
+                  "removed_blocking_diagnostics": {
+                    "type": "array"
+                  },
+                  "retained_blocking_diagnostics": {
+                    "type": "array"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "else": {
+        "properties": {
+          "eligible": {
+            "const": false
+          },
+          "preview_id": {
+            "type": "null"
+          },
+          "reasons": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "edge": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9]*-[A-Z]+-(?:00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})(?![\\s\\S])"
+        },
+        "type": {
+          "enum": [
+            "involves",
+            "addresses",
+            "derives_from",
+            "allocated_to",
+            "connects",
+            "verifies",
+            "executes",
+            "documents",
+            "mitigates"
+          ]
+        },
+        "target": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9]*-[A-Z]+-(?:00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})(?![\\s\\S])"
+        }
+      },
+      "required": [
+        "source",
+        "type",
+        "target"
+      ],
+      "additionalProperties": false
+    },
+    "artifactRecord": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "const": "0.1"
+            },
+            "artifact": {
+              "$ref": "https://reqspindle.invalid/schema/artifacts-0.1.schema.json#/$defs/artifact"
+            }
+          },
+          "required": [
+            "schema_version",
+            "artifact"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "const": "0.2"
+            },
+            "artifact": {
+              "$ref": "https://reqspindle.invalid/planning/m4/artifacts-0.2.schema.json#/$defs/artifact"
+            }
+          },
+          "required": [
+            "schema_version",
+            "artifact"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "fileState": {
+      "type": "object",
+      "properties": {
+        "digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}(?![\\s\\S])"
+        },
+        "byte_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "mode": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "digest",
+        "byte_count",
+        "mode"
+      ],
+      "additionalProperties": false
+    },
+    "policyIdentity": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
+        },
+        "identity": {
+          "$ref": "https://reqspindle.invalid/planning/m4/shared-2.schema.json#/$defs/diagnostic_key"
+        }
+      },
+      "required": [
+        "source",
+        "identity"
+      ],
+      "additionalProperties": false
+    },
+    "evaluation": {
+      "type": "object",
+      "properties": {
+        "collection_complete": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "integrity": {
+          "anyOf": [
+            {
+              "enum": [
+                "valid",
+                "invalid",
+                "not_evaluated"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evaluation_complete": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "success",
+                "invalid",
+                "failure"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "semantic_digest": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}(?![\\s\\S])"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "summary": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "errors": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "warnings": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "infos": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "waived": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "errors",
+                "warnings",
+                "infos",
+                "waived"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "blocking_identities": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/policyIdentity"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "diagnostics_complete": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "omitted_diagnostics": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "collection_complete",
+        "integrity",
+        "evaluation_complete",
+        "status",
+        "semantic_digest",
+        "summary",
+        "blocking_identities",
+        "diagnostics_complete",
+        "omitted_diagnostics"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
