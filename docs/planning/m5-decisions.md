@@ -92,3 +92,15 @@ On 2026-12-14, the project owner explicitly approved option A ("Oui, liberté to
 - Preserve applicable portal publication gates. Expected revision combinations, pinned release manifests and reconstruction belong to M8, not M5.
 
 Exact provenance representation, failure states, deterministic reporting and the aggregate publication gate remain specification topics. This approval does not authorize implementation or artifact lifecycle changes.
+
+## M5-D08 — Missing or invalid sources in global collection (approved)
+
+On 2026-12-14, the project owner explicitly approved option B ("Oui") in the functional discussion against revision `0a1c33998dc708dd83590fd5114fec9729b48495`.
+
+- Every source declared by the federation is required for successful global validation. Do not introduce optional sources in M5.
+- If a source is absent, inaccessible or cannot be collected completely, report the failure and continue collecting other independently accessible sources for diagnostic purposes, subject to existing safety and resource limits.
+- Global validation cannot succeed with an incomplete collection. Do not silently fall back to local validation or treat an unavailable source as an empty one.
+- Report source-level collection outcomes and definite errors; distinguish checks that are not evaluable because required facts are unavailable. Do not infer missing external targets, absent incoming relationships or other negative facts merely from incomplete collection.
+- Global coverage indicators are unavailable when the collection is incomplete. An incomplete federation is not eligible for official global portal publication. The separately selected local validation workflow remains available under M5-D06.
+
+Precise failure precedence, diagnostic and report contracts, continuation limits and diagnostic-only portal behavior remain specification topics. This decision does not authorize implementation or artifact lifecycle changes.
