@@ -182,6 +182,10 @@ def test_installed_v031_compatibility(empty_project, project_factory):
         return {row["code"]: row for row in data["rules"]}
 
     old, new = catalogue(baseline), catalogue(candidate)
+    from reqspindle.report import FEDERATION_MESSAGES
+
+    assert set(FEDERATION_MESSAGES) <= new.keys()
+    new = {code: row for code, row in new.items() if code not in FEDERATION_MESSAGES}
     assert len(old) == 43 and len(new) == 44
     assert new.pop("REQUIREMENT_WITHOUT_TEST_COVERAGE")["unit"] == "artifact"
     for field in ("description", "intrinsic_applicability"):

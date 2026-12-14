@@ -23,6 +23,15 @@ reqspindle policies --project . --format json
 
 The project directory must be the top level of an ordinary Git worktree with a resolvable HEAD and a root `reqspindle.yaml`. The current directory and text output are the defaults. Exit 0 means success, 1 means invalid project data or an unwaived policy error, and 2 means invocation or operational failure. Rules discovery works outside a project. Policy inspection reads the root configuration without using Git or opening artifacts. The project root and its artifacts are read-only to the validator. File links, nested repositories and external Git metadata are outside the authorized source layout. Git is inspected in a disposable, local projection with sanitized settings. Use a temporary location outside the project with enough room for the Git metadata and tracked content. [Local input contract](docs/architecture/m1-local-input.md) · [M2 report contract](docs/architecture/m2-report.md)
 
+## Configure a federated project
+
+The M5 implementation uses explicit config 0.4 contexts for federation. Configure
+each independent checkout as a `federated-source` and select the roots from a
+`federated-project` integration directory. Use `--source KEY` on project
+validation, policy discovery or traceability to select the applicable output.
+See the installed Engineering Guide for configuration, ownership transfer,
+wire formats and publication gates. [Engineering Guide](src/reqspindle/guides/engineering-guide.md)
+
 ## Initialize and maintain a project
 
 ReqSpindle v0.3.2 adds empty starter projects, versioned guides and advisory identifier discovery. Run `reqspindle init --name NAME --namespace NAMESPACE` in an ordinary Git worktree, including an unborn branch. Commit the starter before validating or building. Use `reqspindle docs` to export the installed guides and `reqspindle next-id --type TYPE` to inspect the current configured files for a candidate identifier. Use `reqspindle validate --verbose` for policy details. [v0.3.2 release notes](releases/v0.3.2.md)

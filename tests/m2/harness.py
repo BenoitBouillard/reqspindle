@@ -6,7 +6,7 @@ from reqspindle.schema import VERSIONED_SCHEMAS, validator
 
 
 def payload(process, command, status):
-    kind, revision = {"validate": ("report", "0.3"), "rules": ("rules", "0.2"),
+    kind, revision = {"validate": ("report", "0.3"), "rules": ("rules", "0.3"),
                       "policies": ("policies", "0.2")}[command]
     assert process.returncode == status, (process.stdout, process.stderr)
     assert process.stderr == b""

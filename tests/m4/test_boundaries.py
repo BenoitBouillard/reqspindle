@@ -106,10 +106,10 @@ def test_installed_policy_rejection_build_and_proof(mixed_boundary_project):
 
 def test_installed_discovery_and_diagnostic_only(mixed_boundary_project):
     project = mixed_boundary_project
-    for command, key, count in (("rules", "rules", 44), ("policies", "effective_policies", 16)):
+    for command, key, count in (("rules", "rules", 48), ("policies", "effective_policies", 16)):
         code, payload = cli(project, command)
         assert code == 0
-        assert_schema(command, "0.2", "0.1", payload)
+        assert_schema(command, "0.3" if command == "rules" else "0.2", "0.2" if command == "rules" else "0.1", payload)
         assert len(payload[key]) == count
 
     (project / "artifacts" / "bad.yaml").write_text("schema_version: '9.9'\n")
