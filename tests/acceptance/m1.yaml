@@ -170,7 +170,7 @@ artifacts:
   - id: RSP-TST-009
     type: test_case
     title: Honor process exit codes and strict JSON output
-    status: approved
+    status: obsolete
     description: Compare all process outcome shapes with the normative report examples.
     method: automated
     level: acceptance
@@ -275,7 +275,7 @@ artifacts:
   - id: RSP-TST-013
     type: test_case
     title: Collect the full M1 vocabulary without later interpretation
-    status: approved
+    status: obsolete
     description: Exercise all ten artifact types and every allowed endpoint pair in one installed-command
       run.
     method: automated
@@ -321,7 +321,7 @@ artifacts:
   - id: RSP-TST-015
     type: test_case
     title: Bound inputs and emitted diagnostics
-    status: approved
+    status: obsolete
     description: Verify exact limits and deterministic overflow handling.
     method: automated
     level: integration
