@@ -81,3 +81,7 @@ Provide a verdict (READY_FOR_SPECIFICATION_APPROVAL or CORRECTIONS_REQUIRED), ex
 ## Round 1 targeted correction
 
 The first independent review of `d8722f1a84009e82f9c1ac14730ce98d29908156` returned CORRECTIONS_REQUIRED. See [correction response](m5-1-round-1-response.md), [MCP functional contract](../architecture/m5-1-mcp.md) and [change-set functional contract](../architecture/m5-1-change-sets.md). The owner explicitly approved D30 = C on 2026-12-14; effective revisions of rejected/superseded decisions are refused. The corrected functional contracts and affected draft requirement/test incorporate that choice. The original review packet is historical; review the finalized candidate revision and targeted delta once revision-bound executable validation evidence is available. Exact design details remain subject to later design review. No independent finding closure or formal specification approval is claimed.
+
+## Deterministic validation evidence
+
+The owner supplied successful revision-bound v0.5.0 validation results for the D30-corrected candidate `feae1dfa4f798ee921a272546b4435def4f0d921`. See [validation evidence](m5-1-specification-validation.md) for both revisions, outcome, artifact and traceability checks, and limitations. The evidence-recording successor changes review documentation only; check applicability before reuse. Targeted independent review is now requested; the earlier statements of unavailable execution evidence describe the historical drafting stage.
