@@ -2,9 +2,11 @@
 
 ReqSpindle is a lightweight, Git-native requirements engineering, documentation and traceability toolkit for human developers and AI coding agents. It is designed to collect engineering artifacts from Git repositories, validate their structure and relationships, and generate an interactive static engineering portal.
 
-The M1 release introduced offline validation of a single local Git project with YAML and Markdown artifacts, typed relationships and deterministic reports. Its original input and report formats were both version 0.1. M2 superseded the report format, and the M3 series added the interactive static portal and project onboarding. Multiple repositories and evidence interpretation remain future milestones. [Approval record](docs/reviews/m1-baseline-approval.md) · [Roadmap](docs/planning/roadmap.md)
+The M1 release introduced offline validation of a single local Git project with YAML and Markdown artifacts, typed relationships and deterministic reports. Its original input and report formats were both version 0.1. M2 superseded the report format, and the M3 series added the interactive static portal and project onboarding. M5 adds collection across multiple repositories; evidence interpretation remains a future milestone. [Approval record](docs/reviews/m1-baseline-approval.md) · [Roadmap](docs/planning/roadmap.md)
 
 M2 adds decomposition-cycle checks, configurable completeness and lifecycle policies, and exact waivers. The M2 executable accepts artifacts 0.1 and configurations 0.1 and 0.2. It emits validation report 0.2 and discovery reports 0.1. Independent review and explicit owner acceptance are separate from implementation. [M1 acceptance](docs/reviews/m1-acceptance.md) · [M2 specification approval](docs/reviews/m2-baseline-approval.md)
+
+ReqSpindle v0.5.0 adds federated collection with per-source provenance. [v0.5.0 release notes](releases/v0.5.0.md)
 
 ReqSpindle v0.4.0 adds requirement-to-test and requirement-to-allocation matrices, direct coverage reporting, and matching CLI and portal exports. [v0.4.0 release notes](releases/v0.4.0.md)
 
