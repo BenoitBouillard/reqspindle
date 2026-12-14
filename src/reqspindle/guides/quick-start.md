@@ -5,18 +5,17 @@
 Use Python 3.11–3.14 in a virtual environment and Git on PATH for project
 initialization, validation and builds. Use an ordinary single-source Git worktree.
 Linked worktrees and multi-source project configurations are outside this layout.
-Activate your virtual environment, then pin the version you want. The v0.3.2 tag
-is available only after release.
+Activate your virtual environment. From the selected M4 source checkout,
+install the package and confirm its version.
 
 ```sh
-python -m pip install "reqspindle @ git+https://github.com/BenoitBouillard/reqspindle.git@v0.3.2"
+python -m pip install .
 reqspindle --version
 ```
 
-For a local checkout, select the reviewed revision with Git, then run
-`python -m pip install --upgrade /path/to/reqspindle` and check
-`reqspindle --version` again. To update a pinned Git installation, select the
-new tag in the URL, rerun with `--upgrade`, and verify the installed version.
+You can also install a wheel built from the same revision with
+`python -m pip install /path/to/reqspindle.whl`. When updating, select the
+reviewed revision, install with `--upgrade`, and verify the installed version.
 Commands run offline after setup.
 
 ## Start a project
