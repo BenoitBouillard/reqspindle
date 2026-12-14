@@ -69,6 +69,10 @@ try {
   const committed = await page.getByRole("link", {name: "Committed source file"}).getAttribute("href");
   assert.match(committed, /^https:\/\/second\.example\.invalid\/[a-f0-9]{40}\/records\/%C3%A9tude%20fixture\.md$/u);
 
+  await page.goto(url + "/full/rules/index.html");
+  await page.locator("#interactive").getByRole("combobox", {name: /^Source/}).selectOption("second");
+  await page.locator("#interactive").getByRole("table").first().waitFor();
+
   await page.goto(url + "/full/traceability/index.html?source=first");
   await page.getByText("1 visible requirements", {exact: false}).first().waitFor();
   await page.getByRole("button", {name: "Prepare JSON"}).click();

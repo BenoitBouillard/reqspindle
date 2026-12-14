@@ -540,10 +540,29 @@ def test_source_pairs_and_authoritative_coverage(roots):
     assert [(row["id"], row["source"]) for row in report["requirements"][0]["targets"]] == [
         ("SRV-TST-001", "second"),
     ]
+    first, second = (members[key] for key in ("first", "second"))
+    for root, claims in ((first, ["AUX"]), (second, ["SRV", "SYS"])):
+        config = root / "reqspindle.yaml"
+        authored = yaml.safe_load(config.read_text())
+        authored["sources"][0]["namespaces"] = claims
+        config.write_text(yaml.safe_dump(authored))
+    moving = yaml.safe_load((first / "records/selected.yaml").read_text())["artifacts"]
+    staying = yaml.safe_load((second / "records/selected.yaml").read_text())["artifacts"]
+    write_requirements(first, [])
+    write_requirements(second, [*staying, *moving])
+    moved, _ = validate_project(integration)
+    assert moved.integrity == "valid"
+    assert [row["record"] for row in moved.graph["artifacts"]] == [
+        row["record"] for row in snapshot.graph["artifacts"]
+    ]
+    assert moved.coverage == snapshot.coverage
+    _, report = query(moved, scope, TEST_MATRIX, False)
+    assert report["requirements"] == []
 
 
-def test_qualified_traceability_interrupted_delivery(roots):
+def test_qualified_traceability_interrupted_delivery(roots, monkeypatch):
     from argparse import Namespace
+    from reqspindle import federated_trace
     from reqspindle.traceability import FACETS, cli_scope, command
 
     integration, members = roots
@@ -577,6 +596,20 @@ def test_qualified_traceability_interrupted_delivery(roots):
     assert not stderr
     assert received.endswith(b"\n")
     assert b'"0.2","end","federated-project","collection_failed"' in received
+    complete = bytes(received)
+    original = federated_trace.deliver_query
+
+    def failed_flush():
+        raise OSError("controlled stdout flush failure")
+
+    def injected(*args):
+        return original(*args, flush=failed_flush)
+
+    monkeypatch.setattr(federated_trace, "deliver_query", injected)
+    received.clear()
+    assert command(options, scope, short_write, stderr.append) == 2
+    assert received == complete
+    assert stderr == ["Traceability output could not be delivered."]
 
 
 def test_per_file_limit_prevents_selected_content_read(roots, selected_reads):
@@ -655,3 +688,90 @@ def test_intrinsic_gate_and_unknown_waiver_use(roots):
     assert invalid.integrity == "invalid"
     assert any(item["code"] == "CONFIG_INVALID" and item["location"]["source"] == "first"
                for item in invalid.diagnostics)
+
+
+def test_local_management_and_explicit_configuration_context(roots, project_factory):
+    import json
+    import subprocess
+    import sys
+
+    integration, members = roots
+    candidate_fixture(integration, members)
+
+    def cli(command, path, *args):
+        return subprocess.run(
+            [sys.executable, "-m", "reqspindle", command, "--project", str(path), *args],
+            capture_output=True, check=False,
+        )
+
+    firmware = members["third"]
+    git_directory = firmware / ".git"
+    shutil.rmtree(git_directory)
+    (firmware / "records/ignored.yaml").unlink()
+    next_id = cli("next-id", firmware, "--type", "requirement", "--namespace", "FW", "--format", "json")
+    assert next_id.returncode == 0, (next_id.stdout, next_id.stderr)
+    assert b"FW-REQ-002" in next_id.stdout and not next_id.stderr
+    assert cli("next-id", integration, "--type", "requirement", "--format", "json").returncode == 2
+    assert cli("next-id", firmware, "--type", "requirement", "--namespace", "SYS").returncode == 2
+    before = sorted(path.relative_to(integration) for path in integration.rglob("*"))
+    assert cli("init", integration, "--name", "Integration", "--namespace", "INT").returncode == 2
+    assert before == sorted(path.relative_to(integration) for path in integration.rglob("*"))
+
+    standalone = project_factory(name="standalone")
+    config = standalone / "reqspindle.yaml"
+    authored = yaml.safe_load(config.read_text())
+    authored.update(config_version="0.4", context="standalone")
+    config.write_text(yaml.safe_dump(authored))
+    validate = cli("validate", standalone, "--format", "json")
+    assert validate.returncode == 0, (validate.stdout, validate.stderr)
+    assert json.loads(validate.stdout)["report_version"] == "0.3"
+    invalid = cli("validate", standalone, "--source", "minimal", "--format", "json")
+    assert invalid.returncode == 2 and not invalid.stdout
+    authored.pop("context")
+    config.write_text(yaml.safe_dump(authored))
+    invalid = cli("validate", standalone, "--format", "json")
+    assert invalid.returncode == 1
+    assert [row["code"] for row in json.loads(invalid.stdout)["diagnostics"]] == ["CONFIG_INVALID"]
+
+
+def test_relocated_exports_and_secondary_output_confinement(roots, tmp_path):
+    import json
+    import subprocess
+    import sys
+
+    integration, members = roots
+    candidate_fixture(integration, members)
+    relocated = tmp_path / "relocated"
+    relocated.mkdir()
+    for path in (*members.values(), integration):
+        shutil.copytree(path, relocated / path.name)
+    config = relocated / integration.name / "reqspindle.yaml"
+    doc = yaml.safe_load(config.read_text())
+    doc["sources"] = dict(reversed(doc["sources"].items()))
+    config.write_text(yaml.safe_dump(doc, sort_keys=False) + "# Different literal bytes\n")
+
+    def cli(command, path, *args):
+        return subprocess.run(
+            [sys.executable, "-m", "reqspindle", command, "--project", str(path), *args],
+            cwd=path.parent, capture_output=True, check=False,
+        )
+
+    for matrix in ("requirement-to-test", "requirement-to-allocation", "source-verification"):
+        for fmt in ("json", "csv"):
+            options = ("--matrix", matrix, "--format", fmt)
+            baseline = cli("traceability", integration, *options)
+            comparison = cli("traceability", config.parent, *options)
+            assert baseline.returncode == comparison.returncode == 0
+            assert baseline.stdout == comparison.stdout and not baseline.stderr and not comparison.stderr
+    first = cli("build", integration, "--format", "json", "--output-dir", "stage")
+    second = cli("build", config.parent, "--format", "json", "--output-dir", "relocated-stage")
+    assert first.returncode == second.returncode == 0
+    original, copied = json.loads(first.stdout), json.loads(second.stdout)
+    assert original["generation"] == copied["generation"]
+    assert original["federation_config_sha256"] != copied["federation_config_sha256"]
+    out = members["second"] / "forbidden"
+    protected = cli("build", integration, "--output-dir", str(out), "--format", "json")
+    assert protected.returncode == 2 and not out.exists()
+    assert [row["code"] for row in json.loads(protected.stdout)["diagnostics"]["portal"]] == [
+        "OUTPUT_DESTINATION_REJECTED",
+    ]
