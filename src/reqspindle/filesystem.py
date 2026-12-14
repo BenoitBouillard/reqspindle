@@ -304,9 +304,9 @@ def read_input(root, logical, remaining, *, file_limit=FILE_LIMIT, check_git=Tru
             if observe is not None:
                 observe(logical, file_identity(info))
             if capture is not None:
-                if final.st_ctime_ns != info.st_ctime_ns:
-                    raise Problem("INPUT_UNREADABLE")
-                capture(raw, final)
+                # Associate consumed bytes with the entry opened for the read.
+                # The caller compares this observation with its later snapshot.
+                capture(raw, info)
             return raw
 
     return read(root, 0)
