@@ -130,7 +130,7 @@ artifacts:
   - id: RSP-UC-010
     type: use_case
     title: Publish and browse baselines
-    status: draft
+    status: obsolete
     description: The release engineer records exact source commits for a released product version and publishes
       navigation to released and development baselines.
     relationships:

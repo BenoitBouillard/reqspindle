@@ -422,8 +422,6 @@ artifacts:
     relationships:
       - type: addresses
         target: RSP-UC-006
-      - type: addresses
-        target: RSP-UC-010
       - type: allocated_to
         target: RSP-CMP-002
       - type: derives_from
@@ -539,7 +537,7 @@ artifacts:
   - id: RSP-REQ-039
     type: requirement
     title: Released baseline definitions
-    status: draft
+    status: obsolete
     description: ReqSpindle shall resolve each released baseline to exact source commits and reject a release
       build when any required source fails to match its declared commit or is dirty.
     milestone: M8
@@ -551,7 +549,7 @@ artifacts:
   - id: RSP-REQ-040
     type: requirement
     title: Baseline generation and navigation
-    status: draft
+    status: obsolete
     description: ReqSpindle shall generate identifiable static outputs for released and development baselines
       and allow navigation between available baselines.
     milestone: M8
