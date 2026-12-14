@@ -219,9 +219,30 @@ Owner authorization (verbatim):
 
 See [CLI design](../architecture/m5-1-cli.md) and [draft CLI schema catalogue](../architecture/m5-1-cli-contracts.json). Exact selection file bounds, external storage and existing-parent refinement, output shapes and error precedence are reviewable design refinements. Native writing and recovery mechanisms remain subsequent design work; no implementation authorization.
 
+## Writing and recovery design decisions A41–A48
+
+On 2026-12-14 the owner agreed to A41–A48 and authorized formalizing the writing and recovery design, then proceeding with implementation planning.
+
+Owner authorization (verbatim):
+
+> Je valide les décisions de conception M5.1 suivantes : A41, A42, A43, A44, A45, A46, A47, A48. Enregistre-les et formalise les mécanismes d'écriture et de récupération, puis poursuivons avec le plan d'implémentation.
+
+| ID | Owner-agreed direction |
+| --- | --- |
+| M5.1-A41 | Prepare complete intended file bytes and digests before first mutation; use identical simulated and written content. |
+| M5.1-A42 | Preserve unrelated artifact values and limit changes to existing file presentation; exact formatting preservation is best effort. |
+| M5.1-A43 | Establish durable recovery journal with original and expected contents before any project mutation. |
+| M5.1-A44 | Keep private recovery information outside selected repositories and engineering inputs. |
+| M5.1-A45 | Use individually atomic publication where native safety permits, without claiming multi-file atomicity. |
+| M5.1-A46 | Coordinate cooperating ReqSpindle writers using an exclusive per-repository lock, supplemented by confinement and expected-state checks. |
+| M5.1-A47 | Restore conditionally; preserve concurrent edits and report unresolved state rather than unsafe overwrites. |
+| M5.1-A48 | Document manual recovery after interruption and refuse new apply while a prior transaction for the repository is unresolved. |
+
+See [writing and recovery design](../architecture/m5-1-writing-recovery.md) and [draft implementation plan](m5-1-implementation-plan.md). The native candidates, private state details, manual receipt and work-package sequencing are reviewable design refinements. No implementation authorization or native feasibility evidence.
+
 ## Remaining definition
 
-The functional direction D01–D30 is agreed. Round-one corrections passed reported deterministic validation and targeted independent review. The owner formally approved the functional specification and authorized promotion of 69 artifacts in [the approval record](../reviews/m5-1-specification-approval.md). Architecture direction A01–A40 is agreed; component and interface definitions remain draft. Detailed allocations are approved and integrated; MCP wire, Change Set syntax, identity, preview and CLI designs are recorded as draft. Exact nested schema composition, identity normalization details, numerical limit calibration and native write/recovery mechanisms remain design tasks. Confirm actual local MCP client compatibility before implementation authorization. Architecture approval and implementation authorization remain separate.
+The functional direction D01–D30 is agreed. Round-one corrections passed reported deterministic validation and targeted independent review. The owner formally approved the functional specification and authorized promotion of 69 artifacts in [the approval record](../reviews/m5-1-specification-approval.md). Architecture direction A01–A48 is agreed; component and interface definitions remain draft. Detailed allocations are approved and integrated; MCP wire, Change Set syntax, identity, preview, CLI and writing/recovery designs are recorded as draft, together with a proposed implementation plan. Exact nested schema composition, identity normalization, journal/receipt schema, limit calibration, native feasibility and independent design/plan review remain outstanding. Confirm actual local MCP client compatibility before implementation authorization. Architecture approval and implementation authorization remain separate.
 
 Reuse the existing engineering model, validation rules and policies, M4 coverage semantics and M5 federation contract. The new actor, use cases, requirements and acceptance cases have definitive IDs and are approved; the six new architecture artifacts remain draft pending architecture review and approval. The detailed commands, schemas and implementation techniques remain proposals until reviewed and approved.
 
