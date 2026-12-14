@@ -17,3 +17,16 @@ On 2026-12-14, the project owner explicitly agreed ("Je suis d’accord avec cel
 The exact configuration schema and file placement rules, source-root authorization, namespace ownership, explicit logical dependency declarations and their semantics, project-wide and source-focused validation, incomplete collection behavior, and CLI syntax remain open for subsequent decisions. Examples discussed are illustrative and are not an approved interface. Compatibility with existing single-repository projects remains a specification topic.
 
 This is approval of the functional configuration principle only; it is not specification approval or implementation authorization.
+
+## M5-D02 — Source location and authorization (approved)
+
+On 2026-12-14, the project owner selected option B ("Plutôt B pour rester pragmatique") in the functional discussion against revision `3c22f2d7c17d561c143dc603fb348f837855bf29`.
+
+- The federating configuration may identify local source repositories using relative or absolute paths, including repositories outside the federating directory.
+- Relative paths resolve from the directory containing the federating configuration, not the current working directory. Prefer relative paths in shared configurations for portability.
+- Selecting a trusted federating configuration is sufficient to select its declared source roots; no additional per-root confirmation or authorization flag is required solely because a root is outside the federating directory. Document that selecting such a configuration grants read access to its declared sources.
+- Each source is an independent local Git repository root. Collection remains read-only and offline, with no automatic cloning, fetching, checkout or branch changes.
+
+This decision relaxes the location restriction, not the security boundary within each admitted source. Existing confined collection, safe Git inspection and resource limits remain applicable; precise root admission, redirection, duplicate or overlapping root handling and failure behavior are to be specified. Local source configurations do not acquire authority to discover additional repositories implicitly.
+
+This approval is a functional decision, not approval of a complete security contract, specification or implementation authorization.
