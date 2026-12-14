@@ -95,7 +95,7 @@ const FORBIDDEN_KEYS = new Set(["__proto__", "prototype", "constructor"]);
 export function readJson(raw: Uint8Array, limits?: JsonLimits): JsonValue {
   if (limits && raw.byteLength > limits.bytes) throw new RangeError("JSON byte budget exceeded");
   const input = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(raw);
-  const token = /"(?:[^"\\\u0000-\u001f]|\\(?:["\\/bfnrt]|u[0-9a-fA-F]{4}))*"|true|false|null|-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[Ee][+-]?[0-9]+)?/uy;
+  const token = /true|false|null|-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[Ee][+-]?[0-9]+)?/uy;
   let offset = 0;
   let tokens = 0;
   const encoder = limits ? new TextEncoder() : null;
@@ -132,6 +132,21 @@ export function readJson(raw: Uint8Array, limits?: JsonLimits): JsonValue {
 
   function readToken(): string {
     skipWhitespace();
+    if (input[offset] === '"') {
+      // The released assembly budget allows individual strings large enough to
+      // exhaust a regexp stack. Find the end iteratively and let JSON.parse
+      // validate the exact string lexeme and its escapes.
+      const start = offset++;
+      while (offset < input.length) {
+        const character = input[offset++];
+        if (character === '"') {
+          chargeToken();
+          return input.slice(start, offset);
+        }
+        if (character === "\\") offset++;
+      }
+      throw new SyntaxError("Unterminated JSON string");
+    }
     token.lastIndex = offset;
     const match = token.exec(input);
     if (!match) throw new SyntaxError("Expected JSON token");
