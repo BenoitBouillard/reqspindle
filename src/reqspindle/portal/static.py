@@ -292,6 +292,7 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version, media
             active_section=active_section, breadcrumbs=breadcrumbs, project=project or "ReqSpindle",
             generator_version=generator_version, summary_facts=HEALTH_FACTS if dashboard else SUMMARY_FACTS,
             dashboard=dashboard, coverage=coverage["global"] if coverage else None,
+            federation=federation,
             bootstrap=bootstrap, js=js.path, graph_js=graph_js.path, icons=icons.path, notices=notices.path,
             status_icons=status_icons, view=view, artifact_id=record["id"] if record else "",
             artifact_type=artifact_type, source_urls=source_urls, authored_urls=authored_urls,

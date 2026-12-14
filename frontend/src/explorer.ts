@@ -39,6 +39,12 @@ function rootPicker(nodes: GraphArtifact[], toggle: (id: string, selected: boole
   const results = status(); results.className = "graph-result-note";
   const body = element("div");
   body.append(labeled(search, "Search roots"), results, matches);
+  const owning = [...new Set(nodes.map(node => node.owner).filter((key): key is string => Boolean(key)))].sort(order);
+  const owner = options([["", "All sources"], ...owning.map(key => [key, key] as const)]);
+  if (owning.length) {
+    body.prepend(labeled(owner, "Focus source"));
+    owner.addEventListener("change", searchRoots);
+  }
   box.append(body);
   const index = indexRows(nodes.map(row => ({ ...row, fields: [row.id, row.title], facets: {} })));
   let selected = new Set<string>();
@@ -50,7 +56,8 @@ function rootPicker(nodes: GraphArtifact[], toggle: (id: string, selected: boole
   }
   function searchRoots() {
     if (!box.open) return;
-    const found = matchRows(index, search.value, []).sort(relevance);
+    const found = matchRows(index, search.value, [])
+      .filter(({ row }) => !owner.value || row.owner === owner.value).sort(relevance);
     matches.replaceChildren();
     checks = found.slice(0, 20).map(({ row }) => {
       const check = element("input"); check.type = "checkbox"; check.value = row.id;
@@ -70,7 +77,7 @@ function rootPicker(nodes: GraphArtifact[], toggle: (id: string, selected: boole
     if (event.key === "Escape") { box.open = false; summary.focus(); }
   });
   return { box, summary, sync(ids: string[]) { selected = new Set(ids); update(); },
-    reset() { search.value = ""; searchRoots(); } };
+    reset() { search.value = ""; owner.value = ""; searchRoots(); } };
 }
 
 function edgeTable(artifactLink: (id: string) => HTMLAnchorElement, metadata: (id: string) => string) {
@@ -215,7 +222,10 @@ export function graphView(parent: HTMLElement, { nodes, edges, page, hierarchy, 
   const jump = withIcon(link("Open the visible related artifacts in the catalogue", catalogue.href), "arrow-right");
   const details = (id: string) => {
     const node = metadata.get(id);
-    return node ? `${node.title} · ${node.type} · ${node.lifecycle}` : "Metadata unavailable";
+    if (!node) return "Metadata unavailable";
+    const ownership = node.owner ? " · " + node.owner : "";
+    const boundary = node.owner && selectedOwners.size && !selectedOwners.has(node.owner) ? " · Boundary target" : "";
+    return `${node.title} · ${node.type} · ${node.lifecycle}` + ownership + boundary;
   };
   const artifactLink = (id: string) => {
     const anchor = link(id, artifact(id));

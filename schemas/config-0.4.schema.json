@@ -3,10 +3,10 @@
   "$id": "https://reqspindle.invalid/schemas/config-0.4.schema.json",
   "oneOf": [
     {
-      "$ref": "#/$defs/standalone"
+      "$ref": "#/$defs/standalone-engineering"
     },
     {
-      "$ref": "#/$defs/federated-source"
+      "$ref": "#/$defs/federated-source-engineering"
     },
     {
       "$ref": "#/$defs/federated-project"
@@ -107,6 +107,91 @@
         "sources"
       ],
       "additionalProperties": false
+    },
+    "common": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/standalone"
+        },
+        {
+          "$ref": "#/$defs/federated-source"
+        },
+        {
+          "$ref": "#/$defs/federated-project"
+        }
+      ]
+    },
+    "standalone-engineering": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/standalone"
+        },
+        {
+          "properties": {
+            "sources": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1,
+              "items": {
+                "allOf": [
+                  {
+                    "$ref": "https://reqspindle.invalid/planning/m4/project-config-0.3.schema.json#/properties/sources/items"
+                  },
+                  {
+                    "properties": {
+                      "path": {
+                        "const": "."
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "policies": {
+              "$ref": "https://reqspindle.invalid/planning/m4/project-config-0.3.schema.json#/properties/policies"
+            },
+            "waivers": {
+              "$ref": "https://reqspindle.invalid/planning/m4/project-config-0.3.schema.json#/properties/waivers"
+            }
+          }
+        }
+      ]
+    },
+    "federated-source-engineering": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/federated-source"
+        },
+        {
+          "properties": {
+            "sources": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1,
+              "items": {
+                "allOf": [
+                  {
+                    "$ref": "https://reqspindle.invalid/planning/m4/project-config-0.3.schema.json#/properties/sources/items"
+                  },
+                  {
+                    "properties": {
+                      "path": {
+                        "const": "."
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "policies": {
+              "$ref": "https://reqspindle.invalid/planning/m4/project-config-0.3.schema.json#/properties/policies"
+            },
+            "waivers": {
+              "$ref": "https://reqspindle.invalid/planning/m4/project-config-0.3.schema.json#/properties/waivers"
+            }
+          }
+        }
+      ]
     }
   }
 }

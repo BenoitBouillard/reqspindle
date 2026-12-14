@@ -555,3 +555,81 @@ def test_qualified_traceability_interrupted_delivery(roots):
     assert not stderr
     assert received.endswith(b"\n")
     assert b'"0.2","end","federated-project","collection_failed"' in received
+
+
+def test_per_file_limit_prevents_selected_content_read(roots, selected_reads):
+    integration, members = roots
+    with (members["first"] / "records/selected.yaml").open("r+b") as stream:
+        stream.truncate(fs.FILE_LIMIT + 1)
+    run = collect(integration)
+    assert selected_reads == [members[key] / "records/selected.yaml" for key in ("second", "third")]
+    first = run.federation.sources["first"]
+    assert (first.outcome, first.workspace, first.reason) == ("invalid_input", "unknown", "INPUT_FILE_LIMIT")
+    assert not run.snapshot().operational
+
+
+def test_independent_alias_admission_and_config_only_discovery(roots, monkeypatch, selected_reads):
+    from reqspindle.engine import inspect_policies
+
+    integration, members = roots
+    path = integration / "reqspindle.yaml"
+    document = yaml.safe_load(path.read_text())
+    document["sources"]["alias"] = "../first"
+    path.write_text(yaml.safe_dump(document))
+    run = collect(integration)
+    assert selected_reads == [members[key] / "records/selected.yaml" for key in ("second", "third")]
+    aliases = [item for item in run.diagnostics if item["code"] == "FEDERATION_ROOT_ALIAS"]
+    assert [(item["location"]["source"], [loc["source"] for loc in item["related_locations"]])
+            for item in aliases] == [("alias", ["first"])]
+    document["sources"].pop("alias")
+    path.write_text(yaml.safe_dump(document))
+    for root in members.values():
+        shutil.rmtree(root / ".git")
+
+    def unexpected(*args):
+        pytest.fail("Policy discovery consulted Git")
+
+    monkeypatch.setattr(federation, "prepare", unexpected)
+    snapshot = inspect_policies(integration)
+    assert [source.outcome for source in snapshot.federation.sources.values()] == ["complete"] * 3
+    assert all(source.config.settings for source in snapshot.federation.sources.values())
+    assert all(source.commit is None for source in snapshot.federation.sources.values())
+
+
+def test_intrinsic_gate_and_unknown_waiver_use(roots):
+    from reqspindle.engine import validate_project
+
+    integration, members = roots
+    candidate_fixture(integration, members)
+    root = members["third"]
+    path = root / "reqspindle.yaml"
+    document = yaml.safe_load(path.read_text())
+    obsolete = "ACTIVE_ARTIFACT_REFERENCES_OBSOLETE"
+    derivation = "APPROVED_REQUIREMENT_FROM_UNAPPROVED"
+    coverage = "REQUIREMENT_WITHOUT_TEST_COVERAGE"
+    document["policies"] = {obsolete: {"severity": "off"}, derivation: {"severity": "off"},
+                            coverage: {"severity": "error"}}
+    document["waivers"] = [{"rule": coverage, "artifact": "FW-REQ-001", "rationale": "Fixture decision."}]
+    path.write_text(yaml.safe_dump(document))
+
+    local, _ = validate_project(root)
+    source = local.federation.sources["third"]
+    results = {row["rule"]: row for row in source.policy_results}
+    assert results[obsolete]["summary"]["disabled"] == 2
+    assert results[derivation]["unevaluated"]["intrinsic"] == 1
+    assert results[coverage]["unevaluated"]["condition"] == 1
+    assert source.waiver_usage[0]["usage"] == "unknown"
+
+    complete, _ = validate_project(integration)
+    source = complete.federation.sources["third"]
+    assert source.waiver_usage[0]["usage"] == "used"
+    assert not complete.coverage["FW-REQ-001"].mask
+
+    wrong = members["first"] / "reqspindle.yaml"
+    configuration = yaml.safe_load(wrong.read_text())
+    configuration["waivers"] = document["waivers"]
+    wrong.write_text(yaml.safe_dump(configuration))
+    invalid, _ = validate_project(integration)
+    assert invalid.integrity == "invalid"
+    assert any(item["code"] == "CONFIG_INVALID" and item["location"]["source"] == "first"
+               for item in invalid.diagnostics)

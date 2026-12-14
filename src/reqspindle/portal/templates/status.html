@@ -71,6 +71,11 @@
     {% endfor %}</ol></nav>
     <h1>{{ title }}</h1>
     {% if dashboard %}
+    {% if federation %}
+    <p>{{ "Source-local consultation" if federation.context == "federated-source" else "Federated project" }} ·
+      {{ "Complete collection" if federation.collection_complete else "Incomplete collection" }} ·
+      <a href="{{ href('sources/index.html') }}">View sources</a></p>
+    {% endif %}
     <ul class="dashboard-headline" aria-label="Project totals">
       {% for row in dashboard.headline %}<li>{{ indicator(row) }}</li>{% endfor %}
     </ul>

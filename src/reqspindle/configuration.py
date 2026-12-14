@@ -19,7 +19,7 @@ COMMON_KEYS = frozenset({"config_version", "project", "sources"})
 SUPPORTED_VERSIONS = frozenset({"0.1", "0.2", "0.3", "0.4"})
 V03 = portal_schema("m4-project-config-0.3")
 COMMON_V03 = validator({"$ref": V03["$id"] + "#/$defs/common"})
-COMMON_V04 = validator(VERSIONED_SCHEMAS["config", "0.4"])
+COMMON_V04 = validator({"$ref": VERSIONED_SCHEMAS["config", "0.4"]["$id"] + "#/$defs/common"})
 
 
 @dataclass(frozen=True)

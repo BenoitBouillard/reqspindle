@@ -100,8 +100,50 @@ async function main(parent: HTMLElement) {
   }
   const pageSize = Number(root.pageSize);
   if (view === "diagnostics" || view === "rules" || view === "waivers") {
-    projectHealth(parent, view, documents, object(data.bootstrap.facts), address, pageSize,
-      availableIds, artifact, incomplete);
+    const healthView = view;
+    const facts = object(data.bootstrap.facts);
+    if (data.bootstrap.schema_version === "0.3") {
+      const sourceRows = list(object(facts.provenance).sources).map(object);
+      const chooser = element("select");
+      const all = element("option", "All sources"); all.value = ""; chooser.append(all);
+      for (const source of sourceRows) {
+        const key = text(source.key);
+        const option = element("option", key); option.value = key; chooser.append(option);
+      }
+      const label = element("label", "Source "); label.append(chooser);
+      const content = element("section");
+      parent.replaceChildren(label, content);
+      const wanted = page.searchParams.get("source") ?? "";
+      if (sourceRows.some(source => source.key === wanted)) chooser.value = wanted;
+      function show() {
+        const scope = chooser.value;
+        const selected = scope ? sourceRows.filter(source => source.key === scope) : sourceRows;
+        const subject = selected.length === 1 ? selected[0] : undefined;
+        const qualified: JsonObject[] = documents.filter(row => row.kind !== "waiver").map(row => {
+          if (row.kind === "rule" && subject) {
+            return {...row, settings: subject.effective_policies!, results: subject.policy_results!};
+          }
+          if (row.kind === "diagnostic" && scope) {
+            return {...row, records: list(row.records).filter(value => {
+              const record = object(object(value).record);
+              const source = record.location ? text(object(record.location).source) : "";
+              return !source || source === scope ||
+                list(record.related_locations).some(place => object(place).source === scope);
+            })};
+          }
+          return row;
+        });
+        qualified.push({kind: "waiver",
+          declarations: selected.flatMap(source => list(source.waivers)),
+          usage: selected.flatMap(source => list(source.waiver_usage))});
+        content.replaceChildren();
+        projectHealth(content, healthView, qualified, facts, address, pageSize, availableIds, artifact, incomplete);
+      }
+      chooser.addEventListener("change", show);
+      show();
+    } else {
+      projectHealth(parent, view, documents, facts, address, pageSize, availableIds, artifact, incomplete);
+    }
     return;
   }
   const diagnosticRows = documents.filter(row => row.kind === "diagnostic").flatMap(row => list(row.records).map(object));

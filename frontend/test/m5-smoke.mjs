@@ -45,6 +45,11 @@ try {
   page.on("pageerror", error => errors.push(error.message));
   const artifact = identity => "artifacts/" + createHash("sha256").update(identity).digest("hex") + ".html";
   await page.goto(url + "/full/index.html");
+  const menu = page.locator(".mobile-sidebar summary");
+  if (await menu.isVisible()) {
+    await menu.focus();
+    await page.keyboard.press("Enter");
+  }
   const sourceLink = page.getByRole("navigation").getByRole("link", {name: "Sources", exact: true}).first();
   await sourceLink.focus();
   await page.keyboard.press("Enter");
