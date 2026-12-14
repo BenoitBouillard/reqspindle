@@ -71,6 +71,11 @@
     {% endfor %}</ol></nav>
     <h1>{{ title }}</h1>
     {% if dashboard %}
+    {% if federation %}
+    <p>{{ "Source-local consultation" if federation.context == "federated-source" else "Federated project" }} ·
+      {{ "Complete collection" if federation.collection_complete else "Incomplete collection" }} ·
+      <a href="{{ href('sources/index.html') }}">View sources</a></p>
+    {% endif %}
     <ul class="dashboard-headline" aria-label="Project totals">
       {% for row in dashboard.headline %}<li>{{ indicator(row) }}</li>{% endfor %}
     </ul>
@@ -165,7 +170,10 @@
         </section>
         <section aria-labelledby="relationships">
           <h2 id="relationships">Relationships</h2>
-          {% if not detail.groups %}<p>No direct relationships.</p>{% endif %}
+          {% if not detail.groups and not detail.external %}<p>No direct relationships.</p>{% endif %}
+          {% if detail.external %}<ul aria-label="External relationships">{% for edge in detail.external %}
+            <li>{{ edge.type }} · <code>{{ edge.target }}</code> · External to this source</li>
+          {% endfor %}</ul>{% endif %}
           {% for anchor, label, direction, kind, links in detail.groups %}
           <h3 id="{{ anchor }}" class="icon-label">{{ icon("network") }}<span>{{ label }}</span><span class="relationship-count" aria-label="{{ links|length }} relationships">{{ links|length }}</span></h3>
           <ul class="detail-relationships">

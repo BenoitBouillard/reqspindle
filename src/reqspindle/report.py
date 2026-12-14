@@ -43,6 +43,13 @@ MESSAGES = {
     "INTERNAL_FAILURE": "Validation could not complete.",
 }
 
+FEDERATION_MESSAGES = {
+    "FEDERATION_ROOT_ALIAS": "Declared source roots alias each other.",
+    "FEDERATION_ROOT_OVERLAP": "Declared source roots overlap.",
+    "FEDERATION_ROOT_REDIRECTED": "A declared source path is unsafe or redirected.",
+    "NAMESPACE_OWNERSHIP_CONFLICT": "A namespace is claimed by multiple sources.",
+}
+
 
 class InstalledSchemaError(RuntimeError):
     """The trusted local schema resource could not be loaded."""

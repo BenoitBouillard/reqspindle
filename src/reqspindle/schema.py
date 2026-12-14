@@ -26,9 +26,12 @@ VERSIONED_SCHEMAS = {
     (kind, revision): _load_schema(f"{kind}-{revision}")
     for kind, revision in (
         ("artifacts", "0.1"), ("artifacts", "0.2"), ("config", "0.1"), ("config", "0.2"),
+        ("config", "0.4"),
         ("report", "0.1"), ("report", "0.2"), ("report", "0.3"),
         ("rules", "0.1"), ("rules", "0.2"), ("policies", "0.1"), ("policies", "0.2"),
         ("build-result", "0.1"), ("build-result", "0.2"), ("next-id-report", "0.1"),
+        ("report", "0.4"), ("policies", "0.3"), ("rules", "0.3"), ("traceability", "0.2"),
+        ("build-result", "0.3"),
     )
 }
 SCHEMAS = {kind: VERSIONED_SCHEMAS[kind, "0.1"] for kind in ("artifacts", "config", "report")}
@@ -37,13 +40,16 @@ PORTAL_SCHEMA_NAMES = (
     "portal-manifest-0.1", "project-config-0.3", "shared", "supplemental-resources-0.1",
     "authority", "facts", "identities-2", "normalized-input-2", "portal-data-0.2",
     "m4-config-0.2", "m4-project-config-0.3", "shared-2", "traceability-0.1",
+    "normalized-input-3", "identities-3", "portal-data-0.3", "portal-manifest-0.2",
 )
-M4_SCHEMA_NAMES = PORTAL_SCHEMA_NAMES[7:]
+M4_SCHEMA_NAMES = PORTAL_SCHEMA_NAMES[7:-4]
+M5_SCHEMA_NAMES = PORTAL_SCHEMA_NAMES[-4:]
 PORTAL_SCHEMA_IDS = {
     **{f"https://reqspindle.invalid/planning/m3/{name}.schema.json": name
-       for name in PORTAL_SCHEMA_NAMES if name not in M4_SCHEMA_NAMES},
+       for name in PORTAL_SCHEMA_NAMES[:7]},
     **{f"https://reqspindle.invalid/planning/m4/{name.removeprefix('m4-')}.schema.json": name
        for name in M4_SCHEMA_NAMES},
+    **{f"https://reqspindle.invalid/schema/{name}.schema.json": name for name in M5_SCHEMA_NAMES},
 }
 
 

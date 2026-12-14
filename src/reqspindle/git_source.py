@@ -1,6 +1,6 @@
 """Inspect a confined snapshot with local, noninteractive Git plumbing."""
 
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 from dataclasses import dataclass
 import os
 from pathlib import Path
@@ -10,7 +10,7 @@ import stat
 import subprocess
 import tempfile
 
-from .filesystem import unsafe_stat
+from .filesystem import stat_signature, unsafe_stat
 from .report import Problem
 
 OID = re.compile(rb"(?:[a-f0-9]{40}|[a-f0-9]{64})")
@@ -61,8 +61,10 @@ def git_command(executable, temporary):
     return run
 
 
-def copy_regular(directory, name, target):
+def copy_regular(directory, name, target, *, expected=None):
     with directory.file(name) as (source, info):
+        if expected is not None and stat_signature(info) != expected:
+            raise Problem("INPUT_UNREADABLE")
         with target.open("wb") as stream:
             shutil.copyfileobj(source, stream, length=1024 * 1024)
         current = os.fstat(source.fileno())
@@ -121,7 +123,7 @@ def inspect_config(git, metadata, temporary):
     return settings, config.get("core.symlinks", "true").lower() != "false"
 
 
-def populate_index_snapshot(root, mirror, tracked, symlinks):
+def populate_index_snapshot(root, mirror, tracked, symlinks, *, deferred=None, observed=None):
     """Project names and Git-relevant bytes into a disposable worktree.
 
     Untracked files only need their names, except ignore/attribute files.
@@ -137,6 +139,8 @@ def populate_index_snapshot(root, mirror, tracked, symlinks):
                 continue
             logical = "/".join((*prefix, name))
             info = directory.stat(name)
+            if observed is not None:
+                observed[logical] = stat_signature(info)
             destination = target / name
             mode = tracked.get(logical)
             if unsafe_stat(info):
@@ -160,7 +164,12 @@ def populate_index_snapshot(root, mirror, tracked, symlinks):
                     else:
                         visit(child, destination, (*prefix, name))
             elif stat.S_ISREG(info.st_mode):
-                if mode or name in {".gitignore", ".gitattributes"}:
+                if deferred is not None and mode and name not in {".gitignore", ".gitattributes"}:
+                    deferred[logical] = stat_signature(info)
+                    destination.touch()
+                    if mode == b"120000" and symlinks:
+                        changed = True
+                elif mode or name in {".gitignore", ".gitattributes"}:
                     try:
                         copied = copy_regular(directory, name, destination)
                     except OSError as exc:
@@ -255,19 +264,145 @@ def authorize_init(root):
         pass
 
 
+def tracked_paths(git, args):
+    flags = git(*args, "ls-files", "-v", "-z").stdout.split(b"\0")
+    if any(entry and (entry[:1] == b"S" or entry[:1].islower()) for entry in flags):
+        raise Problem("GIT_INSPECTION_FAILED")
+    tracked = {}
+    for entry in git(*args, "ls-files", "--stage", "-z").stdout.split(b"\0"):
+        if entry:
+            metadata, name = entry.split(b"\t", 1)
+            tracked[os.fsdecode(name)] = metadata.split()[0]
+    return tracked
+
+
+def eligible_paths(git, args, tracked):
+    untracked = git(*args, "ls-files", "-z", "--others", "--exclude-standard").stdout
+    return {*tracked, *(os.fsdecode(p) for p in untracked.split(b"\0") if p)}
+
+
+def workspace_status(git, args, changed):
+    status = git(*args, "status", "--porcelain=v1", "-z", "--untracked-files=all").stdout
+    return "dirty" if status or changed else "clean"
+
+
 def inspect(root):
     with _isolated_git(root) as (git, args, mirror, commit, symlinks):
-        flags = git(*args, "ls-files", "-v", "-z").stdout.split(b"\0")
-        if any(entry and (entry[:1] == b"S" or entry[:1].islower()) for entry in flags):
-            raise Problem("GIT_INSPECTION_FAILED")
-        tracked = {}
-        for entry in git(*args, "ls-files", "--stage", "-z").stdout.split(b"\0"):
-            if entry:
-                metadata, name = entry.split(b"\t", 1)
-                tracked[os.fsdecode(name)] = metadata.split()[0]
+        tracked = tracked_paths(git, args)
         nested, changed = populate_index_snapshot(root, mirror, tracked, symlinks)
-        untracked = git(*args, "ls-files", "-z", "--others", "--exclude-standard").stdout
-        eligible = {*tracked, *(os.fsdecode(p) for p in untracked.split(b"\0") if p)}
-        status = git(*args, "status", "--porcelain=v1", "-z", "--untracked-files=all").stdout
-        return Source(commit,
-                      "dirty" if status or changed else "clean", eligible, nested)
+        eligible = eligible_paths(git, args, tracked)
+        return Source(commit, workspace_status(git, args, changed), eligible, nested)
+
+
+class PreparedSource:
+    """Eligibility and status operations on one disposable Git snapshot."""
+
+    def __init__(self, root, git, args, mirror, commit, symlinks):
+        self.root, self.git, self.args, self.mirror = root, git, args, mirror
+        self.commit = commit
+        self.pending = {}
+        self.captured = {}
+        self.observed = {}
+        tracked = tracked_paths(git, args)
+        self.nested, self.changed = populate_index_snapshot(
+            root, mirror, tracked, symlinks, deferred=self.pending, observed=self.observed,
+        )
+        self.eligible = eligible_paths(git, args, tracked)
+        ref = git(*args, "symbolic-ref", "--no-recurse", "-q", "HEAD", accepts=(0, 1))
+        self.branch = None
+        if ref.returncode == 0:
+            branch = ref.stdout.rstrip(b"\n").decode("utf-8")
+            if not branch.startswith("refs/heads/"):
+                raise Problem("GIT_INSPECTION_FAILED")
+            self.branch = branch.removeprefix("refs/heads/")
+
+    def capture(self, logical, raw, info):
+        if logical not in self.pending:
+            return
+        signature = stat_signature(info)
+        if self.pending[logical] != signature:
+            raise Problem("INPUT_UNREADABLE", logical)
+        destination = self.mirror / logical
+        destination.write_bytes(raw)
+        destination.chmod(0o755 if info.st_mode & stat.S_IXUSR else 0o644)
+        self.captured[logical] = self.pending.pop(logical)
+
+    def finish(self, selected):
+        # A selected tracked entry is never read through the unbounded path.
+        if self.pending.keys() & selected:
+            raise Problem("INPUT_UNREADABLE")
+        for logical, signature in (*self.captured.items(), *self.pending.items()):
+            *parents, name = logical.split("/")
+            with ExitStack() as stack:
+                directory = self.root
+                for part in parents:
+                    directory = stack.enter_context(directory.directory(part))
+                    if directory.contains(".git"):
+                        raise Problem("INPUT_UNREADABLE", logical)
+                if stat_signature(directory.stat(name)) != signature:
+                    raise Problem("INPUT_UNREADABLE", logical)
+                if logical in self.pending:
+                    destination = self.mirror / logical
+                    info = copy_regular(directory, name, destination, expected=signature)
+                    destination.chmod(0o755 if info.st_mode & stat.S_IXUSR else 0o644)
+        return workspace_status(self.git, self.args, self.changed)
+
+def verify_observations(root, observed):
+    """Recheck the worktree facts without reading selected artifact contents."""
+    seen = set()
+
+    def visit(directory, prefix=""):
+        for name in directory.names():
+            if name.casefold() == ".git":
+                continue
+            path = prefix + name
+            info = directory.stat(name)
+            if observed.get(path) != stat_signature(info):
+                raise Problem("INPUT_UNREADABLE")
+            seen.add(path)
+            if stat.S_ISDIR(info.st_mode) and not unsafe_stat(info):
+                with directory.directory(name) as child:
+                    if not child.contains(".git"):
+                        visit(child, path + "/")
+
+    visit(root)
+    if seen != observed.keys():
+        raise Problem("INPUT_UNREADABLE")
+
+
+def git_binding(root):
+    """Observe metadata associations that can change the captured Git state."""
+    observed = {}
+
+    def visit(directory, prefix):
+        for name in sorted(directory.names()):
+            info = directory.stat(name)
+            path = prefix + name
+            observed[path] = stat_signature(info)
+            if stat.S_ISDIR(info.st_mode) and not unsafe_stat(info):
+                with directory.directory(name) as child:
+                    visit(child, path + "/")
+
+    with root.directory(".git") as metadata:
+        observed[".git"] = metadata.identity()
+        for name in ("config", "HEAD", "index", "packed-refs", "shallow", "refs"):
+            if not metadata.contains(name):
+                continue
+            info = metadata.stat(name)
+            observed[name] = stat_signature(info)
+            if name == "refs":
+                with metadata.directory(name) as refs:
+                    visit(refs, "refs/")
+    return observed
+
+
+@contextmanager
+def prepare(root):
+    # Let the released inspection classify unsupported worktree types.
+    before = git_binding(root) if root.contains(".git") and stat.S_ISDIR(root.stat(".git").st_mode) else None
+    with _isolated_git(root) as (git, args, mirror, commit, symlinks):
+        prepared = PreparedSource(root, git, args, mirror, commit, symlinks)
+        if git_binding(root) != before:
+            raise Problem("GIT_INSPECTION_FAILED")
+        prepared.metadata_binding = before
+        yield prepared

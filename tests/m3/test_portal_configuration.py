@@ -39,7 +39,7 @@ def test_portal_semantics_do_not_change_engineering_results(project_factory):
     ("0.3", "unknown: true", "CONFIG_INVALID"),
     ("0.3", "portal:\n  same: true\n  same: false", "YAML_INVALID"),
     ("0.2", "portal: {}", "CONFIG_INVALID"),
-    ("0.4", "portal: []", "CONFIG_VERSION_UNSUPPORTED"),
+    ("0.9", "portal: []", "CONFIG_VERSION_UNSUPPORTED"),
 ])
 def test_config_rejection_and_version_order(project_factory, version, extra, code):
     project = project_factory(initialize=False)

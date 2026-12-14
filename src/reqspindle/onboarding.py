@@ -10,7 +10,7 @@ import sys
 
 import yaml
 
-from .configuration import CONFIG_PATH, decode_common, resolve_engineering
+from .configuration import CONFIG_PATH, decode_common, read_common, resolve_engineering
 from .git_source import authorize_init
 from .managed_files import WriteTree, allowed_name
 from .report import Problem
@@ -192,6 +192,12 @@ def initialize(project, name, namespace, custom, *, emit=print):
         with tree.directory((), preflight=True) as root:
             if root is None:
                 raise Problem("GIT_ROOT_INVALID")
+            try:
+                configured = read_common(root)
+            except (OSError, Problem):
+                configured = None
+            if configured is not None and configured.context == "federated-project":
+                raise Problem("INVALID_CONFIG", CONFIG_PATH)
             authorize_init(root)
         data, entries = installed_guides()
         outputs.update({(*GUIDE_PATH, key): raw for key, raw in data.items()})

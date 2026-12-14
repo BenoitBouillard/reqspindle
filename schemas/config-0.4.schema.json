@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reqspindle.invalid/schemas/config-0.4.schema.json",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/standalone-engineering"
+    },
+    {
+      "$ref": "#/$defs/federated-source-engineering"
+    },
+    {
+      "$ref": "#/$defs/federated-project"
+    }
+  ],
+  "$defs": {
+    "standalone": {
+      "type": "object",
+      "properties": {
+        "config_version": {
+          "const": "0.4"
+        },
+        "context": {
+          "const": "standalone"
+        },
+        "project": {
+          "$ref": "https://reqspindle.invalid/planning/m4/project-config-0.3.schema.json#/properties/project"
+        },
+        "sources": {
+          "type": "array"
+        },
+        "portal": {
+          "type": "object"
+        },
+        "policies": {},
+        "waivers": {}
+      },
+      "required": [
+        "config_version",
+        "context",
+        "project",
+        "sources"
+      ],
+      "additionalProperties": false
+    },
+    "federated-source": {
+      "type": "object",
+      "properties": {
+        "config_version": {
+          "const": "0.4"
+        },
+        "context": {
+          "const": "federated-source"
+        },
+        "project": {
+          "$ref": "https://reqspindle.invalid/planning/m4/project-config-0.3.schema.json#/properties/project"
+        },
+        "sources": {
+          "type": "array"
+        },
+        "portal": {
+          "type": "object"
+        },
+        "policies": {},
+        "waivers": {}
+      },
+      "required": [
+        "config_version",
+        "context",
+        "project",
+        "sources"
+      ],
+      "additionalProperties": false
+    },
+    "federated-project": {
+      "type": "object",
+      "properties": {
+        "config_version": {
+          "const": "0.4"
+        },
+        "context": {
+          "const": "federated-project"
+        },
+        "project": {
+          "$ref": "https://reqspindle.invalid/planning/m4/project-config-0.3.schema.json#/properties/project"
+        },
+        "sources": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "portal": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "config_version",
+        "context",
+        "project",
+        "sources"
+      ],
+      "additionalProperties": false
+    },
+    "common": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/standalone"
+        },
+        {
+          "$ref": "#/$defs/federated-source"
+        },
+        {
+          "$ref": "#/$defs/federated-project"
+        }
+      ]
+    },
+    "standalone-engineering": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/standalone"
+        },
+        {
+          "properties": {
+            "sources": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1,
+              "items": {
+                "allOf": [
+                  {
+                    "$ref": "https://reqspindle.invalid/planning/m4/project-config-0.3.schema.json#/properties/sources/items"
+                  },
+                  {
+                    "properties": {
+                      "path": {
+                        "const": "."
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "policies": {
+              "$ref": "https://reqspindle.invalid/planning/m4/project-config-0.3.schema.json#/properties/policies"
+            },
+            "waivers": {
+              "$ref": "https://reqspindle.invalid/planning/m4/project-config-0.3.schema.json#/properties/waivers"
+            }
+          }
+        }
+      ]
+    },
+    "federated-source-engineering": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/federated-source"
+        },
+        {
+          "properties": {
+            "sources": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1,
+              "items": {
+                "allOf": [
+                  {
+                    "$ref": "https://reqspindle.invalid/planning/m4/project-config-0.3.schema.json#/properties/sources/items"
+                  },
+                  {
+                    "properties": {
+                      "path": {
+                        "const": "."
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "policies": {
+              "$ref": "https://reqspindle.invalid/planning/m4/project-config-0.3.schema.json#/properties/policies"
+            },
+            "waivers": {
+              "$ref": "https://reqspindle.invalid/planning/m4/project-config-0.3.schema.json#/properties/waivers"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

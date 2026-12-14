@@ -11,9 +11,11 @@ from .inventory import content_fingerprint
 GENERATION_FILE = "generation.json"
 HISTORICAL_DOMAIN = "reqspindle-generation-v1"
 GENERATION_DOMAIN = "reqspindle-generation-v2"
+FEDERATION_DOMAIN = "reqspindle-generation-v3"
 PROOF_SCHEMAS = {
     HISTORICAL_DOMAIN: validator(portal_schema("identities-1")),
     GENERATION_DOMAIN: validator(portal_schema("identities-2")),
+    FEDERATION_DOMAIN: validator(portal_schema("identities-3")),
 }
 
 
@@ -24,6 +26,7 @@ def validate_proof(proof):
     PROOF_SCHEMAS[domain].validate(proof)
 
 MANIFEST_SCHEMA = validator(portal_schema("portal-manifest-0.1"))
+FEDERATION_MANIFEST_SCHEMA = validator(portal_schema("portal-manifest-0.2"))
 
 
 def route_for_artifact(identity: str) -> str:
@@ -37,12 +40,15 @@ def generation_proof(normalized, *, generator_version, assets=(), templates=()):
     mode = source["mode"]
     policy = options["publication.policy"]["value"]
     require_clean = options["publication.require_clean"]["value"]
+    federation = source.get("federation")
     _, conditional = publication_decision(
         policy=policy, require_clean=require_clean, gate_requested=False,
         validation=source["evaluation"], mode=mode, cleanliness=source["provenance"]["cleanliness"],
         active=True, failed=False,
         committed_media=all(item["resource"]["provenance"] == "committed_match"
                             for item in source["resources"] if item["status"] == "included"),
+        context=federation["context"] if federation else "standalone",
+        collection_complete=federation["collection_complete"] if federation else None,
     )
     facts = {
         "validation": source["evaluation"],
@@ -54,6 +60,8 @@ def generation_proof(normalized, *, generator_version, assets=(), templates=()):
             "conditional_eligible": conditional["eligible"],
         },
     }
+    if federation:
+        facts["federation"] = federation
     resource_key = lambda record: (record["source"], record["path"])
     included = [item["resource"] for item in source["resources"] if item["status"] == "included"]
     omitted = [{key: value for key, value in item.items() if key != "status"}
@@ -62,7 +70,7 @@ def generation_proof(normalized, *, generator_version, assets=(), templates=()):
     if len(resource_keys) != len(set(resource_keys)):
         raise ValueError("Duplicate logical portal resource")
     proof = {
-        "domain": GENERATION_DOMAIN,
+        "domain": FEDERATION_DOMAIN if federation else GENERATION_DOMAIN,
         "input": {
             **{name: source[name] for name in (
                 "mode", "graph", "catalogue", "settings", "waivers", "results",
@@ -95,6 +103,7 @@ def manifest_for_proof(proof, entries):
         raise ValueError("Canonical generation proof is missing from inventory")
     semantic = proof["input"]
     provenance = semantic["facts"]["provenance"]
+    federation = semantic["facts"].get("federation")
     ownership = {"project_id": provenance["project_id"]}
     if ownership["project_id"] is None:
         project, sources = provenance["project"], provenance["sources"]
@@ -102,11 +111,15 @@ def manifest_for_proof(proof, entries):
             project is not None and sources
         ) else None
     manifest = {
-        "manifest_version": "0.1", "kind": "reqspindle_portal",
+        "manifest_version": "0.2" if federation else "0.1", "kind": "reqspindle_portal",
         "generator_version": semantic["generator_version"], "generation_id": generation_id,
         "content_fingerprint": content_fingerprint(rows), "ownership": ownership,
         "provenance": provenance, "inventory": [row.wire() for row in rows],
         "generation_proof": GENERATION_FILE, "resources": semantic["resources"],
     }
-    MANIFEST_SCHEMA.validate(manifest)
+    if federation:
+        manifest["context"] = federation["context"]
+        FEDERATION_MANIFEST_SCHEMA.validate(manifest)
+    else:
+        MANIFEST_SCHEMA.validate(manifest)
     return manifest

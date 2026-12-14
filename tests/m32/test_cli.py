@@ -33,9 +33,9 @@ def test_installed_project_independent_commands(project_factory):
         result = installed(project, name, "--format", "json", env=env)
         assert result.returncode == 0 and result.stderr == b""
         report = json.loads(result.stdout)
-        validator(VERSIONED_SCHEMAS[name, "0.2"]).validate(report)
+        validator(VERSIONED_SCHEMAS[name, "0.3" if name == "rules" else "0.2"]).validate(report)
         assert len(report["rules" if name == "rules" else "effective_policies"]) == (
-            44 if name == "rules" else 16
+            48 if name == "rules" else 16
         )
 
 

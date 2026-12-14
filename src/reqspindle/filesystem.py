@@ -172,6 +172,10 @@ def file_identity(info):
     return info.st_dev, info.st_ino
 
 
+def stat_signature(info):
+    return file_identity(info), info.st_mode, info.st_size, info.st_mtime_ns, info.st_ctime_ns
+
+
 def anchor_directory(path, stack):
     """Pin each component without resolving symbolic links or reparse points."""
     path = Path(path).absolute()
@@ -183,10 +187,31 @@ def anchor_directory(path, stack):
     return directory
 
 
+def walk_directory(path, stack):
+    """Anchor a literal path, checking entries even when followed by '..'."""
+    path = Path(path)
+    if not path.is_absolute():
+        raise Problem("PATH_UNSAFE")
+    chain = [stack.enter_context(open_directory(Path(path.anchor)))]
+    traversed = [(chain[0].path, chain[0].identity())]
+    for part in path.parts[1:]:
+        if part == "..":
+            if len(chain) > 1:
+                chain.pop()
+            continue
+        if not safe_segment(part) or not safe_windows_entry(part):
+            raise Problem("PATH_UNSAFE")
+        chain.append(stack.enter_context(chain[-1].directory(part)))
+        traversed.append((chain[-1].path, chain[-1].identity()))
+    return chain[-1], tuple(item.identity() for item in chain), tuple(traversed)
+
+
 def discover(root, includes, eligible, forbidden, on_error, *,
-             check_git=True, entry_limit=None, observe=None):
+             check_git=True, entry_limit=None, observe=None, file_count=None):
     """Visit matching paths using either Git eligibility or configured filenames."""
     entries_seen = 0
+    if file_count is None:
+        file_count = FILE_COUNT
 
     def names(directory):
         nonlocal entries_seen
@@ -233,7 +258,7 @@ def discover(root, includes, eligible, forbidden, on_error, *,
                         selected.add(logical)
                         if observe is not None:
                             observe(logical, file_identity(info))
-                        if len(selected) > FILE_COUNT:
+                        if len(selected) > file_count:
                             raise Problem("INPUT_COUNT_LIMIT")
             except Problem as exc:
                 if str(exc) != "PATH_UNSAFE":
@@ -246,7 +271,8 @@ def discover(root, includes, eligible, forbidden, on_error, *,
     return sorted(selected)
 
 
-def read_input(root, logical, remaining, *, file_limit=FILE_LIMIT, check_git=True, observe=None):
+def read_input(root, logical, remaining, *, file_limit=FILE_LIMIT, check_git=True,
+               observe=None, verify=None, capture=None):
     parts = logical.split("/")
 
     def read(directory, index):
@@ -255,10 +281,14 @@ def read_input(root, logical, remaining, *, file_limit=FILE_LIMIT, check_git=Tru
             with directory.directory(name) as child:
                 if check_git and child.contains(".git"):
                     raise Problem("PATH_UNSAFE")
+                if verify is not None:
+                    verify("/".join(parts[:index + 1]), child.identity())
                 if observe is not None:
                     observe("/".join(parts[:index + 1]), child.identity())
                 return read(child, index + 1)
         with directory.file(name) as (stream, info):
+            if verify is not None:
+                verify(logical, file_identity(info))
             if info.st_size > file_limit:
                 raise Problem("INPUT_FILE_LIMIT")
             if info.st_size > remaining:
@@ -273,6 +303,10 @@ def read_input(root, logical, remaining, *, file_limit=FILE_LIMIT, check_git=Tru
                 raise Problem("INPUT_TOTAL_LIMIT")
             if observe is not None:
                 observe(logical, file_identity(info))
+            if capture is not None:
+                # Associate consumed bytes with the entry opened for the read.
+                # The caller compares this observation with its later snapshot.
+                capture(raw, info)
             return raw
 
     return read(root, 0)

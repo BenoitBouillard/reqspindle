@@ -39,6 +39,12 @@ function rootPicker(nodes: GraphArtifact[], toggle: (id: string, selected: boole
   const results = status(); results.className = "graph-result-note";
   const body = element("div");
   body.append(labeled(search, "Search roots"), results, matches);
+  const owning = [...new Set(nodes.map(node => node.owner).filter((key): key is string => Boolean(key)))].sort(order);
+  const owner = options([["", "All sources"], ...owning.map(key => [key, key] as const)]);
+  if (owning.length) {
+    body.prepend(labeled(owner, "Focus source"));
+    owner.addEventListener("change", searchRoots);
+  }
   box.append(body);
   const index = indexRows(nodes.map(row => ({ ...row, fields: [row.id, row.title], facets: {} })));
   let selected = new Set<string>();
@@ -50,7 +56,8 @@ function rootPicker(nodes: GraphArtifact[], toggle: (id: string, selected: boole
   }
   function searchRoots() {
     if (!box.open) return;
-    const found = matchRows(index, search.value, []).sort(relevance);
+    const found = matchRows(index, search.value, [])
+      .filter(({ row }) => !owner.value || row.owner === owner.value).sort(relevance);
     matches.replaceChildren();
     checks = found.slice(0, 20).map(({ row }) => {
       const check = element("input"); check.type = "checkbox"; check.value = row.id;
@@ -70,7 +77,7 @@ function rootPicker(nodes: GraphArtifact[], toggle: (id: string, selected: boole
     if (event.key === "Escape") { box.open = false; summary.focus(); }
   });
   return { box, summary, sync(ids: string[]) { selected = new Set(ids); update(); },
-    reset() { search.value = ""; searchRoots(); } };
+    reset() { search.value = ""; owner.value = ""; searchRoots(); } };
 }
 
 function edgeTable(artifactLink: (id: string) => HTMLAnchorElement, metadata: (id: string) => string) {
@@ -145,6 +152,8 @@ export function graphView(parent: HTMLElement, { nodes, edges, page, hierarchy, 
   }
   edges.sort(compareEdges);
   const types = [...new Set(nodes.map(node => node.type))].sort(order);
+  const owners = [...new Set(nodes.map(node => node.owner).filter((key): key is string => Boolean(key)))].sort(order);
+  const selectedOwners = new Set<string>();
   const relations = [...new Set(edges.map(edge => edge.type))].sort(order);
   const requested = page.searchParams.get("root");
   const entryRoot = requested && knownRoots.has(requested) ? requested : null;
@@ -177,14 +186,21 @@ export function graphView(parent: HTMLElement, { nodes, edges, page, hierarchy, 
   const filterSummary = disclosure("Filters");
   const artifactTypes = facet("Artifact types", types, values => update({ types: values }));
   const relationshipTypes = facet("Relationship types", relations, values => update({ relations: values }));
+  const sourcePopulation = facet("Source population", owners, values => {
+    selectedOwners.clear();
+    for (const owner of values) selectedOwners.add(owner);
+    draw();
+  });
   const endpoint = element("input"); endpoint.type = "text"; endpoint.placeholder = "Exact artifact ID";
   endpoint.addEventListener("change", () => update({ endpoint: endpoint.value.trim() }));
   const filterBody = element("div");
-  filterBody.append(artifactTypes.group, relationshipTypes.group, labeled(endpoint, "Edge endpoint"));
+  if (!hierarchy) filterBody.append(artifactTypes.group, relationshipTypes.group, labeled(endpoint, "Edge endpoint"));
+  if (owners.length) filterBody.append(sourcePopulation.group);
   filters.append(filterSummary, filterBody);
   const applied = element("p"); applied.className = "graph-result-note";
   const reset = action("Reset", "rotate-ccw");
   reset.addEventListener("click", () => {
+    selectedOwners.clear();
     selected = "";
     viewNotice.hidden = true;
     feedback.replaceChildren();
@@ -195,7 +211,7 @@ export function graphView(parent: HTMLElement, { nodes, edges, page, hierarchy, 
   const share = action("Share view", "copy");
   share.addEventListener("click", () => void copyText(shareCriteria(page, entryRoot, criteria), feedback));
   toolbar.append(picker.box, labeled(direction, "Direction"), labeled(depth, "Depth"));
-  if (!hierarchy) toolbar.append(filters);
+  if (!hierarchy || owners.length) toolbar.append(filters);
   toolbar.append(reset, share);
   const viewNotice = status();
   viewNotice.textContent = "Some shared criteria were invalid or unavailable. The original view could not be fully restored.";
@@ -206,7 +222,10 @@ export function graphView(parent: HTMLElement, { nodes, edges, page, hierarchy, 
   const jump = withIcon(link("Open the visible related artifacts in the catalogue", catalogue.href), "arrow-right");
   const details = (id: string) => {
     const node = metadata.get(id);
-    return node ? `${node.title} · ${node.type} · ${node.lifecycle}` : "Metadata unavailable";
+    if (!node) return "Metadata unavailable";
+    const ownership = node.owner ? " · " + node.owner : "";
+    const boundary = node.owner && selectedOwners.size && !selectedOwners.has(node.owner) ? " · Boundary target" : "";
+    return `${node.title} · ${node.type} · ${node.lifecycle}` + ownership + boundary;
   };
   const artifactLink = (id: string) => {
     const anchor = link(id, artifact(id));
@@ -359,8 +378,9 @@ export function graphView(parent: HTMLElement, { nodes, edges, page, hierarchy, 
     depth.value = String(criteria.depth);
     artifactTypes.sync(criteria.types);
     relationshipTypes.sync(criteria.relations);
+    sourcePopulation.sync([...selectedOwners]);
     endpoint.value = criteria.endpoint;
-    const filterCount = criteria.types.length + criteria.relations.length + Number(!!criteria.endpoint);
+    const filterCount = criteria.types.length + criteria.relations.length + selectedOwners.size + Number(!!criteria.endpoint);
     filterSummary.lastChild!.textContent = filterCount ? `Filters (${filterCount})` : "Filters";
     applied.textContent = [
       criteria.types.length ? `Artifacts: ${criteria.types.join(", ")}` : "",
@@ -386,6 +406,8 @@ export function graphView(parent: HTMLElement, { nodes, edges, page, hierarchy, 
     const explored = explore(edges, criteria.roots, criteria.direction, criteria.depth, "", hierarchy ? new Set() : closed,
       edge => (!relations.size || relations.has(edge.type)) &&
         (!criteria.endpoint || edge.source === criteria.endpoint || edge.target === criteria.endpoint) &&
+        (!selectedOwners.size || selectedOwners.has(metadata.get(edge.source)?.owner ?? "") ||
+          selectedOwners.has(metadata.get(edge.target)?.owner ?? "")) &&
         acceptsArtifact(edge.source) && acceptsArtifact(edge.target), new Set(criteria.extended));
     const hierarchyResult = hierarchy
       ? decompose(explored, criteria.roots, criteria.direction, criteria.depth, criteria.closeByDefault, closed) : null;

@@ -4,6 +4,7 @@ from hashlib import sha256
 
 from ..report import render_json
 from ..schema import portal_schema, validator
+from .identity import FEDERATION_DOMAIN
 from .trace_data import write_trace
 
 SHARD_TARGET = 256 * 1024
@@ -12,7 +13,7 @@ BOOTSTRAP_LIMIT = 8 * 1024 * 1024
 ASSEMBLY_LIMIT = 64 * 1024 * 1024
 PART_SIZE = 1024 * 1024
 SCHEMAS = {revision: validator(portal_schema(f"portal-data-{revision}"))
-           for revision in ("0.1", "0.2")}
+           for revision in ("0.1", "0.2", "0.3")}
 SCHEMA = SCHEMAS["0.2"]
 
 
@@ -21,12 +22,14 @@ def write_portal_data(proof, generation, sink):
     if sha256(render_json(proof)).hexdigest() != generation:
         raise ValueError("Portal data must bind to the exact generation proof")
     semantic = proof["input"]
+    revision = "0.3" if proof["domain"] == FEDERATION_DOMAIN else "0.2"
+    schema = SCHEMAS[revision]
 
     def wrap(kind, **data):
-        return {"schema_version": "0.2", "generation_id": generation, "kind": kind, **data}
+        return {"schema_version": revision, "generation_id": generation, "kind": kind, **data}
 
     def emit(document, key=None):
-        SCHEMA.validate(document)
+        schema.validate(document)
         raw = render_json(document)
         kind = document["kind"]
         if len(raw) > SHARD_LIMIT:
@@ -95,11 +98,11 @@ def write_portal_data(proof, generation, sink):
     while len(render_json(directory)) > SHARD_TARGET:
         directory = partition("directory", "children", directory)
         directory.sort(key=lambda descriptor: descriptor["path"])
-    trace = None if graph is None else write_trace(semantic, locators, wrap, sink, SCHEMA)
+    trace = None if semantic["coverage"] is None else write_trace(semantic, locators, wrap, sink, schema)
     bootstrap = wrap("bootstrap", mode=semantic["mode"], facts=semantic["facts"], directory=directory,
                      traceability_index=trace, global_coverage=(
-                         semantic["coverage"]["global"] if graph is not None else None))
-    SCHEMA.validate(bootstrap)
+                         semantic["coverage"]["global"] if trace is not None else None))
+    schema.validate(bootstrap)
     raw = render_json(bootstrap)
     if len(raw) > BOOTSTRAP_LIMIT:
         raise ValueError("Portal bootstrap exceeds the approved byte budget")

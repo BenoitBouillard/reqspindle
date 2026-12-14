@@ -57,6 +57,7 @@ NAVIGATION = (
     )),
 )
 NAVIGATION_LABELS = {route: label for _, links in NAVIGATION for route, label, _ in links}
+NAVIGATION_LABELS["sources/index.html"] = "Sources"
 HEADLINE_TYPES = ("requirement", "test_case", "use_case")
 LIFECYCLE = (
     ("draft", "Draft"), ("in_review", "In review"), ("approved", "Approved"), ("obsolete", "Obsolete"),
@@ -178,6 +179,7 @@ def _status(proof):
     restitution = validation["restitution"]
     counts = restitution["diagnostic_counts"]
     qualification = facts["qualification"]
+    federation = facts.get("federation")
     return (
         ("Portal mode", semantic["mode"].replace("_", " ")),
         ("Validation outcome", validation["status"]),
@@ -193,8 +195,8 @@ def _status(proof):
         ("Diagnostic restitution", f'{counts["exported"]} of {counts["detected"]} available'),
         ("Diagnostic completeness", "Complete" if restitution["diagnostics_complete"] else "Incomplete"),
         ("Projection", "Complete" if facts["projection_complete"] else "Incomplete"),
-        ("Source", source["key"] if source else "Unavailable"),
-        ("Git revision", source["commit"] if source else "Unavailable"),
+        ("Source", len(sources) if federation else source["key"] if source else "Unavailable"),
+        ("Git revision", "See Sources" if federation else source["commit"] if source else "Unavailable"),
         ("Source state", provenance["cleanliness"]),
         ("Publication policy", qualification["policy"].replace("_", " ")),
         ("Qualification if activated", "Eligible" if qualification["conditional_eligible"]
@@ -258,6 +260,13 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version, media
     status = dict(_status(proof))
     status_icons = _status_icons(status)
     project = semantic["facts"]["provenance"]["project"]
+    federation = semantic["facts"].get("federation")
+    sources = {source["key"]: source for source in semantic["facts"]["provenance"]["sources"]}
+    source_options = federation["source_options"] if federation else {}
+    navigation = NAVIGATION
+    if federation:
+        group, links = navigation[0]
+        navigation = ((group, (*links, ("sources/index.html", "Sources", "file-code"))), *navigation[1:])
     theme = semantic["options"]["presentation.theme"]["value"]
     size = semantic["options"]["presentation.page_size"]["value"]
     graph = semantic["graph"]
@@ -279,10 +288,11 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version, media
             view = ""
         active_section, breadcrumbs = _location(path, title, record)
         html = render.render(
-            title=title, theme=theme, generation_id=generation_id, css=css.path, navigation=NAVIGATION,
+            title=title, theme=theme, generation_id=generation_id, css=css.path, navigation=navigation,
             active_section=active_section, breadcrumbs=breadcrumbs, project=project or "ReqSpindle",
             generator_version=generator_version, summary_facts=HEALTH_FACTS if dashboard else SUMMARY_FACTS,
             dashboard=dashboard, coverage=coverage["global"] if coverage else None,
+            federation=federation,
             bootstrap=bootstrap, js=js.path, graph_js=graph_js.path, icons=icons.path, notices=notices.path,
             status_icons=status_icons, view=view, artifact_id=record["id"] if record else "",
             artifact_type=artifact_type, source_urls=source_urls, authored_urls=authored_urls,
@@ -307,6 +317,26 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version, media
                  rows_title=title)
 
     page("index.html", project or "Project overview", dashboard=_dashboard(graph))
+    if federation:
+        source_rows = [
+            Row("scope", federation["context"],
+                "Collection complete" if federation["collection_complete"] else "Collection incomplete"),
+        ]
+        for key, source in sources.items():
+            template = source_options.get(key, {}).get("revision_url")
+            url = source_link(template, source=key, revision=source["commit"]) if template and source["commit"] else None
+            source_rows.append(Row(key, key, f'{source["outcome"]} · {source["workspace"]}', _json(source), url))
+        source_rows.extend(
+            Row(f'dependency-{index}', f'{edge["source"]} → {edge["target"]}', "Authored source dependency")
+            for index, edge in enumerate(federation["dependencies"])
+        )
+        if graph is None:
+            source_rows.extend(
+                Row(f'observation-{index}', f'{edge["artifact"]} → {edge["relationship"]["target"]}',
+                    "Observed relationship", _json(edge))
+                for index, edge in enumerate(federation["observed_edges"] or ())
+            )
+        listing("sources", "Sources", source_rows, empty="Sources are unavailable.")
     diagnostics = tuple(_diagnostic_rows(semantic["diagnostics"], routes))
     listing("diagnostics", "Diagnostics", diagnostics, empty="No selected diagnostics are available.")
 
@@ -344,8 +374,18 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version, media
              columns=_catalogue_columns(catalogue_specification, name))
     page("graph/index.html", "Relationship graph", unavailable=unavailable)
     page("decomposition/index.html", "Requirement hierarchy", unavailable=unavailable)
-    page("traceability/index.html", "Traceability",
-         unavailable="Traceability is unavailable." if graph is None else None)
+    if federation and graph is not None and coverage is None:
+        rows = [
+            Row(f"observation-{index}", f'{edge["artifact"]} → {edge["relationship"]["target"]}',
+                "Observed direct verification", _json(edge), routes.get(edge["artifact"]))
+            for index, edge in enumerate(federation["observed_edges"] or ())
+            if edge["relationship"]["type"] == "verifies"
+        ]
+        page("traceability/index.html", "Traceability", rows=rows,
+             unavailable="Global coverage is unavailable in source-local consultation.")
+    else:
+        page("traceability/index.html", "Traceability",
+             unavailable="Traceability is unavailable." if graph is None else None)
 
     by_id = {entry["record"]["id"]: entry for entry in entries}
     selected = {}
@@ -353,8 +393,16 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version, media
         selected.setdefault(diagnostic["artifact_id"], []).append((ordinal, diagnostic))
     documents = {}
     for entry in entries:
-        documents.setdefault(entry["location"]["path"], []).append(entry["record"]["id"])
-    resource_rows = {row["path"]: row for row in semantic["resources"]}
+        loc = entry["location"]
+        key = (loc["source"], loc["path"]) if federation else loc["path"]
+        documents.setdefault(key, []).append(entry["record"]["id"])
+    resource_rows = {(row["source"], row["path"]) if federation else row["path"]: row
+                     for row in semantic["resources"]}
+    external = {}
+    if federation:
+        for edge in federation["edge_states"]:
+            if edge["state"] == "external":
+                external.setdefault(edge["artifact"], []).append(edge["relationship"])
     for identity, entry in by_id.items():
         path = routes[identity]
         record = entry["record"]
@@ -406,11 +454,16 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version, media
         ]
 
         provenance = dict(location)
-        source = semantic["facts"]["provenance"]["sources"][0]
+        source = sources[location["source"]]
+        def link_template(name):
+            if federation:
+                return source_options.get(source["key"], {}).get(name)
+            return semantic["options"][f"source_links.{name}"]["value"]
+
         source_urls = []
         for name, label in (("file_url", "Committed source file"), ("revision_url", "Committed revision")):
-            template = semantic["options"][f"source_links.{name}"]["value"]
-            if template:
+            template = link_template(name)
+            if template and source["commit"]:
                 url = source_link(template, source=source["key"], revision=source["commit"], path=location["path"] if name == "file_url" else None)
                 source_urls.append((url, label))
         if source["workspace"] == "dirty":
@@ -426,7 +479,8 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version, media
                 destination = path
             else:
                 logical = reference(location["path"], target, allow_parent=True)
-                matches = documents.get(logical, ())
+                doc_key = (source["key"], logical) if federation else logical
+                matches = documents.get(doc_key, ())
                 if len(matches) != 1:
                     return None
                 destination = routes[matches[0]]
@@ -434,9 +488,10 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version, media
 
         def resolve_image(value):
             logical = reference(location["path"], value)
-            resolved = (media or {}).get(logical)
+            media_key = (source["key"], logical) if federation else logical
+            resolved = (media or {}).get(media_key)
             if resolved and resolved.url:
-                used_media[logical] = resource_rows[logical]
+                used_media[media_key] = resource_rows[media_key]
             return resolved or Media(status="Image omitted: local raster authorization required")
 
         used_media = {}
@@ -451,13 +506,15 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version, media
             "Tags": "Present" if "tags" in record else "Absent",
             "Execution outcome": ("Present" if "outcome" in record else "Absent")
             if record["type"] == "test_execution" else "Inapplicable",
-            "Policy evaluation": "Available" if semantic["results"] is not None else "Unavailable",
+            "Policy evaluation": "Available" if (
+                source["policy_results"] is not None if federation else semantic["results"] is not None
+            ) else "Unavailable",
         }
         implementation_refs = []
-        template = semantic["options"]["source_links.file_url"]["value"]
+        template = link_template("file_url")
         for authored_ref in record.get("implementation_refs", ()):
             url = None
-            if template:
+            if template and source["commit"]:
                 try:
                     url = source_link(template, source=source["key"], revision=source["commit"],
                                       path=authored_ref["path"])
@@ -481,6 +538,7 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version, media
             "diagnostics_complete": semantic["facts"]["validation"]["restitution"]["diagnostics_complete"],
             "location": {**provenance, "revision": source["commit"], "workspace": source["workspace"]},
             "availability": availability, "media": list(used_media.values()),
+            "external": external.get(identity, ()),
         }
         page(path, record["title"], record=record, source_urls=source_urls,
              authored_urls=authored_urls, detail=detail)

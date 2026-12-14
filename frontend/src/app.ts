@@ -66,7 +66,9 @@ async function main(parent: HTMLElement) {
   const data = await openPortalData(page, { path: bootstrap, size: Number(bootstrapSize), sha256: bootstrapSha256, generation });
   if (data.bootstrap.mode === "diagnostic_only" && !["diagnostics", "rules", "waivers"].includes(view)) return;
   if (view === "traceability") {
-    traceabilityView(parent, data, page, artifact, root.toolVersion ?? "", Number(root.pageSize));
+    if (data.bootstrap.traceability_index) {
+      traceabilityView(parent, data, page, artifact, root.toolVersion ?? "", Number(root.pageSize));
+    }
     return;
   }
   const graph = ["graph", "decomposition"].includes(view);
@@ -74,7 +76,9 @@ async function main(parent: HTMLElement) {
     view === "rules" ? ["rule"] : view === "waivers" ? ["waiver", "artifact", "diagnostic", "rule"] :
     ["artifact", "adjacency", "diagnostic"]);
   const { documents, incomplete } = await load(data, kinds);
-  const artifacts = documents.filter(row => row.kind === "artifact").flatMap(row => list(row.records).map(item => object(object(item).record)));
+  const entries = documents.filter(row => row.kind === "artifact").flatMap(row => list(row.records).map(object));
+  const artifacts = entries.map(row => object(row.record));
+  const owners = new Map(entries.map(row => [text(object(row.record).id), text(object(row.location).source)]));
   const availableArtifacts = new Map(artifacts.map(row => [text(row.id), row]));
   const availableIds = new Set(availableArtifacts.keys());
   const edges = documents.filter(row => row.kind === "adjacency").flatMap(row => list(row.tuples).map(item => {
@@ -85,6 +89,7 @@ async function main(parent: HTMLElement) {
     const visibleEdges = view === "decomposition" ? edges.filter(edge => edge.type === "derives_from") : edges;
     const nodes = artifacts.map(row => ({
       id: text(row.id), title: text(row.title), type: text(row.type), lifecycle: text(row.status),
+      ...(data.bootstrap.schema_version === "0.3" && {owner: owners.get(text(row.id)) ?? ""}),
     }));
     const renderer: typeof import("./graph-canvas.ts") | null = view === "graph" && graphAsset
       ? await import(new URL(graphAsset, page).href).catch(() => null) : null;
@@ -95,8 +100,50 @@ async function main(parent: HTMLElement) {
   }
   const pageSize = Number(root.pageSize);
   if (view === "diagnostics" || view === "rules" || view === "waivers") {
-    projectHealth(parent, view, documents, object(data.bootstrap.facts), address, pageSize,
-      availableIds, artifact, incomplete);
+    const healthView = view;
+    const facts = object(data.bootstrap.facts);
+    if (data.bootstrap.schema_version === "0.3") {
+      const sourceRows = list(object(facts.provenance).sources).map(object);
+      const chooser = element("select");
+      const all = element("option", "All sources"); all.value = ""; chooser.append(all);
+      for (const source of sourceRows) {
+        const key = text(source.key);
+        const option = element("option", key); option.value = key; chooser.append(option);
+      }
+      const label = element("label", "Source "); label.append(chooser);
+      const content = element("section");
+      parent.replaceChildren(label, content);
+      const wanted = page.searchParams.get("source") ?? "";
+      if (sourceRows.some(source => source.key === wanted)) chooser.value = wanted;
+      function show() {
+        const scope = chooser.value;
+        const selected = scope ? sourceRows.filter(source => source.key === scope) : sourceRows;
+        const subject = selected.length === 1 ? selected[0] : undefined;
+        const qualified: JsonObject[] = documents.filter(row => row.kind !== "waiver").map(row => {
+          if (row.kind === "rule" && subject) {
+            return {...row, settings: subject.effective_policies!, results: subject.policy_results!};
+          }
+          if (row.kind === "diagnostic" && scope) {
+            return {...row, records: list(row.records).filter(value => {
+              const record = object(object(value).record);
+              const source = record.location ? text(object(record.location).source) : "";
+              return !source || source === scope ||
+                list(record.related_locations).some(place => object(place).source === scope);
+            })};
+          }
+          return row;
+        });
+        qualified.push({kind: "waiver",
+          declarations: selected.flatMap(source => list(source.waivers)),
+          usage: selected.flatMap(source => list(source.waiver_usage))});
+        content.replaceChildren();
+        projectHealth(content, healthView, qualified, facts, address, pageSize, availableIds, artifact, incomplete);
+      }
+      chooser.addEventListener("change", show);
+      show();
+    } else {
+      projectHealth(parent, view, documents, facts, address, pageSize, availableIds, artifact, incomplete);
+    }
     return;
   }
   const diagnosticRows = documents.filter(row => row.kind === "diagnostic").flatMap(row => list(row.records).map(object));
@@ -106,6 +153,9 @@ async function main(parent: HTMLElement) {
     const facets = relatedFacets.get(id) ?? {};
     (facets[key] ??= []).push(value);
     relatedFacets.set(id, facets);
+  }
+  if (data.bootstrap.schema_version === "0.3") {
+    for (const [id, source] of owners) facet(id, "Source", source);
   }
   for (const {source, target, type} of edges) {
     facet(source, "Outgoing relationship", type + " · " + target);
@@ -145,7 +195,8 @@ async function main(parent: HTMLElement) {
     const record = fact ? {...row, direct_coverage: direct!, eligible_tests: fact.eligible_test_count!,
       missing_coverage: reason || (fact.assessed ? "None" : "Outside approved population")} : row;
     return {id, title, record, url: artifact(id), facets,
-      fields: [id, title, strings(row.tags).join(" "), ...authored.flatMap(([, value]) => strings(value))]};
+      fields: [id, title, owners.get(id) ?? "", strings(row.tags).join(" "),
+        ...authored.flatMap(([, value]) => strings(value))]};
   });
   const validation = object(object(data.bootstrap.facts).validation);
   const restitution = object(validation.restitution);

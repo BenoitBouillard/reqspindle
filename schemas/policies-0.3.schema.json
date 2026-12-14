@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reqspindle.invalid/schema/policies-0.3.schema.json",
+  "type": "object",
+  "properties": {
+    "policies_version": {
+      "const": "0.3"
+    },
+    "tool_version": {
+      "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/properties/tool_version"
+    },
+    "status": {
+      "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/properties/status"
+    },
+    "project": {
+      "type": "string"
+    },
+    "context": {
+      "enum": [
+        "federated-source",
+        "federated-project"
+      ]
+    },
+    "selection": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
+      },
+      "uniqueItems": true
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": {
+        "$ref": "https://reqspindle.invalid/schema/report-0.4.schema.json#/$defs/diagnostic"
+      },
+      "maxItems": 1000
+    },
+    "diagnostics_complete": {
+      "type": "boolean"
+    },
+    "diagnostic_counts": {
+      "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/properties/diagnostic_counts"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
+          },
+          "outcome": {
+            "enum": [
+              "complete",
+              "invalid_input",
+              "unavailable",
+              "not_attempted"
+            ]
+          },
+          "reason": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "namespaces": {
+            "oneOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Z][A-Z0-9]*(?![\\s\\S])"
+                },
+                "uniqueItems": true
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "effective_policies": {
+            "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/properties/effective_policies"
+          },
+          "waivers": {
+            "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/properties/waivers"
+          }
+        },
+        "required": [
+          "key",
+          "outcome",
+          "reason",
+          "namespaces",
+          "effective_policies",
+          "waivers"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "policies_version",
+    "tool_version",
+    "status",
+    "project",
+    "context",
+    "selection",
+    "diagnostics",
+    "diagnostics_complete",
+    "diagnostic_counts",
+    "sources"
+  ],
+  "additionalProperties": false
+}

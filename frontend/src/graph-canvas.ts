@@ -2,7 +2,7 @@ import cytoscape from "cytoscape";
 import { action, element } from "./controls.ts";
 import type { Edge } from "./graph.ts";
 
-export interface GraphArtifact { id: string; title: string; type: string; lifecycle: string }
+export interface GraphArtifact { id: string; title: string; type: string; lifecycle: string; owner?: string }
 
 const typeColors = [
   ["requirement", "#aecbf2", "#42628b"], ["test_case", "#b9e2d4", "#2b6b5b"],

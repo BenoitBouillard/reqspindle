@@ -22,7 +22,12 @@ def command(name, folder, *args, env=None):
 def test_rules_outside_project(tmp_path):
     result = command("rules", tmp_path, "--format", "json", env={**os.environ, "PATH": ""})
     catalogue = payload(result, "rules", 0)
-    assert len(catalogue["rules"]) == 44
+    from reqspindle.report import FEDERATION_MESSAGES
+    from reqspindle.rules import catalogue as released_catalogue
+
+    projected = [rule for rule in catalogue["rules"] if rule["code"] not in FEDERATION_MESSAGES]
+    assert projected == released_catalogue()
+    assert {rule["code"] for rule in catalogue["rules"]} - {rule["code"] for rule in projected} == set(FEDERATION_MESSAGES)
     assert command("rules", tmp_path).returncode == 0
     assert command("rules", tmp_path, "--help").returncode == 0
     for args in (("--project", "."), ("--format", "text", "--format", "json")):
@@ -88,6 +93,8 @@ def test_offline_installed_schema_graph():
         ("report", "0.1"), ("report", "0.2"), ("report", "0.3"),
         ("rules", "0.1"), ("rules", "0.2"), ("policies", "0.1"), ("policies", "0.2"),
         ("build-result", "0.1"), ("build-result", "0.2"), ("next-id-report", "0.1"),
+        ("config", "0.4"), ("report", "0.4"), ("rules", "0.3"), ("policies", "0.3"),
+        ("build-result", "0.3"), ("traceability", "0.2"),
     }
     for schema in VERSIONED_SCHEMAS.values():
         Draft202012Validator.check_schema(schema)

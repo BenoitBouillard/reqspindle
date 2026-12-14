@@ -1,0 +1,698 @@
+schema_version: '0.1'
+artifacts:
+- id: RSP-REQ-255
+  type: requirement
+  title: Explicit contexts
+  status: approved
+  milestone: M5
+  description: ReqSpindle shall select the engineering context from the exact selected configuration version
+    and context discriminator, rejecting the federation directory itself as a declared source.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-028
+  - type: addresses
+    target: RSP-UC-006
+  - type: allocated_to
+    target: RSP-CMP-001
+- id: RSP-REQ-256
+  type: requirement
+  title: Source-owned configuration
+  status: approved
+  milestone: M5
+  description: ReqSpindle shall obtain engineering selection, namespace, policy and waiver declarations from
+    each source's root configuration.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-028
+  - type: addresses
+    target: RSP-UC-006
+  - type: allocated_to
+    target: RSP-CMP-002
+- id: RSP-REQ-257
+  type: requirement
+  title: Declared source locations
+  status: approved
+  milestone: M5
+  description: ReqSpindle shall resolve configured local roots relative to the federating file when paths
+    are relative and directly when absolute.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-028
+  - type: addresses
+    target: RSP-UC-006
+  - type: allocated_to
+    target: RSP-CMP-002
+- id: RSP-REQ-258
+  type: requirement
+  title: Independent root admission
+  status: approved
+  milestone: M5
+  description: ReqSpindle shall admit only distinct non-overlapping independent Git roots under the root admission
+    contract.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-028
+  - type: addresses
+    target: RSP-UC-006
+  - type: allocated_to
+    target: RSP-CMP-002
+  - type: mitigates
+    target: RSP-RSK-003
+- id: RSP-REQ-259
+  type: requirement
+  title: Read-only collection
+  status: approved
+  milestone: M5
+  description: ReqSpindle shall collect current configured eligible files without Git repository management
+    or implicit discovery.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-028
+  - type: addresses
+    target: RSP-UC-006
+  - type: allocated_to
+    target: RSP-CMP-002
+  - type: mitigates
+    target: RSP-RSK-003
+- id: RSP-REQ-260
+  type: requirement
+  title: Federated input confinement
+  status: approved
+  milestone: M5
+  description: ReqSpindle shall enforce existing safe collection and bounded resource rules across declared
+    roots.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-028
+  - type: addresses
+    target: RSP-UC-006
+  - type: allocated_to
+    target: RSP-CMP-002
+  - type: mitigates
+    target: RSP-RSK-003
+- id: RSP-REQ-261
+  type: requirement
+  title: Exclusive namespace ownership
+  status: approved
+  milestone: M5
+  description: ReqSpindle shall diagnose multiple owners of a namespace in a federation even when their artifact
+    IDs differ.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-029
+  - type: addresses
+    target: RSP-UC-006
+  - type: allocated_to
+    target: RSP-CMP-003
+  - type: mitigates
+    target: RSP-RSK-001
+- id: RSP-REQ-262
+  type: requirement
+  title: Declaration ownership
+  status: approved
+  milestone: M5
+  description: ReqSpindle shall reject artifact declarations whose namespace is outside their own source's
+    declared namespaces.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-029
+  - type: addresses
+    target: RSP-UC-006
+  - type: allocated_to
+    target: RSP-CMP-003
+  - type: mitigates
+    target: RSP-RSK-001
+- id: RSP-REQ-263
+  type: requirement
+  title: Global ID uniqueness
+  status: approved
+  milestone: M5
+  description: ReqSpindle shall diagnose duplicate canonical IDs across the collected declarations.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-029
+  - type: addresses
+    target: RSP-UC-006
+  - type: allocated_to
+    target: RSP-CMP-003
+  - type: mitigates
+    target: RSP-RSK-001
+- id: RSP-REQ-264
+  type: requirement
+  title: Stable artifact identity
+  status: approved
+  milestone: M5
+  description: ReqSpindle shall retain artifact identity and authored relationship semantics after file movement
+    or a consistent transfer of a complete namespace.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-029
+  - type: addresses
+    target: RSP-UC-006
+  - type: allocated_to
+    target: RSP-CMP-003
+  - type: mitigates
+    target: RSP-RSK-001
+- id: RSP-REQ-265
+  type: requirement
+  title: Cross-source typed resolution
+  status: approved
+  milestone: M5
+  description: ReqSpindle shall resolve authored typed relationships by canonical artifact ID across the selected
+    collection.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-029
+  - type: addresses
+    target: RSP-UC-019
+  - type: allocated_to
+    target: RSP-CMP-003
+- id: RSP-REQ-266
+  type: requirement
+  title: Derived incoming references
+  status: approved
+  milestone: M5
+  description: ReqSpindle shall derive incoming navigation from resolved authored outgoing relationships.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-029
+  - type: addresses
+    target: RSP-UC-019
+  - type: allocated_to
+    target: RSP-CMP-003
+- id: RSP-REQ-267
+  type: requirement
+  title: Derived source dependencies
+  status: approved
+  milestone: M5
+  description: ReqSpindle shall derive directed inter-source dependencies from resolved cross-source edges.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-029
+  - type: addresses
+    target: RSP-UC-019
+  - type: allocated_to
+    target: RSP-CMP-003
+- id: RSP-REQ-268
+  type: requirement
+  title: Source-local validation
+  status: approved
+  milestone: M5
+  description: ReqSpindle shall validate a federated-source checkout independently using its own selected
+    data and local integrity rules.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-028
+  - type: addresses
+    target: RSP-UC-001
+  - type: allocated_to
+    target: RSP-CMP-003
+- id: RSP-REQ-269
+  type: requirement
+  title: Target availability
+  status: approved
+  milestone: M5
+  description: ReqSpindle shall classify relationship endpoints using the ownership and availability decision
+    table.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-029
+  - type: addresses
+    target: RSP-UC-006
+  - type: allocated_to
+    target: RSP-CMP-003
+  - type: mitigates
+    target: RSP-RSK-009
+- id: RSP-REQ-270
+  type: requirement
+  title: Definite integrity findings
+  status: approved
+  milestone: M5
+  description: ReqSpindle shall report integrity violations established by available facts during incomplete
+    collection.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-029
+  - type: addresses
+    target: RSP-UC-001
+  - type: allocated_to
+    target: RSP-CMP-003
+  - type: mitigates
+    target: RSP-RSK-009
+- id: RSP-REQ-271
+  type: requirement
+  title: Independent Git selection
+  status: approved
+  milestone: M5
+  description: ReqSpindle shall observe each repository's current branch or detached HEAD independently of
+    the others.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-030
+  - type: addresses
+    target: RSP-UC-006
+  - type: allocated_to
+    target: RSP-CMP-002
+- id: RSP-REQ-272
+  type: requirement
+  title: Source provenance
+  status: approved
+  milestone: M5
+  description: ReqSpindle shall expose authoritative source provenance and collection outcomes with explicit
+    unavailable fields.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-030
+  - type: addresses
+    target: RSP-UC-011
+  - type: allocated_to
+    target: RSP-CMP-004
+- id: RSP-REQ-273
+  type: requirement
+  title: Incomplete collection continuation
+  status: approved
+  milestone: M5
+  description: ReqSpindle shall attempt independently accessible declared sources after a source failure within
+    the shared safety budget.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-028
+  - type: addresses
+    target: RSP-UC-006
+  - type: allocated_to
+    target: RSP-CMP-002
+  - type: mitigates
+    target: RSP-RSK-009
+- id: RSP-REQ-274
+  type: requirement
+  title: Global outcome precedence
+  status: approved
+  milestone: M5
+  description: ReqSpindle shall return a failed global validation for any incomplete collection with the specified
+    failure precedence.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-028
+  - type: addresses
+    target: RSP-UC-001
+  - type: allocated_to
+    target: RSP-CMP-001
+  - type: mitigates
+    target: RSP-RSK-009
+- id: RSP-REQ-275
+  type: requirement
+  title: Policy evaluability
+  status: approved
+  milestone: M5
+  description: ReqSpindle shall apply intrinsic applicability before severity and qualify policy candidates
+    whose necessary facts are unavailable in the selected context.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-029
+  - type: addresses
+    target: RSP-UC-006
+  - type: allocated_to
+    target: RSP-CMP-003
+  - type: mitigates
+    target: RSP-RSK-009
+- id: RSP-REQ-276
+  type: requirement
+  title: Policy attribution
+  status: approved
+  milestone: M5
+  description: ReqSpindle shall apply each policy candidate's responsible source settings to the authoritative
+    graph for its context.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-029
+  - type: addresses
+    target: RSP-UC-006
+  - type: allocated_to
+    target: RSP-CMP-003
+- id: RSP-REQ-277
+  type: requirement
+  title: Waiver ownership and hygiene
+  status: approved
+  milestone: M5
+  description: ReqSpindle shall apply exact waivers and report usage only when the responsible source and
+    candidate facts support that outcome.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-029
+  - type: addresses
+    target: RSP-UC-006
+  - type: allocated_to
+    target: RSP-CMP-003
+  - type: mitigates
+    target: RSP-RSK-009
+- id: RSP-REQ-278
+  type: requirement
+  title: Local next-id
+  status: approved
+  milestone: M5
+  description: ReqSpindle shall compute candidate IDs solely from the requested owning source's configured
+    filesystem inputs using the existing advisory algorithm.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-028
+  - type: addresses
+    target: RSP-UC-006
+  - type: allocated_to
+    target: RSP-CMP-001
+- id: RSP-REQ-279
+  type: requirement
+  title: Local init
+  status: approved
+  milestone: M5
+  description: ReqSpindle shall restrict initialization to the released local workflow.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-028
+  - type: addresses
+    target: RSP-UC-006
+  - type: allocated_to
+    target: RSP-CMP-001
+- id: RSP-REQ-280
+  type: requirement
+  title: Validation source filter
+  status: approved
+  milestone: M5
+  description: ReqSpindle shall filter federated validation presentation without changing validation scope
+    or authoritative outcome.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-030
+  - type: addresses
+    target: RSP-UC-006
+  - type: allocated_to
+    target: RSP-CMP-001
+- id: RSP-REQ-281
+  type: requirement
+  title: Policy settings discovery
+  status: approved
+  milestone: M5
+  description: ReqSpindle shall report effective policy settings and waivers per source in a federation without
+    engineering evaluation.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-028
+  - type: addresses
+    target: RSP-UC-006
+  - type: allocated_to
+    target: RSP-CMP-001
+- id: RSP-REQ-282
+  type: requirement
+  title: Federated CLI query
+  status: approved
+  milestone: M5
+  description: ReqSpindle shall apply CLI source filters to requirement rows while retaining cross-source
+    traceability endpoints.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-029
+  - type: addresses
+    target: RSP-UC-019
+  - type: allocated_to
+    target: RSP-CMP-001
+- id: RSP-REQ-283
+  type: requirement
+  title: Unified static portal
+  status: approved
+  milestone: M5
+  description: ReqSpindle shall generate one offline static portal with stable cross-source artifact navigation.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-028
+  - type: addresses
+    target: RSP-UC-017
+  - type: allocated_to
+    target: RSP-CMP-007
+- id: RSP-REQ-284
+  type: requirement
+  title: Portal source presentation
+  status: approved
+  milestone: M5
+  description: ReqSpindle shall expose a source dimension for the specified portal views without changing
+    authoritative outcomes.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-030
+  - type: addresses
+    target: RSP-UC-018
+  - type: allocated_to
+    target: RSP-CMP-008
+- id: RSP-REQ-285
+  type: requirement
+  title: Source-local portal
+  status: approved
+  milestone: M5
+  description: ReqSpindle shall generate a local consultation portal that declares its source scope and external
+    limitations.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-028
+  - type: addresses
+    target: RSP-UC-017
+  - type: allocated_to
+    target: RSP-CMP-007
+- id: RSP-REQ-286
+  type: requirement
+  title: Authoritative federated coverage
+  status: approved
+  milestone: M5
+  description: ReqSpindle shall compute M4 coverage on the complete valid unified graph.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-029
+  - type: addresses
+    target: RSP-UC-005
+  - type: allocated_to
+    target: RSP-CMP-003
+- id: RSP-REQ-287
+  type: requirement
+  title: Source-scoped coverage
+  status: approved
+  milestone: M5
+  description: ReqSpindle shall compute coverage over the selected requirement owners with the full graph's
+    eligible tests.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-029
+  - type: addresses
+    target: RSP-UC-005
+  - type: allocated_to
+    target: RSP-CMP-003
+- id: RSP-REQ-288
+  type: requirement
+  title: Unavailable global coverage
+  status: approved
+  milestone: M5
+  description: ReqSpindle shall withhold authoritative global and source-filtered coverage in source-local
+    or incomplete contexts.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-029
+  - type: addresses
+    target: RSP-UC-005
+  - type: allocated_to
+    target: RSP-CMP-003
+  - type: mitigates
+    target: RSP-RSK-009
+- id: RSP-REQ-289
+  type: requirement
+  title: Source-pair verification matrix
+  status: approved
+  milestone: M5
+  description: ReqSpindle shall count direct eligible verification edges by requirement owner and test owner
+    separately from coverage percentages.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-029
+  - type: addresses
+    target: RSP-UC-005
+  - type: allocated_to
+    target: RSP-CMP-003
+- id: RSP-REQ-290
+  type: requirement
+  title: Federated traceability exports
+  status: approved
+  milestone: M5
+  description: ReqSpindle shall identify endpoint ownership and scope in versioned deterministic federated
+    traceability exports.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-029
+  - type: addresses
+    target: RSP-UC-005
+  - type: allocated_to
+    target: RSP-CMP-004
+- id: RSP-REQ-291
+  type: requirement
+  title: Diagnostic-only federation output
+  status: approved
+  milestone: M5
+  description: ReqSpindle shall restrict safe generation from an incomplete federation to a diagnostic portal.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-028
+  - type: addresses
+    target: RSP-UC-017
+  - type: allocated_to
+    target: RSP-CMP-007
+  - type: mitigates
+    target: RSP-RSK-009
+- id: RSP-REQ-292
+  type: requirement
+  title: Official publication eligibility
+  status: approved
+  milestone: M5
+  description: ReqSpindle shall require a complete global collection and clean known state for every participating
+    repository in addition to the applicable publication policy.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-030
+  - type: addresses
+    target: RSP-UC-021
+  - type: allocated_to
+    target: RSP-CMP-010
+  - type: mitigates
+    target: RSP-RSK-008
+- id: RSP-REQ-293
+  type: requirement
+  title: Publication authorization
+  status: approved
+  milestone: M5
+  description: ReqSpindle shall bind official federated publication to accepted engineering content, including
+    a digest of the exact federation configuration bytes consumed regardless of Git membership, and separate
+    human authorization for the verified payload.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-030
+  - type: addresses
+    target: RSP-UC-021
+  - type: allocated_to
+    target: RSP-CMP-010
+  - type: mitigates
+    target: RSP-RSK-008
+- id: RSP-REQ-294
+  type: requirement
+  title: Federated output confinement
+  status: approved
+  milestone: M5
+  description: ReqSpindle shall apply protected-input and destination checks against the federation and every
+    declared source.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-028
+  - type: addresses
+    target: RSP-UC-017
+  - type: allocated_to
+    target: RSP-CMP-007
+  - type: mitigates
+    target: RSP-RSK-007
+- id: RSP-REQ-295
+  type: requirement
+  title: Deterministic source provenance
+  status: approved
+  milestone: M5
+  description: ReqSpindle shall bind observed source state and normalized federation selection into deterministic
+    outputs without incidental machine data or the raw federation configuration authorization digest.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-030
+  - type: addresses
+    target: RSP-UC-011
+  - type: allocated_to
+    target: RSP-CMP-004
+  - type: mitigates
+    target: RSP-RSK-004
+- id: RSP-REQ-296
+  type: requirement
+  title: Standalone compatibility
+  status: approved
+  milestone: M5
+  description: ReqSpindle shall preserve released standalone input, invocation and engineering semantics without
+    manual or automatic migration.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-028
+  - type: addresses
+    target: RSP-UC-006
+  - type: allocated_to
+    target: RSP-CMP-001
+- id: RSP-REQ-297
+  type: requirement
+  title: Versioned output compatibility
+  status: approved
+  milestone: M5
+  description: ReqSpindle shall version each changed machine-readable output contract while retaining the
+    released standalone format vocabularies independently of context-free rules discovery.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-030
+  - type: addresses
+    target: RSP-UC-011
+  - type: allocated_to
+    target: RSP-CMP-004
+- id: RSP-REQ-298
+  type: requirement
+  title: Federation user documentation
+  status: approved
+  milestone: M5
+  description: ReqSpindle shall supply federation adoption and operation guidance using the synthetic three-repository
+    example.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-028
+  - type: addresses
+    target: RSP-UC-006
+  - type: allocated_to
+    target: RSP-CMP-001
+- id: RSP-REQ-299
+  type: requirement
+  title: Traceability restitution
+  status: approved
+  milestone: M5
+  description: ReqSpindle shall deliver traceability results with the prescribed context, outcome, availability,
+    channel and exit combinations.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-029
+  - type: addresses
+    target: RSP-UC-011
+  - type: allocated_to
+    target: RSP-CMP-001
+  - type: mitigates
+    target: RSP-RSK-009
+- id: RSP-REQ-300
+  type: requirement
+  title: Source-owned committed links
+  status: approved
+  milestone: M5
+  description: ReqSpindle shall use only the owning source's configured templates and observed HEAD for committed
+    links in a federated portal.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-030
+  - type: addresses
+    target: RSP-UC-018
+  - type: allocated_to
+    target: RSP-CMP-007
+  - type: mitigates
+    target: RSP-RSK-003
+- id: RSP-REQ-301
+  type: requirement
+  title: Source-owned resource authorization
+  status: approved
+  milestone: M5
+  description: ReqSpindle shall authorize a federated portal resource reference only with the originating
+    source's allowlist and released resource safety rules.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-028
+  - type: addresses
+    target: RSP-UC-017
+  - type: allocated_to
+    target: RSP-CMP-007
+  - type: mitigates
+    target: RSP-RSK-003

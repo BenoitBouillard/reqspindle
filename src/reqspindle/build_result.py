@@ -28,7 +28,8 @@ def diagnostic(code):
 
 
 def publication_decision(*, policy, require_clean, gate_requested, validation, mode,
-                         cleanliness, active, failed, committed_media=True):
+                         cleanliness, active, failed, committed_media=True,
+                         context="standalone", collection_complete=None):
     reasons = []
     if failed:
         reasons.append("BUILD_FAILURE")
@@ -51,6 +52,13 @@ def publication_decision(*, policy, require_clean, gate_requested, validation, m
 
         if not committed_media:
             reasons.append("MEDIA_NOT_COMMITTED")
+        if context == "federated-source":
+            reasons.append("SOURCE_LOCAL_SCOPE")
+        elif context == "federated-project":
+            if not collection_complete:
+                reasons.append("COLLECTION_INCOMPLETE")
+            if cleanliness != "clean" and not require_clean:
+                reasons.append("CLEAN_REQUIRED_DIRTY" if cleanliness == "dirty" else "CLEAN_REQUIRED_UNKNOWN")
 
     exit_code = 2 if failed else int(gate_requested and bool(reasons))
     publication = {
@@ -62,8 +70,10 @@ def publication_decision(*, policy, require_clean, gate_requested, validation, m
 
 
 def make_result(*, settings, report, validation_exit, generation, generation_started,
-                gate_requested, portal, recovery=False):
-    workspace = report["sources"][0]["workspace"] if report and report["sources"] else "unknown"
+                gate_requested, portal, recovery=False, context="standalone", config_digest=None):
+    states = {source["workspace"] for source in report["sources"]} if report else set()
+    workspace = "dirty" if "dirty" in states else "clean" if states == {"clean"} else "unknown"
+    complete = report.get("collection_complete") if report else None
     validation = {key: report[key] if report else None for key in VALIDATION_FIELDS}
     if not report:
         validation["status"] = "not_run"
@@ -76,9 +86,11 @@ def make_result(*, settings, report, validation_exit, generation, generation_sta
         gate_requested=gate_requested, validation=validation, mode=mode,
         cleanliness=workspace, active=generation is not None, failed=generation is None or recovery,
         committed_media=generation.committed_media if generation else True,
+        context=context, collection_complete=complete,
     )
     return code, {
-        "build_version": "0.2", "tool_version": version("reqspindle"),
+        "build_version": "0.2" if context == "standalone" else "0.3",
+        "tool_version": version("reqspindle"),
         "status": ("success", "gate_rejected", "failure")[code], "exit_code": code,
         "validation": validation,
         "generation": {
@@ -89,6 +101,10 @@ def make_result(*, settings, report, validation_exit, generation, generation_sta
         "publication": publication,
         "diagnostics": {"engineering": report["diagnostics"] if report else None,
                         "portal": [*portal, diagnostic("BUILD_RESULT_FAILED")] if recovery else portal},
+        **({} if context == "standalone" else {
+            "context": context, "sources": report["sources"] if report else [],
+            "collection_complete": complete, "federation_config_sha256": config_digest,
+        }),
     }
 
 
@@ -100,3 +116,12 @@ def render_text(result):
     for item in [*(result["diagnostics"]["engineering"] or ()), *result["diagnostics"]["portal"]]:
         lines.append(f'{item["severity"]} {item["code"]}: {item["message"]}')
     return ("\n".join(lines) + "\n").encode()
+
+
+def encode_result(result):
+    from .report import render_json
+    from .schema import VERSIONED_SCHEMAS, validator
+
+    if result["build_version"] == "0.3":
+        validator(VERSIONED_SCHEMAS["build-result", "0.3"]).validate(result)
+    return render_json(result)
