@@ -25,4 +25,4 @@ A database or hosted authoring service offers richer concurrent editing but adds
 
 ## M1 refinement
 
-Target one installable Python package for Python 3.11 or later across Windows, macOS and Linux. Use a strict UTF-8 input profile and bundled offline schemas for exact version 0.1. Authorize a single local Git root at invocation and enforce the path and resource rules in the local input contract. Treat artifact contents as data throughout validation. Reuse established libraries where they satisfy the contract. Artifact, report and product versioning are independent.
+Target one installable Python package for Python 3.11 or later across macOS and Linux. Windows was in the historical target scope before the [M4 platform amendment](../reviews/m4-windows-platform-scope-approval.md). Use a strict UTF-8 input profile and bundled offline schemas for exact version 0.1. Authorize a single local Git root at invocation and enforce the path and resource rules in the local input contract. Treat artifact contents as data throughout validation. Reuse established libraries where they satisfy the contract. Artifact, report and product versioning are independent.

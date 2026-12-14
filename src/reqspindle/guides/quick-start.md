@@ -5,18 +5,17 @@
 Use Python 3.11–3.14 in a virtual environment and Git on PATH for project
 initialization, validation and builds. Use an ordinary single-source Git worktree.
 Linked worktrees and multi-source project configurations are outside this layout.
-Activate your virtual environment, then pin the version you want. The v0.3.2 tag
-is available only after release.
+Activate your virtual environment. From the selected M4 source checkout,
+install the package and confirm its version.
 
 ```sh
-python -m pip install "reqspindle @ git+https://github.com/BenoitBouillard/reqspindle.git@v0.3.2"
+python -m pip install .
 reqspindle --version
 ```
 
-For a local checkout, select the reviewed revision with Git, then run
-`python -m pip install --upgrade /path/to/reqspindle` and check
-`reqspindle --version` again. To update a pinned Git installation, select the
-new tag in the URL, rerun with `--upgrade`, and verify the installed version.
+You can also install a wheel built from the same revision with
+`python -m pip install /path/to/reqspindle.whl`. When updating, select the
+reviewed revision, install with `--upgrade`, and verify the installed version.
 Commands run offline after setup.
 
 ## Start a project
@@ -29,8 +28,8 @@ git commit -m "Initialize engineering artifacts"
 reqspindle validate
 ```
 
-Portal generation with `reqspindle build` is supported on Linux and macOS.
-Initialization, validation and guide management also work on Windows.
+ReqSpindle M4 supports Linux and macOS. Windows support for initialization,
+validation and guide management applies to the historical v0.3.2 release.
 
 ```sh
 reqspindle build
@@ -66,6 +65,23 @@ git -C french-example add .
 git -C french-example commit -m "Ajouter les exemples"
 reqspindle validate --project french-example
 ```
+
+## Review traceability
+
+Run `reqspindle traceability --coverage` for direct test coverage and the
+separate descendant indicator. Add `--id DEMO-REQ-001 --include-descendants`
+to consult a requirement and its descendants. Use
+`--matrix requirement-to-allocation` for explicit component and interface
+links. The portal's Traceability page exposes both matrices and CSV and JSON
+downloads. For spreadsheet review, import CSV with commas, double-quote
+enclosure and every column set to Text, with formula evaluation disabled.
+
+An approved test definition covers an approved requirement through a direct
+`verifies` link. Review the objective, steps, expected observations and
+relationship before approving a definition. Run the test and record execution
+evidence separately. Artifact 0.2 can carry ordered `implementation_refs`
+with literal repository paths and optional text selectors on either manual
+or automated definitions.
 
 ## Maintain the guides
 

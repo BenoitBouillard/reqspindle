@@ -33,9 +33,9 @@ def test_installed_project_independent_commands(project_factory):
         result = installed(project, name, "--format", "json", env=env)
         assert result.returncode == 0 and result.stderr == b""
         report = json.loads(result.stdout)
-        validator(VERSIONED_SCHEMAS[name, "0.1"]).validate(report)
+        validator(VERSIONED_SCHEMAS[name, "0.2"]).validate(report)
         assert len(report["rules" if name == "rules" else "effective_policies"]) == (
-            43 if name == "rules" else 15
+            44 if name == "rules" else 16
         )
 
 
@@ -59,7 +59,7 @@ def test_unborn_build_retains_head_gate(project_factory, tmp_path):
                        str(destination), "--format", "json")
     assert result.returncode == 2 and result.stderr == b""
     report = json.loads(result.stdout)
-    assert report["build_version"] == "0.1"
+    assert report["build_version"] == "0.2"
     assert report["validation"]["status"] == "failure"
     assert b"GIT_HEAD_UNRESOLVED" in result.stdout
     assert not destination.exists()
@@ -72,7 +72,7 @@ def compare_views(project, status):
     process = cli(project)
     assert process.returncode == status and process.stderr == b""
     report = json.loads(process.stdout)
-    validator(VERSIONED_SCHEMAS["report", "0.2"]).validate(report)
+    validator(VERSIONED_SCHEMAS["report", "0.3"]).validate(report)
     for verbose in (False, True):
         args = ["--format", "text", "--verbose"] if verbose else []
         process = cli(project, *args, json_mode=False)

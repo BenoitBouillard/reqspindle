@@ -5,8 +5,10 @@ from hashlib import sha256
 
 from ..report import render_json
 from .canonical import json_value, read_json
-from .data import ASSEMBLY_LIMIT, BOOTSTRAP_LIMIT, PART_SIZE, SCHEMA, SHARD_LIMIT
+from .data import ASSEMBLY_LIMIT, BOOTSTRAP_LIMIT, PART_SIZE, SCHEMAS, SHARD_LIMIT
 from .inventory import path_parts
+from .identity import GENERATION_DOMAIN
+from .trace_data import verify_trace
 
 
 def _read(root, name, inventory, limit, visited):
@@ -28,16 +30,16 @@ def _read(root, name, inventory, limit, visited):
     return raw
 
 
-def _decode(raw, kind, generation):
+def _decode(raw, kind, generation, revision):
     document = json_value(read_json(raw))
-    SCHEMA.validate(document)
+    SCHEMAS[revision].validate(document)
     if (render_json(document) != raw or document["kind"] != kind
-            or document["generation_id"] != generation):
+            or document["generation_id"] != generation or document["schema_version"] != revision):
         raise ValueError("Projection kind, generation or encoding changed")
     return document
 
 
-def _assemble(descriptor, root, inventory, generation, visited):
+def _assemble(descriptor, root, inventory, generation, visited, revision):
     expected_size = descriptor["row_size"]
     size = 0
     data = bytearray()
@@ -56,7 +58,7 @@ def _assemble(descriptor, root, inventory, generation, visited):
             or len(descriptor["parts"]) != descriptor["part_count"]
             or sha256(data).hexdigest() != descriptor["row_sha256"]):
         raise ValueError("Portal assembly does not match the authorized row")
-    document = _decode(data, descriptor["row_kind"], generation)
+    document = _decode(data, descriptor["row_kind"], generation, revision)
     kind = document["kind"]
     if kind in {"artifact", "diagnostic", "adjacency", "search"}:
         member = {"artifact": "records", "diagnostic": "records", "adjacency": "tuples",
@@ -81,12 +83,14 @@ def verify_projection(root, proof, entries):
     generation = sha256(render_json(proof)).hexdigest()
     semantic = proof["input"]
     visited = set()
+    revision = "0.2" if proof["domain"] == GENERATION_DOMAIN else "0.1"
     bootstrap = _decode(_read(root, "portal.json", inventory, BOOTSTRAP_LIMIT, visited),
-                        "bootstrap", generation)
+                        "bootstrap", generation, revision)
     if bootstrap["facts"] != semantic["facts"] or bootstrap["mode"] != semantic["mode"]:
         raise ValueError("Bootstrap differs from authorized generation facts")
     descriptors = list(bootstrap["directory"])
     artifacts = {}
+    locators = {}
     diagnostics = {}
     edges = set()
     rules = None
@@ -99,18 +103,19 @@ def verify_projection(root, proof, entries):
         if (expected is None or path != f'data/{descriptor["sha256"]}.json'
                 or expected.size != descriptor["size"] or expected.sha256 != descriptor["sha256"]):
             raise ValueError("Portal directory entry does not bind to inventory")
-        document = _decode(_read(root, path, inventory, SHARD_LIMIT, visited), kind, generation)
+        document = _decode(_read(root, path, inventory, SHARD_LIMIT, visited), kind, generation, revision)
         if kind == "assembly":
-            document = _assemble(document, root, inventory, generation, visited)
+            document = _assemble(document, root, inventory, generation, visited, revision)
             kind = document["kind"]
         if kind == "directory":
             descriptors.extend(document["children"])
         elif kind == "artifact":
-            for entry in document["records"]:
+            for slot, entry in enumerate(document["records"]):
                 identity = entry["record"]["id"]
                 if identity in artifacts:
                     raise ValueError("Repeated projected artifact")
                 artifacts[identity] = entry
+                locators[identity] = descriptor, slot
         elif kind == "adjacency":
             for edge in document["tuples"]:
                 identity = edge["source"], edge["type"], edge["target"]
@@ -141,5 +146,22 @@ def verify_projection(root, proof, entries):
     expected_diagnostics = dict(enumerate(zip(semantic["diagnostics"], semantic["diagnostic_scope"], strict=True)))
     if artifacts != expected_artifacts or edges != expected_edges or diagnostics != expected_diagnostics:
         raise ValueError("Projected artifact, relationship or diagnostic population changed")
-    if any(path.startswith(("data/", "parts/")) and path not in visited for path in inventory):
+    if revision == "0.2":
+        coverage = semantic["coverage"]
+        if bootstrap["global_coverage"] != (coverage["global"] if coverage is not None else None):
+            raise ValueError("Traceability summary differs from proof")
+        pointer = bootstrap["traceability_index"]
+        if (pointer is None) != (coverage is None):
+            raise ValueError("Traceability index availability differs from proof")
+        if pointer is not None:
+            def read_trace(descriptor, kind, budget):
+                path = descriptor["path"]
+                expected = inventory.get(path)
+                if (expected is None or expected.size != descriptor["size"]
+                        or expected.sha256 != descriptor["sha256"]):
+                    raise ValueError("Traceability pointer differs from inventory")
+                return _decode(_read(root, path, inventory, budget, visited), kind, generation, revision)
+
+            verify_trace(semantic, locators, pointer, read_trace)
+    if any(path.startswith(("data/", "parts/", "trace/")) and path not in visited for path in inventory):
         raise ValueError("Unreachable portal projection bytes")

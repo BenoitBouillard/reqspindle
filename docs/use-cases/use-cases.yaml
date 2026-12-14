@@ -64,10 +64,10 @@ artifacts:
         target: RSP-ACT-006
   - id: RSP-UC-005
     type: use_case
-    title: Review verification coverage
-    status: draft
-    description: The verification engineer links manual and automated cases, examines the matrix and identifies
-      requirements without eligible test cases.
+    title: Review planned requirement test coverage
+    status: approved
+    description: The verification engineer links manual and automated test definitions, consults direct and
+      descendant coverage and traceability matrices, and reviews structural gaps and their policy dispositions.
     relationships:
       - type: involves
         target: RSP-ACT-001

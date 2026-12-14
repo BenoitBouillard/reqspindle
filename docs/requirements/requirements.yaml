@@ -337,21 +337,19 @@ artifacts:
   - id: RSP-REQ-024
     type: requirement
     title: Requirement-to-test traceability
-    status: draft
-    description: ReqSpindle shall expose planned requirement-to-test traceability for both manual and
-      automated test definitions.
+    status: approved
+    description: ReqSpindle shall expose explicit planned requirement-to-test relationships for both manual and
+      automated test definitions, including linked test status and eligibility.
     milestone: M4
     relationships:
       - type: addresses
         target: RSP-UC-005
-      - type: addresses
-        target: RSP-UC-008
       - type: allocated_to
         target: RSP-CMP-003
   - id: RSP-REQ-025
     type: requirement
     title: Missing verification coverage
-    status: draft
+    status: approved
     description: ReqSpindle shall report approved requirements with no eligible verification case as missing
       coverage under the configured policy.
     milestone: M4
@@ -363,7 +361,7 @@ artifacts:
   - id: RSP-REQ-026
     type: requirement
     title: Traceability matrices
-    status: draft
+    status: approved
     description: ReqSpindle shall generate requirement-to-test and requirement-to-allocation matrices from
       typed relationships.
     milestone: M4
@@ -377,17 +375,15 @@ artifacts:
   - id: RSP-REQ-027
     type: requirement
     title: Coverage indicators
-    status: draft
-    description: ReqSpindle shall report requirement test coverage independently of execution-based verification
-      status.
+    status: approved
+    description: ReqSpindle shall report direct, scoped aggregate and descendant requirement test coverage as distinct
+      structural indicators independent of execution evidence.
     milestone: M4
     relationships:
       - type: addresses
         target: RSP-UC-018
       - type: addresses
         target: RSP-UC-005
-      - type: addresses
-        target: RSP-UC-008
       - type: allocated_to
         target: RSP-CMP-004
   - id: RSP-REQ-028

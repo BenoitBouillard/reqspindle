@@ -35,4 +35,4 @@ M1 behavior is specified by the [local input and Git contract](m1-local-input.md
 
 ## Python portability policy (2026-12-11)
 
-Design for Python 3.11 through 3.14 using portable language features, standard library and portable third-party APIs. Inspect dependency support on Windows, macOS and Linux. This is a design constraint, not a product compatibility guarantee or a multi-platform test obligation. Follow the [verification execution policy](../verification-execution-policy.md).
+Design for Python 3.11 through 3.14 using portable language features, standard library and portable third-party APIs. Inspect dependency support on the supported runtime platforms, macOS and Linux. This is a design constraint, not a product compatibility guarantee or a multi-platform test obligation. Follow the [verification execution policy](../verification-execution-policy.md).

@@ -5,6 +5,8 @@ from importlib.metadata import version
 from itertools import groupby
 
 from .configuration import identity_key
+from .coverage import project_coverage
+from .rules import TEST_COVERAGE
 from .report import OPERATIONAL, diagnostic_key, render_json
 
 ITEM_LIMIT = 65_536
@@ -147,6 +149,7 @@ def qualify_portal(snapshot):
     usage = None
     if snapshot.configuration is not None:
         usage = []
+        coverage_usage = {identity_key(row["key"]): row for row in snapshot.coverage_waiver_usage or ()}
         for declaration in snapshot.configuration.waivers:
             key = {name: declaration[name] for name in ("rule", "artifact", "relationship")
                    if name in declaration}
@@ -154,7 +157,11 @@ def qualify_portal(snapshot):
                 state = "used"
             else:
                 state = "unused" if report["evaluation_complete"] else "unknown"
-            usage.append({"key": key, "usage": state})
+            row = {"key": key, "usage": state}
+            if key["rule"] == TEST_COVERAGE:
+                row = (coverage_usage[identity_key(declaration)] if report["graph"] is not None
+                       else {**row, "unused_reason": None})
+            usage.append(row)
     return code, report, scope, usage
 
 
@@ -184,12 +191,14 @@ def _validation_report(snapshot, diagnostics, recovery):
             compliance = "compliant_with_waivers" if snapshot.waived else "compliant"
     code = 2 if recovery or snapshot.operational else int(bool(errors))
     return code, {
-        "report_version": "0.2", "tool_version": version("reqspindle"), "status": STATUS[code],
+        "report_version": "0.3", "tool_version": version("reqspindle"), "status": STATUS[code],
         **configuration_fields(snapshot.configuration),
         "sources": [snapshot.provenance] if snapshot.provenance is not None else [],
         "integrity": snapshot.integrity, "evaluation_complete": complete,
         "policy_compliance": compliance, "policy_results": snapshot.policy_results,
         "graph": snapshot.graph if code != 2 and complete else None,
+        "coverage": project_coverage(snapshot.coverage) if code != 2 and complete else None,
+        "coverage_policy": list(snapshot.coverage_policy) if code != 2 and complete else None,
         "summary": {
             "files": snapshot.files, "artifacts": snapshot.artifacts, "errors": errors,
             "warnings": snapshot.warnings, "infos": snapshot.infos, "waived": snapshot.waived,
@@ -207,7 +216,7 @@ def discovery_report(command, snapshot, catalogue=None, recovery=False):
     if command == "rules":
         fields = {"rules": catalogue if not code else None}
     return code, {
-        f"{command}_version": "0.1", "tool_version": version("reqspindle"),
+        f"{command}_version": "0.2", "tool_version": version("reqspindle"),
         "status": STATUS[code], "diagnostics": diagnostics, **fields,
     }
 

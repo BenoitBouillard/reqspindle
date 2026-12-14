@@ -36,7 +36,7 @@ export interface ShardReference {
   readonly kind: string;
 }
 
-function object(value: JsonValue | undefined): JsonObject {
+export function object(value: JsonValue | undefined): JsonObject {
   if (value === undefined || value === null || typeof value !== "object" || Array.isArray(value) ||
       value instanceof JsonNumber) {
     throw new TypeError("Expected portal data object");
@@ -44,23 +44,23 @@ function object(value: JsonValue | undefined): JsonObject {
   return value as JsonObject;
 }
 
-function keys(value: JsonObject, expected: readonly string[]): void {
+export function keys(value: JsonObject, expected: readonly string[]): void {
   if (Object.keys(value).length !== expected.length || expected.some(key => !Object.hasOwn(value, key))) {
     throw new TypeError("Unexpected portal data fields");
   }
 }
 
-function array(value: JsonValue | undefined): readonly JsonValue[] {
+export function array(value: JsonValue | undefined): readonly JsonValue[] {
   if (!Array.isArray(value)) throw new TypeError("Expected portal data array");
   return value;
 }
 
-function hexadecimal(value: JsonValue | undefined): string {
+export function hexadecimal(value: JsonValue | undefined): string {
   if (typeof value !== "string" || !DIGEST.test(value)) throw new TypeError("Invalid portal SHA-256");
   return value;
 }
 
-function integer(value: JsonValue | undefined, max: number, min = 1): number {
+export function integer(value: JsonValue | undefined, max: number, min = 1): number {
   if (!(value instanceof JsonNumber) || !/^[0-9]+$/u.test(value.token)) {
     throw new TypeError("Expected integral portal size");
   }
@@ -71,7 +71,7 @@ function integer(value: JsonValue | undefined, max: number, min = 1): number {
   return number;
 }
 
-function reference(value: JsonValue): ShardReference {
+export function reference(value: JsonValue): ShardReference {
   const descriptor = object(value);
   keys(descriptor, ["path", "size", "sha256", "kind"]);
   const digest = hexadecimal(descriptor.sha256);
@@ -113,10 +113,10 @@ async function verifiedBytes(url: URL, size: number, expected: string, fetcher: 
   }
 }
 
-function dataObject(raw: Uint8Array, generation: string, kind: string, members: readonly string[]): JsonObject {
+function dataObject(raw: Uint8Array, generation: string, kind: string, members: readonly string[], version: string): JsonObject {
   const record = object(readJson(raw));
   keys(record, ["schema_version", "generation_id", "kind", ...members]);
-  if (record.schema_version !== "0.1" || record.generation_id !== generation || record.kind !== kind) {
+  if (record.schema_version !== version || record.generation_id !== generation || record.kind !== kind) {
     throw new TypeError("Portal data belongs to another generation, version or kind");
   }
   const canonical = canonicalJson(record);
@@ -139,7 +139,11 @@ export async function openPortalData(page: URL, anchor: BootstrapAnchor,
     throw new TypeError("Portal data requires its own HTTP origin");
   }
   const raw = await verifiedBytes(url, anchor.size, anchor.sha256, fetcher, signal);
-  const bootstrap = dataObject(raw, anchor.generation, "bootstrap", ["mode", "facts", "directory"]);
+  const declared = object(readJson(raw)).schema_version;
+  if (declared !== "0.1" && declared !== "0.2") throw new TypeError("Unsupported portal version");
+  const version: string = declared;
+  const extra = version === "0.2" ? ["traceability_index", "global_coverage"] : [];
+  const bootstrap = dataObject(raw, anchor.generation, "bootstrap", ["mode", "facts", "directory", ...extra], version);
   if (bootstrap.mode !== "engineering" && bootstrap.mode !== "diagnostic_only") {
     throw new TypeError("Invalid portal mode");
   }
@@ -152,62 +156,67 @@ export async function openPortalData(page: URL, anchor: BootstrapAnchor,
       throw new TypeError("Invalid portal shard reference");
     }
     const rawShard = await verifiedBytes(new URL(row.path, url), row.size, row.sha256, fetcher, abort);
-    return dataObject(rawShard, anchor.generation, row.kind, MEMBERS[row.kind as keyof typeof MEMBERS]);
+    return dataObject(rawShard, anchor.generation, row.kind, MEMBERS[row.kind as keyof typeof MEMBERS], version);
   }
 
-  let assembling = false;
   async function assemble(ref: ShardReference, abort?: AbortSignal): Promise<JsonObject> {
-    if (ref.kind !== "assembly" || assembling) throw new TypeError("Portal assembly unavailable");
-    assembling = true;
-    try {
-      const descriptor = await shard(ref, abort);
-      const kind = descriptor.row_kind;
-      if (kind !== "artifact" && kind !== "search" && kind !== "adjacency" && kind !== "diagnostic" &&
-          kind !== "rule" && kind !== "waiver") throw new TypeError("Invalid assembled shard kind");
-      const size = integer(descriptor.row_size, ASSEMBLY_LIMIT, SHARD_LIMIT + 1);
-      const digest = hexadecimal(descriptor.row_sha256);
-      const parts = array(descriptor.parts);
-      const count = integer(descriptor.part_count, ASSEMBLY_LIMIT / PART_SIZE, SHARD_LIMIT / PART_SIZE + 1);
-      if (parts.length !== count || count !== Math.ceil(size / PART_SIZE)) {
-        throw new TypeError("Invalid assembled shard part count");
-      }
-      const result = new Uint8Array(size);
-      const hash = sha256.create();
-      for (const [ordinal, part] of parts.entries()) {
-        const entry = object(part);
-        keys(entry, ["ordinal", "offset", "size", "path", "sha256"]);
-        const offset = ordinal * PART_SIZE;
-        const length = Math.min(PART_SIZE, size - offset);
-        const path = `parts/${anchor.generation}/${digest}/${String(ordinal).padStart(2, "0")}.bin`;
-        if (integer(entry.ordinal, count - 1, 0) !== ordinal ||
-            integer(entry.offset, size - 1, 0) !== offset || integer(entry.size, PART_SIZE) !== length ||
-            entry.path !== path) throw new TypeError("Invalid assembled shard part binding");
-        const bytes = await verifiedBytes(new URL(path, url), length, hexadecimal(entry.sha256), fetcher, abort);
-        result.set(bytes, offset);
-        hash.update(bytes);
-      }
-      if (bytesToHex(hash.digest()) !== digest) throw new TypeError("Assembled portal shard digest changed");
-      const document = dataObject(result, anchor.generation, kind, MEMBERS[kind]);
-      let key: string = kind === "waiver" ? "waivers" : kind;
-      if (kind === "artifact" || kind === "diagnostic" || kind === "search" || kind === "adjacency") {
-        const rows = array(document[MEMBERS[kind][0]]);
-        if (rows.length !== 1) throw new TypeError("An assembled shard must hold one logical row");
-        const row = object(rows[0]);
-        const actual = kind === "artifact" ? object(row.record).id :
-          kind === "diagnostic" ? String(integer(row.ordinal, 999, 0)) :
-          kind === "search" ? row.id : row.source;
-        if (typeof actual !== "string") throw new TypeError("Invalid assembled row identifier");
-        key = actual;
-      }
-      if (descriptor.record_key !== key) throw new TypeError("Assembled row identifier changed");
-      return document;
-    } finally {
-      assembling = false;
+    if (ref.kind !== "assembly") throw new TypeError("Portal assembly unavailable");
+    const descriptor = await shard(ref, abort);
+    const kind = descriptor.row_kind;
+    if (kind !== "artifact" && kind !== "search" && kind !== "adjacency" && kind !== "diagnostic" &&
+        kind !== "rule" && kind !== "waiver") throw new TypeError("Invalid assembled shard kind");
+    const size = integer(descriptor.row_size, ASSEMBLY_LIMIT, SHARD_LIMIT + 1);
+    const digest = hexadecimal(descriptor.row_sha256);
+    const parts = array(descriptor.parts);
+    const count = integer(descriptor.part_count, ASSEMBLY_LIMIT / PART_SIZE, SHARD_LIMIT / PART_SIZE + 1);
+    if (parts.length !== count || count !== Math.ceil(size / PART_SIZE)) {
+      throw new TypeError("Invalid assembled shard part count");
     }
+    const result = new Uint8Array(size);
+    const hash = sha256.create();
+    for (const [ordinal, part] of parts.entries()) {
+      const entry = object(part);
+      keys(entry, ["ordinal", "offset", "size", "path", "sha256"]);
+      const offset = ordinal * PART_SIZE;
+      const length = Math.min(PART_SIZE, size - offset);
+      const path = `parts/${anchor.generation}/${digest}/${String(ordinal).padStart(2, "0")}.bin`;
+      if (integer(entry.ordinal, count - 1, 0) !== ordinal ||
+          integer(entry.offset, size - 1, 0) !== offset || integer(entry.size, PART_SIZE) !== length ||
+          entry.path !== path) throw new TypeError("Invalid assembled shard part binding");
+      const bytes = await verifiedBytes(new URL(path, url), length, hexadecimal(entry.sha256), fetcher, abort);
+      result.set(bytes, offset);
+      hash.update(bytes);
+    }
+    if (bytesToHex(hash.digest()) !== digest) throw new TypeError("Assembled portal shard digest changed");
+    const document = dataObject(result, anchor.generation, kind, MEMBERS[kind], version);
+    let key: string = kind === "waiver" ? "waivers" : kind;
+    if (kind === "artifact" || kind === "diagnostic" || kind === "search" || kind === "adjacency") {
+      const rows = array(document[MEMBERS[kind][0]]);
+      if (rows.length !== 1) throw new TypeError("An assembled shard must hold one logical row");
+      const row = object(rows[0]);
+      const actual = kind === "artifact" ? object(row.record).id :
+        kind === "diagnostic" ? String(integer(row.ordinal, 999, 0)) :
+        kind === "search" ? row.id : row.source;
+      if (typeof actual !== "string") throw new TypeError("Invalid assembled row identifier");
+      key = actual;
+    }
+    if (descriptor.record_key !== key) throw new TypeError("Assembled row identifier changed");
+    return document;
+
+  }
+
+  async function traceShard(row: JsonObject, kind: "traceability" | "traceability-index", abort: AbortSignal) {
+    if (version !== "0.2") throw new TypeError("Traceability is unavailable");
+    const digest = hexadecimal(row.sha256);
+    const path = `trace/${digest}.json`;
+    if (row.path !== path) throw new TypeError("Invalid traceability path");
+    const bytes = await verifiedBytes(new URL(path, url), integer(row.size, SHARD_LIMIT), digest, fetcher, abort);
+    return dataObject(bytes, anchor.generation, kind,
+      kind === "traceability" ? ["lane", "rows"] : ["partitions", "children"], version);
   }
 
   return Object.freeze({
-    bootstrap,
+    bootstrap, traceShard,
     directory: Object.freeze(array(bootstrap.directory).map(reference)),
     shard, assemble,
     children: (directory: JsonObject) => {

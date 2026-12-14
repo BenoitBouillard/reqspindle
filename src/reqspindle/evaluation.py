@@ -3,6 +3,7 @@
 from dataclasses import dataclass, field
 from typing import Literal
 
+from .coverage import RequirementCoverage, compute_coverage
 from .report import MESSAGES, OPERATIONAL, render_json
 
 WaiverKey = tuple[str, str, str | None, str | None]
@@ -41,6 +42,9 @@ class EvaluationSnapshot:
     operational: bool
     diagnostic_contexts: tuple[tuple[int, str | None], ...] = ()
     matched_waivers: frozenset[WaiverKey] = frozenset()
+    coverage: dict[str, RequirementCoverage] | None = None
+    coverage_policy: tuple | None = None
+    coverage_waiver_usage: tuple | None = None
 
 
 @dataclass
@@ -56,6 +60,9 @@ class Evaluation:
     capture_portal: bool = False
     diagnostic_contexts: dict[int, str | None] = field(default_factory=dict)
     matched_waivers: set[WaiverKey] = field(default_factory=set)
+    coverage: dict[str, RequirementCoverage] | None = None
+    coverage_policy: tuple | None = None
+    coverage_waiver_usage: tuple | None = None
 
     def add(self, code, loc=None, artifact_id=None, related=(), *,
             severity="error", **details):
@@ -84,6 +91,7 @@ class Evaluation:
             self.integrity, self.graph, self.policy_results, tuple(self.diagnostics),
             counts["error"], counts["warning"], counts["info"], counts["waived"],
             operational, tuple(self.diagnostic_contexts.items()), frozenset(self.matched_waivers),
+            self.coverage, self.coverage_policy, self.coverage_waiver_usage,
         )
 
 
@@ -114,10 +122,13 @@ def evaluate_resolved_stages(run, root, inspect_source, discover_paths,
         graph = collect_graph(root, discovery.paths, run)
         if graph is None or run.integrity == "invalid":
             return
-        check_cycles(graph, run)
+        parents_first = check_cycles(graph, run)
         if run.integrity == "invalid":
             return
         run.integrity, run.graph = "valid", graph
-        run.policy_results = evaluate_policies(graph, run)
+        facts = compute_coverage(graph, parents_first)
+        results, ledger, usage = evaluate_policies(graph, run, facts)
+        run.policy_results = results
+        run.coverage, run.coverage_policy, run.coverage_waiver_usage = facts, ledger, usage
     except Exception:
         run.add("INTERNAL_FAILURE")

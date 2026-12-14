@@ -9,7 +9,7 @@ from .media import resource_route
 from ..filesystem import Directory, unsafe_stat
 from ..report import render_json
 from .canonical import json_value, read_json
-from .identity import PROOF_SCHEMA, manifest_for_proof
+from .identity import manifest_for_proof, validate_proof
 from .inventory import MANIFEST, MAX_TREE_BYTES, InventoryEntry, path_parts, verify_inventory
 from .projection_verification import verify_projection
 
@@ -67,7 +67,7 @@ def verify_staged_inventory(root: Directory, expected_proof: bytes,
     proof before releasing the inventory; activation remains a separate gate.
     """
     proof = json_value(read_json(expected_proof))
-    PROOF_SCHEMA.validate(proof)
+    validate_proof(proof)
     if render_json(proof) != expected_proof:
         raise ValueError("Expected generation proof is not canonical")
     record = manifest_for_proof(proof, expected_entries)

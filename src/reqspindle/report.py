@@ -44,6 +44,10 @@ MESSAGES = {
 }
 
 
+class InstalledSchemaError(RuntimeError):
+    """The trusted local schema resource could not be loaded."""
+
+
 class Problem(Exception):
     """A validation or operational issue with a safe diagnostic code."""
 

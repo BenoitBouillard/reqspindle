@@ -12,9 +12,9 @@ from reqspindle.schema import VERSIONED_SCHEMAS, validator
 
 
 def test_catalogue_agrees_with_normative_metadata():
-    data = {"rules_version": "0.1", "tool_version": "0.1.0", "status": "success",
+    data = {"rules_version": "0.2", "tool_version": "0.1.0", "status": "success",
             "rules": catalogue(), "diagnostics": []}
-    schema = VERSIONED_SCHEMAS["rules", "0.1"]
+    schema = VERSIONED_SCHEMAS["rules", "0.2"]
     validator(schema).validate(data)
     expected = schema["properties"]["rules"]["oneOf"][0]["items"]["properties"]["code"]["enum"]
     assert [row["code"] for row in data["rules"]] == sorted(expected)
@@ -54,8 +54,8 @@ def test_resolution_without_git_or_artifacts(tmp_path):
     assert settings["APPROVED_REQUIREMENT_FROM_UNAPPROVED"] == [{
         "status": "approved", "origin": "built_in", "severity": "warning", "bypass_context": False,
     }]
-    validator(VERSIONED_SCHEMAS["policies", "0.1"]).validate({
-        "policies_version": "0.1", "tool_version": "0.1.0", "status": "success",
+    validator(VERSIONED_SCHEMAS["policies", "0.2"]).validate({
+        "policies_version": "0.2", "tool_version": "0.1.0", "status": "success",
         "project": resolved.project, "effective_policies": resolved.settings,
         "waivers": resolved.waivers, "diagnostics": [],
     })
@@ -110,9 +110,9 @@ def test_foreign_waiver_identity_resolves_without_existence_check(tmp_path):
     ("ACTIVE_ARTIFACT_REFERENCES_OBSOLETE", "category", "completeness"),
 ])
 def test_rule_catalogue_schema_rejects_incorrect_metadata(code, field, value):
-    data = {"rules_version": "0.1", "tool_version": "0.2.0", "status": "success",
+    data = {"rules_version": "0.2", "tool_version": "0.2.0", "status": "success",
             "rules": catalogue(), "diagnostics": []}
-    schema = validator(VERSIONED_SCHEMAS["rules", "0.1"])
+    schema = validator(VERSIONED_SCHEMAS["rules", "0.2"])
     schema.validate(data)
     next(row for row in data["rules"] if row["code"] == code)[field] = value
     assert not schema.is_valid(data)

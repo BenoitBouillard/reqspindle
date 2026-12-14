@@ -1,0 +1,797 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reqspindle.invalid/planning/m4/traceability-0.1.schema.json",
+  "type": "object",
+  "required": [
+    "traceability_version",
+    "tool_version",
+    "project",
+    "matrix",
+    "sources",
+    "scope",
+    "global_coverage",
+    "scoped_coverage",
+    "requirements"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "traceability_version": {
+      "const": "0.1"
+    },
+    "tool_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "project": {
+      "type": "string",
+      "minLength": 1
+    },
+    "matrix": {
+      "enum": [
+        "requirement-to-test",
+        "requirement-to-allocation"
+      ]
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "https://reqspindle.invalid/schema/report-0.2.schema.json#/$defs/source"
+      },
+      "minItems": 1,
+      "maxItems": 1
+    },
+    "scope": {
+      "type": "object",
+      "required": [
+        "kind",
+        "id",
+        "include_descendants",
+        "population",
+        "rows",
+        "targets"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "complete",
+            "filtered"
+          ]
+        },
+        "id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9]*-(?:ACT|UC|REQ|CMP|IFC|TST|RSK|ADR)-(?:00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})(?![\\s\\S])"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "include_descendants": {
+          "type": "boolean"
+        },
+        "population": {
+          "type": "object",
+          "required": [
+            "namespace",
+            "milestone",
+            "tag",
+            "allocated_to",
+            "addresses"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "namespace": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9]*(?![\\s\\S])"
+              },
+              "uniqueItems": true
+            },
+            "milestone": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^M[1-9][0-9]*(?![\\s\\S])"
+              },
+              "uniqueItems": true
+            },
+            "tag": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "uniqueItems": true
+            },
+            "allocated_to": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9]*-(?:CMP|IFC)-(?:00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})(?![\\s\\S])"
+              },
+              "uniqueItems": true
+            },
+            "addresses": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9]*-(?:UC)-(?:00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})(?![\\s\\S])"
+              },
+              "uniqueItems": true
+            }
+          }
+        },
+        "rows": {
+          "type": "object",
+          "required": [
+            "status",
+            "coverage",
+            "search"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "draft",
+                  "in_review",
+                  "approved",
+                  "obsolete"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "coverage": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "covered",
+                  "uncovered"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "search": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        },
+        "targets": {
+          "type": "object",
+          "required": [
+            "status",
+            "method",
+            "level",
+            "id",
+            "type"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "draft",
+                  "in_review",
+                  "approved",
+                  "obsolete"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "method": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "manual",
+                  "automated"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "level": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "unit",
+                  "integration",
+                  "system",
+                  "acceptance",
+                  "production"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "id": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9]*-(?:CMP|IFC)-(?:00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})(?![\\s\\S])"
+              },
+              "uniqueItems": true
+            },
+            "type": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "component",
+                  "interface"
+                ]
+              },
+              "uniqueItems": true
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "include_descendants": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9]*-(?:ACT|UC|REQ|CMP|IFC|TST|RSK|ADR)-(?:00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})(?![\\s\\S])"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "id": {
+                "const": null
+              },
+              "include_descendants": {
+                "const": false
+              },
+              "population": {
+                "properties": {
+                  "namespace": {
+                    "maxItems": 0
+                  },
+                  "milestone": {
+                    "maxItems": 0
+                  },
+                  "tag": {
+                    "maxItems": 0
+                  },
+                  "allocated_to": {
+                    "maxItems": 0
+                  },
+                  "addresses": {
+                    "maxItems": 0
+                  }
+                }
+              },
+              "rows": {
+                "properties": {
+                  "status": {
+                    "maxItems": 0
+                  },
+                  "coverage": {
+                    "maxItems": 0
+                  },
+                  "search": {
+                    "const": null
+                  }
+                }
+              },
+              "targets": {
+                "properties": {
+                  "status": {
+                    "maxItems": 0
+                  },
+                  "method": {
+                    "maxItems": 0
+                  },
+                  "level": {
+                    "maxItems": 0
+                  },
+                  "id": {
+                    "maxItems": 0
+                  },
+                  "type": {
+                    "maxItems": 0
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "kind": {
+                "const": "complete"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "kind": {
+                "const": "filtered"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "global_coverage": {
+      "$ref": "https://reqspindle.invalid/planning/m4/facts.schema.json#/$defs/aggregate"
+    },
+    "scoped_coverage": {
+      "$ref": "https://reqspindle.invalid/planning/m4/facts.schema.json#/$defs/aggregate"
+    },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "status",
+          "assessed",
+          "direct_covered",
+          "descendant_coverage",
+          "target_count",
+          "targets"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9]*-(?:REQ)-(?:00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})(?![\\s\\S])"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "draft",
+              "in_review",
+              "approved",
+              "obsolete"
+            ]
+          },
+          "assessed": {
+            "type": "boolean"
+          },
+          "direct_covered": {
+            "type": "boolean"
+          },
+          "descendant_coverage": {
+            "$ref": "https://reqspindle.invalid/planning/m4/facts.schema.json#/$defs/ratio"
+          },
+          "target_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "targets": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "title",
+                    "type",
+                    "status",
+                    "method",
+                    "level",
+                    "eligible"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[A-Z][A-Z0-9]*-(?:TST)-(?:00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})(?![\\s\\S])"
+                    },
+                    "title": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "type": {
+                      "const": "test_case"
+                    },
+                    "status": {
+                      "enum": [
+                        "draft",
+                        "in_review",
+                        "approved",
+                        "obsolete"
+                      ]
+                    },
+                    "method": {
+                      "enum": [
+                        "manual",
+                        "automated"
+                      ]
+                    },
+                    "level": {
+                      "enum": [
+                        "unit",
+                        "integration",
+                        "system",
+                        "acceptance",
+                        "production"
+                      ]
+                    },
+                    "eligible": {
+                      "type": "boolean"
+                    }
+                  }
+                },
+                {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "id",
+                        "title",
+                        "type",
+                        "status",
+                        "method",
+                        "level",
+                        "eligible"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "pattern": "^[A-Z][A-Z0-9]*-(?:CMP)-(?:00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})(?![\\s\\S])"
+                        },
+                        "title": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "type": {
+                          "const": "component"
+                        },
+                        "status": {
+                          "enum": [
+                            "draft",
+                            "in_review",
+                            "approved",
+                            "obsolete"
+                          ]
+                        },
+                        "method": {
+                          "const": null
+                        },
+                        "level": {
+                          "const": null
+                        },
+                        "eligible": {
+                          "const": null
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "id",
+                        "title",
+                        "type",
+                        "status",
+                        "method",
+                        "level",
+                        "eligible"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "pattern": "^[A-Z][A-Z0-9]*-(?:IFC)-(?:00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})(?![\\s\\S])"
+                        },
+                        "title": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "type": {
+                          "const": "interface"
+                        },
+                        "status": {
+                          "enum": [
+                            "draft",
+                            "in_review",
+                            "approved",
+                            "obsolete"
+                          ]
+                        },
+                        "method": {
+                          "const": null
+                        },
+                        "level": {
+                          "const": null
+                        },
+                        "eligible": {
+                          "const": null
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "target_count": {
+                  "const": 0
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "targets": {
+                  "maxItems": 0
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "approved"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "assessed": {
+                  "const": true
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "assessed": {
+                  "const": false
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "matrix": {
+            "const": "requirement-to-test"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "requirements": {
+            "items": {
+              "properties": {
+                "targets": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "title",
+                      "type",
+                      "status",
+                      "method",
+                      "level",
+                      "eligible"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^[A-Z][A-Z0-9]*-(?:TST)-(?:00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})(?![\\s\\S])"
+                      },
+                      "title": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "type": {
+                        "const": "test_case"
+                      },
+                      "status": {
+                        "enum": [
+                          "draft",
+                          "in_review",
+                          "approved",
+                          "obsolete"
+                        ]
+                      },
+                      "method": {
+                        "enum": [
+                          "manual",
+                          "automated"
+                        ]
+                      },
+                      "level": {
+                        "enum": [
+                          "unit",
+                          "integration",
+                          "system",
+                          "acceptance",
+                          "production"
+                        ]
+                      },
+                      "eligible": {
+                        "type": "boolean"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "scope": {
+            "properties": {
+              "targets": {
+                "properties": {
+                  "id": {
+                    "maxItems": 0
+                  },
+                  "type": {
+                    "maxItems": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "matrix": {
+            "const": "requirement-to-allocation"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "requirements": {
+            "items": {
+              "properties": {
+                "targets": {
+                  "type": "array",
+                  "items": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "title",
+                          "type",
+                          "status",
+                          "method",
+                          "level",
+                          "eligible"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "pattern": "^[A-Z][A-Z0-9]*-(?:CMP)-(?:00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})(?![\\s\\S])"
+                          },
+                          "title": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "type": {
+                            "const": "component"
+                          },
+                          "status": {
+                            "enum": [
+                              "draft",
+                              "in_review",
+                              "approved",
+                              "obsolete"
+                            ]
+                          },
+                          "method": {
+                            "const": null
+                          },
+                          "level": {
+                            "const": null
+                          },
+                          "eligible": {
+                            "const": null
+                          }
+                        }
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "title",
+                          "type",
+                          "status",
+                          "method",
+                          "level",
+                          "eligible"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "pattern": "^[A-Z][A-Z0-9]*-(?:IFC)-(?:00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})(?![\\s\\S])"
+                          },
+                          "title": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "type": {
+                            "const": "interface"
+                          },
+                          "status": {
+                            "enum": [
+                              "draft",
+                              "in_review",
+                              "approved",
+                              "obsolete"
+                            ]
+                          },
+                          "method": {
+                            "const": null
+                          },
+                          "level": {
+                            "const": null
+                          },
+                          "eligible": {
+                            "const": null
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "scope": {
+            "properties": {
+              "targets": {
+                "properties": {
+                  "method": {
+                    "maxItems": 0
+                  },
+                  "level": {
+                    "maxItems": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

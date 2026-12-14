@@ -8,7 +8,7 @@ M2 adds decomposition-cycle checks, configurable completeness and lifecycle poli
 
 ## Install and validate
 
-Use Python 3.11–3.14 and a local Git installation on Linux, Windows or macOS. From a ReqSpindle checkout:
+Use Python 3.11–3.14 and a local Git installation on Linux or macOS. Windows is outside the supported runtime scope beginning with M4. From a ReqSpindle checkout:
 
 ```bash
 python -m pip install .
@@ -27,7 +27,7 @@ ReqSpindle v0.3.2 adds empty starter projects, versioned guides and advisory ide
 
 ## Build and consult the portal
 
-Portal generation with `reqspindle build` is supported on Linux and macOS. Windows portal generation is unsupported because the protected output backend relies on POSIX filesystem operations. On Windows, the engineering commands, initialization and guide management are available. Serve a portal generated on Linux or macOS over HTTP to consult it on any supported platform.
+Portal generation with `reqspindle build` is supported on Linux and macOS. Serve generated output over HTTP for static browser consultation.
 
 Use an installed wheel with Git and Python. By default, the build writes to the new or empty `build/portal` directory beneath the project. Serve the result over local HTTP from its root or a nested path.
 

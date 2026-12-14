@@ -78,7 +78,7 @@ def make_result(*, settings, report, validation_exit, generation, generation_sta
         committed_media=generation.committed_media if generation else True,
     )
     return code, {
-        "build_version": "0.1", "tool_version": version("reqspindle"),
+        "build_version": "0.2", "tool_version": version("reqspindle"),
         "status": ("success", "gate_rejected", "failure")[code], "exit_code": code,
         "validation": validation,
         "generation": {

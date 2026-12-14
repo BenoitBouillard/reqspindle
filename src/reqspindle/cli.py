@@ -7,7 +7,7 @@ import os
 from pathlib import Path
 import sys
 
-from .report import render_json
+from .report import InstalledSchemaError, render_json
 from .transport import deliver
 
 
@@ -61,6 +61,16 @@ def main(argv=None):
         if name == "validate":
             command.add_argument("--verbose", action=OnceFlag, const=True,
                                  help="show detailed policy settings and results")
+    trace = commands.add_parser("traceability", allow_abbrev=False)
+    trace.add_argument("--project", action=Once, type=Path)
+    trace.add_argument("--matrix", action=Once,
+                       choices=("requirement-to-test", "requirement-to-allocation"))
+    trace.add_argument("--format", action=Once, choices=("text", "csv", "json"))
+    trace.add_argument("--id", action=Once)
+    trace.add_argument("--include-descendants", action=OnceFlag, const=True)
+    trace.add_argument("--coverage", action=OnceFlag, const=True)
+    for facet in ("namespace", "milestone", "tag", "allocated-to", "addresses"):
+        trace.add_argument(f"--{facet}", action="append")
     portal = commands.add_parser("build", allow_abbrev=False)
     portal.add_argument("--project", action=Once, type=Path)
     portal.add_argument("--output-dir", action=Once)
@@ -98,6 +108,24 @@ def main(argv=None):
         parser.error("a command or --version is required")
     if options.command == "validate" and options.verbose and options.format == "json":
         parser.error("--verbose is only available for text output")
+
+    try:
+        return dispatch(options, parser, trace)
+    except InstalledSchemaError:
+        print("Installed engineering schemas are unavailable.", file=sys.stderr, flush=True)
+        return 2
+
+
+def dispatch(options, parser, trace):
+    if options.command == "traceability":
+        from .traceability import cli_scope, command
+
+        try:
+            scope = cli_scope(options)
+        except ValueError as exc:
+            trace.error(str(exc))
+        return command(options, scope, raw_stdout,
+                       lambda message: print(message, file=sys.stderr, flush=True))
 
     if options.command == "docs":
         if options.force and not options.update:

@@ -1,4 +1,4 @@
-config_version: "0.1"
+config_version: "0.2"
 project: ReqSpindle
 sources:
   - key: reqspindle
@@ -13,3 +13,7 @@ sources:
       - docs/risks/*.yaml
       - tests/acceptance/*.yaml
       - releases/*.yaml
+policies:
+  REQUIREMENT_WITHOUT_TEST_COVERAGE:
+    by_status:
+      approved: error

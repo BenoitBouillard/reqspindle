@@ -57,6 +57,8 @@ def check_cycles(graph, run):
             details = cycle_details(group, members, locs, children, parents)
             run.add("DECOMPOSITION_CYCLE", locs[0], primary, locs[1:], details=details)
 
+    return finished
+
 
 def cycle_details(group, members, locs, children, parents):
     primary = members[0]

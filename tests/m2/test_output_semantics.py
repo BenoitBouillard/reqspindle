@@ -38,12 +38,13 @@ def verify_normal(data):
     assert incoming == graph["incoming"]
     settings = {row["rule"]: row["settings"] for row in data["effective_policies"]}
     assert list(settings) == sorted(settings) == [row["rule"] for row in data["policy_results"]]
-    assert len(settings) == len(data["effective_policies"]) == 15
+    assert len(settings) == len(data["effective_policies"]) == 16
     codes = {
         "ACTOR_UNUSED": kind_counts.get("actor", 0),
         "USE_CASE_WITHOUT_ACTOR": kind_counts.get("use_case", 0),
         "USE_CASE_WITHOUT_REQUIREMENT": kind_counts.get("use_case", 0),
         "REQUIREMENT_WITHOUT_ORIGIN": kind_counts.get("requirement", 0),
+        "REQUIREMENT_WITHOUT_TEST_COVERAGE": kind_counts.get("requirement", 0),
         "REQUIREMENT_WITHOUT_ALLOCATION": kind_counts.get("requirement", 0),
         "COMPONENT_UNUSED": kind_counts.get("component", 0),
         "INTERFACE_WITHOUT_COMPONENT": kind_counts.get("interface", 0),
@@ -82,6 +83,8 @@ def verify_normal(data):
         if rule == "WAIVER_UNUSED":
             expected = [None]
             assert rows[0]["origin"] in {"built_in", "global"} and not rows[0]["bypass_context"]
+        elif rule == "REQUIREMENT_WITHOUT_TEST_COVERAGE":
+            expected = ["approved"]
         elif rule in lifecycle:
             expected = statuses[:3] if lifecycle[rule] is None else ["approved"]
         assert [row["status"] for row in rows] == expected
@@ -150,7 +153,7 @@ def test_semantic_joins_and_schema_mutations(project_factory):
     result = payload(cli(project), "validate", 0)
     verify_normal(result)
     assert any(diag.get("reason") == "artifact_missing" for diag in result["diagnostics"])
-    schema = validator(VERSIONED_SCHEMAS["report", "0.2"])
+    schema = validator(VERSIONED_SCHEMAS["report", "0.3"])
     wrong = deepcopy(result)
     wrong["evaluation_complete"] = False
     assert not schema.is_valid(wrong)
@@ -210,7 +213,7 @@ def test_cycle_full_and_clipped_schema_and_retained_fact(project_factory, monkey
         "      - {type: derives_from, target: ALL-REQ-002}",
     ), encoding="utf-8")
     full = payload(cli(project), "validate", 1)
-    schema = validator(VERSIONED_SCHEMAS["report", "0.2"])
+    schema = validator(VERSIONED_SCHEMAS["report", "0.3"])
     for change in (None, {"source": None, "path": None}):
         wrong = deepcopy(full)
         wrong["diagnostics"][0]["location"] = change
@@ -266,7 +269,7 @@ def test_fixture_rejects_schema_valid_diagnostic_join_mutations(project_factory)
     assert finding["identity"] == {"rule": rule, "artifact": origin, "relationship": edge}
     assert finding["outcome"] == "waived" and finding["rationale"] == "Preserve."
 
-    schema = validator(VERSIONED_SCHEMAS["report", "0.2"])
+    schema = validator(VERSIONED_SCHEMAS["report", "0.3"])
     for field, value in (
         ("location", {"source": finding["location"]["source"], "path": "docs/absent.yaml"}),
         ("identity", {**finding["identity"], "relationship": {**edge, "target": "DEMO-CMP-003"}}),
@@ -298,7 +301,7 @@ def test_operational_diagnostics_forbidden_in_normal_reports(project_factory, st
     if status == "invalid":
         (project / "artifacts" / "bad.yaml").write_bytes(b"bad: [")
     data = payload(cli(project), "validate", int(status == "invalid"))
-    schema = validator(VERSIONED_SCHEMAS["report", "0.2"])
+    schema = validator(VERSIONED_SCHEMAS["report", "0.3"])
     for code in ("PROJECT_UNAVAILABLE", "INPUT_UNREADABLE", "GIT_UNAVAILABLE", "GIT_ROOT_INVALID",
                  "GIT_HEAD_UNRESOLVED", "GIT_INSPECTION_FAILED", "INTERNAL_FAILURE"):
         wrong = deepcopy(data)
@@ -339,7 +342,7 @@ def test_second_cycle_detail_fault_preserves_first_cycle(project_factory, monkey
     snapshot, cleanup_failed = engine.validate_project(project)
     assert not cleanup_failed
     code, report = restitution.validation_report(snapshot)
-    validator(VERSIONED_SCHEMAS["report", "0.2"]).validate(report)
+    validator(VERSIONED_SCHEMAS["report", "0.3"]).validate(report)
     assert code == 2 and report["integrity"] == "invalid" and len(started) == 2
     assert report["evaluation_complete"] is False
     assert report["graph"] is None and report["policy_results"] is None

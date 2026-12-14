@@ -39,7 +39,7 @@ def _configuration(run, root):
     return None
 
 
-def _handoff(report, code, scope, usage, settings, resources=()):
+def _handoff(report, code, scope, usage, settings, resources, coverage):
     sources = report["sources"]
     validation = {key: report[key] for key in (
         "status", "integrity", "policy_compliance", "evaluation_complete", "summary",
@@ -47,7 +47,7 @@ def _handoff(report, code, scope, usage, settings, resources=()):
     validation.update(exit_code=code, graph_available=report["graph"] is not None,
                       restitution={key: report[key] for key in ("diagnostic_counts", "diagnostics_complete")})
     return freeze_input({
-        "input_version": 1, "mode": "engineering" if report["graph"] is not None else "diagnostic_only",
+        "input_version": 2, "mode": "engineering" if report["graph"] is not None else "diagnostic_only",
         "evaluation": validation, "qualified_restitution": True,
         "provenance": {"project": report["project"], "project_id": None, "sources": sources,
                        "cleanliness": sources[0]["workspace"] if sources else "unknown"},
@@ -55,6 +55,12 @@ def _handoff(report, code, scope, usage, settings, resources=()):
         "waivers": report["waivers"], "results": report["policy_results"],
         "diagnostics": report["diagnostics"], "diagnostic_scope": scope, "waiver_usage": usage,
         "portal_options": settings, "resources": list(resources),
+        "coverage": report["coverage"], "coverage_policy": report["coverage_policy"],
+        "traceability_facts": None if coverage is None else [
+            {"requirement_id": identity, "method_mask": fact.mask,
+             "verifies": [{"test_id": test, "eligible": eligible} for test, eligible in fact.tests]}
+            for identity, fact in coverage.items()
+        ],
     })
 
 
@@ -97,7 +103,7 @@ def _build(request, state):
         state["generation_started"] = True
         try:
             media, resources = collect(root, report, settings["resources.include"]["value"])
-            normalized = _handoff(report, code, scope, usage, settings, resources)
+            normalized = _handoff(report, code, scope, usage, settings, resources, snapshot.coverage)
             if media:
                 generation = generate(output, normalized, media=media)
             else:

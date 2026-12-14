@@ -44,3 +44,12 @@ test("decoded values are owned, immutable, and keep every JSON key", () => {
   assert.throws(() => { record.__proto__.b = null; }, TypeError);
   assert.equal(Buffer.from(canonicalJson(record)).toString(), '{"__proto__":{"b":2},"a":[1]}\n');
 });
+
+test("assembled strings remain readable above the regexp stack limit", () => {
+  const body = "\u0001".repeat(3 * 1024 * 1024);
+  const bytes = Buffer.from(JSON.stringify({body}) + "\n");
+  assert.ok(bytes.length > 16 * 1024 * 1024);
+  const result = readJson(bytes);
+  assert.equal(result.body, body);
+  assert.deepEqual(Buffer.from(canonicalJson(result)), bytes);
+});

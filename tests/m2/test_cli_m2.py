@@ -22,7 +22,7 @@ def command(name, folder, *args, env=None):
 def test_rules_outside_project(tmp_path):
     result = command("rules", tmp_path, "--format", "json", env={**os.environ, "PATH": ""})
     catalogue = payload(result, "rules", 0)
-    assert len(catalogue["rules"]) == 43
+    assert len(catalogue["rules"]) == 44
     assert command("rules", tmp_path).returncode == 0
     assert command("rules", tmp_path, "--help").returncode == 0
     for args in (("--project", "."), ("--format", "text", "--format", "json")):
@@ -37,7 +37,7 @@ def test_policies_without_git_or_artifact_access(project_factory):
     options = ("--format", "json")
     result = command("policies", project, *options, env={**os.environ, "PATH": ""})
     data = payload(result, "policies", 0)
-    assert "sources" not in data and len(data["effective_policies"]) == 15
+    assert "sources" not in data and len(data["effective_policies"]) == 16
     config = project / "reqspindle.yaml"
     config.unlink()
     assert payload(command("policies", project, *options), "policies", 1)["project"] is None
@@ -83,7 +83,12 @@ def test_offline_installed_schema_graph():
     from jsonschema import Draft202012Validator
     from reqspindle.schema import REGISTRY, VERSIONED_SCHEMAS
 
-    assert len(VERSIONED_SCHEMAS) == 7
+    assert VERSIONED_SCHEMAS.keys() == {
+        ("artifacts", "0.1"), ("artifacts", "0.2"), ("config", "0.1"), ("config", "0.2"),
+        ("report", "0.1"), ("report", "0.2"), ("report", "0.3"),
+        ("rules", "0.1"), ("rules", "0.2"), ("policies", "0.1"), ("policies", "0.2"),
+        ("build-result", "0.1"), ("build-result", "0.2"), ("next-id-report", "0.1"),
+    }
     for schema in VERSIONED_SCHEMAS.values():
         Draft202012Validator.check_schema(schema)
         assert REGISTRY.resolver().lookup(schema["$id"]).contents == schema

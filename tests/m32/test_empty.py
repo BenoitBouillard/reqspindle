@@ -29,17 +29,17 @@ def validate(project, exit_code, executable=None):
         )
     assert (process.returncode, process.stderr) == (exit_code, b""), process.stdout
     report = json.loads(process.stdout)
-    validator(VERSIONED_SCHEMAS["report", "0.2"]).validate(report)
+    validator(VERSIONED_SCHEMAS["report", report["report_version"]]).validate(report)
     return report
 
 
 def assert_empty(report, files):
-    assert report["report_version"] == "0.2"
+    assert report["report_version"] == "0.3"
     assert report["integrity"] == "valid"
     assert report["graph"] == EMPTY_GRAPH
     assert report["summary"]["files"] == files
     assert report["summary"]["artifacts"] == 0
-    assert len(report["policy_results"]) == 15
+    assert len(report["policy_results"]) == 16
 
 
 def test_discovery_successor(project_factory):
@@ -178,11 +178,12 @@ def test_installed_v031_compatibility(empty_project, project_factory):
                                  cwd=empty_project.parent, capture_output=True, check=True)
         assert process.stderr == b""
         data = json.loads(process.stdout)
-        validator(VERSIONED_SCHEMAS["rules", "0.1"]).validate(data)
+        validator(VERSIONED_SCHEMAS["rules", data["rules_version"]]).validate(data)
         return {row["code"]: row for row in data["rules"]}
 
     old, new = catalogue(baseline), catalogue(candidate)
-    assert len(old) == len(new) == 43
+    assert len(old) == 43 and len(new) == 44
+    assert new.pop("REQUIREMENT_WITHOUT_TEST_COVERAGE")["unit"] == "artifact"
     for field in ("description", "intrinsic_applicability"):
         assert old["NO_ARTIFACTS"][field] != new["NO_ARTIFACTS"].pop(field)
         old["NO_ARTIFACTS"].pop(field)
@@ -217,7 +218,10 @@ def test_installed_v031_compatibility(empty_project, project_factory):
     for executable in (baseline, candidate):
         report = validate(nonempty, 0, executable)
         assert len(report["graph"]["artifacts"]) == 2
-        legacy_report.validate(report)
+        if executable == baseline:
+            legacy_report.validate(report)
+        else:
+            assert not legacy_report.is_valid(report)
 
     unavailable = validate(empty_project, 1, baseline)
     assert unavailable["graph"] is None
@@ -234,7 +238,17 @@ def test_installed_v031_compatibility(empty_project, project_factory):
         report = validate(empty_project, 0)
         assert_empty(report, count)
         assert report["diagnostics"] == []
-        [graph_error] = legacy_report.iter_errors(report)
+        assert not legacy_report.is_valid(report)
+        # Reconstruct the historical 0.2 representation to isolate the 0.3.1
+        # empty-graph cardinality assertion from the M4 envelope transition.
+        historical = {key: value for key, value in report.items()
+                      if key not in {"coverage", "coverage_policy"}}
+        historical["report_version"] = "0.2"
+        for field in ("policy_results", "effective_policies"):
+            historical[field] = [row for row in historical[field]
+                                 if row["rule"] != "REQUIREMENT_WITHOUT_TEST_COVERAGE"]
+        validator(VERSIONED_SCHEMAS["report", "0.2"]).validate(historical)
+        [graph_error] = legacy_report.iter_errors(historical)
         assert list(graph_error.path) == ["graph"]
         [minimum_error] = [error for error in graph_error.context if error.validator == "minItems"]
         assert list(minimum_error.absolute_path) == ["graph", "artifacts"]
@@ -244,4 +258,7 @@ def test_installed_v031_compatibility(empty_project, project_factory):
     (directory / "empty.md").write_bytes(b"---\n" + EMPTY + b"---\n")
     for report in (validate(empty_project, 1), validate(empty_project, 1, baseline)):
         assert report["graph"] is None and "MARKDOWN_INVALID" in codes(report)
-        legacy_report.validate(report)
+        if report["report_version"] == "0.2":
+            legacy_report.validate(report)
+        else:
+            assert not legacy_report.is_valid(report)

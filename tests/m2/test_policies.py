@@ -3,6 +3,7 @@
 import pytest
 
 from reqspindle import policies
+from reqspindle.decomposition import check_cycles
 from reqspindle.evaluation import DiscoveryOutcome, Evaluation, ResolvedConfiguration, evaluate_stages
 from reqspindle.rules import effective_settings
 from test_integrity import graph
@@ -15,7 +16,7 @@ def execute(sample, overrides, declarations, run=None):
     evaluate_stages(run, None, lambda root, state: cfg,
                     lambda root, state: ({"key": "src"}, None),
                     lambda root, state, git: DiscoveryOutcome("usable", ("data.yaml",)),
-                    lambda root, paths, state: sample, lambda graph, state: None,
+                    lambda root, paths, state: sample, check_cycles,
                     policies.evaluate_policies)
     return run.snapshot()
 
@@ -31,7 +32,7 @@ def test_completeness_precedence_and_exact_waiver(overrides, outcome, severity):
     waiver = {"rule": code, "artifact": "SYS-REQ-001", "rationale": "System-wide."}
     snap = execute(graph({1: [], 2: []}), {code: overrides}, [waiver])
     rows = {row["rule"]: row for row in snap.policy_results}
-    assert len(rows) == 15
+    assert len(rows) == 16
     assert sum(rows[code]["summary"].values()) == 2
     if outcome == "waived":
         assert rows[code]["summary"]["waived"] == 1

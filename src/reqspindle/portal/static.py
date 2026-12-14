@@ -41,6 +41,7 @@ NAVIGATION = (
         ("catalogue/risk/index.html", "Risks", "triangle-exclamation-point"),
     )),
     ("Verification", (
+        ("traceability/index.html", "Traceability", "list-checks"),
         ("catalogue/test_case/index.html", "Test cases", "clipboard-check"),
         ("catalogue/test_execution/index.html", "Test executions", "flask-conical"),
     )),
@@ -261,6 +262,9 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version, media
     size = semantic["options"]["presentation.page_size"]["value"]
     graph = semantic["graph"]
     entries = graph["artifacts"] if graph is not None else ()
+    coverage = semantic["coverage"]
+    coverage_by_id = {row["requirement_id"]: row for row in coverage["requirements"]} if coverage else {}
+    coverage_policy = {row["requirement_id"]: row for row in semantic["coverage_policy"] or ()}
     routes = {entry["record"]["id"]: route_for_artifact(entry["record"]["id"]) for entry in entries}
     if len(set(routes.values())) != len(routes):
         raise ValueError("Artifact route collision")
@@ -271,14 +275,14 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version, media
         segments = path.split("/")
         view = "artifact" if record else segments[0]
         artifact_type = segments[1] if view == "catalogue" and segments[1] in TYPES else ""
-        if view not in {"artifact", "catalogue", "diagnostics", "rules", "waivers", "graph", "decomposition"}:
+        if view not in {"artifact", "catalogue", "diagnostics", "rules", "waivers", "graph", "decomposition", "traceability"}:
             view = ""
         active_section, breadcrumbs = _location(path, title, record)
         html = render.render(
             title=title, theme=theme, generation_id=generation_id, css=css.path, navigation=NAVIGATION,
             active_section=active_section, breadcrumbs=breadcrumbs, project=project or "ReqSpindle",
             generator_version=generator_version, summary_facts=HEALTH_FACTS if dashboard else SUMMARY_FACTS,
-            dashboard=dashboard,
+            dashboard=dashboard, coverage=coverage["global"] if coverage else None,
             bootstrap=bootstrap, js=js.path, graph_js=graph_js.path, icons=icons.path, notices=notices.path,
             status_icons=status_icons, view=view, artifact_id=record["id"] if record else "",
             artifact_type=artifact_type, source_urls=source_urls, authored_urls=authored_urls,
@@ -340,6 +344,8 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version, media
              columns=_catalogue_columns(catalogue_specification, name))
     page("graph/index.html", "Relationship graph", unavailable=unavailable)
     page("decomposition/index.html", "Requirement hierarchy", unavailable=unavailable)
+    page("traceability/index.html", "Traceability",
+         unavailable="Traceability is unavailable." if graph is None else None)
 
     by_id = {entry["record"]["id"]: entry for entry in entries}
     selected = {}
@@ -447,12 +453,27 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version, media
             if record["type"] == "test_execution" else "Inapplicable",
             "Policy evaluation": "Available" if semantic["results"] is not None else "Unavailable",
         }
+        implementation_refs = []
+        template = semantic["options"]["source_links.file_url"]["value"]
+        for authored_ref in record.get("implementation_refs", ()):
+            url = None
+            if template:
+                try:
+                    url = source_link(template, source=source["key"], revision=source["commit"],
+                                      path=authored_ref["path"])
+                except ValueError:
+                    pass
+            implementation_refs.append({**authored_ref, "url": url})
         selection = urlencode({"root": identity})
         primary = {key: value for key, value in record.items()
                    if key not in {"id", "title", "type", "status", "description", "body", "tags", "milestone",
-                                  "relationships"}}
+                                  "relationships", "implementation_refs"}}
         detail = {
             "primary": primary, "groups": groups, "body": body, "normalized": _json(record),
+            "coverage": coverage_by_id.get(identity), "coverage_policy": coverage_policy.get(identity),
+            "implementation_refs": implementation_refs,
+            "traceability": ("traceability/index.html?" + urlencode({"id": identity})
+                             if record["type"] not in {"test_execution", "release"} else None),
             "explore": f"graph/index.html?{selection}",
             "decomposition": f"decomposition/index.html?{selection}" if record["type"] == "requirement" else None,
             "diagnostics": diagnostic_links,

@@ -29,7 +29,8 @@ def stage(tmp_path):
     sink = StageSink(write)
     data = json.loads(FIXTURE.read_bytes())
     # The staging tests consume an evaluator result with the current catalogue.
-    data["catalogue"] = catalogue()
+    data.update(input_version=2, catalogue=catalogue(), coverage=None,
+                coverage_policy=None, traceability_facts=None)
     render_status_pages(freeze_input(data), sink, generator_version="0.3.0")
     proof = (tmp_path / "generation.json").read_bytes()
     manifest = render_json(manifest_for_proof(json.loads(proof), sink.entries()))

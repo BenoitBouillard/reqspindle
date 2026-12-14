@@ -5,7 +5,7 @@ from dataclasses import dataclass
 import re
 
 from .report import Problem
-from .schema import ARTIFACT, ARTIFACT_ID, TYPES
+from .schema import ARTIFACT_ID, ARTIFACT_VALIDATORS, TYPES
 
 # Version 0.1, docs/architecture/traceability.md.
 ENDPOINTS = {
@@ -24,15 +24,16 @@ ENDPOINTS = {
 def envelope(document):
     if not isinstance(document, dict) or not isinstance(document.get("schema_version"), str):
         raise Problem("ARTIFACT_SCHEMA_INVALID")
-    if document["schema_version"] != "0.1":
+    version = document["schema_version"]
+    if version not in ARTIFACT_VALIDATORS:
         raise Problem("ARTIFACT_VERSION_UNSUPPORTED")
     records = document.get("artifacts")
     if set(document) != {"schema_version", "artifacts"} or not isinstance(records, list):
         raise Problem("ARTIFACT_SCHEMA_INVALID")
-    return records
+    return version, records
 
 
-def structural_error(record, namespaces):
+def structural_error(record, namespaces, version="0.1"):
     if not isinstance(record, dict) or not isinstance(record.get("type"), str):
         return "ARTIFACT_SCHEMA_INVALID"
     kind = record["type"]
@@ -43,7 +44,7 @@ def structural_error(record, namespaces):
         return "ARTIFACT_ID_INVALID"
     if identity.split("-", 1)[0] not in namespaces:
         return "NAMESPACE_NOT_ALLOWED"
-    if not ARTIFACT.is_valid(record):
+    if not ARTIFACT_VALIDATORS[version].is_valid(record):
         return "ARTIFACT_SCHEMA_INVALID"
     return None
 
@@ -64,12 +65,12 @@ class Collection:
     def finding(self, code, loc, artifact_id, related=()):
         self.report.add(code, loc, artifact_id, related)
 
-    def add(self, records, loc):
+    def add(self, records, loc, version="0.1"):
         for record in records:
             identity = record.get("id") if isinstance(record, dict) else None
             if not isinstance(identity, str) or not re.fullmatch(ARTIFACT_ID, identity):
                 identity = None
-            error = structural_error(record, self.namespaces)
+            error = structural_error(record, self.namespaces, version)
             if identity is not None:
                 self.index[identity].append(Declaration(record, loc, error is None))
             if error:

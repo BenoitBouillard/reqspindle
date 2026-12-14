@@ -196,7 +196,7 @@ artifacts:
     title: "Portable Python dependencies"
     status: approved
     tags: [M3.1]
-    description: "ReqSpindle shall prefer third-party Python dependencies portable across Windows, macOS and Linux and Python 3.11 through 3.14. Inspect available upstream support information for direct and transitive dependencies; document known incompatibilities and uncertainties, their affected environments and practical consequences. Missing explicit upstream support declarations alone do not establish incompatibility. No mandatory cross-platform execution."
+    description: "ReqSpindle shall prefer third-party Python dependencies portable across macOS and Linux and Python 3.11 through 3.14. Inspect available upstream support information for direct and transitive dependencies; document known incompatibilities and uncertainties, their affected environments and practical consequences. Missing explicit upstream support declarations alone do not establish incompatibility. No mandatory cross-platform execution."
     relationships:
       - {type: addresses, target: RSP-UC-001}
       - {type: allocated_to, target: RSP-CMP-001}

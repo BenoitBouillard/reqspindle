@@ -1,0 +1,27 @@
+# ReqSpindle M4 plan review Round 3 resolution
+
+Prepared from `work-m4` at `5768718e8aee79e2066635566331fc956e506e0d`. The [Round 3 review](m4-implementation-plan-review-round-3.md) examined `22706585c0cc14e8489e0bed8cf96e8014f3a6c1`. The approved M4 specification, compatibility contract and platform amendment continue to govern. PLAN-05, PLAN-06 and both platform documentation corrections retain their closed dispositions.
+
+| Residual defect | Corrected invariant and observed design-vector result |
+| --- | --- |
+| PLAN-01 terminal outcome | Normal publication qualification binds completeness, status and exit to blocking errors and policy compliance. Warning-only non-compliance still admits success/0, and a policy-only error remains complete engineering input at invalid/1. The schema and semantic check refused success/0 with an existing error. A separately reconstructed producer, receipt and stage that removed the error from the summary while retaining the authoritative blocking outcome also failed with fresh digests. |
+| PLAN-01 manifest coherence | Duplicated generator, provenance and resource fields must match both proof and authorized inputs. Ownership derives from the authorized provenance. Manifest-only generator and ownership changes failed, and a forged generator version consistently published in a freshly hashed proof and manifest also failed. |
+| PLAN-02 diagnostic context | Established lifecycle facts must agree with the diagnostic candidate, authoritative artifact lifecycle and applicable relationship, and with the coverage ledger outcome and severity. A freshly hashed approved-candidate fact claiming draft context failed even with a matching altered receipt. Legitimate unavailable context and retained evidence for incomplete evaluation still admitted. |
+| PLAN-02 severity aggregates | The coverage rule's unwaived severity buckets must equal the per-candidate counts, and the evaluation summary must account for the full severity population before clipping. Moving the only violated error into the warning bucket while keeping the ledger and total unchanged failed. |
+| PLAN-03 locator kind | The authenticated outer representation kind belongs to the locator join. An ordinary shard relabelled as an assembly failed after rehashing. Compact equivalent locator vectors admitted both matching ordinary and already-reconstructed assembly handoffs, and refused mismatched kinds in both directions. The compact vector exercises the locator handoff rather than full-size part reconstruction. |
+| PLAN-03 hierarchy order | Child and leaf pointers must follow canonical lane order and ascending disjoint ranges within each lane. A reversed root child list and reversed same-lane leaf pointers both failed with updated digests. Compact Chromium traversal and late cancellation still produced the expected joined outputs. |
+| PLAN-04 delivery completeness | Both formats consume an independently authorized row and visible-target cursor from graph authority and filters. Exhaustion and exact target values must agree before the spool can be flushed for delivery. For both matrices in JSON and CSV, omitting or substituting the final visible target exited 2 with no stdout, a sanitized diagnostic and a removed spool. Eight matching deliveries retained valid hidden-only, mixed, absent and zero-row projections. |
+
+[Boundary design](../planning/m4/boundaries.md) · [Offline schemas](../planning/m4/contracts.py) · [Stage vectors](../planning/m4/stage_vectors.py) · [Delivery design](../planning/m4/design.md#selection-serialization-and-delivery) · [Export vectors](../planning/m4/export_vectors.py)
+
+## Targeted evidence and unchanged baseline
+
+Ran `python docs/planning/m4/stage_vectors.py` and `python docs/planning/m4/export_vectors.py` on Codex Cloud Linux x86_64/Python 3.12.14. The standalone shape checks and prior stage probes still passed, as did the targeted Round 3 admissions and refusals. The compact, offline route-intercepted `hierarchy_probe.py` run on Chromium 156.0.8078.79 matched all 12 JSON/CSV outputs. The accepted topology, large browser scan, broad transport, and Calc evidence remains applicable within its original scope. Those campaigns were not repeated.
+
+The pinned input tree was checked against GitHub. Git comparisons against the reviewed corrected plan and scoped amendment show byte-identical root configuration, all collected engineering inputs, runtime sources and released schemas. Reuse the [Round 3 baseline disposition](m4-implementation-plan-review-round-3.md#platform-documentation-and-baseline) and its cited released validation. The preserved baseline carries **503 artifacts, 1,490 typed edges, 199/199 directly covered approved requirements and 123 approved tests**, with identical lifecycle states and empty diagnostic identity sets. This does not claim a new installed validation run.
+
+## Candidate gates
+
+I3 still owns installed stage and full assembly readback, exact selected-prefix observations at the released clipping boundaries, and build/publication checks. I5 owns installed browser integration, large exports and native Blob retention measurements. I4 owns producer-only memory measurement, finite-volume failure and cleanup, and near-budget installed workloads. No runtime, support scope, approval, lifecycle, waiver or D11 configuration changed.
+
+Ready for targeted independent Round 4 review. Implementation authorization remains a separate explicit owner decision.
