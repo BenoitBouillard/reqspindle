@@ -74,6 +74,8 @@ def init(root, *args, expect=0):
 def test_201_exact_output(tmp_path, custom, committed):
     root = tmp_path.resolve()
     git(root, "init", "-q")
+    git(root, "config", "maintenance.auto", "false")
+    git(root, "config", "gc.auto", "0")
     (root / "AGENTS.md").write_bytes(b"keep")
     if committed:
         commit(root)
