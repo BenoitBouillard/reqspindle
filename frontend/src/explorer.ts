@@ -194,7 +194,7 @@ export function graphView(parent: HTMLElement, { nodes, edges, page, hierarchy, 
   const endpoint = element("input"); endpoint.type = "text"; endpoint.placeholder = "Exact artifact ID";
   endpoint.addEventListener("change", () => update({ endpoint: endpoint.value.trim() }));
   const filterBody = element("div");
-  filterBody.append(artifactTypes.group, relationshipTypes.group, labeled(endpoint, "Edge endpoint"));
+  if (!hierarchy) filterBody.append(artifactTypes.group, relationshipTypes.group, labeled(endpoint, "Edge endpoint"));
   if (owners.length) filterBody.append(sourcePopulation.group);
   filters.append(filterSummary, filterBody);
   const applied = element("p"); applied.className = "graph-result-note";
@@ -211,7 +211,7 @@ export function graphView(parent: HTMLElement, { nodes, edges, page, hierarchy, 
   const share = action("Share view", "copy");
   share.addEventListener("click", () => void copyText(shareCriteria(page, entryRoot, criteria), feedback));
   toolbar.append(picker.box, labeled(direction, "Direction"), labeled(depth, "Depth"));
-  if (!hierarchy) toolbar.append(filters);
+  if (!hierarchy || owners.length) toolbar.append(filters);
   toolbar.append(reset, share);
   const viewNotice = status();
   viewNotice.textContent = "Some shared criteria were invalid or unavailable. The original view could not be fully restored.";
