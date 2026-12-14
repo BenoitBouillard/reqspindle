@@ -139,3 +139,15 @@ On 2026-12-14, the project owner explicitly approved ("Oui") the CLI approach pr
 - Do not introduce repository-management commands.
 
 Exact CLI options, supported filters by command, machine-readable reporting and compatibility, local portal limitations and configuration schema remain specification topics. Illustrative commands in the discussion do not establish the final syntax. This approval does not authorize implementation or artifact lifecycle changes.
+
+## M5-D12 — Unified portal and source-aware consultation (approved)
+
+On 2026-12-14, the project owner explicitly approved option C ("Oui") in the functional discussion against revision `929bb6cc01c1057a0016502dba21caa686797b21`.
+
+- Generate one unified static read-only portal for the federated project, with transparent navigation across repositories and a source dimension for consultation and filtering.
+- Extend existing views proportionately: dashboard summary by source, source-aware catalogues, search, artifact details, graphs, diagnostics, policies, waivers, matrices and provenance. Provide a Sources view showing the participating repositories, namespace ownership, observed Git provenance and derived dependencies.
+- Source filters select the presentation population without altering authoritative global engineering facts or validation results. Retain artifact identity-based navigation and URLs independently of the owning repository.
+- Support independent local portal generation for a federated source, explicitly identifying the local scope and its limitations, including unresolved external references. Do not present local facts as complete federated results.
+- Retain the existing static portal architecture; do not require separate interoperating portals, duplicate authored engineering data or introduce the deferred hierarchical systems engineering views.
+
+Detailed view contracts, source filter semantics, coverage indicators, source links, resource handling, diagnostic-only generation and publication gates remain specification topics. This approval does not authorize implementation or artifact lifecycle changes.
