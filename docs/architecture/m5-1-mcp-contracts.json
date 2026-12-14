@@ -1,0 +1,3957 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reqspindle.invalid/planning/m5-1/mcp-contracts-0.1.schema.json",
+  "title": "Draft M5.1 MCP tool contract catalogue",
+  "description": "Design-only schema definitions, not an installed runtime schema. Each tool advertises its respective input and output definition with required dependent definitions resolved. Released nested records require exact schema composition during design; semantic conditions in m5-1-mcp-design.md remain binding.",
+  "$defs": {
+    "ArtifactSummary": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9]*-(ACT|UC|REQ|CMP|IFC|TST|EXE|RSK|ADR|REL)-(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})$"
+        },
+        "type": {
+          "enum": [
+            "actor",
+            "use_case",
+            "requirement",
+            "component",
+            "interface",
+            "test_case",
+            "test_execution",
+            "risk",
+            "decision",
+            "release"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "in_review",
+            "approved",
+            "obsolete"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "title",
+        "status",
+        "source"
+      ],
+      "additionalProperties": false
+    },
+    "RelationshipRecord": {
+      "type": "object",
+      "properties": {
+        "source_id": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9]*-(ACT|UC|REQ|CMP|IFC|TST|EXE|RSK|ADR|REL)-(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})$"
+        },
+        "type": {
+          "enum": [
+            "involves",
+            "addresses",
+            "derives_from",
+            "allocated_to",
+            "connects",
+            "verifies",
+            "executes",
+            "documents",
+            "mitigates"
+          ]
+        },
+        "target_id": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9]*-(ACT|UC|REQ|CMP|IFC|TST|EXE|RSK|ADR|REL)-(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})$"
+        },
+        "distance": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "target_state": {
+          "enum": [
+            "resolved",
+            "external",
+            "unavailable",
+            "missing"
+          ]
+        },
+        "source_state": {
+          "enum": [
+            "resolved",
+            "external",
+            "unavailable",
+            "missing"
+          ]
+        }
+      },
+      "required": [
+        "source_id",
+        "type",
+        "target_id",
+        "distance",
+        "target_state",
+        "source_state"
+      ],
+      "additionalProperties": false
+    },
+    "GuidanceEntry": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "guide",
+            "schema",
+            "document"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "available": {
+          "type": "boolean"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "logical_path": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "kind",
+        "title",
+        "available",
+        "source",
+        "logical_path"
+      ],
+      "additionalProperties": false
+    },
+    "get_project_input": {
+      "type": "object",
+      "properties": {
+        "expected_snapshot_id": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "get_project_output": {
+      "type": "object",
+      "properties": {
+        "mcp_response_version": {
+          "const": "0.1"
+        },
+        "tool_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tool": {
+          "const": "get_project"
+        },
+        "status": {
+          "enum": [
+            "success",
+            "rejected",
+            "failure"
+          ]
+        },
+        "snapshot": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^sha256:[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "freshness": {
+              "enum": [
+                "unchanged_as_observed",
+                "known_stale",
+                "not_established"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "freshness"
+          ],
+          "additionalProperties": false
+        },
+        "scope": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "standalone",
+                    "federated-source",
+                    "federated-project"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "closed": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "selection": {
+              "type": "object"
+            },
+            "sources": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]*$"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "closed",
+            "selection",
+            "sources"
+          ],
+          "additionalProperties": false
+        },
+        "availability": {
+          "enum": [
+            "complete",
+            "partial",
+            "unavailable"
+          ]
+        },
+        "data": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "project": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "context": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "standalone",
+                        "federated-source",
+                        "federated-project"
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "collection_complete": {
+                  "anyOf": [
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "integrity": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "evaluation_complete": {
+                  "anyOf": [
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "policy_compliance": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "validation_status": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "summary": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "description": "Authoritative released-schema projection; exact nested composition pending design review."
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "sources": {
+                  "anyOf": [
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "description": "Authoritative released-schema projection; exact nested composition pending design review."
+                      }
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "graph_availability": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "project",
+                "context",
+                "collection_complete",
+                "integrity",
+                "evaluation_complete",
+                "policy_compliance",
+                "validation_status",
+                "summary",
+                "sources",
+                "graph_availability"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pagination": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "returned": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "total": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "next": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "returned",
+                "total",
+                "next"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "minLength": 1
+              },
+              "message": {
+                "type": "string"
+              },
+              "omitted": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "omitted"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "error": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "minLength": 1
+            },
+            "message": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "mcp_response_version",
+        "tool_version",
+        "tool",
+        "status",
+        "snapshot",
+        "scope",
+        "availability",
+        "data",
+        "pagination",
+        "limitations"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "rejected",
+                  "failure"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "error"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "error"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "search_artifacts_input": {
+      "type": "object",
+      "properties": {
+        "expected_snapshot_id": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "query": {
+          "type": "string"
+        },
+        "filters": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9]*-(ACT|UC|REQ|CMP|IFC|TST|EXE|RSK|ADR|REL)-(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})$"
+              }
+            },
+            "type": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "actor",
+                  "use_case",
+                  "requirement",
+                  "component",
+                  "interface",
+                  "test_case",
+                  "test_execution",
+                  "risk",
+                  "decision",
+                  "release"
+                ]
+              }
+            },
+            "status": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "draft",
+                  "in_review",
+                  "approved",
+                  "obsolete"
+                ]
+              }
+            },
+            "namespace": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9]*$"
+              }
+            },
+            "source": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$"
+              }
+            },
+            "milestone": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^M[1-9][0-9]*$"
+              }
+            },
+            "tag": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "continuation": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "search_artifacts_output": {
+      "type": "object",
+      "properties": {
+        "mcp_response_version": {
+          "const": "0.1"
+        },
+        "tool_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tool": {
+          "const": "search_artifacts"
+        },
+        "status": {
+          "enum": [
+            "success",
+            "rejected",
+            "failure"
+          ]
+        },
+        "snapshot": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^sha256:[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "freshness": {
+              "enum": [
+                "unchanged_as_observed",
+                "known_stale",
+                "not_established"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "freshness"
+          ],
+          "additionalProperties": false
+        },
+        "scope": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "standalone",
+                    "federated-source",
+                    "federated-project"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "closed": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "selection": {
+              "type": "object"
+            },
+            "sources": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]*$"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "closed",
+            "selection",
+            "sources"
+          ],
+          "additionalProperties": false
+        },
+        "availability": {
+          "enum": [
+            "complete",
+            "partial",
+            "unavailable"
+          ]
+        },
+        "data": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/ArtifactSummary"
+                  }
+                }
+              },
+              "required": [
+                "items"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pagination": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "returned": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "total": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "next": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "returned",
+                "total",
+                "next"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "minLength": 1
+              },
+              "message": {
+                "type": "string"
+              },
+              "omitted": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "omitted"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "error": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "minLength": 1
+            },
+            "message": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "mcp_response_version",
+        "tool_version",
+        "tool",
+        "status",
+        "snapshot",
+        "scope",
+        "availability",
+        "data",
+        "pagination",
+        "limitations"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "rejected",
+                  "failure"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "error"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "error"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "get_artifact_input": {
+      "type": "object",
+      "properties": {
+        "expected_snapshot_id": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9]*-(ACT|UC|REQ|CMP|IFC|TST|EXE|RSK|ADR|REL)-(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})$"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "get_artifact_output": {
+      "type": "object",
+      "properties": {
+        "mcp_response_version": {
+          "const": "0.1"
+        },
+        "tool_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tool": {
+          "const": "get_artifact"
+        },
+        "status": {
+          "enum": [
+            "success",
+            "rejected",
+            "failure"
+          ]
+        },
+        "snapshot": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^sha256:[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "freshness": {
+              "enum": [
+                "unchanged_as_observed",
+                "known_stale",
+                "not_established"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "freshness"
+          ],
+          "additionalProperties": false
+        },
+        "scope": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "standalone",
+                    "federated-source",
+                    "federated-project"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "closed": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "selection": {
+              "type": "object"
+            },
+            "sources": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]*$"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "closed",
+            "selection",
+            "sources"
+          ],
+          "additionalProperties": false
+        },
+        "availability": {
+          "enum": [
+            "complete",
+            "partial",
+            "unavailable"
+          ]
+        },
+        "data": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "record": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "pattern": "^[A-Z][A-Z0-9]*-(ACT|UC|REQ|CMP|IFC|TST|EXE|RSK|ADR|REL)-(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})$"
+                        },
+                        "source": {
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9-]*$"
+                        },
+                        "schema_version": {
+                          "enum": [
+                            "0.1",
+                            "0.2"
+                          ]
+                        },
+                        "fields": {
+                          "type": "object",
+                          "description": "Authoritative released-schema projection; exact nested composition pending design review."
+                        },
+                        "projection_complete": {
+                          "type": "boolean"
+                        },
+                        "omitted_fields": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "absent_fields": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "provenance": {
+                          "type": "object",
+                          "description": "Authoritative released-schema projection; exact nested composition pending design review."
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "source",
+                        "schema_version",
+                        "fields",
+                        "projection_complete",
+                        "omitted_fields",
+                        "absent_fields",
+                        "provenance"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "record"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pagination": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "returned": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "total": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "next": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "returned",
+                "total",
+                "next"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "minLength": 1
+              },
+              "message": {
+                "type": "string"
+              },
+              "omitted": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "omitted"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "error": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "minLength": 1
+            },
+            "message": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "mcp_response_version",
+        "tool_version",
+        "tool",
+        "status",
+        "snapshot",
+        "scope",
+        "availability",
+        "data",
+        "pagination",
+        "limitations"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "rejected",
+                  "failure"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "error"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "error"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "get_relationships_input": {
+      "type": "object",
+      "properties": {
+        "expected_snapshot_id": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9]*-(ACT|UC|REQ|CMP|IFC|TST|EXE|RSK|ADR|REL)-(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})$"
+        },
+        "direction": {
+          "enum": [
+            "incoming",
+            "outgoing",
+            "both"
+          ]
+        },
+        "types": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "involves",
+              "addresses",
+              "derives_from",
+              "allocated_to",
+              "connects",
+              "verifies",
+              "executes",
+              "documents",
+              "mitigates"
+            ]
+          }
+        },
+        "depth": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        },
+        "continuation": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "get_relationships_output": {
+      "type": "object",
+      "properties": {
+        "mcp_response_version": {
+          "const": "0.1"
+        },
+        "tool_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tool": {
+          "const": "get_relationships"
+        },
+        "status": {
+          "enum": [
+            "success",
+            "rejected",
+            "failure"
+          ]
+        },
+        "snapshot": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^sha256:[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "freshness": {
+              "enum": [
+                "unchanged_as_observed",
+                "known_stale",
+                "not_established"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "freshness"
+          ],
+          "additionalProperties": false
+        },
+        "scope": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "standalone",
+                    "federated-source",
+                    "federated-project"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "closed": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "selection": {
+              "type": "object"
+            },
+            "sources": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]*$"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "closed",
+            "selection",
+            "sources"
+          ],
+          "additionalProperties": false
+        },
+        "availability": {
+          "enum": [
+            "complete",
+            "partial",
+            "unavailable"
+          ]
+        },
+        "data": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "seed": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/ArtifactSummary"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/RelationshipRecord"
+                  }
+                }
+              },
+              "required": [
+                "seed",
+                "items"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pagination": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "returned": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "total": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "next": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "returned",
+                "total",
+                "next"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "minLength": 1
+              },
+              "message": {
+                "type": "string"
+              },
+              "omitted": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "omitted"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "error": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "minLength": 1
+            },
+            "message": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "mcp_response_version",
+        "tool_version",
+        "tool",
+        "status",
+        "snapshot",
+        "scope",
+        "availability",
+        "data",
+        "pagination",
+        "limitations"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "rejected",
+                  "failure"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "error"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "error"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "get_context_input": {
+      "type": "object",
+      "properties": {
+        "expected_snapshot_id": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9]*-(ACT|UC|REQ|CMP|IFC|TST|EXE|RSK|ADR|REL)-(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})$"
+        },
+        "direction": {
+          "enum": [
+            "incoming",
+            "outgoing",
+            "both"
+          ]
+        },
+        "types": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "involves",
+              "addresses",
+              "derives_from",
+              "allocated_to",
+              "connects",
+              "verifies",
+              "executes",
+              "documents",
+              "mitigates"
+            ]
+          }
+        },
+        "depth": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "continuation": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "get_context_output": {
+      "type": "object",
+      "properties": {
+        "mcp_response_version": {
+          "const": "0.1"
+        },
+        "tool_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tool": {
+          "const": "get_context"
+        },
+        "status": {
+          "enum": [
+            "success",
+            "rejected",
+            "failure"
+          ]
+        },
+        "snapshot": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^sha256:[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "freshness": {
+              "enum": [
+                "unchanged_as_observed",
+                "known_stale",
+                "not_established"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "freshness"
+          ],
+          "additionalProperties": false
+        },
+        "scope": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "standalone",
+                    "federated-source",
+                    "federated-project"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "closed": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "selection": {
+              "type": "object"
+            },
+            "sources": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]*$"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "closed",
+            "selection",
+            "sources"
+          ],
+          "additionalProperties": false
+        },
+        "availability": {
+          "enum": [
+            "complete",
+            "partial",
+            "unavailable"
+          ]
+        },
+        "data": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "seed": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/ArtifactSummary"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "const": "artifact"
+                          },
+                          "distance": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 5
+                          },
+                          "record": {
+                            "$ref": "#/$defs/ArtifactSummary"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "distance",
+                          "record"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "const": "relationship"
+                          },
+                          "record": {
+                            "$ref": "#/$defs/RelationshipRecord"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "record"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "seed",
+                "items"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pagination": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "returned": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "total": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "next": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "returned",
+                "total",
+                "next"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "minLength": 1
+              },
+              "message": {
+                "type": "string"
+              },
+              "omitted": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "omitted"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "error": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "minLength": 1
+            },
+            "message": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "mcp_response_version",
+        "tool_version",
+        "tool",
+        "status",
+        "snapshot",
+        "scope",
+        "availability",
+        "data",
+        "pagination",
+        "limitations"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "rejected",
+                  "failure"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "error"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "error"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "get_diagnostics_input": {
+      "type": "object",
+      "properties": {
+        "expected_snapshot_id": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "filters": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "severity": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "error",
+                  "warning",
+                  "info"
+                ]
+              }
+            },
+            "artifact": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9]*-(ACT|UC|REQ|CMP|IFC|TST|EXE|RSK|ADR|REL)-(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})$"
+              }
+            },
+            "source": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$"
+              }
+            },
+            "outcome": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "violated",
+                  "waived"
+                ]
+              }
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "continuation": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "get_diagnostics_output": {
+      "type": "object",
+      "properties": {
+        "mcp_response_version": {
+          "const": "0.1"
+        },
+        "tool_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tool": {
+          "const": "get_diagnostics"
+        },
+        "status": {
+          "enum": [
+            "success",
+            "rejected",
+            "failure"
+          ]
+        },
+        "snapshot": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^sha256:[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "freshness": {
+              "enum": [
+                "unchanged_as_observed",
+                "known_stale",
+                "not_established"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "freshness"
+          ],
+          "additionalProperties": false
+        },
+        "scope": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "standalone",
+                    "federated-source",
+                    "federated-project"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "closed": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "selection": {
+              "type": "object"
+            },
+            "sources": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]*$"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "closed",
+            "selection",
+            "sources"
+          ],
+          "additionalProperties": false
+        },
+        "availability": {
+          "enum": [
+            "complete",
+            "partial",
+            "unavailable"
+          ]
+        },
+        "data": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "summary": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "description": "Authoritative released-schema projection; exact nested composition pending design review."
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "diagnostic_counts": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "description": "Authoritative released-schema projection; exact nested composition pending design review."
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "diagnostics_complete": {
+                  "anyOf": [
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "description": "Authoritative released-schema projection; exact nested composition pending design review."
+                  }
+                }
+              },
+              "required": [
+                "summary",
+                "diagnostic_counts",
+                "diagnostics_complete",
+                "items"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pagination": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "returned": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "total": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "next": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "returned",
+                "total",
+                "next"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "minLength": 1
+              },
+              "message": {
+                "type": "string"
+              },
+              "omitted": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "omitted"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "error": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "minLength": 1
+            },
+            "message": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "mcp_response_version",
+        "tool_version",
+        "tool",
+        "status",
+        "snapshot",
+        "scope",
+        "availability",
+        "data",
+        "pagination",
+        "limitations"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "rejected",
+                  "failure"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "error"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "error"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "get_coverage_input": {
+      "type": "object",
+      "properties": {
+        "expected_snapshot_id": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9]*-(ACT|UC|REQ|CMP|IFC|TST|RSK|ADR)-(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})$"
+        },
+        "include_descendants": {
+          "type": "boolean"
+        },
+        "filters": {
+          "type": "object",
+          "properties": {
+            "namespace": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9]*$"
+              }
+            },
+            "milestone": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^M[1-9][0-9]*$"
+              }
+            },
+            "tag": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "allocated_to": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9]*-(CMP|IFC)-(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})$"
+              }
+            },
+            "addresses": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9]*-UC-(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})$"
+              }
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "continuation": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "get_coverage_output": {
+      "type": "object",
+      "properties": {
+        "mcp_response_version": {
+          "const": "0.1"
+        },
+        "tool_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tool": {
+          "const": "get_coverage"
+        },
+        "status": {
+          "enum": [
+            "success",
+            "rejected",
+            "failure"
+          ]
+        },
+        "snapshot": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^sha256:[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "freshness": {
+              "enum": [
+                "unchanged_as_observed",
+                "known_stale",
+                "not_established"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "freshness"
+          ],
+          "additionalProperties": false
+        },
+        "scope": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "standalone",
+                    "federated-source",
+                    "federated-project"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "closed": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "selection": {
+              "type": "object"
+            },
+            "sources": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]*$"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "closed",
+            "selection",
+            "sources"
+          ],
+          "additionalProperties": false
+        },
+        "availability": {
+          "enum": [
+            "complete",
+            "partial",
+            "unavailable"
+          ]
+        },
+        "data": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "projection": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "coverage": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "global_coverage": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "description": "Authoritative released-schema projection; exact nested composition pending design review."
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "scoped_coverage": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "description": "Authoritative released-schema projection; exact nested composition pending design review."
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "enum": [
+                          "authoritative",
+                          "observed"
+                        ]
+                      },
+                      "record": {
+                        "type": "object",
+                        "description": "Authoritative released-schema projection; exact nested composition pending design review."
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "record"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "projection",
+                "coverage",
+                "global_coverage",
+                "scoped_coverage",
+                "items"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pagination": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "returned": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "total": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "next": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "returned",
+                "total",
+                "next"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "minLength": 1
+              },
+              "message": {
+                "type": "string"
+              },
+              "omitted": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "omitted"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "error": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "minLength": 1
+            },
+            "message": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "mcp_response_version",
+        "tool_version",
+        "tool",
+        "status",
+        "snapshot",
+        "scope",
+        "availability",
+        "data",
+        "pagination",
+        "limitations"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "rejected",
+                  "failure"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "error"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "error"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "get_rules_input": {
+      "type": "object",
+      "properties": {
+        "expected_snapshot_id": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "continuation": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "get_rules_output": {
+      "type": "object",
+      "properties": {
+        "mcp_response_version": {
+          "const": "0.1"
+        },
+        "tool_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tool": {
+          "const": "get_rules"
+        },
+        "status": {
+          "enum": [
+            "success",
+            "rejected",
+            "failure"
+          ]
+        },
+        "snapshot": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^sha256:[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "freshness": {
+              "enum": [
+                "unchanged_as_observed",
+                "known_stale",
+                "not_established"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "freshness"
+          ],
+          "additionalProperties": false
+        },
+        "scope": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "standalone",
+                    "federated-source",
+                    "federated-project"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "closed": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "selection": {
+              "type": "object"
+            },
+            "sources": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]*$"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "closed",
+            "selection",
+            "sources"
+          ],
+          "additionalProperties": false
+        },
+        "availability": {
+          "enum": [
+            "complete",
+            "partial",
+            "unavailable"
+          ]
+        },
+        "data": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "description": "Authoritative released-schema projection; exact nested composition pending design review."
+                  }
+                }
+              },
+              "required": [
+                "items"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pagination": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "returned": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "total": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "next": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "returned",
+                "total",
+                "next"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "minLength": 1
+              },
+              "message": {
+                "type": "string"
+              },
+              "omitted": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "omitted"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "error": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "minLength": 1
+            },
+            "message": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "mcp_response_version",
+        "tool_version",
+        "tool",
+        "status",
+        "snapshot",
+        "scope",
+        "availability",
+        "data",
+        "pagination",
+        "limitations"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "rejected",
+                  "failure"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "error"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "error"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "get_policies_input": {
+      "type": "object",
+      "properties": {
+        "expected_snapshot_id": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "continuation": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "get_policies_output": {
+      "type": "object",
+      "properties": {
+        "mcp_response_version": {
+          "const": "0.1"
+        },
+        "tool_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tool": {
+          "const": "get_policies"
+        },
+        "status": {
+          "enum": [
+            "success",
+            "rejected",
+            "failure"
+          ]
+        },
+        "snapshot": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^sha256:[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "freshness": {
+              "enum": [
+                "unchanged_as_observed",
+                "known_stale",
+                "not_established"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "freshness"
+          ],
+          "additionalProperties": false
+        },
+        "scope": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "standalone",
+                    "federated-source",
+                    "federated-project"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "closed": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "selection": {
+              "type": "object"
+            },
+            "sources": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]*$"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "closed",
+            "selection",
+            "sources"
+          ],
+          "additionalProperties": false
+        },
+        "availability": {
+          "enum": [
+            "complete",
+            "partial",
+            "unavailable"
+          ]
+        },
+        "data": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9-]*$"
+                      },
+                      "kind": {
+                        "enum": [
+                          "setting",
+                          "result",
+                          "waiver",
+                          "unavailable"
+                        ]
+                      },
+                      "record": {
+                        "type": "object",
+                        "description": "Authoritative released-schema projection; exact nested composition pending design review."
+                      }
+                    },
+                    "required": [
+                      "source",
+                      "kind",
+                      "record"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "items"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pagination": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "returned": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "total": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "next": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "returned",
+                "total",
+                "next"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "minLength": 1
+              },
+              "message": {
+                "type": "string"
+              },
+              "omitted": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "omitted"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "error": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "minLength": 1
+            },
+            "message": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "mcp_response_version",
+        "tool_version",
+        "tool",
+        "status",
+        "snapshot",
+        "scope",
+        "availability",
+        "data",
+        "pagination",
+        "limitations"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "rejected",
+                  "failure"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "error"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "error"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "get_guidance_input": {
+      "type": "object",
+      "properties": {
+        "expected_snapshot_id": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "kind": {
+          "enum": [
+            "catalog",
+            "guide",
+            "schema",
+            "document"
+          ]
+        },
+        "key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "continuation": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "get_guidance_output": {
+      "type": "object",
+      "properties": {
+        "mcp_response_version": {
+          "const": "0.1"
+        },
+        "tool_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tool": {
+          "const": "get_guidance"
+        },
+        "status": {
+          "enum": [
+            "success",
+            "rejected",
+            "failure"
+          ]
+        },
+        "snapshot": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^sha256:[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "freshness": {
+              "enum": [
+                "unchanged_as_observed",
+                "known_stale",
+                "not_established"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "freshness"
+          ],
+          "additionalProperties": false
+        },
+        "scope": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "standalone",
+                    "federated-source",
+                    "federated-project"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "closed": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "selection": {
+              "type": "object"
+            },
+            "sources": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]*$"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "closed",
+            "selection",
+            "sources"
+          ],
+          "additionalProperties": false
+        },
+        "availability": {
+          "enum": [
+            "complete",
+            "partial",
+            "unavailable"
+          ]
+        },
+        "data": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "const": "catalog"
+                    },
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/$defs/GuidanceEntry"
+                      }
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "items"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "const": "content"
+                    },
+                    "entry": {
+                      "$ref": "#/$defs/GuidanceEntry"
+                    },
+                    "text": {
+                      "type": "string"
+                    },
+                    "byte_start": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "byte_end": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "byte_total": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "entry",
+                    "text",
+                    "byte_start",
+                    "byte_end",
+                    "byte_total"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pagination": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "returned": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "total": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "next": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "returned",
+                "total",
+                "next"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "minLength": 1
+              },
+              "message": {
+                "type": "string"
+              },
+              "omitted": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "omitted"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "error": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "minLength": 1
+            },
+            "message": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "mcp_response_version",
+        "tool_version",
+        "tool",
+        "status",
+        "snapshot",
+        "scope",
+        "availability",
+        "data",
+        "pagination",
+        "limitations"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "rejected",
+                  "failure"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "error"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "error"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "refresh_input": {
+      "type": "object",
+      "properties": {
+        "expected_snapshot_id": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "refresh_output": {
+      "type": "object",
+      "properties": {
+        "mcp_response_version": {
+          "const": "0.1"
+        },
+        "tool_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tool": {
+          "const": "refresh"
+        },
+        "status": {
+          "enum": [
+            "success",
+            "rejected",
+            "failure"
+          ]
+        },
+        "snapshot": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^sha256:[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "freshness": {
+              "enum": [
+                "unchanged_as_observed",
+                "known_stale",
+                "not_established"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "freshness"
+          ],
+          "additionalProperties": false
+        },
+        "scope": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "standalone",
+                    "federated-source",
+                    "federated-project"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "closed": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "selection": {
+              "type": "object"
+            },
+            "sources": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]*$"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "closed",
+            "selection",
+            "sources"
+          ],
+          "additionalProperties": false
+        },
+        "availability": {
+          "enum": [
+            "complete",
+            "partial",
+            "unavailable"
+          ]
+        },
+        "data": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "outcome": {
+                  "enum": [
+                    "replaced",
+                    "unchanged",
+                    "retained",
+                    "unavailable",
+                    "restart_required"
+                  ]
+                },
+                "previous_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^sha256:[a-f0-9]{64}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "active_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^sha256:[a-f0-9]{64}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "diagnostics": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "description": "Authoritative released-schema projection; exact nested composition pending design review."
+                  }
+                }
+              },
+              "required": [
+                "outcome",
+                "previous_id",
+                "active_id",
+                "diagnostics"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pagination": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "returned": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "total": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "next": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "returned",
+                "total",
+                "next"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "minLength": 1
+              },
+              "message": {
+                "type": "string"
+              },
+              "omitted": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "omitted"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "error": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "minLength": 1
+            },
+            "message": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "mcp_response_version",
+        "tool_version",
+        "tool",
+        "status",
+        "snapshot",
+        "scope",
+        "availability",
+        "data",
+        "pagination",
+        "limitations"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "rejected",
+                  "failure"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "error"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "error"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

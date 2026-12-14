@@ -85,3 +85,7 @@ All 36 requirements are included; 102 approved component allocation edges, 10 di
 ## Next design work
 
 Define exact MCP tools and response schemas, change-set schema, trusted CLI selection and command results, snapshot/preview identity serialization, finite resource limits, deterministic allocation order, native confinement and recovery storage/operations, and a proportional implementation and verification plan. Preserve the [approved functional MCP contract](m5-1-mcp.md) and [change-set contract](m5-1-change-sets.md). Verify real local stdio client feasibility before implementation authorization; no network fallback or provider-specific feature dependency. Architectural artifact lifecycle approval, design review, implementation authorization, acceptance and release are separate.
+
+## MCP detailed design
+
+A09–A16 are owner-agreed directions, recorded in the [decision register](../planning/m5-1-decisions.md). The [draft MCP tool contract](m5-1-mcp-design.md) and [schema catalogue](m5-1-mcp-contracts.json) refine IFC-006/CMP-012 without changing approved functional definitions. Exact reused nested schemas and SDK feasibility remain open for design review.

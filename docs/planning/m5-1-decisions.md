@@ -135,9 +135,30 @@ On 2026-12-14 the owner explicitly approved the 102 component allocations coveri
 
 Materialize exactly the approved union of primary and complementary component targets as allocated_to edges in docs/requirements/m5-1.yaml. Preserve requirement IDs, approved statuses, descriptions and all previous relationships. The six architectural artifacts remain draft. See [allocation table](../architecture/m5-1-architecture.md). Approval-state and architecture-state deterministic validation remain to be executed; no implementation authorization is inferred.
 
+## MCP detailed design decisions A09–A16
+
+On 2026-12-14 the owner agreed to A09–A16 and authorized formalizing the MCP contracts before defining the Engineering Change Set schema.
+
+Owner authorization (verbatim):
+
+> Je valide les décisions de conception M5.1 suivantes : A09, A10, A11, A12, A13, A14, A15, A16. Enregistre-les et formalise les contrats MCP, puis poursuivons avec le schéma des Engineering Change Sets.
+
+| ID | Owner-agreed direction |
+| --- | --- |
+| M5.1-A09 | Limit MCP to eleven tools: get_project, search_artifacts, get_artifact, get_relationships, get_context, get_diagnostics, get_coverage, get_rules, get_policies, get_guidance and refresh. |
+| M5.1-A10 | Use typed JSON input and structured, versioned output; advertise input/output schemas and validate against the defined schemas. |
+| M5.1-A11 | Use a common response envelope distinguishing call status, data availability, snapshot freshness and pagination. |
+| M5.1-A12 | Use the initial numerical bounds in the MCP design (20/100 artifacts and diagnostics, 50/200 edges, depth 1/5, 1,000 nodes, 5,000 edges, 16 KiB request, 64 KiB business response, 100 associated documents, 1 MiB per document and 20 MiB aggregate). Confirm calibration during detailed design. |
+| M5.1-A13 | Use deterministic pagination and opaque continuation tokens bound to snapshot, query and scope. |
+| M5.1-A14 | Expose authorized documentation only by catalogue identifier; never accept an arbitrary path or URL as a tool argument. |
+| M5.1-A15 | Use the official Python MCP SDK as an optional dependency confined to CMP-012; select exact compatible version through feasibility investigation. |
+| M5.1-A16 | Expose tools via local stdio only; defer resources and predefined prompts, exclude sampling and remote transport. |
+
+See [MCP detailed design](../architecture/m5-1-mcp-design.md) and its [draft schema catalogue](../architecture/m5-1-mcp-contracts.json). The additional concrete field choices, cursor implementation approach, and detailed defaults are proposed design refinements for review, not additional owner approvals. Exact nested schema composition, SDK compatibility, identity serialization and calibration remain design work. No implementation authorization.
+
 ## Remaining definition
 
-The functional direction D01–D30 is agreed. Round-one corrections passed reported deterministic validation and targeted independent review. The owner formally approved the functional specification and authorized promotion of 69 artifacts in [the approval record](../reviews/m5-1-specification-approval.md). Architecture direction A01–A08 is agreed; component and interface definitions remain draft. Detailed allocations are approved and integrated; exact wire schemas, numerical limits and implementation mechanisms remain design tasks. Confirm actual local MCP client compatibility before implementation authorization. Architecture approval and implementation authorization remain separate.
+The functional direction D01–D30 is agreed. Round-one corrections passed reported deterministic validation and targeted independent review. The owner formally approved the functional specification and authorized promotion of 69 artifacts in [the approval record](../reviews/m5-1-specification-approval.md). Architecture direction A01–A16 is agreed; component and interface definitions remain draft. Detailed allocations are approved and integrated; the MCP wire design is recorded as draft. Engineering Change Set schema, identity serialization, exact nested schema composition, numerical limit calibration and implementation mechanisms remain design tasks. Confirm actual local MCP client compatibility before implementation authorization. Architecture approval and implementation authorization remain separate.
 
 Reuse the existing engineering model, validation rules and policies, M4 coverage semantics and M5 federation contract. The new actor, use cases, requirements and acceptance cases have definitive IDs and are approved; the six new architecture artifacts remain draft pending architecture review and approval. The detailed commands, schemas and implementation techniques remain proposals until reviewed and approved.
 
