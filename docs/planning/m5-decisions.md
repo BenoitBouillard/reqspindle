@@ -80,3 +80,15 @@ On 2026-12-14, the project owner explicitly approved option B ("Ok pour B") in t
 - A successful local validation is not evidence of global consistency or eligibility for official federated portal publication. The local workflow supports independent development, source-local CI and coding agents with only one checkout. Global validation remains the integration workflow.
 
 The CLI syntax, distinction between standalone single-repository projects and local validation of federated sources, exact rule/policy evaluability, report states, exit codes, incomplete federation behavior and publication gates remain to be specified. This decision does not authorize implementation or artifact lifecycle changes.
+
+## M5-D07 — Independent Git revisions and source provenance (approved)
+
+On 2026-12-14, the project owner explicitly approved option A ("Oui, liberté totale : À") in the functional discussion against revision `b3de18e9f138b2b8d7a8d7daa9da484fb9468162`.
+
+- Collect the current configured files of each source independently, without prescribing branch names, branch alignment, expected commits or clean worktrees for engineering validation. Detached HEAD is supported. Preserve the existing Git inspection and resolvable-HEAD requirements.
+- Record source-specific provenance and collection information: logical source key, declared namespaces, current branch or detached HEAD, full resolved HEAD commit, clean/dirty state, artifact count and collection outcome. Expose provenance in the applicable reports and portal, with explicit unavailable facts where inspection or collection fails.
+- Dirty sources and different branches are not by themselves engineering validation errors. The observed HEAD of a dirty worktree does not identify its exact collected content. Structural validation does not establish semantic or implementation compatibility across revisions.
+- ReqSpindle observes the repositories; it does not switch branches, synchronize, fetch or modify their state.
+- Preserve applicable portal publication gates. Expected revision combinations, pinned release manifests and reconstruction belong to M8, not M5.
+
+Exact provenance representation, failure states, deterministic reporting and the aggregate publication gate remain specification topics. This approval does not authorize implementation or artifact lifecycle changes.
