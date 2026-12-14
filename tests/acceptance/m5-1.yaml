@@ -3,7 +3,7 @@ artifacts:
 - id: RSP-TST-291
   type: test_case
   title: "Optional installation"
-  status: draft
+  status: approved
   tags: [M5.1]
   method: automated
   level: acceptance
@@ -21,7 +21,7 @@ artifacts:
 - id: RSP-TST-292
   type: test_case
   title: "Local MCP protocol"
-  status: draft
+  status: approved
   tags: [M5.1]
   method: automated
   level: acceptance
@@ -37,7 +37,7 @@ artifacts:
 - id: RSP-TST-293
   type: test_case
   title: "Project authorization"
-  status: draft
+  status: approved
   tags: [M5.1]
   method: automated
   level: acceptance
@@ -55,7 +55,7 @@ artifacts:
 - id: RSP-TST-294
   type: test_case
   title: "Snapshot identity"
-  status: draft
+  status: approved
   tags: [M5.1]
   method: automated
   level: acceptance
@@ -73,7 +73,7 @@ artifacts:
 - id: RSP-TST-295
   type: test_case
   title: "Snapshot refresh"
-  status: draft
+  status: approved
   tags: [M5.1]
   method: automated
   level: acceptance
@@ -93,7 +93,7 @@ artifacts:
 - id: RSP-TST-296
   type: test_case
   title: "Project discovery"
-  status: draft
+  status: approved
   tags: [M5.1]
   method: automated
   level: acceptance
@@ -111,7 +111,7 @@ artifacts:
 - id: RSP-TST-297
   type: test_case
   title: "Artifact search"
-  status: draft
+  status: approved
   tags: [M5.1]
   method: automated
   level: acceptance
@@ -129,7 +129,7 @@ artifacts:
 - id: RSP-TST-298
   type: test_case
   title: "Artifact retrieval"
-  status: draft
+  status: approved
   tags: [M5.1]
   method: automated
   level: acceptance
@@ -147,7 +147,7 @@ artifacts:
 - id: RSP-TST-299
   type: test_case
   title: "Graph exploration"
-  status: draft
+  status: approved
   tags: [M5.1]
   method: automated
   level: acceptance
@@ -167,7 +167,7 @@ artifacts:
 - id: RSP-TST-300
   type: test_case
   title: "Invalid project consultation"
-  status: draft
+  status: approved
   tags: [M5.1]
   method: automated
   level: acceptance
@@ -185,7 +185,7 @@ artifacts:
 - id: RSP-TST-301
   type: test_case
   title: "Coverage consultation"
-  status: draft
+  status: approved
   tags: [M5.1]
   method: automated
   level: acceptance
@@ -203,7 +203,7 @@ artifacts:
 - id: RSP-TST-302
   type: test_case
   title: "Authorized guidance"
-  status: draft
+  status: approved
   tags: [M5.1]
   method: automated
   level: acceptance
@@ -221,7 +221,7 @@ artifacts:
 - id: RSP-TST-303
   type: test_case
   title: "Bounded responses"
-  status: draft
+  status: approved
   tags: [M5.1]
   method: automated
   level: acceptance
@@ -241,7 +241,7 @@ artifacts:
 - id: RSP-TST-304
   type: test_case
   title: "Change set format"
-  status: draft
+  status: approved
   tags: [M5.1]
   method: automated
   level: acceptance
@@ -259,7 +259,7 @@ artifacts:
 - id: RSP-TST-305
   type: test_case
   title: "Operation restrictions"
-  status: draft
+  status: approved
   tags: [M5.1]
   method: automated
   level: acceptance
@@ -279,7 +279,7 @@ artifacts:
 - id: RSP-TST-306
   type: test_case
   title: "Single-source changes"
-  status: draft
+  status: approved
   tags: [M5.1]
   method: automated
   level: acceptance
@@ -297,7 +297,7 @@ artifacts:
 - id: RSP-TST-307
   type: test_case
   title: "Destination authorization"
-  status: draft
+  status: approved
   tags: [M5.1]
   method: automated
   level: acceptance
@@ -317,7 +317,7 @@ artifacts:
 - id: RSP-TST-308
   type: test_case
   title: "Identifier resolution"
-  status: draft
+  status: approved
   tags: [M5.1]
   method: automated
   level: acceptance
@@ -335,7 +335,7 @@ artifacts:
 - id: RSP-TST-309
   type: test_case
   title: "Lifecycle enforcement"
-  status: draft
+  status: approved
   tags: [M5.1]
   method: automated
   level: acceptance
@@ -353,7 +353,7 @@ artifacts:
 - id: RSP-TST-310
   type: test_case
   title: "Reference consistency"
-  status: draft
+  status: approved
   tags: [M5.1]
   method: automated
   level: acceptance
@@ -373,7 +373,7 @@ artifacts:
 - id: RSP-TST-311
   type: test_case
   title: "Non-destructive preview"
-  status: draft
+  status: approved
   tags: [M5.1]
   method: automated
   level: acceptance
@@ -393,7 +393,7 @@ artifacts:
 - id: RSP-TST-312
   type: test_case
   title: "Preview eligibility"
-  status: draft
+  status: approved
   tags: [M5.1]
   method: automated
   level: acceptance
@@ -411,7 +411,7 @@ artifacts:
 - id: RSP-TST-313
   type: test_case
   title: "Reviewed application"
-  status: draft
+  status: approved
   tags: [M5.1]
   method: automated
   level: acceptance
@@ -435,7 +435,7 @@ artifacts:
 - id: RSP-TST-314
   type: test_case
   title: "Write failure and recovery"
-  status: draft
+  status: approved
   tags: [M5.1]
   method: automated
   level: acceptance
@@ -457,7 +457,7 @@ artifacts:
 - id: RSP-TST-315
   type: test_case
   title: "Disclosure guidance"
-  status: draft
+  status: approved
   tags: [M5.1]
   method: manual
   level: acceptance
@@ -473,7 +473,7 @@ artifacts:
 - id: RSP-TST-316
   type: test_case
   title: "Regression compatibility"
-  status: draft
+  status: approved
   tags: [M5.1]
   method: automated
   level: acceptance
@@ -489,7 +489,7 @@ artifacts:
 - id: RSP-TST-317
   type: test_case
   title: "Real AI engineering workflow"
-  status: draft
+  status: approved
   tags: [M5.1]
   method: manual
   level: acceptance
@@ -506,7 +506,7 @@ artifacts:
 - id: RSP-TST-318
   type: test_case
   title: "Context transfer efficiency"
-  status: draft
+  status: approved
   tags: [M5.1]
   method: manual
   level: acceptance

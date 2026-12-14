@@ -3,5 +3,5 @@ artifacts:
   - id: RSP-ACT-009
     type: actor
     title: General-purpose AI assistant
-    status: draft
+    status: approved
     description: Assists human engineers in understanding, defining, reviewing and maintaining engineering artifacts. Retrieves authorized engineering context through machine-readable interfaces and produces structured engineering change proposals. Does not independently approve engineering artifacts or apply changes to the project.
