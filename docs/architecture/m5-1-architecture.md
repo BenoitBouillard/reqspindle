@@ -93,3 +93,7 @@ A09–A16 are owner-agreed directions, recorded in the [decision register](../pl
 ## Engineering Change Set detailed design
 
 A17–A24 are owner-agreed directions, recorded in the [decision register](../planning/m5-1-decisions.md). The [draft Change Set design](m5-1-change-set-design.md) and [syntax schema](m5-1-change-set-0.1.schema.json) refine IFC-007/CMP-013. Semantic reference, authorization and final-state evaluation remain mandatory; snapshot/preview identities and trusted CLI destination selection remain subsequent design tasks.
+
+## Identity and preview detailed design
+
+A25–A32 are owner-agreed directions, recorded in the [decision register](../planning/m5-1-decisions.md). The [draft identity contract](m5-1-identities.md) and [preview result schema](m5-1-preview-0.1.schema.json) define separate logical observation, normalized proposal and locally bound eligible plan identities. Native confinement, CLI selection, exact nested evaluation projections and recovery storage remain subsequent design tasks.
