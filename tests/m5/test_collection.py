@@ -168,3 +168,75 @@ def test_root_substitution_before_artifact_read(roots, monkeypatch, selected_rea
     assert run.federation.sources["first"].outcome == "unavailable"
     assert run.federation.sources["first"].workspace == "unknown"
     assert selected_reads == [members[key] / "records/selected.yaml" for key in ("second", "third")]
+
+
+def write_requirements(root, records):
+    (root / "records/selected.yaml").write_text(yaml.safe_dump({
+        "schema_version": "0.1", "artifacts": records,
+    }))
+
+
+def requirement(identity, *, relationships=None):
+    record = {
+        "id": identity, "type": "requirement", "title": identity,
+        "description": "Fixture requirement.", "status": "approved",
+    }
+    if relationships:
+        record["relationships"] = relationships
+    return record
+
+
+def test_cross_source_resolution_and_open_ownership(roots):
+    from reqspindle.engine import validate_project
+
+    integration, members = roots
+    source = requirement("FIRST-REQ-001", relationships=[
+        {"type": "derives_from", "target": "SECOND-REQ-001"},
+    ])
+    write_requirements(members["first"], [source])
+    write_requirements(members["second"], [requirement("SECOND-REQ-001")])
+    complete, _ = validate_project(integration)
+    assert complete.integrity == "valid"
+    assert complete.federation.dependencies == (("first", "second"),)
+    assert complete.graph["incoming"]["SECOND-REQ-001"] == [
+        {"source": "FIRST-REQ-001", "edge_index": 0},
+    ]
+
+    local, _ = validate_project(members["first"])
+    assert local.integrity == "valid"
+    assert local.coverage is None
+    assert [edge["state"] for edge in local.federation.edge_states] == ["external"]
+    policy = next(row for row in local.federation.sources["first"].policy_results
+                  if row["rule"] == "APPROVED_REQUIREMENT_FROM_UNAPPROVED")
+    assert policy["unevaluated"]["intrinsic"] == 1
+
+    write_requirements(members["second"], [])
+    (members["third"] / "records/selected.yaml").write_bytes(b"malformed:")
+    invalid, _ = validate_project(integration)
+    assert "RELATION_TARGET_MISSING" in {row["code"] for row in invalid.diagnostics}
+    assert invalid.graph is None
+
+    shutil.rmtree(members["third"])
+    partial, _ = validate_project(integration)
+    assert [edge["state"] for edge in partial.federation.edge_states] == ["unavailable"]
+    assert "RELATION_TARGET_MISSING" not in {row["code"] for row in partial.diagnostics}
+    assert partial.operational
+
+
+def test_duplicate_and_owner_errors_survive_incomplete_graph(roots):
+    from reqspindle.engine import validate_project
+
+    integration, members = roots
+    shared = requirement("FIRST-REQ-001")
+    write_requirements(members["first"], [shared])
+    write_requirements(members["second"], [shared])
+    shutil.rmtree(members["third"])
+    snapshot, _ = validate_project(integration)
+    by_code = {row["code"]: row for row in snapshot.diagnostics}
+    assert by_code["NAMESPACE_NOT_ALLOWED"]["location"]["source"] == "second"
+    duplicate = by_code["DUPLICATE_ID"]
+    assert duplicate["location"]["source"] == "first"
+    assert [loc["source"] for loc in duplicate["related_locations"]] == ["second"]
+    assert snapshot.integrity == "invalid"
+    assert snapshot.graph is None
+    assert all(source.policy_results is None for source in snapshot.federation.sources.values())

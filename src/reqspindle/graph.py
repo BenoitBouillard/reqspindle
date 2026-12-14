@@ -65,12 +65,14 @@ class Collection:
     def finding(self, code, loc, artifact_id, related=()):
         self.report.add(code, loc, artifact_id, related)
 
-    def add(self, records, loc, version="0.1"):
+    def add(self, records, loc, version="0.1", *, namespaces=None):
+        if namespaces is None:
+            namespaces = self.namespaces
         for record in records:
             identity = record.get("id") if isinstance(record, dict) else None
             if not isinstance(identity, str) or not re.fullmatch(ARTIFACT_ID, identity):
                 identity = None
-            error = structural_error(record, self.namespaces, version)
+            error = structural_error(record, namespaces, version)
             if identity is not None:
                 self.index[identity].append(Declaration(record, loc, error is None))
             if error:
@@ -78,14 +80,21 @@ class Collection:
             else:
                 self.report.artifacts += 1
 
-    def edge_error(self, identity, kind, relation, target):
+    def edge_source_error(self, identity, kind, relation, target):
         if relation not in ENDPOINTS:
             return "RELATION_TYPE_UNKNOWN"
-        source_kind, target_kinds = ENDPOINTS[relation]
+        source_kind, _ = ENDPOINTS[relation]
         if kind != source_kind:
             return "RELATION_ENDPOINT_INVALID"
         if target == identity:
             return "RELATION_SELF_LINK"
+        return None
+
+    def edge_error(self, identity, kind, relation, target):
+        error = self.edge_source_error(identity, kind, relation, target)
+        if error:
+            return error
+        _, target_kinds = ENDPOINTS[relation]
         declarations = self.index.get(target, [])
         if not declarations:
             return "RELATION_TARGET_MISSING"
@@ -96,6 +105,10 @@ class Collection:
         if declarations[0].record["type"] not in target_kinds:
             return "RELATION_ENDPOINT_INVALID"
         return None
+
+    def edge_disposition(self, identity, kind, relation, target):
+        error = self.edge_error(identity, kind, relation, target)
+        return "resolved" if error is None else "invalid", error
 
     def resolve(self):
         artifacts = []
@@ -111,21 +124,24 @@ class Collection:
                 continue
             record = decl.record
             edges = Counter((edge["type"], edge["target"]) for edge in record.get("relationships", []))
-            for index, (relation, target) in enumerate(sorted(edges)):
+            retained = []
+            for relation, target in sorted(edges):
                 if edges[relation, target] > 1:
                     self.finding("RELATION_DUPLICATE", decl.location, identity)
-                error = self.edge_error(identity, record["type"], relation, target)
+                state, error = self.edge_disposition(identity, record["type"], relation, target)
                 if error:
                     self.finding(error, decl.location, identity)
-                else:
-                    incoming[target].append({"source": identity, "edge_index": index})
+                if state == "resolved":
+                    incoming[target].append({"source": identity, "edge_index": len(retained)})
+                if state == "resolved" or self.retain_unresolved:
+                    retained.append({"type": relation, "target": target})
             kind = record["type"]
             if ((kind == "test_case" and not any(rel == "verifies" for rel, _ in edges))
                 or (kind == "test_execution" and sum(rel == "executes" for rel, _ in edges) != 1)):
                 self.finding("RELATION_CARDINALITY_INVALID", decl.location, identity)
             if "relationships" in record:
-                record = {**record, "relationships": [
-                    {"type": relation, "target": target} for relation, target in sorted(edges)
-                ]}
+                record = {**record, "relationships": retained}
             artifacts.append({"location": decl.location, "record": record})
         return {"artifacts": artifacts, "incoming": incoming}
+
+    retain_unresolved = True

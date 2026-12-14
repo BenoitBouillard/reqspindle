@@ -30,12 +30,18 @@ class SourceInput:
     workspace_reason: str | None = "not_attempted"
     records: list = field(default_factory=list)
     paths: tuple[str, ...] = ()
+    artifact_count: int = 0
+    policy_results: list | None = None
+    waiver_usage: tuple | None = None
 
 
 @dataclass
 class FederationInput:
     common: CommonConfiguration
     sources: dict[str, SourceInput]
+    observed_graph: dict | None = None
+    edge_states: list = field(default_factory=list)
+    dependencies: tuple = ()
 
     @property
     def complete(self):
