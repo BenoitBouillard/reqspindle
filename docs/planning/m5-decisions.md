@@ -187,3 +187,39 @@ On 2026-12-14, the project owner explicitly approved ("Oui") the compatibility p
 - No automatic rewriting or migration of existing project files. Document supported versions, context selection, any output compatibility changes, and optional manual adoption of federation.
 
 Exact schemas, version discriminators, scoped contract supersessions, output version transitions and regression criteria remain specification topics. This approval does not authorize implementation or artifact lifecycle changes.
+
+## M5-D16 — Documentation and acceptance scope (approved)
+
+On 2026-12-14, the project owner explicitly approved ("Oui") the final functional decision presented in the discussion against revision `9fbc79eea605a9c585d1356c11a628d76a3eaa22`.
+
+- Extend the existing guides with federated configuration, namespace ownership and transfer, cross-source traceability, independent source development, local versus global validation, AI-agent workflows, source-local and integration CI, local and global portal generation and official publication, and optional adoption without standalone migration.
+- Use a generic synthetic demonstration with three independently versioned local repositories (demo-system, demo-server and demo-firmware); do not depend on real ApiScale checkouts. Actual ApiScale adoption remains M6.
+- Derive formal, independently verifiable requirements and acceptance test definitions from M5-D01–D16 and the following agreed acceptance themes. Identifiers below are working references, not allocated engineering artifact IDs.
+
+| Reference | Acceptance theme |
+| --- | --- |
+| AC01 | Collect several independent local Git repositories. |
+| AC02 | Resolve cross-repository relationships and derived incoming navigation. |
+| AC03 | Detect duplicate IDs and conflicting namespace ownership. |
+| AC04 | Transfer a namespace without breaking artifact identity or relationships. |
+| AC05 | Validate one federated source independently. |
+| AC06 | Distinguish missing local targets from unevaluated external targets. |
+| AC07 | Collect independently selected branches and clean or dirty worktrees with correct provenance. |
+| AC08 | Diagnose an incomplete federation without claiming global success. |
+| AC09 | Apply source-owned policies and waivers over the appropriate graph. |
+| AC10 | Preserve local next-id behavior. |
+| AC11 | Consult cross-source artifacts through the CLI. |
+| AC12 | Generate a unified source-filterable portal. |
+| AC13 | Generate a local portal with explicit scope limitations. |
+| AC14 | Calculate authoritative coverage across repositories. |
+| AC15 | Enforce the global portal publication conditions. |
+| AC16 | Preserve standalone project behavior and supported input compatibility. |
+| AC17 | Preserve safety, confinement, bounded resource use and determinism. |
+
+- Keep specification and verification proportionate to the risks and approved scope. Do not anticipate ApiScale-specific adoption (M6), evidence interpretation (M7), historical baseline reconstruction (M8), or deferred hierarchical systems engineering.
+
+## Functional discussion closure
+
+M5-D01–D16 are individually approved. Proceed with drafting the formal specification, traceable requirements and acceptance test definitions for independent review. Resolve or explicitly flag outstanding specification questions, and preserve the applicable existing contracts through explicit, scoped transitions where required.
+
+The functional decisions do not constitute formal specification approval, approval of newly drafted engineering artifacts, design or plan approval, implementation authorization, acceptance, release authorization or portal publication authorization. No software verification has been performed by recording these decisions.
