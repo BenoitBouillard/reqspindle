@@ -436,6 +436,28 @@ def test_full_portal_resource_ownership_and_publication_rehearsal(roots):
             verify_federated_publication(stage, config, second, acceptance, authorization, **kwargs)
         renewed = replace(authorization, config_sha256=second["federation_config_sha256"])
         verify_federated_publication(stage, config, second, acceptance, renewed, **kwargs)
+        git(integration, "init", "-q")
+        for membership in ("untracked", "tracked"):
+            config_path.write_bytes(original)
+            if membership == "tracked":
+                git(integration, "add", "reqspindle.yaml")
+                git(integration, "-c", "user.name=ReqSpindle Tests", "-c",
+                    "user.email=tests@example.invalid", "commit", "-qm", "Integration fixture")
+            original_build = build(membership + "-original")
+            assert original_build["generation"] == first["generation"]
+            verify_federated_publication(stage, config, original_build, acceptance, authorization, **kwargs)
+            config_path.write_bytes(original + b"\n# authorization must bind exact bytes\n")
+            changed_build = build(membership + "-comment")
+            assert changed_build["generation"] == original_build["generation"]
+            with pytest.raises(ValueError, match="authorized bytes"):
+                verify_federated_publication(stage, config, changed_build, acceptance, authorization, **kwargs)
+            verify_federated_publication(stage, config, changed_build, acceptance, renewed, **kwargs)
+        with pytest.raises(ValueError, match="Both trusted"):
+            verify_federated_publication(stage, config, changed_build, None, renewed, **kwargs)
+        wrong = replace(acceptance, manifest_digest="0" * 64)
+        with pytest.raises(ValueError, match="differs from accepted"):
+            verify_federated_publication(stage, config, changed_build, wrong,
+                                         replace(renewed, baseline=wrong), **kwargs)
 
     local = bytearray()
 
