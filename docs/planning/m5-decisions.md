@@ -127,3 +127,15 @@ On 2026-12-14, the project owner explicitly approved option A ("Oui, A") in the 
 - Preserve the existing algorithm and supported local invocation semantics. Adapt only the configuration integration necessary to recognize the local source configuration.
 
 The exact configuration schema and rejection of federation-level invocation remain specification topics. This approval does not authorize implementation or artifact lifecycle changes.
+
+## M5-D11 — CLI contexts and source-focused restitution (approved)
+
+On 2026-12-14, the project owner explicitly approved ("Oui") the CLI approach presented in the functional discussion against revision `fef9bc2bfec301d83ca3002caae75e33a556b38b`.
+
+- Retain the existing command set and project selection through --project. Distinguish standalone single-repository, federated-source local and complete federated project contexts explicitly in configuration; do not weaken existing standalone validation.
+- Validate, build and query operate in the selected context. Policies reports local settings in local contexts and source-specific settings in a federation.
+- Support optional source-focused filtering for applicable federated CLI restitution. A source filter on validation changes presentation, not collection, global validation outcome or exit status; the global outcome remains available.
+- Next-id and init remain local operations; do not introduce federation-level initialization or candidate-ID allocation. Provide documented federation configuration examples. Rules and docs retain their existing purpose and behavior.
+- Do not introduce repository-management commands.
+
+Exact CLI options, supported filters by command, machine-readable reporting and compatibility, local portal limitations and configuration schema remain specification topics. Illustrative commands in the discussion do not establish the final syntax. This approval does not authorize implementation or artifact lifecycle changes.
