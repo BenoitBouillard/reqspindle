@@ -1,3 +1,4 @@
+import { JsonNumber } from "./canonical.ts";
 import { compactPagination, compactTable } from "./table.ts";
 import { action, disclosure, element, labeled, link, status, withIcon } from "./controls.ts";
 import { catalogueUrl, emptyCatalogueState, lifecycleStatuses, readCatalogueState } from "./catalogue-state.ts";
@@ -51,6 +52,9 @@ export function catalogue(parent: HTMLElement, rows: CatalogueRow[], artifacts: 
     incoming.set(edge.target, list);
   }
   const choices = new Map<string, Set<string>>([["status", new Set(lifecycleStatuses)]]);
+  if (byKey.has("direct_coverage")) {
+    choices.set("Coverage", new Set(["Covered", "Uncovered", "No links", "Ineligible only"]));
+  }
   for (const row of rows) {
     for (const [facet, values] of Object.entries(row.facets)) {
       const options = choices.get(facet) ?? new Set<string>();
@@ -93,7 +97,7 @@ export function catalogue(parent: HTMLElement, rows: CatalogueRow[], artifacts: 
       return values.length ? {values, links: true} : {values: [], state: "Absent"};
     }
     const value = record[column.key];
-    const values = typeof value === "string" ? [value] :
+    const values = value instanceof JsonNumber ? [value.token] : typeof value === "string" ? [value] :
       Array.isArray(value) ? value.filter((item): item is string => typeof item === "string") : [];
     return values.length ? {values} : {values: [], state: "Absent"};
   }
@@ -212,7 +216,8 @@ export function catalogue(parent: HTMLElement, rows: CatalogueRow[], artifacts: 
       matching.sort((a, b) => {
         const left = keys.get(a.row.id)!, right = keys.get(b.row.id)!;
         const dateOrder = column.date ? Date.parse(left) - Date.parse(right) : NaN;
-        const comparison = Number.isFinite(dateOrder) ? dateOrder : order(left, right);
+        const comparison = column.key === "eligible_tests" && left && right ? Number(left) - Number(right) :
+          Number.isFinite(dateOrder) ? dateOrder : order(left, right);
         return Number(!left) - Number(!right) ||
           (sort.direction === "asc" ? comparison : -comparison) || order(a.row.id, b.row.id);
       });

@@ -23,3 +23,9 @@ Remaining candidate assignments include packaged wheel rerun, independent histor
 On Cloud Linux x86_64/Python 3.12.14, ran `python -m pytest -q -rs tests/m4/test_traceability.py` against the refreshed development installation. Result 20 passed. Verified direct and expanded populations for all eight selectors, exact facet normalization, equivalent JSON and parsed CSV identities, canonical JSON bytes, guarded titles, complete empty output, option and selection exits, both formats and matrices rejecting last-target omission/substitution before stdout, positive short writes, and injected interruption after a prefix.
 
 Remaining candidate assignments include assembled-wheel parity, non-mocked transport interruption, finite-volume spool failure and cleanup, producer-only memory and near-budget measurements, and browser/spreadsheet parity.
+
+## I5 Portal and installed guides
+
+Cloud Linux x86_64/Python 3.12.14, Node 24.22.3 and Chromium. Built from the locked frontend dependencies and installed a source-built wheel. The nested local-only Chromium smoke checked four byte-equivalent CLI/browser downloads, canonical ordering after changing view sort, a filtered projection with absent and hidden targets, the cross-matrix and keyboard navigation into the approved-covered catalogue. No outbound requests or uncaught page errors were observed. Frontend typecheck and build succeeded, and the 12 Node tests passed with loopback enabled. `reqspindle docs` exported the Quick Start with Linux/macOS coverage, the historical Windows boundary and M4 consultation instructions.
+
+Remaining I6 checks include final frozen wheel/sdist parity, historical and current browser fixtures, source-link and assembly verification, browser resource/cancellation and large download measurements, and Calc text import.

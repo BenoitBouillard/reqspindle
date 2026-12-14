@@ -93,6 +93,9 @@ export function projectHealth(parent: HTMLElement, view: View, documents: JsonOb
   const waivers = entries(declarations?.declarations);
   const waiverLinks = new Map(waivers.map((row, i) => [key(row), recordLink("waivers", "waiver-" + i, i)]));
   const usage = new Map(entries(declarations?.usage).map(row => [key(obj(row.key)), text(row.usage)]));
+  const usageReasons = new Map(entries(declarations?.usage)
+    .filter(row => typeof row.unused_reason === "string")
+    .map(row => [key(obj(row.key)), text(row.unused_reason)]));
   const validation = obj(facts.validation), restitution = obj(validation.restitution);
   const diagnosticCounts = obj(restitution.diagnostic_counts), totals = obj(validation.summary);
   const diagnostics = documents.filter(row => row.kind === "diagnostic").flatMap(row => entries(row.records))
@@ -280,6 +283,7 @@ export function projectHealth(parent: HTMLElement, view: View, documents: JsonOb
             ["Rule code", rule],
             ["Target", ids.has(target) ? link("Target", artifact(target)) : target + " (link unavailable)"],
             ["Target identity", target], ["Usage", state], ["Rationale", text(row.rationale)],
+            ...(usageReasons.has(id) ? [["Unused reason", usageReasons.get(id)!.replaceAll("_", " ")] as [string, Node | string]] : []),
             ["Relationship scope", endpoint ? text(relationship.type) : "Inapplicable"],
             ...(endpoint ? [["Relationship target", artifactRef(endpoint)] as [string, Node | string]] : []),
             ["Record link", link("Open waiver", recordLink("waivers", anchor, i))],

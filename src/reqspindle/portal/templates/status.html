@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="{{ theme }}" data-generation="{{ generation_id }}" data-bootstrap="{{ href(bootstrap.path) }}" data-bootstrap-sha256="{{ bootstrap.sha256 }}" data-bootstrap-size="{{ bootstrap.size }}" data-icons="{{ href(icons) }}" data-view="{{ view }}" data-artifact-id="{{ artifact_id }}" data-artifact-type="{{ artifact_type }}" data-page-size="{{ page_size }}"{% if view == "graph" %} data-graph-asset="{{ href(graph_js) }}"{% endif %}>
+<html lang="en" data-tool-version="{{ generator_version }}" data-theme="{{ theme }}" data-generation="{{ generation_id }}" data-bootstrap="{{ href(bootstrap.path) }}" data-bootstrap-sha256="{{ bootstrap.sha256 }}" data-bootstrap-size="{{ bootstrap.size }}" data-icons="{{ href(icons) }}" data-view="{{ view }}" data-artifact-id="{{ artifact_id }}" data-artifact-type="{{ artifact_type }}" data-page-size="{{ page_size }}"{% if view == "graph" %} data-graph-asset="{{ href(graph_js) }}"{% endif %}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -74,6 +74,15 @@
     <ul class="dashboard-headline" aria-label="Project totals">
       {% for row in dashboard.headline %}<li>{{ indicator(row) }}</li>{% endfor %}
     </ul>
+    <section class="dashboard-panel" aria-labelledby="coverage-heading">
+      <h2 id="coverage-heading">Requirement-to-test coverage</h2>
+      {% if coverage and coverage.assessed %}
+      <p>{{ coverage.covered }} of {{ coverage.assessed }} approved requirements ({{ coverage.percent }}%)</p>
+      <p><a href="{{ href('catalogue/requirement/index.html') }}?status=approved&amp;f.Coverage=Covered">{{ coverage.covered }} covered</a>
+      · <a href="{{ href('catalogue/requirement/index.html') }}?status=approved&amp;f.Coverage=Uncovered">{{ coverage.uncovered }} uncovered</a></p>
+      {% elif coverage %}<p>Not applicable. No approved requirements.</p>
+      {% else %}<p>Coverage is unavailable.</p>{% endif %}
+    </section>
     {% if dashboard.empty %}
     <p>No engineering artifacts have been declared.</p>
     {% elif not graph_available %}
@@ -121,6 +130,7 @@
       <button type="button" class="icon-label" data-copy="id">{{ icon("copy") }}<span>Copy ID</span></button>
       <button type="button" class="icon-label" data-copy="link">{{ icon("copy") }}<span>Copy link</span></button>
       <a class="icon-label" href="{{ href(detail.explore) }}">{{ icon("network") }}<span>Explore relationships</span></a>
+      {% if detail.traceability %}<a class="icon-label" href="{{ href(detail.traceability) }}">{{ icon("list-checks") }}<span>View traceability scope</span></a>{% endif %}
       {% if detail.decomposition %}<a class="icon-label" href="{{ href(detail.decomposition) }}">{{ icon("list-tree") }}<span>Decomposition</span></a>{% endif %}
       {% if source_urls %}<a class="icon-label" href="{{ source_urls[0][0] }}" rel="noopener noreferrer">{{ icon("external-link") }}<span>View source</span></a>{% endif %}
     </div>
@@ -130,8 +140,27 @@
         <section aria-labelledby="authored">
           <h2 id="authored">Description</h2>
           <p class="description">{{ record.description }}</p>
+          {% if detail.coverage %}
+          <h3>Test coverage</h3>
+          <p>Direct coverage {{ "covered" if detail.coverage.direct_covered else "uncovered" }}
+          · {{ detail.coverage.eligible_test_count }} eligible tests
+          · {{ "assessed" if detail.coverage.assessed else "outside the approved population" }}</p>
+          {% if detail.coverage.missing_reason %}<p>{{ detail.coverage.missing_reason|replace("_", " ")|capitalize }}</p>{% endif %}
+          {% set descendants = detail.coverage.descendant_coverage %}
+          <p>Descendants {{ descendants.covered }} of {{ descendants.assessed }}
+          {% if descendants.percent %}({{ descendants.percent }}%){% else %} (not applicable){% endif %}</p>
+          <p>Coverage policy {{ detail.coverage_policy.outcome|replace("_", " ") }}{% if detail.coverage_policy.severity %} · {{ detail.coverage_policy.severity }}{% endif %}</p>
+          {% endif %}
           {% if detail.primary %}{{ fields(detail.primary) }}{% endif %}
           {% for url, text in authored_urls %}<p><a href="{{ url }}" rel="noopener noreferrer" class="icon-label">{{ icon("external-link") }}<span>{{ text }}</span></a></p>{% endfor %}
+          {% if detail.implementation_refs %}
+          <h3>Implementation references</h3>
+          <ol>{% for item in detail.implementation_refs %}
+            <li>{% if item.url %}<a href="{{ item.url }}" rel="noreferrer"><code>{{ item.path }}</code></a>{% else %}<code>{{ item.path }}</code> <span>(committed source link unavailable)</span>{% endif %}
+            {% if item.selector is defined %}<code>{{ item.selector }}</code>{% endif %}</li>
+          {% endfor %}</ol>
+          {% if detail.location.workspace == "dirty" %}<p>Reference links denote committed HEAD, which may differ from the working tree.</p>{% endif %}
+          {% endif %}
           <div class="artifact-markdown">{{ detail.body }}</div>
         </section>
         <section aria-labelledby="relationships">

@@ -10,6 +10,8 @@ import { action, copyText, element, status, withIcon } from "./controls.ts";
 import { projectHealth } from "./health.ts";
 import { catalogue } from "./catalogue.ts";
 import { graphView } from "./explorer.ts";
+import { TraceReader } from "./trace-reader.ts";
+import { traceabilityView } from "./traceability.ts";
 
 const encoder = new TextEncoder();
 const LIMIT = 64 * 1024 * 1024;
@@ -63,6 +65,10 @@ async function main(parent: HTMLElement) {
   const artifact = (id: string) => new URL(`artifacts/${bytesToHex(sha256(encoder.encode(id)))}.html`, address).href;
   const data = await openPortalData(page, { path: bootstrap, size: Number(bootstrapSize), sha256: bootstrapSha256, generation });
   if (data.bootstrap.mode === "diagnostic_only" && !["diagnostics", "rules", "waivers"].includes(view)) return;
+  if (view === "traceability") {
+    traceabilityView(parent, data, page, artifact, root.toolVersion ?? "", Number(root.pageSize));
+    return;
+  }
   const graph = ["graph", "decomposition"].includes(view);
   const kinds = new Set(graph ? ["artifact", "adjacency"] : view === "diagnostics" ? ["diagnostic", "rule", "artifact", "waiver"] :
     view === "rules" ? ["rule"] : view === "waivers" ? ["waiver", "artifact", "diagnostic", "rule"] :
@@ -111,6 +117,19 @@ async function main(parent: HTMLElement) {
     facet(id, "Diagnostic severity", text(diagnostic.severity));
     facet(id, "Diagnostic outcome", text(diagnostic.outcome));
   }
+  const coverage = new Map<string, JsonObject>();
+  if (data.bootstrap.traceability_index && (!root.artifactType || root.artifactType === "requirement")) {
+    const controller = new AbortController();
+    window.addEventListener("pagehide", () => controller.abort(), {once: true});
+    const reader = new TraceReader(data, controller.signal);
+    await reader.open();
+    for await (const row of reader.rows("requirement")) {
+      if (!(row.ordinal instanceof JsonNumber)) throw new TypeError("Invalid requirement ordinal");
+      const record = await reader.artifact(Number(row.ordinal.token));
+      const id = text(record.id);
+      if (availableIds.has(id)) coverage.set(id, object(row.fact));
+    }
+  }
   const catalogueRows = artifacts.filter(row => !root.artifactType || row.type === root.artifactType).map(row => {
     const id = text(row.id), title = text(row.title);
     const authored = Object.entries(row).filter(([key]) => !["id", "title", "tags", "relationships"].includes(key));
@@ -118,7 +137,14 @@ async function main(parent: HTMLElement) {
       !["description", "body"].includes(key)).map(([key, value]) => [key, [text(value)]]));
     facets.Tags = strings(row.tags);
     Object.assign(facets, relatedFacets.get(id));
-    return {id, title, record: row, url: artifact(id), facets,
+    const fact = coverage.get(id);
+    const reason = fact && (fact.missing_reason === "no_test_links" ? "No links" :
+      fact.missing_reason === "ineligible_only" ? "Ineligible only" : "");
+    const direct = fact && (fact.direct_covered ? "Covered" : "Uncovered");
+    if (direct) facets.Coverage = reason ? [direct, reason] : [direct];
+    const record = fact ? {...row, direct_coverage: direct!, eligible_tests: fact.eligible_test_count!,
+      missing_coverage: reason || (fact.assessed ? "None" : "Outside approved population")} : row;
+    return {id, title, record, url: artifact(id), facets,
       fields: [id, title, strings(row.tags).join(" "), ...authored.flatMap(([, value]) => strings(value))]};
   });
   const validation = object(object(data.bootstrap.facts).validation);

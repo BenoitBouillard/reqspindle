@@ -29,8 +29,8 @@ git commit -m "Initialize engineering artifacts"
 reqspindle validate
 ```
 
-Portal generation with `reqspindle build` is supported on Linux and macOS.
-Initialization, validation and guide management also work on Windows.
+ReqSpindle M4 supports Linux and macOS. Windows support for initialization,
+validation and guide management applies to the historical v0.3.2 release.
 
 ```sh
 reqspindle build
@@ -66,6 +66,23 @@ git -C french-example add .
 git -C french-example commit -m "Ajouter les exemples"
 reqspindle validate --project french-example
 ```
+
+## Review traceability
+
+Run `reqspindle traceability --coverage` for direct test coverage and the
+separate descendant indicator. Add `--id DEMO-REQ-001 --include-descendants`
+to consult a requirement and its descendants. Use
+`--matrix requirement-to-allocation` for explicit component and interface
+links. The portal's Traceability page exposes both matrices and CSV and JSON
+downloads. For spreadsheet review, import CSV with commas, double-quote
+enclosure and every column set to Text, with formula evaluation disabled.
+
+An approved test definition covers an approved requirement through a direct
+`verifies` link. Review the objective, steps, expected observations and
+relationship before approving a definition. Run the test and record execution
+evidence separately. Artifact 0.2 can carry ordered `implementation_refs`
+with literal repository paths and optional text selectors on either manual
+or automated definitions.
 
 ## Maintain the guides
 
