@@ -55,3 +55,15 @@ On 2026-12-14, the project owner explicitly approved ("Oui") the proposal presen
 - Candidate ID allocation remains local to the owning repository, using the current configured files independently of Git history. It is advisory, without reservation. Conflicts arising from concurrent branch development are resolved at merge time. Existing historical non-reuse and lifecycle governance remain applicable.
 
 Exact diagnostic contracts, transfer procedures and multi-source next-id invocation remain specification topics. This approval does not authorize implementation or artifact lifecycle changes.
+
+## M5-D05 — Cross-source resolution and derived dependencies (approved)
+
+On 2026-12-14, the project owner explicitly approved option B ("Oui") in the functional discussion against revision `821d3bd0fed7cfe25c98c099264a48510b33f175`.
+
+- Retain the existing typed relationship vocabulary and syntax. Resolve relationships by artifact identifier against the unified collection, independently of source repository and namespace boundaries.
+- Derive cross-source dependencies from authored relationships; do not require explicit dependency declarations or introduce configurable architectural dependency restrictions in M5.
+- Derive incoming relationships from authored outgoing relationships; do not require duplicate reciprocal declarations for navigation.
+- Reciprocal dependencies between repositories are permitted, subject to existing artifact-level integrity rules. Repository-level dependency cycles alone are not errors.
+- The federation selects the sources; derived dependencies do not trigger repository discovery, cloning, fetching or implicit authorization.
+
+Missing and incomplete source behavior, validation scope and the presentation of derived dependencies remain to be specified. This decision does not change the existing relationship semantics or authorize implementation or artifact lifecycle changes.
