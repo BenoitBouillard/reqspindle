@@ -5,7 +5,6 @@ import csv
 import errno
 import io
 import json
-import re
 import shutil
 import subprocess
 import sys
@@ -75,6 +74,14 @@ def test_tst_288_restitution_rows(roots, project_factory, fmt):
              "--format", fmt, *options], capture_output=True, check=False,
         )
 
+    def assert_blocking_policy(project):
+        result = subprocess.run(
+            [sys.executable, "-m", "reqspindle", "validate", "--project", str(project), "--format", "json"],
+            capture_output=True, check=False,
+        )
+        assert (result.returncode, result.stderr) == (1, b""), result
+        assert json.loads(result.stdout)["integrity"] == "valid"
+
     def reject(project, code, diagnostic, *options):
         result = cli(project, *options)
         assert (result.returncode, result.stdout) == (code, b"")
@@ -98,6 +105,7 @@ def test_tst_288_restitution_rows(roots, project_factory, fmt):
         stream.write("\npolicies:\n  REQUIREMENT_WITHOUT_TEST_COVERAGE: {severity: error}\n")
     # Policies are supported starting at configuration version 0.2.
     standalone_config.write_text(standalone_config.read_text().replace('config_version: "0.1"', 'config_version: "0.2"'))
+    assert_blocking_policy(standalone)
     success = cli(standalone, "--coverage")
     assert (success.returncode, success.stderr) == (0, b""), success
     assert success.stdout.endswith(b"\n")
@@ -116,6 +124,7 @@ def test_tst_288_restitution_rows(roots, project_factory, fmt):
 
     with (members["first"] / "reqspindle.yaml").open("a") as stream:
         stream.write("\npolicies:\n  REQUIREMENT_WITHOUT_TEST_COVERAGE: {severity: error}\n")
+    assert_blocking_policy(integration)
     full = deliver(integration, 0, "success", "authoritative", "authoritative")
     assert full["global_coverage"]["assessed"] == 4
     empty = deliver(integration, 0, "success", "authoritative", "authoritative", "--namespace", "NONE")
@@ -206,6 +215,9 @@ def test_tst_288_delivery_failures(roots, monkeypatch, fmt):
     with monkeypatch.context() as scoped:
         scoped.setattr(federated_trace, "TemporaryFile", fail_disk)
         assert command(options, scope, write, errors.append) == 2
+    assert not captured and errors == ["Traceability output could not be delivered."]
+    errors.clear()
+    assert command(options, scope, lambda _chunk: 0, errors.append) == 2
     assert not captured and errors == ["Traceability output could not be delivered."]
 
     def fail_flush():
