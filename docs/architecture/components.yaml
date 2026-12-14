@@ -108,3 +108,59 @@ artifacts:
       - {type: connects, target: RSP-CMP-001}
       - {type: connects, target: RSP-CMP-007}
       - {type: connects, target: RSP-CMP-010}
+
+  # M5.1 architecture candidates — approved direction, draft artifact definitions.
+  - id: RSP-CMP-011
+    type: component
+    title: "Engineering snapshot and query service"
+    status: draft
+    tags: [M5.1]
+    description: "Owns protocol-independent authorized snapshot orchestration, logical snapshot identity, immutable consultation state, freshness and refresh, deterministic artifact selection, bounded relationship traversal, context projection and continuation. Consumes authoritative collection, graph, evaluation, coverage and restitution facts from existing components; delegates confined source reads and does not recompute engineering policies or write project artifacts."
+
+  - id: RSP-CMP-012
+    type: component
+    title: "MCP adapter"
+    status: draft
+    tags: [M5.1]
+    description: "Owns optional provider-independent MCP integration, stdio transport, tool discovery and dispatch, versioned protocol response mapping and final response limits. Delegates engineering queries to the snapshot and query service. Does not select new project authority from requests, evaluate engineering semantics or expose project write operations. Contains the MCP SDK dependency boundary."
+
+  - id: RSP-CMP-013
+    type: component
+    title: "Engineering change set processor"
+    status: draft
+    tags: [M5.1]
+    description: "Owns versioned change-set parsing and operation semantics, independently authorized planning and destinations, candidate identifier mapping, lifecycle transitions, non-destructive simulation orchestration, reviewed preview binding and eligibility comparison, controlled application, recovery and post-write comparison. Reuses existing confined collection, schema and authoritative engineering evaluation semantics. Does not manage Git or grant engineering approval. CLI owns user invocation and command result mapping."
+
+  - id: RSP-IFC-006
+    type: interface
+    title: "Engineering snapshot and query contract"
+    status: draft
+    tags: [M5.1]
+    description: "Protocol-independent exchange of authorized immutable snapshot identities, availability, provenance, freshness, bounded engineering query requests and results. CMP-011 provides the service; CMP-012 consumes it for MCP and CMP-013 consumes its reference observation and identity facilities for independent preview and application checks. No change-set writes through this interface."
+    relationships:
+      - {type: connects, target: RSP-CMP-011}
+      - {type: connects, target: RSP-CMP-012}
+      - {type: connects, target: RSP-CMP-013}
+
+  - id: RSP-IFC-007
+    type: interface
+    title: "Engineering change set processing contract"
+    status: draft
+    tags: [M5.1]
+    description: "CLI-to-processor contract for independently selected project, owning source and destinations, versioned proposals, non-destructive previews, explicit reviewed apply, eligibility, conflict and recovery outcomes. CMP-001 owns invocation, trusted user argument handling and public command result mapping; CMP-013 owns engineering change-set semantics and controlled file mutation. No MCP write path."
+    relationships:
+      - {type: connects, target: RSP-CMP-001}
+      - {type: connects, target: RSP-CMP-013}
+
+  - id: RSP-IFC-008
+    type: interface
+    title: "Engineering evaluation and simulation contract"
+    status: draft
+    tags: [M5.1]
+    description: "Specialized read/evaluation handoff for M5.1 over the existing IFC-001 semantics, carrying authorized observed inputs or a confined virtual post-change input view and authoritative normalized graph, validation, coverage and diagnostic facts including complete blocking identities when available. CMP-002 owns collection and eligibility, CMP-003 owns evaluation, CMP-004 owns restitution facts; CMP-011 and CMP-013 consume the results. Simulation and actual collection use the same schema and engineering semantics. No duplicate validator, no independent policy calculation, no mutation through this handoff."
+    relationships:
+      - {type: connects, target: RSP-CMP-002}
+      - {type: connects, target: RSP-CMP-003}
+      - {type: connects, target: RSP-CMP-004}
+      - {type: connects, target: RSP-CMP-011}
+      - {type: connects, target: RSP-CMP-013}

@@ -117,10 +117,20 @@ Owner authorization (verbatim):
 | --- | --- | --- |
 | M5.1-D30 | C | Refuse effective modification of rejected or superseded decision artifacts through engineering change sets. Preserve their historical disposition; a valid no-op on a nonobsolete decision leaves it unchanged. An obsolete artifact remains unmodifiable. A new decision may be created in draft/proposed, or the ordinary human-governed workflow may be used outside change-set processing. |
 
+## Architecture direction A01–A08
+
+On 2026-12-14, the owner explicitly agreed to A01–A08 and the three proposed components and interfaces, authorized recording them as draft and requested detailed allocation definition.
+
+Owner authorization (verbatim):
+
+> Je valide les décisions architecturales M5.1-A01 à A08, les trois nouveaux composants et les trois interfaces proposés. Enregistre-les au statut draft et définis les allocations détaillées des 36 exigences.
+
+See [architecture decision and allocation proposal](../architecture/m5-1-architecture.md) for all eight agreed directions, rationale, alternatives and consequences. The [component catalogue](../architecture/components.yaml) records CMP-011–013 and IFC-006–008 as draft. Detailed allocations are proposed there for all 36 requirements, not yet approved or integrated into the requirement artifact records. No architecture approval or implementation authorization follows from this direction agreement.
+
 ## Remaining definition
 
-The functional direction D01–D30 is agreed. The round-one functional contract corrections are recorded in draft and await deterministic validation and targeted independent review. Exact wire schemas, numerical limits and implementation mechanisms remain design tasks subject to the applicable approval gates. Confirm actual local MCP client compatibility before implementation authorization. Formal specification approval and implementation authorization remain separate.
+The functional direction D01–D30 is agreed. Round-one corrections passed reported deterministic validation and targeted independent review. The owner formally approved the functional specification and authorized promotion of 69 artifacts in [the approval record](../reviews/m5-1-specification-approval.md). Architecture direction A01–A08 is agreed; component and interface definitions remain draft. Detailed allocations await confirmation, and exact wire schemas, numerical limits and implementation mechanisms remain design tasks. Confirm actual local MCP client compatibility before implementation authorization. Architecture approval and implementation authorization remain separate.
 
-Reuse the existing engineering model, validation rules and policies, M4 coverage semantics and M5 federation contract. The new actor, use cases, requirements and acceptance cases have definitive IDs and remain draft pending formal specification approval. The detailed commands, schemas and implementation techniques remain proposals until reviewed and approved.
+Reuse the existing engineering model, validation rules and policies, M4 coverage semantics and M5 federation contract. The new actor, use cases, requirements and acceptance cases have definitive IDs and are approved; the six new architecture artifacts remain draft pending architecture review and approval. The detailed commands, schemas and implementation techniques remain proposals until reviewed and approved.
 
 Related: [roadmap](roadmap.md), [M5 federation contracts](../architecture/m5-federation.md), [AI execution policy](../ai-execution-policy.md).
