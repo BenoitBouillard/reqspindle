@@ -42,7 +42,8 @@ function parseScope(parameters: URLSearchParams) {
   const population = {
     namespace: facet("namespace", value => /^[A-Z][A-Z0-9]*$/u.test(value)),
     milestone: facet("milestone", value => /^M[1-9][0-9]*$/u.test(value)),
-    tag: facet("tag", value => Boolean(value.trim())),
+    // Match Python str.strip() for admission. U+FEFF is a valid tag character.
+    tag: facet("tag", value => /[^\p{White_Space}\u001c-\u001f]/u.test(value)),
     allocated_to: facet("allocated_to", value => selectors.test(value) && /-(CMP|IFC)-/u.test(value)),
     addresses: facet("addresses", value => selectors.test(value) && /-UC-/u.test(value)),
   };
@@ -464,12 +465,18 @@ export function traceabilityView(parent: HTMLElement, data: PortalData, current:
         const dialog = element("dialog"), close = action("Close", "x"), next = action("Next targets", "chevron-right"),
           previous = action("Previous targets", "chevron-left");
         const list = element("ul"), live = status();
+        const loading = new AbortController();
+        const reader = new TraceReader(data, loading.signal);
+        const targets = new Projection(reader, selection);
         let start = 0;
-        async function renderTargets() {
+        async function renderTargets(initialize = false) {
+          next.disabled = previous.disabled = true;
+          live.textContent = "Reading verified targets…";
           try {
+            if (initialize) await reader.open();
             let at = 0;
             const children: HTMLElement[] = [];
-            for await (const {target, visible} of projection.targets(entry.row.position)) {
+            for await (const {target, visible} of targets.targets(entry.row.position)) {
               if (!visible) continue;
               if (at++ < start) continue;
               const item = element("li");
@@ -477,23 +484,39 @@ export function traceabilityView(parent: HTMLElement, data: PortalData, current:
               children.push(item);
               if (children.length === 50) break;
             }
-            if (!dialog.open || signal.aborted) return;
+            if (!dialog.open || loading.signal.aborted) return;
             list.replaceChildren(...children);
             live.textContent = `Targets ${start + 1}–${start + children.length} of ${entry.visible}`;
-            next.disabled = start + 50 >= entry.visible;
-            previous.disabled = !start;
-          } catch { if (!signal.aborted) live.textContent = "Targets are unavailable."; }
+          } catch {
+            if (!dialog.open || loading.signal.aborted) return;
+            list.replaceChildren();
+            live.textContent = "Targets are unavailable.";
+          } finally {
+            if (dialog.open && !loading.signal.aborted) {
+              next.disabled = start + 50 >= entry.visible;
+              previous.disabled = !start;
+            }
+          }
+        }
+        function dispose() {
+          signal.removeEventListener("abort", dismiss);
+          loading.abort();
+          dialog.remove();
+        }
+        function dismiss() {
+          dialog.close();
+          dispose();
         }
         next.addEventListener("click", () => { start += 50; void renderTargets(); });
         previous.addEventListener("click", () => { start -= 50; void renderTargets(); });
-        close.addEventListener("click", () => dialog.close());
-        dialog.addEventListener("close", () => dialog.remove(), {once: true});
-        signal.addEventListener("abort", () => dialog.close(), {once: true});
+        close.addEventListener("click", dismiss);
+        dialog.addEventListener("close", dispose, {once: true});
+        signal.addEventListener("abort", dismiss, {once: true});
         dialog.setAttribute("aria-label", `Targets for ${entry.id}`);
         dialog.append(close, live, list, previous, next);
         document.body.append(dialog);
         dialog.showModal();
-        void renderTargets();
+        void renderTargets(true);
       }
 
       if (cross && count <= 100 && !axesOverflow) {

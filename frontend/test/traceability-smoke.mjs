@@ -2,12 +2,18 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { createServer } from "node:http";
-import { readFile } from "node:fs/promises";
+import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import { extname, resolve, sep } from "node:path";
 import { chromium } from "@playwright/test";
 
-const project = resolve(process.argv[2]);
-const expected = resolve(process.argv[3]);
+import { checkRound1, makeRound1Fixture } from "./traceability-round1.mjs";
+
+const round1 = process.env.RSP_ROUND1;
+const fixture = round1 ? await mkdtemp(resolve(tmpdir(), "rsp-round1-")) : undefined;
+if (fixture) await makeRound1Fixture(fixture, resolve(round1));
+const project = fixture ? resolve(fixture, "build/portal") : resolve(process.argv[2]);
+const expected = fixture ? resolve(fixture, "expected") : resolve(process.argv[3]);
 const base = "/verification/m4";
 const types = {".html": "text/html", ".js": "text/javascript", ".css": "text/css",
   ".svg": "image/svg+xml", ".json": "application/json"};
@@ -51,7 +57,11 @@ try {
     assert.equal(download.suggestedFilename(), "traceability." + format);
     return readFile(await download.path());
   }
-  if (process.env.RSP_EMPTY) {
+  if (fixture) {
+    await checkRound1(page, url + "/traceability/index.html", exported, expected, readFile);
+    assert.deepEqual(errors, []);
+    assert.deepEqual(leaks, []);
+  } else if (process.env.RSP_EMPTY) {
     await page.goto(url + "/traceability/index.html");
     await page.getByText("No requirements match this scope.").waitFor();
     assert.match(await page.getByRole("status").first().textContent(), /Global coverage Not applicable/u);
@@ -227,4 +237,5 @@ try {
 } finally {
   await browser.close();
   await new Promise(resolve => server.close(resolve));
+  if (fixture) await rm(fixture, {recursive: true, force: true});
 }
