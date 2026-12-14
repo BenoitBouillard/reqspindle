@@ -47,7 +47,8 @@ REFERENCE = "ACTIVE_ARTIFACT_REFERENCES_OBSOLETE"
 
 
 def item(kind, number, status):
-    return {"id": f"SYS-{SUFFIX[kind]}-{number:03}", "type": kind, "status": status}
+    return {"id": f"SYS-{SUFFIX[kind]}-{number:03}", "type": kind, "status": status,
+            **({"method": "manual"} if kind == "test_case" else {})}
 
 
 def as_graph(records, edges=()):
@@ -271,6 +272,7 @@ def test_installed_mixed_policy_results(project_factory):
         "INTERFACE_WITHOUT_REQUIREMENT": {"disabled": 1},
         "REQUIREMENT_WITHOUT_ALLOCATION": {"disabled": 1, "violated": 1},
         "REQUIREMENT_WITHOUT_ORIGIN": {"disabled": 1, "not_applicable": 1},
+        "REQUIREMENT_WITHOUT_TEST_COVERAGE": {"not_applicable": 2},
         "RISK_WITHOUT_MITIGATION": {}, "USE_CASE_WITHOUT_ACTOR": {},
         "USE_CASE_WITHOUT_REQUIREMENT": {}, "WAIVER_UNUSED": {},
     }

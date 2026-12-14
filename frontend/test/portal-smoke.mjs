@@ -30,7 +30,7 @@ function tableIds(scope) {
 async function catalogueColumns(page, origin) {
   const expected = {
     "": ["Type", "Status"], actor: ["Status"], use_case: ["Status", "Actors"],
-    requirement: ["Status", "Milestone", "Components"], component: ["Status"], interface: ["Status"],
+    requirement: ["Status", "Milestone", "Components", "Direct test coverage"], component: ["Status"], interface: ["Status"],
     decision: ["Status", "Disposition"], risk: ["Status", "Severity"], test_case: ["Status", "Level", "Method"],
     test_execution: ["Outcome", "Execution date", "Test case"], release: ["Kind", "Version", "Status"],
   };

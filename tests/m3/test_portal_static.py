@@ -18,7 +18,8 @@ def test_status_pages_preserve_exact_selected_records_and_relative_routes():
     data = json.loads((FIXTURES / "normalized-input-1.valid.json").read_bytes())
     # The historical fixture's diagnostic records are the oracle. The current
     # evaluator supplies its installed catalogue independently of those records.
-    data["catalogue"] = catalogue()
+    data.update(input_version=2, catalogue=catalogue(), coverage=None,
+                coverage_policy=None, traceability_facts=None)
     original = data["diagnostics"][0]
     data["diagnostics"] = [{**original, "message": f"Case {ordinal} <script>literal</script>"}
                            for ordinal in range(13)]

@@ -59,7 +59,7 @@ def test_complete_recovery_retains_policy_state(monkeypatch, severity, fault):
     assert assembled(snapshot, fail_write_once if fault == "zero" else write,
                      encode=failing_encode if fault == "encoding" else render_json) == 2
     payload = json.loads(output)
-    validator(VERSIONED_SCHEMAS["report", "0.2"]).validate(payload)
+    validator(VERSIONED_SCHEMAS["report", "0.3"]).validate(payload)
     assert payload["evaluation_complete"]
     assert payload["policy_compliance"] == ("non_compliant" if severity else "compliant")
     assert payload["policy_results"] == snapshot.policy_results
@@ -78,7 +78,7 @@ def test_evaluation_interruption_is_a_normal_failure_report(monkeypatch):
     output, write = collector()
     assert assembled(run.snapshot(), write) == 2
     payload = json.loads(output)
-    validator(VERSIONED_SCHEMAS["report", "0.2"]).validate(payload)
+    validator(VERSIONED_SCHEMAS["report", "0.3"]).validate(payload)
     assert payload["integrity"] == "valid"
     assert not payload["evaluation_complete"]
     assert payload["policy_results"] is None
@@ -185,7 +185,7 @@ def test_command_restitution_fault_matrix(project_factory, monkeypatch, outcome,
     assert normal_exit == int(outcome != "compliant")
     assert normal["evaluation_complete"] == (outcome != "incomplete")
     wanted = expected_recovery(normal)
-    schema = validator(VERSIONED_SCHEMAS["report", "0.2"])
+    schema = validator(VERSIONED_SCHEMAS["report", "0.3"])
     builds, writes = [], []
     original = restitution.validation_report
 

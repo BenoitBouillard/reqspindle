@@ -52,14 +52,15 @@ def test_stage_commits(fault, integrity, files, codes):
         if fault == "cycle_detail":
             state.integrity = "invalid"
             raise RuntimeError
+        return []
 
-    def policies(value, state):
+    def policies(value, state, coverage):
         if fault == "hygiene":
             # Use an existing diagnostic code as a stand-in for a reliable
             # detection until WP4 supplies policy diagnostics.
             state.add("CONFIG_INVALID")
             raise RuntimeError
-        return [{"summary": {"passed": 1}}]
+        return [{"summary": {"passed": 1}}], (), ()
 
     evaluate_stages(run, None, config, git, discover, collect, cycles, policies)
     snapshot = run.snapshot()
@@ -71,3 +72,5 @@ def test_stage_commits(fault, integrity, files, codes):
     assert (snapshot.provenance is None) == (fault == "configuration")
     assert (snapshot.policy_results is not None) == (fault is None)
     assert (snapshot.graph is graph) == (integrity == "valid")
+    assert snapshot.coverage == ({} if fault is None else None)
+    assert snapshot.coverage_policy == (() if fault is None else None)
