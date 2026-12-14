@@ -78,7 +78,7 @@ artifacts:
   - id: RSP-UC-006
     type: use_case
     title: Collect independently versioned repositories
-    status: draft
+    status: approved
     description: The release engineer configures source checkouts and generates a unified collection with
       cross-repository navigation and revision information.
     relationships:
