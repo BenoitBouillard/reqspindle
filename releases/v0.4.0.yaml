@@ -1,0 +1,13 @@
+schema_version: "0.1"
+artifacts:
+  - id: RSP-REL-002
+    type: release
+    title: ReqSpindle v0.4.0
+    status: draft
+    kind: released
+    product_version: "0.4.0"
+    description: Records the v0.4.0 source pin. The annotated tag identifies the final revision that also includes this record. The release artifact has no typed relationships under the current endpoint vocabulary.
+    sources:
+      - key: reqspindle
+        revision_policy: pinned
+        commit: "74b6d21a066a835f5bf29eb5726b797d8a9906af"
