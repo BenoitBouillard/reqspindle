@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from hashlib import sha256
 
 from .evaluation import ResolvedConfiguration
-from .filesystem import TOTAL_LIMIT, patterns, read_input
+from .filesystem import TOTAL_LIMIT, patterns, read_input, stat_signature
 from .parsing import parse
 from .report import Problem, location
 from .rules import effective_settings
@@ -29,6 +29,7 @@ class CommonConfiguration:
     bytes_used: int
     context: str = "standalone"
     digest: str | None = None
+    file_binding: tuple | None = None
 
 
 def identity_key(identity):
@@ -36,12 +37,21 @@ def identity_key(identity):
     return identity["rule"], identity["artifact"], edge.get("type"), edge.get("target")
 
 
-def read_common(root, remaining=TOTAL_LIMIT):
-    raw = read_input(root, CONFIG_PATH, remaining)
-    return decode_common(raw)
+def read_common(root, remaining=TOTAL_LIMIT, *, read=None):
+    signature = None
+
+    def capture(_raw, info):
+        nonlocal signature
+        signature = stat_signature(info)
+
+    if read is None:
+        raw = read_input(root, CONFIG_PATH, remaining, capture=capture)
+    else:
+        raw = read(root, CONFIG_PATH, capture=capture)
+    return decode_common(raw, file_binding=signature)
 
 
-def decode_common(raw, **parse_limits):
+def decode_common(raw, *, file_binding=None, **parse_limits):
     document = parse(raw, **parse_limits)
     if not isinstance(document, dict) or not isinstance(document.get("config_version"), str):
         raise Problem("CONFIG_INVALID")
@@ -64,7 +74,7 @@ def decode_common(raw, **parse_limits):
     if not valid:
         raise Problem("CONFIG_INVALID")
     digest = sha256(raw).hexdigest() if context == "federated-project" else None
-    return CommonConfiguration(revision, document, len(raw), context, digest)
+    return CommonConfiguration(revision, document, len(raw), context, digest, file_binding)
 
 
 def resolve_engineering(common):
@@ -86,7 +96,8 @@ def resolve_engineering(common):
     waivers = {}
     for waiver in document.get("waivers", ()):
         key = identity_key(waiver)
-        if key in waivers:
+        if key in waivers or (common.context == "federated-source"
+                              and waiver["artifact"].partition("-")[0] not in source["namespaces"]):
             raise Problem("CONFIG_INVALID")
         waivers[key] = waiver
     return ResolvedConfiguration(

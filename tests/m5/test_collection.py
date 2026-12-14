@@ -685,7 +685,7 @@ def test_intrinsic_gate_and_unknown_waiver_use(roots):
     configuration["waivers"] = document["waivers"]
     wrong.write_text(yaml.safe_dump(configuration))
     invalid, _ = validate_project(integration)
-    assert invalid.integrity == "invalid"
+    assert invalid.federation.sources["first"].outcome == "invalid_input"
     assert any(item["code"] == "CONFIG_INVALID" and item["location"]["source"] == "first"
                for item in invalid.diagnostics)
 
@@ -775,3 +775,79 @@ def test_relocated_exports_and_secondary_output_confinement(roots, tmp_path):
     assert [row["code"] for row in json.loads(protected.stdout)["diagnostics"]["portal"]] == [
         "OUTPUT_DESTINATION_REJECTED",
     ]
+
+
+def test_member_config_and_git_observation_cannot_cross_revisions(roots, monkeypatch, selected_reads):
+    """M5-IMPL-F01 and RSP-TST-248/261/281 exercise the normal build path."""
+    import json
+    from reqspindle.build import BuildRequest, build_project
+    from reqspindle.portal.options import PortalOverrides
+
+    integration, members = roots
+    first = members["first"]
+    before = git(first, "rev-parse", "HEAD")
+    git(first, "checkout", "-qb", "replacement")
+    config = first / "reqspindle.yaml"
+    document = yaml.safe_load(config.read_text())
+    document["sources"][0]["include"] = ["other/*.yaml"]
+    config.write_text(yaml.safe_dump(document))
+    commit(first)
+    after = git(first, "rev-parse", "HEAD")
+    assert before != after
+    git(first, "checkout", "--detach", before)
+    original = federation.load_member
+
+    def change_revision(binding, source, budget):
+        original(binding, source, budget)
+        if source.key == "first":
+            git(first, "checkout", "--detach", after)
+            assert not git(first, "status", "--porcelain")
+
+    monkeypatch.setattr(federation, "load_member", change_revision)
+    output = bytearray()
+
+    def write(chunk):
+        output.extend(chunk)
+        return len(chunk)
+
+    request = BuildRequest(integration, PortalOverrides("review-stage", "diagnostic_allowed"), True)
+    assert build_project(request, write) == 1
+    result = json.loads(output)
+    assert result["generation"]["mode"] == "diagnostic_only"
+    assert result["validation"]["exit_code"] == 2
+    assert result["publication"]["eligible"] is False
+    source = result["sources"][0]
+    assert (source["outcome"], source["workspace"], source["commit"]) == ("unavailable", "unknown", None)
+    assert source["effective_policies"] is None
+    assert selected_reads == [members[key] / "records/selected.yaml" for key in ("second", "third")]
+
+
+def test_foreign_waiver_subject_rejected_by_both_commands(roots, monkeypatch):
+    """M5-IMPL-F02 and RSP-TST-266/270 cover both selected contexts."""
+    from reqspindle.engine import inspect_policies, validate_project
+
+    integration, members = roots
+    target = members["first"]
+    path = target / "reqspindle.yaml"
+    document = yaml.safe_load(path.read_text())
+    document["waivers"] = [{"rule": "REQUIREMENT_WITHOUT_TEST_COVERAGE", "artifact": "THIRD-REQ-001",
+                           "rationale": "Foreign subject."}]
+    path.write_text(yaml.safe_dump(document))
+
+    def assert_rejection(snapshot, source):
+        item, = snapshot.diagnostics
+        assert item["code"] == "CONFIG_INVALID"
+        assert item["location"] == {"source": source, "path": "reqspindle.yaml"}
+        assert not snapshot.operational
+
+    def unexpected(*args, **kwargs):
+        pytest.fail("Policy discovery opened Git or selected artifacts")
+
+    with monkeypatch.context() as scoped:
+        scoped.setattr(federation, "prepare", unexpected)
+        scoped.setattr(federation, "member_git_binding", unexpected)
+        scoped.setattr(fs, "discover", unexpected)
+        assert_rejection(inspect_policies(target), None)
+        assert_rejection(inspect_policies(integration), "first")
+    assert_rejection(validate_project(target)[0], None)
+    assert_rejection(validate_project(integration)[0], "first")

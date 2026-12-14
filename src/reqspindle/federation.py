@@ -7,13 +7,14 @@ import os
 from pathlib import Path
 
 from . import filesystem as fs
-from .configuration import CONFIG_PATH, CommonConfiguration, decode_common, resolve_engineering
+from .configuration import CONFIG_PATH, CommonConfiguration, read_common, resolve_engineering
 from .evaluation import ResolvedConfiguration
 from .git_source import git_binding, prepare, verify_observations
 from .graph import envelope
 from .parsing import parse
 from .report import OPERATIONAL, Problem, location
 
+_LOCAL_CONFIG = object()
 SHARED_LIMITS = {"INPUT_COUNT_LIMIT", "INPUT_TOTAL_LIMIT"}
 
 
@@ -148,22 +149,36 @@ def admit(root, declarations, sources, run, stack):
 def load_member(binding, source, budget):
     binding.check()
     try:
-        raw = budget.read(binding.root, CONFIG_PATH)
+        selected = read_common(binding.root, read=budget.read)
+        if selected.context != "federated-source":
+            raise Problem("CONFIG_INVALID")
+        config = resolve_engineering(selected)
+        if config.source["key"] != source.key:
+            raise Problem("CONFIG_INVALID")
     except FileNotFoundError as exc:
         raise Problem("CONFIG_MISSING", CONFIG_PATH) from exc
-    selected = decode_common(raw)
-    if selected.context != "federated-source":
-        raise Problem("CONFIG_INVALID", CONFIG_PATH)
-    config = resolve_engineering(selected)
-    if config.source["key"] != source.key:
-        raise Problem("CONFIG_INVALID", CONFIG_PATH)
+    except Problem as exc:
+        raise Problem(str(exc), CONFIG_PATH) from exc
     source.common, source.config = selected, config
 
 
-def collect_source(binding, source, budget, run):
+def member_git_binding(root):
+    # A missing or unreadable checkout still allows configuration discovery.
+    # An engineering observation cannot become valid across that boundary.
+    try:
+        return git_binding(root)
+    except (OSError, Problem):
+        return None
+
+
+def collect_source(binding, source, budget, run, metadata_before):
     root = binding.root
     binding.check()
     with prepare(root) as git:
+        if (git.observed.get(CONFIG_PATH) != source.common.file_binding
+                or metadata_before is not _LOCAL_CONFIG and metadata_before != git.metadata_binding):
+            source.common = source.config = None
+            raise Problem("INPUT_UNREADABLE", CONFIG_PATH)
         source.commit, source.branch = git.commit, git.branch
         source.workspace_reason = "collection_incomplete"
 
@@ -253,12 +268,16 @@ def collect_federation(root, common, run, stack, *, settings_only=False):
             source.reason = source.workspace_reason = stopped
             continue
         try:
+            metadata_before = _LOCAL_CONFIG
             if source.config is None:
+                if not settings_only:
+                    bindings[key].check()
+                    metadata_before = member_git_binding(bindings[key].root)
                 load_member(bindings[key], source, budget)
             if settings_only:
                 source.outcome = "complete"
             else:
-                collect_source(bindings[key], source, budget, run)
+                collect_source(bindings[key], source, budget, run, metadata_before)
         except Problem as exc:
             code = str(exc)
             failure(run, source, code, exc.path)

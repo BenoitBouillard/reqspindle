@@ -10,7 +10,7 @@ import stat
 import subprocess
 import tempfile
 
-from .filesystem import file_identity, unsafe_stat
+from .filesystem import stat_signature, unsafe_stat
 from .report import Problem
 
 OID = re.compile(rb"(?:[a-f0-9]{40}|[a-f0-9]{64})")
@@ -292,10 +292,6 @@ def inspect(root):
         nested, changed = populate_index_snapshot(root, mirror, tracked, symlinks)
         eligible = eligible_paths(git, args, tracked)
         return Source(commit, workspace_status(git, args, changed), eligible, nested)
-
-
-def stat_signature(info):
-    return file_identity(info), info.st_mode, info.st_size, info.st_mtime_ns, info.st_ctime_ns
 
 
 class PreparedSource:

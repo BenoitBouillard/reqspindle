@@ -172,6 +172,10 @@ def file_identity(info):
     return info.st_dev, info.st_ino
 
 
+def stat_signature(info):
+    return file_identity(info), info.st_mode, info.st_size, info.st_mtime_ns, info.st_ctime_ns
+
+
 def anchor_directory(path, stack):
     """Pin each component without resolving symbolic links or reparse points."""
     path = Path(path).absolute()
@@ -300,6 +304,8 @@ def read_input(root, logical, remaining, *, file_limit=FILE_LIMIT, check_git=Tru
             if observe is not None:
                 observe(logical, file_identity(info))
             if capture is not None:
+                if final.st_ctime_ns != info.st_ctime_ns:
+                    raise Problem("INPUT_UNREADABLE")
                 capture(raw, final)
             return raw
 

@@ -92,9 +92,6 @@ def evaluate_graph(run):
         if source.config is None:
             continue
         claims = source.config.source["namespaces"]
-        for waiver in source.config.waivers:
-            if namespace(waiver["artifact"]) not in claims:
-                collection.finding("CONFIG_INVALID", location(key, "reqspindle.yaml"), waiver["artifact"])
         for path, version, records in source.records:
             collection.add(records, location(key, path), version, namespaces=claims)
             source.artifact_count += len(records)
