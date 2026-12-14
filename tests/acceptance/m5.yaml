@@ -1,0 +1,771 @@
+schema_version: '0.1'
+artifacts:
+- id: RSP-TST-244
+  type: test_case
+  title: Explicit contexts
+  status: draft
+  milestone: M5
+  method: automated
+  level: acceptance
+  description: Acceptance objective for RSP-REQ-255.
+  steps:
+  - Prepare the applicable three-repository fixture from docs/verification/m5-acceptance-oracles.md.
+  - Select legacy and explicit standalone, source and project configurations, then supply an unknown discriminator
+    and an unknown version.
+  expected:
+  - Each valid file selects its declared scope. Unknown values fail configuration validation without fallback.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-255
+- id: RSP-TST-245
+  type: test_case
+  title: Source-owned configuration
+  status: draft
+  milestone: M5
+  method: automated
+  level: acceptance
+  description: Acceptance objective for RSP-REQ-256.
+  steps:
+  - Prepare the applicable three-repository fixture from docs/verification/m5-acceptance-oracles.md.
+  - Edit only demo-server's include selection and compare collections. Try these declarations in the project
+    configuration.
+  expected:
+  - Server selection changes independently. Project-level duplicates and overrides are rejected.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-256
+- id: RSP-TST-246
+  type: test_case
+  title: Declared source locations
+  status: draft
+  milestone: M5
+  method: automated
+  level: acceptance
+  description: Acceptance objective for RSP-REQ-257.
+  steps:
+  - Prepare the applicable three-repository fixture from docs/verification/m5-acceptance-oracles.md.
+  - Run from two working directories with relative sibling paths, then use an absolute firmware path outside
+    the federation directory.
+  expected:
+  - The same three roots are collected without an additional outside-root flag.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-257
+  - type: verifies
+    target: RSP-REQ-028
+- id: RSP-TST-247
+  type: test_case
+  title: Independent root admission
+  status: draft
+  milestone: M5
+  method: automated
+  level: acceptance
+  description: Acceptance objective for RSP-REQ-258.
+  steps:
+  - Prepare the applicable three-repository fixture from docs/verification/m5-acceptance-oracles.md.
+  - Try a repository subdirectory, a parent root, symlink redirection and two keys for the same physical checkout.
+  expected:
+  - Each invalid mapping is diagnosed. No rejected root contributes artifacts or authorizes reads beyond its
+    boundary.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-258
+- id: RSP-TST-248
+  type: test_case
+  title: Read-only collection
+  status: draft
+  milestone: M5
+  method: automated
+  level: acceptance
+  description: Acceptance objective for RSP-REQ-259.
+  steps:
+  - Prepare the applicable three-repository fixture from docs/verification/m5-acceptance-oracles.md.
+  - Run offline, with a dirty selected artifact and an unrelated adjacent checkout. Compare Git refs, index
+    and source tree before and after.
+  expected:
+  - Dirty worktree bytes are collected. Unlisted checkout is untouched. Source contents and Git state remain
+    unchanged.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-259
+- id: RSP-TST-249
+  type: test_case
+  title: Federated input confinement
+  status: draft
+  milestone: M5
+  method: automated
+  level: acceptance
+  description: Acceptance objective for RSP-REQ-260.
+  steps:
+  - Prepare the applicable three-repository fixture from docs/verification/m5-acceptance-oracles.md.
+  - Probe an escaping include or symlink and an aggregate overrun where each source is individually below
+    the limit.
+  expected:
+  - No escaped file is read. Aggregate exhaustion is diagnosed with incomplete collection and bounded restitution.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-260
+- id: RSP-TST-250
+  type: test_case
+  title: Exclusive namespace ownership
+  status: draft
+  milestone: M5
+  method: automated
+  level: acceptance
+  description: Acceptance objective for RSP-REQ-261.
+  steps:
+  - Prepare the applicable three-repository fixture from docs/verification/m5-acceptance-oracles.md.
+  - Give server ownership of SYS while leaving all artifact IDs distinct.
+  expected:
+  - Validation fails with a conflict naming the namespace and both owners.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-261
+- id: RSP-TST-251
+  type: test_case
+  title: Declaration ownership
+  status: draft
+  milestone: M5
+  method: automated
+  level: acceptance
+  description: Acceptance objective for RSP-REQ-262.
+  steps:
+  - Prepare the applicable three-repository fixture from docs/verification/m5-acceptance-oracles.md.
+  - Declare a SYS record only in firmware while SYS remains owned by system.
+  expected:
+  - The record has a declaration ownership error identifying firmware and its ID.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-262
+- id: RSP-TST-252
+  type: test_case
+  title: Global ID uniqueness
+  status: draft
+  milestone: M5
+  method: automated
+  level: acceptance
+  description: Acceptance objective for RSP-REQ-263.
+  steps:
+  - Prepare the applicable three-repository fixture from docs/verification/m5-acceptance-oracles.md.
+  - Duplicate a record first within system and then in server, and separately give distinct IDs the same title.
+  expected:
+  - Both duplicates fail with all declaring locations, even if an ownership error also applies. Equal titles
+    alone are valid.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-263
+  - type: verifies
+    target: RSP-REQ-029
+- id: RSP-TST-253
+  type: test_case
+  title: Stable artifact identity
+  status: draft
+  milestone: M5
+  method: automated
+  level: acceptance
+  description: Acceptance objective for RSP-REQ-264.
+  steps:
+  - Prepare the applicable three-repository fixture from docs/verification/m5-acceptance-oracles.md.
+  - Move a file, then move all SYS records and SYS ownership from system to server, keeping system as a declared
+    source with AUX.
+  expected:
+  - IDs, links and artifact URLs remain stable. Only source and path facts and derived source grouping change
+    as applicable.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-264
+- id: RSP-TST-254
+  type: test_case
+  title: Cross-source typed resolution
+  status: draft
+  milestone: M5
+  method: automated
+  level: acceptance
+  description: Acceptance objective for RSP-REQ-265.
+  steps:
+  - Prepare the applicable three-repository fixture from docs/verification/m5-acceptance-oracles.md.
+  - Resolve the base graph, then substitute an existing target with an incompatible endpoint type.
+  expected:
+  - Valid cross-source edges resolve exactly once. The incompatible endpoint is rejected under the existing
+    integrity rule.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-265
+  - type: verifies
+    target: RSP-REQ-029
+- id: RSP-TST-255
+  type: test_case
+  title: Derived incoming references
+  status: draft
+  milestone: M5
+  method: automated
+  level: acceptance
+  description: Acceptance objective for RSP-REQ-266.
+  steps:
+  - Prepare the applicable three-repository fixture from docs/verification/m5-acceptance-oracles.md.
+  - Select SYS-REQ-001 and follow the incoming verifies edge without a reciprocal declaration.
+  expected:
+  - It names SRV-TST-001 and opens that artifact using its stable ID.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-266
+- id: RSP-TST-256
+  type: test_case
+  title: Derived source dependencies
+  status: draft
+  milestone: M5
+  method: automated
+  level: acceptance
+  description: Acceptance objective for RSP-REQ-267.
+  steps:
+  - Prepare the applicable three-repository fixture from docs/verification/m5-acceptance-oracles.md.
+  - Use the base graph's reciprocal system and server dependencies, then remove the only server-to-system
+    edge.
+  expected:
+  - The reciprocal dependencies initially appear and do not invalidate the graph. The removed direction disappears,
+    with no configured discovery.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-267
+- id: RSP-TST-257
+  type: test_case
+  title: Source-local validation
+  status: draft
+  milestone: M5
+  method: automated
+  level: acceptance
+  description: Acceptance objective for RSP-REQ-268.
+  steps:
+  - Prepare the applicable three-repository fixture from docs/verification/m5-acceptance-oracles.md.
+  - Run on firmware with system and server absent. Inject a malformed declaration and then an internal derivation
+    cycle in separate runs.
+  expected:
+  - The pristine local run succeeds with local scope and explicit external references. The injected local
+    violations fail.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-268
+- id: RSP-TST-258
+  type: test_case
+  title: Target availability
+  status: draft
+  milestone: M5
+  method: automated
+  level: acceptance
+  description: Acceptance objective for RSP-REQ-269.
+  steps:
+  - Prepare the applicable three-repository fixture from docs/verification/m5-acceptance-oracles.md.
+  - Run the target table cases, including unknown local namespace and uninspected ownership.
+  expected:
+  - External, unresolved, resolved, ambiguous and unavailable outcomes are distinguished as specified.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-269
+- id: RSP-TST-259
+  type: test_case
+  title: Definite integrity findings
+  status: draft
+  milestone: M5
+  method: automated
+  level: acceptance
+  description: Acceptance objective for RSP-REQ-270.
+  steps:
+  - Prepare the applicable three-repository fixture from docs/verification/m5-acceptance-oracles.md.
+  - Remove firmware and introduce a duplicate entirely inside system.
+  expected:
+  - System's duplicate remains an error. Missing firmware does not synthesize missing endpoints or a globally
+    valid graph.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-270
+- id: RSP-TST-260
+  type: test_case
+  title: Independent Git selection
+  status: draft
+  milestone: M5
+  method: automated
+  level: acceptance
+  description: Acceptance objective for RSP-REQ-271.
+  steps:
+  - Prepare the applicable three-repository fixture from docs/verification/m5-acceptance-oracles.md.
+  - Use three different revisions with one detached and one dirty worktree.
+  expected:
+  - The collection succeeds and reports the observed states and worktree contents without alignment constraints.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-271
+- id: RSP-TST-261
+  type: test_case
+  title: Source provenance
+  status: draft
+  milestone: M5
+  method: automated
+  level: acceptance
+  description: Acceptance objective for RSP-REQ-272.
+  steps:
+  - Prepare the applicable three-repository fixture from docs/verification/m5-acceptance-oracles.md.
+  - Compare complete, clean-empty, inaccessible and malformed sources in validate, build and the portal Sources
+    view where generation succeeds.
+  expected:
+  - Logical keys, namespaces, branch/detached state, full HEAD, cleanliness and counts agree where known.
+    Unknown values remain unavailable and dirty HEAD is qualified.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-272
+  - type: verifies
+    target: RSP-REQ-030
+- id: RSP-TST-262
+  type: test_case
+  title: Incomplete collection continuation
+  status: draft
+  milestone: M5
+  method: automated
+  level: acceptance
+  description: Acceptance objective for RSP-REQ-273.
+  steps:
+  - Prepare the applicable three-repository fixture from docs/verification/m5-acceptance-oracles.md.
+  - Run with the first source absent, later sources accessible, then inject shared budget exhaustion.
+  expected:
+  - Later admissible sources are attempted until exhaustion. The absent source is unavailable and budget-skipped
+    sources are identified.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-273
+- id: RSP-TST-263
+  type: test_case
+  title: Global outcome precedence
+  status: draft
+  milestone: M5
+  method: automated
+  level: acceptance
+  description: Acceptance objective for RSP-REQ-274.
+  steps:
+  - Prepare the applicable three-repository fixture from docs/verification/m5-acceptance-oracles.md.
+  - Compare complete valid, known invalid source input, missing checkout and a mixed invalid/operational run.
+  expected:
+  - Validate exits 0, 1, 2 and 2 respectively. Incomplete runs expose the global outcome and collection state
+    without fallback.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-274
+- id: RSP-TST-264
+  type: test_case
+  title: Policy evaluability
+  status: draft
+  milestone: M5
+  method: automated
+  level: acceptance
+  description: Acceptance objective for RSP-REQ-275.
+  steps:
+  - Prepare the applicable three-repository fixture from docs/verification/m5-acceptance-oracles.md.
+  - Run the policy cases with an internal positive witness, an open incoming population, an unknown endpoint
+    and an explicit off setting.
+  expected:
+  - Source-local results follow the fact rules, global incomplete results expose blocked evaluation, and unavailable
+    candidates do not pass or fail provisionally.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-275
+- id: RSP-TST-265
+  type: test_case
+  title: Policy attribution
+  status: draft
+  milestone: M5
+  method: automated
+  level: acceptance
+  description: Acceptance objective for RSP-REQ-276.
+  steps:
+  - Prepare the applicable three-repository fixture from docs/verification/m5-acceptance-oracles.md.
+  - Give system and server different coverage settings and run the complete fixture, then remove the cross-source
+    test edge.
+  expected:
+  - The complete edge satisfies system coverage even with a different server setting. Removing it invokes
+    system policy only for its own requirement.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-276
+- id: RSP-TST-266
+  type: test_case
+  title: Waiver ownership and hygiene
+  status: draft
+  milestone: M5
+  method: automated
+  level: acceptance
+  description: Acceptance objective for RSP-REQ-277.
+  steps:
+  - Prepare the applicable three-repository fixture from docs/verification/m5-acceptance-oracles.md.
+  - Configure the owner waiver, try it in the test-owning source, and rerun after suppressing access to a
+    required endpoint.
+  expected:
+  - Owner waiver suppresses only its matching violation. Foreign declaration is rejected. Undetermined usage
+    stays unknown without an unused diagnostic.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-277
+- id: RSP-TST-267
+  type: test_case
+  title: Local next-id
+  status: draft
+  milestone: M5
+  method: automated
+  level: acceptance
+  description: Acceptance objective for RSP-REQ-278.
+  steps:
+  - Prepare the applicable three-repository fixture from docs/verification/m5-acceptance-oracles.md.
+  - Request FW candidates from firmware with other checkouts removed and with Git inspection unavailable,
+    then request SYS and try --project on the federation.
+  expected:
+  - Local candidate matches the existing algorithm and creates no reservation. Foreign namespace and project-level
+    invocation fail without opening other roots.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-278
+- id: RSP-TST-268
+  type: test_case
+  title: Local init
+  status: draft
+  milestone: M5
+  method: automated
+  level: acceptance
+  description: Acceptance objective for RSP-REQ-279.
+  steps:
+  - Prepare the applicable three-repository fixture from docs/verification/m5-acceptance-oracles.md.
+  - Invoke init in an empty local destination and against a federation configuration.
+  expected:
+  - The local result matches the released scaffold. Federation invocation is rejected without writes.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-279
+- id: RSP-TST-269
+  type: test_case
+  title: Validation source filter
+  status: draft
+  milestone: M5
+  method: automated
+  level: acceptance
+  description: Acceptance objective for RSP-REQ-280.
+  steps:
+  - Prepare the applicable three-repository fixture from docs/verification/m5-acceptance-oracles.md.
+  - Put the only error in firmware and run validate unfiltered and with --source demo-system.
+  expected:
+  - The selected diagnostics are restricted as specified. Global error, totals, completeness and exit agree
+    even when the error is outside the visible subset.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-280
+- id: RSP-TST-270
+  type: test_case
+  title: Policy settings discovery
+  status: draft
+  milestone: M5
+  method: automated
+  level: acceptance
+  description: Acceptance objective for RSP-REQ-281.
+  steps:
+  - Prepare the applicable three-repository fixture from docs/verification/m5-acceptance-oracles.md.
+  - Run policies with differing source configurations and one malformed artifact file, then with one configuration
+    unavailable.
+  expected:
+  - The first run lists settings by key without opening the malformed artifact. The second reports unavailable
+    settings and failure while retaining accessible settings.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-281
+- id: RSP-TST-271
+  type: test_case
+  title: Federated CLI query
+  status: draft
+  milestone: M5
+  method: automated
+  level: acceptance
+  description: Acceptance objective for RSP-REQ-282.
+  steps:
+  - Prepare the applicable three-repository fixture from docs/verification/m5-acceptance-oracles.md.
+  - Run traceability with --source demo-system and inspect the row for SYS-REQ-001.
+  expected:
+  - The system requirement remains linked to SRV-TST-001 and its owner. No server-owned requirement row is
+    selected.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-282
+- id: RSP-TST-272
+  type: test_case
+  title: Unified static portal
+  status: draft
+  milestone: M5
+  method: automated
+  level: acceptance
+  description: Acceptance objective for RSP-REQ-283.
+  steps:
+  - Prepare the applicable three-repository fixture from docs/verification/m5-acceptance-oracles.md.
+  - Build the complete fixture, serve under a nested path with network unavailable, and navigate across the
+    verifies and allocation edges.
+  expected:
+  - Assets load locally, target details open by stable identity, and no separate repository portal or external
+    lookup is needed.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-283
+- id: RSP-TST-273
+  type: test_case
+  title: Portal source presentation
+  status: draft
+  milestone: M5
+  method: manual
+  level: acceptance
+  description: Acceptance objective for RSP-REQ-284.
+  steps:
+  - Prepare the applicable three-repository fixture from docs/verification/m5-acceptance-oracles.md.
+  - Change source selection across the dashboard, catalogues, search, details, graph, health, policies, waivers,
+    matrices and Sources view.
+  expected:
+  - Owned records and candidates are identified and filtered as specified. Cross-source targets remain navigable
+    and global status stays visible.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-284
+- id: RSP-TST-274
+  type: test_case
+  title: Source-local portal
+  status: draft
+  milestone: M5
+  method: automated
+  level: acceptance
+  description: Acceptance objective for RSP-REQ-285.
+  steps:
+  - Prepare the applicable three-repository fixture from docs/verification/m5-acceptance-oracles.md.
+  - Build firmware with the other checkouts absent and inspect status, external link and traceability views.
+  expected:
+  - The portal shows local scope and unresolved external links without target pages or global coverage. Official
+    federated eligibility is false.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-285
+- id: RSP-TST-275
+  type: test_case
+  title: Authoritative federated coverage
+  status: draft
+  milestone: M5
+  method: automated
+  level: acceptance
+  description: Acceptance objective for RSP-REQ-286.
+  steps:
+  - Prepare the applicable three-repository fixture from docs/verification/m5-acceptance-oracles.md.
+  - Calculate direct and descendant coverage for the base matrix fixture, then vary execution metadata and
+    policy severity.
+  expected:
+  - Expected fixture counts include cross-source tests and preserve M4 eligibility and independence.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-286
+- id: RSP-TST-276
+  type: test_case
+  title: Source-scoped coverage
+  status: draft
+  milestone: M5
+  method: automated
+  level: acceptance
+  description: Acceptance objective for RSP-REQ-287.
+  steps:
+  - Prepare the applicable three-repository fixture from docs/verification/m5-acceptance-oracles.md.
+  - Select SYS alone, then SYS and SRV together using the matrix fixture.
+  expected:
+  - Fractions match the fixture populations, with each requirement counted once and no unweighted averaging.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-287
+- id: RSP-TST-277
+  type: test_case
+  title: Unavailable global coverage
+  status: draft
+  milestone: M5
+  method: automated
+  level: acceptance
+  description: Acceptance objective for RSP-REQ-288.
+  steps:
+  - Prepare the applicable three-repository fixture from docs/verification/m5-acceptance-oracles.md.
+  - Run local and incomplete traceability and build, including a locally resolved verifies edge and --coverage.
+  expected:
+  - No authoritative global count or percentage is emitted. Available observed relationships are explicitly
+    scoped, and unavailable differs from numeric zero.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-288
+- id: RSP-TST-278
+  type: test_case
+  title: Source-pair verification matrix
+  status: draft
+  milestone: M5
+  method: automated
+  level: acceptance
+  description: Acceptance objective for RSP-REQ-289.
+  steps:
+  - Prepare the applicable three-repository fixture from docs/verification/m5-acceptance-oracles.md.
+  - Query the source-pair matrix for the base fixture and compare against its edge oracle.
+  expected:
+  - The populated cells count each eligible edge once and the matrix identifies its global scope independently
+    of counts of covered requirements.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-289
+- id: RSP-TST-279
+  type: test_case
+  title: Federated traceability exports
+  status: draft
+  milestone: M5
+  method: automated
+  level: acceptance
+  description: Acceptance objective for RSP-REQ-290.
+  steps:
+  - Prepare the applicable three-repository fixture from docs/verification/m5-acceptance-oracles.md.
+  - Export each applicable matrix as JSON and CSV twice, from relocated equivalent worktrees, and inspect
+    owner fields and unavailable results.
+  expected:
+  - Each format matches the specified source dimensions, ordering and unavailable representation, with identical
+    bytes for equivalent normalized inputs.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-290
+- id: RSP-TST-280
+  type: test_case
+  title: Diagnostic-only federation output
+  status: draft
+  milestone: M5
+  method: automated
+  level: acceptance
+  description: Acceptance objective for RSP-REQ-291.
+  steps:
+  - Prepare the applicable three-repository fixture from docs/verification/m5-acceptance-oracles.md.
+  - Remove firmware, build to a new directory, then repeat with invalid top-level configuration or an unsafe
+    output path.
+  expected:
+  - Recoverable incomplete collection yields diagnostics and source status without graph shards. Invalid global
+    prerequisites block generation.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-291
+- id: RSP-TST-281
+  type: test_case
+  title: Official publication eligibility
+  status: draft
+  milestone: M5
+  method: automated
+  level: acceptance
+  description: Acceptance objective for RSP-REQ-292.
+  steps:
+  - Prepare the applicable three-repository fixture from docs/verification/m5-acceptance-oracles.md.
+  - Run the publication vectors including a dirty source, unknown cleanliness and diagnostic-only incomplete
+    generation with --allow-dirty.
+  expected:
+  - Only complete qualified clean runs can be eligible. A failed requested gate is distinct from generation
+    failure.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-292
+- id: RSP-TST-282
+  type: test_case
+  title: Publication authorization
+  status: draft
+  milestone: M5
+  method: manual
+  level: acceptance
+  description: Acceptance objective for RSP-REQ-293.
+  steps:
+  - Prepare the applicable three-repository fixture from docs/verification/m5-acceptance-oracles.md.
+  - Rehearse deployment with baseline acceptance alone, mismatched source revisions, changed generated bytes,
+    then matching explicit authorization.
+  expected:
+  - Only the matching, separately authorized payload can be deployed. Failed attempts retain the prior deployment.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-293
+- id: RSP-TST-283
+  type: test_case
+  title: Federated output confinement
+  status: draft
+  milestone: M5
+  method: automated
+  level: acceptance
+  description: Acceptance objective for RSP-REQ-294.
+  steps:
+  - Prepare the applicable three-repository fixture from docs/verification/m5-acceptance-oracles.md.
+  - Try a protected secondary checkout destination, occupied destination, alias and safe new output. Use an
+    escaping media reference.
+  expected:
+  - Unsafe paths are rejected without protected writes or reads. Safe output retains existing verification
+    and publication boundaries.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-294
+- id: RSP-TST-284
+  type: test_case
+  title: Deterministic source provenance
+  status: draft
+  milestone: M5
+  method: automated
+  level: acceptance
+  description: Acceptance objective for RSP-REQ-295.
+  steps:
+  - Prepare the applicable three-repository fixture from docs/verification/m5-acceptance-oracles.md.
+  - Relocate the fixture and permute unordered source map entries, then change source state or selected semantic
+    configuration.
+  expected:
+  - Equivalent logical runs produce equal output. Changed source facts alter applicable generation identity.
+    No physical roots, discovered remotes or credentials leak.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-295
+- id: RSP-TST-285
+  type: test_case
+  title: Standalone compatibility
+  status: draft
+  milestone: M5
+  method: automated
+  level: acceptance
+  description: Acceptance objective for RSP-REQ-296.
+  steps:
+  - Prepare the applicable three-repository fixture from docs/verification/m5-acceptance-oracles.md.
+  - "Run legacy config 0.1\u20130.3 and artifact 0.1/0.2 variants, including a missing cross-namespace target,\
+    \ and compare with v0.4.0."
+  expected:
+  - Previously supported cases retain their facts and outcomes. Missing target remains an error and input
+    bytes remain untouched.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-296
+- id: RSP-TST-286
+  type: test_case
+  title: Versioned output compatibility
+  status: draft
+  milestone: M5
+  method: automated
+  level: acceptance
+  description: Acceptance objective for RSP-REQ-297.
+  steps:
+  - Prepare the applicable three-repository fixture from docs/verification/m5-acceptance-oracles.md.
+  - Read equivalent legacy and federation outputs with their corresponding consumers, including rejection
+    of unsupported versions.
+  expected:
+  - Legacy and new contracts dispatch explicitly, with no new incompatible data reported under a released
+    version.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-297
+- id: RSP-TST-287
+  type: test_case
+  title: Federation user documentation
+  status: draft
+  milestone: M5
+  method: manual
+  level: acceptance
+  description: Acceptance objective for RSP-REQ-298.
+  steps:
+  - Prepare the applicable three-repository fixture from docs/verification/m5-acceptance-oracles.md.
+  - Review and follow setup, local and integration workflows, both builds, namespace transfer and publication
+    gate examples in a clean fixture.
+  expected:
+  - The documented commands reproduce selected contexts and expected outcomes and cover CI, agent use, portability
+    and optional adoption without real repositories.
+  relationships:
+  - type: verifies
+    target: RSP-REQ-298
