@@ -12,6 +12,28 @@ These proposed transitions apply only after owner specification acceptance and d
 | REQ-024–027, REQ-228–250, REQ-252/253, ADR-012 | Apply M4 facts across a complete valid federated graph. Add scoped observations in the source or incomplete context, source facets, owner fields and source-pair matrix. Federated traceability JSON 0.2 and CSV (distinct header including traceability version and scope) replace single-source export shapes in these contexts. Standalone exports retain released shapes, endpoints and behavior. See TST-271 and TST-275–278. |
 | M3.2-20 next-id amendment, M3.2 init and docs | Keep next-id report 0.1 and released inspection algorithm and next-id/initializer command contracts. Introduce config 0.4 support for local inspection, accept explicit local context, reject federation targets. Ship optional federation guidance. See TST-267/268/287. |
 
+## Exact traceability supersessions
+
+In the [M4 traceability contract](m4-traceability.md#matrix-and-output-contracts), scope the following clauses to their released context or replace them only as shown. The [M5 restitution matrix](m5-federation.md#cli-traceability-restitution) is authoritative for the extension. RSP-REQ-245/247 remain the released command requirements, with the federated admissibility and delivery exceptions defined by draft RSP-REQ-299.
+
+| M4 clause | M5 transition |
+| --- | --- |
+| “rejected input/integrity or absent selected artifact exits 1 with sanitized stderr and no export” and “Prior to output, failure leaves stdout empty” | Preserve for standalone and definite query rejection. Permit a complete stdout result for source-local unavailable requests and classified incomplete project collection, including invalid source input and a required-source operational failure. A source-local external ID with unknown existence uses unavailable rather than the released absent-root assertion. |
+| “nonzero exit invalidates any received bytes” | Preserve for standalone and actual delivery failure. In federated contexts accept a complete, validated qualified result only when its explicit outcome and availability agree with its designated nonzero exit. An interrupted or malformed rendition is invalid. The no-fallback and operational-precedence clauses remain in force. |
+| “machine exports always include both” coverage summaries, and single-source JSON/CSV matrix definitions | Federated JSON 0.2 and CSV metadata carry availability explicitly. Authoritative summary values remain unavailable for local and incomplete collections. Local observations carry their own scope. Complete standalone exports keep the released fields and summaries. |
+
+TST-288 exercises the affected M4 TST-231 channel, integrity, unavailable-result and transport assertions in each applicable context. TST-271 checks that the M4 artifact-centred selector operates across a valid federation.
+
+## Portal settings and publication identity
+
+For federated generation, supersede the single selected portal options mapping of REQ-087 and the [M3 configuration](m3-configuration.md) and [rendering](m3-rendering.md) contracts only for ownership and applicability of the source-link and resource options. Global settings come from the federation file. Source-local settings provide each source's templates and allowlist. Retain the released template safety, byte admission and resource rendering rules. TST-289/290 add multi-source applications of TST-087/088 and the existing confinement checks.
+
+For official federated publication, extend the authorized input identity under REQ-094–096, ADR-011 and IFC-005 to include the exact federation configuration byte digest for every selected configuration, independent of Git membership. Keep the existing source, generation and payload checks. The digest is authorization evidence and does not change the portable semantic preimage under REQ-093. TST-282/284 check the two identities independently.
+
+## Catalogue and format compatibility
+
+`rules` emits discovery catalogue 0.3 regardless of project context. Retained standalone validate 0.3, policies 0.2, build 0.2 and portal 0.2 use their released closed vocabularies and catalogue projections. Federation-only rule codes, provenance fields and catalogue rows occur only in federated formats, except that context-free rules discovery lists the entire installed catalogue. For standalone configuration errors use the applicable released configuration diagnostic code. A consumer of the retained formats must use their exact-version vocabulary or explicitly project the discovery catalogue onto it. It cannot infer eligible codes from the full installed list or assume equal cardinality. TST-286 verifies discovery and both format paths.
+
 Consumers accept only supported exact versions. Historical output consumers that need the old rules catalogue can pin v0.4.0. No automatic rewriting, version negotiation or compatibility promise for old executables reading config 0.4. Detailed design specifies exact schema fragments, code names and per-format serialization under these contracts. Preserve published schema files as historical format identities. Publication deployment can continue to consume previously verified outputs using the matching format and authorization.
 
 Recheck the affected assertions of M1/M2 root, graph and policy verification, M3 build/publication definitions, M3.2-20 and M4 traceability/regression definitions at implementation planning. Use released standalone obligations wherever unchanged and these new federated definitions for new contexts. Keep approved tests and evidence at their existing applicability. Any retirement or normative change to an approved definition needs independently verified successor coverage and attributable owner approval.

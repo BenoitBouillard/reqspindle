@@ -6,7 +6,7 @@ artifacts:
   status: draft
   milestone: M5
   description: ReqSpindle shall select the engineering context from the exact selected configuration version
-    and context discriminator.
+    and context discriminator, rejecting the federation directory itself as a declared source.
   relationships:
   - type: derives_from
     target: RSP-REQ-028
@@ -304,8 +304,8 @@ artifacts:
   title: Policy evaluability
   status: draft
   milestone: M5
-  description: ReqSpindle shall classify policy candidates by whether the selected context supplies the facts
-    needed for an authoritative outcome.
+  description: ReqSpindle shall apply intrinsic applicability before severity and qualify policy candidates
+    whose necessary facts are unavailable in the selected context.
   relationships:
   - type: derives_from
     target: RSP-REQ-029
@@ -562,8 +562,9 @@ artifacts:
   title: Publication authorization
   status: draft
   milestone: M5
-  description: ReqSpindle shall bind official publication to accepted engineering content and separate human
-    authorization for the verified payload.
+  description: ReqSpindle shall bind official federated publication to accepted engineering content, including
+    a digest of the exact federation configuration bytes consumed regardless of Git membership, and separate
+    human authorization for the verified payload.
   relationships:
   - type: derives_from
     target: RSP-REQ-030
@@ -594,8 +595,8 @@ artifacts:
   title: Deterministic source provenance
   status: draft
   milestone: M5
-  description: ReqSpindle shall bind source state and federation selection into deterministic outputs without
-    incidental machine data.
+  description: ReqSpindle shall bind observed source state and normalized federation selection into deterministic
+    outputs without incidental machine data or the raw federation configuration authorization digest.
   relationships:
   - type: derives_from
     target: RSP-REQ-030
@@ -624,8 +625,8 @@ artifacts:
   title: Versioned output compatibility
   status: draft
   milestone: M5
-  description: ReqSpindle shall identify each changed output contract with a distinct version and preserve
-    applicable released format families.
+  description: ReqSpindle shall version each changed machine-readable output contract while retaining the
+    released standalone format vocabularies independently of context-free rules discovery.
   relationships:
   - type: derives_from
     target: RSP-REQ-030
@@ -647,3 +648,51 @@ artifacts:
     target: RSP-UC-006
   - type: allocated_to
     target: RSP-CMP-001
+- id: RSP-REQ-299
+  type: requirement
+  title: Traceability restitution
+  status: draft
+  milestone: M5
+  description: ReqSpindle shall deliver traceability results with the prescribed context, outcome, availability,
+    channel and exit combinations.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-029
+  - type: addresses
+    target: RSP-UC-011
+  - type: allocated_to
+    target: RSP-CMP-001
+  - type: mitigates
+    target: RSP-RSK-009
+- id: RSP-REQ-300
+  type: requirement
+  title: Source-owned committed links
+  status: draft
+  milestone: M5
+  description: ReqSpindle shall use only the owning source's configured templates and observed HEAD for committed
+    links in a federated portal.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-030
+  - type: addresses
+    target: RSP-UC-018
+  - type: allocated_to
+    target: RSP-CMP-007
+  - type: mitigates
+    target: RSP-RSK-003
+- id: RSP-REQ-301
+  type: requirement
+  title: Source-owned resource authorization
+  status: draft
+  milestone: M5
+  description: ReqSpindle shall authorize a federated portal resource reference only with the originating
+    source's allowlist and released resource safety rules.
+  relationships:
+  - type: derives_from
+    target: RSP-REQ-028
+  - type: addresses
+    target: RSP-UC-017
+  - type: allocated_to
+    target: RSP-CMP-007
+  - type: mitigates
+    target: RSP-RSK-003

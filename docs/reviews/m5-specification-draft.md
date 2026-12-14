@@ -6,8 +6,8 @@ Draft based on `work-m5` at `bd9f5ff7607b858eba397aa8113e6783f0072f5d`. The [app
 
 | Artifact | Scope |
 | --- | --- |
-| [Detailed requirements](../requirements/m5.yaml) | RSP-REQ-255–298, 44 draft requirements with typed derivation from RSP-REQ-028–030, addresses, allocations and targeted mitigations |
-| [Acceptance definitions](../../tests/acceptance/m5.yaml) | RSP-TST-244–287, 44 draft test definitions with direct coverage of each detailed requirement and additional direct verification of the three parents |
+| [Detailed requirements](../requirements/m5.yaml) | RSP-REQ-255–301, 47 draft requirements with typed derivation from RSP-REQ-028–030, addresses, allocations and targeted mitigations |
+| [Acceptance definitions](../../tests/acceptance/m5.yaml) | RSP-TST-244–290, 47 draft test definitions with direct coverage of each detailed requirement and additional direct verification of the three parents |
 | [Federation contracts](../architecture/m5-federation.md), [ADR-013](../decisions/adr-013-federated-collection.md) | Proposed scoped evaluation, source ownership, confidentiality, authoritative handoff and publication semantics |
 | [Compatibility proposal](../architecture/m5-compatibility.md), [acceptance oracles](../verification/m5-acceptance-oracles.md) | Released applicability boundaries and synthetic inputs with specific outcomes |
 
@@ -29,13 +29,27 @@ Scope excludes hierarchical systems engineering, ApiScale adoption, verification
 | AC08 Incomplete collection | 262/263/277/280 |
 | AC09 Source policies and waivers | 264–266/270 |
 | AC10 Local ID discovery | 267 |
-| AC11 CLI consultation | 269/271 |
-| AC12 Unified portal | 272/273 |
+| AC11 CLI consultation | 269/271/288 |
+| AC12 Unified portal | 272/273/289/290 |
 | AC13 Source-local portal | 274 |
 | AC14 Cross-source coverage | 275–279 |
 | AC15 Publication conditions | 281/282 |
 | AC16 Compatibility | 244/268/285/286 |
 | AC17 Safety, resource bounds and determinism | 247–249/283/284 |
+
+## Targeted specification review correction
+
+Independent review verdict **CORRECTIONS_REQUIRED** at `125c4f90b37313095690ece0eadce184920b2d1b`. This draft addresses the findings below and awaits targeted independent re-review. M5-D01–D16 remain the functional inputs.
+
+| Finding | Disposition and trace |
+| --- | --- |
+| M5-SPEC-F01 | Addressed. Exact restitution matrix and M4 clause-level transition. REQ-299 and TST-288 cover successful authoritative/scoped results, qualified failures and transport interruption. |
+| M5-SPEC-F02 | Addressed. Source-local link templates and allowlists, federation presentation/output/publication settings. REQ-300/301 and TST-289/290 exercise separate hosts, allowlists and confined origin. |
+| M5-SPEC-F03 | Addressed. Exact consumed configuration digest is required in authorization, independent of Git membership, with separate portable generation identity. REQ-293/295 and TST-282/284. |
+| F04 | Addressed. Fixed filename and exclusive context disallow the federation directory itself as a declared source. REQ-255 and TST-244. |
+| F05 | Addressed. Direct test-ID CLI selection reaches requirements across sources and preserves cross-source targets under a source filter. REQ-282 and TST-271. |
+| F06 | Addressed. Unknown endpoint-dependent intrinsic applicability precedes off. A known true intrinsic gate permits off to short circuit the condition. REQ-275 and TST-264. |
+| F07 | Addressed. Context-free rules 0.3 discovery and exact-version standalone report vocabularies have independent cardinalities. REQ-297 and TST-286. |
 
 ## Review decisions
 
@@ -57,12 +71,12 @@ All numeric entries refer to `RSP-REQ` IDs. The test mapping below is independen
 | M5-D08 | 270, 272, 273, 274, 275, 288, 291 |
 | M5-D09 | 256, 275, 276, 277, 281 |
 | M5-D10 | 278 |
-| M5-D11 | 255, 268, 274, 278, 279, 280, 281, 282 |
-| M5-D12 | 264, 267, 272, 283, 284, 285 |
-| M5-D13 | 282, 285, 286, 287, 288, 289, 290 |
+| M5-D11 | 255, 268, 274, 278, 279, 280, 281, 282, 299 |
+| M5-D12 | 264, 267, 272, 283, 284, 285, 300, 301 |
+| M5-D13 | 282, 285, 286, 287, 288, 289, 290, 299 |
 | M5-D14 | 285, 291, 292, 293, 294, 295 |
 | M5-D15 | 255, 278, 290, 296, 297 |
-| M5-D16 | 258, 260, 294, 295, 298 |
+| M5-D16 | 258, 260, 294, 295, 298, 299, 300, 301 |
 
 ## Requirement to acceptance definition mapping
 
@@ -112,8 +126,11 @@ All numeric entries refer to `RSP-REQ` IDs. The test mapping below is independen
 | RSP-REQ-296 | RSP-TST-285 | Standalone compatibility | — |
 | RSP-REQ-297 | RSP-TST-286 | Versioned output compatibility | — |
 | RSP-REQ-298 | RSP-TST-287 | Federation user documentation | — |
+| RSP-REQ-299 | RSP-TST-288 | Traceability restitution | — |
+| RSP-REQ-300 | RSP-TST-289 | Source-owned committed links | — |
+| RSP-REQ-301 | RSP-TST-290 | Source-owned resource authorization | — |
 
-## Engineering collection validation
+## Initial draft engineering collection validation
 
 On Codex Cloud Linux x86_64 with Python 3.12.14, installed ReqSpindle 0.4.0 in an isolated virtual environment. Verified the remote tag `v0.4.0` peels to `c49e03b7f28cfd133aa9cf4b1ed8017d93e5275b` and that the validator source, packaging and schemas are identical at the M5 input revision. Ran `reqspindle --version` and `reqspindle validate --project <ordinary-clone> --format json` on the clean input revision and again with the three new engineering artifact files in the same clone. The comparison used the released standalone engineering config.
 
@@ -125,3 +142,14 @@ On Codex Cloud Linux x86_64 with Python 3.12.14, installed ReqSpindle 0.4.0 in a
 Compared diagnostic identities as multisets using explicit rule identities when present and code, artifact and canonical logical locations otherwise. Introduced, removed and retained sets were all empty. No diagnostics were omitted. The 504 existing records matched exactly by ID and content. Effective policies and waivers matched. Approved direct coverage remained 199/199. The 44 new draft requirements have 44 direct draft acceptance definitions. Four additional verifies links cover all three draft parents, for 48 links total. This structural coverage does not count towards approved M4 coverage or establish execution results.
 
 The released validator checks the engineering collection and typed links. Proposed M5 behavior and schemas await later verification. No software or browser acceptance tests were run in this specification phase.
+
+## Targeted correction engineering validation
+
+Ran the installed ReqSpindle 0.4.0 validator on Codex Cloud Linux x86_64 with Python 3.12.14. Used an ordinary clone of the reviewed revision and the same clone with the corrected engineering artifact files. The command was `reqspindle validate --project <ordinary-clone> --format json`.
+
+| Snapshot | Exit | Files | Records | Integrity and evaluation | Diagnostic identities |
+| --- | ---: | ---: | ---: | --- | --- |
+| Clean `125c4f90b37313095690ece0eadce184920b2d1b` | 0 | 35 | 593 | Valid, complete, compliant | None |
+| Reviewed revision with corrected requirements and test definitions | 0 | 35 | 599 | Valid, complete, compliant | None |
+
+Compared diagnostic multisets by explicit rule identity or code, artifact and canonical logical locations. No identities were introduced, removed or retained, and no diagnostics were omitted. Effective policies, waivers and approved direct coverage (199/199) are unchanged. The record delta is six added and eleven revised draft records. All 47 detailed requirements and all three parent requirements have direct draft acceptance definitions, with 51 typed verifies links. The acceptance scenarios remain unexecuted.
