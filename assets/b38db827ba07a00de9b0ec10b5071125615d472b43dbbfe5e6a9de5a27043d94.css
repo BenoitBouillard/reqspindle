@@ -663,3 +663,35 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 .health-explorer .health-group { text-align: start; }
 .health-explorer .catalogue-toolbar > label:has(select) { flex: 0 1 auto; }
 .health-explorer .catalogue-toolbar select { max-inline-size: 100%; }
+
+.trace-filters, .trace-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: .75rem;
+  margin-block: 1rem;
+}
+.trace-filters label {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: start;
+  gap: .25rem;
+}
+.trace-filters details {
+  flex: 1 1 100%;
+}
+.trace-filters details label {
+  margin: .5rem;
+}
+.trace-filters input, .trace-filters textarea {
+  max-inline-size: 100%;
+}
+.table-scroll {
+  overflow: auto;
+  max-inline-size: 100%;
+  margin-block: .75rem;
+}
+.table-scroll th, .table-scroll td {
+  min-inline-size: 8rem;
+  vertical-align: top;
+}
