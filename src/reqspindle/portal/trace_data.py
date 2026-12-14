@@ -147,6 +147,8 @@ def verify_trace(semantic, locators, root, read):
             if first > last or (prior is not None and prior >= (LANE_ORDER[lane], first)):
                 raise ValueError("Traceability ranges are unordered or overlapping")
             prior = LANE_ORDER[lane], last
+        for entry in entries:
+            lane, first, last = entry["lane"], entry["first"], entry["last"]
             if children:
                 visit(entry, (lane, first, last))
                 continue
