@@ -20,7 +20,7 @@ from .static import render_status_pages
 
 
 @contextmanager
-def open_output(root, engineering, value):
+def open_output(root, engineering, value, *, protect=None):
     path = Path(value)
     if not path.is_absolute():
         path = root.path / path
@@ -30,10 +30,12 @@ def open_output(root, engineering, value):
         parts = path.relative_to(root.path).parts
         if parts[0] == "reqspindle.yaml" or any(
             all(fnmatchcase(part, pattern) for part, pattern in zip(parts, rule))
-            for rule in engineering.includes
+            for rule in (engineering.includes if engineering else ())
         ):
             raise UnsafeDestination("Destination overlaps possible engineering inputs")
     with lock_existing_parent(path) as plan, ExitStack() as stack:
+        if protect is not None:
+            protect(path, plan)
         current = plan.anchor
         for ancestor in plan.ancestors:
             if (ancestor.path.is_relative_to(root.path) and ancestor.path != root.path
@@ -46,6 +48,9 @@ def open_output(root, engineering, value):
             current = stack.enter_context(current.directory(name))
         writer = PosixStageWriter(current)
         yield writer
+        if protect is not None:
+            plan.recheck()
+            protect(path, plan)
 
 
 def generate(writer, normalized, *, media=None):

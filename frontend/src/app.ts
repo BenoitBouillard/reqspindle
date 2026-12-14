@@ -66,7 +66,9 @@ async function main(parent: HTMLElement) {
   const data = await openPortalData(page, { path: bootstrap, size: Number(bootstrapSize), sha256: bootstrapSha256, generation });
   if (data.bootstrap.mode === "diagnostic_only" && !["diagnostics", "rules", "waivers"].includes(view)) return;
   if (view === "traceability") {
-    traceabilityView(parent, data, page, artifact, root.toolVersion ?? "", Number(root.pageSize));
+    if (data.bootstrap.traceability_index) {
+      traceabilityView(parent, data, page, artifact, root.toolVersion ?? "", Number(root.pageSize));
+    }
     return;
   }
   const graph = ["graph", "decomposition"].includes(view);
@@ -74,7 +76,9 @@ async function main(parent: HTMLElement) {
     view === "rules" ? ["rule"] : view === "waivers" ? ["waiver", "artifact", "diagnostic", "rule"] :
     ["artifact", "adjacency", "diagnostic"]);
   const { documents, incomplete } = await load(data, kinds);
-  const artifacts = documents.filter(row => row.kind === "artifact").flatMap(row => list(row.records).map(item => object(object(item).record)));
+  const entries = documents.filter(row => row.kind === "artifact").flatMap(row => list(row.records).map(object));
+  const artifacts = entries.map(row => object(row.record));
+  const owners = new Map(entries.map(row => [text(object(row.record).id), text(object(row.location).source)]));
   const availableArtifacts = new Map(artifacts.map(row => [text(row.id), row]));
   const availableIds = new Set(availableArtifacts.keys());
   const edges = documents.filter(row => row.kind === "adjacency").flatMap(row => list(row.tuples).map(item => {
@@ -85,6 +89,7 @@ async function main(parent: HTMLElement) {
     const visibleEdges = view === "decomposition" ? edges.filter(edge => edge.type === "derives_from") : edges;
     const nodes = artifacts.map(row => ({
       id: text(row.id), title: text(row.title), type: text(row.type), lifecycle: text(row.status),
+      ...(data.bootstrap.schema_version === "0.3" && {owner: owners.get(text(row.id)) ?? ""}),
     }));
     const renderer: typeof import("./graph-canvas.ts") | null = view === "graph" && graphAsset
       ? await import(new URL(graphAsset, page).href).catch(() => null) : null;
@@ -106,6 +111,9 @@ async function main(parent: HTMLElement) {
     const facets = relatedFacets.get(id) ?? {};
     (facets[key] ??= []).push(value);
     relatedFacets.set(id, facets);
+  }
+  if (data.bootstrap.schema_version === "0.3") {
+    for (const [id, source] of owners) facet(id, "Source", source);
   }
   for (const {source, target, type} of edges) {
     facet(source, "Outgoing relationship", type + " · " + target);
@@ -145,7 +153,8 @@ async function main(parent: HTMLElement) {
     const record = fact ? {...row, direct_coverage: direct!, eligible_tests: fact.eligible_test_count!,
       missing_coverage: reason || (fact.assessed ? "None" : "Outside approved population")} : row;
     return {id, title, record, url: artifact(id), facets,
-      fields: [id, title, strings(row.tags).join(" "), ...authored.flatMap(([, value]) => strings(value))]};
+      fields: [id, title, owners.get(id) ?? "", strings(row.tags).join(" "),
+        ...authored.flatMap(([, value]) => strings(value))]};
   });
   const validation = object(object(data.bootstrap.facts).validation);
   const restitution = object(validation.restitution);

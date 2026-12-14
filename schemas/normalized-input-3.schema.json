@@ -1,0 +1,184 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reqspindle.invalid/schema/normalized-input-3.schema.json",
+  "type": "object",
+  "properties": {
+    "input_version": {
+      "const": 3
+    },
+    "mode": {
+      "$ref": "https://reqspindle.invalid/planning/m4/normalized-input-2.schema.json#/properties/mode"
+    },
+    "evaluation": {
+      "$ref": "https://reqspindle.invalid/planning/m4/normalized-input-2.schema.json#/properties/evaluation"
+    },
+    "qualified_restitution": {
+      "$ref": "https://reqspindle.invalid/planning/m4/normalized-input-2.schema.json#/properties/qualified_restitution"
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "project": {
+          "$ref": "https://reqspindle.invalid/planning/m4/normalized-input-2.schema.json#/properties/provenance/properties/project"
+        },
+        "project_id": {
+          "$ref": "https://reqspindle.invalid/planning/m4/normalized-input-2.schema.json#/properties/provenance/properties/project_id"
+        },
+        "cleanliness": {
+          "$ref": "https://reqspindle.invalid/planning/m4/normalized-input-2.schema.json#/properties/provenance/properties/cleanliness"
+        },
+        "sources": {
+          "$ref": "https://reqspindle.invalid/schema/report-0.4.schema.json#/properties/sources"
+        }
+      },
+      "required": [
+        "project",
+        "project_id",
+        "cleanliness",
+        "sources"
+      ],
+      "additionalProperties": false
+    },
+    "graph": {
+      "$ref": "https://reqspindle.invalid/planning/m4/normalized-input-2.schema.json#/properties/graph"
+    },
+    "catalogue": {
+      "$ref": "https://reqspindle.invalid/schema/rules-0.3.schema.json#/properties/rules"
+    },
+    "settings": {
+      "$ref": "https://reqspindle.invalid/planning/m4/normalized-input-2.schema.json#/properties/settings"
+    },
+    "waivers": {
+      "$ref": "https://reqspindle.invalid/planning/m4/normalized-input-2.schema.json#/properties/waivers"
+    },
+    "results": {
+      "$ref": "https://reqspindle.invalid/planning/m4/normalized-input-2.schema.json#/properties/results"
+    },
+    "diagnostics": {
+      "$ref": "https://reqspindle.invalid/schema/report-0.4.schema.json#/properties/diagnostics"
+    },
+    "diagnostic_scope": {
+      "$ref": "https://reqspindle.invalid/planning/m4/normalized-input-2.schema.json#/properties/diagnostic_scope"
+    },
+    "waiver_usage": {
+      "$ref": "https://reqspindle.invalid/planning/m4/normalized-input-2.schema.json#/properties/waiver_usage"
+    },
+    "portal_options": {
+      "$ref": "https://reqspindle.invalid/planning/m4/normalized-input-2.schema.json#/properties/portal_options"
+    },
+    "resources": {
+      "$ref": "https://reqspindle.invalid/planning/m4/normalized-input-2.schema.json#/properties/resources"
+    },
+    "coverage": {
+      "$ref": "https://reqspindle.invalid/planning/m4/normalized-input-2.schema.json#/properties/coverage"
+    },
+    "coverage_policy": {
+      "$ref": "https://reqspindle.invalid/planning/m4/normalized-input-2.schema.json#/properties/coverage_policy"
+    },
+    "traceability_facts": {
+      "$ref": "https://reqspindle.invalid/planning/m4/normalized-input-2.schema.json#/properties/traceability_facts"
+    },
+    "federation": {
+      "type": "object",
+      "properties": {
+        "context": {
+          "$ref": "https://reqspindle.invalid/schema/report-0.4.schema.json#/properties/context"
+        },
+        "collection_complete": {
+          "$ref": "https://reqspindle.invalid/schema/report-0.4.schema.json#/properties/collection_complete"
+        },
+        "dependencies": {
+          "$ref": "https://reqspindle.invalid/schema/report-0.4.schema.json#/properties/dependencies"
+        },
+        "edge_states": {
+          "$ref": "https://reqspindle.invalid/schema/report-0.4.schema.json#/properties/edge_states"
+        },
+        "observed_edges": {
+          "$ref": "https://reqspindle.invalid/schema/report-0.4.schema.json#/properties/observed_edges"
+        },
+        "source_options": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "file_url": {
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "revision_url": {
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "resources": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "include": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "file_url",
+              "revision_url",
+              "resources",
+              "include"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "context",
+        "collection_complete",
+        "dependencies",
+        "edge_states",
+        "observed_edges",
+        "source_options"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "input_version",
+    "mode",
+    "evaluation",
+    "qualified_restitution",
+    "provenance",
+    "graph",
+    "catalogue",
+    "settings",
+    "waivers",
+    "results",
+    "diagnostics",
+    "diagnostic_scope",
+    "waiver_usage",
+    "portal_options",
+    "resources",
+    "coverage",
+    "coverage_policy",
+    "traceability_facts",
+    "federation"
+  ],
+  "additionalProperties": false
+}

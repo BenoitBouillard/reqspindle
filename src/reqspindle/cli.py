@@ -159,39 +159,47 @@ def dispatch(options, parser, trace):
 
     if options.command == "build":
         from .build import BuildRequest, build_project
-        from .build_result import render_text
+        from .build_result import encode_result, render_text
         from .portal.options import PortalOverrides
 
         request = BuildRequest(options.project or Path("."),
                                PortalOverrides(options.output_dir, options.publication_policy,
                                                options.require_clean), bool(options.require_publishable))
         return build_project(request, raw_stdout,
-                             encode=render_json if options.format == "json" else render_text)
+                             encode=encode_result if options.format == "json" else render_text)
 
     from .evaluation import Evaluation
     from .engine import SourceSelectionError
     from .federated_report import encode as versioned_json
     from .restitution import discovery_report, render_m2_text, validation_report
 
-    encode = versioned_json if options.format == "json" else render_m2_text
+    def encode_json(payload):
+        if "context" in payload or payload.get("rules_version") == "0.3":
+            return versioned_json(payload)
+        return render_json(payload)
+
+    encode = encode_json if options.format == "json" else render_m2_text
     if options.command == "validate":
         if options.verbose:
             encode = partial(render_m2_text, verbose=True)
         from .engine import validate_project
 
         try:
-            snapshot, cleanup_failed = validate_project(options.project or Path("."), sources)
+            project = options.project or Path(".")
+            snapshot, cleanup_failed = validate_project(project, sources) if sources else validate_project(project)
         except SourceSelectionError as exc:
             parser.error(str(exc))
-        build = partial(validation_report, snapshot, recovery=cleanup_failed, selected=sources)
-        recover = partial(validation_report, snapshot, recovery=True, selected=sources)
+        selection = {"selected": sources} if sources else {}
+        build = partial(validation_report, snapshot, recovery=cleanup_failed, **selection)
+        recover = partial(validation_report, snapshot, recovery=True, **selection)
         if cleanup_failed:
             return deliver(build, None, encode, raw_stdout)
     elif options.command == "policies":
         from .engine import inspect_policies
 
         try:
-            snapshot = inspect_policies(options.project or Path("."), sources)
+            project = options.project or Path(".")
+            snapshot = inspect_policies(project, sources) if sources else inspect_policies(project)
         except SourceSelectionError as exc:
             parser.error(str(exc))
         build = partial(discovery_report, "policies", snapshot, selected=sources)

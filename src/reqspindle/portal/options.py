@@ -67,6 +67,8 @@ def source_link(template, *, source, revision, path=None):
 
 def resolve_portal_options(common: CommonConfiguration, overrides: PortalOverrides):
     authored = common.document.get("portal", {})
+    if common.context == "federated-project" and {"source_links", "resources"} & authored.keys():
+        raise Problem("PORTAL_CONFIG_INVALID")
     cli = {
         key: value for key, value in {
             "output_dir": overrides.output_dir,
@@ -76,8 +78,31 @@ def resolve_portal_options(common: CommonConfiguration, overrides: PortalOverrid
         }.items() if value is not None
     }
     for candidate in (authored, cli):
-        if not PORTAL_OPTIONS.is_valid(candidate):
+        released = candidate
+        if common.context != "standalone":
+            released = {key: value for key, value in candidate.items()
+                        if key not in {"project_id", "presentation"}}
+        if not PORTAL_OPTIONS.is_valid(released):
             raise Problem("PORTAL_CONFIG_INVALID")
+    if common.context != "standalone":
+        # Authored federation presentation uses the value domains already
+        # used by the released normalized presentation fields.
+        project_id = authored.get("project_id")
+        presentation = authored.get("presentation", {})
+        if (not isinstance(presentation, dict)
+                or set(presentation) - {"theme", "page_size", "graph_nodes", "graph_edges"}
+                or "project_id" in authored and (not isinstance(project_id, str)
+                    or not re.fullmatch(r"[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}", project_id))):
+            raise Problem("PORTAL_CONFIG_INVALID")
+        limits = {"page_size": (10, 250), "graph_nodes": (2, 500), "graph_edges": (1, 1500)}
+        for key, value in presentation.items():
+            if key == "theme":
+                valid = value in ("system", "light", "dark")
+            else:
+                minimum, maximum = limits[key]
+                valid = type(value) is int and minimum <= value <= maximum
+            if not valid:
+                raise Problem("PORTAL_CONFIG_INVALID")
     from .media import allowed_path
 
     if not all(allowed_path(path) for path in authored.get("resources", {}).get("include", ())):

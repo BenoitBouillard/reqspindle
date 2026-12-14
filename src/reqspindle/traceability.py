@@ -395,15 +395,15 @@ def command(options, scope, write, error):
     project = options.project or Path(".")
     try:
         sources = getattr(options, "source", None) or ()
-        selected = validate_project(project, sources) if sources else validate_project(project)
+        if options.matrix == SOURCE_MATRIX:
+            selected = validate_project(project, sources, federation_only=True)
+        else:
+            selected = validate_project(project, sources) if sources else validate_project(project)
         snapshot, cleanup_failed = selected
         if snapshot.federation is not None and not cleanup_failed:
             from .federated_trace import deliver_query
 
             return deliver_query(snapshot, options, scope, project, write, error)
-        if options.matrix == SOURCE_MATRIX and not cleanup_failed and snapshot.configuration is not None:
-            error("Select a federated project or source for the source-verification matrix.")
-            return 2
         if cleanup_failed or snapshot.operational:
             error("Traceability could not complete project evaluation.")
             return 2

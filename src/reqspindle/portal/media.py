@@ -2,6 +2,7 @@
 
 from base64 import b64encode
 from contextlib import ExitStack
+from dataclasses import dataclass
 from hashlib import new, sha256
 from io import BytesIO
 from pathlib import PurePosixPath
@@ -49,7 +50,7 @@ def resource_route(resource):
     return f'media/{resource["sha256"]}.{EXTENSIONS[resource["media_type"]]}'
 
 
-def _read(root, path):
+def _read(root, path, limit=MAX_BYTES):
     with ExitStack() as stack:
         current = root
         *parents, leaf = path.split("/")
@@ -58,9 +59,9 @@ def _read(root, path):
             if current.contains(".git"):
                 raise Problem("PATH_UNSAFE")
         stream, info = stack.enter_context(current.file(leaf))
-        if not 0 < info.st_size <= MAX_BYTES:
+        if not 0 < info.st_size <= min(MAX_BYTES, limit):
             raise ValueError("Invalid raster size")
-        data = stream.read(MAX_BYTES + 1)
+        data = stream.read(min(MAX_BYTES, limit) + 1)
         if len(data) != info.st_size:
             raise ValueError("Raster size changed")
         return data
@@ -75,7 +76,12 @@ def _validate(data, kind):
         image.load()
 
 
-def collect(root, report, allowed):
+@dataclass
+class MediaBudget:
+    consumed: int = 0
+
+
+def collect(root, report, allowed, *, budget=None):
     graph = report["graph"]
     if not graph or not allowed:
         return {}, []
@@ -98,8 +104,10 @@ def collect(root, report, allowed):
         try:
             if not kind:
                 raise ValueError("Unsupported raster type")
-            data = _read(root, path)
-            if total + len(data) > MAX_TOTAL:
+            data = _read(root, path) if budget is None else _read(root, path, MAX_TOTAL - budget.consumed)
+            if budget is not None:
+                budget.consumed += len(data)
+            elif total + len(data) > MAX_TOTAL:
                 raise ValueError("Raster budget exceeded")
             _validate(data, kind)
         except (OSError, ValueError, SyntaxError, EOFError, StructError, Problem, Image.DecompressionBombError):

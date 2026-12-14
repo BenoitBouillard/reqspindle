@@ -123,11 +123,16 @@ def evaluate_graph(run):
     policy_graph = PolicyGraph(graph)
     for key, source in federation.sources.items():
         usage = []
-        rows, _, _ = evaluate_policies(
+        rows, ledger, _ = evaluate_policies(
             policy_graph, run, coverage, configuration=source.config, owner=key,
             external=external, usage=usage,
         )
         source.policy_results = rows
         source.waiver_usage = tuple(usage)
+        source.coverage_policy = ledger
     if not local:
         run.graph, run.coverage = graph, coverage
+        run.coverage_policy = tuple(sorted(
+            (row for source in federation.sources.values() for row in source.coverage_policy),
+            key=lambda row: row["requirement_id"],
+        ))

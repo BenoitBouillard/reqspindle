@@ -145,6 +145,8 @@ export function graphView(parent: HTMLElement, { nodes, edges, page, hierarchy, 
   }
   edges.sort(compareEdges);
   const types = [...new Set(nodes.map(node => node.type))].sort(order);
+  const owners = [...new Set(nodes.map(node => node.owner).filter((key): key is string => Boolean(key)))].sort(order);
+  const selectedOwners = new Set<string>();
   const relations = [...new Set(edges.map(edge => edge.type))].sort(order);
   const requested = page.searchParams.get("root");
   const entryRoot = requested && knownRoots.has(requested) ? requested : null;
@@ -177,14 +179,21 @@ export function graphView(parent: HTMLElement, { nodes, edges, page, hierarchy, 
   const filterSummary = disclosure("Filters");
   const artifactTypes = facet("Artifact types", types, values => update({ types: values }));
   const relationshipTypes = facet("Relationship types", relations, values => update({ relations: values }));
+  const sourcePopulation = facet("Source population", owners, values => {
+    selectedOwners.clear();
+    for (const owner of values) selectedOwners.add(owner);
+    draw();
+  });
   const endpoint = element("input"); endpoint.type = "text"; endpoint.placeholder = "Exact artifact ID";
   endpoint.addEventListener("change", () => update({ endpoint: endpoint.value.trim() }));
   const filterBody = element("div");
   filterBody.append(artifactTypes.group, relationshipTypes.group, labeled(endpoint, "Edge endpoint"));
+  if (owners.length) filterBody.append(sourcePopulation.group);
   filters.append(filterSummary, filterBody);
   const applied = element("p"); applied.className = "graph-result-note";
   const reset = action("Reset", "rotate-ccw");
   reset.addEventListener("click", () => {
+    selectedOwners.clear();
     selected = "";
     viewNotice.hidden = true;
     feedback.replaceChildren();
@@ -359,8 +368,9 @@ export function graphView(parent: HTMLElement, { nodes, edges, page, hierarchy, 
     depth.value = String(criteria.depth);
     artifactTypes.sync(criteria.types);
     relationshipTypes.sync(criteria.relations);
+    sourcePopulation.sync([...selectedOwners]);
     endpoint.value = criteria.endpoint;
-    const filterCount = criteria.types.length + criteria.relations.length + Number(!!criteria.endpoint);
+    const filterCount = criteria.types.length + criteria.relations.length + selectedOwners.size + Number(!!criteria.endpoint);
     filterSummary.lastChild!.textContent = filterCount ? `Filters (${filterCount})` : "Filters";
     applied.textContent = [
       criteria.types.length ? `Artifacts: ${criteria.types.join(", ")}` : "",
@@ -386,6 +396,8 @@ export function graphView(parent: HTMLElement, { nodes, edges, page, hierarchy, 
     const explored = explore(edges, criteria.roots, criteria.direction, criteria.depth, "", hierarchy ? new Set() : closed,
       edge => (!relations.size || relations.has(edge.type)) &&
         (!criteria.endpoint || edge.source === criteria.endpoint || edge.target === criteria.endpoint) &&
+        (!selectedOwners.size || selectedOwners.has(metadata.get(edge.source)?.owner ?? "") ||
+          selectedOwners.has(metadata.get(edge.target)?.owner ?? "")) &&
         acceptsArtifact(edge.source) && acceptsArtifact(edge.target), new Set(criteria.extended));
     const hierarchyResult = hierarchy
       ? decompose(explored, criteria.roots, criteria.direction, criteria.depth, criteria.closeByDefault, closed) : null;

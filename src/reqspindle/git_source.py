@@ -123,7 +123,7 @@ def inspect_config(git, metadata, temporary):
     return settings, config.get("core.symlinks", "true").lower() != "false"
 
 
-def populate_index_snapshot(root, mirror, tracked, symlinks, *, deferred=None):
+def populate_index_snapshot(root, mirror, tracked, symlinks, *, deferred=None, observed=None):
     """Project names and Git-relevant bytes into a disposable worktree.
 
     Untracked files only need their names, except ignore/attribute files.
@@ -139,6 +139,8 @@ def populate_index_snapshot(root, mirror, tracked, symlinks, *, deferred=None):
                 continue
             logical = "/".join((*prefix, name))
             info = directory.stat(name)
+            if observed is not None:
+                observed[logical] = stat_signature(info)
             destination = target / name
             mode = tracked.get(logical)
             if unsafe_stat(info):
@@ -304,13 +306,19 @@ class PreparedSource:
         self.commit = commit
         self.pending = {}
         self.captured = {}
+        self.observed = {}
         tracked = tracked_paths(git, args)
         self.nested, self.changed = populate_index_snapshot(
-            root, mirror, tracked, symlinks, deferred=self.pending,
+            root, mirror, tracked, symlinks, deferred=self.pending, observed=self.observed,
         )
         self.eligible = eligible_paths(git, args, tracked)
-        ref = git(*args, "symbolic-ref", "--short", "-q", "HEAD", accepts=(0, 1))
-        self.branch = ref.stdout.rstrip(b"\n").decode("utf-8") if ref.returncode == 0 else None
+        ref = git(*args, "symbolic-ref", "--no-recurse", "-q", "HEAD", accepts=(0, 1))
+        self.branch = None
+        if ref.returncode == 0:
+            branch = ref.stdout.rstrip(b"\n").decode("utf-8")
+            if not branch.startswith("refs/heads/"):
+                raise Problem("GIT_INSPECTION_FAILED")
+            self.branch = branch.removeprefix("refs/heads/")
 
     def capture(self, logical, raw, info):
         if logical not in self.pending:
@@ -343,8 +351,62 @@ class PreparedSource:
                     destination.chmod(0o755 if info.st_mode & stat.S_IXUSR else 0o644)
         return workspace_status(self.git, self.args, self.changed)
 
+def verify_observations(root, observed):
+    """Recheck the worktree facts without reading selected artifact contents."""
+    seen = set()
+
+    def visit(directory, prefix=""):
+        for name in directory.names():
+            if name.casefold() == ".git":
+                continue
+            path = prefix + name
+            info = directory.stat(name)
+            if observed.get(path) != stat_signature(info):
+                raise Problem("INPUT_UNREADABLE")
+            seen.add(path)
+            if stat.S_ISDIR(info.st_mode) and not unsafe_stat(info):
+                with directory.directory(name) as child:
+                    if not child.contains(".git"):
+                        visit(child, path + "/")
+
+    visit(root)
+    if seen != observed.keys():
+        raise Problem("INPUT_UNREADABLE")
+
+
+def git_binding(root):
+    """Observe metadata associations that can change the captured Git state."""
+    observed = {}
+
+    def visit(directory, prefix):
+        for name in sorted(directory.names()):
+            info = directory.stat(name)
+            path = prefix + name
+            observed[path] = stat_signature(info)
+            if stat.S_ISDIR(info.st_mode) and not unsafe_stat(info):
+                with directory.directory(name) as child:
+                    visit(child, path + "/")
+
+    with root.directory(".git") as metadata:
+        observed[".git"] = metadata.identity()
+        for name in ("config", "HEAD", "index", "packed-refs", "shallow", "refs"):
+            if not metadata.contains(name):
+                continue
+            info = metadata.stat(name)
+            observed[name] = stat_signature(info)
+            if name == "refs":
+                with metadata.directory(name) as refs:
+                    visit(refs, "refs/")
+    return observed
+
 
 @contextmanager
 def prepare(root):
+    # Let the released inspection classify unsupported worktree types.
+    before = git_binding(root) if root.contains(".git") and stat.S_ISDIR(root.stat(".git").st_mode) else None
     with _isolated_git(root) as (git, args, mirror, commit, symlinks):
-        yield PreparedSource(root, git, args, mirror, commit, symlinks)
+        prepared = PreparedSource(root, git, args, mirror, commit, symlinks)
+        if git_binding(root) != before:
+            raise Problem("GIT_INSPECTION_FAILED")
+        prepared.metadata_binding = before
+        yield prepared

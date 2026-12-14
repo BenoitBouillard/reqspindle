@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reqspindle.invalid/schema/portal-manifest-0.2.schema.json",
+  "type": "object",
+  "properties": {
+    "kind": {
+      "$ref": "https://reqspindle.invalid/planning/m3/portal-manifest-0.1.schema.json#/properties/kind"
+    },
+    "manifest_version": {
+      "const": "0.2"
+    },
+    "generator_version": {
+      "$ref": "https://reqspindle.invalid/planning/m3/portal-manifest-0.1.schema.json#/properties/generator_version"
+    },
+    "generation_id": {
+      "$ref": "https://reqspindle.invalid/planning/m3/portal-manifest-0.1.schema.json#/properties/generation_id"
+    },
+    "content_fingerprint": {
+      "$ref": "https://reqspindle.invalid/planning/m3/portal-manifest-0.1.schema.json#/properties/content_fingerprint"
+    },
+    "ownership": {
+      "$ref": "https://reqspindle.invalid/planning/m3/portal-manifest-0.1.schema.json#/properties/ownership"
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "project": {
+          "$ref": "https://reqspindle.invalid/planning/m4/normalized-input-2.schema.json#/properties/provenance/properties/project"
+        },
+        "project_id": {
+          "$ref": "https://reqspindle.invalid/planning/m4/normalized-input-2.schema.json#/properties/provenance/properties/project_id"
+        },
+        "cleanliness": {
+          "$ref": "https://reqspindle.invalid/planning/m4/normalized-input-2.schema.json#/properties/provenance/properties/cleanliness"
+        },
+        "sources": {
+          "$ref": "https://reqspindle.invalid/schema/report-0.4.schema.json#/properties/sources"
+        }
+      },
+      "required": [
+        "project",
+        "project_id",
+        "cleanliness",
+        "sources"
+      ],
+      "additionalProperties": false
+    },
+    "inventory": {
+      "$ref": "https://reqspindle.invalid/planning/m3/portal-manifest-0.1.schema.json#/properties/inventory"
+    },
+    "resources": {
+      "$ref": "https://reqspindle.invalid/planning/m3/portal-manifest-0.1.schema.json#/properties/resources"
+    },
+    "generation_proof": {
+      "$ref": "https://reqspindle.invalid/planning/m3/portal-manifest-0.1.schema.json#/properties/generation_proof"
+    },
+    "context": {
+      "$ref": "https://reqspindle.invalid/schema/report-0.4.schema.json#/properties/context"
+    }
+  },
+  "required": [
+    "kind",
+    "manifest_version",
+    "generator_version",
+    "generation_id",
+    "content_fingerprint",
+    "ownership",
+    "provenance",
+    "inventory",
+    "resources",
+    "generation_proof",
+    "context"
+  ],
+  "additionalProperties": false
+}

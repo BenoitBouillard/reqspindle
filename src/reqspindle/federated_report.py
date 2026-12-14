@@ -42,21 +42,12 @@ def observed_edges(graph):
     ]
 
 
-def reports(command, snapshot, diagnostics, recovery, selected=()):
+def reports(command, snapshot, diagnostics, recovery, selected=(), *, shown=None):
     federation = snapshot.federation
     common = federation.common
     engineering = command == "validate"
     version_key = "report_version" if engineering else "policies_version"
     code = 2 if recovery or snapshot.operational else int(snapshot.errors > 0)
-    displayed = diagnostics
-    if selected and engineering and not recovery:
-        wanted = set(selected)
-        displayed = []
-        for item in diagnostics:
-            primary = (item["location"] or {}).get("source")
-            implicated = {loc["source"] for loc in item["related_locations"]}
-            if primary is None or primary in wanted or wanted & implicated:
-                displayed.append(item)
     detected = len(snapshot.diagnostics) + int(recovery)
     payload = {
         version_key: "0.4" if engineering else "0.3", "tool_version": version("reqspindle"),
@@ -64,7 +55,7 @@ def reports(command, snapshot, diagnostics, recovery, selected=()):
         "project": common.document["project"], "selection": sorted(set(selected)),
         "sources": [source_report(source, engineering=engineering)
                     for key, source in federation.sources.items() if engineering or not selected or key in selected],
-        "diagnostics": displayed,
+        "diagnostics": diagnostics if shown is None else shown,
         "diagnostics_complete": detected == len(diagnostics),
         "diagnostic_counts": {"detected": detected, "exported": len(diagnostics),
                               "omitted": detected - len(diagnostics)},

@@ -8,6 +8,7 @@ import type { PortalData } from "./trace-reader.ts";
 
 const TEST = "requirement-to-test";
 const ALLOCATION = "requirement-to-allocation";
+const SOURCE = "source-verification";
 const populationFields = ["namespace", "milestone", "tag", "allocated_to", "addresses"] as const;
 const targetFields = ["status", "method", "level", "id", "type"] as const;
 const statuses = ["draft", "in_review", "approved", "obsolete"];
@@ -16,6 +17,9 @@ const HEADER = ["record_kind", "metadata", "requirement_id", "requirement_title"
   "assessed", "direct_covered", "descendant_covered", "descendant_assessed", "descendant_percent",
   "target_count", "target_visibility", "target_id", "target_title", "target_type", "target_status",
   "target_method", "target_level", "target_eligible"];
+const FEDERATED_HEADER = ["traceability_version", "record", "scope", "outcome", "collection_complete",
+  "projection", "coverage", "records", "requirement_id", "requirement_source", "target_id",
+  "target_source", "relationship", "count", "details"];
 
 const ordered = (values: string[]) => [...new Set(values)].sort(order);
 const numeric = (value: number) => JsonNumber.fromToken(String(value));
@@ -23,7 +27,7 @@ const encoder = new TextEncoder();
 const decoder = new TextDecoder();
 const json = (value: JsonValue) => decoder.decode(canonicalJson(value)).slice(0, -1);
 
-function parseScope(parameters: URLSearchParams) {
+function parseScope(parameters: URLSearchParams, ownerKeys: readonly string[] = []) {
   function one(key: string) {
     const values = parameters.getAll(key);
     if (values.length > 1) throw new TypeError("Repeated single-valued scope option");
@@ -37,7 +41,8 @@ function parseScope(parameters: URLSearchParams) {
   const matrix = one("matrix") ?? TEST;
   const id = one("id");
   const expansion = one("include_descendants");
-  if (![TEST, ALLOCATION].includes(matrix) || id !== null && !selectors.test(id) ||
+  if (!(ownerKeys.length ? [TEST, ALLOCATION, SOURCE] : [TEST, ALLOCATION]).includes(matrix) ||
+      id !== null && !selectors.test(id) ||
       expansion !== null && (expansion !== "true" || !id)) throw new TypeError("Invalid traceability scope");
   const population = {
     namespace: facet("namespace", value => /^[A-Z][A-Z0-9]*$/u.test(value)),
@@ -59,13 +64,15 @@ function parseScope(parameters: URLSearchParams) {
     id: facet("target.id", value => selectors.test(value) && /-(CMP|IFC)-/u.test(value)),
     type: facet("target.type", value => ["component", "interface"].includes(value)),
   };
-  if (matrix === TEST ? targets.id.length || targets.type.length : targets.method.length || targets.level.length) {
+  if (matrix !== ALLOCATION ? targets.id.length || targets.type.length : targets.method.length || targets.level.length) {
     throw new TypeError("Target filter does not apply to this matrix");
   }
-  const filtered = Boolean(id || rows.search || Object.values(population).some(items => items.length)
+  const sources = facet("source", value => ownerKeys.includes(value));
+  const filtered = Boolean(id || sources.length || rows.search || Object.values(population).some(items => items.length)
     || rows.status.length || rows.coverage.length || Object.values(targets).some(items => items.length));
   return {matrix, scope: {kind: filtered ? "filtered" : "complete", id,
-    include_descendants: expansion === "true", population, rows, targets}};
+    include_descendants: expansion === "true", population, rows, targets,
+    ...(ownerKeys.length && {sources})}};
 }
 
 type Selection = ReturnType<typeof parseScope>;
@@ -120,7 +127,10 @@ class Coverage {
 
 class Projection {
   private selected: Set<number> | undefined;
-  constructor(private reader: TraceReader, private selection: Selection) {}
+  constructor(private reader: TraceReader, private selection: Selection,
+              private owners: ReadonlyMap<string, string> = new Map()) {}
+
+  owner(id: string) { return this.owners.get(id.split("-")[0]!) ?? ""; }
 
   async open() {
     await this.reader.open();
@@ -154,6 +164,8 @@ class Projection {
       if (record.type !== "requirement" || !/-REQ-/u.test(text(record.id))) {
         throw new TypeError("Requirement ordinal has an invalid artifact type");
       }
+      const owner = this.owner(text(record.id));
+      if (this.selection.scope.sources?.length && !this.selection.scope.sources.includes(owner)) continue;
       const edges = Array.isArray(record.relationships) ? record.relationships.map(object) : [];
       const links = (kind: string) => edges.filter(edge => edge.type === kind).map(edge => text(edge.target));
       const values = {
@@ -178,7 +190,7 @@ class Projection {
   }
 
   async *targets(position: number): AsyncGenerator<{target: Target; visible: boolean}> {
-    const test = this.selection.matrix === TEST;
+    const test = this.selection.matrix !== ALLOCATION;
     const lane = test ? "verifies" : "allocates";
     const filters = this.selection.scope.targets;
     let previous = "";
@@ -193,7 +205,7 @@ class Projection {
       if (test && link.eligible !== (record.status === "approved")) throw new TypeError("Invalid test eligibility");
       const value = {id, title: record.title!, type, status: record.status!,
         method: test ? record.method! : null, level: test ? record.level! : null,
-        eligible: test ? link.eligible! : null};
+        eligible: test ? link.eligible! : null, ...(this.owners.size && {source: this.owner(id)})};
       const visible = targetFields.every(key => !filters[key].length || filters[key].includes(text(value[key])));
       yield {target: {position: targetPosition, value}, visible};
     }
@@ -201,7 +213,7 @@ class Projection {
 
   async countTargets(row: Row) {
     let count = 0;
-    for await (const _ of this.reader.rows(this.selection.matrix === TEST ? "verifies" : "allocates", row.position)) count++;
+    for await (const _ of this.reader.rows(this.selection.matrix === ALLOCATION ? "allocates" : "verifies", row.position)) count++;
     return count;
   }
 }
@@ -280,6 +292,53 @@ function heading(value: JsonObject) {
   return percent === null ? "Not applicable" : `${ordinal(value.covered)}/${ordinal(value.assessed)} (${text(percent)}%)`;
 }
 
+async function federationBlob(projection: Projection, metadata: JsonObject, format: "csv" | "json",
+                              signal: AbortSignal, pairs: JsonObject[], expectedRows: number, expectedTargets: number) {
+  const grouped = metadata.matrix === SOURCE;
+  const requirements: JsonObject[] = [];
+  let visibleTargets = 0;
+  if (!grouped) {
+    for await (const row of projection.population()) {
+      signal.throwIfAborted();
+      if (!projection.show(row)) continue;
+      const count = await projection.countTargets(row);
+      const targets: JsonObject[] = [];
+      for await (const {target, visible} of projection.targets(row.position)) {
+        if (visible) targets.push(target.value);
+      }
+      visibleTargets += targets.length;
+      requirements.push({...rowWire(row, count), source: projection.owner(text(row.record.id)), targets});
+    }
+    if (requirements.length !== expectedRows || visibleTargets !== expectedTargets) {
+      throw new TypeError("Incomplete matrix export");
+    }
+  }
+  signal.throwIfAborted();
+  if (format === "json") {
+    return new Blob([encoder.encode(json({...metadata, source_pairs: grouped ? pairs : null,
+      requirements: grouped ? null : requirements, observed_requirements: null}) + "\n")], {type: "application/json"});
+  }
+  const state = [metadata.context, "success", "true", "authoritative", "authoritative"];
+  const total = grouped ? pairs.length : requirements.reduce((n, row) => n + Math.max((row.targets as JsonObject[]).length, 1), 0);
+  const prefix = ["0.2", "metadata", ...state, numeric(total)];
+  const parts: BlobPart[] = [csv(FEDERATED_HEADER), csv([...prefix, "", "", "", "", "", "", json(metadata)])];
+  for (const pair of pairs) {
+    parts.push(csv(["0.2", "source_pair", ...state, "", "", pair.requirement_source, "", pair.test_source,
+      "verifies", pair.count, "{}"]));
+  }
+  for (const row of requirements) {
+    const {targets, ...details} = row;
+    const items = targets as JsonObject[];
+    if (!items.length) parts.push(csv(["0.2", "requirement", ...state, "", row.id, row.source, "", "", "", "", json(details)]));
+    for (const target of items) {
+      parts.push(csv(["0.2", "relationship", ...state, "", row.id, row.source, target.id, target.source,
+        metadata.matrix === TEST ? "verifies" : "allocated_to", "", json({requirement: details, target})]));
+    }
+  }
+  parts.push(csv(["0.2", "end", ...state, numeric(total), "", "", "", "", "", "", ""]));
+  return new Blob(parts, {type: "text/csv;charset=utf-8"});
+}
+
 function table(headers: string[]) {
   const framework = element("div");
   framework.className = "table-scroll";
@@ -295,7 +354,7 @@ function table(headers: string[]) {
   return {framework, body};
 }
 
-function detailsForm(scope: Selection, current: URL) {
+function detailsForm(scope: Selection, current: URL, ownerKeys: readonly string[]) {
   const form = element("form");
   form.className = "trace-filters";
   const label = (name: string, control: HTMLElement) => {
@@ -309,6 +368,10 @@ function detailsForm(scope: Selection, current: URL) {
     option.value = value!;
     matrix.append(option);
   }
+  if (ownerKeys.length) {
+    const option = element("option", "Source verification"); option.value = SOURCE;
+    matrix.append(option);
+  }
   matrix.value = scope.matrix;
   const id = element("input"), expand = element("input"), query = element("input");
   id.value = scope.scope.id ?? "";
@@ -316,6 +379,17 @@ function detailsForm(scope: Selection, current: URL) {
   query.type = "search"; query.value = scope.scope.rows.search ?? "";
   form.append(label("Matrix", matrix), label("Artifact ID", id), label("Include descendants", expand),
               label("Search requirements", query));
+  const ownerSelect = element("select");
+  if (ownerKeys.length) {
+    ownerSelect.multiple = true;
+    for (const key of ownerKeys) {
+      const option = element("option", key);
+      option.value = key;
+      option.selected = scope.scope.sources?.includes(key) ?? false;
+      ownerSelect.append(option);
+    }
+    form.append(label("Requirement sources", ownerSelect));
+  }
   const more = element("details"), summary = element("summary", "Population, row and target filters");
   more.append(summary);
   const fields = new Map<string, HTMLTextAreaElement>();
@@ -348,6 +422,7 @@ function detailsForm(scope: Selection, current: URL) {
   const parameters = () => {
     const result = new URLSearchParams();
     if (matrix.value !== TEST) result.set("matrix", matrix.value);
+    for (const option of Array.from(ownerSelect.selectedOptions)) result.append("source", option.value);
     if (id.value) result.set("id", id.value);
     if (expand.checked) result.set("include_descendants", "true");
     if (query.value.trim()) result.set("q", query.value.trim());
@@ -368,12 +443,22 @@ function detailsForm(scope: Selection, current: URL) {
 export function traceabilityView(parent: HTMLElement, data: PortalData, current: URL,
                                  artifact: (id: string) => string, toolVersion: string, size: number) {
   const provenance = object(object(data.bootstrap.facts).provenance);
+  const owners = new Map<string, string>();
+  const ownerKeys: string[] = [];
+  const federated = data.bootstrap.schema_version === "0.3";
+  if (federated && Array.isArray(provenance.sources)) {
+    for (const source of provenance.sources.map(object)) {
+      const key = text(source.key);
+      ownerKeys.push(key);
+      for (const namespace of strings(source.namespaces)) owners.set(namespace, key);
+    }
+  }
   const global = object(data.bootstrap.global_coverage);
   let initial: Selection;
   let invalid = false;
-  try { initial = parseScope(current.searchParams); }
-  catch { initial = parseScope(new URLSearchParams()); invalid = true; }
-  const {form, parameters} = detailsForm(initial, current);
+  try { initial = parseScope(current.searchParams, ownerKeys); }
+  catch { initial = parseScope(new URLSearchParams(), ownerKeys); invalid = true; }
+  const {form, parameters} = detailsForm(initial, current, ownerKeys);
   const message = status(), content = element("section");
   const downloads = element("div"), activity = status();
   const sorter = element("select");
@@ -426,14 +511,25 @@ export function traceabilityView(parent: HTMLElement, data: PortalData, current:
         (sorter.value === "Title descending" ? -1 : 1)) || order(left.id, right.id);
     const after = cursors.at(-1);
     try {
-      const projection = new Projection(new TraceReader(data, signal), selection);
+      const projection = new Projection(new TraceReader(data, signal), selection, owners);
       await projection.open();
       const coverage = new Coverage();
       const rows: PageRow[] = [], crossRows: PageRow[] = [];
       const axes = new Map<number, Target>();
+      const pairs = new Map<string, number>();
       let count = 0, seenAfter = 0, targetCount = 0, axesOverflow = false;
       for await (const row of projection.population()) {
         coverage.count(row);
+        if (selection.matrix === SOURCE) {
+          for await (const {target} of projection.targets(row.position)) {
+            if (target.value.eligible) {
+              const key = projection.owner(text(row.record.id)) + " " + text(target.value.source);
+              pairs.set(key, (pairs.get(key) ?? 0) + 1);
+            }
+          }
+          count++;
+          continue;
+        }
         if (!projection.show(row)) continue;
         count++;
         const entry: PageRow = {
@@ -465,14 +561,22 @@ export function traceabilityView(parent: HTMLElement, data: PortalData, current:
       signal.throwIfAborted();
       const scoped = coverage.wire();
       message.textContent = `Global coverage ${heading(global)} · Scoped coverage ${heading(scoped)} · ${count} visible requirements`;
-      const metadata: JsonObject = {traceability_version: "0.1", tool_version: toolVersion,
+      const sourcePairs = [...pairs].sort(([a], [b]) => order(a, b)).map(([key, count]) => {
+        const [requirement_source, test_source] = key.split(" ");
+        return {requirement_source: requirement_source!, test_source: test_source!, count: numeric(count)};
+      });
+      const metadata: JsonObject = {traceability_version: federated ? "0.2" : "0.1", tool_version: toolVersion,
         project: provenance.project!, sources: provenance.sources!, matrix: selection.matrix,
-        scope: selection.scope, global_coverage: global, scoped_coverage: scoped};
+        scope: selection.scope, global_coverage: global, scoped_coverage: scoped,
+        ...(federated && {context: "federated-project", outcome: "success", reason: null,
+          collection_complete: true, projection: "authoritative", coverage: "authoritative",
+          requirement_owners: selection.scope.sources?.length ? selection.scope.sources : ownerKeys,
+          target_owners: ownerKeys})};
       const showCross = action(cross ? "List view" : "Cross-matrix", "list-checks");
       showCross.disabled = !cross && (count > 100 || axesOverflow);
       showCross.addEventListener("click", () => { cross = !cross; void renderPage(); });
-      content.append(showCross);
-      if (count > 100 || axesOverflow) {
+      if (selection.matrix !== SOURCE) content.append(showCross);
+      if (selection.matrix !== SOURCE && (count > 100 || axesOverflow)) {
         content.append(element("p", "Cross-matrix is limited to 100 requirements and 50 visible targets. The list and exports remain available."));
       }
 
@@ -482,7 +586,7 @@ export function traceabilityView(parent: HTMLElement, data: PortalData, current:
         const list = element("ul"), live = status();
         const loading = new AbortController();
         const reader = new TraceReader(data, loading.signal);
-        const targets = new Projection(reader, selection);
+        const targets = new Projection(reader, selection, owners);
         let start = 0;
         async function renderTargets(initialize = false) {
           next.disabled = previous.disabled = true;
@@ -534,13 +638,23 @@ export function traceabilityView(parent: HTMLElement, data: PortalData, current:
         void renderTargets(true);
       }
 
-      if (cross && count <= 100 && !axesOverflow) {
+      if (selection.matrix === SOURCE) {
+        const view = table(["Requirement source", "Test source", "Eligible direct links"]);
+        for (const pair of sourcePairs) {
+          const tr = element("tr");
+          tr.append(element("td", pair.requirement_source), element("td", pair.test_source),
+            element("td", pair.count.token));
+          view.body.append(tr);
+        }
+        content.append(view.framework);
+      } else if (cross && count <= 100 && !axesOverflow) {
         const targets = [...axes.values()].sort((a, b) => a.position - b.position);
         const view = table(["Requirement", ...targets.map(target => text(target.value.id))]);
         for (const entry of crossRows.sort(orderedBy)) {
           const tr = element("tr"), caption = element("th");
           caption.scope = "row";
           caption.append(link(entry.id));
+          if (federated) caption.append(element("small", projection.owner(entry.id)));
           tr.append(caption);
           const linked = new Set(entry.targets.map(target => target.position));
           for (const target of targets) tr.append(element("td", linked.has(target.position) ? "Linked" : "—"));
@@ -560,6 +674,7 @@ export function traceabilityView(parent: HTMLElement, data: PortalData, current:
               const item = element("li");
               item.append(link(text(value.id)), ` · ${text(value.title)} · ${text(value.status)}`);
               if (value.method) item.append(` · ${text(value.method)} / ${text(value.level)} · ${value.eligible ? "eligible" : "ineligible"}`);
+              if (value.source) item.append(" · " + text(value.source));
               list.append(item);
             }
             cell.append(list);
@@ -590,9 +705,11 @@ export function traceabilityView(parent: HTMLElement, data: PortalData, current:
         csvButton.disabled = jsonButton.disabled = true;
         activity.textContent = "Preparing complete download…";
         try {
-          const exporter = new Projection(new TraceReader(data, signal), selection);
+          const exporter = new Projection(new TraceReader(data, signal), selection, owners);
           await exporter.open();
-          const blob = await makeBlob(exporter, metadata, format, signal, count, targetCount);
+          const blob = federated
+            ? await federationBlob(exporter, metadata, format, signal, sourcePairs, count, targetCount)
+            : await makeBlob(exporter, metadata, format, signal, count, targetCount);
           signal.throwIfAborted();
           download = URL.createObjectURL(blob);
           const ready = element("a", `Download ${format.toUpperCase()}`);
@@ -618,7 +735,7 @@ export function traceabilityView(parent: HTMLElement, data: PortalData, current:
     event.preventDefault();
     try {
       const values = parameters();
-      selection = parseScope(values);
+      selection = parseScope(values, ownerKeys);
       history.replaceState(null, "", current.pathname + (values.size ? "?" + String(values) : ""));
       cursors = []; cross = false;
       void renderPage();

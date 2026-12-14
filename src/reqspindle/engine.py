@@ -117,13 +117,13 @@ def inspect_policies(project, sources=()):
     return run.snapshot()
 
 
-def validate_project(project, sources=()):
+def validate_project(project, sources=(), *, federation_only=False):
     run = Evaluation()
     try:
         with ExitStack() as stack:
             root = authorize(project, stack, run)
             if root is not None:
-                evaluate_context(root, run, stack, sources=sources)
+                evaluate_context(root, run, stack, sources=sources, federation_only=federation_only)
     except SourceSelectionError:
         raise
     except Exception:
@@ -136,9 +136,11 @@ def validate_project(project, sources=()):
     return run.snapshot(), False
 
 
-def evaluate_context(root, run, stack, *, settings_only=False, sources=()):
+def evaluate_context(root, run, stack, *, settings_only=False, sources=(), federation_only=False):
     try:
         common = read_common(root)
+        if federation_only and common.context == "standalone":
+            raise SourceSelectionError("Select a federated project or source for the source-verification matrix.")
         if sources and (common.context != "federated-project"
                         or not set(sources) <= common.document["sources"].keys()):
             raise SourceSelectionError("Select declared --source keys in a federated project.")

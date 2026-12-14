@@ -140,9 +140,9 @@ export async function openPortalData(page: URL, anchor: BootstrapAnchor,
   }
   const raw = await verifiedBytes(url, anchor.size, anchor.sha256, fetcher, signal);
   const declared = object(readJson(raw)).schema_version;
-  if (declared !== "0.1" && declared !== "0.2") throw new TypeError("Unsupported portal version");
+  if (declared !== "0.1" && declared !== "0.2" && declared !== "0.3") throw new TypeError("Unsupported portal version");
   const version: string = declared;
-  const extra = version === "0.2" ? ["traceability_index", "global_coverage"] : [];
+  const extra = version !== "0.1" ? ["traceability_index", "global_coverage"] : [];
   const bootstrap = dataObject(raw, anchor.generation, "bootstrap", ["mode", "facts", "directory", ...extra], version);
   if (bootstrap.mode !== "engineering" && bootstrap.mode !== "diagnostic_only") {
     throw new TypeError("Invalid portal mode");
@@ -206,7 +206,7 @@ export async function openPortalData(page: URL, anchor: BootstrapAnchor,
   }
 
   async function traceShard(row: JsonObject, kind: "traceability" | "traceability-index", abort: AbortSignal) {
-    if (version !== "0.2") throw new TypeError("Traceability is unavailable");
+    if (version === "0.1") throw new TypeError("Traceability is unavailable");
     const digest = hexadecimal(row.sha256);
     const path = `trace/${digest}.json`;
     if (row.path !== path) throw new TypeError("Invalid traceability path");

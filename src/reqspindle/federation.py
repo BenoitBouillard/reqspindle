@@ -9,7 +9,7 @@ from pathlib import Path
 from . import filesystem as fs
 from .configuration import CONFIG_PATH, CommonConfiguration, decode_common, resolve_engineering
 from .evaluation import ResolvedConfiguration
-from .git_source import prepare
+from .git_source import git_binding, prepare, verify_observations
 from .graph import envelope
 from .parsing import parse
 from .report import OPERATIONAL, Problem, location
@@ -33,6 +33,9 @@ class SourceInput:
     artifact_count: int = 0
     policy_results: list | None = None
     waiver_usage: tuple | None = None
+    coverage_policy: tuple | None = None
+    worktree_binding: dict | None = None
+    metadata_binding: dict | None = None
 
 
 @dataclass
@@ -97,6 +100,9 @@ def admit(root, declarations, sources, run, stack):
         try:
             with ExitStack() as attempt:
                 directory, ancestors, traversed = fs.walk_directory(literal, attempt)
+                if directory.identity() == root.identity():
+                    failure(run, sources[key], "CONFIG_INVALID", CONFIG_PATH)
+                    continue
                 binding = RootBinding(literal, directory, ancestors, traversed)
                 binding.check()
                 stack.enter_context(attempt.pop_all())
@@ -113,27 +119,29 @@ def admit(root, declarations, sources, run, stack):
     for key, binding in bindings.items():
         by_identity[binding.ancestors[-1]].append(key)
 
-    conflicts = defaultdict(set)
+    aliases = {tuple(keys) for group in (by_path, by_identity) for keys in group.values() if len(keys) > 1}
+    path_children, physical_children = defaultdict(set), defaultdict(set)
     for key, path in lexical.items():
-        conflicts[key, "FEDERATION_ROOT_ALIAS"].update(by_path[path])
         for parent in path.parents:
-            for other in by_path[parent]:
-                conflicts[key, "FEDERATION_ROOT_OVERLAP"].add(other)
-                conflicts[other, "FEDERATION_ROOT_OVERLAP"].add(key)
+            if parent in by_path:
+                path_children[parent].add(key)
     for key, binding in bindings.items():
-        conflicts[key, "FEDERATION_ROOT_ALIAS"].update(by_identity[binding.ancestors[-1]])
         for ancestor in binding.ancestors[:-1]:
-            for other in by_identity[ancestor]:
-                conflicts[key, "FEDERATION_ROOT_OVERLAP"].add(other)
-                conflicts[other, "FEDERATION_ROOT_OVERLAP"].add(key)
-    for (key, code), peers in sorted(conflicts.items()):
-        peers.discard(key)
-        if peers:
-            source = sources[key]
-            if source.outcome != "unavailable":
-                source.outcome, source.reason = "invalid_input", code
-            run.add(code, location(key), related=[location(peer) for peer in sorted(peers)])
-            bindings.pop(key, None)
+            if ancestor in by_identity:
+                physical_children[ancestor].add(key)
+    overlaps = {
+        tuple(sorted(set(groups[parent]) | descendants))
+        for groups, children in ((by_path, path_children), (by_identity, physical_children))
+        for parent, descendants in children.items()
+    }
+    for code, groups in (("FEDERATION_ROOT_ALIAS", aliases), ("FEDERATION_ROOT_OVERLAP", overlaps)):
+        for keys in sorted(groups):
+            run.add(code, location(keys[0]), related=[location(key) for key in keys[1:]])
+            for key in keys:
+                source = sources[key]
+                if source.outcome != "unavailable":
+                    source.outcome, source.reason = "invalid_input", code
+                bindings.pop(key, None)
     return bindings
 
 
@@ -203,8 +211,12 @@ def collect_source(binding, source, budget, run):
         if reads_complete:
             workspace = git.finish(set(paths))
             binding.check()
+            verify_observations(root, git.observed)
+            if git_binding(root) != git.metadata_binding:
+                raise Problem("GIT_INSPECTION_FAILED")
             source.workspace = workspace
             source.workspace_reason = None
+            source.worktree_binding, source.metadata_binding = git.observed, git.metadata_binding
         if source.outcome == "not_attempted":
             source.outcome = "complete"
 

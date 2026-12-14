@@ -78,3 +78,68 @@ Investigate new findings and record the disposition of unresolved findings
 before baseline acceptance. Preserve policy strength, acceptance criteria
 and traceability when resolving diagnostics. Record the rationale for policy changes and the actual
 verification results.
+
+## Independently versioned sources
+
+Use config version `"0.4"` with context `federated-source` in each ordinary
+local Git checkout. Keep the existing single source entry, set its path to
+`.`, and declare the namespaces that the checkout owns. The source key must
+match the key in the integration configuration.
+
+Place a separate `reqspindle.yaml` in the integration directory. For example:
+
+```yaml
+config_version: "0.4"
+context: federated-project
+project: Controller
+sources:
+  system: ../controller-system
+  server: ../controller-server
+  firmware: ../controller-firmware
+```
+
+All declared roots are required. Relative paths start at the integration
+directory. Each source supplies its own selectors, policies and waivers. Transfer
+a whole namespace by moving its records and ownership together. Existing artifact
+IDs and authored typed references continue to identify the transferred records.
+
+```sh
+reqspindle validate --project integration --source system --format json
+reqspindle policies --project integration --source server
+reqspindle traceability --project integration --source system --matrix source-verification --format json
+```
+
+Validation filters displayed diagnostics after collection. Traceability filters
+requirement owners while keeping targets from other sources. Consult a
+federated-source directory directly for local observations. Local consultation
+can identify external references and observed verification links. Global
+coverage requires a complete, structurally valid project collection.
+
+Federated validation uses report 0.4, policies discovery uses 0.3, traceability
+uses 0.2 and build results use 0.3. Standalone commands keep the released formats,
+including for explicit config 0.4 standalone. Context-free rules discovery uses
+0.3 and includes federation diagnostic codes.
+
+A federated traceability exit 1 can deliver a qualified unavailable or invalid
+collection result. Exit 2 can deliver a qualified result for an operational
+collection failure. Require empty stderr, the expected version and outcome, and
+a complete rendition before consuming such results. JSON requires a complete
+schema-valid document with its final LF. CSV requires the versioned header,
+metadata, the prescribed number of records and the terminal end record followed
+by LF. Text ends with `End of traceability result (rows=N)` followed by LF.
+A result cut short during transport is unusable, including one ending on a data
+row boundary.
+
+A federated build takes shared presentation and publication options from the
+integration config. Each source authorizes its own resource paths and committed
+source link templates. The Sources page shows observed revisions, workspace
+state, collection outcomes and directed source dependencies. Serve output
+statically over HTTP, including on nested routes.
+
+Official federation publication requires complete collection, known clean
+sources and the selected publication policy. A complete invalid collection can
+qualify under `diagnostic_allowed` when its diagnostic-only generation verifies
+and the other gates pass. Baseline acceptance and publication authorization are
+separate. Authorization binds the verified payload and the SHA-256 of the exact
+integration configuration bytes. Changing a comment changes those authorization
+bytes even when generated content is identical.

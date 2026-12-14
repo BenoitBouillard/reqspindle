@@ -7,7 +7,7 @@ from ..report import render_json
 from .canonical import json_value, read_json
 from .data import ASSEMBLY_LIMIT, BOOTSTRAP_LIMIT, PART_SIZE, SCHEMAS, SHARD_LIMIT
 from .inventory import path_parts
-from .identity import GENERATION_DOMAIN
+from .identity import FEDERATION_DOMAIN, GENERATION_DOMAIN
 from .trace_data import verify_trace
 
 
@@ -83,7 +83,7 @@ def verify_projection(root, proof, entries):
     generation = sha256(render_json(proof)).hexdigest()
     semantic = proof["input"]
     visited = set()
-    revision = "0.2" if proof["domain"] == GENERATION_DOMAIN else "0.1"
+    revision = {GENERATION_DOMAIN: "0.2", FEDERATION_DOMAIN: "0.3"}.get(proof["domain"], "0.1")
     bootstrap = _decode(_read(root, "portal.json", inventory, BOOTSTRAP_LIMIT, visited),
                         "bootstrap", generation, revision)
     if bootstrap["facts"] != semantic["facts"] or bootstrap["mode"] != semantic["mode"]:
@@ -146,7 +146,7 @@ def verify_projection(root, proof, entries):
     expected_diagnostics = dict(enumerate(zip(semantic["diagnostics"], semantic["diagnostic_scope"], strict=True)))
     if artifacts != expected_artifacts or edges != expected_edges or diagnostics != expected_diagnostics:
         raise ValueError("Projected artifact, relationship or diagnostic population changed")
-    if revision == "0.2":
+    if revision != "0.1":
         coverage = semantic["coverage"]
         if bootstrap["global_coverage"] != (coverage["global"] if coverage is not None else None):
             raise ValueError("Traceability summary differs from proof")

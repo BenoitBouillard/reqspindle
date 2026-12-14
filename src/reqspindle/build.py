@@ -65,6 +65,7 @@ def _handoff(report, code, scope, usage, settings, resources, coverage):
 
 
 def _build(request, state):
+    generation = None
     run = Evaluation(capture_portal=True)
     with ExitStack() as stack:
         root = authorize(request.project, stack, run)
@@ -72,46 +73,56 @@ def _build(request, state):
         if common is None:
             state["validation_exit"], state["report"] = validation_report(run.snapshot())
             return
+        if common.context != "standalone":
+            state.update(context=common.context, config_digest=common.digest)
         try:
             settings = resolve_portal_options(common, request.overrides)
         except Problem:
             state["portal"].append(diagnostic("PORTAL_CONFIG_INVALID"))
             return
         state["settings"] = settings
-        try:
-            engineering = resolve_engineering(common)
-        except Problem as exc:
-            run.add(str(exc), location(None, CONFIG_PATH))
-            state["validation_exit"], state["report"] = validation_report(run.snapshot())
-            return
+        if common.context != "standalone":
+            from .federated_build import build_federation
 
-        snapshot = evaluate_resolved(root, engineering, run)
-        try:
-            code, report, scope, usage = qualify_portal(snapshot)
-        except Exception:
-            state["validation_exit"], state["report"] = validation_report(snapshot, recovery=True)
-            return
-        state.update(validation_exit=code, report=report)
-        if code == 2:
-            return
-
-        try:
-            output = stack.enter_context(open_output(root, engineering, settings["output_dir"]["value"]))
-        except (ValueError, OSError, Problem):
-            state["portal"].append(diagnostic("OUTPUT_DESTINATION_REJECTED"))
-            return
-        state["generation_started"] = True
-        try:
-            media, resources = collect(root, report, settings["resources.include"]["value"])
-            normalized = _handoff(report, code, scope, usage, settings, resources, snapshot.coverage)
-            if media:
-                generation = generate(output, normalized, media=media)
-            else:
-                generation = generate(output, normalized)
-        except Exception:
-            state["portal"].append(diagnostic("GENERATION_FAILED"))
-            return
+            generation = build_federation(request, state, root, run, common, settings, stack)
+        else:
+            generation = _build_standalone(root, common, settings, run, state, stack)
     state["generation"] = generation
+
+
+def _build_standalone(root, common, settings, run, state, stack):
+    try:
+        engineering = resolve_engineering(common)
+    except Problem as exc:
+        run.add(str(exc), location(None, CONFIG_PATH))
+        state["validation_exit"], state["report"] = validation_report(run.snapshot())
+        return
+
+    snapshot = evaluate_resolved(root, engineering, run)
+    try:
+        code, report, scope, usage = qualify_portal(snapshot)
+    except Exception:
+        state["validation_exit"], state["report"] = validation_report(snapshot, recovery=True)
+        return
+    state.update(validation_exit=code, report=report)
+    if code == 2:
+        return
+
+    try:
+        output = stack.enter_context(open_output(root, engineering, settings["output_dir"]["value"]))
+    except (ValueError, OSError, Problem):
+        state["portal"].append(diagnostic("OUTPUT_DESTINATION_REJECTED"))
+        return
+    state["generation_started"] = True
+    try:
+        media, resources = collect(root, report, settings["resources.include"]["value"])
+        normalized = _handoff(report, code, scope, usage, settings, resources, snapshot.coverage)
+        if media:
+            return generate(output, normalized, media=media)
+        return generate(output, normalized)
+    except Exception:
+        state["portal"].append(diagnostic("GENERATION_FAILED"))
+        return
 
 
 def build_project(request: BuildRequest, write, *, encode=render_json):

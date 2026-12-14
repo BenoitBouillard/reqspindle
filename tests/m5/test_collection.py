@@ -292,3 +292,266 @@ def test_federated_wire_versions_and_qualified_traceability(roots):
     assert [row[1] for row in rows] == ["record", "metadata", "end"]
     assert rows[-1][:8] == ["0.2", "end", "federated-project", "collection_failed",
                             "false", "unavailable", "unavailable", "0"]
+
+
+def test_publication_requires_complete_collection_independently_of_integrity(roots):
+    from hashlib import sha256
+    import json
+    from reqspindle.build import BuildRequest, build_project
+    from reqspindle.build_result import encode_result
+    from reqspindle.portal.options import PortalOverrides
+
+    integration, members = roots
+    record = requirement("FIRST-REQ-001")
+    write_requirements(members["first"], [record, record.copy()])
+    commit(members["first"])
+
+    def build(name, policy, expect, *, require_clean=True):
+        data = bytearray()
+
+        def write(chunk):
+            data.extend(chunk)
+            return len(chunk)
+
+        code = build_project(
+            BuildRequest(integration, PortalOverrides(name, policy, require_clean), gate_requested=True),
+            write, encode=encode_result,
+        )
+        result = json.loads(data)
+        assert code == expect, result
+        assert result["generation"]["status"] == "verified"
+        manifest = json.loads((integration / name / "manifest.json").read_bytes())
+        assert manifest["manifest_version"] == "0.2"
+        assert manifest["context"] == "federated-project"
+        assert result["federation_config_sha256"] == sha256((integration / "reqspindle.yaml").read_bytes()).hexdigest()
+        assert not list((integration / name / "artifacts").glob("*.html"))
+        return result
+
+    complete = build("complete", "diagnostic_allowed", 0)
+    assert complete["collection_complete"] is True
+    assert complete["publication"]["eligible"] is True
+    assert complete["validation"]["integrity"] == "invalid"
+    integrity = build("integrity", "integrity_valid", 1)
+    assert integrity["publication"]["reasons"] == ["INTEGRITY_NOT_VALID"]
+    shutil.rmtree(members["third"])
+    incomplete = build("incomplete", "diagnostic_allowed", 1, require_clean=False)
+    assert incomplete["collection_complete"] is False
+    assert "COLLECTION_INCOMPLETE" in incomplete["publication"]["reasons"]
+
+
+def test_full_portal_resource_ownership_and_publication_rehearsal(roots):
+    from dataclasses import replace
+    import hashlib
+    import json
+    from PIL import Image
+    from reqspindle.build import BuildRequest, build_project
+    from reqspindle.build_result import encode_result
+    from reqspindle.portal.identity import route_for_artifact
+    from reqspindle.portal.options import PortalOverrides
+    from reqspindle.portal.publication import (
+        AcceptedBaseline, PublicationAuthorization, verify_federated_publication,
+    )
+
+    integration, members = roots
+    digest_of = {}
+
+    for index, (key, root) in enumerate(members.items(), 1):
+        config = root / "reqspindle.yaml"
+        authored = yaml.safe_load(config.read_text())
+        authored["sources"][0]["include"].append("records/*.md")
+        if key != "third":
+            authored["portal"] = {
+                "source_links": {"file_url": f"https://{key}.example.invalid/{{revision}}/{{path}}"},
+                "resources": {"include": [f"records/{key}.png"]},
+            }
+        config.write_text(yaml.safe_dump(authored))
+        for filename in ("first.png", "second.png"):
+            path = root / "records" / filename
+            Image.new("RGB", (index, index + 1), color=(index, 0, 0)).save(path)
+            digest_of[key, filename] = hashlib.sha256(path.read_bytes()).hexdigest()
+        relations = [{"type": "derives_from", "target": "SECOND-REQ-001"}] if key == "first" else None
+        header = yaml.safe_dump({
+            "schema_version": "0.1", "artifacts": [requirement(f"{key.upper()}-REQ-001", relationships=relations)],
+        })
+        (root / "records" / "étude fixture.md").write_text(
+            "---\n" + header + "---\n![first](first.png) ![second](second.png) "
+            "![escaping](../../second/records/second.png)\n",
+        )
+        commit(root)
+
+    def build(output):
+        payload = bytearray()
+
+        def collect_bytes(chunk):
+            payload.extend(chunk)
+            return len(chunk)
+
+        code = build_project(
+            BuildRequest(integration, PortalOverrides(output), gate_requested=True),
+            collect_bytes, encode=encode_result,
+        )
+        result = json.loads(payload)
+        assert code == 0, result
+        return result
+
+    first = build("first-build")
+    out = integration / "first-build"
+    manifest = json.loads((out / "manifest.json").read_bytes())
+    proof = json.loads((out / "generation.json").read_bytes())
+    rows = proof["input"]["graph"]["artifacts"]
+    assert {row["record"]["id"] for row in rows} == {"FIRST-REQ-001", "SECOND-REQ-001", "THIRD-REQ-001"}
+    assert all(row["location"]["path"] == "records/étude fixture.md" for row in rows)
+    files = manifest["resources"]
+    assert {(row["source"], row["path"], row["sha256"]) for row in files} == {
+        (key, f"records/{key}.png", digest_of[key, f"{key}.png"]) for key in ("first", "second")
+    }
+    for key in ("first", "second", "third"):
+        text = (out / route_for_artifact(f"{key.upper()}-REQ-001")).read_text()
+        if key != "third":
+            assert f"https://{key}.example.invalid/" in text
+            assert "records/%C3%A9tude%20fixture.md" in text
+            assert digest_of[key, f"{key}.png"] in text
+        else:
+            assert "example.invalid" not in text
+        assert "Image omitted" in text
+
+    acceptance = AcceptedBaseline(manifest["generation_id"], first["generation"]["manifest_digest"])
+    authorization = PublicationAuthorization(
+        acceptance, first["federation_config_sha256"], first["tool_version"],
+        tuple((row["key"], row["commit"], row["branch"], row["workspace"]) for row in first["sources"]),
+        tuple((row["source"], row["path"], row["sha256"]) for row in files), "test audience", "test destination",
+    )
+    config_path = integration / "reqspindle.yaml"
+    original = config_path.read_bytes()
+    with ExitStack() as stack:
+        stage = fs.anchor_directory(out, stack)
+        config = fs.anchor_directory(integration, stack)
+        kwargs = {"audience": "test audience", "destination": "test destination"}
+        verify_federated_publication(stage, config, first, acceptance, authorization, **kwargs)
+        config_path.write_bytes(original + b"\n# authorization must bind exact bytes\n")
+        second = build("second-build")
+        assert second["generation"] == first["generation"]
+        assert second["federation_config_sha256"] != first["federation_config_sha256"]
+        with pytest.raises(ValueError, match="authorized bytes"):
+            verify_federated_publication(stage, config, second, acceptance, authorization, **kwargs)
+        renewed = replace(authorization, config_sha256=second["federation_config_sha256"])
+        verify_federated_publication(stage, config, second, acceptance, renewed, **kwargs)
+
+    local = bytearray()
+
+    def collect_local(chunk):
+        local.extend(chunk)
+        return len(chunk)
+
+    request = BuildRequest(members["first"], PortalOverrides(str(integration / "local")))
+    assert build_project(request, collect_local, encode=encode_result) == 0
+    result = json.loads(local)
+    assert result["generation"]["status"] == "verified"
+    assert result["publication"]["reasons"] == ["SOURCE_LOCAL_SCOPE"]
+
+
+def candidate_fixture(integration, members):
+    """Populate the approved system/server/firmware graph for query and browser checks."""
+    def edge(kind, target):
+        return {"type": kind, "target": target}
+
+    def procedure(identity, status, *targets):
+        return {
+            "id": identity, "type": "test_case", "title": identity, "status": status,
+            "description": "Fixture procedure.", "method": "automated", "level": "acceptance",
+            "steps": ["Observe the result."], "expected": ["The result matches the requirement."],
+            "relationships": [edge("verifies", identity) for identity in targets],
+        }
+
+    system, server, firmware = (members[key] for key in ("first", "second", "third"))
+    for root, claim in ((system, ["SYS", "AUX"]), (server, ["SRV"]), (firmware, ["FW"])):
+        p = root / "reqspindle.yaml"
+        data = yaml.safe_load(p.read_text())
+        data["sources"][0]["namespaces"] = claim
+        p.write_text(yaml.safe_dump(data))
+    write_requirements(system, [
+        requirement("SYS-REQ-001", relationships=[edge("allocated_to", "SRV-CMP-001")]),
+        requirement("SYS-REQ-002", relationships=[edge("derives_from", "SYS-REQ-001")]),
+    ])
+    write_requirements(server, [
+        requirement("SRV-REQ-001"),
+        {"id": "SRV-CMP-001", "type": "component", "title": "Server", "status": "approved",
+         "description": "Fixture component."},
+        procedure("SRV-TST-001", "approved", "SYS-REQ-001", "SRV-REQ-001"),
+    ])
+    write_requirements(firmware, [
+        requirement("FW-REQ-001", relationships=[edge("derives_from", "SYS-REQ-001")]),
+        procedure("FW-TST-001", "draft", "FW-REQ-001"),
+    ])
+    for root in members.values():
+        commit(root)
+    return integration
+
+
+def test_source_pairs_and_authoritative_coverage(roots):
+    from reqspindle.engine import validate_project
+    from reqspindle.federated_trace import query
+    from reqspindle.traceability import FACETS, SOURCE_MATRIX, TEST_MATRIX
+
+    integration, members = roots
+    candidate_fixture(integration, members)
+    snapshot, _ = validate_project(integration)
+    assert snapshot.integrity == "valid"
+    assert snapshot.federation.dependencies == (("first", "second"), ("second", "first"), ("third", "first"))
+    scope = {
+        "kind": "complete", "id": None, "include_descendants": False,
+        "population": {facet: [] for facet in FACETS}, "sources": [],
+        "rows": {"status": [], "coverage": [], "search": None},
+        "targets": {"status": [], "method": [], "level": [], "id": [], "type": []},
+    }
+    code, report = query(snapshot, scope, SOURCE_MATRIX, False)
+    assert code == 0
+    assert (report["global_coverage"]["covered"], report["global_coverage"]["assessed"]) == (2, 4)
+    assert report["source_pairs"] == [
+        {"requirement_source": "first", "test_source": "second", "count": 1},
+        {"requirement_source": "second", "test_source": "second", "count": 1},
+    ]
+    assert snapshot.coverage["SYS-REQ-001"].descendants == (2, 0)
+    scope.update(kind="filtered", id="SRV-TST-001", sources=["first"])
+    _, report = query(snapshot, scope, TEST_MATRIX, False)
+    assert [row["id"] for row in report["requirements"]] == ["SYS-REQ-001"]
+    assert [(row["id"], row["source"]) for row in report["requirements"][0]["targets"]] == [
+        ("SRV-TST-001", "second"),
+    ]
+
+
+def test_qualified_traceability_interrupted_delivery(roots):
+    from argparse import Namespace
+    from reqspindle.traceability import FACETS, cli_scope, command
+
+    integration, members = roots
+    shutil.rmtree(members["third"])
+    options = Namespace(project=integration, id=None, include_descendants=False, source=None,
+                        coverage=False, format="csv", matrix="source-verification",
+                        **dict.fromkeys(FACETS))
+    scope = cli_scope(options)
+    received, stderr = bytearray(), []
+
+    def interrupted(chunk):
+        if received:
+            raise OSError("controlled stdout interruption")
+        received.extend(chunk[:96])
+        return len(received)
+
+    assert command(options, scope, interrupted, stderr.append) == 2
+    assert len(received) == 96
+    assert b'"end"' not in received
+    assert stderr == ["Traceability output could not be delivered."]
+
+    received.clear()
+    stderr.clear()
+
+    def short_write(chunk):
+        written = min(len(chunk), 31)
+        received.extend(chunk[:written])
+        return written
+
+    assert command(options, scope, short_write, stderr.append) == 2
+    assert not stderr
+    assert received.endswith(b"\n")
+    assert b'"0.2","end","federated-project","collection_failed"' in received

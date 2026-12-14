@@ -174,12 +174,29 @@ def configuration_fields(config):
 
 
 def validation_report(snapshot, recovery=False, selected=()):
-    diagnostics = [RECOVERY] if recovery else select_diagnostics(snapshot.diagnostics)
     if snapshot.federation is not None:
         from .federated_report import reports
 
-        return reports("validate", snapshot, diagnostics, recovery, selected)
+        selection = [(None, RECOVERY)] if recovery else _selected_emissions(snapshot.diagnostics)
+        diagnostics = [row for _, row in selection]
+        if selected and not recovery:
+            wanted = set(selected)
+            shown = [
+                row for emission, row in selection
+                if matches_sources(snapshot.diagnostics[emission], wanted)
+            ]
+        else:
+            shown = diagnostics
+        return reports("validate", snapshot, diagnostics, recovery, selected, shown=shown)
+    diagnostics = [RECOVERY] if recovery else select_diagnostics(snapshot.diagnostics)
     return _validation_report(snapshot, diagnostics, recovery)
+
+
+def matches_sources(diagnostic, wanted):
+    primary = (diagnostic["location"] or {}).get("source")
+    return primary is None or primary in wanted or any(
+        place["source"] in wanted for place in diagnostic["related_locations"]
+    )
 
 
 def _validation_report(snapshot, diagnostics, recovery):
