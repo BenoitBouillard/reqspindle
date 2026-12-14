@@ -89,3 +89,7 @@ Define exact MCP tools and response schemas, change-set schema, trusted CLI sele
 ## MCP detailed design
 
 A09–A16 are owner-agreed directions, recorded in the [decision register](../planning/m5-1-decisions.md). The [draft MCP tool contract](m5-1-mcp-design.md) and [schema catalogue](m5-1-mcp-contracts.json) refine IFC-006/CMP-012 without changing approved functional definitions. Exact reused nested schemas and SDK feasibility remain open for design review.
+
+## Engineering Change Set detailed design
+
+A17–A24 are owner-agreed directions, recorded in the [decision register](../planning/m5-1-decisions.md). The [draft Change Set design](m5-1-change-set-design.md) and [syntax schema](m5-1-change-set-0.1.schema.json) refine IFC-007/CMP-013. Semantic reference, authorization and final-state evaluation remain mandatory; snapshot/preview identities and trusted CLI destination selection remain subsequent design tasks.

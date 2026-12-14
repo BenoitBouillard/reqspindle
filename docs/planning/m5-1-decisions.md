@@ -156,9 +156,30 @@ Owner authorization (verbatim):
 
 See [MCP detailed design](../architecture/m5-1-mcp-design.md) and its [draft schema catalogue](../architecture/m5-1-mcp-contracts.json). The additional concrete field choices, cursor implementation approach, and detailed defaults are proposed design refinements for review, not additional owner approvals. Exact nested schema composition, SDK compatibility, identity serialization and calibration remain design work. No implementation authorization.
 
+## Engineering Change Set design decisions A17–A24
+
+On 2026-12-14 the owner agreed to A17–A24 and authorized formalizing the schema before defining snapshot and preview identities.
+
+Owner authorization (verbatim):
+
+> Je valide les décisions de conception M5.1 suivantes : A17, A18, A19, A20, A21, A22, A23, A24. Enregistre-les et formalise le schéma des Engineering Change Sets, puis poursuivons avec les identités des snapshots et previews.
+
+| ID | Owner-agreed direction |
+| --- | --- |
+| M5.1-A17 | Support YAML and JSON proposal documents with a versioned JSON Schema 0.1 and released safe input decoding/parsing rules. |
+| M5.1-A18 | Require change_set_version, base (project and snapshot_id) and operations; optional title. |
+| M5.1-A19 | Restrict operations to create_artifact, update_artifact, add_relationship and remove_relationship. |
+| M5.1-A20 | Use @-prefixed temporary IDs; deterministic allocation by namespace, artifact type and temporary ID, using current-file next-id rules. |
+| M5.1-A21 | Use explicit set and remove for field replacement and optional-field removal; no generic patch language. |
+| M5.1-A22 | Reuse artifact schemas 0.1 and 0.2, including version-specific authored fields and final validation. |
+| M5.1-A23 | No destination path or write authorization in the AI proposal; trusted invocation selects all destinations and envelope versions. |
+| M5.1-A24 | Initial maximums: 1 MiB proposal, 500 operations, 64 characters per temporary ID including @; one writable repository. |
+
+See [Change Set detailed design](../architecture/m5-1-change-set-design.md) and [draft proposal schema](../architecture/m5-1-change-set-0.1.schema.json). Additional exact syntax and defaults remain reviewable design refinements. The schema does not authorize destinations or replace engineering validation. No implementation authorization.
+
 ## Remaining definition
 
-The functional direction D01–D30 is agreed. Round-one corrections passed reported deterministic validation and targeted independent review. The owner formally approved the functional specification and authorized promotion of 69 artifacts in [the approval record](../reviews/m5-1-specification-approval.md). Architecture direction A01–A16 is agreed; component and interface definitions remain draft. Detailed allocations are approved and integrated; the MCP wire design is recorded as draft. Engineering Change Set schema, identity serialization, exact nested schema composition, numerical limit calibration and implementation mechanisms remain design tasks. Confirm actual local MCP client compatibility before implementation authorization. Architecture approval and implementation authorization remain separate.
+The functional direction D01–D30 is agreed. Round-one corrections passed reported deterministic validation and targeted independent review. The owner formally approved the functional specification and authorized promotion of 69 artifacts in [the approval record](../reviews/m5-1-specification-approval.md). Architecture direction A01–A24 is agreed; component and interface definitions remain draft. Detailed allocations are approved and integrated; MCP wire and Change Set syntax designs are recorded as draft. Identity serialization, trusted CLI selection, preview result schema, exact MCP nested schema composition, numerical limit calibration and implementation mechanisms remain design tasks. Confirm actual local MCP client compatibility before implementation authorization. Architecture approval and implementation authorization remain separate.
 
 Reuse the existing engineering model, validation rules and policies, M4 coverage semantics and M5 federation contract. The new actor, use cases, requirements and acceptance cases have definitive IDs and are approved; the six new architecture artifacts remain draft pending architecture review and approval. The detailed commands, schemas and implementation techniques remain proposals until reviewed and approved.
 
