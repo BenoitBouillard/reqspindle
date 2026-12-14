@@ -116,3 +116,14 @@ On 2026-12-14, the project owner explicitly approved option B ("Oui") in the fun
 - Structural integrity rules remain common, mandatory and non-waivable.
 
 The attribution of policy candidates and diagnostics involving several sources, waiver scope and hygiene, contextual activation, effective configuration reporting and configuration schema details remain specification topics. This approval does not authorize implementation or artifact lifecycle changes.
+
+## M5-D10 — Local candidate identifier discovery (approved)
+
+On 2026-12-14, the project owner explicitly approved option A ("Oui, A") in the functional discussion against revision `fe10cad4f57b57d872d4016ba5cb670dba1f1aa7`.
+
+- Keep next-id strictly local to the source repository owning the requested namespace. Do not introduce federation-level candidate allocation or namespace-to-source routing for this command.
+- Preserve the approved M3.2-20 behavior: inspect current files selected by the local configuration, independently of Git, without inspecting other repositories or historical revisions.
+- Candidate IDs remain advisory; do not reserve identifiers. Resolve conflicts between concurrent branches at merge time, preserving historical non-reuse and the existing engineering conventions.
+- Preserve the existing algorithm and supported local invocation semantics. Adapt only the configuration integration necessary to recognize the local source configuration.
+
+The exact configuration schema and rejection of federation-level invocation remain specification topics. This approval does not authorize implementation or artifact lifecycle changes.
