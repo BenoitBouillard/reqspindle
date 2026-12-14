@@ -103,6 +103,10 @@ Owner authorization (verbatim):
 
 The [acceptance case drafts](../../tests/acceptance/m5-1.yaml) provide direct proposed verification links for every new requirement. The existing schema supports automated and manual methods; the documentation inspection is manual. All cases remain draft and unexecuted. See the [specification review packet](../reviews/m5-1-specification-draft.md) for scope, traceability, limitations and review questions.
 
+## Round 1 correction proposal (not owner approval)
+
+The independent reviewer returned CORRECTIONS_REQUIRED against `d8722f1a84009e82f9c1ac14730ce98d29908156`. The targeted draft correction introduces [MCP functional contract](../architecture/m5-1-mcp.md) and [change-set functional contract](../architecture/m5-1-change-sets.md), revises existing draft requirements and extends existing draft cases without expanding their number. The reviewer asked for an explicit owner choice for rejected/superseded ADRs. Proposed rule: refuse effective revision through change sets, retain history, and create a new draft/proposed ADR or use the normal human-governed workflow. This restriction is pending owner confirmation and is not recorded as an approved decision. All artifact statuses remain unchanged. See [round 1 response](../reviews/m5-1-round-1-response.md).
+
 ## Remaining definition
 
 The functional direction D01–D29 is agreed. Define precise query and snapshot contracts, exposure boundaries, change-set schemas, destination and lifecycle rules, preview binding, complete diagnostic comparison, concurrent modification handling and recovery. Confirm actual local MCP client compatibility. Detailed contracts remain subject to independent review and human specification approval; implementation authorization is separate.

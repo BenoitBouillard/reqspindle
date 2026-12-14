@@ -77,3 +77,7 @@ The detailed wire contracts, query bounds, change-set schemas, destination and l
 ## Requested reviewer output
 
 Provide a verdict (READY_FOR_SPECIFICATION_APPROVAL or CORRECTIONS_REQUIRED), exact reviewed commit/tree, findings by severity with artifact IDs and file/line evidence, requirements and tests needing change, coverage adequacy, validation/evidence limitations and a clear separation of approval blockers from design/implementation recommendations. Do not edit the reviewed branch or approve artifacts. The owner decides the next gate.
+
+## Round 1 targeted correction
+
+The first independent review of `d8722f1a84009e82f9c1ac14730ce98d29908156` returned CORRECTIONS_REQUIRED. See [correction response](m5-1-round-1-response.md), [MCP functional contract](../architecture/m5-1-mcp.md) and [change-set functional contract](../architecture/m5-1-change-sets.md). The ADR rejected/superseded rule is explicitly pending owner confirmation. The original review packet is historical; review the new candidate revision and targeted delta after that decision. Executable validation remains outstanding.
