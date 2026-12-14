@@ -93,10 +93,20 @@ Confirmed constraints:
 
 Exact wire formats, query bounds, snapshot identity, preview and filesystem recovery contracts remain subject to specification review. No formal specification approval, implementation authorization or executed verification is inferred from this scope confirmation.
 
+## Acceptance-case scope confirmation
+
+On 2026-12-14, the owner confirmed the scope of 28 acceptance cases RSP-TST-291 through RSP-TST-318 and authorized drafting them and preparing independent specification review.
+
+Owner authorization (verbatim):
+
+> Je valide le périmètre des 28 cas de test proposés pour M5.1. Rédige-les en anglais, enregistre-les au statut draft et prépare la revue indépendante des spécifications.
+
+The [acceptance case drafts](../../tests/acceptance/m5-1.yaml) provide direct proposed verification links for every new requirement. The existing schema supports automated and manual methods; the documentation inspection is manual. All cases remain draft and unexecuted. See the [specification review packet](../reviews/m5-1-specification-draft.md) for scope, traceability, limitations and review questions.
+
 ## Remaining definition
 
-The functional direction D01–D29 is agreed. Define acceptance cases, precise query and snapshot contracts, exposure boundaries, change-set schemas, destination and lifecycle rules, preview binding, complete diagnostic comparison, concurrent modification handling and recovery. Confirm actual local MCP client compatibility. Detailed contracts remain subject to independent review and human specification approval; implementation authorization is separate.
+The functional direction D01–D29 is agreed. Define precise query and snapshot contracts, exposure boundaries, change-set schemas, destination and lifecycle rules, preview binding, complete diagnostic comparison, concurrent modification handling and recovery. Confirm actual local MCP client compatibility. Detailed contracts remain subject to independent review and human specification approval; implementation authorization is separate.
 
-Reuse the existing engineering model, validation rules and policies, M4 coverage semantics and M5 federation contract. The new actor, use cases and requirements have definitive IDs and remain draft pending formal specification approval. The detailed commands, schemas and implementation techniques remain proposals until reviewed and approved.
+Reuse the existing engineering model, validation rules and policies, M4 coverage semantics and M5 federation contract. The new actor, use cases, requirements and acceptance cases have definitive IDs and remain draft pending formal specification approval. The detailed commands, schemas and implementation techniques remain proposals until reviewed and approved.
 
 Related: [roadmap](roadmap.md), [M5 federation contracts](../architecture/m5-federation.md), [AI execution policy](../ai-execution-policy.md).

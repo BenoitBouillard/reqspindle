@@ -1,0 +1,478 @@
+schema_version: '0.1'
+artifacts:
+- id: RSP-TST-291
+  type: test_case
+  title: "Optional installation"
+  status: draft
+  tags: [M5.1]
+  method: automated
+  level: acceptance
+  description: "M5.1 acceptance objective for RSP-REQ-302, RSP-REQ-335."
+  steps:
+  - "Prepare isolated environments on supported hosts; install the candidate wheel without the MCP extra and with the documented MCP extra."
+  - "Inspect installed dependencies and exercise version, help, validation, traceability and portal build in both environments; invoke the documented MCP entry point in each."
+  expected:
+  - "The standard installation does not require the MCP dependency and existing commands retain their contracts; an unavailable optional dependency is diagnosed when MCP is requested. The optional installation starts a usable MCP session."
+  relationships:
+  - type: verifies
+    target: RSP-REQ-302
+  - type: verifies
+    target: RSP-REQ-335
+- id: RSP-TST-292
+  type: test_case
+  title: "Local MCP protocol"
+  status: draft
+  tags: [M5.1]
+  method: automated
+  level: acceptance
+  description: "M5.1 acceptance objective for RSP-REQ-303."
+  steps:
+  - "Launch the documented command using a protocol client over stdio with outbound networking denied; initialize, discover tools and invoke a representative tool."
+  - "Inspect process network activity, protocol output and dependencies; exercise an invalid request and orderly shutdown."
+  expected:
+  - "The session exchanges valid MCP messages over stdio, without nonprotocol stdout, a network listener, LLM invocation or provider-specific credentials or dependencies. Invalid requests receive documented failures; shutdown completes."
+  relationships:
+  - type: verifies
+    target: RSP-REQ-303
+- id: RSP-TST-293
+  type: test_case
+  title: "Project authorization"
+  status: draft
+  tags: [M5.1]
+  method: automated
+  level: acceptance
+  description: "M5.1 acceptance objective for RSP-REQ-304."
+  steps:
+  - "Create an authorized standalone project and a complete federation, an adjacent unauthorized checkout, and sentinel files outside admitted roots. Record project bytes, Git refs and index."
+  - "Start a session for each selected context; query authorized artifacts, attempt to select other roots, access unauthorized files, execute content or invoke write tools; exercise invalid roots."
+  expected:
+  - "Only the selected context and admitted sources are accessible. No arbitrary file, command execution or write tool is exposed. Unauthorized requests and inadmissible roots are refused; sentinels, project files and Git state remain unchanged."
+  relationships:
+  - type: verifies
+    target: RSP-REQ-304
+- id: RSP-TST-294
+  type: test_case
+  title: "Snapshot identity"
+  status: draft
+  tags: [M5.1]
+  method: automated
+  level: acceptance
+  description: "M5.1 acceptance objective for RSP-REQ-305."
+  steps:
+  - "Collect the same admissible state twice, including a dirty eligible artifact; record snapshot identifiers and source provenance."
+  - "Independently change eligible content without changing HEAD, effective configuration, source membership and observed source provenance; restore each fixture between variations."
+  expected:
+  - "Equivalent observed states yield the same identity; each relevant variation changes it. Dirty content is distinguished even with identical HEAD; provenance corresponds to the observed inputs."
+  relationships:
+  - type: verifies
+    target: RSP-REQ-305
+- id: RSP-TST-295
+  type: test_case
+  title: "Snapshot refresh"
+  status: draft
+  tags: [M5.1]
+  method: automated
+  level: acceptance
+  description: "M5.1 acceptance objective for RSP-REQ-306, RSP-REQ-307."
+  steps:
+  - "Open a session and issue repeated queries; edit an eligible artifact and query before explicit refresh; exercise the documented stale-detection mechanism."
+  - "Refresh successfully, then induce a refresh failure; inspect response versions, scope, snapshot identity, status and returned content throughout."
+  expected:
+  - "Consultations within a snapshot are coherent; detected staleness and refresh failures are explicit. Successful refresh supplies a new coherent snapshot; failures never mix data or falsely claim freshness. Responses identify their applicable version, scope and snapshot or explicitly unavailable identity."
+  relationships:
+  - type: verifies
+    target: RSP-REQ-306
+  - type: verifies
+    target: RSP-REQ-307
+- id: RSP-TST-296
+  type: test_case
+  title: "Project discovery"
+  status: draft
+  tags: [M5.1]
+  method: automated
+  level: acceptance
+  description: "M5.1 acceptance objective for RSP-REQ-308."
+  steps:
+  - "Query standalone, federated-source and complete federated-project fixtures, including an empty project and an unavailable source."
+  - "Compare project, context, sources, namespace claims, provenance, completeness, integrity and validation outcome against independently established fixture facts and released validation results."
+  expected:
+  - "Project facts match the selected context. Unknown and unavailable facts are explicit and distinguishable from empty populations; no global completeness is inferred from source-local success."
+  relationships:
+  - type: verifies
+    target: RSP-REQ-308
+- id: RSP-TST-297
+  type: test_case
+  title: "Artifact search"
+  status: draft
+  tags: [M5.1]
+  method: automated
+  level: acceptance
+  description: "M5.1 acceptance objective for RSP-REQ-309."
+  steps:
+  - "Create artifacts with known text, types, statuses, namespaces, source keys, milestones and tags; include multiple matches, ties and nonmatches."
+  - "Exercise each filter, combinations, text queries and repeated equivalent searches; compare the returned ordered IDs with the fixture oracle."
+  expected:
+  - "Each query returns exactly the eligible matches according to documented matching and combination rules, with deterministic ordering; invalid filters receive explicit errors."
+  relationships:
+  - type: verifies
+    target: RSP-REQ-309
+- id: RSP-TST-298
+  type: test_case
+  title: "Artifact retrieval"
+  status: draft
+  tags: [M5.1]
+  method: automated
+  level: acceptance
+  description: "M5.1 acceptance objective for RSP-REQ-310."
+  steps:
+  - "Prepare a valid fixture containing all ten artifact types with known authored fields, outgoing relationships and provenance."
+  - "Retrieve each by exact ID, an absent ID in a closed graph and an external or unavailable ID in an open or incomplete context."
+  expected:
+  - "Available details match the authored record and logical provenance; absence is asserted only when established by scope. External or unavailable targets and unavailable canonical graphs are explicitly distinguished."
+  relationships:
+  - type: verifies
+    target: RSP-REQ-310
+- id: RSP-TST-299
+  type: test_case
+  title: "Graph exploration"
+  status: draft
+  tags: [M5.1]
+  method: automated
+  level: acceptance
+  description: "M5.1 acceptance objective for RSP-REQ-311, RSP-REQ-312."
+  steps:
+  - "Prepare a typed graph with known incoming and outgoing edges, cross-source links, permitted cyclic traversal paths and unrelated nodes."
+  - "Query each direction, relationship type and depth; request context around a selected artifact and exercise traversal limits."
+  expected:
+  - "Returned edges and summaries match an independent bounded traversal oracle, with no cycle-induced repetition or unbounded traversal. Scope, depth and omissions are visible; unrelated nodes are not returned as relevant context."
+  relationships:
+  - type: verifies
+    target: RSP-REQ-311
+  - type: verifies
+    target: RSP-REQ-312
+- id: RSP-TST-300
+  type: test_case
+  title: "Invalid project consultation"
+  status: draft
+  tags: [M5.1]
+  method: automated
+  level: acceptance
+  description: "M5.1 acceptance objective for RSP-REQ-313."
+  steps:
+  - "Exercise a structurally valid project with blocking policy errors, duplicate or invalid declarations, missing federation source and clipped or incomplete diagnostics."
+  - "Compare MCP graph availability, diagnostic identities, counts, policy availability and trustworthy observations with the released evaluation contract."
+  expected:
+  - "A valid graph remains consultable despite policy errors. Incomplete or integrity-invalid collections never expose a canonical global graph or unsupported conclusions. Available findings, counts and omissions are faithfully reported."
+  relationships:
+  - type: verifies
+    target: RSP-REQ-313
+- id: RSP-TST-301
+  type: test_case
+  title: "Coverage consultation"
+  status: draft
+  tags: [M5.1]
+  method: automated
+  level: acceptance
+  description: "M5.1 acceptance objective for RSP-REQ-314."
+  steps:
+  - "Use known direct approved and draft tests, descendant requirements and cross-source verifies links; compare MCP artifact-centred coverage with released traceability results."
+  - "Change valid execution metadata only; query a source-local and incomplete federation context."
+  expected:
+  - "Direct and descendant coverage and scopes match M4/M5 oracles; execution metadata does not change definition coverage. Unavailable global coverage is explicitly unavailable rather than zero."
+  relationships:
+  - type: verifies
+    target: RSP-REQ-314
+- id: RSP-TST-302
+  type: test_case
+  title: "Authorized guidance"
+  status: draft
+  tags: [M5.1]
+  method: automated
+  level: acceptance
+  description: "M5.1 acceptance objective for RSP-REQ-315."
+  steps:
+  - "Request version-matched schemas, rules, guides, effective source policies and waivers, and explicitly authorized associated documentation."
+  - "Attempt arbitrary paths, traversal, redirected paths, unapproved documents, external URI retrieval and authored command content; monitor filesystem and network access."
+  expected:
+  - "Returned guidance and policies match the installed version and selected source. Only authorized documents are read; unsafe paths, unapproved resources and external retrieval are refused and authored content is not executed."
+  relationships:
+  - type: verifies
+    target: RSP-REQ-315
+- id: RSP-TST-303
+  type: test_case
+  title: "Bounded responses"
+  status: draft
+  tags: [M5.1]
+  method: automated
+  level: acceptance
+  description: "M5.1 acceptance objective for RSP-REQ-307, RSP-REQ-316."
+  steps:
+  - "Use a large fixture with long fields and many matching artifacts and edges; exercise default summaries, detail retrieval, maximum bounds and continuation across pages."
+  - "Repeat the query; reuse continuation with another filter or snapshot; test malformed requests, oversized individual records and incomplete diagnostic populations."
+  expected:
+  - "Response shapes, statuses and versions match the contract; documented size and traversal limits hold. Pages are stable, bound to query and snapshot, with no hidden gaps in complete traversals; invalid continuations fail explicitly. Omissions or unavailable detail never imply absence."
+  relationships:
+  - type: verifies
+    target: RSP-REQ-307
+  - type: verifies
+    target: RSP-REQ-316
+- id: RSP-TST-304
+  type: test_case
+  title: "Change set format"
+  status: draft
+  tags: [M5.1]
+  method: automated
+  level: acceptance
+  description: "M5.1 acceptance objective for RSP-REQ-317."
+  steps:
+  - "Submit a valid versioned change set with a reference and operations, then vary version, required fields, types, duplicate keys, unknown or ambiguous operations, malformed references and documented input bounds."
+  - "Record the project files and Git state before and after each preview attempt."
+  expected:
+  - "The valid format is accepted for evaluation; unsupported, malformed, ambiguous or oversized inputs are rejected with actionable diagnostics and no project writes."
+  relationships:
+  - type: verifies
+    target: RSP-REQ-317
+- id: RSP-TST-305
+  type: test_case
+  title: "Operation restrictions"
+  status: draft
+  tags: [M5.1]
+  method: automated
+  level: acceptance
+  description: "M5.1 acceptance objective for RSP-REQ-318, RSP-REQ-319."
+  steps:
+  - "In isolated fixtures exercise creation and update of each of the eight writable types and valid relationship additions/removals, including mandatory cardinalities."
+  - "Attempt invalid endpoints, removal of mandatory links, updates to IDs or types, direct lifecycle/ADR acceptance edits, deletion/obsolescence, execution or release edits, and configuration, policy or waiver changes."
+  expected:
+  - "Only the four allowed operations on permitted artifact types can yield eligible changes. Invalid relationships and all protected mutations are refused; no protected state or unrelated file is changed."
+  relationships:
+  - type: verifies
+    target: RSP-REQ-318
+  - type: verifies
+    target: RSP-REQ-319
+- id: RSP-TST-306
+  type: test_case
+  title: "Single-source changes"
+  status: draft
+  tags: [M5.1]
+  method: automated
+  level: acceptance
+  description: "M5.1 acceptance objective for RSP-REQ-320."
+  steps:
+  - "Use a complete federation with disjoint namespaces; preview and apply a valid set in one source referencing existing artifacts in another source."
+  - "Attempt one set affecting two repositories and creation in a namespace not owned by the selected source. Compare source bytes and Git state."
+  expected:
+  - "The valid set changes only the authorized owning source and resolves cross-source links. Multi-repository writes and ownership violations are refused without writes."
+  relationships:
+  - type: verifies
+    target: RSP-REQ-320
+- id: RSP-TST-307
+  type: test_case
+  title: "Destination authorization"
+  status: draft
+  tags: [M5.1]
+  method: automated
+  level: acceptance
+  description: "M5.1 acceptance objective for RSP-REQ-321, RSP-REQ-330."
+  steps:
+  - "Select permitted destinations using documented user/configuration selection; create and update records in supported YAML and Markdown formats."
+  - "Attempt AI-supplied arbitrary paths, excluded paths, wrong-source paths, redirected targets, unexpected existing destinations and a destination substitution between preview and apply. Include unrelated records in a shared file."
+  expected:
+  - "Permitted destinations are in the owning collection and valid formats. Unsafe or conflicting paths are rejected; unrelated files and records are preserved and no external target is modified."
+  relationships:
+  - type: verifies
+    target: RSP-REQ-321
+  - type: verifies
+    target: RSP-REQ-330
+- id: RSP-TST-308
+  type: test_case
+  title: "Identifier resolution"
+  status: draft
+  tags: [M5.1]
+  method: automated
+  level: acceptance
+  description: "M5.1 acceptance objective for RSP-REQ-322."
+  steps:
+  - "Prepare multiple temporary IDs of the same and different types in owned namespaces, with existing and obsolete IDs and forward references."
+  - "Preview twice against identical state; verify canonical mapping and all rewritten links. Exercise duplicate/unknown temporary IDs, incomplete current-file inspection and an occupied candidate before apply."
+  expected:
+  - "Candidates are unique, follow current-file discovery, preserve obsolete identities and resolve references consistently. Invalid or incomplete discovery is refused; changed allocation requires a new preview and candidates are never reserved."
+  relationships:
+  - type: verifies
+    target: RSP-REQ-322
+- id: RSP-TST-309
+  type: test_case
+  title: "Lifecycle enforcement"
+  status: draft
+  tags: [M5.1]
+  method: automated
+  level: acceptance
+  description: "M5.1 acceptance objective for RSP-REQ-323."
+  steps:
+  - "Create records and effectively modify draft, in_review, approved and accepted decision records; include relationship-only edits and a no-op on an approved record."
+  - "Attempt to modify an obsolete record and inspect statuses of linked, otherwise untouched artifacts and resulting lifecycle diagnostics."
+  expected:
+  - "Creations and effective revisions have draft status as required; accepted decisions no longer retain acceptance after revision. No-op edits preserve status, obsolete edits are refused, linked statuses do not change automatically and lifecycle consequences are reported."
+  relationships:
+  - type: verifies
+    target: RSP-REQ-323
+- id: RSP-TST-310
+  type: test_case
+  title: "Reference consistency"
+  status: draft
+  tags: [M5.1]
+  method: automated
+  level: acceptance
+  description: "M5.1 acceptance objective for RSP-REQ-324, RSP-REQ-329."
+  steps:
+  - "Preview against the current complete closed valid context; attempt preview with stale snapshot, wrong project, structurally invalid input, unavailable source and isolated federated-source context."
+  - "After an eligible preview, independently change a local admissible file, another source, configuration, selected destination or candidate ID and attempt apply."
+  expected:
+  - "Only a matching complete closed valid reference can yield an eligible preview. Changed reference or reviewed plan is refused before writes, including remote-source local changes; no automatic merge occurs."
+  relationships:
+  - type: verifies
+    target: RSP-REQ-324
+  - type: verifies
+    target: RSP-REQ-329
+- id: RSP-TST-311
+  type: test_case
+  title: "Non-destructive preview"
+  status: draft
+  tags: [M5.1]
+  method: automated
+  level: acceptance
+  description: "M5.1 acceptance objective for RSP-REQ-325, RSP-REQ-327."
+  steps:
+  - "Preview a set containing multiple operations on shared and separate files, including pre-existing unrelated local edits; compare proposed artifact/relationship differences, files, ID mapping and simulated validation to an independently constructed expected result."
+  - "Repeat an equivalent preview; vary operations, destinations, mapping and reference state; inspect preview identity and compare source files and Git state."
+  expected:
+  - "Preview describes the complete actual proposed change and validation facts without mutating files or Git. Equivalent reviewed inputs yield equivalent results; material changes are distinguishable by preview identity."
+  relationships:
+  - type: verifies
+    target: RSP-REQ-325
+  - type: verifies
+    target: RSP-REQ-327
+- id: RSP-TST-312
+  type: test_case
+  title: "Preview eligibility"
+  status: draft
+  tags: [M5.1]
+  method: automated
+  level: acceptance
+  description: "M5.1 acceptance objective for RSP-REQ-326."
+  steps:
+  - "Use complete valid reference graphs with zero or existing blocking policy errors. Simulate unchanged, removed, new and substituted blocking identities with equal counts, warning-to-error escalation and structural invalidity."
+  - "Exercise clipped displayed diagnostics with complete internal facts and incomplete evaluation or unavailable identity populations."
+  expected:
+  - "Eligibility requires complete resulting integrity/evaluation and no new unwaived blocking identities; removing or retaining existing errors alone does not block. New, substituted or escalated blocking errors and structural invalidity block. Clipping is not confused with completeness; unknown comparison cannot yield eligibility."
+  relationships:
+  - type: verifies
+    target: RSP-REQ-326
+- id: RSP-TST-313
+  type: test_case
+  title: "Reviewed application"
+  status: draft
+  tags: [M5.1]
+  method: automated
+  level: acceptance
+  description: "M5.1 acceptance objective for RSP-REQ-328, RSP-REQ-329, RSP-REQ-332, RSP-REQ-333."
+  steps:
+  - "Preview a valid multi-file single-source set; attempt apply without an eligible preview or with altered operations, destination, ID map or reviewed identity, then explicitly apply the unchanged reviewed plan."
+  - "Recollect and validate the result independently; compare affected files, IDs, artifacts, validation facts, Git refs, index, branch and remote activity with the preview and reference."
+  expected:
+  - "Only explicit application of the matching eligible reviewed plan writes files. Actual validation agrees with preview and report; unauthorized/mismatched attempts do not write. Git staging, commits, branches and remotes remain unchanged; no approval is inferred."
+  relationships:
+  - type: verifies
+    target: RSP-REQ-328
+  - type: verifies
+    target: RSP-REQ-329
+  - type: verifies
+    target: RSP-REQ-332
+  - type: verifies
+    target: RSP-REQ-333
+- id: RSP-TST-314
+  type: test_case
+  title: "Write failure and recovery"
+  status: draft
+  tags: [M5.1]
+  method: automated
+  level: acceptance
+  description: "M5.1 acceptance objective for RSP-REQ-330, RSP-REQ-331, RSP-REQ-332."
+  steps:
+  - "Use a multi-file set with unrelated dirty files and shared-file records; inject failures before and between writes, during final validation and restoration, and relevant concurrent edits according to the documented concurrency contract."
+  - "Exercise abrupt interruption and the documented recovery procedure on disposable fixtures; independently compare actual bytes, state and final diagnostics against preimages and concurrent edits."
+  expected:
+  - "Recoverable failures restore affected files without overwriting unrelated or concurrent edits. Unsafe or incomplete restoration and interruption report uncertainty or recovery required with actionable state information. Partial or unverified application never reports success; final validation mismatches trigger recovery."
+  relationships:
+  - type: verifies
+    target: RSP-REQ-330
+  - type: verifies
+    target: RSP-REQ-331
+  - type: verifies
+    target: RSP-REQ-332
+- id: RSP-TST-315
+  type: test_case
+  title: "Disclosure guidance"
+  status: draft
+  tags: [M5.1]
+  method: manual
+  level: acceptance
+  description: "M5.1 acceptance objective for RSP-REQ-334."
+  steps:
+  - "Read the installed MCP setup and safe-use guidance as a new user; locate project authorization instructions and explanations of local execution and model inference."
+  - "Check that guidance identifies what can be exposed, potential transfer to the client or provider and safe project selection before enabling access."
+  expected:
+  - "Guidance accurately explains scope and possible external disclosure, does not equate local MCP with local inference, and enables an informed project selection."
+  relationships:
+  - type: verifies
+    target: RSP-REQ-334
+- id: RSP-TST-316
+  type: test_case
+  title: "Regression compatibility"
+  status: draft
+  tags: [M5.1]
+  method: automated
+  level: acceptance
+  description: "M5.1 acceptance objective for RSP-REQ-335."
+  steps:
+  - "Run applicable existing acceptance and regression checks against the candidate installed package, with and without optional MCP support; include supported legacy configurations, artifact versions, standalone and federated fixtures."
+  - "Compare public CLI outcomes, validation reports, traceability/coverage and portal results with released contracts and applicable accepted evidence."
+  expected:
+  - "Existing supported behavior and public formats are preserved. Any intentional difference requires an explicitly approved contract change; unresolved regressions fail acceptance."
+  relationships:
+  - type: verifies
+    target: RSP-REQ-335
+- id: RSP-TST-317
+  type: test_case
+  title: "Real AI engineering workflow"
+  status: draft
+  tags: [M5.1]
+  method: manual
+  level: acceptance
+  description: "M5.1 acceptance objective for RSP-REQ-336."
+  steps:
+  - "On a disposable copy of ReqSpindle, install the candidate MCP extra and configure a compatible general-purpose AI client; record product, client and version. Check ChatGPT Desktop compatibility first and record actual outcome."
+  - "Using only that assistant and human discussion, retrieve targeted context, propose a new use case and related requirements and tests with typed links, produce a change set, preview, review and explicitly apply through CLI."
+  - "Validate the result, inspect Git diff and draft lifecycle, retain a transcript or redacted tool evidence and state any limitations."
+  expected:
+  - "A real compatible AI supports the complete workflow without a coding agent, with correct identifiers, links, draft statuses and reviewable changes. Validation and Git review are observable; client-specific availability is reported rather than assumed."
+  relationships:
+  - type: verifies
+    target: RSP-REQ-336
+- id: RSP-TST-318
+  type: test_case
+  title: "Context transfer efficiency"
+  status: draft
+  tags: [M5.1]
+  method: manual
+  level: acceptance
+  description: "M5.1 acceptance objective for RSP-REQ-337."
+  steps:
+  - "Choose documented representative engineering tasks and a fixed fixture/snapshot. Establish a complete-context comparison payload using the same relevant data representation, without requiring a product export feature."
+  - "Execute targeted MCP queries for the same tasks; record returned artifact counts, serialized bytes, query count, collection count and token counts if measurable, with tool and client versions and measurement boundaries."
+  - "Repeat sufficiently to verify reproducibility and check that retrieved facts suffice for each task; report limitations and any cases where targeted retrieval does not reduce transfer."
+  expected:
+  - "Targeted scenarios retrieve the required engineering facts without requiring full graph transfer or per-query recollection of unchanged state; measured comparisons show reduced context for representative targeted tasks, with documented methodology and no invented token counts or fixed saving threshold."
+  relationships:
+  - type: verifies
+    target: RSP-REQ-337
