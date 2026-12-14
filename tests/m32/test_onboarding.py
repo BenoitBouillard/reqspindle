@@ -154,8 +154,8 @@ def test_201_209_unborn_first_commit_and_installed_guide(tmp_path):
     # Windows checkouts can use CRLF. The exported bytes were checked above.
     normalized = guide.replace(b"\r\n", b"\n")
     start = normalized.split(b"## Start a project", 1)[1].split(b"## Add your first artifact", 1)[0]
-    assert (b"Portal generation with `reqspindle build` is supported on Linux and macOS.\n"
-            b"Initialization, validation and guide management also work on Windows.\n\n"
+    assert (b"ReqSpindle M4 supports Linux and macOS. Windows support for initialization,\n"
+            b"validation and guide management applies to the historical v0.3.2 release.\n\n"
             b"```sh\nreqspindle build\n```") in start
     run(root, "docs", "--check", no_git=True)
 

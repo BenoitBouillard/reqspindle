@@ -154,7 +154,8 @@ RECOVERY_EXPECTED = {
 
 def expected_recovery(normal):
     detected = normal["diagnostic_counts"]["detected"]
-    return {**normal, "status": "failure", "graph": None,
+    return {**normal, "status": "failure", "graph": None, "coverage": None,
+            "coverage_policy": None,
             "summary": {**normal["summary"], "errors": normal["summary"]["errors"] + 1},
             "diagnostics": [RECOVERY_EXPECTED], "diagnostics_complete": detected == 0,
             "diagnostic_counts": {"detected": detected + 1, "exported": 1, "omitted": detected}}

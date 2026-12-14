@@ -60,9 +60,14 @@ def _retrieve_portal_schema(uri):
     return Resource.from_contents(schema)
 
 
-REGISTRY = Registry(retrieve=_retrieve_portal_schema).with_resources(
+# Register every packaged identity before validating a record. Resolving a
+# missing resource lazily would repeatedly crawl the graph of closed schemas
+# for each diagnostic or relationship in a shard.
+REGISTRY = Registry().with_resources(
     (schema["$id"], Resource.from_contents(schema)) for schema in VERSIONED_SCHEMAS.values()
-)
+).with_resources(
+    (uri, _retrieve_portal_schema(uri)) for uri in PORTAL_SCHEMA_IDS
+).crawl()
 FORMATS = FormatChecker()
 FORMATS.checks("implementation-reference-path")(
     lambda value: not isinstance(value, str) or safe_implementation_path(value)
