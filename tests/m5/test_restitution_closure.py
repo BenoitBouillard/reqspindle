@@ -100,6 +100,10 @@ def test_tst_288_restitution_rows(roots, project_factory, fmt):
         return data
 
     standalone = project_factory()
+    standalone_requirement = standalone / "artifacts/health-check.md"
+    standalone_requirement.write_text(
+        standalone_requirement.read_text().replace("status: draft", "status: approved")
+    )
     standalone_config = standalone / "reqspindle.yaml"
     with standalone_config.open("a") as stream:
         stream.write("\npolicies:\n  REQUIREMENT_WITHOUT_TEST_COVERAGE: {severity: error}\n")
@@ -186,7 +190,9 @@ def test_tst_288_delivery_failures(roots, monkeypatch, fmt):
     if fmt == "json":
         boundaries = (len(reference) // 2, len(reference) - 1)
     else:
-        data_row = reference.index(b"\n", reference.index(b"\n", reference.index(b"\n") + 1) + 1) + 1
+        prefix = b"Row " if fmt == "text" else b'"0.2","relationship"'
+        row_start = reference.index(prefix)
+        data_row = reference.index(b"\n", row_start) + 1
         boundaries = (data_row, data_row + 6, len(reference) - 1)
     for allowed in boundaries:
         captured.clear()
