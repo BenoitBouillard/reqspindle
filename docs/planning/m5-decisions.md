@@ -67,3 +67,16 @@ On 2026-12-14, the project owner explicitly approved option B ("Oui") in the fun
 - The federation selects the sources; derived dependencies do not trigger repository discovery, cloning, fetching or implicit authorization.
 
 Missing and incomplete source behavior, validation scope and the presentation of derived dependencies remain to be specified. This decision does not change the existing relationship semantics or authorize implementation or artifact lifecycle changes.
+
+## M5-D06 — Local and global validation (approved)
+
+On 2026-12-14, the project owner explicitly approved option B ("Ok pour B") in the functional discussion against revision `d389936a1bcce314f816b30bfee46ee7c167b747`, following clarification of the need to work with a single repository in isolation.
+
+- Support both local validation of a single source repository without requiring other repositories and global validation of all sources in a federation.
+- Reuse the same validation engine with explicit scope and evaluability semantics rather than independent rule implementations.
+- Local validation checks schemas, artifact structure, locally declared namespace ownership, local identifier uniqueness and internal relationship integrity. An unresolved target in a locally owned namespace is an error; an otherwise structurally valid relationship to a namespace not locally owned is external and its target-dependent checks are not evaluated. This does not establish that the external target exists or that its namespace belongs to the federation.
+- Global validation checks ownership, identifier uniqueness, relationships and applicable engineering policies across the complete collection. Missing targets in a complete collection remain errors.
+- In local validation, evaluate only rules and policies whose required facts are available. Do not equate unavailable cross-source facts with absent artifacts, missing coverage or unused artifacts. Expose unevaluated checks and external relationships explicitly; do not present local results or incomplete coverage as global results.
+- A successful local validation is not evidence of global consistency or eligibility for official federated portal publication. The local workflow supports independent development, source-local CI and coding agents with only one checkout. Global validation remains the integration workflow.
+
+The CLI syntax, distinction between standalone single-repository projects and local validation of federated sources, exact rule/policy evaluability, report states, exit codes, incomplete federation behavior and publication gates remain to be specified. This decision does not authorize implementation or artifact lifecycle changes.
