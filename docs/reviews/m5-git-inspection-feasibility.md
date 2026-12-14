@@ -28,17 +28,25 @@ the selected population with `INPUT_COUNT_LIMIT`. The reduced count exercises
 the existing discovery threshold. This check is feasibility evidence and
 does not exercise the future federation collector or satisfy M5 acceptance.
 
-## Decision needed
+## Disposition
 
-Review a bounded inspection design that preserves isolated Git execution,
-released eligibility and accurate cleanliness while enforcing cessation on
-selected artifact reads. In particular, determine where to establish
-selection and charge worktree reads when the current inspection derives
-eligibility and cleanliness together in the mirror. Counting only the final
-parser input would leave the earlier copy path unbounded. Charging every
-mirrored file as an admitted artifact would change which inputs consume the
-approved budget. Either change also needs controlled evidence for later
-sources, competing failure classes and preservation of Git isolation.
+Independent technical review confirmed the finding. The owner directed work
+to continue using separate isolated eligibility and cleanliness phases under
+the existing approved specification.
 
-Work package 1 remains open pending resolution of the inspection boundary.
-The authorization and approved specification are unchanged.
+The federated collector prepares eligibility with isolated Git using metadata,
+safe filenames and ignore/attribute inputs. It admits the selected file count,
+checks the byte limits before content reads and reuses bounded tracked artifact
+bytes in the isolated worktree. Only the finishing phase reads remaining tracked
+contents for cleanliness. Budget exhaustion leaves cleanliness unknown on the
+affected source and skips later admissible sources.
+
+The controlled checks in `tests/m5/test_collection.py` observe selected content
+reads directly at the shared count and byte limits, check later unattempted
+states and mixed failure precedence, compare eligibility and cleanliness with
+released inspection, assert the Git process isolation boundary, and replace a
+root between discovery and the first bounded read. The installed-wheel run on
+Cloud Linux with Python 3.12.14 passed all five checks. The combined run with
+the targeted M2 and M3.2 checks reported 133 passed and two skipped. These
+checks establish this implementation boundary's feasibility. Candidate
+acceptance remains separate.

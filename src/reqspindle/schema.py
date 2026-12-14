@@ -26,6 +26,7 @@ VERSIONED_SCHEMAS = {
     (kind, revision): _load_schema(f"{kind}-{revision}")
     for kind, revision in (
         ("artifacts", "0.1"), ("artifacts", "0.2"), ("config", "0.1"), ("config", "0.2"),
+        ("config", "0.4"),
         ("report", "0.1"), ("report", "0.2"), ("report", "0.3"),
         ("rules", "0.1"), ("rules", "0.2"), ("policies", "0.1"), ("policies", "0.2"),
         ("build-result", "0.1"), ("build-result", "0.2"), ("next-id-report", "0.1"),

@@ -1,6 +1,7 @@
 """Shared configuration-only validation and policy normalization."""
 
 from dataclasses import dataclass
+from hashlib import sha256
 
 from .evaluation import ResolvedConfiguration
 from .filesystem import TOTAL_LIMIT, patterns, read_input
@@ -15,9 +16,10 @@ VALIDATORS = {
     "0.2": validator(portal_schema("m4-config-0.2")),
 }
 COMMON_KEYS = frozenset({"config_version", "project", "sources"})
-SUPPORTED_VERSIONS = frozenset({"0.1", "0.2", "0.3"})
+SUPPORTED_VERSIONS = frozenset({"0.1", "0.2", "0.3", "0.4"})
 V03 = portal_schema("m4-project-config-0.3")
 COMMON_V03 = validator({"$ref": V03["$id"] + "#/$defs/common"})
+COMMON_V04 = validator(VERSIONED_SCHEMAS["config", "0.4"])
 
 
 @dataclass(frozen=True)
@@ -25,6 +27,8 @@ class CommonConfiguration:
     version: str
     document: dict
     bytes_used: int
+    context: str = "standalone"
+    digest: str | None = None
 
 
 def identity_key(identity):
@@ -32,8 +36,8 @@ def identity_key(identity):
     return identity["rule"], identity["artifact"], edge.get("type"), edge.get("target")
 
 
-def read_common(root):
-    raw = read_input(root, CONFIG_PATH, TOTAL_LIMIT)
+def read_common(root, remaining=TOTAL_LIMIT):
+    raw = read_input(root, CONFIG_PATH, remaining)
     return decode_common(raw)
 
 
@@ -44,7 +48,12 @@ def decode_common(raw, **parse_limits):
     revision = document["config_version"]
     if revision not in SUPPORTED_VERSIONS:
         raise Problem("CONFIG_VERSION_UNSUPPORTED")
-    if revision == "0.3":
+    context = "standalone"
+    if revision == "0.4":
+        valid = COMMON_V04.is_valid(document)
+        if valid:
+            context = document["context"]
+    elif revision == "0.3":
         valid = COMMON_V03.is_valid(document)
     else:
         allowed = COMMON_KEYS | ({"policies", "waivers"} if revision == "0.2" else set())
@@ -54,13 +63,16 @@ def decode_common(raw, **parse_limits):
                  and isinstance(document["sources"], list))
     if not valid:
         raise Problem("CONFIG_INVALID")
-    return CommonConfiguration(revision, document, len(raw))
+    digest = sha256(raw).hexdigest() if context == "federated-project" else None
+    return CommonConfiguration(revision, document, len(raw), context, digest)
 
 
 def resolve_engineering(common):
     revision, document = common.version, common.document
-    if revision == "0.3":
-        document = {key: value for key, value in document.items() if key != "portal"}
+    if common.context == "federated-project":
+        raise Problem("CONFIG_INVALID")
+    if revision in {"0.3", "0.4"}:
+        document = {key: value for key, value in document.items() if key not in {"portal", "context"}}
         revision = document["config_version"] = "0.2"
     if not VALIDATORS[revision].is_valid(document):
         raise Problem("CONFIG_INVALID")

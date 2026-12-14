@@ -4,7 +4,7 @@ from dataclasses import dataclass, field
 from typing import Literal
 
 from .coverage import RequirementCoverage, compute_coverage
-from .report import MESSAGES, OPERATIONAL, render_json
+from .report import FEDERATION_MESSAGES, MESSAGES, OPERATIONAL, render_json
 
 WaiverKey = tuple[str, str, str | None, str | None]
 
@@ -45,6 +45,7 @@ class EvaluationSnapshot:
     coverage: dict[str, RequirementCoverage] | None = None
     coverage_policy: tuple | None = None
     coverage_waiver_usage: tuple | None = None
+    federation: object | None = None
 
 
 @dataclass
@@ -63,12 +64,14 @@ class Evaluation:
     coverage: dict[str, RequirementCoverage] | None = None
     coverage_policy: tuple | None = None
     coverage_waiver_usage: tuple | None = None
+    federation: object | None = None
 
     def add(self, code, loc=None, artifact_id=None, related=(), *,
             severity="error", **details):
         related = list(related)
         item = {
-            "code": code, "severity": severity, "message": MESSAGES[code],
+            "code": code, "severity": severity,
+            "message": MESSAGES[code] if code in MESSAGES else FEDERATION_MESSAGES[code],
             "artifact_id": artifact_id, "location": loc, "related_locations": related,
             "related_location_count": len(related), "details_complete": True,
             **details,
@@ -92,6 +95,7 @@ class Evaluation:
             counts["error"], counts["warning"], counts["info"], counts["waived"],
             operational, tuple(self.diagnostic_contexts.items()), frozenset(self.matched_waivers),
             self.coverage, self.coverage_policy, self.coverage_waiver_usage,
+            self.federation,
         )
 
 
