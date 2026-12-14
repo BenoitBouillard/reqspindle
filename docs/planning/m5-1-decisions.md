@@ -125,11 +125,19 @@ Owner authorization (verbatim):
 
 > Je valide les décisions architecturales M5.1-A01 à A08, les trois nouveaux composants et les trois interfaces proposés. Enregistre-les au statut draft et définis les allocations détaillées des 36 exigences.
 
-See [architecture decision and allocation proposal](../architecture/m5-1-architecture.md) for all eight agreed directions, rationale, alternatives and consequences. The [component catalogue](../architecture/components.yaml) records CMP-011–013 and IFC-006–008 as draft. Detailed allocations are proposed there for all 36 requirements, not yet approved or integrated into the requirement artifact records. No architecture approval or implementation authorization follows from this direction agreement.
+See [architecture decision and allocation proposal](../architecture/m5-1-architecture.md) for all eight agreed directions, rationale, alternatives and consequences. The [component catalogue](../architecture/components.yaml) records CMP-011–013 and IFC-006–008 as draft. Detailed allocations were subsequently approved and integrated; see the allocation authorization below. No architecture approval or implementation authorization follows from this direction agreement.
+
+## Detailed allocation approval
+
+On 2026-12-14 the owner explicitly approved the 102 component allocations covering all 36 M5.1 requirements, as proposed at `61d8afc36e73ef372bb79ac650ab9ab39b522c3b`. Owner authorization (verbatim):
+
+> Je valide les 102 allocations proposées pour les 36 exigences M5.1. Enregistre les relations allocated_to sans modifier les descriptions ni les statuts des exigences, prépare la validation déterministe et poursuivons avec les contrats des outils MCP.
+
+Materialize exactly the approved union of primary and complementary component targets as allocated_to edges in docs/requirements/m5-1.yaml. Preserve requirement IDs, approved statuses, descriptions and all previous relationships. The six architectural artifacts remain draft. See [allocation table](../architecture/m5-1-architecture.md). Approval-state and architecture-state deterministic validation remain to be executed; no implementation authorization is inferred.
 
 ## Remaining definition
 
-The functional direction D01–D30 is agreed. Round-one corrections passed reported deterministic validation and targeted independent review. The owner formally approved the functional specification and authorized promotion of 69 artifacts in [the approval record](../reviews/m5-1-specification-approval.md). Architecture direction A01–A08 is agreed; component and interface definitions remain draft. Detailed allocations await confirmation, and exact wire schemas, numerical limits and implementation mechanisms remain design tasks. Confirm actual local MCP client compatibility before implementation authorization. Architecture approval and implementation authorization remain separate.
+The functional direction D01–D30 is agreed. Round-one corrections passed reported deterministic validation and targeted independent review. The owner formally approved the functional specification and authorized promotion of 69 artifacts in [the approval record](../reviews/m5-1-specification-approval.md). Architecture direction A01–A08 is agreed; component and interface definitions remain draft. Detailed allocations are approved and integrated; exact wire schemas, numerical limits and implementation mechanisms remain design tasks. Confirm actual local MCP client compatibility before implementation authorization. Architecture approval and implementation authorization remain separate.
 
 Reuse the existing engineering model, validation rules and policies, M4 coverage semantics and M5 federation contract. The new actor, use cases, requirements and acceptance cases have definitive IDs and are approved; the six new architecture artifacts remain draft pending architecture review and approval. The detailed commands, schemas and implementation techniques remain proposals until reviewed and approved.
 

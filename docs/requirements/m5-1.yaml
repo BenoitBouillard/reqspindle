@@ -9,6 +9,12 @@ artifacts:
   relationships:
   - type: addresses
     target: RSP-UC-029
+  - type: allocated_to
+    target: RSP-CMP-012
+  - type: allocated_to
+    target: RSP-CMP-001
+  - type: allocated_to
+    target: RSP-CMP-010
 - id: RSP-REQ-303
   type: requirement
   title: "Local provider-independent MCP interface"
@@ -20,6 +26,10 @@ artifacts:
     target: RSP-UC-029
   - type: mitigates
     target: RSP-RSK-003
+  - type: allocated_to
+    target: RSP-CMP-012
+  - type: allocated_to
+    target: RSP-CMP-001
 - id: RSP-REQ-304
   type: requirement
   title: "Authorized read-only project scope"
@@ -41,6 +51,14 @@ artifacts:
     target: RSP-REQ-260
   - type: mitigates
     target: RSP-RSK-003
+  - type: allocated_to
+    target: RSP-CMP-011
+  - type: allocated_to
+    target: RSP-CMP-001
+  - type: allocated_to
+    target: RSP-CMP-002
+  - type: allocated_to
+    target: RSP-CMP-012
 - id: RSP-REQ-305
   type: requirement
   title: "Engineering snapshot identity"
@@ -58,6 +76,10 @@ artifacts:
     target: RSP-REQ-295
   - type: mitigates
     target: RSP-RSK-009
+  - type: allocated_to
+    target: RSP-CMP-011
+  - type: allocated_to
+    target: RSP-CMP-002
 - id: RSP-REQ-306
   type: requirement
   title: "Snapshot consistency and refresh"
@@ -71,6 +93,12 @@ artifacts:
     target: RSP-UC-030
   - type: mitigates
     target: RSP-RSK-009
+  - type: allocated_to
+    target: RSP-CMP-011
+  - type: allocated_to
+    target: RSP-CMP-002
+  - type: allocated_to
+    target: RSP-CMP-012
 - id: RSP-REQ-307
   type: requirement
   title: "Versioned MCP response contracts"
@@ -86,6 +114,10 @@ artifacts:
     target: RSP-REQ-297
   - type: mitigates
     target: RSP-RSK-009
+  - type: allocated_to
+    target: RSP-CMP-012
+  - type: allocated_to
+    target: RSP-CMP-011
 - id: RSP-REQ-308
   type: requirement
   title: "Project context discovery"
@@ -105,6 +137,14 @@ artifacts:
     target: RSP-REQ-274
   - type: mitigates
     target: RSP-RSK-009
+  - type: allocated_to
+    target: RSP-CMP-011
+  - type: allocated_to
+    target: RSP-CMP-002
+  - type: allocated_to
+    target: RSP-CMP-003
+  - type: allocated_to
+    target: RSP-CMP-004
 - id: RSP-REQ-309
   type: requirement
   title: "Deterministic artifact search"
@@ -114,6 +154,8 @@ artifacts:
   relationships:
   - type: addresses
     target: RSP-UC-030
+  - type: allocated_to
+    target: RSP-CMP-011
 - id: RSP-REQ-310
   type: requirement
   title: "Artifact detail retrieval"
@@ -127,6 +169,10 @@ artifacts:
     target: RSP-REQ-269
   - type: mitigates
     target: RSP-RSK-009
+  - type: allocated_to
+    target: RSP-CMP-011
+  - type: allocated_to
+    target: RSP-CMP-003
 - id: RSP-REQ-311
   type: requirement
   title: "Relationship navigation"
@@ -144,6 +190,10 @@ artifacts:
     target: RSP-REQ-266
   - type: mitigates
     target: RSP-RSK-009
+  - type: allocated_to
+    target: RSP-CMP-011
+  - type: allocated_to
+    target: RSP-CMP-003
 - id: RSP-REQ-312
   type: requirement
   title: "Targeted engineering context"
@@ -155,6 +205,8 @@ artifacts:
     target: RSP-UC-030
   - type: mitigates
     target: RSP-RSK-009
+  - type: allocated_to
+    target: RSP-CMP-011
 - id: RSP-REQ-313
   type: requirement
   title: "Diagnostics and integrity-aware availability"
@@ -178,6 +230,12 @@ artifacts:
     target: RSP-REQ-275
   - type: mitigates
     target: RSP-RSK-009
+  - type: allocated_to
+    target: RSP-CMP-011
+  - type: allocated_to
+    target: RSP-CMP-003
+  - type: allocated_to
+    target: RSP-CMP-004
 - id: RSP-REQ-314
   type: requirement
   title: "Coverage consultation"
@@ -205,6 +263,12 @@ artifacts:
     target: RSP-RSK-002
   - type: mitigates
     target: RSP-RSK-009
+  - type: allocated_to
+    target: RSP-CMP-011
+  - type: allocated_to
+    target: RSP-CMP-003
+  - type: allocated_to
+    target: RSP-CMP-004
 - id: RSP-REQ-315
   type: requirement
   title: "Engineering guidance and documentation"
@@ -226,6 +290,12 @@ artifacts:
     target: RSP-REQ-260
   - type: mitigates
     target: RSP-RSK-003
+  - type: allocated_to
+    target: RSP-CMP-011
+  - type: allocated_to
+    target: RSP-CMP-002
+  - type: allocated_to
+    target: RSP-CMP-003
 - id: RSP-REQ-316
   type: requirement
   title: "Bounded and concise responses"
@@ -243,6 +313,10 @@ artifacts:
     target: RSP-REQ-063
   - type: mitigates
     target: RSP-RSK-009
+  - type: allocated_to
+    target: RSP-CMP-011
+  - type: allocated_to
+    target: RSP-CMP-012
 - id: RSP-REQ-317
   type: requirement
   title: "Versioned engineering change set"
@@ -254,6 +328,10 @@ artifacts:
     target: RSP-UC-031
   - type: mitigates
     target: RSP-RSK-003
+  - type: allocated_to
+    target: RSP-CMP-013
+  - type: allocated_to
+    target: RSP-CMP-001
 - id: RSP-REQ-318
   type: requirement
   title: "Supported change operations"
@@ -269,6 +347,10 @@ artifacts:
     target: RSP-REQ-007
   - type: mitigates
     target: RSP-RSK-003
+  - type: allocated_to
+    target: RSP-CMP-013
+  - type: allocated_to
+    target: RSP-CMP-003
 - id: RSP-REQ-319
   type: requirement
   title: "Protected artifact properties"
@@ -288,6 +370,8 @@ artifacts:
     target: RSP-REQ-264
   - type: mitigates
     target: RSP-RSK-003
+  - type: allocated_to
+    target: RSP-CMP-013
 - id: RSP-REQ-320
   type: requirement
   title: "Single-source change set"
@@ -309,6 +393,14 @@ artifacts:
     target: RSP-RSK-001
   - type: mitigates
     target: RSP-RSK-007
+  - type: allocated_to
+    target: RSP-CMP-013
+  - type: allocated_to
+    target: RSP-CMP-001
+  - type: allocated_to
+    target: RSP-CMP-002
+  - type: allocated_to
+    target: RSP-CMP-003
 - id: RSP-REQ-321
   type: requirement
   title: "Authorized artifact destinations"
@@ -332,6 +424,12 @@ artifacts:
     target: RSP-RSK-003
   - type: mitigates
     target: RSP-RSK-007
+  - type: allocated_to
+    target: RSP-CMP-013
+  - type: allocated_to
+    target: RSP-CMP-001
+  - type: allocated_to
+    target: RSP-CMP-002
 - id: RSP-REQ-322
   type: requirement
   title: "Temporary identifier resolution"
@@ -355,6 +453,12 @@ artifacts:
     target: RSP-REQ-278
   - type: mitigates
     target: RSP-RSK-001
+  - type: allocated_to
+    target: RSP-CMP-013
+  - type: allocated_to
+    target: RSP-CMP-001
+  - type: allocated_to
+    target: RSP-CMP-002
 - id: RSP-REQ-323
   type: requirement
   title: "Draft lifecycle enforcement"
@@ -368,6 +472,10 @@ artifacts:
     target: RSP-REQ-049
   - type: mitigates
     target: RSP-RSK-009
+  - type: allocated_to
+    target: RSP-CMP-013
+  - type: allocated_to
+    target: RSP-CMP-003
 - id: RSP-REQ-324
   type: requirement
   title: "Change set reference validation"
@@ -385,6 +493,14 @@ artifacts:
     target: RSP-REQ-269
   - type: mitigates
     target: RSP-RSK-009
+  - type: allocated_to
+    target: RSP-CMP-013
+  - type: allocated_to
+    target: RSP-CMP-011
+  - type: allocated_to
+    target: RSP-CMP-002
+  - type: allocated_to
+    target: RSP-CMP-003
 - id: RSP-REQ-325
   type: requirement
   title: "Non-destructive change preview"
@@ -396,6 +512,14 @@ artifacts:
     target: RSP-UC-031
   - type: mitigates
     target: RSP-RSK-007
+  - type: allocated_to
+    target: RSP-CMP-013
+  - type: allocated_to
+    target: RSP-CMP-002
+  - type: allocated_to
+    target: RSP-CMP-003
+  - type: allocated_to
+    target: RSP-CMP-004
 - id: RSP-REQ-326
   type: requirement
   title: "Preview validation gate"
@@ -417,6 +541,10 @@ artifacts:
     target: RSP-REQ-061
   - type: mitigates
     target: RSP-RSK-009
+  - type: allocated_to
+    target: RSP-CMP-013
+  - type: allocated_to
+    target: RSP-CMP-003
 - id: RSP-REQ-327
   type: requirement
   title: "Reviewable preview identity"
@@ -432,6 +560,12 @@ artifacts:
     target: RSP-RSK-007
   - type: mitigates
     target: RSP-RSK-009
+  - type: allocated_to
+    target: RSP-CMP-013
+  - type: allocated_to
+    target: RSP-CMP-011
+  - type: allocated_to
+    target: RSP-CMP-002
 - id: RSP-REQ-328
   type: requirement
   title: "Explicit reviewed change application"
@@ -443,6 +577,10 @@ artifacts:
     target: RSP-UC-032
   - type: mitigates
     target: RSP-RSK-007
+  - type: allocated_to
+    target: RSP-CMP-013
+  - type: allocated_to
+    target: RSP-CMP-001
 - id: RSP-REQ-329
   type: requirement
   title: "Concurrent modification rejection"
@@ -458,6 +596,12 @@ artifacts:
     target: RSP-RSK-001
   - type: mitigates
     target: RSP-RSK-007
+  - type: allocated_to
+    target: RSP-CMP-013
+  - type: allocated_to
+    target: RSP-CMP-002
+  - type: allocated_to
+    target: RSP-CMP-011
 - id: RSP-REQ-330
   type: requirement
   title: "Coherent and confined write operations"
@@ -473,6 +617,10 @@ artifacts:
     target: RSP-RSK-003
   - type: mitigates
     target: RSP-RSK-007
+  - type: allocated_to
+    target: RSP-CMP-013
+  - type: allocated_to
+    target: RSP-CMP-002
 - id: RSP-REQ-331
   type: requirement
   title: "Write failure recovery"
@@ -484,6 +632,8 @@ artifacts:
     target: RSP-UC-032
   - type: mitigates
     target: RSP-RSK-007
+  - type: allocated_to
+    target: RSP-CMP-013
 - id: RSP-REQ-332
   type: requirement
   title: "Post-application validation"
@@ -505,6 +655,14 @@ artifacts:
     target: RSP-RSK-007
   - type: mitigates
     target: RSP-RSK-009
+  - type: allocated_to
+    target: RSP-CMP-013
+  - type: allocated_to
+    target: RSP-CMP-002
+  - type: allocated_to
+    target: RSP-CMP-003
+  - type: allocated_to
+    target: RSP-CMP-004
 - id: RSP-REQ-333
   type: requirement
   title: "User-controlled Git workflow"
@@ -516,6 +674,10 @@ artifacts:
     target: RSP-UC-032
   - type: mitigates
     target: RSP-RSK-007
+  - type: allocated_to
+    target: RSP-CMP-013
+  - type: allocated_to
+    target: RSP-CMP-001
 - id: RSP-REQ-334
   type: requirement
   title: "AI data disclosure guidance"
@@ -529,6 +691,12 @@ artifacts:
     target: RSP-UC-030
   - type: mitigates
     target: RSP-RSK-003
+  - type: allocated_to
+    target: RSP-CMP-012
+  - type: allocated_to
+    target: RSP-CMP-001
+  - type: allocated_to
+    target: RSP-CMP-011
 - id: RSP-REQ-335
   type: requirement
   title: "Existing functionality compatibility"
@@ -552,6 +720,26 @@ artifacts:
     target: RSP-REQ-296
   - type: derives_from
     target: RSP-REQ-297
+  - type: allocated_to
+    target: RSP-CMP-001
+  - type: allocated_to
+    target: RSP-CMP-010
+  - type: allocated_to
+    target: RSP-CMP-002
+  - type: allocated_to
+    target: RSP-CMP-003
+  - type: allocated_to
+    target: RSP-CMP-004
+  - type: allocated_to
+    target: RSP-CMP-007
+  - type: allocated_to
+    target: RSP-CMP-008
+  - type: allocated_to
+    target: RSP-CMP-011
+  - type: allocated_to
+    target: RSP-CMP-012
+  - type: allocated_to
+    target: RSP-CMP-013
 - id: RSP-REQ-336
   type: requirement
   title: "End-to-end AI engineering workflow"
@@ -569,6 +757,16 @@ artifacts:
     target: RSP-UC-032
   - type: mitigates
     target: RSP-RSK-005
+  - type: allocated_to
+    target: RSP-CMP-011
+  - type: allocated_to
+    target: RSP-CMP-012
+  - type: allocated_to
+    target: RSP-CMP-013
+  - type: allocated_to
+    target: RSP-CMP-001
+  - type: allocated_to
+    target: RSP-CMP-010
 - id: RSP-REQ-337
   type: requirement
   title: "Engineering context efficiency"
@@ -580,3 +778,9 @@ artifacts:
     target: RSP-UC-030
   - type: mitigates
     target: RSP-RSK-005
+  - type: allocated_to
+    target: RSP-CMP-011
+  - type: allocated_to
+    target: RSP-CMP-012
+  - type: allocated_to
+    target: RSP-CMP-010

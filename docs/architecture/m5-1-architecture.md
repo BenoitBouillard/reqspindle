@@ -1,6 +1,6 @@
 # M5.1 — Architecture and requirement allocation proposal
 
-Status: draft architecture candidate. The owner agreed to the architectural direction A01–A08 on 2026-12-14 and authorized recording six draft component/interface definitions and defining detailed allocations. The approved functional specification is bound to commit `af65494b50afd7d66f8b663f452a68783e92c605`; its status transition was recorded in `1fd7b7916792ec0e40d46588860b644767823d1a`. This document proposes detailed design ownership for review; it is not architecture approval, approval of individual allocations, or implementation authorization.
+Status: draft architecture candidate. The owner agreed to the architectural direction A01–A08 on 2026-12-14 and authorized recording six draft component/interface definitions and defining detailed allocations. The approved functional specification is bound to commit `af65494b50afd7d66f8b663f452a68783e92c605`; its status transition was recorded in `1fd7b7916792ec0e40d46588860b644767823d1a`. The owner confirmed the detailed allocation table on 2026-12-14; its 102 typed edges are integrated into the approved requirement records. The remaining architectural design and artifact definitions are draft; this is not full architecture approval or implementation authorization.
 
 ## Architectural decisions
 
@@ -37,9 +37,9 @@ flowchart TD
 
 This diagram does not require the existing portal to consume CMP-011. The CLI continues to orchestrate existing commands through existing contracts. CMP-011 may reuse common internal selection code without moving existing public interfaces. CMP-013 evaluates simulated input through the same collection eligibility, schema and graph/policy/coverage semantics as actual collection, including complete blocking diagnostic identity populations; serialized clipped reports are not an eligibility oracle. IFC-008 must not be a second independent graph representation with different authority. CMP-013 is the sole new artifact mutation owner, and CMP-012 cannot access its write path. Ordinary init/docs functionality remains unchanged. The precise module/package structure and integration seam require targeted code feasibility review before implementation authorization.
 
-## Detailed allocation proposal
+## Approved detailed allocations
 
-Primary responsibility and complementary responsibility are design annotations here. Both identify actual obligations to be satisfied, not mere call-graph dependencies. The existing `allocated_to` edge does not encode primary versus secondary; if approved, materialize the union of each row's component IDs as explicit typed edges, with no duplicate targets. Do not automatically add an interface allocation merely because a component consumes it. The interface contracts document the exchanges; no new relationship type is needed.
+Primary responsibility and complementary responsibility are design annotations here. Both identify actual obligations to be satisfied, not mere call-graph dependencies. The existing `allocated_to` edge does not encode primary versus secondary; the union of each row's component IDs is materialized as explicit typed edges, with no duplicate targets. Do not automatically add an interface allocation merely because a component consumes it. The interface contracts document the exchanges; no new relationship type is needed.
 
 | Requirement | Primary component(s) | Complementary component(s) | Allocation rationale |
 | --- | --- | --- | --- |
@@ -80,7 +80,7 @@ Primary responsibility and complementary responsibility are design annotations h
 | RSP-REQ-336 | CMP-011, CMP-012, CMP-013 | CMP-001, CMP-010 | End-to-end retrieval, proposal, reviewed CLI application and real-client acceptance integration. |
 | RSP-REQ-337 | CMP-011, CMP-012 | CMP-010 | Targeted retrieval and reuse of unchanged snapshots; measure actual transmitted payloads and representative workflow evidence. |
 
-All 36 requirements are included; 102 proposed component allocation edges, 10 distinct responsible components. This table is the reviewable allocation proposal. No links have yet been written to the approved requirement records; no functional descriptions, statuses, derives_from, addresses, mitigates or verifies links change. After explicit owner confirmation of the allocations, integrate only those edges as a scoped architectural traceability change and retain the approved normative requirement definitions. Revalidate the promoted specification plus the architecture state using the released validator, compare complete diagnostic identities against the applicable baseline, and explicitly disposition any allocation/lifecycle findings; do not change policies simply to silence warnings.
+All 36 requirements are included; 102 approved component allocation edges, 10 distinct responsible components. The owner confirmed this table at architecture candidate `61d8afc36e73ef372bb79ac650ab9ab39b522c3b`; only these edges have been added to the approved requirement records. No functional descriptions, statuses, derives_from, addresses, mitigates or verifies links change. The approved normative requirement definitions are retained. Revalidate the promoted specification plus the architecture state using the released validator, compare complete diagnostic identities against the applicable baseline, and explicitly disposition any allocation/lifecycle findings; do not change policies simply to silence warnings.
 
 ## Next design work
 
