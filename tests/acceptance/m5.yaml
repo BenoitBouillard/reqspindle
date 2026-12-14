@@ -3,7 +3,7 @@ artifacts:
 - id: RSP-TST-244
   type: test_case
   title: Explicit contexts
-  status: draft
+  status: approved
   milestone: M5
   method: automated
   level: acceptance
@@ -22,7 +22,7 @@ artifacts:
 - id: RSP-TST-245
   type: test_case
   title: Source-owned configuration
-  status: draft
+  status: approved
   milestone: M5
   method: automated
   level: acceptance
@@ -39,7 +39,7 @@ artifacts:
 - id: RSP-TST-246
   type: test_case
   title: Declared source locations
-  status: draft
+  status: approved
   milestone: M5
   method: automated
   level: acceptance
@@ -58,7 +58,7 @@ artifacts:
 - id: RSP-TST-247
   type: test_case
   title: Independent root admission
-  status: draft
+  status: approved
   milestone: M5
   method: automated
   level: acceptance
@@ -75,7 +75,7 @@ artifacts:
 - id: RSP-TST-248
   type: test_case
   title: Read-only collection
-  status: draft
+  status: approved
   milestone: M5
   method: automated
   level: acceptance
@@ -93,7 +93,7 @@ artifacts:
 - id: RSP-TST-249
   type: test_case
   title: Federated input confinement
-  status: draft
+  status: approved
   milestone: M5
   method: automated
   level: acceptance
@@ -110,7 +110,7 @@ artifacts:
 - id: RSP-TST-250
   type: test_case
   title: Exclusive namespace ownership
-  status: draft
+  status: approved
   milestone: M5
   method: automated
   level: acceptance
@@ -126,7 +126,7 @@ artifacts:
 - id: RSP-TST-251
   type: test_case
   title: Declaration ownership
-  status: draft
+  status: approved
   milestone: M5
   method: automated
   level: acceptance
@@ -142,7 +142,7 @@ artifacts:
 - id: RSP-TST-252
   type: test_case
   title: Global ID uniqueness
-  status: draft
+  status: approved
   milestone: M5
   method: automated
   level: acceptance
@@ -161,7 +161,7 @@ artifacts:
 - id: RSP-TST-253
   type: test_case
   title: Stable artifact identity
-  status: draft
+  status: approved
   milestone: M5
   method: automated
   level: acceptance
@@ -179,7 +179,7 @@ artifacts:
 - id: RSP-TST-254
   type: test_case
   title: Cross-source typed resolution
-  status: draft
+  status: approved
   milestone: M5
   method: automated
   level: acceptance
@@ -198,7 +198,7 @@ artifacts:
 - id: RSP-TST-255
   type: test_case
   title: Derived incoming references
-  status: draft
+  status: approved
   milestone: M5
   method: automated
   level: acceptance
@@ -214,7 +214,7 @@ artifacts:
 - id: RSP-TST-256
   type: test_case
   title: Derived source dependencies
-  status: draft
+  status: approved
   milestone: M5
   method: automated
   level: acceptance
@@ -232,7 +232,7 @@ artifacts:
 - id: RSP-TST-257
   type: test_case
   title: Source-local validation
-  status: draft
+  status: approved
   milestone: M5
   method: automated
   level: acceptance
@@ -250,7 +250,7 @@ artifacts:
 - id: RSP-TST-258
   type: test_case
   title: Target availability
-  status: draft
+  status: approved
   milestone: M5
   method: automated
   level: acceptance
@@ -266,7 +266,7 @@ artifacts:
 - id: RSP-TST-259
   type: test_case
   title: Definite integrity findings
-  status: draft
+  status: approved
   milestone: M5
   method: automated
   level: acceptance
@@ -283,7 +283,7 @@ artifacts:
 - id: RSP-TST-260
   type: test_case
   title: Independent Git selection
-  status: draft
+  status: approved
   milestone: M5
   method: automated
   level: acceptance
@@ -299,7 +299,7 @@ artifacts:
 - id: RSP-TST-261
   type: test_case
   title: Source provenance
-  status: draft
+  status: approved
   milestone: M5
   method: automated
   level: acceptance
@@ -319,7 +319,7 @@ artifacts:
 - id: RSP-TST-262
   type: test_case
   title: Incomplete collection continuation
-  status: draft
+  status: approved
   milestone: M5
   method: automated
   level: acceptance
@@ -336,7 +336,7 @@ artifacts:
 - id: RSP-TST-263
   type: test_case
   title: Global outcome precedence
-  status: draft
+  status: approved
   milestone: M5
   method: automated
   level: acceptance
@@ -353,7 +353,7 @@ artifacts:
 - id: RSP-TST-264
   type: test_case
   title: Policy evaluability
-  status: draft
+  status: approved
   milestone: M5
   method: automated
   level: acceptance
@@ -372,7 +372,7 @@ artifacts:
 - id: RSP-TST-265
   type: test_case
   title: Policy attribution
-  status: draft
+  status: approved
   milestone: M5
   method: automated
   level: acceptance
@@ -390,7 +390,7 @@ artifacts:
 - id: RSP-TST-266
   type: test_case
   title: Waiver ownership and hygiene
-  status: draft
+  status: approved
   milestone: M5
   method: automated
   level: acceptance
@@ -408,7 +408,7 @@ artifacts:
 - id: RSP-TST-267
   type: test_case
   title: Local next-id
-  status: draft
+  status: approved
   milestone: M5
   method: automated
   level: acceptance
@@ -426,7 +426,7 @@ artifacts:
 - id: RSP-TST-268
   type: test_case
   title: Local init
-  status: draft
+  status: approved
   milestone: M5
   method: automated
   level: acceptance
@@ -442,7 +442,7 @@ artifacts:
 - id: RSP-TST-269
   type: test_case
   title: Validation source filter
-  status: draft
+  status: approved
   milestone: M5
   method: automated
   level: acceptance
@@ -459,7 +459,7 @@ artifacts:
 - id: RSP-TST-270
   type: test_case
   title: Policy settings discovery
-  status: draft
+  status: approved
   milestone: M5
   method: automated
   level: acceptance
@@ -477,7 +477,7 @@ artifacts:
 - id: RSP-TST-271
   type: test_case
   title: Federated CLI query
-  status: draft
+  status: approved
   milestone: M5
   method: automated
   level: acceptance
@@ -496,7 +496,7 @@ artifacts:
 - id: RSP-TST-272
   type: test_case
   title: Unified static portal
-  status: draft
+  status: approved
   milestone: M5
   method: automated
   level: acceptance
@@ -514,7 +514,7 @@ artifacts:
 - id: RSP-TST-273
   type: test_case
   title: Portal source presentation
-  status: draft
+  status: approved
   milestone: M5
   method: manual
   level: acceptance
@@ -532,7 +532,7 @@ artifacts:
 - id: RSP-TST-274
   type: test_case
   title: Source-local portal
-  status: draft
+  status: approved
   milestone: M5
   method: automated
   level: acceptance
@@ -549,7 +549,7 @@ artifacts:
 - id: RSP-TST-275
   type: test_case
   title: Authoritative federated coverage
-  status: draft
+  status: approved
   milestone: M5
   method: automated
   level: acceptance
@@ -566,7 +566,7 @@ artifacts:
 - id: RSP-TST-276
   type: test_case
   title: Source-scoped coverage
-  status: draft
+  status: approved
   milestone: M5
   method: automated
   level: acceptance
@@ -582,7 +582,7 @@ artifacts:
 - id: RSP-TST-277
   type: test_case
   title: Unavailable global coverage
-  status: draft
+  status: approved
   milestone: M5
   method: automated
   level: acceptance
@@ -599,7 +599,7 @@ artifacts:
 - id: RSP-TST-278
   type: test_case
   title: Source-pair verification matrix
-  status: draft
+  status: approved
   milestone: M5
   method: automated
   level: acceptance
@@ -616,7 +616,7 @@ artifacts:
 - id: RSP-TST-279
   type: test_case
   title: Federated traceability exports
-  status: draft
+  status: approved
   milestone: M5
   method: automated
   level: acceptance
@@ -634,7 +634,7 @@ artifacts:
 - id: RSP-TST-280
   type: test_case
   title: Diagnostic-only federation output
-  status: draft
+  status: approved
   milestone: M5
   method: automated
   level: acceptance
@@ -652,7 +652,7 @@ artifacts:
 - id: RSP-TST-281
   type: test_case
   title: Official publication eligibility
-  status: draft
+  status: approved
   milestone: M5
   method: automated
   level: acceptance
@@ -670,7 +670,7 @@ artifacts:
 - id: RSP-TST-282
   type: test_case
   title: Publication authorization
-  status: draft
+  status: approved
   milestone: M5
   method: manual
   level: acceptance
@@ -690,7 +690,7 @@ artifacts:
 - id: RSP-TST-283
   type: test_case
   title: Federated output confinement
-  status: draft
+  status: approved
   milestone: M5
   method: automated
   level: acceptance
@@ -708,7 +708,7 @@ artifacts:
 - id: RSP-TST-284
   type: test_case
   title: Deterministic source provenance
-  status: draft
+  status: approved
   milestone: M5
   method: automated
   level: acceptance
@@ -727,7 +727,7 @@ artifacts:
 - id: RSP-TST-285
   type: test_case
   title: Standalone compatibility
-  status: draft
+  status: approved
   milestone: M5
   method: automated
   level: acceptance
@@ -745,7 +745,7 @@ artifacts:
 - id: RSP-TST-286
   type: test_case
   title: Versioned output compatibility
-  status: draft
+  status: approved
   milestone: M5
   method: automated
   level: acceptance
@@ -764,7 +764,7 @@ artifacts:
 - id: RSP-TST-287
   type: test_case
   title: Federation user documentation
-  status: draft
+  status: approved
   milestone: M5
   method: manual
   level: acceptance
@@ -782,7 +782,7 @@ artifacts:
 - id: RSP-TST-288
   type: test_case
   title: Traceability restitution
-  status: draft
+  status: approved
   milestone: M5
   method: automated
   level: acceptance
@@ -800,7 +800,7 @@ artifacts:
 - id: RSP-TST-289
   type: test_case
   title: Source-owned committed links
-  status: draft
+  status: approved
   milestone: M5
   method: automated
   level: acceptance
@@ -818,7 +818,7 @@ artifacts:
 - id: RSP-TST-290
   type: test_case
   title: Source-owned resource authorization
-  status: draft
+  status: approved
   milestone: M5
   method: automated
   level: acceptance

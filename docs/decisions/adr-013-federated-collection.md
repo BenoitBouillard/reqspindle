@@ -4,8 +4,8 @@ artifacts:
   - id: RSP-ADR-013
     type: decision
     title: Collect declared local sources into one scoped engineering evaluation
-    status: draft
-    disposition: proposed
+    status: approved
+    disposition: accepted
     description: Use an explicit federation of source-owned configurations and propagate collection scope and fact availability through one evaluator.
     relationships:
       - {type: documents, target: RSP-REQ-028}

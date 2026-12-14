@@ -389,7 +389,7 @@ artifacts:
   - id: RSP-REQ-028
     type: requirement
     title: Multi-repository collection
-    status: draft
+    status: approved
     description: ReqSpindle shall combine artifacts from multiple independently versioned local Git checkouts
       selected by project configuration.
     milestone: M5
@@ -401,7 +401,7 @@ artifacts:
   - id: RSP-REQ-029
     type: requirement
     title: Cross-repository resolution
-    status: draft
+    status: approved
     description: ReqSpindle shall resolve typed links across sources using artifact identifiers and detect
       identifier collisions across the complete collection.
     milestone: M5
@@ -415,7 +415,7 @@ artifacts:
   - id: RSP-REQ-030
     type: requirement
     title: Per-repository revision identification
-    status: draft
+    status: approved
     description: ReqSpindle shall record the resolved commit and workspace state independently for each repository
       in a unified collection.
     milestone: M5
