@@ -1,0 +1,56 @@
+schema_version: '0.1'
+artifacts:
+  - id: RSP-UC-029
+    type: use_case
+    title: Connect an AI assistant to an engineering project
+    status: draft
+    tags: [M5.1]
+    description: "An engineer configures a compatible local AI client and starts a session for one explicitly selected project. ReqSpindle establishes the authorized scope and makes an identifiable engineering snapshot available, or reports why the requested context is unavailable. The assistant cannot extend the authorized sources or write project files."
+    relationships:
+      - {type: involves, target: RSP-ACT-001}
+      - {type: involves, target: RSP-ACT-002}
+      - {type: involves, target: RSP-ACT-003}
+      - {type: involves, target: RSP-ACT-004}
+      - {type: involves, target: RSP-ACT-006}
+      - {type: involves, target: RSP-ACT-007}
+      - {type: involves, target: RSP-ACT-009}
+  - id: RSP-UC-030
+    type: use_case
+    title: Retrieve engineering context for AI-assisted engineering
+    status: draft
+    tags: [M5.1]
+    description: "The assistant retrieves project context, searches for relevant artifacts, retrieves details, explores relationships and consults diagnostics, coverage, rules, policies and authorized guidance. ReqSpindle identifies scope, provenance, limits and availability of results and supports explicit snapshot refresh. The assistant retrieves targeted information without requiring the entire collection."
+    relationships:
+      - {type: involves, target: RSP-ACT-001}
+      - {type: involves, target: RSP-ACT-002}
+      - {type: involves, target: RSP-ACT-003}
+      - {type: involves, target: RSP-ACT-004}
+      - {type: involves, target: RSP-ACT-006}
+      - {type: involves, target: RSP-ACT-007}
+      - {type: involves, target: RSP-ACT-009}
+  - id: RSP-UC-031
+    type: use_case
+    title: Preview an engineering change set
+    status: draft
+    tags: [M5.1]
+    description: "An engineer submits a structured change proposal prepared with an AI assistant. ReqSpindle checks its reference context and operations, resolves candidate identifiers, simulates the proposed changes, evaluates relationships and validation outcomes, and presents the resulting changes, affected files and diagnostics for human review without modifying project files. Refused or incomplete previews identify the reason and cannot authorize application."
+    relationships:
+      - {type: involves, target: RSP-ACT-001}
+      - {type: involves, target: RSP-ACT-002}
+      - {type: involves, target: RSP-ACT-003}
+      - {type: involves, target: RSP-ACT-004}
+      - {type: involves, target: RSP-ACT-006}
+      - {type: involves, target: RSP-ACT-007}
+      - {type: involves, target: RSP-ACT-009}
+  - id: RSP-UC-032
+    type: use_case
+    title: Apply a reviewed engineering change set
+    status: draft
+    tags: [M5.1]
+    description: "After reviewing an eligible preview, the engineer explicitly invokes application. ReqSpindle checks that the reviewed plan and its reference context still match, applies the coherent change set in the authorized repository, checks the resulting collection and reports the outcome or any recovery required. The engineer examines the resulting Git diff and follows the existing review and approval process. No automatic Git commit or engineering approval occurs."
+    relationships:
+      - {type: involves, target: RSP-ACT-001}
+      - {type: involves, target: RSP-ACT-002}
+      - {type: involves, target: RSP-ACT-003}
+      - {type: involves, target: RSP-ACT-004}
+      - {type: involves, target: RSP-ACT-007}

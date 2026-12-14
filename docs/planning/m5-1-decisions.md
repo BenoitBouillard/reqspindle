@@ -53,10 +53,30 @@ Owner authorization (verbatim):
 | M5.1-D28 | B | Prioritize MCP and change sets. Evaluate standalone context export and reusable MCP prompts after the essential scope; neither is an essential M5.1 acceptance obligation. |
 | M5.1-D29 | C | Require automated verification and a real scenario with a compatible general-purpose AI: create a use case, derive requirements and tests, and integrate without a coding agent. Prioritize checking ChatGPT Desktop compatibility without provider dependence; measure context transfer and tokens where practical. |
 
+## Actor, use-case and writable artifact scope decision
+
+On 2026-12-14, the owner agreed to create the following artifacts in draft, retain all existing actors and use cases unchanged, and proceed with requirement definition. This is approval of the proposed scope and authorization to record drafts, not lifecycle approval of the artifacts or implementation authorization.
+
+Owner authorization (verbatim):
+
+> Je valide les propositions suivantes pour M5.1 :
+> - Création de RSP-ACT-009 — General-purpose AI assistant
+> - Création de RSP-UC-029 — Connect an AI assistant
+> - Création de RSP-UC-030 — Retrieve engineering context
+> - Création de RSP-UC-031 — Preview an engineering change set
+> - Création de RSP-UC-032 — Apply a reviewed engineering change set
+> - Restriction des types d'artefacts modifiables selon le tableau proposé
+> - Conservation sans modification des acteurs et use cases existants
+> Enregistre les artefacts au statut draft et poursuivons avec les exigences.
+
+The [new actor](../actors/m5-1.yaml) is RSP-ACT-009; the [new use cases](../use-cases/m5-1.yaml) are RSP-UC-029 through RSP-UC-032. Existing use cases, particularly UC-002, UC-005, UC-011, UC-012, UC-014, UC-015, UC-018, UC-019, UC-020, UC-027 and UC-028, retain their approved scope.
+
+MCP consultation covers all ten existing artifact types, subject to availability and authorized scope. Change-set creation and updates are limited to actor, use_case, requirement, component, interface, test_case, risk and decision. Decision creation or revision does not grant acceptance. Test_execution and release are read-only; recording executions is deferred to M7. D20's operation exclusions and D23's lifecycle restrictions continue to apply.
+
 ## Remaining definition
 
-The functional direction D01–D29 is agreed. Define actors and use cases, normative requirements and acceptance cases, precise query and snapshot contracts, exposure boundaries, change-set schemas, destination and lifecycle rules, preview binding, complete diagnostic comparison, concurrent modification handling and recovery. Confirm actual local MCP client compatibility. Detailed contracts remain subject to independent review and human specification approval; implementation authorization is separate.
+The functional direction D01–D29 is agreed. Define normative requirements and acceptance cases, precise query and snapshot contracts, exposure boundaries, change-set schemas, destination and lifecycle rules, preview binding, complete diagnostic comparison, concurrent modification handling and recovery. Confirm actual local MCP client compatibility. Detailed contracts remain subject to independent review and human specification approval; implementation authorization is separate.
 
-Reuse the existing engineering model, validation rules and policies, M4 coverage semantics and M5 federation contract. The proposed new actor and use cases from the discussion are not yet approved or assigned definitive IDs. The detailed commands, schemas and implementation techniques remain proposals until reviewed and approved.
+Reuse the existing engineering model, validation rules and policies, M4 coverage semantics and M5 federation contract. The new actor and use cases have definitive IDs and remain draft pending formal specification approval. The detailed commands, schemas and implementation techniques remain proposals until reviewed and approved.
 
 Related: [roadmap](roadmap.md), [M5 federation contracts](../architecture/m5-federation.md), [AI execution policy](../ai-execution-policy.md).
