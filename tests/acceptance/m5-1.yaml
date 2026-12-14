@@ -343,10 +343,10 @@ artifacts:
   steps:
   - "Create records and effectively modify draft, in_review, approved and accepted decision records; include relationship-only edits and a no-op on an approved record."
   - "Attempt to modify an obsolete record and inspect statuses of linked, otherwise untouched artifacts and resulting lifecycle diagnostics."
-  - "Exercise every decision disposition, including a proposed and accepted revision, no-op, and rejected/superseded revisions under the pending owner choice. Revise the sole approved test covering an approved requirement under an error coverage policy."
+  - "Exercise every decision disposition, including a proposed and accepted revision, no-op, and rejected/superseded effective revisions and nonobsolete no-ops under D30. Revise the sole approved test covering an approved requirement under an error coverage policy."
   expected:
   - "Creations and effective revisions have draft status as required; accepted decisions no longer retain acceptance after revision. No-op edits preserve status, obsolete edits are refused, linked statuses do not change automatically and lifecycle consequences are reported."
-  - "New and effectively revised permitted decisions are draft/proposed; rejected/superseded effective revisions are refused under the proposed rule, no-op preserves state. The sole-test downgrade produces an ineligible new blocking error, with no cascade or policy change."
+  - "New and effectively revised permitted decisions are draft/proposed; rejected/superseded effective revisions are refused under approved D30, and valid nonobsolete no-ops preserve status and disposition. The sole-test downgrade produces an ineligible new blocking error, with no cascade or policy change."
   relationships:
   - type: verifies
     target: RSP-REQ-323

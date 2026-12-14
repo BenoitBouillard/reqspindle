@@ -360,7 +360,7 @@ artifacts:
   title: "Draft lifecycle enforcement"
   status: draft
   tags: [M5.1]
-  description: "ReqSpindle shall create artifacts as draft, return effectively modified approved and in_review artifacts to draft, and preserve obsolete artifacts without modification. It shall not propagate status changes to other artifacts or accept decisions automatically; an effectively revised accepted decision shall not retain its prior acceptance. No-op changes shall not downgrade status. Resulting lifecycle diagnostics shall be reported. Apply the exact lifecycle and decision disposition table in the change-set functional contract, including the proposed restriction on rejected/superseded decisions pending owner confirmation."
+  description: "ReqSpindle shall create artifacts as draft, return effectively modified approved and in_review artifacts to draft, and preserve obsolete artifacts without modification. It shall not propagate status changes to other artifacts or accept decisions automatically; an effectively revised accepted decision shall not retain its prior acceptance. No-op changes shall not downgrade status. Resulting lifecycle diagnostics shall be reported. Apply the exact lifecycle and decision disposition table in the change-set functional contract, including the approved D30 restriction: effective revision of a rejected or superseded decision shall be refused; valid no-ops on nonobsolete decisions preserve their disposition."
   relationships:
   - type: addresses
     target: RSP-UC-031
