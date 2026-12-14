@@ -175,3 +175,15 @@ On 2026-12-14, the project owner explicitly approved option A ("Oui") in the fun
 - Do not introduce revision selection, pinned historical baseline reconstruction or repository synchronization in M5; these remain outside its scope.
 
 Exact aggregate gate representation, federation configuration provenance and integrity, diagnostic-only generation prerequisites, output confinement, and publication verification remain specification topics. This approval does not authorize implementation, artifact lifecycle changes or actual publication.
+
+## M5-D15 — Backward compatibility and explicit configuration contexts (approved)
+
+On 2026-12-14, the project owner explicitly approved ("Oui") the compatibility proposal presented in the functional discussion against revision `aa6ffbf0a50cb7802d0e0a22f3a5efa54fc3d943`.
+
+- Multi-repository operation is optional. Existing valid single-repository configurations remain supported as complete standalone projects without migration. Preserve their validation and engineering semantics, including errors for unresolved targets; do not silently reinterpret them as partial federated sources.
+- Introduce a new configuration version with an explicit distinction between standalone projects, local configurations of federated sources, and federating configurations. The context names discussed are provisional.
+- Preserve supported artifact schemas, stable identifiers, relationship types, policy and waiver semantics, existing CLI invocations and the local next-id behavior, subject to the explicitly approved source-context and federation extensions.
+- Version changed machine-readable output families independently as needed. Do not silently present an incompatible format under an unchanged version. Historical output consumers may pin the corresponding earlier executable.
+- No automatic rewriting or migration of existing project files. Document supported versions, context selection, any output compatibility changes, and optional manual adoption of federation.
+
+Exact schemas, version discriminators, scoped contract supersessions, output version transitions and regression criteria remain specification topics. This approval does not authorize implementation or artifact lifecycle changes.
