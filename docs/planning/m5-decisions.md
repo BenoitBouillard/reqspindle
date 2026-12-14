@@ -44,3 +44,14 @@ On 2026-12-14, the project owner selected option B ("Ok, donc B") in the functio
 Explicit dependency declarations versus dependency information derived from authored relationships were discussed; the latter was proposed to avoid redundant configuration. The final dependency and incomplete-collection semantics remain open. Global identifier uniqueness, diagnostic details and configuration format are addressed separately.
 
 This is functional decision approval only, not specification approval or implementation authorization.
+
+## M5-D04 — Global identifier uniqueness and local allocation (approved)
+
+On 2026-12-14, the project owner explicitly approved ("Oui") the proposal presented in the functional discussion against revision `c404035a248cdacc85ac10e6588322fe449e3f96`.
+
+- Artifact identifiers are unique across the complete federated collection. Duplicate declarations are integrity errors whether they occur in one repository or across repositories.
+- A declaration outside its source's owned namespaces and conflicting namespace ownership are errors, including ownership conflicts without duplicate artifact IDs. Identical titles with distinct IDs are permitted.
+- Moving an artifact within its owning repository preserves its ID. A complete namespace may be transferred to another repository by moving its artifacts and updating the ownership declarations consistently. Preserve artifact IDs and relationships during such a transfer; a complete collection with conflicting ownership or duplicate declarations remains invalid.
+- Candidate ID allocation remains local to the owning repository, using the current configured files independently of Git history. It is advisory, without reservation. Conflicts arising from concurrent branch development are resolved at merge time. Existing historical non-reuse and lifecycle governance remain applicable.
+
+Exact diagnostic contracts, transfer procedures and multi-source next-id invocation remain specification topics. This approval does not authorize implementation or artifact lifecycle changes.
