@@ -1,0 +1,1 @@
+{"assembled_parts": 19, "candidate_revision": "976aa4f6cede777dab817bd70757f549206d84d1", "proof_readback": {"assembly": "reqspindle-generation-v2", "diagnostic": "reqspindle-generation-v2", "engineering": "reqspindle-generation-v2", "historical": "reqspindle-generation-v1"}, "rehashed_refusals": ["range", "kind", "slot"], "run": "m4-stage-review-evidence"}

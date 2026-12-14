@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import sys
 from pathlib import Path
 
 import yaml
@@ -66,7 +67,7 @@ def main():
     assert all(map(bool, baseline.values())) and all(map(bool, pre.values())) and final == pre
     assert final_facts[:3] == pre_facts[:3]
     assert set(baseline) <= set(pre) and len(pre.keys() - baseline.keys()) == 30
-    assert "RSP-REQ-254" not in pre and pre_facts[0]["RSP-REQ-254"]["status"] == "draft"
+    assert "RSP-REQ-254" not in pre and pre_facts[0]["RSP-REQ-254"]["status"] == "obsolete"
     assert all(final_facts[0][identity]["status"] == "approved" for identity in HISTORICAL)
     assert all(any(identity not in HISTORICAL for identity in tests) for tests in final.values())
 
@@ -122,7 +123,7 @@ def main():
         "coverage_settings": coverage_settings, "unchanged_effective_policies": len(settings),
         "uncovered_approved_requirements": [], "individual_waivers": [],
         "retained_approved_historical_tests": sorted(HISTORICAL),
-    }, __import__("sys").stdout, ensure_ascii=False, sort_keys=True, indent=2)
+    }, sys.stdout, ensure_ascii=False, sort_keys=True, indent=2)
     print()
 
 
