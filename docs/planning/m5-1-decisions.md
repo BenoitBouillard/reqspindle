@@ -73,10 +73,30 @@ The [new actor](../actors/m5-1.yaml) is RSP-ACT-009; the [new use cases](../use-
 
 MCP consultation covers all ten existing artifact types, subject to availability and authorized scope. Change-set creation and updates are limited to actor, use_case, requirement, component, interface, test_case, risk and decision. Decision creation or revision does not grant acceptance. Test_execution and release are read-only; recording executions is deferred to M7. D20's operation exclusions and D23's lifecycle restrictions continue to apply.
 
+## Requirement scope confirmation
+
+On 2026-12-14, the owner confirmed the scope of 36 requirements RSP-REQ-302 through RSP-REQ-337, additional technical constraints and exclusions, and authorized recording requirements in draft before defining acceptance cases.
+
+Owner authorization (verbatim):
+
+> Je valide le périmètre des 36 exigences proposées pour M5.1 ainsi que les précisions techniques et les exclusions. Rédige et enregistre les exigences au statut draft, puis poursuivons avec les cas de test.
+
+The [requirement drafts](../requirements/m5-1.yaml) address RSP-UC-029 through RSP-UC-032 and reuse existing requirement and risk contracts. Component allocation is deferred until the architecture is defined; the draft does not assign new component IDs or approve implementation design.
+
+Confirmed constraints:
+
+- Preview/application requires a complete collection with a structurally valid closed graph. Pre-existing blocking policy errors may remain, but the complete identity set of blocking diagnostics must not acquire new members; truncated visible diagnostics cannot establish eligibility.
+- Effectively revised in_review and approved artifacts return to draft. Obsolete artifacts remain unmodifiable. No automatic ADR acceptance; changed accepted decisions must not retain acceptance.
+- Document interruption recovery and safe restoration limits; no absolute multi-file atomicity promise.
+- Verify actual local MCP client compatibility early, prioritizing ChatGPT Desktop without requiring a specific provider for product acceptance.
+- Exclude remote MCP, direct MCP writes, semantic/vector search, automatic Git management, integrated LLMs, new graphical UI, standalone context export and predefined MCP prompts from this milestone's essential implementation scope. The last two remain candidates for later reconsideration.
+
+Exact wire formats, query bounds, snapshot identity, preview and filesystem recovery contracts remain subject to specification review. No formal specification approval, implementation authorization or executed verification is inferred from this scope confirmation.
+
 ## Remaining definition
 
-The functional direction D01–D29 is agreed. Define normative requirements and acceptance cases, precise query and snapshot contracts, exposure boundaries, change-set schemas, destination and lifecycle rules, preview binding, complete diagnostic comparison, concurrent modification handling and recovery. Confirm actual local MCP client compatibility. Detailed contracts remain subject to independent review and human specification approval; implementation authorization is separate.
+The functional direction D01–D29 is agreed. Define acceptance cases, precise query and snapshot contracts, exposure boundaries, change-set schemas, destination and lifecycle rules, preview binding, complete diagnostic comparison, concurrent modification handling and recovery. Confirm actual local MCP client compatibility. Detailed contracts remain subject to independent review and human specification approval; implementation authorization is separate.
 
-Reuse the existing engineering model, validation rules and policies, M4 coverage semantics and M5 federation contract. The new actor and use cases have definitive IDs and remain draft pending formal specification approval. The detailed commands, schemas and implementation techniques remain proposals until reviewed and approved.
+Reuse the existing engineering model, validation rules and policies, M4 coverage semantics and M5 federation contract. The new actor, use cases and requirements have definitive IDs and remain draft pending formal specification approval. The detailed commands, schemas and implementation techniques remain proposals until reviewed and approved.
 
 Related: [roadmap](roadmap.md), [M5 federation contracts](../architecture/m5-federation.md), [AI execution policy](../ai-execution-policy.md).

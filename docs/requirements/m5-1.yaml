@@ -1,0 +1,598 @@
+schema_version: '0.1'
+artifacts:
+- id: RSP-REQ-302
+  type: requirement
+  title: "Optional MCP installation"
+  status: draft
+  milestone: M5.1
+  description: "ReqSpindle shall provide optional MCP installation support while preserving installation and operation of existing public commands without the optional MCP dependency."
+  relationships:
+  - type: addresses
+    target: RSP-UC-029
+- id: RSP-REQ-303
+  type: requirement
+  title: "Local provider-independent MCP interface"
+  status: draft
+  milestone: M5.1
+  description: "ReqSpindle shall expose a local MCP interface over stdio through a documented invocation, without a network listener, embedded LLM, provider-specific dependency or outbound LLM API calls."
+  relationships:
+  - type: addresses
+    target: RSP-UC-029
+  - type: mitigates
+    target: RSP-RSK-003
+- id: RSP-REQ-304
+  type: requirement
+  title: "Authorized read-only project scope"
+  status: draft
+  milestone: M5.1
+  description: "ReqSpindle shall bind each MCP session to one explicitly selected project and its admitted sources under the existing collection contracts. MCP requests shall not expand the authorized roots, discover unrelated projects, execute project content or modify project files or Git state."
+  relationships:
+  - type: addresses
+    target: RSP-UC-029
+  - type: derives_from
+    target: RSP-REQ-041
+  - type: derives_from
+    target: RSP-REQ-043
+  - type: derives_from
+    target: RSP-REQ-258
+  - type: derives_from
+    target: RSP-REQ-259
+  - type: derives_from
+    target: RSP-REQ-260
+  - type: mitigates
+    target: RSP-RSK-003
+- id: RSP-REQ-305
+  type: requirement
+  title: "Engineering snapshot identity"
+  status: draft
+  milestone: M5.1
+  description: "ReqSpindle shall identify the observed admissible engineering input state by a reproducible snapshot identifier that accounts for effective configuration, source membership, observed source provenance and collected content including eligible uncommitted changes. A Git HEAD alone shall not identify dirty input content."
+  relationships:
+  - type: addresses
+    target: RSP-UC-029
+  - type: derives_from
+    target: RSP-REQ-011
+  - type: derives_from
+    target: RSP-REQ-272
+  - type: derives_from
+    target: RSP-REQ-295
+  - type: mitigates
+    target: RSP-RSK-009
+- id: RSP-REQ-306
+  type: requirement
+  title: "Snapshot consistency and refresh"
+  status: draft
+  milestone: M5.1
+  description: "ReqSpindle shall serve consultation requests from one identified coherent snapshot until an explicit refresh replaces it. It shall disclose detected staleness and refresh outcomes, without silently mixing data from different snapshots or claiming undetected freshness."
+  relationships:
+  - type: addresses
+    target: RSP-UC-029
+  - type: addresses
+    target: RSP-UC-030
+  - type: mitigates
+    target: RSP-RSK-009
+- id: RSP-REQ-307
+  type: requirement
+  title: "Versioned MCP response contracts"
+  status: draft
+  milestone: M5.1
+  description: "ReqSpindle shall expose documented, structured and versioned engineering response contracts with the associated snapshot identity, applicable scope and explicit result or failure status."
+  relationships:
+  - type: addresses
+    target: RSP-UC-030
+  - type: derives_from
+    target: RSP-REQ-059
+  - type: derives_from
+    target: RSP-REQ-297
+  - type: mitigates
+    target: RSP-RSK-009
+- id: RSP-REQ-308
+  type: requirement
+  title: "Project context discovery"
+  status: draft
+  milestone: M5.1
+  description: "ReqSpindle shall provide project identity, selected engineering context, logical sources, namespace ownership, available source provenance, collection completeness, integrity and validation outcome, distinguishing unavailable fields from empty populations."
+  relationships:
+  - type: addresses
+    target: RSP-UC-030
+  - type: derives_from
+    target: RSP-REQ-255
+  - type: derives_from
+    target: RSP-REQ-261
+  - type: derives_from
+    target: RSP-REQ-272
+  - type: derives_from
+    target: RSP-REQ-274
+  - type: mitigates
+    target: RSP-RSK-009
+- id: RSP-REQ-309
+  type: requirement
+  title: "Deterministic artifact search"
+  status: draft
+  milestone: M5.1
+  description: "ReqSpindle shall provide deterministic text search and filtering over available engineering artifacts by ID, type, status, namespace, source, milestone and tags, returning consistently ordered results for equivalent requests against the same snapshot."
+  relationships:
+  - type: addresses
+    target: RSP-UC-030
+- id: RSP-REQ-310
+  type: requirement
+  title: "Artifact detail retrieval"
+  status: draft
+  milestone: M5.1
+  description: "ReqSpindle shall retrieve an available artifact by its exact canonical ID across all ten supported artifact types, including authored fields, typed relationships and logical provenance. It shall distinguish missing artifacts from unavailable or incomplete information under the applicable scope."
+  relationships:
+  - type: addresses
+    target: RSP-UC-030
+  - type: derives_from
+    target: RSP-REQ-269
+  - type: mitigates
+    target: RSP-RSK-009
+- id: RSP-REQ-311
+  type: requirement
+  title: "Relationship navigation"
+  status: draft
+  milestone: M5.1
+  description: "ReqSpindle shall provide bounded traversal of available authored and derived incoming relationships, selectable by direction, relationship type and depth, with cycle-safe traversal and explicit scope and limit information."
+  relationships:
+  - type: addresses
+    target: RSP-UC-030
+  - type: derives_from
+    target: RSP-REQ-010
+  - type: derives_from
+    target: RSP-REQ-265
+  - type: derives_from
+    target: RSP-REQ-266
+  - type: mitigates
+    target: RSP-RSK-009
+- id: RSP-REQ-312
+  type: requirement
+  title: "Targeted engineering context"
+  status: draft
+  milestone: M5.1
+  description: "ReqSpindle shall return a bounded, selected context around an identified artifact, including relevant available artifact summaries and relationships, with explicit selection and completeness information so that a consumer need not retrieve the full collection."
+  relationships:
+  - type: addresses
+    target: RSP-UC-030
+  - type: mitigates
+    target: RSP-RSK-009
+- id: RSP-REQ-313
+  type: requirement
+  title: "Diagnostics and integrity-aware availability"
+  status: draft
+  milestone: M5.1
+  description: "ReqSpindle shall expose available validation diagnostics, policy outcomes, counts and omission information and shall permit consultation of an integrity-valid graph despite blocking policy errors. When integrity or collection completeness prevents canonical graph availability, it shall expose only diagnostics and trustworthy observations allowed by the existing contracts, with their limitations."
+  relationships:
+  - type: addresses
+    target: RSP-UC-030
+  - type: derives_from
+    target: RSP-REQ-057
+  - type: derives_from
+    target: RSP-REQ-060
+  - type: derives_from
+    target: RSP-REQ-061
+  - type: derives_from
+    target: RSP-REQ-269
+  - type: derives_from
+    target: RSP-REQ-270
+  - type: derives_from
+    target: RSP-REQ-275
+  - type: derives_from
+    target: RSP-REQ-291
+  - type: mitigates
+    target: RSP-RSK-009
+- id: RSP-REQ-314
+  type: requirement
+  title: "Coverage consultation"
+  status: draft
+  milestone: M5.1
+  description: "ReqSpindle shall expose applicable requirement coverage and traceability using the authoritative M4 and M5 semantics, including artifact-centred selection and availability limits, without interpreting test definitions as execution evidence or recalculating unavailable global coverage."
+  relationships:
+  - type: addresses
+    target: RSP-UC-030
+  - type: derives_from
+    target: RSP-REQ-228
+  - type: derives_from
+    target: RSP-REQ-229
+  - type: derives_from
+    target: RSP-REQ-230
+  - type: derives_from
+    target: RSP-REQ-244
+  - type: derives_from
+    target: RSP-REQ-286
+  - type: derives_from
+    target: RSP-REQ-287
+  - type: derives_from
+    target: RSP-REQ-288
+  - type: mitigates
+    target: RSP-RSK-002
+  - type: mitigates
+    target: RSP-RSK-009
+- id: RSP-REQ-315
+  type: requirement
+  title: "Engineering guidance and documentation"
+  status: draft
+  milestone: M5.1
+  description: "ReqSpindle shall provide the installed version-matched rules, effective policies, waivers, schemas and authoring guidance and access only to associated documentation explicitly authorized by the project under confined read rules. Requests shall not enable arbitrary file reads, external reference fetching or execution of authored content."
+  relationships:
+  - type: addresses
+    target: RSP-UC-030
+  - type: derives_from
+    target: RSP-REQ-041
+  - type: derives_from
+    target: RSP-REQ-043
+  - type: derives_from
+    target: RSP-REQ-044
+  - type: derives_from
+    target: RSP-REQ-045
+  - type: derives_from
+    target: RSP-REQ-215
+  - type: derives_from
+    target: RSP-REQ-260
+  - type: mitigates
+    target: RSP-RSK-003
+- id: RSP-REQ-316
+  type: requirement
+  title: "Bounded and concise responses"
+  status: draft
+  milestone: M5.1
+  description: "ReqSpindle shall return concise summaries by default and provide details on demand within documented resource and response bounds. Result pagination shall be deterministic and bound to the snapshot and query, with explicit continuation, omissions and unavailable information; no truncated result shall imply complete absence."
+  relationships:
+  - type: addresses
+    target: RSP-UC-030
+  - type: derives_from
+    target: RSP-REQ-042
+  - type: derives_from
+    target: RSP-REQ-060
+  - type: derives_from
+    target: RSP-REQ-063
+  - type: mitigates
+    target: RSP-RSK-009
+- id: RSP-REQ-317
+  type: requirement
+  title: "Versioned engineering change set"
+  status: draft
+  milestone: M5.1
+  description: "ReqSpindle shall accept a documented, versioned structured engineering change-set format identifying its reference project and snapshot and proposed artifact and relationship operations. It shall reject unsupported versions, malformed or ambiguous operations and inputs exceeding documented bounds without project writes."
+  relationships:
+  - type: addresses
+    target: RSP-UC-031
+  - type: mitigates
+    target: RSP-RSK-003
+- id: RSP-REQ-318
+  type: requirement
+  title: "Supported change operations"
+  status: draft
+  milestone: M5.1
+  description: "ReqSpindle shall support artifact creation, artifact update, relationship addition and relationship removal through change sets, limited on the authored source side to actor, use_case, requirement, component, interface, test_case, risk and decision artifacts. Test_execution and release artifacts shall remain read-only; permitted relationships shall conform to the existing endpoint and cardinality rules."
+  relationships:
+  - type: addresses
+    target: RSP-UC-031
+  - type: derives_from
+    target: RSP-REQ-005
+  - type: derives_from
+    target: RSP-REQ-007
+  - type: mitigates
+    target: RSP-RSK-003
+- id: RSP-REQ-319
+  type: requirement
+  title: "Protected artifact properties"
+  status: draft
+  milestone: M5.1
+  description: "ReqSpindle shall reject operations that change an existing artifact's ID or type, directly set lifecycle or decision acceptance status, delete or obsolete artifacts, modify test execution or release records, or change configuration, policies or waivers. Only the lifecycle behavior specified for change-set processing may alter protected lifecycle fields."
+  relationships:
+  - type: addresses
+    target: RSP-UC-031
+  - type: derives_from
+    target: RSP-REQ-006
+  - type: derives_from
+    target: RSP-REQ-046
+  - type: derives_from
+    target: RSP-REQ-051
+  - type: derives_from
+    target: RSP-REQ-264
+  - type: mitigates
+    target: RSP-RSK-003
+- id: RSP-REQ-320
+  type: requirement
+  title: "Single-source change set"
+  status: draft
+  milestone: M5.1
+  description: "ReqSpindle shall restrict the authored changes in one change set to a single admitted Git repository, enforce namespace ownership and permit valid typed relationships to existing artifacts in other selected sources without modifying their files."
+  relationships:
+  - type: addresses
+    target: RSP-UC-031
+  - type: addresses
+    target: RSP-UC-032
+  - type: derives_from
+    target: RSP-REQ-261
+  - type: derives_from
+    target: RSP-REQ-262
+  - type: derives_from
+    target: RSP-REQ-265
+  - type: mitigates
+    target: RSP-RSK-001
+  - type: mitigates
+    target: RSP-RSK-007
+- id: RSP-REQ-321
+  type: requirement
+  title: "Authorized artifact destinations"
+  status: draft
+  milestone: M5.1
+  description: "ReqSpindle shall resolve creation destinations from explicit user choices or trusted project configuration, not arbitrary AI-proposed paths, and shall verify that each destination is in the owning source's authorized collection scope and uses a supported artifact format. Existing records shall be updated at their authorized source locations."
+  relationships:
+  - type: addresses
+    target: RSP-UC-031
+  - type: addresses
+    target: RSP-UC-032
+  - type: derives_from
+    target: RSP-REQ-003
+  - type: derives_from
+    target: RSP-REQ-004
+  - type: derives_from
+    target: RSP-REQ-041
+  - type: derives_from
+    target: RSP-REQ-218
+  - type: derives_from
+    target: RSP-REQ-260
+  - type: mitigates
+    target: RSP-RSK-003
+  - type: mitigates
+    target: RSP-RSK-007
+- id: RSP-REQ-322
+  type: requirement
+  title: "Temporary identifier resolution"
+  status: draft
+  milestone: M5.1
+  description: "ReqSpindle shall resolve unique temporary identifiers for proposed creations to candidate canonical IDs using the current-file discovery and namespace rules, account for other creations in the same change set, and resolve their references consistently. It shall refuse incomplete inspection or collisions; previewed IDs shall not constitute reservations."
+  relationships:
+  - type: addresses
+    target: RSP-UC-031
+  - type: derives_from
+    target: RSP-REQ-006
+  - type: derives_from
+    target: RSP-REQ-207
+  - type: derives_from
+    target: RSP-REQ-208
+  - type: derives_from
+    target: RSP-REQ-220
+  - type: derives_from
+    target: RSP-REQ-221
+  - type: derives_from
+    target: RSP-REQ-278
+  - type: mitigates
+    target: RSP-RSK-001
+- id: RSP-REQ-323
+  type: requirement
+  title: "Draft lifecycle enforcement"
+  status: draft
+  milestone: M5.1
+  description: "ReqSpindle shall create artifacts as draft, return effectively modified approved and in_review artifacts to draft, and preserve obsolete artifacts without modification. It shall not propagate status changes to other artifacts or accept decisions automatically; an effectively revised accepted decision shall not retain its prior acceptance. No-op changes shall not downgrade status. Resulting lifecycle diagnostics shall be reported."
+  relationships:
+  - type: addresses
+    target: RSP-UC-031
+  - type: derives_from
+    target: RSP-REQ-049
+  - type: mitigates
+    target: RSP-RSK-009
+- id: RSP-REQ-324
+  type: requirement
+  title: "Change set reference validation"
+  status: draft
+  milestone: M5.1
+  description: "Before preview, ReqSpindle shall verify that the change-set reference matches the current selected engineering input state across all sources, including eligible local changes. It shall require complete collection and a structurally valid closed graph; otherwise it shall refuse an eligible preview and report the reason."
+  relationships:
+  - type: addresses
+    target: RSP-UC-031
+  - type: derives_from
+    target: RSP-REQ-057
+  - type: derives_from
+    target: RSP-REQ-255
+  - type: derives_from
+    target: RSP-REQ-269
+  - type: mitigates
+    target: RSP-RSK-009
+- id: RSP-REQ-325
+  type: requirement
+  title: "Non-destructive change preview"
+  status: draft
+  milestone: M5.1
+  description: "ReqSpindle shall simulate the complete proposed change set without changing project files or Git state, and present reviewable artifact and relationship differences, candidate ID mapping, affected source files and simulated validation outcomes and diagnostics."
+  relationships:
+  - type: addresses
+    target: RSP-UC-031
+  - type: derives_from
+    target: RSP-REQ-218
+  - type: mitigates
+    target: RSP-RSK-007
+- id: RSP-REQ-326
+  type: requirement
+  title: "Preview validation gate"
+  status: draft
+  milestone: M5.1
+  description: "ReqSpindle shall classify a preview as eligible only when the simulated resulting collection has complete integrity and policy evaluation and introduces no new unwaived blocking policy error compared with the reference collection. It shall compare the complete blocking diagnostic identities, including severity transitions, rather than counts or clipped presentation; if this cannot be established it shall refuse eligibility. Existing blocking policy errors may remain."
+  relationships:
+  - type: addresses
+    target: RSP-UC-031
+  - type: derives_from
+    target: RSP-REQ-054
+  - type: derives_from
+    target: RSP-REQ-055
+  - type: derives_from
+    target: RSP-REQ-057
+  - type: derives_from
+    target: RSP-REQ-060
+  - type: derives_from
+    target: RSP-REQ-061
+  - type: mitigates
+    target: RSP-RSK-009
+- id: RSP-REQ-327
+  type: requirement
+  title: "Reviewable preview identity"
+  status: draft
+  milestone: M5.1
+  description: "ReqSpindle shall bind an eligible preview to a verifiable identity covering the reference state, exact proposed operations, destination selection, candidate ID mapping and simulated changes reviewed by the user. It shall expose sufficient information to distinguish any material change to the preview."
+  relationships:
+  - type: addresses
+    target: RSP-UC-031
+  - type: addresses
+    target: RSP-UC-032
+  - type: mitigates
+    target: RSP-RSK-007
+  - type: mitigates
+    target: RSP-RSK-009
+- id: RSP-REQ-328
+  type: requirement
+  title: "Explicit reviewed change application"
+  status: draft
+  milestone: M5.1
+  description: "ReqSpindle shall modify project files only after explicit user invocation of the CLI to apply a specific eligible preview, separate from preview and from MCP consultation. It shall require the reviewed preview identity and shall not treat application as engineering approval."
+  relationships:
+  - type: addresses
+    target: RSP-UC-032
+  - type: mitigates
+    target: RSP-RSK-007
+- id: RSP-REQ-329
+  type: requirement
+  title: "Concurrent modification rejection"
+  status: draft
+  milestone: M5.1
+  description: "ReqSpindle shall recheck the reference context, reviewed operations, destination state and candidate ID mapping immediately before writing, and shall refuse stale, conflicting or mismatched plans without project writes or automatic merge. It shall detect relevant changes during application under the documented concurrency contract and report them without silently overwriting concurrent edits."
+  relationships:
+  - type: addresses
+    target: RSP-UC-032
+  - type: derives_from
+    target: RSP-REQ-208
+  - type: derives_from
+    target: RSP-REQ-218
+  - type: mitigates
+    target: RSP-RSK-001
+  - type: mitigates
+    target: RSP-RSK-007
+- id: RSP-REQ-330
+  type: requirement
+  title: "Coherent and confined write operations"
+  status: draft
+  milestone: M5.1
+  description: "ReqSpindle shall preflight and apply the reviewed change set as one coherent unit confined to authorized destinations in its single owning repository, preserving unrelated files and records and rejecting unsafe filesystem targets. It shall not report successful application of a partially applied set."
+  relationships:
+  - type: addresses
+    target: RSP-UC-032
+  - type: derives_from
+    target: RSP-REQ-218
+  - type: derives_from
+    target: RSP-REQ-260
+  - type: mitigates
+    target: RSP-RSK-003
+  - type: mitigates
+    target: RSP-RSK-007
+- id: RSP-REQ-331
+  type: requirement
+  title: "Write failure recovery"
+  status: draft
+  milestone: M5.1
+  description: "ReqSpindle shall restore affected files on recoverable application failures, preserving unrelated and concurrent edits. If restoration cannot be safely completed or an interruption leaves uncertain state, it shall provide explicit recovery information and a documented recovery procedure without claiming success or absolute multi-file atomicity."
+  relationships:
+  - type: addresses
+    target: RSP-UC-032
+  - type: derives_from
+    target: RSP-REQ-218
+  - type: mitigates
+    target: RSP-RSK-007
+- id: RSP-REQ-332
+  type: requirement
+  title: "Post-application validation"
+  status: draft
+  milestone: M5.1
+  description: "ReqSpindle shall validate the resulting engineering context after writing, compare the actual outcome with the eligible reviewed preview, and report final status, affected files, resolved IDs and validation facts. A mismatch or incomplete verification shall not be reported as successful application and shall invoke the applicable recovery contract."
+  relationships:
+  - type: addresses
+    target: RSP-UC-032
+  - type: derives_from
+    target: RSP-REQ-054
+  - type: derives_from
+    target: RSP-REQ-055
+  - type: derives_from
+    target: RSP-REQ-057
+  - type: derives_from
+    target: RSP-REQ-061
+  - type: mitigates
+    target: RSP-RSK-007
+  - type: mitigates
+    target: RSP-RSK-009
+- id: RSP-REQ-333
+  type: requirement
+  title: "User-controlled Git workflow"
+  status: draft
+  milestone: M5.1
+  description: "ReqSpindle shall leave branch selection, staging, commit, push and other Git repository management to the user; preview and application shall not perform these operations or imply formal engineering approval."
+  relationships:
+  - type: addresses
+    target: RSP-UC-032
+  - type: derives_from
+    target: RSP-REQ-259
+  - type: mitigates
+    target: RSP-RSK-007
+- id: RSP-REQ-334
+  type: requirement
+  title: "AI data disclosure guidance"
+  status: draft
+  milestone: M5.1
+  description: "ReqSpindle shall document the authorized MCP data scope, the distinction between local server execution and local model inference, and the potential transmission of returned engineering data to the AI client or its provider, with guidance for safe project selection and disclosure."
+  relationships:
+  - type: addresses
+    target: RSP-UC-029
+  - type: addresses
+    target: RSP-UC-030
+  - type: mitigates
+    target: RSP-RSK-003
+- id: RSP-REQ-335
+  type: requirement
+  title: "Existing functionality compatibility"
+  status: draft
+  milestone: M5.1
+  description: "ReqSpindle shall preserve supported existing installation, configuration and artifact formats, public CLI behaviors, validation, federation, coverage and portal contracts when adding the M5.1 interfaces."
+  relationships:
+  - type: addresses
+    target: RSP-UC-029
+  - type: addresses
+    target: RSP-UC-030
+  - type: addresses
+    target: RSP-UC-031
+  - type: addresses
+    target: RSP-UC-032
+  - type: derives_from
+    target: RSP-REQ-058
+  - type: derives_from
+    target: RSP-REQ-247
+  - type: derives_from
+    target: RSP-REQ-296
+  - type: derives_from
+    target: RSP-REQ-297
+- id: RSP-REQ-336
+  type: requirement
+  title: "End-to-end AI engineering workflow"
+  status: draft
+  milestone: M5.1
+  description: "ReqSpindle shall support an end-to-end workflow in which a compatible general-purpose AI retrieves engineering context, proposes a new use case and related requirements and test definitions, and a human previews and applies the proposal without a coding agent, retaining Git review and human approval. Acceptance shall demonstrate this workflow on ReqSpindle itself using a compatible AI client."
+  relationships:
+  - type: addresses
+    target: RSP-UC-029
+  - type: addresses
+    target: RSP-UC-030
+  - type: addresses
+    target: RSP-UC-031
+  - type: addresses
+    target: RSP-UC-032
+  - type: mitigates
+    target: RSP-RSK-005
+- id: RSP-REQ-337
+  type: requirement
+  title: "Engineering context efficiency"
+  status: draft
+  milestone: M5.1
+  description: "ReqSpindle shall provide targeted consultation without requiring complete graph transfer or recollection for each query against an unchanged snapshot, and shall document measured context transfer for representative workflows, including a comparison with complete-context transfer and token usage where measurable, without assuming a fixed saving."
+  relationships:
+  - type: addresses
+    target: RSP-UC-030
+  - type: mitigates
+    target: RSP-RSK-005
