@@ -151,3 +151,16 @@ On 2026-12-14, the project owner explicitly approved option C ("Oui") in the fun
 - Retain the existing static portal architecture; do not require separate interoperating portals, duplicate authored engineering data or introduce the deferred hierarchical systems engineering views.
 
 Detailed view contracts, source filter semantics, coverage indicators, source links, resource handling, diagnostic-only generation and publication gates remain specification topics. This approval does not authorize implementation or artifact lifecycle changes.
+
+## M5-D13 — Multi-source traceability and coverage (approved)
+
+On 2026-12-14, the project owner explicitly approved ("Oui") the proposal presented in the functional discussion against revision `3e605127af5d24ea3d47957b87e5e58074ab52c5`.
+
+- Preserve M4's authoritative coverage definition, eligibility, approved-requirement population, direct and descendant coverage distinctions, and independence from policy configuration and execution evidence.
+- In a complete valid federated graph, compute coverage using eligible tests from all sources regardless of the owning source of the requirement. Apply the same existing typed relationship semantics to requirement-to-test and requirement-to-allocation matrices.
+- Add source as a requirement-population filter. Source-specific coverage selects requirements owned by the selected source or sources, retaining all eligible tests in the complete graph. Count each requirement once; do not aggregate percentages by unweighted averaging.
+- Add an informative cross-source matrix counting eligible verification relationships by requirement-owning source and test-owning source. These relationship counts are distinct from counts of covered requirements and coverage percentages.
+- Adapt CSV and JSON traceability exports to identify source ownership and preserve deterministic results.
+- In a federated-source local context or an incomplete federation, authoritative global coverage and source-filtered global coverage are unavailable. Locally observed verification relationships remain consultable with clear scope limitations; do not extrapolate a global percentage from them. Preserve normal coverage behavior for standalone single-repository projects.
+
+Exact matrix and export representations, filter contracts and unavailable states remain specification topics. Do not introduce new relationship types or coverage rules. This approval does not authorize implementation or artifact lifecycle changes.
