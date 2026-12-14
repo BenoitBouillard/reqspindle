@@ -1,6 +1,6 @@
 # M5.1 — Engineering Change Set functional contract
 
-Status: draft for targeted independent specification review. Covers REQ-317–333 and D07, D09–D12, D20–D27. No new artifact types, direct MCP writing, Git management or approval authority. Exact schema spelling, serialization, CLI syntax and native filesystem mechanisms belong to design.
+Status: draft for targeted independent specification review. Covers REQ-317–333 and D07, D09–D12, D20–D27, D30. No new artifact types, direct MCP writing, Git management or approval authority. Exact schema spelling, serialization, CLI syntax and native filesystem mechanisms belong to design.
 
 ## Trusted invocation and reference
 
@@ -26,9 +26,9 @@ One admitted repository owns all authored changes. Cross-source links may target
 | Revise draft/in_review/approved | draft | proposed for decision |
 | No effective authored change | unchanged | unchanged |
 | Modify obsolete record | refused | unchanged |
-| Effective revision of rejected/superseded decision | refused (owner confirmation pending) | unchanged |
+| Effective revision of rejected/superseded decision | refused (D30) | unchanged |
 
-Effective change compares authored normalized fields and canonical authored edge sets, excluding processor-generated lifecycle changes; formatting-only or redundant edge no-op does not downgrade. All effective revisions of accepted decisions reset disposition to proposed, including if status was already draft; previously proposed decisions remain proposed. Proposed restriction on rejected/superseded decisions preserves their historical record; use a new draft/proposed decision or ordinary human-governed editing outside this interface. This specific choice is not yet owner approved. No-op on an obsolete record is refused; no-op on a nonobsolete rejected/superseded decision does not reopen it. Do not automatically change incoming or linked artifacts. Report lifecycle and coverage consequences; human governance remains responsible for determining when changed meaning requires a new ID.
+Effective change compares authored normalized fields and canonical authored edge sets, excluding processor-generated lifecycle changes; formatting-only or redundant edge no-op does not downgrade. All effective revisions of accepted decisions reset disposition to proposed, including if status was already draft; previously proposed decisions remain proposed. Under approved D30, effective revisions of rejected/superseded decisions through change sets are refused, preserving their historical record; use a new draft/proposed decision or ordinary human-governed editing outside this interface. No-op on an obsolete record is refused; no-op on a nonobsolete rejected/superseded decision does not reopen it. Do not automatically change incoming or linked artifacts. Report lifecycle and coverage consequences; human governance remains responsible for determining when changed meaning requires a new ID.
 
 ## Eligibility and preview binding
 

@@ -103,13 +103,23 @@ Owner authorization (verbatim):
 
 The [acceptance case drafts](../../tests/acceptance/m5-1.yaml) provide direct proposed verification links for every new requirement. The existing schema supports automated and manual methods; the documentation inspection is manual. All cases remain draft and unexecuted. See the [specification review packet](../reviews/m5-1-specification-draft.md) for scope, traceability, limitations and review questions.
 
-## Round 1 correction proposal (not owner approval)
+## Round 1 corrections and approved D30
 
-The independent reviewer returned CORRECTIONS_REQUIRED against `d8722f1a84009e82f9c1ac14730ce98d29908156`. The targeted draft correction introduces [MCP functional contract](../architecture/m5-1-mcp.md) and [change-set functional contract](../architecture/m5-1-change-sets.md), revises existing draft requirements and extends existing draft cases without expanding their number. The reviewer asked for an explicit owner choice for rejected/superseded ADRs. Proposed rule: refuse effective revision through change sets, retain history, and create a new draft/proposed ADR or use the normal human-governed workflow. This restriction is pending owner confirmation and is not recorded as an approved decision. All artifact statuses remain unchanged. See [round 1 response](../reviews/m5-1-round-1-response.md).
+The independent reviewer returned CORRECTIONS_REQUIRED against `d8722f1a84009e82f9c1ac14730ce98d29908156`. The targeted draft correction introduces [MCP functional contract](../architecture/m5-1-mcp.md) and [change-set functional contract](../architecture/m5-1-change-sets.md), revises existing draft requirements and extends existing draft cases without expanding their number. The reviewer asked for an explicit owner choice for rejected/superseded ADRs. The owner approved D30 = C on 2026-12-14, resolving that question. This decision does not constitute specification approval or independent closure of the findings. All artifact statuses remain unchanged. See [round 1 response](../reviews/m5-1-round-1-response.md).
+
+## Approved complementary decision D30
+
+Owner authorization (verbatim):
+
+> J'approuve M5.1-D30 = C. Enregistre cette décision, finalise les corrections et prépare le prompt de validation déterministe pour Codex.
+
+| ID | Choice | Decision and rationale |
+| --- | --- | --- |
+| M5.1-D30 | C | Refuse effective modification of rejected or superseded decision artifacts through engineering change sets. Preserve their historical disposition; a valid no-op on a nonobsolete decision leaves it unchanged. An obsolete artifact remains unmodifiable. A new decision may be created in draft/proposed, or the ordinary human-governed workflow may be used outside change-set processing. |
 
 ## Remaining definition
 
-The functional direction D01–D29 is agreed. Define precise query and snapshot contracts, exposure boundaries, change-set schemas, destination and lifecycle rules, preview binding, complete diagnostic comparison, concurrent modification handling and recovery. Confirm actual local MCP client compatibility. Detailed contracts remain subject to independent review and human specification approval; implementation authorization is separate.
+The functional direction D01–D30 is agreed. The round-one functional contract corrections are recorded in draft and await deterministic validation and targeted independent review. Exact wire schemas, numerical limits and implementation mechanisms remain design tasks subject to the applicable approval gates. Confirm actual local MCP client compatibility before implementation authorization. Formal specification approval and implementation authorization remain separate.
 
 Reuse the existing engineering model, validation rules and policies, M4 coverage semantics and M5 federation contract. The new actor, use cases, requirements and acceptance cases have definitive IDs and remain draft pending formal specification approval. The detailed commands, schemas and implementation techniques remain proposals until reviewed and approved.
 
