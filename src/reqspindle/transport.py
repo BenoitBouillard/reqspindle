@@ -40,3 +40,13 @@ def deliver(build, recover, encode, write, flush=lambda: None, *,
             except OSError:
                 pass
         return 2
+
+
+def write_all(write, payload):
+    """Retry positive short writes until every byte has been delivered."""
+    view = memoryview(payload)
+    while view:
+        progress = write(view)
+        if type(progress) is not int or not 0 < progress <= len(view):
+            raise OSError("Output write did not make reliable progress")
+        view = view[progress:]

@@ -17,3 +17,9 @@ I3 owns installed wire contracts and readback, recovery/null facts, waiver reaso
 On Cloud Linux x86_64/Python 3.12.14, installed the development wheel, refreshed the corrected package and schema files, and ran `python -m pytest -q -rs tests/m4 tests/m2/test_integrity.py`. Result 75 passed. Covered installed validate 0.3, rules 0.2 (44), policies 0.2 (16), build-result 0.2, proof v2 and portal 0.2. Observed complete policy rejection with retained facts, each publication policy with the requested gate, occupied-destination byte preservation, diagnostic-only generation, and null coverage on restitution recovery with retained policy totals. The planning build-result prototype described unreleased fields; the packaged schemas follow the reduced executable envelope with only the version and diagnostic contract changing.
 
 Remaining candidate assignments include packaged wheel rerun, independent historical stage readback, rehashed kind, slot and range mutations, actual split assembly, diagnostic clipping/receipt tampering, finite-volume/resource measurements, and browser consumption of portal 0.2 in I5.
+
+## I4 Traceability CLI and exports
+
+On Cloud Linux x86_64/Python 3.12.14, ran `python -m pytest -q -rs tests/m4/test_traceability.py` against the refreshed development installation. Result 20 passed. Verified direct and expanded populations for all eight selectors, exact facet normalization, equivalent JSON and parsed CSV identities, canonical JSON bytes, guarded titles, complete empty output, option and selection exits, both formats and matrices rejecting last-target omission/substitution before stdout, positive short writes, and injected interruption after a prefix.
+
+Remaining candidate assignments include assembled-wheel parity, non-mocked transport interruption, finite-volume spool failure and cleanup, producer-only memory and near-budget measurements, and browser/spreadsheet parity.

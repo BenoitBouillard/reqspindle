@@ -31,7 +31,7 @@ PORTAL_SCHEMA_NAMES = (
     "identities-1", "normalized-input-1", "portal-data-0.1",
     "portal-manifest-0.1", "project-config-0.3", "shared", "supplemental-resources-0.1",
     "authority", "facts", "identities-2", "normalized-input-2", "portal-data-0.2",
-    "m4-config-0.2", "m4-project-config-0.3", "shared-2",
+    "m4-config-0.2", "m4-project-config-0.3", "shared-2", "traceability-0.1",
 )
 M4_SCHEMA_NAMES = PORTAL_SCHEMA_NAMES[7:]
 PORTAL_SCHEMA_IDS = {
