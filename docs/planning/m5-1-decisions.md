@@ -25,9 +25,37 @@ Owner authorization (verbatim):
 | M5.1-D11 | B | Create artifacts as draft; permit controlled revisions of existing approved artifacts without improperly retaining approval of changed normative content. Detailed lifecycle transitions must respect project governance and remain to be specified. |
 | M5.1-D12 | A | ReqSpindle changes files only; Git branch, staging, commit and push remain under user control. Review the resulting diff before committing. |
 
+## Approved complementary decisions
+
+The owner explicitly approved D13–D29 on 2026-12-14 and authorized recording them and continuing with actor and use-case definition. This is not specification approval or implementation authorization.
+
+Owner authorization (verbatim):
+
+> J'approuve les décisions fonctionnelles suivantes : M5.1-D13 = B, M5.1-D14 = C, M5.1-D15 = B, M5.1-D16 = B, M5.1-D17 = C, M5.1-D18 = B, M5.1-D19 = B, M5.1-D20 = B, M5.1-D21 = A, M5.1-D22 = B, M5.1-D23 = B, M5.1-D24 = B, M5.1-D25 = B, M5.1-D26 = C, M5.1-D27 = B, M5.1-D28 = B, M5.1-D29 = C. Enregistre-les et poursuivons avec les acteurs et les use cases.
+
+| ID | Choice | Decision and rationale |
+| --- | --- | --- |
+| M5.1-D13 | B | Expose a limited catalogue of engineering consultation tools: project, search, artifact details, relationships, context, diagnostics, coverage, rules, policies, guidance and snapshot refresh. Tool names remain provisional. |
+| M5.1-D14 | C | Return concise summaries by default; provide complete relevant detail on demand. |
+| M5.1-D15 | B | Provide deterministic text search and filters (candidate filters: type, status, namespace, source, milestone, tags and ID). No embedding or semantic search engine required. |
+| M5.1-D16 | B | Provide bounded relationship navigation with depth, direction and relationship-type selection; this is consultation, not M8 suspect-link management. |
+| M5.1-D17 | C | Bound responses, support pagination and explicitly disclose result completeness, omitted or unavailable information. |
+| M5.1-D18 | B | Expose engineering data whose integrity is established even when policy validation fails. If integrity is not established, expose only diagnostics and trustworthy observations allowed by existing contracts; do not imply canonical graph availability. |
+| M5.1-D19 | B | Expose artifacts, explicitly authorized associated documentation, installed authoring guides and schemas. No arbitrary repository or filesystem reads. Inform users that the AI client may transmit returned data to its provider. |
+| M5.1-D20 | B | Support structured create_artifact, update_artifact, add_relationship and remove_relationship operations. Exclude deletion, approval, configuration and policy/waiver changes; defer obsolescence and test execution recording (M7). |
+| M5.1-D21 | A | Modify only one repository per change set. Permit cross-source references to existing artifacts; evaluate the selected engineering context under M5. |
+| M5.1-D22 | B | New artifact destinations are selected by the user or configuration, not arbitrary AI-supplied paths. Enforce authorized collection and namespace ownership. |
+| M5.1-D23 | B | Return effectively modified approved artifacts to draft; do not automatically change linked artifacts' statuses. Human governance controls in_review and approved transitions. Report related lifecycle consequences. |
+| M5.1-D24 | B | Reject application when the engineering context used as the change-set base has changed, including eligible local changes and all selected sources. No automatic merge. |
+| M5.1-D25 | B | Require preview before application, with proposed ID mapping, changes, affected files and simulated validation for human review. Apply only the reviewed plan against unchanged inputs; candidate IDs are not reserved and changed mapping requires a new preview. |
+| M5.1-D26 | C | Require resulting integrity and no newly introduced blocking policy errors. Allow pre-existing policy errors; compare diagnostics by stable identity, not counts. Detailed completeness and comparison semantics remain to be specified. |
+| M5.1-D27 | B | Apply the change set as a coherent unit with preflight checks and restoration on write failure. Define precise guarantees for interruptions, concurrent edits and recovery; do not assume multi-file filesystem atomicity. |
+| M5.1-D28 | B | Prioritize MCP and change sets. Evaluate standalone context export and reusable MCP prompts after the essential scope; neither is an essential M5.1 acceptance obligation. |
+| M5.1-D29 | C | Require automated verification and a real scenario with a compatible general-purpose AI: create a use case, derive requirements and tests, and integrate without a coding agent. Prioritize checking ChatGPT Desktop compatibility without provider dependence; measure context transfer and tokens where practical. |
+
 ## Remaining definition
 
-Specify query capabilities, bounded results and availability, snapshot identity and refresh, authorized content exposure, change-set format and operations, multi-source writing and destination selection, lifecycle transitions, preview and application, conflict detection and failure recovery, and acceptance scenarios including token/context transfer measurements. Keep standalone context export and reusable MCP prompts desirable; remote MCP and direct MCP writes remain deferred under the roadmap.
+The functional direction D01–D29 is agreed. Define actors and use cases, normative requirements and acceptance cases, precise query and snapshot contracts, exposure boundaries, change-set schemas, destination and lifecycle rules, preview binding, complete diagnostic comparison, concurrent modification handling and recovery. Confirm actual local MCP client compatibility. Detailed contracts remain subject to independent review and human specification approval; implementation authorization is separate.
 
 Reuse the existing engineering model, validation rules and policies, M4 coverage semantics and M5 federation contract. The proposed new actor and use cases from the discussion are not yet approved or assigned definitive IDs. The detailed commands, schemas and implementation techniques remain proposals until reviewed and approved.
 
