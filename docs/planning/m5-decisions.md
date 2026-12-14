@@ -164,3 +164,14 @@ On 2026-12-14, the project owner explicitly approved ("Oui") the proposal presen
 - In a federated-source local context or an incomplete federation, authoritative global coverage and source-filtered global coverage are unavailable. Locally observed verification relationships remain consultable with clear scope limitations; do not extrapolate a global percentage from them. Preserve normal coverage behavior for standalone single-repository projects.
 
 Exact matrix and export representations, filter contracts and unavailable states remain specification topics. Do not introduce new relationship types or coverage rules. This approval does not authorize implementation or artifact lifecycle changes.
+
+## M5-D14 — Federated portal generation and official publication (approved)
+
+On 2026-12-14, the project owner explicitly approved option A ("Oui") in the functional discussion against revision `0ec2655842a18a331fbcceebc74c71698d868486`.
+
+- Preserve the distinction between local consultation output and official publication. Local generation may use different branches and dirty worktrees, subject to existing generation and safety rules. A federated-source local portal explicitly identifies its limitations. An incomplete federation may produce diagnostic-only output subject to safe generation prerequisites; it is not eligible for official global publication.
+- Official publication of a federated portal requires complete collection of all declared sources, satisfaction of the applicable publication policy, clean worktrees for all participating repositories, explicit human acceptance of the engineering baseline and separate human authorization to publish.
+- Record the actual full source revisions and observed state. Do not require aligned branches, main, tags, a product release or a predeclared expected-commit manifest. Preserve the separation between engineering baseline acceptance, portal publication and product release.
+- Do not introduce revision selection, pinned historical baseline reconstruction or repository synchronization in M5; these remain outside its scope.
+
+Exact aggregate gate representation, federation configuration provenance and integrity, diagnostic-only generation prerequisites, output confinement, and publication verification remain specification topics. This approval does not authorize implementation, artifact lifecycle changes or actual publication.
