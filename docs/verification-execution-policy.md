@@ -28,6 +28,19 @@ These are alternatives, not mandatory successive campaigns. Use the fallback for
 
 Record tested revision, environment, commands, results and skipped/not-run tests. Reuse evidence only after checking revision, change impact, environment and acceptance obligations; document the rationale. Independent review does not require independent repetition of every test. Never weaken tests to obtain a pass or report unexecuted tests as passed. Preserve requirement-to-test traceability, independent review and human approval gates.
 
+## Pragmatism and proportionality in verification
+
+Owner-approved amendment, 2026-12-14, applicable to M4 and future milestones.
+
+- Verify behavior for which ReqSpindle is responsible, rather than requalifying operating systems, Python standard-library behavior, dependencies or browser internals. Exercise the product's actual integration with those facilities and investigate material specific risks.
+- One suitable execution environment is sufficient by default. Assess portability using portable Python APIs, dependency compatibility, code inspection and applicable existing evidence. Supporting a platform does not by itself require a separate native test campaign. Require targeted native execution only for an explicitly applicable platform-specific obligation or a material platform-specific risk that cannot adequately be addressed otherwise. Do not claim execution on an untested platform.
+- Prefer representative controlled failures and fault injection to reproducing expensive or environment-dependent physical conditions when they exercise the same relevant product path and observable failure contract. Document equivalence, including error propagation, output integrity, cleanup and security as applicable.
+- For browser-managed resources, verify application-owned reference lifetime, cancellation, stale-state invalidation and URL revocation. Do not require proof of browser-internal garbage collection or native backing-store reclamation unless a material product risk or explicit approved obligation warrants it.
+- Distinguish binding product acceptance assertions from a particular verification method and optional exploratory measurements. An unperformed experiment is not automatically incomplete product verification. Record actual results, evidence applicability and limitations without claiming that an omitted experiment passed.
+- Reuse evidence proportionately. Where a planned method is replaced, record why equivalent evidence satisfies the same acceptance assertions; obtain explicit owner approval for changes to binding approved verification provisions. Preserve approved functional behavior, security, acceptance criteria, independent review and human approval gates.
+
+The [M4 verification-method amendment](reviews/m4-verification-proportionality-approval.md) records the approved application of this policy to the current candidate.
+
 ## Historical and successor verification
 
 Artifact approval establishes acceptance of its definition, not implementation completion or successful verification. Historical evidence remains bound to its tested revision and configuration. Reuse it only after documented applicability and change-impact review. Risk definition approval does not establish mitigation effectiveness or residual risk acceptance.
