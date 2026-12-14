@@ -198,9 +198,30 @@ Owner authorization (verbatim):
 
 See [identity and preview detailed design](../architecture/m5-1-identities.md) and [draft preview result schema](../architecture/m5-1-preview-0.1.schema.json). Exact manifest normalization, local native identities and review report projections remain design review items. The report and digest are not authority. No implementation authorization.
 
+## CLI design decisions A33–A40
+
+On 2026-12-14 the owner agreed to A33–A40 and authorized formalizing CLI contracts before writing and recovery design.
+
+Owner authorization (verbatim):
+
+> Je valide les décisions de conception M5.1 suivantes : A33, A34, A35, A36, A37, A38, A39, A40. Enregistre-les et formalise les contrats CLI, puis poursuivons avec les mécanismes d'écriture et de récupération.
+
+| ID | Owner-agreed direction |
+| --- | --- |
+| M5.1-A33 | Introduce only mcp, changeset preview and changeset apply as new operational commands. |
+| M5.1-A34 | Use explicit --project and independently selected --documents for associated Markdown authorization. |
+| M5.1-A35 | Separate the untrusted proposal from the independently selected writable source and destination mapping via --selection. |
+| M5.1-A36 | Use create and append destination modes; existing artifacts remain in their original authorized files. |
+| M5.1-A37 | Provide text and JSON preview and application reports, text by default. |
+| M5.1-A38 | Require the complete reviewed --preview-id for apply; independently reconstruct and verify the plan, with no bypass option. |
+| M5.1-A39 | Retain exit codes 0, 1 and 2, with explicit structured outcomes. |
+| M5.1-A40 | Preserve existing commands and configuration versions; no new reqspindle.yaml version. |
+
+See [CLI design](../architecture/m5-1-cli.md) and [draft CLI schema catalogue](../architecture/m5-1-cli-contracts.json). Exact selection file bounds, external storage and existing-parent refinement, output shapes and error precedence are reviewable design refinements. Native writing and recovery mechanisms remain subsequent design work; no implementation authorization.
+
 ## Remaining definition
 
-The functional direction D01–D30 is agreed. Round-one corrections passed reported deterministic validation and targeted independent review. The owner formally approved the functional specification and authorized promotion of 69 artifacts in [the approval record](../reviews/m5-1-specification-approval.md). Architecture direction A01–A32 is agreed; component and interface definitions remain draft. Detailed allocations are approved and integrated; MCP wire, Change Set syntax, identity and preview designs are recorded as draft. Trusted CLI selection, exact nested schema composition, identity normalization details, numerical limit calibration and implementation/recovery mechanisms remain design tasks. Confirm actual local MCP client compatibility before implementation authorization. Architecture approval and implementation authorization remain separate.
+The functional direction D01–D30 is agreed. Round-one corrections passed reported deterministic validation and targeted independent review. The owner formally approved the functional specification and authorized promotion of 69 artifacts in [the approval record](../reviews/m5-1-specification-approval.md). Architecture direction A01–A40 is agreed; component and interface definitions remain draft. Detailed allocations are approved and integrated; MCP wire, Change Set syntax, identity, preview and CLI designs are recorded as draft. Exact nested schema composition, identity normalization details, numerical limit calibration and native write/recovery mechanisms remain design tasks. Confirm actual local MCP client compatibility before implementation authorization. Architecture approval and implementation authorization remain separate.
 
 Reuse the existing engineering model, validation rules and policies, M4 coverage semantics and M5 federation contract. The new actor, use cases, requirements and acceptance cases have definitive IDs and are approved; the six new architecture artifacts remain draft pending architecture review and approval. The detailed commands, schemas and implementation techniques remain proposals until reviewed and approved.
 

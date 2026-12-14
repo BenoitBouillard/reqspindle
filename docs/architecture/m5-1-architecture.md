@@ -97,3 +97,7 @@ A17–A24 are owner-agreed directions, recorded in the [decision register](../pl
 ## Identity and preview detailed design
 
 A25–A32 are owner-agreed directions, recorded in the [decision register](../planning/m5-1-decisions.md). The [draft identity contract](m5-1-identities.md) and [preview result schema](m5-1-preview-0.1.schema.json) define separate logical observation, normalized proposal and locally bound eligible plan identities. Native confinement, CLI selection, exact nested evaluation projections and recovery storage remain subsequent design tasks.
+
+## CLI detailed design
+
+A33–A40 are owner-agreed directions, recorded in the [decision register](../planning/m5-1-decisions.md). The [draft CLI design](m5-1-cli.md) and [CLI schema catalogue](m5-1-cli-contracts.json) specify the three new commands, independent document/destination selection and result/exit contracts. Native write/recovery and exact nested projections remain subsequent design work.
