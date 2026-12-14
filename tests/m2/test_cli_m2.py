@@ -87,7 +87,7 @@ def test_offline_installed_schema_graph():
         ("artifacts", "0.1"), ("artifacts", "0.2"), ("config", "0.1"), ("config", "0.2"),
         ("report", "0.1"), ("report", "0.2"), ("report", "0.3"),
         ("rules", "0.1"), ("rules", "0.2"), ("policies", "0.1"), ("policies", "0.2"),
-        ("build-result", "0.1"), ("build-result", "0.2"),
+        ("build-result", "0.1"), ("build-result", "0.2"), ("next-id-report", "0.1"),
     }
     for schema in VERSIONED_SCHEMAS.values():
         Draft202012Validator.check_schema(schema)
