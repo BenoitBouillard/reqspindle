@@ -326,7 +326,16 @@ function detailsForm(scope: Selection, current: URL) {
     fields.set(field, control);
     more.append(label(name + " (one value per line)", control));
   }
-  for (const field of populationFields) add(field.replaceAll("_", " "), field, scope.scope.population[field]);
+  const tags = element("textarea");
+  tags.rows = 3;
+  tags.value = JSON.stringify(scope.scope.population.tag, null, 2);
+  const tagHint = element("p", 'Enter quoted tags in a JSON array, for example ["alpha", "beta"]. Use \\n for a line break.');
+  tagHint.id = "trace-tags-hint";
+  tags.setAttribute("aria-describedby", tagHint.id);
+  for (const field of populationFields) {
+    if (field === "tag") more.append(label("Tags (JSON array)", tags), tagHint);
+    else add(field.replaceAll("_", " "), field, scope.scope.population[field]);
+  }
   add("Requirement lifecycle", "row.status", scope.scope.rows.status);
   add("Direct coverage", "row.coverage", scope.scope.rows.coverage);
   for (const field of targetFields) add("Target " + field, "target." + field, scope.scope.targets[field]);
@@ -342,6 +351,12 @@ function detailsForm(scope: Selection, current: URL) {
     if (id.value) result.set("id", id.value);
     if (expand.checked) result.set("include_descendants", "true");
     if (query.value.trim()) result.set("q", query.value.trim());
+    const tagValues: unknown = JSON.parse(tags.value);
+    if (!Array.isArray(tagValues) ||
+        !tagValues.every(tag => typeof tag === "string" && !/\p{Cs}/u.test(tag))) {
+      throw new TypeError("Expected a JSON array of tags");
+    }
+    for (const tag of tagValues) result.append("tag", tag);
     for (const [field, control] of fields) {
       for (const value of control.value.split("\n")) if (value) result.append(field, value);
     }

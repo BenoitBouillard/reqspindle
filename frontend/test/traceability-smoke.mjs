@@ -7,11 +7,12 @@ import { tmpdir } from "node:os";
 import { extname, resolve, sep } from "node:path";
 import { chromium } from "@playwright/test";
 
-import { checkRound1, makeRound1Fixture } from "./traceability-round1.mjs";
+import { checkRound1, checkTagForm, makeRound1Fixture } from "./traceability-round1.mjs";
 
-const round1 = process.env.RSP_ROUND1;
-const fixture = round1 ? await mkdtemp(resolve(tmpdir(), "rsp-round1-")) : undefined;
-if (fixture) await makeRound1Fixture(fixture, resolve(round1));
+const tagForm = process.env.RSP_TAG_FORM;
+const reviewCli = tagForm ?? process.env.RSP_ROUND1;
+const fixture = reviewCli ? await mkdtemp(resolve(tmpdir(), "rsp-trace-tags-")) : undefined;
+if (fixture) await makeRound1Fixture(fixture, resolve(reviewCli), Boolean(tagForm));
 const project = fixture ? resolve(fixture, "build/portal") : resolve(process.argv[2]);
 const expected = fixture ? resolve(fixture, "expected") : resolve(process.argv[3]);
 const base = "/verification/m4";
@@ -58,7 +59,8 @@ try {
     return readFile(await download.path());
   }
   if (fixture) {
-    await checkRound1(page, url + "/traceability/index.html", exported, expected, readFile);
+    const check = tagForm ? checkTagForm : checkRound1;
+    await check(page, url + "/traceability/index.html", exported, expected, readFile);
     assert.deepEqual(errors, []);
     assert.deepEqual(leaks, []);
   } else if (process.env.RSP_EMPTY) {

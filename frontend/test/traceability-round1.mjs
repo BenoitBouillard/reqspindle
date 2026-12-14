@@ -1,4 +1,4 @@
-/** Installed checks for the two M4 Round 1 findings. */
+/** Installed checks for the M4 traceability review findings. */
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
 import { mkdir, writeFile } from "node:fs/promises";
@@ -20,7 +20,16 @@ const vectors = [
   ["mixed-invalid", [unicode, ""], null],
 ];
 
-export async function makeRound1Fixture(root, cli) {
+const multiline = "alpha\nbeta";
+const escaped = '\r\n"quoted"\\🙂\u2028\u2029\t\r';
+const formVectors = [
+  ["unchanged", [bom, multiline], ["DEMO-REQ-001", "DEMO-REQ-004"]],
+  ["added", [bom, multiline, escaped], ["DEMO-REQ-001", "DEMO-REQ-004", "DEMO-REQ-005"]],
+  ["edited", [bom, surrounded, escaped], ["DEMO-REQ-001", "DEMO-REQ-003", "DEMO-REQ-005"]],
+  ["removed", [surrounded, escaped], ["DEMO-REQ-003", "DEMO-REQ-005"]],
+];
+
+export async function makeRound1Fixture(root, cli, checkForm = false) {
   function git(...args) {
     return execFileSync("git", ["-C", root, ...args]);
   }
@@ -31,7 +40,8 @@ export async function makeRound1Fixture(root, cli) {
     sources: [{key: "demo", path: ".", namespaces: ["DEMO"], include: ["artifacts.yaml"]}],
   }));
   const common = {status: "approved", description: "Round 1 fixture"};
-  const artifacts = [bom, unicode, surrounded].map((tag, index) => ({
+  const tags = checkForm ? [bom, unicode, surrounded, multiline, escaped] : [bom, unicode, surrounded];
+  const artifacts = tags.map((tag, index) => ({
     ...common, id: `DEMO-REQ-00${index + 1}`, type: "requirement", title: `Scope ${index + 1}`, tags: [tag],
   }));
   artifacts.push(...Array.from({length: 6}, (_, i) => ({
@@ -45,7 +55,7 @@ export async function makeRound1Fixture(root, cli) {
   git("-c", "user.name=M4 Review", "-c", "user.email=review@example.invalid", "-c", "commit.gpgsign=false",
     "commit", "-qm", "Round 1 fixture");
   execFileSync(cli, ["build", "--project", root, "--format", "json"]);
-  for (const [name, tags, ids] of vectors) {
+  for (const [name, tags, ids] of checkForm ? formVectors : vectors) {
     for (const format of ["json", "csv"]) {
       const result = spawnSync(cli, ["traceability", "--project", root, "--format", format,
         ...tags.flatMap(tag => ["--tag", tag])]);
@@ -153,4 +163,47 @@ export async function checkRound1(page, route, exported, expected, readFile) {
   await expect(dialog.getByText("Targets 1–6 of 6")).toBeVisible();
   await dialog.getByRole("button", {name: "Close"}).click();
   console.log("Round 1 passed: five exact scopes in JSON and CSV, four invalid scopes, three repeated closes, and both interrupted-load paths.");
+}
+
+
+export async function checkTagForm(page, route, exported, expected, readFile) {
+  const params = new URLSearchParams(formVectors[0][1].map(tag => ["tag", tag]));
+  await page.goto(`${route}?${params}`);
+  const apply = page.getByRole("button", {name: "Apply scope"});
+  const editor = page.getByRole("textbox", {name: "Tags (JSON array)"});
+  const visibleIds = () => page.locator("tbody th a").allTextContents()
+    .then(rows => rows.map(row => row.split(" · ")[0]));
+  const order = tags => [...tags].sort();
+  await expect(page.getByText("2 visible requirements", {exact: false})).toBeVisible();
+  await page.getByText("Population, row and target filters", {exact: true}).click();
+  const changes = [
+    null, values => [...values, escaped],
+    values => values.map(value => value === multiline ? surrounded : value),
+    values => values.filter(value => value !== bom),
+  ];
+  for (const [index, [name, tags, ids]] of formVectors.entries()) {
+    const current = JSON.parse(await editor.inputValue());
+    const change = changes[index];
+    if (change) await editor.fill(JSON.stringify(change(current)));
+    assert.deepEqual(order(JSON.parse(await editor.inputValue())), order(tags));
+
+    await apply.click();
+    await expect.poll(visibleIds).toEqual(ids);
+    assert.deepEqual(order(new URL(page.url()).searchParams.getAll("tag")), order(tags));
+    for (const format of ["json", "csv"]) {
+      assert.deepEqual(await exported(format), await readFile(resolve(expected, `${name}.${format}`)));
+    }
+  }
+
+  for (const invalid of ["[", "{}", "[1]", '[""]', '["\\t\\r\\n"]', '["\\ud800"]']) {
+    await editor.fill(invalid);
+    await apply.click();
+    await expect(page.getByText("Invalid traceability scope or filters.")).toBeVisible();
+    await expect(page.getByRole("button", {name: "Prepare JSON"})).toBeDisabled();
+    await expect(page.getByRole("button", {name: "Prepare CSV"})).toBeDisabled();
+    await expect(page.getByRole("link", {name: "Download CSV"})).toHaveCount(0);
+  }
+  await page.goto(route + "?tag=");
+  await expect(page.getByText("Invalid traceability scope or filters.")).toBeVisible();
+  console.log("Exact tag form passed: unchanged, add, edit and remove; JSON/CSV parity and invalid-scope refusal.");
 }
