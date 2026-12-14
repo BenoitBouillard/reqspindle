@@ -45,8 +45,10 @@ artifacts:
   steps:
   - "Create an authorized standalone project and a complete federation, an adjacent unauthorized checkout, and sentinel files outside admitted roots. Record project bytes, Git refs and index."
   - "Start a session for each selected context; query authorized artifacts, attempt to select other roots, access unauthorized files, execute content or invoke write tools; exercise invalid roots."
+  - "After startup, modify federation membership, root binding, namespace ownership and document authorization; attempt refresh and a query after authorization loss."
   expected:
   - "Only the selected context and admitted sources are accessible. No arbitrary file, command execution or write tool is exposed. Unauthorized requests and inadmissible roots are refused; sentinels, project files and Git state remain unchanged."
+  - "Refresh cannot expand or substitute authorized roots or documents; authority changes require restart/reselection and consultation is refused until then."
   relationships:
   - type: verifies
     target: RSP-REQ-304
@@ -61,8 +63,10 @@ artifacts:
   steps:
   - "Collect the same admissible state twice, including a dirty eligible artifact; record snapshot identifiers and source provenance."
   - "Independently change eligible content without changing HEAD, effective configuration, source membership and observed source provenance; restore each fixture between variations."
+  - "Inject an admissible artifact, configuration or document change between collection and recheck, including in an already-read federation source."
   expected:
   - "Equivalent observed states yield the same identity; each relevant variation changes it. Dirty content is distinguished even with identical HEAD; provenance corresponds to the observed inputs."
+  - "A detected change refuses establishment of a coherent new snapshot; identity covers captured documents, logical membership and provenance."
   relationships:
   - type: verifies
     target: RSP-REQ-305
@@ -77,8 +81,10 @@ artifacts:
   steps:
   - "Open a session and issue repeated queries; edit an eligible artifact and query before explicit refresh; exercise the documented stale-detection mechanism."
   - "Refresh successfully, then induce a refresh failure; inspect response versions, scope, snapshot identity, status and returned content throughout."
+  - "Exercise initial collection and refresh with concurrent edits, changed document bytes, failed recheck and no prior snapshot; query old captured documents before refresh."
   expected:
   - "Consultations within a snapshot are coherent; detected staleness and refresh failures are explicit. Successful refresh supplies a new coherent snapshot; failures never mix data or falsely claim freshness. Responses identify their applicable version, scope and snapshot or explicitly unavailable identity."
+  - "Freshness distinguishes known stale, unchanged as observed and not established. Failed refresh preserves only the previous immutable snapshot when authorized, or returns unavailable; no live document is mixed in."
   relationships:
   - type: verifies
     target: RSP-REQ-306
@@ -95,8 +101,10 @@ artifacts:
   steps:
   - "Query standalone, federated-source and complete federated-project fixtures, including an empty project and an unavailable source."
   - "Compare project, context, sources, namespace claims, provenance, completeness, integrity and validation outcome against independently established fixture facts and released validation results."
+  - "Compare valid empty source-local and incomplete federation populations with a complete federation."
   expected:
   - "Project facts match the selected context. Unknown and unavailable facts are explicit and distinguishable from empty populations; no global completeness is inferred from source-local success."
+  - "Scope and unavailable facts are explicit; source-local observations are not global facts."
   relationships:
   - type: verifies
     target: RSP-REQ-308
@@ -111,8 +119,10 @@ artifacts:
   steps:
   - "Create artifacts with known text, types, statuses, namespaces, source keys, milestones and tags; include multiple matches, ties and nonmatches."
   - "Exercise each filter, combinations, text queries and repeated equivalent searches; compare the returned ordered IDs with the fixture oracle."
+  - "Exercise Unicode case folding, literal substring on ID/title/description/body, absent metadata, AND across filters, OR within a field, milestone versus M5.1 tag and canonical ID ordering."
   expected:
   - "Each query returns exactly the eligible matches according to documented matching and combination rules, with deterministic ordering; invalid filters receive explicit errors."
+  - "Results match the exact MCP query contract, including rejection of invalid milestone filters and no implicit semantic matching."
   relationships:
   - type: verifies
     target: RSP-REQ-309
@@ -127,8 +137,10 @@ artifacts:
   steps:
   - "Prepare a valid fixture containing all ten artifact types with known authored fields, outgoing relationships and provenance."
   - "Retrieve each by exact ID, an absent ID in a closed graph and an external or unavailable ID in an open or incomplete context."
+  - "Retrieve an oversized individual record and a record whose ID is ambiguous in an incomplete collection."
   expected:
   - "Available details match the authored record and logical provenance; absence is asserted only when established by scope. External or unavailable targets and unavailable canonical graphs are explicitly distinguished."
+  - "Oversized full detail is explicitly unavailable or partial; no truncated value is described as exact and no ambiguous canonical record is returned."
   relationships:
   - type: verifies
     target: RSP-REQ-310
@@ -143,8 +155,10 @@ artifacts:
   steps:
   - "Prepare a typed graph with known incoming and outgoing edges, cross-source links, permitted cyclic traversal paths and unrelated nodes."
   - "Query each direction, relationship type and depth; request context around a selected artifact and exercise traversal limits."
+  - "Check depth zero, canonical tie order, unresolved endpoint disposition and context results against the same traversal oracle."
   expected:
   - "Returned edges and summaries match an independent bounded traversal oracle, with no cycle-induced repetition or unbounded traversal. Scope, depth and omissions are visible; unrelated nodes are not returned as relevant context."
+  - "The seed-only and bounded traversal semantics hold; no external endpoint is traversed or unrelated record included."
   relationships:
   - type: verifies
     target: RSP-REQ-311
@@ -161,8 +175,10 @@ artifacts:
   steps:
   - "Exercise a structurally valid project with blocking policy errors, duplicate or invalid declarations, missing federation source and clipped or incomplete diagnostics."
   - "Compare MCP graph availability, diagnostic identities, counts, policy availability and trustworthy observations with the released evaluation contract."
+  - "Compare open source-local incoming observations against complete federation results."
   expected:
   - "A valid graph remains consultable despite policy errors. Incomplete or integrity-invalid collections never expose a canonical global graph or unsupported conclusions. Available findings, counts and omissions are faithfully reported."
+  - "No false global absence or canonical global graph is asserted from open or incomplete observations."
   relationships:
   - type: verifies
     target: RSP-REQ-313
@@ -177,8 +193,10 @@ artifacts:
   steps:
   - "Use known direct approved and draft tests, descendant requirements and cross-source verifies links; compare MCP artifact-centred coverage with released traceability results."
   - "Change valid execution metadata only; query a source-local and incomplete federation context."
+  - "Exercise supported M4 artifact-centred selectors, descendant expansion and M5 source-scope restrictions."
   expected:
   - "Direct and descendant coverage and scopes match M4/M5 oracles; execution metadata does not change definition coverage. Unavailable global coverage is explicitly unavailable rather than zero."
+  - "Selection and availability are identical to the existing authoritative coverage contract."
   relationships:
   - type: verifies
     target: RSP-REQ-314
@@ -193,8 +211,10 @@ artifacts:
   steps:
   - "Request version-matched schemas, rules, guides, effective source policies and waivers, and explicitly authorized associated documentation."
   - "Attempt arbitrary paths, traversal, redirected paths, unapproved documents, external URI retrieval and authored command content; monitor filesystem and network access."
+  - "Use a document mentioned only by an artifact reference; independently authorize another document, then alter its bytes and request it before and after refresh."
   expected:
   - "Returned guidance and policies match the installed version and selected source. Only authorized documents are read; unsafe paths, unapproved resources and external retrieval are refused and authored content is not executed."
+  - "Reference alone grants no read. Captured authorized document bytes remain bound to the old snapshot until successful refresh; new authorization requires reselection."
   relationships:
   - type: verifies
     target: RSP-REQ-315
@@ -209,8 +229,10 @@ artifacts:
   steps:
   - "Use a large fixture with long fields and many matching artifacts and edges; exercise default summaries, detail retrieval, maximum bounds and continuation across pages."
   - "Repeat the query; reuse continuation with another filter or snapshot; test malformed requests, oversized individual records and incomplete diagnostic populations."
+  - "Test continuation after a snapshot identity change and when an individual complete detail exceeds the response limit."
   expected:
   - "Response shapes, statuses and versions match the contract; documented size and traversal limits hold. Pages are stable, bound to query and snapshot, with no hidden gaps in complete traversals; invalid continuations fail explicitly. Omissions or unavailable detail never imply absence."
+  - "Invalid continuation is rejected; oversized detail is explicitly partial or unavailable, not silently truncated."
   relationships:
   - type: verifies
     target: RSP-REQ-307
@@ -227,8 +249,10 @@ artifacts:
   steps:
   - "Submit a valid versioned change set with a reference and operations, then vary version, required fields, types, duplicate keys, unknown or ambiguous operations, malformed references and documented input bounds."
   - "Record the project files and Git state before and after each preview attempt."
+  - "Exercise omitted, replaced and explicitly removed fields, null removal, required field removal, duplicate/conflicting operations and unknown fields."
   expected:
   - "The valid format is accepted for evaluation; unsupported, malformed, ambiguous or oversized inputs are rejected with actionable diagnostics and no project writes."
+  - "Exact operation semantics apply; malformed/conflicting operations are refused before writes."
   relationships:
   - type: verifies
     target: RSP-REQ-317
@@ -243,8 +267,10 @@ artifacts:
   steps:
   - "In isolated fixtures exercise creation and update of each of the eight writable types and valid relationship additions/removals, including mandatory cardinalities."
   - "Attempt invalid endpoints, removal of mandatory links, updates to IDs or types, direct lifecycle/ADR acceptance edits, deletion/obsolescence, execution or release edits, and configuration, policy or waiver changes."
+  - "Exercise both supported schemas, mandatory per-type fields, YAML and Markdown bodies, schema 0.2 implementation references, repeated/contradictory edge operations and redundant adds/absent removes."
   expected:
   - "Only the four allowed operations on permitted artifact types can yield eligible changes. Invalid relationships and all protected mutations are refused; no protected state or unrelated file is changed."
+  - "Processor-owned fields cannot be supplied; final records satisfy the selected schema; redundant valid operations are no-ops, duplicates/conflicts rejected, no silent migration."
   relationships:
   - type: verifies
     target: RSP-REQ-318
@@ -261,8 +287,10 @@ artifacts:
   steps:
   - "Use a complete federation with disjoint namespaces; preview and apply a valid set in one source referencing existing artifacts in another source."
   - "Attempt one set affecting two repositories and creation in a namespace not owned by the selected source. Compare source bytes and Git state."
+  - "Attempt to use proposal metadata to select another destination or root."
   expected:
   - "The valid set changes only the authorized owning source and resolves cross-source links. Multi-repository writes and ownership violations are refused without writes."
+  - "Only independently selected source and destinations authorize writes."
   relationships:
   - type: verifies
     target: RSP-REQ-320
@@ -277,8 +305,10 @@ artifacts:
   steps:
   - "Select permitted destinations using documented user/configuration selection; create and update records in supported YAML and Markdown formats."
   - "Attempt AI-supplied arbitrary paths, excluded paths, wrong-source paths, redirected targets, unexpected existing destinations and a destination substitution between preview and apply. Include unrelated records in a shared file."
+  - "Create into a new ignored untracked path, an existing explicitly selected compatible YAML bundle, an existing Markdown file and an unrelated existing file; change destination identity before apply."
   expected:
   - "Permitted destinations are in the owning collection and valid formats. Unsafe or conflicting paths are rejected; unrelated files and records are preserved and no external target is modified."
+  - "Only actual eligible paths and explicitly selected compatible bundles are admitted; ignored creations and collisions are refused, shared unrelated records preserved."
   relationships:
   - type: verifies
     target: RSP-REQ-321
@@ -295,8 +325,10 @@ artifacts:
   steps:
   - "Prepare multiple temporary IDs of the same and different types in owned namespaces, with existing and obsolete IDs and forward references."
   - "Preview twice against identical state; verify canonical mapping and all rewritten links. Exercise duplicate/unknown temporary IDs, incomplete current-file inspection and an occupied candidate before apply."
+  - "Include an ignored configured file with a high canonical ID and multiple creations with forward references."
   expected:
   - "Candidates are unique, follow current-file discovery, preserve obsolete identities and resolve references consistently. Invalid or incomplete discovery is refused; changed allocation requires a new preview and candidates are never reserved."
+  - "Candidate discovery includes the ignored declaration, but actual collection eligibility separately rejects an ignored new artifact; deterministic unique mapping is not a reservation."
   relationships:
   - type: verifies
     target: RSP-REQ-322
@@ -311,8 +343,10 @@ artifacts:
   steps:
   - "Create records and effectively modify draft, in_review, approved and accepted decision records; include relationship-only edits and a no-op on an approved record."
   - "Attempt to modify an obsolete record and inspect statuses of linked, otherwise untouched artifacts and resulting lifecycle diagnostics."
+  - "Exercise every decision disposition, including a proposed and accepted revision, no-op, and rejected/superseded revisions under the pending owner choice. Revise the sole approved test covering an approved requirement under an error coverage policy."
   expected:
   - "Creations and effective revisions have draft status as required; accepted decisions no longer retain acceptance after revision. No-op edits preserve status, obsolete edits are refused, linked statuses do not change automatically and lifecycle consequences are reported."
+  - "New and effectively revised permitted decisions are draft/proposed; rejected/superseded effective revisions are refused under the proposed rule, no-op preserves state. The sole-test downgrade produces an ineligible new blocking error, with no cascade or policy change."
   relationships:
   - type: verifies
     target: RSP-REQ-323
@@ -327,8 +361,10 @@ artifacts:
   steps:
   - "Preview against the current complete closed valid context; attempt preview with stale snapshot, wrong project, structurally invalid input, unavailable source and isolated federated-source context."
   - "After an eligible preview, independently change a local admissible file, another source, configuration, selected destination or candidate ID and attempt apply."
+  - "Change an authorized document and reference evaluation completeness; attempt preview/apply against a content-identical different checkout and a substituted root."
   expected:
   - "Only a matching complete closed valid reference can yield an eligible preview. Changed reference or reviewed plan is refused before writes, including remote-source local changes; no automatic merge occurs."
+  - "Changed reference, incomplete evaluation or authorization mismatch refuses eligibility or writes; a distinct checkout requires a new selection and preview."
   relationships:
   - type: verifies
     target: RSP-REQ-324
@@ -345,8 +381,10 @@ artifacts:
   steps:
   - "Preview a set containing multiple operations on shared and separate files, including pre-existing unrelated local edits; compare proposed artifact/relationship differences, files, ID mapping and simulated validation to an independently constructed expected result."
   - "Repeat an equivalent preview; vary operations, destinations, mapping and reference state; inspect preview identity and compare source files and Git state."
+  - "Compare preview identities when physical checkout or destination pre-state differs, including content-identical separate checkouts."
   expected:
   - "Preview describes the complete actual proposed change and validation facts without mutating files or Git. Equivalent reviewed inputs yield equivalent results; material changes are distinguishable by preview identity."
+  - "Identity binds independently selected local authority and exact reviewed plan; it is not portable across checkouts."
   relationships:
   - type: verifies
     target: RSP-REQ-325
@@ -363,8 +401,10 @@ artifacts:
   steps:
   - "Use complete valid reference graphs with zero or existing blocking policy errors. Simulate unchanged, removed, new and substituted blocking identities with equal counts, warning-to-error escalation and structural invalidity."
   - "Exercise clipped displayed diagnostics with complete internal facts and incomplete evaluation or unavailable identity populations."
+  - "Exercise incomplete reference evaluation, incomplete resulting evaluation, waived errors and operational failure in either evaluation; downgrade the sole approved test in a fixture with error coverage policy."
   expected:
   - "Eligibility requires complete resulting integrity/evaluation and no new unwaived blocking identities; removing or retaining existing errors alone does not block. New, substituted or escalated blocking errors and structural invalidity block. Clipping is not confused with completeness; unknown comparison cannot yield eligibility."
+  - "Eligibility requires both complete reliable blocking identity sets and B1 subset B0; clipping alone is not failure; new coverage or escalated error blocks without weakening policy."
   relationships:
   - type: verifies
     target: RSP-REQ-326
@@ -379,8 +419,10 @@ artifacts:
   steps:
   - "Preview a valid multi-file single-source set; attempt apply without an eligible preview or with altered operations, destination, ID map or reviewed identity, then explicitly apply the unchanged reviewed plan."
   - "Recollect and validate the result independently; compare affected files, IDs, artifacts, validation facts, Git refs, index, branch and remote activity with the preview and reference."
+  - "Supply a fabricated or mismatched preview identity, then alter authorization and attempt apply against a content-identical checkout."
   expected:
   - "Only explicit application of the matching eligible reviewed plan writes files. Actual validation agrees with preview and report; unauthorized/mismatched attempts do not write. Git staging, commits, branches and remotes remain unchanged; no approval is inferred."
+  - "The CLI independently re-establishes the eligible matching plan and physical authority; no identifier or assertion alone permits writes."
   relationships:
   - type: verifies
     target: RSP-REQ-328
@@ -401,8 +443,10 @@ artifacts:
   steps:
   - "Use a multi-file set with unrelated dirty files and shared-file records; inject failures before and between writes, during final validation and restoration, and relevant concurrent edits according to the documented concurrency contract."
   - "Exercise abrupt interruption and the documented recovery procedure on disposable fixtures; independently compare actual bytes, state and final diagnostics against preimages and concurrent edits."
+  - "Before first write inspect durable recovery information. Write A, concurrently edit A, then fail writing B; repeat for a newly created file changed by another writer. Interrupt after a partial write and use the documented recovery procedure; inject unavailable preimage or unsafe restoration."
   expected:
   - "Recoverable failures restore affected files without overwriting unrelated or concurrent edits. Unsafe or incomplete restoration and interruption report uncertainty or recovery required with actionable state information. Partial or unverified application never reports success; final validation mismatches trigger recovery."
+  - "Preserve concurrent edits to written or created files, restore exact pre-application dirty bytes only when expected post-state is safely established, remove only unchanged created files, report unresolved paths and recovery required. Durable preimages/absence, expected state, ownership and progress support interruption recovery; unavailable recovery preparation refuses before mutation."
   relationships:
   - type: verifies
     target: RSP-REQ-330
