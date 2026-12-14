@@ -2,9 +2,8 @@
 
 from collections import Counter
 import csv
+from dataclasses import dataclass
 from importlib.metadata import version
-import io
-import json
 from pathlib import Path
 from tempfile import TemporaryFile, gettempdir
 from types import SimpleNamespace
@@ -14,7 +13,9 @@ from .federated_graph import namespace
 from .federated_report import source_report
 from .report import render_json
 from .schema import VERSIONED_SCHEMAS, validator
-from .traceability import Matrix, SOURCE_MATRIX, TEST_MATRIX, checked_rows, compact, visible
+from .traceability import (
+    Matrix, SOURCE_MATRIX, TEST_MATRIX, checked_rows, compact, visible, write_json_rows,
+)
 from .transport import write_all
 
 CSV_HEADER = (
@@ -22,7 +23,12 @@ CSV_HEADER = (
     "coverage", "records", "requirement_id", "requirement_source", "target_id", "target_source",
     "relationship", "count", "details",
 )
-RESULT_LIMIT = 256 * 1024 * 1024
+TRACE_SCHEMA = VERSIONED_SCHEMAS["traceability", "0.2"]
+RESULT_SCHEMA = validator(TRACE_SCHEMA)
+ROW_SCHEMA = validator({"$ref": TRACE_SCHEMA["$id"] + "#/properties/requirements/oneOf/0/items"})
+TARGET_SCHEMA = validator({
+    "$ref": TRACE_SCHEMA["$id"] + "#/properties/requirements/oneOf/0/items/properties/targets/items",
+})
 
 
 def observation_facts(graph):
@@ -38,24 +44,43 @@ def observation_facts(graph):
         yield identity, RequirementCoverage(requirement["status"], tuple(sorted(tests)), 0, (0, 0))
 
 
-def matrix_rows(matrix, selected, authoritative):
-    for row, targets in checked_rows(matrix.rows(selected), matrix.expected()):
-        result = {**row, "source": matrix.owners[row["id"]]}
-        result["targets"] = [{**target, "source": matrix.owners[target["id"]]} for target in targets]
-        if not authoritative:
-            for field in ("assessed", "direct_covered", "descendant_coverage", "target_count"):
-                result[field] = None
-        yield result
+@dataclass(frozen=True)
+class MatrixRows:
+    matrix: Matrix
+    selected: tuple
+    authoritative: bool
+
+    @property
+    def key(self):
+        return "requirements" if self.authoritative else "observed_requirements"
+
+    def record_count(self):
+        return sum(max(1, row["target_count"]) for row, _ in self.matrix.rows(self.selected))
+
+    def targets(self, targets):
+        for target in targets:
+            owned = {**target, "source": self.matrix.owners[target["id"]]}
+            TARGET_SCHEMA.validate(owned)
+            yield owned
+
+    def rows(self):
+        for row, targets in checked_rows(self.matrix.rows(self.selected), self.matrix.expected()):
+            result = {**row, "source": self.matrix.owners[row["id"]]}
+            if not self.authoritative:
+                for field in ("assessed", "direct_covered", "descendant_coverage", "target_count"):
+                    result[field] = None
+            ROW_SCHEMA.validate({**result, "targets": []})
+            yield result, self.targets(targets)
 
 
-def query(snapshot, scope, matrix, coverage_requested):
+def project_query(snapshot, scope, matrix, coverage_requested):
     federation = snapshot.federation
     context = federation.common.context
     local = context == "federated-source"
     identity = scope["id"]
     incomplete = not federation.complete
     if (local or not incomplete) and snapshot.integrity != "valid":
-        return (2 if snapshot.operational else 1), None
+        return (2 if snapshot.operational else 1), None, None
 
     graph = snapshot.graph or federation.observed_graph
     exists = graph is not None and any(row["record"]["id"] == identity for row in graph["artifacts"])
@@ -63,7 +88,7 @@ def query(snapshot, scope, matrix, coverage_requested):
         next(iter(federation.sources.values())).config.source["namespaces"]
     )
     if identity is not None and not exists and not incomplete and not external_id:
-        return 1, None
+        return 1, None, None
 
     authoritative = not incomplete and not local
     outcome = "success"
@@ -93,7 +118,7 @@ def query(snapshot, scope, matrix, coverage_requested):
         "observed_requirements": None, "source_pairs": None,
     }
     if projection == "unavailable":
-        return code, report
+        return code, report, None
 
     facts = snapshot.coverage if authoritative else dict(observation_facts(graph))
     consultation = Matrix(SimpleNamespace(graph=graph, coverage=facts),
@@ -111,34 +136,48 @@ def query(snapshot, scope, matrix, coverage_requested):
             {"requirement_source": owner, "test_source": tester, "count": count}
             for (owner, tester), count in sorted(pairs.items())
         ]
-    else:
-        key = "requirements" if authoritative else "observed_requirements"
-        report[key] = list(matrix_rows(consultation, selected, authoritative))
+        return code, report, None
+    return code, report, MatrixRows(consultation, selected, authoritative)
+
+
+def query(snapshot, scope, matrix, coverage_requested):
+    code, report, rows = project_query(snapshot, scope, matrix, coverage_requested)
+    if rows is not None:
+        report[rows.key] = [{**row, "targets": list(targets)} for row, targets in rows.rows()]
     return code, report
 
 
-def records(report):
-    kind = report["matrix"]
+def records(report, rows):
     for row in report["source_pairs"] or ():
         yield ("source_pair", "", row["requirement_source"], "", row["test_source"],
                "verifies", row["count"], {})
-    typed_edge = "verifies" if kind == TEST_MATRIX else "allocated_to"
-    for row in report["requirements"] or report["observed_requirements"] or ():
-        details = {key: value for key, value in row.items() if key != "targets"}
-        if row["targets"]:
-            for target in row["targets"]:
-                yield ("relationship", row["id"], row["source"], target["id"], target["source"],
-                       typed_edge, "", {"requirement": details, "target": target})
-        else:
-            yield ("requirement", row["id"], row["source"], "", "", "", "", details)
-
-
-def render(spool, report, fmt):
-    validator(VERSIONED_SCHEMAS["traceability", "0.2"]).validate(report)
-    if fmt == "json":
-        spool.write(render_json(report))
+    if rows is None:
         return
-    data = list(records(report))
+    typed_edge = "verifies" if report["matrix"] == TEST_MATRIX else "allocated_to"
+    for row, targets in rows.rows():
+        found = False
+        for target in targets:
+            found = True
+            yield ("relationship", row["id"], row["source"], target["id"], target["source"],
+                   typed_edge, "", {"requirement": row, "target": target})
+        if not found:
+            yield ("requirement", row["id"], row["source"], "", "", "", "", row)
+
+
+def render(spool, report, fmt, rows):
+    def put(data):
+        write_all(spool.write, data)
+
+    envelope = report if rows is None else {**report, rows.key: []}
+    RESULT_SCHEMA.validate(envelope)
+    if fmt == "json":
+        if rows is None:
+            put(render_json(report))
+        else:
+            write_json_rows(put, report, rows.key, rows.rows())
+        return
+
+    expected = rows.record_count() if rows is not None else len(report["source_pairs"] or ())
     metadata = {k: v for k, v in report.items()
                 if k not in {"requirements", "observed_requirements", "source_pairs"}}
     state = [
@@ -148,77 +187,42 @@ def render(spool, report, fmt):
     if fmt == "csv":
         class Encoder:
             def write(self, text):
-                return spool.write(text.encode("utf-8"))
+                put(text.encode("utf-8"))
 
         row = csv.writer(Encoder(), quoting=csv.QUOTE_ALL, lineterminator="\n").writerow
         row(CSV_HEADER)
-        row(["0.2", "metadata", *state, len(data), "", "", "", "", "", "", compact(metadata).decode("utf-8")])
-        for kind, requirement, source, target, target_source, relation, count, details in data:
+        row(["0.2", "metadata", *state, expected, "", "", "", "", "", "", compact(metadata).decode("utf-8")])
+        actual = 0
+        for kind, requirement, source, target, target_source, relation, count, details in records(report, rows):
             row(["0.2", kind, *state, "", requirement, source, target, target_source,
                  relation, count, compact(details).decode("utf-8")])
-        row(["0.2", "end", *state, len(data), "", "", "", "", "", "", ""])
+            actual += 1
+        if actual != expected:
+            raise ValueError("Incomplete matrix serialization")
+        row(["0.2", "end", *state, actual, "", "", "", "", "", "", ""])
         return
 
     def line(value):
-        spool.write((visible(value) + "\n").encode("utf-8"))
+        put((visible(value) + "\n").encode("utf-8"))
 
     line("Traceability result 0.2")
     line(f"Scope {state[0]} | outcome {state[1]} | collection complete {state[2]} | "
-         f"projection {state[3]} | coverage {state[4]} | rows {len(data)}")
+         f"projection {state[3]} | coverage {state[4]} | rows {expected}")
     line("Metadata " + compact(metadata).decode("utf-8"))
-    for entry in data:
+    actual = 0
+    for entry in records(report, rows):
         line("Row " + compact(entry).decode("utf-8"))
-    line(f"End of traceability result (rows={len(data)})")
-
-
-def verify_frame(spool, report, fmt):
-    if not 0 < spool.tell() <= RESULT_LIMIT:
-        raise ValueError("Traceability result exceeds the delivery limit")
-    spool.seek(-1, 2)
-    if spool.read(1) != b"\n":
-        raise ValueError("Traceability result lacks a final terminator")
-    spool.seek(0)
-    if fmt == "json":
-        decoded = json.load(spool)
-        if decoded != report:
-            raise ValueError("Traceability JSON changed during staging")
-    elif fmt == "csv":
-        stream = io.TextIOWrapper(spool, encoding="utf-8", newline="")
-        limit = csv.field_size_limit(RESULT_LIMIT)
-        try:
-            reader = csv.reader(stream, strict=True)
-            header, metadata = next(reader), next(reader)
-            if tuple(header) != CSV_HEADER or len(metadata) != len(header) or metadata[1] != "metadata":
-                raise ValueError("Traceability CSV metadata missing")
-            count = int(metadata[7])
-            if count != sum(1 for _ in records(report)):
-                raise ValueError("Traceability CSV population changed")
-            for _ in range(count):
-                row = next(reader)
-                if len(row) != len(header) or row[1] not in {"requirement", "relationship", "source_pair"}:
-                    raise ValueError("Invalid traceability CSV row")
-            end = next(reader)
-            if (len(end) != len(header) or end[1] != "end" or end[7] != metadata[7]
-                    or next(reader, None) is not None):
-                raise ValueError("Traceability CSV end record missing")
-        finally:
-            stream.detach()
-            csv.field_size_limit(limit)
-    else:
-        if spool.readline() != b"Traceability result 0.2\n":
-            raise ValueError("Traceability text version missing")
-        count = sum(1 for _ in records(report))
-        lines = spool.readlines()
-        if len(lines) != count + 3 or lines[-1] != f"End of traceability result (rows={count})\n".encode():
-            raise ValueError("Traceability text end record missing")
-    spool.seek(0)
+        actual += 1
+    if actual != expected:
+        raise ValueError("Incomplete matrix serialization")
+    line(f"End of traceability result (rows={actual})")
 
 
 def deliver_query(snapshot, options, scope, project, write, error, *, flush=lambda: None):
     scope = {**scope, "sources": sorted(set(getattr(options, "source", None) or ()))}
     if scope["sources"]:
         scope["kind"] = "filtered"
-    code, report = query(snapshot, scope, options.matrix or TEST_MATRIX, options.coverage)
+    code, report, rows = project_query(snapshot, scope, options.matrix or TEST_MATRIX, options.coverage)
     if report is None:
         error("Traceability requires a valid engineering graph and a known artifact selection.")
         return code
@@ -228,9 +232,12 @@ def deliver_query(snapshot, options, scope, project, write, error, *, flush=lamb
         raise ValueError("Spool directory is inside the project")
     with TemporaryFile(dir=directory) as spool:
         fmt = options.format or "text"
-        render(spool, report, fmt)
+        render(spool, report, fmt, rows)
         spool.flush()
-        verify_frame(spool, report, fmt)
+        spool.seek(-1, 2)
+        if spool.read(1) != b"\n":
+            raise ValueError("Traceability result lacks a final terminator")
+        spool.seek(0)
         while chunk := spool.read(1024 * 1024):
             write_all(write, chunk)
         flush()

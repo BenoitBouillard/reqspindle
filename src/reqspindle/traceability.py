@@ -273,38 +273,42 @@ def display_percent(value):
     return "not applicable" if value is None else value + "%"
 
 
+def write_json_rows(put, metadata, row_key, rows):
+    put(b"{")
+    for index, key in enumerate(sorted(metadata.keys() | {row_key})):
+        if index:
+            put(b",")
+        put(compact(key) + b":")
+        if key != row_key:
+            put(compact(metadata[key]))
+            continue
+        put(b"[")
+        for row_index, (row, targets) in enumerate(rows):
+            if row_index:
+                put(b",")
+            put(b"{")
+            for field_index, field in enumerate(sorted((*row, "targets"))):
+                if field_index:
+                    put(b",")
+                put(compact(field) + b":")
+                if field != "targets":
+                    put(compact(row[field]))
+                    continue
+                put(b"[")
+                for target_index, target in enumerate(targets):
+                    if target_index:
+                        put(b",")
+                    put(compact(target))
+                put(b"]")
+            put(b"}")
+        put(b"]")
+    put(b"}\n")
+
+
 def write_matrix(spool, metadata, rows, fmt, show_coverage):
     put = spool.write
     if fmt == "json":
-        put(b"{")
-        for index, key in enumerate(sorted((*metadata, "requirements"))):
-            if index:
-                put(b",")
-            put(compact(key) + b":")
-            if key != "requirements":
-                put(compact(metadata[key]))
-                continue
-            put(b"[")
-            for row_index, (row, targets) in enumerate(rows):
-                if row_index:
-                    put(b",")
-                put(b"{")
-                for field_index, field in enumerate(sorted((*row, "targets"))):
-                    if field_index:
-                        put(b",")
-                    put(compact(field) + b":")
-                    if field != "targets":
-                        put(compact(row[field]))
-                        continue
-                    put(b"[")
-                    for target_index, target in enumerate(targets):
-                        if target_index:
-                            put(b",")
-                        put(compact(target))
-                    put(b"]")
-                put(b"}")
-            put(b"]")
-        put(b"}\n")
+        write_json_rows(put, metadata, "requirements", rows)
         return
 
     if fmt == "csv":
