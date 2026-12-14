@@ -104,3 +104,15 @@ On 2026-12-14, the project owner explicitly approved option B ("Oui") in the fun
 - Global coverage indicators are unavailable when the collection is incomplete. An incomplete federation is not eligible for official global portal publication. The separately selected local validation workflow remains available under M5-D06.
 
 Precise failure precedence, diagnostic and report contracts, continuation limits and diagnostic-only portal behavior remain specification topics. This decision does not authorize implementation or artifact lifecycle changes.
+
+## M5-D09 — Source-owned policies and waivers (approved)
+
+On 2026-12-14, the project owner explicitly approved option B ("Oui") in the functional discussion against revision `c8e2a88b755d8fa34b94bfed696cb238276d6e8e`.
+
+- Each source repository owns and versions its engineering policy configuration and waivers. Do not introduce federation-level policy overrides or configuration precedence between sources in M5.
+- In global validation, evaluate applicable policies using the complete unified graph, with the policy settings of the source owning the artifact concerned. Cross-source relationships contribute to policy evaluation exactly as equivalent local relationships do.
+- The source responsible for an artifact defines its applicable waivers, subject to the existing waiver eligibility and exact matching rules. Preserve the independence of engineering facts from severity settings and waivers.
+- In local validation, use the local source settings and the evaluability semantics approved in M5-D06. Do not infer negative global facts from unavailable sources.
+- Structural integrity rules remain common, mandatory and non-waivable.
+
+The attribution of policy candidates and diagnostics involving several sources, waiver scope and hygiene, contextual activation, effective configuration reporting and configuration schema details remain specification topics. This approval does not authorize implementation or artifact lifecycle changes.
