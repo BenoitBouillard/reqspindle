@@ -64,7 +64,8 @@
       "properties": {
         "mode": {
           "type": "integer",
-          "minimum": 0
+          "minimum": 0,
+          "maximum": 511
         },
         "uid": {
           "type": "string",
@@ -75,15 +76,7 @@
           "pattern": "^(0|[1-9][0-9]*)(?![\\s\\S])"
         },
         "metadata_digest": {
-          "anyOf": [
-            {
-              "type": "string",
-              "pattern": "^sha256:[0-9a-f]{64}(?![\\s\\S])"
-            },
-            {
-              "type": "null"
-            }
-          ]
+          "type": "null"
         }
       },
       "required": [
@@ -1219,6 +1212,9 @@
         },
         "eligible": {
           "const": true
+        },
+        "expected_post_observation": {
+          "$ref": "#/$defs/ExpectedPostObservation"
         }
       },
       "required": [
@@ -1235,7 +1231,106 @@
         "no_ops",
         "reference_evaluation_digest",
         "simulated_evaluation_digest",
-        "eligible"
+        "eligible",
+        "expected_post_observation"
+      ],
+      "additionalProperties": false
+    },
+    "ExpectedPostObservation": {
+      "type": "object",
+      "properties": {
+        "snapshot": {
+          "$ref": "#/$defs/SnapshotManifest"
+        },
+        "next_id_observation": {
+          "type": "object",
+          "properties": {
+            "complete": {
+              "const": true
+            },
+            "files": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "source": {
+                    "$ref": "https://reqspindle.invalid/schema/artifacts-0.1.schema.json#/$defs/sourceKey"
+                  },
+                  "path": {
+                    "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/$defs/path"
+                  },
+                  "digest": {
+                    "type": "string",
+                    "pattern": "^sha256:[0-9a-f]{64}(?![\\s\\S])"
+                  },
+                  "expected_identity": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/NativeIdentity"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "source",
+                  "path",
+                  "digest",
+                  "expected_identity"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "complete",
+            "files"
+          ],
+          "additionalProperties": false
+        },
+        "unchanged_authority": {
+          "$ref": "#/$defs/Authority"
+        },
+        "workspace_expectations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "$ref": "https://reqspindle.invalid/schema/artifacts-0.1.schema.json#/$defs/sourceKey"
+              },
+              "allowed_states": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "clean",
+                    "dirty"
+                  ]
+                }
+              },
+              "reason": {
+                "enum": [
+                  "unchanged",
+                  "planned_target_change"
+                ]
+              }
+            },
+            "required": [
+              "source",
+              "allowed_states",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "snapshot",
+        "next_id_observation",
+        "unchanged_authority",
+        "workspace_expectations"
       ],
       "additionalProperties": false
     }

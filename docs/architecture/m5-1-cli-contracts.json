@@ -254,12 +254,52 @@
               "type": "null"
             }
           ]
+        },
+        "unresolved_objects": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "object_id": {
+                    "type": "string",
+                    "pattern": "^op-[0-9]{6}(?![\\s\\S])"
+                  },
+                  "location_state": {
+                    "enum": [
+                      "verified",
+                      "unknown",
+                      "absent"
+                    ]
+                  }
+                },
+                "required": [
+                  "object_id",
+                  "location_state"
+                ],
+                "additionalProperties": false
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "project_mutation": {
+          "enum": [
+            "none",
+            "possible",
+            "occurred"
+          ]
         }
       },
       "required": [
         "status",
         "record_location",
-        "unresolved_paths"
+        "unresolved_paths",
+        "unresolved_objects",
+        "project_mutation"
       ],
       "additionalProperties": false
     },
@@ -483,6 +523,10 @@
                 "properties": {
                   "status": {
                     "const": "not_needed"
+                  },
+                  "unresolved_objects": {
+                    "type": "array",
+                    "maxItems": 0
                   }
                 }
               }
@@ -512,6 +556,10 @@
                     "const": "restored"
                   },
                   "unresolved_paths": {
+                    "type": "array",
+                    "maxItems": 0
+                  },
+                  "unresolved_objects": {
                     "type": "array",
                     "maxItems": 0
                   }
@@ -557,6 +605,9 @@
                 "properties": {
                   "status": {
                     "const": "not_needed"
+                  },
+                  "project_mutation": {
+                    "const": "none"
                   }
                 }
               }
