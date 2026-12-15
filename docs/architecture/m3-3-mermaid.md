@@ -1,6 +1,6 @@
 # M3.3 Mermaid rendering — technical design proposal
 
-Status: draft for design review; not implementation authorization. The targeted specification amendment below requires explicit owner approval before changing approved artifacts.
+Status: specification amendment approved; technical design ready for implementation planning following independent review. F-01 and F-02 must be resolved before implementation authorization. See the [security amendment approval](../reviews/m3-3-security-amendment-approval.md).
 
 Approved functional baseline: `c27e29091b86e7177cf56f5e90765a1b51d09cfa`. See [functional decisions](../planning/m3-3-decisions.md), [specification approval](../reviews/m3-3-specification-approval.md), RSP-REQ-338–344 and RSP-TST-319–324. The owner reported validation of the clean, synchronized worktree at this baseline on 2026-12-15: 38 files, 613 artifacts, zero diagnostics, valid integrity, compliant policies and complete evaluation. No new implementation tests were executed.
 
@@ -11,22 +11,22 @@ The owner directed:
 > Je suis d'accord pour la simplification: on ne fait rien de plus que ce que Mermaid rend possible. Pas d'iframe.
 > On reste pragmatique: pour l'instant je suis le seul utilisateur et le but n'est pas de faire un produit commercial.
 
-Use the built-in Mermaid controls and retain the existing portal security boundaries. Do not introduce an iframe, a separate rendering context, a custom sanitizer, a second Mermaid parser or a security subsystem for diagrams. This is a deliberate scope reduction for the current single-user, non-commercial context, not a claim that the resulting renderer is immune to hostile input. Mermaid defects, expensive layouts and unsafe standalone exports remain potential residual risks; reconsider this decision if the trust or exposure model changes. Existing portal and publication obligations remain applicable. The direction is recorded here; the normative text below remains proposed pending explicit approval.
+Use the built-in Mermaid controls and retain the existing portal security boundaries. Do not introduce an iframe, a separate rendering context, a custom sanitizer, a second Mermaid parser or a security subsystem for diagrams. This is a deliberate scope reduction for the current single-user, non-commercial context, not a claim that the resulting renderer is immune to hostile input. Mermaid defects, expensive layouts and unsafe standalone exports remain potential residual risks; reconsider this decision if the trust or exposure model changes. Existing portal and publication obligations remain applicable. The owner explicitly approved the amendment and accepted the residual risks at the reviewed revision 4b8954b.
 
-## Proposed targeted specification amendment
+## Approved targeted specification amendment
 
 - M3.3-14: replace option C with option B — enforce the native Mermaid security configuration; no separate rendering isolation or iframe.
 - M3.3-15: retain fixed, non-user-configurable resource protection, limited to Mermaid's native controls and ordinary lazy rendering. No custom complexity analysis or scheduler.
 
-Replace only the description of RSP-REQ-343 with:
+The approved replacement description of RSP-REQ-343 is:
 
 > ReqSpindle shall render Mermaid diagrams using the bundled engine's native strict security mode, protected security settings and native input-size and edge limits. Preserve the existing controlled Markdown and portal security boundaries, including the prohibition on automatic external retrieval. When the renderer rejects a diagram or reports a limit violation, apply the local failure behavior of RSP-REQ-342. No separate rendering isolation or custom diagram security subsystem is required.
 
-Replace the steps and expected fields of RSP-TST-323 with:
+The approved replacement steps and expected fields of RSP-TST-323 are:
 
 - Steps: Exercise representative HTML/script and CSS injection attempts, configuration overrides, active links, external resource references and inputs at and beyond the selected native Mermaid limits. Observe network requests and existing portal content. Exercise several diagrams on one page and ordinary consultation following a reported failure.
-- Steps: Inspect representative SVG and PNG exports and open them independently of the portal; check for unauthorized active content and external resource retrieval.
-- Expected: The selected native security settings remain enforced for the tested input. The tested diagrams do not introduce unauthorized active content, external retrieval or modifications of unrelated portal content. Native limit violations and reported rendering errors produce local explanatory states with accessible source. The tested exports contain no unauthorized active content or external dependencies. Normal page consultation and supported diagrams remain usable in the exercised scenarios.
+- Steps: Inspect representative SVG and PNG exports and open them independently of the portal; check for unauthorized active content and external resource retrieval. Attempt to export rejected content; verify that no export is produced.
+- Expected: The selected native security settings remain enforced for the tested input. The tested diagrams do not introduce unauthorized active content, external retrieval or modifications of unrelated portal content. Native limit violations and reported rendering errors produce local explanatory states with accessible source. The tested exports contain no unauthorized active content or external dependencies. Normal page consultation and supported diagrams remain usable in the exercised scenarios. Rejected diagrams cannot be exported.
 
 Retain the existing test ID, method, level, title, description and verifies relationships. The test is representative verification of the chosen integration, not a security certification or guarantee against arbitrary denial of service. The existing requirements for safe controlled Markdown, offline operation, independent export usability and localized reported rendering failures remain applicable; if the native approach fails them, report the gap rather than silently relaxing them.
 
@@ -42,7 +42,7 @@ NB-01: use existing lazy rendering and consider sequential rendering to avoid un
 
 ## Remaining design and verification work
 
-Select the exact pinned release and native limits, confirm compatibility of strict rendering and exports with the existing portal CSP and representative diagrams, and check notices and relevant security advisories. Use only the targeted feasibility work needed to establish implementation readiness; no parallel portal prototype or custom security system. Report material incompatibilities rather than bypass existing obligations. Record version-specific limitations in the Engineering Guide.
+Before implementation authorization, select the exact pinned release and native limits, check notices and relevant security advisories, resolve F-01 (minimum CSP changes consistent with retained portal protections) and F-02 (standalone SVG export security and independence, including external-reference cases). Use only the targeted feasibility work needed to establish implementation readiness; no parallel portal prototype or custom security system. Report material incompatibilities rather than bypass existing obligations. Record version-specific limitations in the Engineering Guide.
 
 | Finding | Design/verification action |
 | --- | --- |
@@ -51,6 +51,6 @@ Select the exact pinned release and native limits, confirm compatibility of stri
 | NB-03 | Retain TST-057/137/138 raster-only assertions for authored image references and all unaffected security checks; distinguish trusted renderer output. |
 | NB-04 | Record pinned Mermaid version, dependencies, licenses, notices, security advisory review and enforced configuration. |
 
-No recommendation is asserted verified. No approved artifact is changed by this proposal.
+NB-05 retains a negative export check for rejected diagrams in TST-323. NB-06 requires the Engineering Guide to document native resource protection limitations and absence of rendering isolation. No recommendation is asserted verified. The exact approved amendment is applied to the requirements and acceptance catalogues; no other approved artifact is changed.
 
 References: [Mermaid configuration](https://mermaid.js.org/config/configuration), [security levels](https://mermaid.js.org/config/usage), [configuration schema](https://mermaid.js.org/config/schema-docs/config).

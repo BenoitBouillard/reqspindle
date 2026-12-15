@@ -70,10 +70,10 @@ artifacts:
     level: acceptance
     description: "M3.3 acceptance procedure. Untrusted diagrams and resource limits."
     steps:
-      - "Exercise representative malicious labels, HTML/script and CSS injection attempts, configuration overrides, executable links, external resource references and inputs at and beyond the documented rendering bounds. Observe browser network requests and protected portal content while rendering and exercising diagram controls."
-      - "Inspect SVG and PNG exports of accepted diagrams and attempts to export rejected content; open SVG independently in a controlled environment and check for unauthorized active content and external retrieval. Follow failures with normal diagram consultation."
+      - "Exercise representative HTML/script and CSS injection attempts, configuration overrides, active links, external resource references and inputs at and beyond the selected native Mermaid limits. Observe network requests and existing portal content. Exercise several diagrams on one page and ordinary consultation following a reported failure."
+      - "Inspect representative SVG and PNG exports and open them independently of the portal; check for unauthorized active content and external resource retrieval. Attempt to export rejected content; verify that no export is produced."
     expected:
-      - "Authored input cannot override the enforced security configuration or alter protected portal content; unauthorized code and external retrieval do not occur. Work beyond the defined limits is contained with a local failure state, and the page remains usable. Exported images do not contain unauthorized active content or depend on external resources."
+      - "The selected native security settings remain enforced for the tested input. The tested diagrams do not introduce unauthorized active content, external retrieval or modifications of unrelated portal content. Native limit violations and reported rendering errors produce local explanatory states with accessible source. The tested exports contain no unauthorized active content or external dependencies. Normal page consultation and supported diagrams remain usable in the exercised scenarios. Rejected diagrams cannot be exported."
     relationships:
       - {type: verifies, target: RSP-REQ-341}
       - {type: verifies, target: RSP-REQ-342}

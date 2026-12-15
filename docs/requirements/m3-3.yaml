@@ -62,7 +62,7 @@ artifacts:
     title: "Safe and bounded diagram rendering"
     status: approved
     tags: [M3.3]
-    description: "ReqSpindle shall treat diagram input as untrusted, render diagrams in isolation under an enforced security configuration that authored content cannot override, and neutralize or reject unauthorized active content and external resource retrieval. Prevent diagram input from compromising other portal content or producing unsafe exported images. Apply built-in resource limits to contain excessive rendering workloads and preserve page usability; provide the local failure behavior defined for diagrams when a limit is exceeded."
+    description: "ReqSpindle shall render Mermaid diagrams using the bundled engine's native strict security mode, protected security settings and native input-size and edge limits. Preserve the existing controlled Markdown and portal security boundaries, including the prohibition on automatic external retrieval. When the renderer rejects a diagram or reports a limit violation, apply the local failure behavior of RSP-REQ-342. No separate rendering isolation or custom diagram security subsystem is required."
     relationships:
       - {type: derives_from, target: RSP-REQ-088}
       - {type: addresses, target: RSP-UC-018}
