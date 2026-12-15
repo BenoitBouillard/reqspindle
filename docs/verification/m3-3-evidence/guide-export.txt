@@ -1,0 +1,5 @@
+Created directory /private/tmp/m33-owned/exported-guides
+Created agent-guide.md
+Created engineering-guide.md
+Created quick-start.md
+Created manifest.json

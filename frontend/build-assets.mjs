@@ -1,6 +1,6 @@
 import { build } from "esbuild";
 import { fileURLToPath } from "node:url";
-import { readFile, writeFile } from "node:fs/promises";
+import { readFile, writeFile, readdir, mkdir } from "node:fs/promises";
 
 const source = new URL("./node_modules/lucide-static/", import.meta.url);
 const target = new URL("../src/reqspindle/portal/templates/", import.meta.url);
@@ -54,10 +54,11 @@ const graphPackage = JSON.parse(await readFile(new URL("package.json", cytoscape
 const graphLicense = await readFile(new URL("LICENSE", cytoscape), "utf8");
 await writeFile(new URL("CYTOSCAPE_LICENSE_NOTICE.txt", target), `Cytoscape.js ${graphPackage.version}\n\n${graphLicense}\n`);
 
-await build({
+const result = await build({
   absWorkingDir: fileURLToPath(new URL(".", import.meta.url)),
-  entryPoints: { portal: "src/app.ts", "graph-canvas": "src/graph-canvas.ts" },
+  entryPoints: { portal: "src/app.ts", "graph-canvas": "src/graph-canvas.ts", mermaid: "src/mermaid.ts" },
   outdir: fileURLToPath(target),
+  metafile: true,
   bundle: true,
   platform: "browser",
   target: "es2022",
@@ -65,3 +66,25 @@ await build({
   minify: true,
   legalComments: "inline",
 });
+
+// Generate notices from the packages actually included by esbuild, not the entire dev tree.
+const bundled = new Set(Object.keys(result.metafile.inputs).flatMap(path => {
+  const match = path.match(/^node_modules\/((?:@[^/]+\/)?[^/]+)/);
+  return match ? [match[1]] : [];
+}));
+const notices = ["Bundled Mermaid dependency notices. Unmodified dependencies.\n" +
+  "DOMPurify is used under Apache-2.0; ELK/elkjs under EPL-2.0.\n" +
+  "ELK source is available at https://github.com/kieler/elkjs/tree/0.12.2 and " +
+  "https://github.com/eclipse-elk/elk (see elkjs build documentation for upstream sources).\n" +
+  "Recipients may obtain and modify ELK source under EPL-2.0; no additional restriction is imposed.\n"];
+for (const name of [...bundled].sort()) {
+  const directory = new URL(`./node_modules/${name}/`, import.meta.url);
+  const pkg = JSON.parse(await readFile(new URL("package.json", directory), "utf8"));
+  notices.push(`\n=== ${name} ${pkg.version} (${pkg.license ?? "see license"}) ===\n`);
+  const files = (await readdir(directory)).filter(file => /^(license|licence|copying|notice)([.-]|$)/i.test(file));
+  if (!files.length) throw new Error(`Missing license notice for ${name}`);
+  for (const file of files.sort()) notices.push(await readFile(new URL(file, directory), "utf8"));
+}
+await writeFile(new URL("MERMAID_LICENSE_NOTICE.txt", target), notices.join("\n"));
+await mkdir(new URL("../build/", import.meta.url), {recursive: true});
+await writeFile(new URL("../build/frontend-metafile.json", import.meta.url), JSON.stringify(result.metafile));

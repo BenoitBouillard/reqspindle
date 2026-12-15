@@ -1,0 +1,604 @@
+{
+  "authorized_start": "d9d319e48d9fe3600c590c3a95f3331df9d2907e",
+  "branch": "work-m3.3",
+  "environment": {
+    "os": "macOS 27.2 arm64",
+    "python": "3.11.7",
+    "git": "2.54.0",
+    "chrome": "159.0.8154.59",
+    "node": "26.15.0",
+    "npm": "11.21.3",
+    "playwright": "1.58.2",
+    "esbuild": "0.27.3"
+  },
+  "tested_files_sha256": {
+    "frontend/build-assets.mjs": "ba942ba8ac788c567d2fefcce30769e20bce2f8c9187027847b1f1eeaec481cd",
+    "frontend/package-lock.json": "bf34e0e334a7b610c09a6c37670fc8231d4a47d0731d990b98e4e2610a73ead0",
+    "frontend/package.json": "f46e71576e5918336cbdc29072d63132737d3b613d03d7f6ea4eb51fbc793522",
+    "frontend/src/app.ts": "4566c19761ebf0b2fdd6be2146cf25333464f3a2a4b2c1c8c6ae5c317df490c4",
+    "frontend/src/diagrams.ts": "1f9b01cde47e7ddb1281541415ab282b39128245d275c854cf0a120eed8d1dbe",
+    "frontend/src/mermaid.ts": "bcc10ea5d0efc90e84fd2706390dedfac83b53103b7042f4f18f2aa9525ab5e4",
+    "frontend/test/diagrams.test.mjs": "81723553e0adf7c8944bc2f6f13d8596a76cb8a5b6bff84a46e0fe724ec387e7",
+    "frontend/test/m5-smoke.mjs": "88c0b1fbd8dabad6dbde67c3bd86523f12b051afeabe42e4c51b370c672260a8",
+    "frontend/test/mermaid-smoke.mjs": "98f9363ecc03d3abce2466213febb350e5e365f7dfb16ad5904a4cb3034acdd9",
+    "scripts/m33_acceptance_fixture.py": "68b56bafce3d4c3a2f752f51825dc88fd2dad9a9d09586b3494d35a5f296161c",
+    "src/reqspindle/guides/engineering-guide.md": "8726561567c230df0ad3123e25e303e24d5ce1165b90d27eb040e3f823e41976",
+    "src/reqspindle/portal/render.py": "cc261987588012ea0cd032635ac0d31e6c2b9116d9aa773a900471f26f33f3d9",
+    "src/reqspindle/portal/static.py": "865d153bca815141d7885ea195437a3f9063a065025a0ee14132333efb0553b6",
+    "src/reqspindle/portal/templates/MERMAID_LICENSE_NOTICE.txt": "2fb586744bf559bffa461366ce81fd36731062e14c525a2032e327507095d90a",
+    "src/reqspindle/portal/templates/mermaid.js": "1f29e3a75c859e82a511989e95a60fa858ef40f32504269d70eeec3e2bd603f8",
+    "src/reqspindle/portal/templates/portal.js": "86a41dfd44b4b0f4a5dd3a21c19fb28aa554aae36e2bf3d13218c4db775c5f2e",
+    "src/reqspindle/portal/templates/status.css": "436f9619a3f9ea7ee372d64bd45a0abc856443f508de892640e2000b181c2f82",
+    "src/reqspindle/portal/templates/status.html": "4719c14663193e3fbea42e24add512b4e2caf30ed14df4adc9e690ea82eb71c3",
+    "tests/m3/test_mermaid.py": "932a785d96750fa8cc28a48d0e145084c5ac22df78c1cbb64989a6ced7767b9c"
+  },
+  "wheel": {
+    "name": "reqspindle-0.5.0-py3-none-any.whl",
+    "sha256": "410a23174511818d0e4db6aae1087d5328be5c31b1ea49784045d35eea72cba3",
+    "source_installed_resources_match": true
+  },
+  "fixture": {
+    "commit": "b3d28ae260c1b324032017fdb7f472b872d9ad64",
+    "cases_sha256": "292c64d4c0d247978af4db4d40f782327616fde4e52906b70e2c114a8c39a055"
+  },
+  "portal": {
+    "identical_files": 88,
+    "inventory_verified": true,
+    "publication_result": {
+      "build_version": "0.2",
+      "diagnostics": {
+        "engineering": [
+          {
+            "artifact_id": "ALL-REQ-001",
+            "code": "ACTIVE_ARTIFACT_REFERENCES_OBSOLETE",
+            "details_complete": true,
+            "identity": {
+              "artifact": "ALL-REQ-001",
+              "relationship": {
+                "target": "ALL-RSK-001",
+                "type": "mitigates"
+              },
+              "rule": "ACTIVE_ARTIFACT_REFERENCES_OBSOLETE"
+            },
+            "location": {
+              "path": "artifacts/catalogue.yaml",
+              "source": "all-types"
+            },
+            "message": "A non-obsolete artifact references an obsolete artifact.",
+            "outcome": "violated",
+            "related_location_count": 0,
+            "related_locations": [],
+            "severity": "warning"
+          }
+        ],
+        "portal": []
+      },
+      "exit_code": 0,
+      "generation": {
+        "content_fingerprint": "7dd2ba2a33f2e15d30b11a5ece2f9eb3d7c783d9d6630ad346fa7bece0a73071",
+        "manifest_digest": "c8e02721c76fff89136b239d8e0bd9cd52363d69bc8b4ab9f782a13b93b1b1cd",
+        "mode": "engineering",
+        "status": "verified"
+      },
+      "publication": {
+        "eligible": true,
+        "gate_requested": true,
+        "policy": "validated",
+        "reasons": [],
+        "require_clean": true
+      },
+      "status": "success",
+      "tool_version": "0.5.0",
+      "validation": {
+        "diagnostic_counts": {
+          "detected": 1,
+          "exported": 1,
+          "omitted": 0
+        },
+        "diagnostics_complete": true,
+        "evaluation_complete": true,
+        "exit_code": 0,
+        "graph_available": true,
+        "integrity": "valid",
+        "policy_compliance": "non_compliant",
+        "status": "success",
+        "summary": {
+          "artifacts": 48,
+          "errors": 0,
+          "files": 1,
+          "infos": 0,
+          "waived": 0,
+          "warnings": 1
+        },
+        "workspace": "clean"
+      }
+    },
+    "repeat_and_no_node_equal": true
+  },
+  "validation": {
+    "baseline-validation": {
+      "status": "success",
+      "summary": {
+        "artifacts": 613,
+        "errors": 0,
+        "files": 38,
+        "infos": 0,
+        "waived": 0,
+        "warnings": 0
+      },
+      "integrity": "valid",
+      "policy_compliance": "compliant",
+      "evaluation_complete": true,
+      "diagnostics_complete": true,
+      "diagnostics": []
+    },
+    "validation": {
+      "status": "success",
+      "summary": {
+        "artifacts": 613,
+        "errors": 0,
+        "files": 38,
+        "infos": 0,
+        "waived": 0,
+        "warnings": 0
+      },
+      "integrity": "valid",
+      "policy_compliance": "compliant",
+      "evaluation_complete": true,
+      "diagnostics_complete": true,
+      "diagnostics": []
+    }
+  },
+  "bundled_packages": {
+    "@braintree/sanitize-url": {
+      "version": "7.1.2",
+      "license": "MIT"
+    },
+    "@chevrotain/cst-dts-gen": {
+      "version": "13.2.0",
+      "license": "Apache-2.0"
+    },
+    "@chevrotain/gast": {
+      "version": "13.2.0",
+      "license": "Apache-2.0"
+    },
+    "@chevrotain/regexp-to-ast": {
+      "version": "13.2.0",
+      "license": "Apache-2.0"
+    },
+    "@chevrotain/utils": {
+      "version": "13.2.0",
+      "license": "Apache-2.0"
+    },
+    "@iconify/utils": {
+      "version": "3.1.8",
+      "license": "MIT"
+    },
+    "@mermaid-js/parser": {
+      "version": "2.0.1",
+      "license": "MIT"
+    },
+    "@noble/hashes": {
+      "version": "2.0.1",
+      "license": "MIT"
+    },
+    "@upsetjs/venn.js": {
+      "version": "2.0.0",
+      "license": "MIT"
+    },
+    "chevrotain": {
+      "version": "13.2.0",
+      "license": "Apache-2.0"
+    },
+    "cose-base": {
+      "version": "1.0.3",
+      "license": "MIT"
+    },
+    "cytoscape": {
+      "version": "3.33.1",
+      "license": "MIT"
+    },
+    "cytoscape-cose-bilkent": {
+      "version": "4.1.0",
+      "license": "MIT"
+    },
+    "cytoscape-fcose": {
+      "version": "2.2.0",
+      "license": "MIT"
+    },
+    "d3": {
+      "version": "7.9.2",
+      "license": "ISC"
+    },
+    "d3-array": {
+      "version": "3.2.5",
+      "license": "ISC"
+    },
+    "d3-axis": {
+      "version": "3.0.1",
+      "license": "ISC"
+    },
+    "d3-brush": {
+      "version": "3.0.1",
+      "license": "ISC"
+    },
+    "d3-chord": {
+      "version": "3.0.2",
+      "license": "ISC"
+    },
+    "d3-color": {
+      "version": "3.1.1",
+      "license": "ISC"
+    },
+    "d3-contour": {
+      "version": "4.0.3",
+      "license": "ISC"
+    },
+    "d3-delaunay": {
+      "version": "6.0.6",
+      "license": "ISC"
+    },
+    "d3-dispatch": {
+      "version": "3.0.2",
+      "license": "ISC"
+    },
+    "d3-drag": {
+      "version": "3.0.1",
+      "license": "ISC"
+    },
+    "d3-dsv": {
+      "version": "3.0.2",
+      "license": "ISC"
+    },
+    "d3-ease": {
+      "version": "3.0.2",
+      "license": "BSD-3-Clause"
+    },
+    "d3-fetch": {
+      "version": "3.0.2",
+      "license": "ISC"
+    },
+    "d3-force": {
+      "version": "3.0.1",
+      "license": "ISC"
+    },
+    "d3-format": {
+      "version": "3.1.3",
+      "license": "ISC"
+    },
+    "d3-geo": {
+      "version": "3.1.2",
+      "license": "ISC"
+    },
+    "d3-hierarchy": {
+      "version": "3.1.3",
+      "license": "ISC"
+    },
+    "d3-interpolate": {
+      "version": "3.0.2",
+      "license": "ISC"
+    },
+    "d3-path": {
+      "version": "3.1.1",
+      "license": "ISC"
+    },
+    "d3-polygon": {
+      "version": "3.0.2",
+      "license": "ISC"
+    },
+    "d3-quadtree": {
+      "version": "3.0.2",
+      "license": "ISC"
+    },
+    "d3-random": {
+      "version": "3.0.2",
+      "license": "ISC"
+    },
+    "d3-sankey": {
+      "version": "0.12.3",
+      "license": "BSD-3-Clause"
+    },
+    "d3-scale": {
+      "version": "4.0.3",
+      "license": "ISC"
+    },
+    "d3-scale-chromatic": {
+      "version": "3.1.1",
+      "license": "ISC"
+    },
+    "d3-selection": {
+      "version": "3.0.1",
+      "license": "ISC"
+    },
+    "d3-shape": {
+      "version": "3.2.1",
+      "license": "ISC"
+    },
+    "d3-time": {
+      "version": "3.1.1",
+      "license": "ISC"
+    },
+    "d3-time-format": {
+      "version": "4.1.1",
+      "license": "ISC"
+    },
+    "d3-timer": {
+      "version": "3.0.2",
+      "license": "ISC"
+    },
+    "d3-transition": {
+      "version": "3.0.2",
+      "license": "ISC"
+    },
+    "d3-zoom": {
+      "version": "3.0.1",
+      "license": "ISC"
+    },
+    "dagre-d3-es": {
+      "version": "7.0.14",
+      "license": "MIT"
+    },
+    "dayjs": {
+      "version": "1.11.23",
+      "license": "MIT"
+    },
+    "dompurify": {
+      "version": "3.5.1",
+      "license": "(MPL-2.0 OR Apache-2.0)"
+    },
+    "elkjs": {
+      "version": "0.12.2",
+      "license": "EPL-2.0 OR GPL-3.0-or-later"
+    },
+    "es-toolkit": {
+      "version": "1.54.0",
+      "license": "MIT"
+    },
+    "katex": {
+      "version": "0.18.10",
+      "license": "MIT"
+    },
+    "khroma": {
+      "version": "2.1.0",
+      "license": "see bundled notice"
+    },
+    "layout-base": {
+      "version": "1.0.2",
+      "license": "MIT"
+    },
+    "lodash-es": {
+      "version": "4.18.1",
+      "license": "MIT"
+    },
+    "marked": {
+      "version": "16.4.2",
+      "license": "MIT"
+    },
+    "mermaid": {
+      "version": "12.4.1",
+      "license": "MIT"
+    },
+    "roughjs": {
+      "version": "4.6.6",
+      "license": "MIT"
+    },
+    "stylis": {
+      "version": "4.4.0",
+      "license": "MIT"
+    },
+    "ts-dedent": {
+      "version": "2.3.0",
+      "license": "MIT"
+    }
+  },
+  "published_mermaid_advisories": [
+    {
+      "id": "GHSA-3rrr-jr9j-h3q3",
+      "affected": [
+        {
+          "range": ">=11.5.0, <=11.16.0",
+          "patched": "11.16.1"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-rhh3-jpg6-66xh",
+      "affected": [
+        {
+          "range": ">=11.6.0, <11.16.1",
+          "patched": "11.16.1"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-2v8p-3f2j-5mp7",
+      "affected": [
+        {
+          "range": ">=10.6.0, <=10.9.7",
+          "patched": "10.9.8"
+        },
+        {
+          "range": ">= 11.0.0-alpha.1, <= 11.16.0",
+          "patched": "11.16.1"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-c4c3-pg64-4m4v",
+      "affected": [
+        {
+          "range": ">= 11.0.0-alpha.1, <= 11.16.0",
+          "patched": "11.16.1"
+        },
+        {
+          "range": "<= 10.9.7",
+          "patched": "10.9.8"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-6x64-9x62-f2gx",
+      "affected": [
+        {
+          "range": ">= 11.0.0-alpha.1, <= 11.16.0",
+          "patched": "11.16.1"
+        },
+        {
+          "range": "<= 10.9.7",
+          "patched": "10.9.8"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-87f9-hvmw-gh4p",
+      "affected": [
+        {
+          "range": ">= 11.0.0-alpha.1, <= 11.14.0",
+          "patched": "11.15.0"
+        },
+        {
+          "range": "<= 10.9.5",
+          "patched": "10.9.6"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-ghcm-xqfw-q4vr",
+      "affected": [
+        {
+          "range": ">= 11.0.0-alpha.1, <= 11.14.0",
+          "patched": "11.15.0"
+        },
+        {
+          "range": "<= 10.9.5",
+          "patched": "10.9.6"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-6m6c-36f7-fhxh",
+      "affected": [
+        {
+          "range": ">= 11.0.0-alpha.1, <= 11.14.0",
+          "patched": "11.15.0"
+        },
+        {
+          "range": "<= 10.9.5",
+          "patched": "10.9.6"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-xcj9-5m2h-648r",
+      "affected": [
+        {
+          "range": ">= 11.0.0-alpha.1, <= 11.14.0",
+          "patched": "11.15.0"
+        },
+        {
+          "range": "<= 10.9.5",
+          "patched": "10.9.6"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-8gwm-58g9-j8pw",
+      "affected": [
+        {
+          "range": ">=11.1.0, <=11.9.0",
+          "patched": "11.10.0"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-7rqq-prvp-x9jh",
+      "affected": [
+        {
+          "range": ">= 11.0.0-alpha.1, < 11.10.0",
+          "patched": "11.10.0"
+        },
+        {
+          "range": ">= 10.9.0-rc.1, < 10.9.4",
+          "patched": "10.9.4"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-m4gq-x24j-jpmf",
+      "affected": [
+        {
+          "range": "<= 10.9.2",
+          "patched": "10.9.3, 11.0.0"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-x3vm-38hw-55wf",
+      "affected": [
+        {
+          "range": "8+",
+          "patched": "9.1.2"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-p3rp-vmj9-gv6v",
+      "affected": [
+        {
+          "range": "8.13.6",
+          "patched": ""
+        }
+      ]
+    }
+  ],
+  "elk_source_tag": {
+    "ref": "refs/tags/0.12.2",
+    "node_id": "MDM6UmVmOTY3NjM0NDk6cmVmcy90YWdzLzAuMTIuMg==",
+    "url": "https://api.github.com/repos/kieler/elkjs/git/refs/tags/0.12.2",
+    "object": {
+      "sha": "4ef2a1def157aab8a5ba6ae0807f888c982f8f7d",
+      "type": "commit",
+      "url": "https://api.github.com/repos/kieler/elkjs/git/commits/4ef2a1def157aab8a5ba6ae0807f888c982f8f7d"
+    }
+  },
+  "evidence_sha256": {
+    "baseline-failures.txt": "a877720a33fc70e8f685299f12338dd285ec4201b3eab010bace47e8c8248e64",
+    "browser.json": "c42fe9696bb0bedebc82979ca14cf89bd5cd9a233e3a66678f1c7eedc132371a",
+    "catalogue-browser.json": "fd78cb959cca20991a4ee3980bb96c942e50a4620b1910794366aefe5ed66c5c",
+    "clipped-browser.json": "f8e0cf6b4146afdd14249d6a2dea1ba179c795019273ed7f452d3febf11c71f8",
+    "federated-browser.txt": "1c385e6a1f734ae5e4abaebf94f38a7d06d923392f477680be54bdad4977f9e9",
+    "final-portal-regression.txt": "c46cbb23df9a22a5a7cff273617873c37bcbb1436e7d52e8043c5171518c18d0",
+    "frontend-tests.txt": "7b024c65ce6a9e53f5558812891b8e8e6486fa12753c313b6c29d8e1e9786840",
+    "full-regression.txt": "893a9df19c28be7e7afdcb12c1f4ff2716752597ed734462b225bea94a0fed5b",
+    "guide-check.txt": "bf52e58b370261371ac87036951fa6221d17fa7ae670c2c74483aba14d40b701",
+    "guide-export.txt": "57e4dfaf9c1dbc3cc66853361b9d281ebca26e18a486acf8ce0b4653fae9dfad",
+    "npm-audit.json": "7ca0ae0f434614766072e667932c0470ad4858c2587a01b600d1d62976e3cb74",
+    "portal-browser.json": "7616294c2aa39c61727669c437fb79979c6882b8b2c14e386338ad549f9ff508",
+    "reference-compatibility.txt": "ef3df359b7c964bcceb5452198d9b0bd676555442d9a17ba9bc56a7a56fbf8d6",
+    "targeted-regression.txt": "a26ec480a4add1bacd9bfd259970221c2475740ab4eeec872a46ff68a9686cdd",
+    "traceability-browser.txt": "b9c18855fc05d89c163592f6b4c6a69feee04a5b3deeeae8eaaa8efd3d7da284"
+  },
+  "commands": [
+    ".venv/bin/python -m build --no-isolation --wheel --outdir build/m33-wheel",
+    ".venv/bin/python -m pip install --no-deps --force-reinstall build/m33-wheel/*.whl",
+    "npm --prefix frontend run typecheck",
+    "npm --prefix frontend run build",
+    "npm --prefix frontend test",
+    ".venv/bin/python -m pytest -q -rs tests/m2 tests/m3 tests/m32 tests/m4 tests/m5 --junitxml=build/m33-regression.xml",
+    ".venv/bin/python -m pytest -q -rs tests/m3 tests/m5 --junitxml=build/m33-final-portal.xml",
+    "RSP_BASELINE_PYTHON=/private/tmp/m33-owned/v031/bin/python .venv/bin/python -m pytest -q -rs tests/m3/test_mermaid.py tests/m32/test_onboarding.py tests/m32/test_cli.py tests/m32/test_empty.py::test_installed_v031_compatibility tests/m4/test_authoring.py tests/m5/test_collection.py::test_full_portal_resource_ownership_and_publication_rehearsal",
+    "PYTHONPATH=/private/tmp/m33-owned/baseline/src .venv/bin/python -m pytest -q tests/m32/test_empty.py::test_discovery_successor tests/m32/test_next_id.py::test_206_git_independence_and_nested_marker",
+    "RSP_BROWSER_EXECUTABLE=\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" node frontend/test/mermaid-smoke.mjs /private/tmp/m33-owned/final6-portal /tmp/m33-cases.json /private/tmp/m33-owned/exported-guides/engineering-guide.md",
+    "RSP_ACCEPTANCE=1 node frontend/test/portal-smoke.mjs /private/tmp/m33-owned/regression-portal (same RSP_BROWSER_EXECUTABLE)",
+    "RSP_DIAGNOSTIC=1 node frontend/test/portal-smoke.mjs /private/tmp/m33-owned/clipped-portal (same RSP_BROWSER_EXECUTABLE)",
+    "RSP_CATALOGUE_PAGES=1 node frontend/test/portal-smoke.mjs /private/tmp/m33-owned/catalogue-portal (same RSP_BROWSER_EXECUTABLE)",
+    "CHROME_BIN=\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" RSP_MERMAID=1 node frontend/test/m5-smoke.mjs /private/tmp/m33-owned/m5/full /private/tmp/m33-owned/m5/local /private/tmp/m33-owned/m5/diagnostic",
+    "CHROME_BIN=\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" RSP_ROUND1=\"$PWD/.venv/bin/reqspindle\" node frontend/test/traceability-smoke.mjs",
+    ".venv/bin/reqspindle docs --output-dir /private/tmp/m33-owned/exported-guides",
+    ".venv/bin/reqspindle docs --output-dir /private/tmp/m33-owned/exported-guides --check",
+    ".venv/bin/reqspindle validate --project . --format json",
+    ".venv/bin/python scripts/verify_m3_output.py 0 /tmp/m33-final6-build.json /private/tmp/m33-owned/final6-portal",
+    "PATH=/usr/bin:/bin .venv/bin/reqspindle build --project /private/tmp/reqspindle-m33-fixture2 --output-dir /private/tmp/m33-owned/no-node-portal --require-publishable --format json",
+    "npm --prefix frontend audit --json --cache /tmp/m33-npm-cache --fetch-retries=0 --fetch-timeout=15000"
+  ]
+}

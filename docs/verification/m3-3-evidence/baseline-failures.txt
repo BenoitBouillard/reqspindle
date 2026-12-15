@@ -1,0 +1,100 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+___________________________ test_discovery_successor ___________________________
+
+project_factory = <function project_factory.<locals>.make at 0x1071204a0>
+
+    def test_discovery_successor(project_factory):
+        project = project_factory()
+        with (project / "reqspindle.yaml").open("a", encoding="utf-8") as file:
+            file.write("      - artifacts/health-check.md\n      - artifacts/nomatch*.yaml\n")
+        (project / "outside.yaml").write_bytes(b"not valid: [")
+        (project / ".gitignore").write_bytes(b"ignored.yaml\n")
+        (project / "artifacts/ignored.yaml").write_bytes(b"not valid: [")
+        (project / "artifacts/UPPER.YAML").write_bytes(b"not valid: [")
+        (project / "artifacts/use-cases.yaml").rename(project / "artifacts/Use-Cases.yaml")
+        commit(project)
+        report = validate(project, 0)
+        assert report["summary"]["files"] == report["summary"]["artifacts"] == 2
+        assert report["diagnostics"] == []
+>       assert report["sources"] == [{
+            "key": "minimal", "commit": git(project, "rev-parse", "HEAD"), "workspace": "clean",
+        }]
+E       AssertionError: assert [{'commit': '...ce': 'dirty'}] == [{'key': 'min...ce': 'clean'}]
+E         
+E         At index 0 diff: {'commit': '04c7fcfafec8bb2c91037f19b66e2b4c392e4850', 'key': 'minimal', 'workspace': 'dirty'} != {'key': 'minimal', 'commit': '04c7fcfafec8bb2c91037f19b66e2b4c392e4850', 'workspace': 'clean'}
+E         Use -v to get more diff
+
+tests/m32/test_empty.py:58: AssertionError
+_________________ test_206_git_independence_and_nested_marker __________________
+
+project = PosixPath('/private/var/folders/31/zc1c1gtx46z7xq91m50662y80000gn/T/pytest-of-benoitbouillard/pytest-1218/test_206_git_independence_and_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x100bf5b50>
+
+    def test_206_git_independence_and_nested_marker(project, monkeypatch):
+        bundle(project, "DEMO-REQ-007")
+    
+        def unexpected(*args, **kwargs):
+            pytest.fail("unexpected process creation or nested marker probe")
+    
+        before = cli(project)
+        text_before = cli(project, text=True)
+        (project / "inputs/.git").mkdir()
+        marker_only = cli(project)
+        assert marker_only.returncode == before.returncode == 0
+        assert marker_only.stdout == before.stdout
+        assert cli(project, text=True).stdout == text_before.stdout
+        (project / "inputs/.git").rmdir()
+        (project / "inputs/.GiT").mkdir()
+        assert cli(project).stdout == before.stdout
+        bundle(project, "DEMO-REQ-999", path="inputs/.GiT/history.yaml")
+        bundle(project, "DEMO-REQ-999", path="inputs/ignored.txt")
+        bundle(project, "DEMO-REQ-999", path="inputs/ignored.YAML")
+        after = cli(project)
+        assert before.returncode == after.returncode == 0
+        assert before.stdout == after.stdout
+        assert json.loads(after.stdout)["candidate_id"] == "DEMO-REQ-008"
+        assert text_before.stdout == cli(project, text=True).stdout == b"DEMO-REQ-008\n"
+        config(project, ("inputs/*.yaml", "inputs/a.yaml", "inputs/*/*.yaml"))
+        assert cli(project).stdout == before.stdout
+        with monkeypatch.context() as patch:
+            patch.setattr(subprocess, "Popen", unexpected)
+            patch.setattr(os, "system", unexpected)
+            patch.setattr(filesystem.Directory, "contains", unexpected)
+            assert direct(project)["candidate_id"] == "DEMO-REQ-008"
+    
+        (project / "inputs/.GiT/history.yaml").unlink()
+        (project / "inputs/.GiT").rmdir()
+        git(project, "init", "-q")
+        bundle(project, "DEMO-REQ-800")
+        commit(project)
+        branch = git(project, "symbolic-ref", "--short", "HEAD")
+        git(project, "switch", "-c", "other")
+        bundle(project, "DEMO-REQ-999")
+        commit(project)
+        git(project, "switch", branch)
+        bundle(project, "DEMO-REQ-007")
+        commit(project)
+        bundle(project, "DEMO-REQ-900")
+        git(project, "add", "inputs/a.yaml")
+        bundle(project, "DEMO-REQ-007")
+        bundle(project, "DEMO-REQ-088", path="outside.yaml")
+        assert cli(project).stdout == before.stdout
+        (project / ".gitignore").write_text("inputs/ignored.yaml\n", encoding="utf-8")
+        bundle(project, "DEMO-REQ-009", path="inputs/ignored.yaml")
+        bundle(project, "DEMO-REQ-010", path="inputs/untracked.yaml")
+        assert run(project)["candidate_id"] == "DEMO-REQ-011"
+        config(project, ("inputs/ignored.yaml",))
+>       assert run(project)["candidate_id"] == "DEMO-REQ-010"
+E       AssertionError: assert 'DEMO-REQ-001' == 'DEMO-REQ-010'
+E         
+E         - DEMO-REQ-010
+E         ?            -
+E         + DEMO-REQ-001
+E         ?           +
+
+tests/m32/test_next_id.py:183: AssertionError
+=========================== short test summary info ============================
+FAILED tests/m32/test_empty.py::test_discovery_successor - AssertionError: as...
+FAILED tests/m32/test_next_id.py::test_206_git_independence_and_nested_marker
+2 failed in 1.79s

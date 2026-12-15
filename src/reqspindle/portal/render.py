@@ -62,7 +62,12 @@ def render_markdown(body: str, *, resolve_link: Callable[[str], str | None],
         elif kind in {"text", "html_inline", "html_block", "text_special"}:
             pieces.append(escape(token.content))
         elif kind in {"fence", "code_block"}:
-            pieces.append("<pre><code>" + escape(token.content) + "</code></pre>\n")
+            if kind == "fence" and token.info.split()[:1] == ["mermaid"]:
+                pieces.append('<section class="mermaid-diagram" aria-label="Mermaid diagram">'
+                              '<details class="diagram-source"><summary>Diagram source</summary><pre><code>'
+                              + escape(token.content) + '</code></pre></details></section>\n')
+            else:
+                pieces.append("<pre><code>" + escape(token.content) + "</code></pre>\n")
         elif kind == "code_inline":
             pieces.append("<code>" + escape(token.content) + "</code>")
         elif kind in {"hardbreak", "softbreak", "hr"}:

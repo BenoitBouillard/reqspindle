@@ -177,3 +177,67 @@ and the other gates pass. Baseline acceptance and publication authorization are
 separate. Authorization binds the verified payload and the SHA-256 of the exact
 integration configuration bytes. Changing a comment changes those authorization
 bytes even when generated content is identical.
+
+## Authored Mermaid diagrams
+
+The portal bundles Mermaid **12.4.1** locally. Put a diagram in a standard
+`mermaid` fenced Markdown block in any artifact body, in any source repository:
+
+````markdown
+```mermaid
+flowchart LR
+    R[Requirement] --> T[Verification test]
+    T --> E[Execution evidence]
+```
+
+```mermaid
+sequenceDiagram
+    Owner->>Portal: Consult requirement
+    Portal-->>Owner: Source and traceability
+```
+````
+
+Diagram labels (including artifact IDs) are documentary text. They do not create
+artifact links, typed relationships, lifecycle states or verification evidence.
+The ordinary Markdown renderer and raster image admission rules still apply.
+
+The bundled release includes flowcharts, sequence, class, state, entity
+relationship, requirement, Gantt, pie, user journey, Git, mindmap, timeline,
+quadrant, XY, block, packet, architecture, Kanban, C4, radar, Sankey and treemap
+diagrams. Beta/experimental syntax can change in future pinned versions; use the
+syntax supported by 12.4.1 rather than assuming the latest online examples apply.
+External icon packs, remote fonts and image references are unsupported. ZenUML
+requires an additional upstream integration and is not included. See the
+[Mermaid syntax documentation](https://mermaid.js.org/intro/) for detailed syntax.
+
+Rendering needs JavaScript and starts when a diagram becomes visible. The engine
+loads only when needed. Build and validate do not run Mermaid or check diagram
+syntax; invalid syntax alone does not affect publication eligibility. A failed,
+unsupported or rejected diagram shows a local explanation and preserves its
+source; other content remains usable.
+
+Use Diagram source and Copy source to inspect or reuse the authored text.
+Enlarge diagram opens a full-screen dialog; Escape or Close diagram returns to
+the page. Drag to pan, use the zoom buttons, or focus the diagram and use arrow
+keys to pan, plus/minus to zoom and zero to reset. Light and dark themes follow
+the portal theme. Export SVG or Export PNG prepares a local download of the full
+diagram, independent of the current zoom/pan. Exports are available only after a
+supported, image-free diagram renders successfully. A theme update invalidates
+previous downloads and rerenders the diagram.
+
+The engine uses native strict mode, protected configuration, text labels, a
+50,000 UTF-16 code-unit raw source guard (including comments) and the native
+50,000 text/500 edge limits. Oversized source is rejected before rendering;
+reported native errors, including replacement error diagrams, cannot be
+exported. Native limits are not execution-time or memory guarantees.
+
+There is no iframe or separate rendering isolation. Native rendering can retrieve
+authored same-origin images, including SVGs and paths outside the portal directory
+on the same origin, before detecting unsupported output. The owner accepted this
+residual risk for the current trusted-project usage. Detected image-bearing output
+is discarded and cannot be exported; the simple output check is not an exhaustive
+resource detector or a general sanitizer. Off-origin automatic retrieval remains
+blocked by the portal CSP. Strict mode does not disable every user-activated HTTPS
+link; follow diagram links only when you trust their destination. Do not treat
+strict mode as a guarantee against engine defects or expensive layouts. Reconsider
+the trust assumptions before hosting untrusted projects for other users.

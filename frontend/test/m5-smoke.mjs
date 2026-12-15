@@ -66,7 +66,18 @@ try {
   const ids = await list.locator("[data-artifact-id]").evaluateAll(rows => rows.map(row => row.dataset.artifactId));
   assert.deepEqual(ids, ["FIRST-REQ-001"]);
   await page.goto(url + "/full/" + artifact("FIRST-REQ-001"));
+  if (process.env.RSP_MERMAID) {
+    // RSP-TST-319: the shared Markdown path also renders a federated source body.
+    await page.locator(".mermaid-diagram").scrollIntoViewIfNeeded();
+    await page.locator(".diagram-drawing svg").waitFor();
+    assert.match(await page.locator(".diagram-source code").textContent(), /first/);
+  }
   await page.getByRole("link", {name: /SECOND-REQ-001/}).first().click();
+  if (process.env.RSP_MERMAID) {
+    await page.locator(".mermaid-diagram").scrollIntoViewIfNeeded();
+    await page.locator(".diagram-drawing svg").waitFor();
+    assert.match(await page.locator(".diagram-source code").textContent(), /second/);
+  }
   const committed = await page.getByRole("link", {name: "Committed source file"}).getAttribute("href");
   assert.match(committed, /^https:\/\/second\.example\.invalid\/[a-f0-9]{40}\/records\/%C3%A9tude%20fixture\.md$/u);
 

@@ -1,0 +1,1 @@
+Round 1 passed: five exact scopes in JSON and CSV, four invalid scopes, three repeated closes, and both interrupted-load paths.

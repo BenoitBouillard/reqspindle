@@ -705,3 +705,13 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
   min-inline-size: 8rem;
   vertical-align: top;
 }
+
+/* Authored diagrams share the portal controls; their SVG is native Mermaid output. */
+.mermaid-diagram { border: 1px solid var(--line); border-radius: .5rem; padding: .75rem; margin-block: 1rem; min-width: 0; }
+.diagram-controls { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.diagram-viewport { overflow: hidden; min-height: 8rem; max-height: 65vh; touch-action: none; cursor: grab; }
+.diagram-drawing { transform-origin: center; width: 100%; }
+.diagram-drawing > svg { display: block; margin-inline: auto; max-width: 100%; height: auto; }
+.diagram-source pre { white-space: pre; overflow: auto; }
+.diagram-dialog { width: 100vw; height: 100vh; max-width: 100vw; max-height: 100vh; box-sizing: border-box; }
+.diagram-dialog .diagram-viewport { max-height: 78vh; }

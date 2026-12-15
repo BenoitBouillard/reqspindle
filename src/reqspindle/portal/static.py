@@ -240,9 +240,10 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version, media
     css = _asset(sink, "status.css", "css")
     js = _asset(sink, "portal.js", "js")
     graph_js = _asset(sink, "graph-canvas.js", "js")
+    mermaid_js = _asset(sink, "mermaid.js", "js")
     icons = _asset(sink, "icons.svg", "svg")
     notices = sink.write("third-party-notices.txt", b"\n".join(
-        _bytes(name) for name in ("THIRD_PARTY_NOTICE.txt", "LUCIDE_LICENSE_NOTICE.txt", "CYTOSCAPE_LICENSE_NOTICE.txt")
+        _bytes(name) for name in ("THIRD_PARTY_NOTICE.txt", "LUCIDE_LICENSE_NOTICE.txt", "CYTOSCAPE_LICENSE_NOTICE.txt", "MERMAID_LICENSE_NOTICE.txt")
     ))
     template = _bytes("status.html")
     template_entry = InventoryEntry("status.html", len(template), sha256(template).hexdigest())
@@ -250,7 +251,7 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version, media
     catalogue_template = InventoryEntry("catalogue.json", len(catalogue_spec), sha256(catalogue_spec).hexdigest())
     catalogue_specification = json.loads(catalogue_spec)
     proof, encoded, generation_id = generation_proof(
-        normalized, generator_version=generator_version, assets=(css, js, graph_js, icons, notices),
+        normalized, generator_version=generator_version, assets=(css, js, graph_js, mermaid_js, icons, notices),
         templates=(template_entry, catalogue_template),
     )
     sink.write(GENERATION_FILE, encoded)
@@ -293,7 +294,7 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version, media
             generator_version=generator_version, summary_facts=HEALTH_FACTS if dashboard else SUMMARY_FACTS,
             dashboard=dashboard, coverage=coverage["global"] if coverage else None,
             federation=federation,
-            bootstrap=bootstrap, js=js.path, graph_js=graph_js.path, icons=icons.path, notices=notices.path,
+            bootstrap=bootstrap, js=js.path, graph_js=graph_js.path, mermaid_js=mermaid_js.path, icons=icons.path, notices=notices.path,
             status_icons=status_icons, view=view, artifact_id=record["id"] if record else "",
             artifact_type=artifact_type, source_urls=source_urls, authored_urls=authored_urls,
             page=path, href=lambda target: relpath(target, dirname(path) or "."), status=status,

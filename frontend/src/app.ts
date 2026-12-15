@@ -1,5 +1,6 @@
 /** Optional read-only interaction for verified, same-generation portal data. */
 
+import { diagrams } from "./diagrams.ts";
 import { sha256 } from "@noble/hashes/sha2.js";
 import { bytesToHex } from "@noble/hashes/utils.js";
 import { openPortalData } from "./bootstrap.ts";
@@ -250,3 +251,5 @@ if (panel) void main(panel).catch(() => {
       : "Interactive data is unavailable. The static portal remains available.";
   panel.append(withIcon(notice, "triangle-exclamation-point"));
 });
+
+diagrams();
