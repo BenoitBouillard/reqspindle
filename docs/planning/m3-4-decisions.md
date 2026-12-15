@@ -2,7 +2,7 @@
 
 ## Status and authority
 
-On 2026-12-15, the project owner agreed to the item-declared document approach, including a minimal list of Markdown paths with optional section anchors and no author-supplied title. The owner subsequently agreed to the consolidated decisions below and requested that they be recorded on a dedicated branch before further functional definition.
+On 2026-12-15, the project owner agreed to the item-declared document approach, including a minimal list of Markdown paths with optional section anchors and no author-supplied title. The owner subsequently agreed to the consolidated decisions below and requested that they be recorded on a dedicated branch before further functional definition. In the subsequent functional-definition discussion on 2026-12-15, the owner explicitly agreed to all recommended decisions M3.4-14 through M3.4-25.
 
 This is a functional decision record, not an approved specification, implementation plan, implementation authorization, acceptance, integration or publication authorization. The decision identifiers are for this planning record only.
 
@@ -26,6 +26,19 @@ M3.4 builds on the static engineering portal, M5 multi-repository collection and
 | M3.4-12 | Document references do not establish typed engineering relationships or affect engineering traceability matrices. | Distinguish documentary navigation from authoritative engineering relationships. |
 | M3.4-13 | Do not introduce a DOC artifact kind, separate document configuration or additional document lifecycle. | Git remains the document source of truth; ReqSpindle provides consultation. |
 
+| M3.4-14 (B) | Resolve ordinary Markdown document links only to documents already selected through item declarations; do not recursively collect linked documents. | Preserve explicit selection and avoid accidental disclosure. |
+| M3.4-15 (B) | Support explicit Markdown links to engineering item IDs, using the existing portal link convention (e.g. `[RSP-REQ-088](RSP-REQ-088)`); do not automatically link bare ID mentions. | Reuse existing navigation without inferring engineering relationships. |
+| M3.4-16 | Support links to headings in the current document and other included documents. Unresolved local Markdown links remain visible as non-clickable text. | Preserve ordinary document navigation and readable content. |
+| M3.4-17 (B) | Include documents in global portal search, indexing title, path and textual content, with a filter distinguishing items and documents. | Provide a unified engineering consultation experience. |
+| M3.4-18 (C) | Provide both list and directory-tree views in the Documents catalogue. | Support lookup by title and browsing the source organization. |
+| M3.4-19 | Provide an integrated document page with rich Markdown, automatic table of contents, associated items, provenance and source access. Navigate directly to a referenced heading when supplied. | Reuse the portal visual language and support contextual consultation. |
+| M3.4-20 (B) | Resolve document paths within the declaring item's source repository, permitting parent-relative segments only while remaining confined to that repository. No cross-repository document reference syntax. | Support existing repository layouts while retaining confinement. |
+| M3.4-21 | Identify documents by source repository identity and normalized logical file path, not filename alone or a new artifact ID. | Avoid collisions in multi-repository collections and support deduplication. |
+| M3.4-22 (B) | Evaluate declared document references in both `reqspindle validate` and `reqspindle build`. Missing files and sections produce non-blocking warnings as agreed in M3.4-10; existing security restrictions remain applicable. | Detect broken references independently of portal generation. |
+| M3.4-23 | Reuse existing authorized local raster image handling, resolving image paths relative to the Markdown document. No new image format, configuration or automatic external retrieval. | Preserve existing media and security boundaries. |
+| M3.4-24 | Reuse existing provenance and publication mechanisms: source repository, logical file path, Git revision, local-change disclosure, deterministic generation, committed revision correspondence for official publication and separate publication authorization. | Retain verifiable engineering baselines without individual document approvals. |
+| M3.4-25 | Reuse existing controlled Markdown and safety mechanisms with reasonable documented document-size limits. No new security subsystem, Markdown engine or special isolation mechanism. | Keep protections and implementation proportional. |
+
 ## Selected authoring syntax
 
 Example field in an existing artifact record (paths and headings are illustrative):
@@ -38,16 +51,17 @@ documents:
 
 The first entry references a whole document; the second references the Security section of a document. No `title` property or structured reference object is required. The exact schema and validation contract remain to be specified.
 
-## Open functional decisions
+## Remaining specification and design details
 
-The following points were identified for subsequent discussion and have not yet been approved as detailed functional contracts:
+The owner has agreed to the 25 functional decisions above. The following details are to be specified or designed and reviewed, not treated as further approved implementation decisions:
 
-- Resolution of ordinary Markdown links between documents and from documents to engineering items, including links to documents not explicitly declared by items.
-- Integration of documents into global portal search.
-- Document identity, reference resolution and provenance in a multi-repository collection.
-- Application of existing Markdown/media security, path confinement and publication rules to document collection and rendering.
+- Exact schema, reference syntax and heading-anchor convention (including duplicate headings and encoding).
+- Diagnostic identities and behavior for invalid references, including the distinction between ordinary missing targets, invalid syntax, unsafe access and operational failures.
+- Stable document routes and identity encoding; reuse existing source identifiers and resolve only authorized paths.
+- Search integration and result representation, catalogue and page layout, and precise source access behavior.
+- Document size limits, deterministic inventory and publication checks, and reuse of existing rendering and media mechanisms.
 
-The specification should also clarify the concrete anchor-generation convention and duplicate headings, diagnostics and the command(s) that evaluate references, and reuse of existing rendering and publication mechanisms. These are elaborations to be reviewed, not additional owner-approved functionality. In particular, a non-blocking broken-reference warning does not override existing security or publication gates.
+Only explicitly selected documents enter the portal. Non-blocking broken-reference warnings do not override existing security or publication gates. The exact requirements and acceptance cases remain subject to separate specification approval.
 
 ## Scope discipline
 
