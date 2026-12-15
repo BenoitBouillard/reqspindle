@@ -1,0 +1,32 @@
+{
+  "browser": "159.0.8154.59",
+  "baseline": true,
+  "actual": [
+    {
+      "cycle": 1,
+      "direction": "back",
+      "restored": true,
+      "token": "6fbd7915-2982-47d2-83cc-8f1f3a470b4c",
+      "events": [
+        {
+          "type": "pageshow",
+          "persisted": false,
+          "trusted": true
+        },
+        {
+          "type": "pagehide",
+          "persisted": true,
+          "trusted": true
+        },
+        {
+          "type": "pageshow",
+          "persisted": true,
+          "trusted": true
+        }
+      ],
+      "reasons": null,
+      "reproduced": "Rendered diagram/export lost; deferred diagram remains unobserved"
+    }
+  ],
+  "simulated": []
+}

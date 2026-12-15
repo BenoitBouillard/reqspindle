@@ -81,7 +81,7 @@ export function diagrams() {
     const downloads = element("span"), svgButton = action("Export SVG", "download"), pngButton = action("Export PNG", "download");
     controls.append(svgButton, pngButton, downloads);
     block.prepend(controls, feedback, viewport);
-    let revision = 0, rendered: SVGSVGElement | undefined, visible = false;
+    let revision = 0, rendered: SVGSVGElement | undefined, visible = false, suspended = false;
     const urls = new Set<string>();
     let cancelExport: (() => void) | undefined;
     function url(blob: Blob) { const value = URL.createObjectURL(blob); urls.add(value); return value; }
@@ -91,7 +91,6 @@ export function diagrams() {
       revision++; cancelExport?.(); cancelExport = undefined; rendered = undefined; drawing.replaceChildren(); clearDownloads();
       svgButton.disabled = pngButton.disabled = true;
     }
-    window.addEventListener("pagehide", invalidate, {once: true});
     async function exportImage(png: boolean) {
       clearDownloads();
       const current = revision, original = rendered;
@@ -136,7 +135,7 @@ export function diagrams() {
     pngButton.addEventListener("click", () => { void exportImage(true); });
     function schedule() {
       invalidate();
-      if (!visible) return;
+      if (!visible || suspended) return;
       const current = revision;
       feedback.textContent = "Rendering diagram…";
       queue = queue.then(async () => {
@@ -165,10 +164,15 @@ export function diagrams() {
     svgButton.disabled = pngButton.disabled = true;
     refresh.push(schedule);
     const observer = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) { visible = true; observer.disconnect(); schedule(); }
+      if (!suspended && entries.some(entry => entry.isIntersecting)) { visible = true; observer.disconnect(); schedule(); }
     });
     observer.observe(block);
-    window.addEventListener("pagehide", () => observer.disconnect(), {once: true});
+    window.addEventListener("pagehide", () => {
+      suspended = true; visible = false; observer.disconnect(); invalidate();
+    });
+    window.addEventListener("pageshow", event => {
+      if (event.persisted) { suspended = false; observer.observe(block); }
+    });
   }
   const update = () => refresh.forEach(run => run());
   media.addEventListener("change", update);

@@ -1,0 +1,121 @@
+{
+  "reviewed_candidate_commit": "1e8daea1f52f1ef0407d7fdfbbf814019cdb5085",
+  "finding": "F-01",
+  "branch": "work-m3.3",
+  "gate": "pending targeted independent review and owner acceptance",
+  "environment": {
+    "os": "macOS 27.2 arm64",
+    "python": "3.11.7",
+    "git": "2.54.0",
+    "chrome": "159.0.8154.59",
+    "node": "26.15.0",
+    "npm": "11.21.3",
+    "playwright": "1.58.2",
+    "esbuild": "0.27.3"
+  },
+  "tested_files_sha256": {
+    "frontend/src/diagrams.ts": "0f6c98efcc16a6820de918c46f6c4a38e4473eb16af4238bbca1cd6210c88427",
+    "src/reqspindle/portal/templates/portal.js": "81f93a71a853f2bb2dea63e748a9f222c7746646cb5e5c10d329b8af8c4f64a7",
+    "frontend/test/mermaid-lifecycle-smoke.mjs": "3f85b52f778d6fcf8dd0525dc087dcffbfd0a2ae5e2e01de8121c53ca8ec2bc5",
+    "scripts/m33_bfcache_fixture.py": "49ddb02e0277b31d34aa36a9b67eba33db392138df7c45ed1fe4e5999345897f"
+  },
+  "wheel": {
+    "file": "reqspindle-0.5.0-py3-none-any.whl",
+    "sha256": "85fad7b7944bf6a5893ee1422252c9d02a93a89e4a0f30070f1d854b1b225a8d",
+    "source_installed_static_bytes_match": true
+  },
+  "fixture": {
+    "generator": "scripts/m33_bfcache_fixture.py",
+    "source_bytes_match_regenerated_fixture": true,
+    "commit": "fd5f7569ea6944a0265f3305062cbd5a20b2e348"
+  },
+  "actual_chrome_restores": 3,
+  "simulated_hide_show_cycles": 3,
+  "build_result": {
+    "build_version": "0.2",
+    "diagnostics": {
+      "engineering": [],
+      "portal": []
+    },
+    "exit_code": 0,
+    "generation": {
+      "content_fingerprint": "e8fda3797c36034997e018e665e2938bf04ee20441f8463a0bb0b7af0ae292e6",
+      "manifest_digest": "676c4cd6c4d3171c8baf8f9abe516969c15c1016c01705b2995695b1fb404cfd",
+      "mode": "engineering",
+      "status": "verified"
+    },
+    "publication": {
+      "eligible": true,
+      "gate_requested": true,
+      "policy": "validated",
+      "reasons": [],
+      "require_clean": true
+    },
+    "status": "success",
+    "tool_version": "0.5.0",
+    "validation": {
+      "diagnostic_counts": {
+        "detected": 0,
+        "exported": 0,
+        "omitted": 0
+      },
+      "diagnostics_complete": true,
+      "evaluation_complete": true,
+      "exit_code": 0,
+      "graph_available": true,
+      "integrity": "valid",
+      "policy_compliance": "compliant",
+      "status": "success",
+      "summary": {
+        "artifacts": 2,
+        "errors": 0,
+        "files": 2,
+        "infos": 0,
+        "waived": 0,
+        "warnings": 0
+      },
+      "workspace": "clean"
+    }
+  },
+  "validation": {
+    "summary": {
+      "artifacts": 613,
+      "errors": 0,
+      "files": 38,
+      "infos": 0,
+      "waived": 0,
+      "warnings": 0
+    },
+    "integrity": "valid",
+    "policy_compliance": "compliant",
+    "evaluation_complete": true,
+    "diagnostics_complete": true,
+    "diagnostics": []
+  },
+  "evidence_sha256": {
+    "bfcache-baseline.json": "131e47d9716844efd30c5ffa4784dd59153b039a731961f4b053136bbcb7a9e1",
+    "bfcache-corrected.json": "4cbb8afe67b18da0d9803cc80a8231ab6f65d72a51f8a4f00130a96067c92311",
+    "bfcache-regression-browser.json": "c42fe9696bb0bedebc82979ca14cf89bd5cd9a233e3a66678f1c7eedc132371a",
+    "bfcache-node.txt": "d92954b56c9b1adb0688d29cbdeb17ee2c3e80939c6c1a9ebf3b2bcb420773d9",
+    "bfcache-python.txt": "f9662ca1302786b219f0a3b11c2a9f6f2afb1f5f81457d8f0d7cd55f0ebee5bb"
+  },
+  "reused_evidence_commit": "1e8daea1f52f1ef0407d7fdfbbf814019cdb5085",
+  "commands": [
+    ".venv/bin/python scripts/m33_bfcache_fixture.py /private/tmp/m33-owned/bfcache-project (new directory; same tracked bytes as original exercised fixture)",
+    "node frontend/test/mermaid-lifecycle-smoke.mjs /private/tmp/m33-owned/bfcache-baseline --expect-broken",
+    "npm --prefix frontend run typecheck",
+    "npm --prefix frontend run build",
+    ".venv/bin/python -m build --no-isolation --wheel --outdir build/m33-bfcache-wheel",
+    ".venv/bin/python -m pip install --no-deps --force-reinstall build/m33-bfcache-wheel/*.whl",
+    ".venv/bin/reqspindle build --project /private/tmp/m33-owned/bfcache-project --output-dir /private/tmp/m33-owned/bfcache-corrected --require-publishable --format json",
+    "node frontend/test/mermaid-lifecycle-smoke.mjs /private/tmp/m33-owned/bfcache-corrected",
+    "node --disable-warning=ExperimentalWarning --test frontend/test/diagrams.test.mjs",
+    ".venv/bin/python -m pytest -q tests/m3/test_mermaid.py",
+    ".venv/bin/python scripts/verify_m3_output.py 0 /tmp/m33-bfcache-build.json /private/tmp/m33-owned/bfcache-corrected",
+    ".venv/bin/reqspindle build --project /private/tmp/reqspindle-m33-fixture2 --output-dir /private/tmp/m33-owned/bfcache-regression --require-publishable --format json",
+    "node frontend/test/mermaid-smoke.mjs /private/tmp/m33-owned/bfcache-regression /tmp/m33-cases.json /private/tmp/m33-owned/exported-guides/engineering-guide.md",
+    ".venv/bin/reqspindle validate --project . --format json"
+  ],
+  "baseline_bundle_matches_reviewed_candidate": true,
+  "baseline_portal_js_sha256": "86a41dfd44b4b0f4a5dd3a21c19fb28aa554aae36e2bf3d13218c4db775c5f2e"
+}

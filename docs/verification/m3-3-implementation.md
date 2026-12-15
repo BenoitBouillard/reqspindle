@@ -1,5 +1,81 @@
 # M3.3 implementation and verification candidate
 
+## F-01 correction — BFCache restoration
+
+The owner supplied the single blocking independent-review finding against
+`1e8daea1f52f1ef0407d7fdfbbf814019cdb5085` and authorized this scoped correction.
+This section records the implementer's response; targeted independent review and
+owner acceptance remain pending. The correction and its evidence share one
+commit with that candidate as parent. The original evidence below is preserved
+at its original revision; approved engineering artifacts and the unrelated
+TST-203/TST-206 failures are unchanged.
+
+Affected requirements are RSP-REQ-339–343; the new lifecycle browser checks reuse
+RSP-TST-320/321/323 and their existing typed requirement links. No test definition,
+acceptance criterion or approval status was changed.
+
+The local correction makes `pagehide` cleanup repeatable, resets visibility and
+suspends diagram work while the document is hidden. A persisted `pageshow`
+re-observes each block with its existing visibility observer. Visible diagrams
+render afresh and previously unseen blocks remain lazy until scrolled into view.
+Controls, the engine promise, sequential rendering and revision-based stale-result
+checks are reused; the portal is not initialized again on restoration. The bundled
+`portal.js` was regenerated with the unchanged dependency lock and toolchain.
+
+### Verification and evidence reuse
+
+[Correction evidence index](m3-3-evidence/bfcache-index.json),
+[original-candidate reproduction](m3-3-evidence/bfcache-baseline.json),
+[corrected lifecycle execution](m3-3-evidence/bfcache-corrected.json).
+The index identifies the tested source files, generated bundle, installed wheel,
+fixture commit, commands and output digests. Execution used the same local
+macOS/Python/Chrome environment as the original implementation. Node/npm version
+deviations remain as previously documented; no new dependency or platform was
+introduced.
+
+- **Actual Chrome BFCache reproduction:** the original candidate restored the
+  same document after native navigation, with trusted `pagehide` and `pageshow`
+  events carrying `persisted: true`. Its rendered diagram and exports were lost;
+  the deferred block remained unrendered after scrolling. Chrome's BFCache was
+  enabled by omitting Playwright's default `--disable-back-forward-cache` flag.
+  The actual-navigation context used no request interception. The test waits for
+  navigation commit and `pageshow`, since BFCache does not repeat `load`.
+- **Actual corrected navigation:** three restores of the same document passed
+  (back, forward, back). Rendering and both SVG/PNG export preparation recover on
+  each return. Old download links are absent, owned Blob URLs are revoked and
+  newly prepared exports have new URLs. The second block stays unrendered through
+  all three returns and renders when scrolled into view after the third.
+- **Simulated lifecycle checks, distinct from BFCache proof:** three explicitly
+  dispatched hide/show cycles have `isTrusted: false`. Each cancels a held PNG
+  decode, clears its image reference and URLs, blocks hidden theme-triggered work,
+  resumes rendering and prevents stale downloads. A native render result held
+  across hide/show is discarded by the existing revision check; only the fresh
+  result enables export. These controlled events test otherwise difficult timing
+  paths and are not reported as actual cache restoration.
+- **Affected regressions:** all 49 existing Mermaid browser assertion groups
+  passed against a portal built with the corrected installed wheel, including
+  root/nested lazy loading, source fidelity, themes, failures, native limits,
+  unsupported images, full SVG/PNG export and stale-export/resource protections.
+  The targeted raw-source Node test passed; TypeScript checking and asset build
+  passed; `tests/m3/test_mermaid.py` returned three passes. Installed static
+  resources match source/wheel bytes and the generated publication-gate inventory
+  was verified. The reusable two-block fixture script produces the same tracked
+  source bytes as the exercised fixture.
+- **Engineering collection:** validation still exits 0 with 38 files, 613
+  artifacts, valid integrity, compliant policies, complete evaluation/diagnostics
+  and zero diagnostic identities.
+
+The correction changes only diagram lifecycle handling and its application bundle.
+Python behavior, Markdown generation, CSP, dependencies/notices, schemas, guides
+and engineering artifacts are unchanged. The original full Python regression,
+non-diagram portal/federation/traceability evidence, dependency review and
+packaging/determinism evidence remain applicable; they were not repeated. The
+original two baseline-reproduced M3.2 failures and platform exclusions remain
+open as recorded below. No remaining failure was observed in the affected
+correction checks. No merge, release or publication was performed.
+
+## Original implementation evidence — 1e8daea
+
 Date: 2026-12-15. Branch: `work-m3.3`. This record accompanies the single
 implementation commit whose parent is authorized starting revision
 `d9d319e48d9fe3600c590c3a95f3331df9d2907e`. The tested source/asset hashes and wheel
