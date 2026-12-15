@@ -1,0 +1,12 @@
+# M5.1 — Round-two independent design review response
+
+Reviewed candidate d6d56f550f0d45ac7659672440b4979d95dd4044, tree 35bd971112c3b78227632b77e4c901a5e4a88a2a. Owner-supplied independent report: CORRECTIONS_REQUIRED, one high and three medium residual findings. H1/M3/M4/L1/L2 closed at design level. This author response prepares corrections; it is not independent closure.
+
+| Finding | Prepared correction | Remaining gate |
+| --- | --- | --- |
+| R2-H1 | Per-target observed location/identity/state distinct from historical written identity; explicit staged-to-target role transfer, linked displaced/quarantine objects, durable paired transition, no transferred-object cleanup, ordinal/ID-based receipt | Targeted review; schema vectors and later WP5 fault injection |
+| R2-M1 | Reference and projected private GitObservation bound to PreviewManifest; exact index bytes/entries/flags, status/eligibility and expected mirror overlay, actual comparison; no portable snapshot change | Targeted review, schema/canonical vectors, WP1/WP4/WP5 actual/virtual equivalence |
+| R2-M2 | Private durable aborted_before_mutation state for positively established no-intent/no-attempt refusal, pending gate remains fail-closed on ambiguous records | Targeted review and conformance; later durable native tests |
+| R2-M3 | Applied/no_changes/rejected/failure/restored mutation invariants and exact terminal journal disposition matching; recovery_required may have none for pending records | Targeted review and positive/negative vectors |
+
+The proposed amendment remains limited to REQ-329/330/331, TST-307/314 and Change Set functional contract. Clarified TST-307 only: unrelated directory/root substitution and unauthorized targets are distinct from expressly qualified unexpected file displacement at an authorized target. No normative changes applied. All 102 allocations, six draft architecture artifacts, eleven tools and six WPs preserved. No new operational command. New detailed choices (historical transferred roles, private aborted terminal state, raw index digest and exact mirror projection) are proposed design refinements for review. Existing deterministic validation applies to unchanged engineering inputs, not a new execution. Corrected S1 and new conformance vectors, offline references/meta-validation and bounded Linux native feasibility remain pre-authorization gates; product acceptance not executed. No implementation authorization.
