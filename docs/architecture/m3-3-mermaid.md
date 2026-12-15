@@ -1,37 +1,56 @@
 # M3.3 Mermaid rendering — technical design proposal
 
-Status: draft for design review; not implementation authorization.
+Status: draft for design review; not implementation authorization. The targeted specification amendment below requires explicit owner approval before changing approved artifacts.
 
 Approved functional baseline: `c27e29091b86e7177cf56f5e90765a1b51d09cfa`. See [functional decisions](../planning/m3-3-decisions.md), [specification approval](../reviews/m3-3-specification-approval.md), RSP-REQ-338–344 and RSP-TST-319–324. The owner reported validation of the clean, synchronized worktree at this baseline on 2026-12-15: 38 files, 613 artifacts, zero diagnostics, valid integrity, compliant policies and complete evaluation. No new implementation tests were executed.
 
-## Proportionate security approach
+## Owner direction: simplify diagram security
 
-The owner agreed to prefer simple build-time Markdown checks and established Mermaid/browser protections over a bespoke security subsystem. This does not amend RSP-REQ-343 or remove its isolation obligation. Existing M3 security, media and publication contracts remain applicable.
+The owner directed:
 
-- Extend the existing closed Markdown token renderer in `src/reqspindle/portal/render.py`. Recognize the fenced Mermaid language, emit a controlled placeholder with inert escaped source and check straightforward input bounds and disallowed configuration or features before browser rendering. Keep the original source accessible, including for rejected blocks. Do not write a Mermaid grammar or invoke Mermaid at build time. Build-time checks are defense in depth, not proof of safe execution.
-- Reuse the deferred frontend asset loading pattern and compile a separate local renderer through the existing frontend toolchain. Pin a maintained, patched Mermaid release and its locked dependencies. Include the renderer and required local assets and notices in the wheel, generated asset inventory and generation proof. No user-side Node, CDN or remote fetch.
-- Prefer the native security configuration, disable authored overrides of security-sensitive settings and active interactions, and reuse the browser's CSP and isolation mechanisms. Evaluate native sandbox support first; if insufficient, consider one reusable isolated rendering context with sequential jobs and state reset rather than a dedicated iframe for every diagram. The actual choice must satisfy the approved isolation outcome, not merely avoid active SVG in the final display. Do not weaken the parent portal's script or resource policy. No bespoke sanitizer or parser if an established mechanism suffices.
-- Prefer displaying a checked, self-contained SVG as an image instead of inserting arbitrary renderer output into the parent DOM, if compatible with the supported diagram families and controls. Image-context restrictions do not protect the rendering phase or standalone SVG exports; independently enforce safe SVG output, including external references, active content and styles. Derive PNG from the same accepted image. Keep export failure local.
-- Use native size and edge limits where available, a bounded rendering queue and proportionate per-diagram and cumulative page workload bounds. Check before expensive work; an iframe or timer alone does not guarantee recovery from a synchronous long task. Establish effective containment with targeted evidence rather than inventing a complex resource scheduler.
-- Preserve lazy rendering, responsive display, theme integration, keyboard-accessible source/copy, enlargement, zoom/pan and both exports. Use existing portal controls where practical. Preserve ordinary fenced code, authored raster admission, static hosting, relocatability, determinism and all validation/publication gates. Rejected or invalid diagram input is a local presentation failure, not a new engineering diagnostic or gate.
+> Je suis d'accord pour la simplification: on ne fait rien de plus que ce que Mermaid rend possible. Pas d'iframe.
+> On reste pragmatique: pour l'instant je suis le seul utilisateur et le but n'est pas de faire un produit commercial.
 
-## Targeted feasibility checks before finalizing design
+Use the built-in Mermaid controls and retain the existing portal security boundaries. Do not introduce an iframe, a separate rendering context, a custom sanitizer, a second Mermaid parser or a security subsystem for diagrams. This is a deliberate scope reduction for the current single-user, non-commercial context, not a claim that the resulting renderer is immune to hostile input. Mermaid defects, expensive layouts and unsafe standalone exports remain potential residual risks; reconsider this decision if the trust or exposure model changes. Existing portal and publication obligations remain applicable. The direction is recorded here; the normative text below remains proposed pending explicit approval.
 
-1. Select the exact Mermaid release, review dependency notices and advisories, and verify a local isolated render with the portal CSP, including configuration override prevention. Confirm which native sandbox or browser isolation approach actually satisfies the requirement; reject silent weakening of isolation.
-2. Confirm a representative range of diagrams can be displayed and exported as self-contained, safe SVG and PNG under both themes, without remote resources. Reuse an established output control where sufficient.
-3. Establish practical input, individual and cumulative workload limits and demonstrate that excessive or invalid input does not make the portal unusable. Record the limitations of the chosen approach.
+## Proposed targeted specification amendment
 
-Use the smallest executable checks needed to resolve these uncertainties; no parallel portal prototype. Record version-specific restrictions, selected design and numeric limits in the completed design and implementation plan. If a simpler solution cannot satisfy an approved requirement, seek an explicit owner amendment rather than reinterpret it.
+- M3.3-14: replace option C with option B — enforce the native Mermaid security configuration; no separate rendering isolation or iframe.
+- M3.3-15: retain fixed, non-user-configurable resource protection, limited to Mermaid's native controls and ordinary lazy rendering. No custom complexity analysis or scheduler.
 
-## Review recommendation disposition
+Replace only the description of RSP-REQ-343 with:
+
+> ReqSpindle shall render Mermaid diagrams using the bundled engine's native strict security mode, protected security settings and native input-size and edge limits. Preserve the existing controlled Markdown and portal security boundaries, including the prohibition on automatic external retrieval. When the renderer rejects a diagram or reports a limit violation, apply the local failure behavior of RSP-REQ-342. No separate rendering isolation or custom diagram security subsystem is required.
+
+Replace the steps and expected fields of RSP-TST-323 with:
+
+- Steps: Exercise representative HTML/script and CSS injection attempts, configuration overrides, active links, external resource references and inputs at and beyond the selected native Mermaid limits. Observe network requests and existing portal content. Exercise several diagrams on one page and ordinary consultation following a reported failure.
+- Steps: Inspect representative SVG and PNG exports and open them independently of the portal; check for unauthorized active content and external resource retrieval.
+- Expected: The selected native security settings remain enforced for the tested input. The tested diagrams do not introduce unauthorized active content, external retrieval or modifications of unrelated portal content. Native limit violations and reported rendering errors produce local explanatory states with accessible source. The tested exports contain no unauthorized active content or external dependencies. Normal page consultation and supported diagrams remain usable in the exercised scenarios.
+
+Retain the existing test ID, method, level, title, description and verifies relationships. The test is representative verification of the chosen integration, not a security certification or guarantee against arbitrary denial of service. The existing requirements for safe controlled Markdown, offline operation, independent export usability and localized reported rendering failures remain applicable; if the native approach fails them, report the gap rather than silently relaxing them.
+
+NB-01: use existing lazy rendering and consider sequential rendering to avoid unnecessary concurrent work; test representative multi-diagram use, but do not require a separate resource scheduler or an absolute time bound. NB-02 through NB-04 remain unchanged.
+
+## Proposed technical approach
+
+- Extend the existing closed Markdown token renderer in `src/reqspindle/portal/render.py`. Recognize the fenced Mermaid language and emit controlled HTML with inert escaped source. Keep original source accessible. Do not execute Mermaid at build time or develop Mermaid-specific syntax validation in Python.
+- Compile a separate local renderer through the existing frontend toolchain and reuse the deferred asset loading pattern. Select and pin a maintained, patched Mermaid release and its locked dependencies. Include the renderer, local assets and notices in the wheel, generated asset inventory and generation proof. No user-side Node, CDN or remote fetch.
+- Render in the normal portal document using Mermaid's native strict configuration and protected settings, including native size and edge limits. No iframe or separate rendering sandbox. Retain the existing CSP's protections; any narrow compatibility adjustment must be justified and must not permit unauthorized active content or external retrieval.
+- Use Mermaid's generated SVG for display and ordinary browser APIs for SVG/PNG export. No additional custom SVG security engine. Verify representative exported images against the retained security and offline usability obligations. Keep export failure local.
+- Preserve lazy rendering, responsive display, theme integration, keyboard-accessible source/copy, enlargement, zoom/pan and both exports. Reuse existing portal controls where practical. Preserve ordinary fenced code, authored raster admission, static hosting, relocatability, determinism and all validation/publication gates. Rejected or invalid diagram input is a local presentation failure, not a new engineering diagnostic or gate.
+
+## Remaining design and verification work
+
+Select the exact pinned release and native limits, confirm compatibility of strict rendering and exports with the existing portal CSP and representative diagrams, and check notices and relevant security advisories. Use only the targeted feasibility work needed to establish implementation readiness; no parallel portal prototype or custom security system. Report material incompatibilities rather than bypass existing obligations. Record version-specific limitations in the Engineering Guide.
 
 | Finding | Design/verification action |
 | --- | --- |
-| NB-01 | Include cumulative diagram workloads in resource protection and TST-323 verification. |
+| NB-01 | Representative multi-diagram consultation and native-limit verification; no custom scheduler. |
 | NB-02 | Verify pinned assets in installed wheel and generated inventory; no Mermaid rendering during build (TST-320). |
 | NB-03 | Retain TST-057/137/138 raster-only assertions for authored image references and all unaffected security checks; distinguish trusted renderer output. |
 | NB-04 | Record pinned Mermaid version, dependencies, licenses, notices, security advisory review and enforced configuration. |
 
-The four recommendations remain open until the corresponding evidence exists. No approved artifact content is changed by this proposal.
+No recommendation is asserted verified. No approved artifact is changed by this proposal.
 
-References for design investigation: [Mermaid configuration](https://mermaid.js.org/config/configuration), [security levels](https://mermaid.js.org/config/usage), [configuration schema](https://mermaid.js.org/config/schema-docs/config), [SVG image-context restrictions](https://developer.mozilla.org/en-US/docs/Web/SVG/Guides/SVG_as_an_image).
+References: [Mermaid configuration](https://mermaid.js.org/config/configuration), [security levels](https://mermaid.js.org/config/usage), [configuration schema](https://mermaid.js.org/config/schema-docs/config).
