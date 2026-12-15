@@ -75,5 +75,17 @@ Screenshots in both themes were inspected. Native security settings, CSP,
 dependencies, source admission and export serialization were not changed; their
 unaffected accepted evidence is reused. The unrelated accepted TST-203/TST-206
 failures and deferred BFCache automation recommendation are untouched. No new
-product failure remains in the affected checks. Review and subsequent release
-acceptance/publication are pending.
+product failure remains in the affected checks. Subsequent release and
+publication remain separate decisions.
+
+
+## Owner integration authorization
+
+On 2026-12-15 the owner instructed: “livre cela sur main. Ca sera dans la prochaine
+livraison”. This explicitly authorizes integration of candidate
+`89d2cf854c278068367ca7ea0fb3950646960653` into `main` for the next release.
+The tested implementation and captured verification are unchanged and reused.
+No independent review or engineering-artifact approval is inferred from this
+instruction. Integration does not create a release, change the existing v0.5.1
+tag/assets or update the official portal. The version decision and publication
+remain deferred to the next authorized delivery. Preserve `work-m5.1`.
