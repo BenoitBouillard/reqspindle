@@ -105,3 +105,7 @@ A33–A40 are owner-agreed directions, recorded in the [decision register](../pl
 ## Writing, recovery and implementation planning
 
 A41–A48 are owner-agreed directions, recorded in the [decision register](../planning/m5-1-decisions.md). The [draft writing/recovery design](m5-1-writing-recovery.md) specifies private durable recovery data, conditional native publication and restoration, cooperative locking and manual resolution. Native feasibility is not established; no blind overwrite or absolute multi-file atomicity claim. The [draft implementation plan](../planning/m5-1-implementation-plan.md) sequences consolidation, feasibility, independent review and authorized work packages. No implementation authorization.
+
+## Consolidated contract baseline
+
+The owner agreed to the six-work-package organization. [Contract consolidation](m5-1-contract-consolidation.md) completes draft nested projection composition, identity manifests and private recovery shapes. The remaining executable validation, native/client feasibility, and independent review are gates, not implementation authorization.

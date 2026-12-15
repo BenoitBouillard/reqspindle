@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://reqspindle.invalid/planning/m5-1/preview-0.1.schema.json",
   "title": "Draft M5.1 preview result 0.1",
-  "description": "Local review report, not write authority. Resolve referenced schemas offline. Identity and eligibility invariants require semantic validation.",
+  "description": "Draft local review result. Resolve released and draft references offline; eligibility also requires complete semantic facts and comparison.",
   "type": "object",
   "properties": {
     "preview_version": {
@@ -406,7 +406,19 @@
               "anyOf": [
                 {
                   "type": "object",
-                  "description": "Authoritative M4/M5 coverage comparison projection; exact nested shape to be refined during design."
+                  "properties": {
+                    "reference": {
+                      "$ref": "https://reqspindle.invalid/planning/m4/facts.schema.json#/$defs/coverage"
+                    },
+                    "simulated": {
+                      "$ref": "https://reqspindle.invalid/planning/m4/facts.schema.json#/$defs/coverage"
+                    }
+                  },
+                  "required": [
+                    "reference",
+                    "simulated"
+                  ],
+                  "additionalProperties": false
                 },
                 {
                   "type": "null"
@@ -416,10 +428,26 @@
             "diagnostics": {
               "anyOf": [
                 {
-                  "type": "array",
-                  "items": {
-                    "$ref": "https://reqspindle.invalid/schema/report-0.4.schema.json#/$defs/diagnostic"
-                  }
+                  "type": "object",
+                  "properties": {
+                    "reference": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "https://reqspindle.invalid/schema/report-0.4.schema.json#/$defs/diagnostic"
+                      }
+                    },
+                    "simulated": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "https://reqspindle.invalid/schema/report-0.4.schema.json#/$defs/diagnostic"
+                      }
+                    }
+                  },
+                  "required": [
+                    "reference",
+                    "simulated"
+                  ],
+                  "additionalProperties": false
                 },
                 {
                   "type": "null"
@@ -585,6 +613,19 @@
                         "not": {
                           "type": "null"
                         }
+                      },
+                      "status": {
+                        "enum": [
+                          "success",
+                          "invalid"
+                        ]
+                      },
+                      "policy_compliance": {
+                        "enum": [
+                          "compliant",
+                          "compliant_with_waivers",
+                          "non_compliant"
+                        ]
                       }
                     }
                   },
@@ -608,6 +649,19 @@
                         "not": {
                           "type": "null"
                         }
+                      },
+                      "status": {
+                        "enum": [
+                          "success",
+                          "invalid"
+                        ]
+                      },
+                      "policy_compliance": {
+                        "enum": [
+                          "compliant",
+                          "compliant_with_waivers",
+                          "non_compliant"
+                        ]
                       }
                     }
                   },
@@ -620,6 +674,16 @@
                   },
                   "retained_blocking_diagnostics": {
                     "type": "array"
+                  },
+                  "coverage_comparison": {
+                    "not": {
+                      "type": "null"
+                    }
+                  },
+                  "policy_changes": {
+                    "not": {
+                      "type": "null"
+                    }
                   }
                 }
               }
@@ -749,7 +813,7 @@
           "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
         },
         "identity": {
-          "$ref": "https://reqspindle.invalid/planning/m4/shared-2.schema.json#/$defs/diagnostic_key"
+          "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/$defs/diagnostic/properties/identity"
         }
       },
       "required": [
@@ -823,32 +887,7 @@
         "summary": {
           "anyOf": [
             {
-              "type": "object",
-              "properties": {
-                "errors": {
-                  "type": "integer",
-                  "minimum": 0
-                },
-                "warnings": {
-                  "type": "integer",
-                  "minimum": 0
-                },
-                "infos": {
-                  "type": "integer",
-                  "minimum": 0
-                },
-                "waived": {
-                  "type": "integer",
-                  "minimum": 0
-                }
-              },
-              "required": [
-                "errors",
-                "warnings",
-                "infos",
-                "waived"
-              ],
-              "additionalProperties": false
+              "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/properties/summary"
             },
             {
               "type": "null"
@@ -888,6 +927,16 @@
               "type": "null"
             }
           ]
+        },
+        "policy_compliance": {
+          "anyOf": [
+            {
+              "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/properties/policy_compliance"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "required": [
@@ -899,7 +948,8 @@
         "summary",
         "blocking_identities",
         "diagnostics_complete",
-        "omitted_diagnostics"
+        "omitted_diagnostics",
+        "policy_compliance"
       ],
       "additionalProperties": false
     }

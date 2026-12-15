@@ -1,0 +1,1243 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reqspindle.invalid/planning/m5-1/identity-manifests-0.1.schema.json",
+  "title": "Draft internal M5.1 identity manifests",
+  "description": "Internal schemas, never MCP output. EvaluationFacts applies only to complete closed evaluated graphs. Native identity and metadata predicates require feasibility.",
+  "$defs": {
+    "NativeIdentity": {
+      "type": "object",
+      "properties": {
+        "device": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)(?![\\s\\S])"
+        },
+        "inode": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)(?![\\s\\S])"
+        }
+      },
+      "required": [
+        "device",
+        "inode"
+      ],
+      "additionalProperties": false
+    },
+    "NativeLocation": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "identity": {
+          "$ref": "#/$defs/NativeIdentity"
+        }
+      },
+      "required": [
+        "path",
+        "identity"
+      ],
+      "additionalProperties": false
+    },
+    "BoundRoot": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "$ref": "https://reqspindle.invalid/schema/artifacts-0.1.schema.json#/$defs/sourceKey"
+        },
+        "root": {
+          "$ref": "#/$defs/NativeLocation"
+        },
+        "git_metadata": {
+          "$ref": "#/$defs/NativeLocation"
+        }
+      },
+      "required": [
+        "key",
+        "root",
+        "git_metadata"
+      ],
+      "additionalProperties": false
+    },
+    "FileMetadata": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "uid": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)(?![\\s\\S])"
+        },
+        "gid": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)(?![\\s\\S])"
+        },
+        "metadata_digest": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}(?![\\s\\S])"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "mode",
+        "uid",
+        "gid",
+        "metadata_digest"
+      ],
+      "additionalProperties": false
+    },
+    "PreState": {
+      "type": "object",
+      "properties": {
+        "identity": {
+          "$ref": "#/$defs/NativeIdentity"
+        },
+        "byte_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}(?![\\s\\S])"
+        },
+        "metadata": {
+          "$ref": "#/$defs/FileMetadata"
+        }
+      },
+      "required": [
+        "identity",
+        "byte_count",
+        "digest",
+        "metadata"
+      ],
+      "additionalProperties": false
+    },
+    "AfterState": {
+      "type": "object",
+      "properties": {
+        "byte_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}(?![\\s\\S])"
+        },
+        "metadata": {
+          "$ref": "#/$defs/FileMetadata"
+        }
+      },
+      "required": [
+        "byte_count",
+        "digest",
+        "metadata"
+      ],
+      "additionalProperties": false
+    },
+    "Authority": {
+      "type": "object",
+      "properties": {
+        "project_root": {
+          "$ref": "#/$defs/NativeLocation"
+        },
+        "roots": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/BoundRoot"
+          }
+        },
+        "target_source": {
+          "$ref": "https://reqspindle.invalid/schema/artifacts-0.1.schema.json#/$defs/sourceKey"
+        },
+        "documents": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "$ref": "https://reqspindle.invalid/schema/artifacts-0.1.schema.json#/$defs/sourceKey"
+              },
+              "path": {
+                "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/$defs/path"
+              }
+            },
+            "required": [
+              "source",
+              "path"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "destinations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/$defs/path"
+              },
+              "parent": {
+                "$ref": "#/$defs/NativeLocation"
+              },
+              "schema_version": {
+                "enum": [
+                  "0.1",
+                  "0.2"
+                ]
+              },
+              "before": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/PreState"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "path",
+              "parent",
+              "schema_version",
+              "before"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "project_root",
+        "roots",
+        "target_source",
+        "documents",
+        "destinations"
+      ],
+      "additionalProperties": false
+    },
+    "PlannedFile": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "$ref": "https://reqspindle.invalid/schema/artifacts-0.1.schema.json#/$defs/sourceKey"
+        },
+        "path": {
+          "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/$defs/path"
+        },
+        "before": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PreState"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "after": {
+          "$ref": "#/$defs/AfterState"
+        }
+      },
+      "required": [
+        "source",
+        "path",
+        "before",
+        "after"
+      ],
+      "additionalProperties": false
+    },
+    "PolicySubject": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "$ref": "https://reqspindle.invalid/schema/artifacts-0.1.schema.json#/$defs/sourceKey"
+        },
+        "identity": {
+          "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/$defs/diagnostic/properties/identity"
+        }
+      },
+      "required": [
+        "source",
+        "identity"
+      ],
+      "additionalProperties": false
+    },
+    "SnapshotManifest": {
+      "type": "object",
+      "properties": {
+        "snapshot_version": {
+          "const": "0.1"
+        },
+        "tool_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "project": {
+          "type": "string",
+          "minLength": 1
+        },
+        "context": {
+          "enum": [
+            "standalone",
+            "federated-source",
+            "federated-project"
+          ]
+        },
+        "configuration": {
+          "type": "object",
+          "properties": {
+            "config_version": {
+              "enum": [
+                "0.1",
+                "0.2",
+                "0.3",
+                "0.4"
+              ]
+            },
+            "sources": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "$ref": "https://reqspindle.invalid/schema/artifacts-0.1.schema.json#/$defs/sourceKey"
+                  },
+                  "config_version": {
+                    "anyOf": [
+                      {
+                        "enum": [
+                          "0.1",
+                          "0.2",
+                          "0.3",
+                          "0.4"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "project": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "namespaces": {
+                    "anyOf": [
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "pattern": "^[A-Z][A-Z0-9]*(?![\\s\\S])"
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "include": {
+                    "anyOf": [
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "effective_policies": {
+                    "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/properties/effective_policies"
+                  },
+                  "waivers": {
+                    "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/properties/waivers"
+                  },
+                  "outcome": {
+                    "enum": [
+                      "complete",
+                      "invalid_input",
+                      "unavailable",
+                      "not_attempted"
+                    ]
+                  },
+                  "reason": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "key",
+                  "config_version",
+                  "project",
+                  "namespaces",
+                  "include",
+                  "effective_policies",
+                  "waivers",
+                  "outcome",
+                  "reason"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "limits": {
+              "type": "object",
+              "properties": {
+                "artifact_files": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "input_bytes": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "file_bytes": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "nesting_depth": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "document_count": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "document_bytes": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "document_total_bytes": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "artifact_files",
+                "input_bytes",
+                "file_bytes",
+                "nesting_depth",
+                "document_count",
+                "document_bytes",
+                "document_total_bytes"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "config_version",
+            "sources",
+            "limits"
+          ],
+          "additionalProperties": false
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "provenance": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "$ref": "https://reqspindle.invalid/schema/artifacts-0.1.schema.json#/$defs/sourceKey"
+                  },
+                  "namespaces": {
+                    "anyOf": [
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "pattern": "^[A-Z][A-Z0-9]*(?![\\s\\S])"
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "commit": {
+                    "anyOf": [
+                      {
+                        "$ref": "https://reqspindle.invalid/schema/artifacts-0.1.schema.json#/$defs/gitCommit"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "branch": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "revision_state": {
+                    "enum": [
+                      "branch",
+                      "detached",
+                      "unavailable"
+                    ]
+                  },
+                  "workspace": {
+                    "enum": [
+                      "clean",
+                      "dirty",
+                      "unknown"
+                    ]
+                  },
+                  "outcome": {
+                    "enum": [
+                      "complete",
+                      "invalid_input",
+                      "unavailable",
+                      "not_attempted"
+                    ]
+                  },
+                  "reason": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "artifacts": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "observed_artifacts": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "key",
+                  "namespaces",
+                  "commit",
+                  "branch",
+                  "revision_state",
+                  "workspace",
+                  "outcome",
+                  "reason",
+                  "artifacts",
+                  "observed_artifacts"
+                ],
+                "additionalProperties": false
+              },
+              "file_population_complete": {
+                "type": "boolean"
+              },
+              "files": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/$defs/path"
+                    },
+                    "state": {
+                      "enum": [
+                        "captured",
+                        "unavailable",
+                        "not_attempted"
+                      ]
+                    },
+                    "byte_count": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "digest": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "^sha256:[0-9a-f]{64}(?![\\s\\S])"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "reason": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "path",
+                    "state",
+                    "byte_count",
+                    "digest",
+                    "reason"
+                  ],
+                  "additionalProperties": false,
+                  "allOf": [
+                    {
+                      "if": {
+                        "properties": {
+                          "state": {
+                            "const": "captured"
+                          }
+                        }
+                      },
+                      "then": {
+                        "properties": {
+                          "byte_count": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "digest": {
+                            "type": "string",
+                            "pattern": "^sha256:[0-9a-f]{64}(?![\\s\\S])"
+                          },
+                          "reason": {
+                            "type": "null"
+                          }
+                        }
+                      },
+                      "else": {
+                        "properties": {
+                          "digest": {
+                            "type": "null"
+                          },
+                          "reason": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "required": [
+              "provenance",
+              "file_population_complete",
+              "files"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "documents": {
+          "type": "object",
+          "properties": {
+            "associated": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "source": {
+                    "$ref": "https://reqspindle.invalid/schema/artifacts-0.1.schema.json#/$defs/sourceKey"
+                  },
+                  "file": {
+                    "type": "object",
+                    "properties": {
+                      "path": {
+                        "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/$defs/path"
+                      },
+                      "state": {
+                        "enum": [
+                          "captured",
+                          "unavailable",
+                          "not_attempted"
+                        ]
+                      },
+                      "byte_count": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "digest": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "pattern": "^sha256:[0-9a-f]{64}(?![\\s\\S])"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "reason": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "path",
+                      "state",
+                      "byte_count",
+                      "digest",
+                      "reason"
+                    ],
+                    "additionalProperties": false,
+                    "allOf": [
+                      {
+                        "if": {
+                          "properties": {
+                            "state": {
+                              "const": "captured"
+                            }
+                          }
+                        },
+                        "then": {
+                          "properties": {
+                            "byte_count": {
+                              "type": "integer",
+                              "minimum": 0
+                            },
+                            "digest": {
+                              "type": "string",
+                              "pattern": "^sha256:[0-9a-f]{64}(?![\\s\\S])"
+                            },
+                            "reason": {
+                              "type": "null"
+                            }
+                          }
+                        },
+                        "else": {
+                          "properties": {
+                            "digest": {
+                              "type": "null"
+                            },
+                            "reason": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "source",
+                  "file"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "installed": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "kind": {
+                    "enum": [
+                      "guide",
+                      "schema"
+                    ]
+                  },
+                  "byte_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "digest": {
+                    "type": "string",
+                    "pattern": "^sha256:[0-9a-f]{64}(?![\\s\\S])"
+                  }
+                },
+                "required": [
+                  "key",
+                  "kind",
+                  "byte_count",
+                  "digest"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "associated",
+            "installed"
+          ],
+          "additionalProperties": false
+        },
+        "observation": {
+          "type": "object",
+          "properties": {
+            "collection_complete": {
+              "type": "boolean"
+            },
+            "integrity": {
+              "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/properties/integrity"
+            },
+            "evaluation_complete": {
+              "type": "boolean"
+            },
+            "status": {
+              "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/properties/status"
+            },
+            "policy_compliance": {
+              "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/properties/policy_compliance"
+            },
+            "summary": {
+              "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/properties/summary"
+            },
+            "dispositions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "source": {
+                    "anyOf": [
+                      {
+                        "$ref": "https://reqspindle.invalid/schema/artifacts-0.1.schema.json#/$defs/sourceKey"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "path": {
+                    "anyOf": [
+                      {
+                        "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/$defs/path"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "code",
+                  "source",
+                  "path"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "collection_complete",
+            "integrity",
+            "evaluation_complete",
+            "status",
+            "policy_compliance",
+            "summary",
+            "dispositions"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "snapshot_version",
+        "tool_version",
+        "project",
+        "context",
+        "configuration",
+        "sources",
+        "documents",
+        "observation"
+      ],
+      "additionalProperties": false
+    },
+    "EvaluationFacts": {
+      "type": "object",
+      "properties": {
+        "collection_complete": {
+          "const": true
+        },
+        "integrity": {
+          "const": "valid"
+        },
+        "evaluation_complete": {
+          "const": true
+        },
+        "status": {
+          "enum": [
+            "success",
+            "invalid"
+          ]
+        },
+        "policy_compliance": {
+          "enum": [
+            "compliant",
+            "compliant_with_waivers",
+            "non_compliant"
+          ]
+        },
+        "summary": {
+          "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/properties/summary"
+        },
+        "graph": {
+          "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/$defs/graph"
+        },
+        "coverage": {
+          "$ref": "https://reqspindle.invalid/planning/m4/facts.schema.json#/$defs/coverage"
+        },
+        "policy_sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "$ref": "https://reqspindle.invalid/schema/artifacts-0.1.schema.json#/$defs/sourceKey"
+              },
+              "effective_policies": {
+                "type": "array",
+                "items": {
+                  "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/properties/effective_policies/oneOf/0/items"
+                }
+              },
+              "waivers": {
+                "type": "array",
+                "items": {
+                  "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/properties/waivers/oneOf/0/items"
+                }
+              },
+              "results": {
+                "type": "array",
+                "items": {
+                  "$ref": "https://reqspindle.invalid/schema/report-0.4.schema.json#/properties/sources/items/properties/policy_results/oneOf/0/items"
+                }
+              },
+              "waiver_usage": {
+                "type": "array",
+                "items": {
+                  "$ref": "https://reqspindle.invalid/schema/report-0.4.schema.json#/properties/sources/items/properties/waiver_usage/oneOf/0/items"
+                }
+              }
+            },
+            "required": [
+              "source",
+              "effective_policies",
+              "waivers",
+              "results",
+              "waiver_usage"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "policy_diagnostics": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "subject": {
+                "$ref": "#/$defs/PolicySubject"
+              },
+              "severity": {
+                "enum": [
+                  "error",
+                  "warning",
+                  "info"
+                ]
+              },
+              "outcome": {
+                "enum": [
+                  "violated",
+                  "waived"
+                ]
+              }
+            },
+            "required": [
+              "subject",
+              "severity",
+              "outcome"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "blocking_identities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PolicySubject"
+          }
+        }
+      },
+      "required": [
+        "collection_complete",
+        "integrity",
+        "evaluation_complete",
+        "status",
+        "policy_compliance",
+        "summary",
+        "graph",
+        "coverage",
+        "policy_sources",
+        "policy_diagnostics",
+        "blocking_identities"
+      ],
+      "additionalProperties": false
+    },
+    "PreviewManifest": {
+      "type": "object",
+      "properties": {
+        "preview_version": {
+          "const": "0.1"
+        },
+        "tool_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "snapshot_id": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}(?![\\s\\S])"
+        },
+        "change_set_id": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}(?![\\s\\S])"
+        },
+        "authority": {
+          "$ref": "#/$defs/Authority"
+        },
+        "next_id_observation": {
+          "type": "object",
+          "properties": {
+            "complete": {
+              "const": true
+            },
+            "files": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "source": {
+                    "$ref": "https://reqspindle.invalid/schema/artifacts-0.1.schema.json#/$defs/sourceKey"
+                  },
+                  "path": {
+                    "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/$defs/path"
+                  },
+                  "digest": {
+                    "type": "string",
+                    "pattern": "^sha256:[0-9a-f]{64}(?![\\s\\S])"
+                  },
+                  "identity": {
+                    "$ref": "#/$defs/NativeIdentity"
+                  }
+                },
+                "required": [
+                  "source",
+                  "path",
+                  "digest",
+                  "identity"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "complete",
+            "files"
+          ],
+          "additionalProperties": false
+        },
+        "id_mapping": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^@[a-zA-Z0-9][a-zA-Z0-9_-]*(?![\\s\\S])",
+            "maxLength": 64
+          },
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9]*-[A-Z]+-(?:00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})(?![\\s\\S])"
+          }
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PlannedFile"
+          }
+        },
+        "artifacts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9]*-[A-Z]+-(?:00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})(?![\\s\\S])"
+              },
+              "source": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
+              },
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "operation": {
+                "enum": [
+                  "create",
+                  "update"
+                ]
+              },
+              "before": {
+                "anyOf": [
+                  {
+                    "$ref": "https://reqspindle.invalid/planning/m5-1/preview-0.1.schema.json#/$defs/artifactRecord"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "after": {
+                "$ref": "https://reqspindle.invalid/planning/m5-1/preview-0.1.schema.json#/$defs/artifactRecord"
+              }
+            },
+            "required": [
+              "id",
+              "source",
+              "path",
+              "operation",
+              "before",
+              "after"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "relationships": {
+          "type": "object",
+          "properties": {
+            "added": {
+              "type": "array",
+              "items": {
+                "$ref": "https://reqspindle.invalid/planning/m5-1/preview-0.1.schema.json#/$defs/edge"
+              }
+            },
+            "removed": {
+              "type": "array",
+              "items": {
+                "$ref": "https://reqspindle.invalid/planning/m5-1/preview-0.1.schema.json#/$defs/edge"
+              }
+            }
+          },
+          "required": [
+            "added",
+            "removed"
+          ],
+          "additionalProperties": false
+        },
+        "no_ops": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "operation_index": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "operation_index",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "reference_evaluation_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}(?![\\s\\S])"
+        },
+        "simulated_evaluation_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}(?![\\s\\S])"
+        },
+        "eligible": {
+          "const": true
+        }
+      },
+      "required": [
+        "preview_version",
+        "tool_version",
+        "snapshot_id",
+        "change_set_id",
+        "authority",
+        "next_id_observation",
+        "id_mapping",
+        "files",
+        "artifacts",
+        "relationships",
+        "no_ops",
+        "reference_evaluation_digest",
+        "simulated_evaluation_digest",
+        "eligible"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
