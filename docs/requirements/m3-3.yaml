@@ -41,7 +41,7 @@ artifacts:
     title: "Diagram image export"
     status: approved
     tags: [M3.3]
-    description: "The portal shall let the reader export a successfully rendered diagram as SVG or PNG without an external service. Each exported image shall represent the rendered diagram, remain usable independently of the portal, and comply with the diagram security restrictions."
+    description: "The portal shall let the reader export a supported, successfully rendered Mermaid diagram without image references as SVG or PNG without an external service. Each exported image shall represent the full rendered diagram, remain usable independently of the portal, and comply with the diagram security restrictions. Detected image-bearing diagrams and rejected or failed diagrams shall not be exportable; explain the unavailability to the reader."
     relationships:
       - {type: addresses, target: RSP-UC-018}
       - {type: allocated_to, target: RSP-CMP-008}
@@ -62,7 +62,7 @@ artifacts:
     title: "Safe and bounded diagram rendering"
     status: approved
     tags: [M3.3]
-    description: "ReqSpindle shall render Mermaid diagrams using the bundled engine's native strict security mode, protected security settings and native input-size and edge limits. Preserve the existing controlled Markdown and portal security boundaries, including the prohibition on automatic external retrieval. When the renderer rejects a diagram or reports a limit violation, apply the local failure behavior of RSP-REQ-342. No separate rendering isolation or custom diagram security subsystem is required."
+    description: "ReqSpindle shall render Mermaid diagrams using the bundled engine's native strict security mode, protected security settings and native input-size and edge limits. Preserve the existing controlled Markdown and portal security boundaries, including the prohibition on automatic external retrieval. When the renderer rejects a diagram or reports a limit violation, apply the local failure behavior of RSP-REQ-342. No separate rendering isolation or custom diagram security subsystem is required. Image references within Mermaid diagrams are unsupported; apply the limited same-origin retrieval exception in RSP-REQ-088. Identify image-bearing renderer output using a simple output check and prevent its export, preserving source and an explanatory local state. Check raw source length before invoking Mermaid and treat native limit or error results as failures, including replacement error diagrams returned without rejection. No exhaustive image-reference detection, custom parser or sanitizer is required."
     relationships:
       - {type: derives_from, target: RSP-REQ-088}
       - {type: addresses, target: RSP-UC-018}

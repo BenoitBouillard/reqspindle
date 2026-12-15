@@ -70,10 +70,13 @@ artifacts:
     level: acceptance
     description: "M3.3 acceptance procedure. Untrusted diagrams and resource limits."
     steps:
-      - "Exercise representative HTML/script and CSS injection attempts, configuration overrides, active links, external resource references and inputs at and beyond the selected native Mermaid limits. Observe network requests and existing portal content. Exercise several diagrams on one page and ordinary consultation following a reported failure."
-      - "Inspect representative SVG and PNG exports and open them independently of the portal; check for unauthorized active content and external resource retrieval. Attempt to export rejected content; verify that no export is produced."
+      - "Exercise representative HTML/script and CSS injection attempts, configuration overrides, active links, off-origin image references and same-origin PNG/SVG references. Observe requests and unrelated portal content; distinguish attempted/blocked requests from actual retrieval. Exercise multiple diagrams on one page and ordinary consultation after a failure."
+      - "Exercise raw source at and beyond the selected limit (including comment-heavy source), native edge limits and native error-result handling. Attempt to export rejected, failed and detected image-bearing diagrams."
+      - "Export representative supported reference-free diagrams as SVG and PNG, open independently of the portal and verify full faithful output, no unauthorized active content and no automatic resource dependencies. Retain the applicable ordinary Markdown raster and SVG rejection regressions."
     expected:
-      - "The selected native security settings remain enforced for the tested input. The tested diagrams do not introduce unauthorized active content, external retrieval or modifications of unrelated portal content. Native limit violations and reported rendering errors produce local explanatory states with accessible source. The tested exports contain no unauthorized active content or external dependencies. Normal page consultation and supported diagrams remain usable in the exercised scenarios. Rejected diagrams cannot be exported."
+      - "Protected native settings remain enforced; tested input does not introduce unauthorized active content, off-origin automatic retrieval or changes to unrelated portal content. Same-origin image retrieval during native Mermaid rendering is permitted by the narrow REQ-088 exception, but detected image-bearing output is marked unsupported, source and explanation remain accessible, and no SVG/PNG export is produced. Ordinary Markdown resource admission remains unchanged."
+      - "Raw source over the selected limit is rejected before Mermaid invocation; native limit violations and reported errors, including replacement error diagrams, produce local explanatory states with accessible source and no export. Normal page consultation and supported diagrams remain usable in the exercised scenarios."
+      - "Tested supported exports are faithful, independently usable and have no unauthorized active content or automatic resource dependencies."
     relationships:
       - {type: verifies, target: RSP-REQ-341}
       - {type: verifies, target: RSP-REQ-342}
