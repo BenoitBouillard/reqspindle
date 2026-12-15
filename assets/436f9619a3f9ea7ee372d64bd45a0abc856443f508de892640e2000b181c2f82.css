@@ -7,6 +7,16 @@
   --accent: light-dark(#0d568f, #a5d6ff);
   --line: light-dark(#d0dbe8, #52617a);
   --highlight: light-dark(#eaf3fb, #283c53);
+  /* Semantic marks and accessible text variants, independent of artifact types. */
+  --semantic-attention: light-dark(#b38600, #eab308);
+  --semantic-info: light-dark(#2563eb, #81adff);
+  --semantic-success: light-dark(#15803d, #4ade80);
+  --semantic-inactive: light-dark(#6b7280, #9ca3af);
+  --semantic-error: light-dark(#dc2626, #ff9292);
+  --semantic-attention-text: light-dark(#765800, #f8d86a);
+  --semantic-info-text: light-dark(#1d4ed8, #a9c7ff);
+  --semantic-error-text: light-dark(#b91c1c, #ffb1b1);
+  --semantic-inactive-text: light-dark(#4b5563, #c4cbd5);
   --header: #152238;
   --header-ink: #f2f6fd;
   font: 1rem/1.5 system-ui, sans-serif;
@@ -147,10 +157,10 @@ h1 { margin: 0 0 .85rem; font-size: clamp(1.6rem, 3vw, 2rem); }
   font-weight: 650;
   overflow-wrap: anywhere;
 }
-[data-diagnostic-tone="error"] { --diagnostic-ink: light-dark(#9e2433, #ffabb7); }
-[data-diagnostic-tone="warning"] { --diagnostic-ink: light-dark(#754a04, #f8cc77); }
-[data-diagnostic-tone="info"] { --diagnostic-ink: light-dark(#185d85, #9dd8fa); }
-[data-diagnostic-tone="waived"] { --diagnostic-ink: light-dark(#624387, #dbc1fb); }
+[data-diagnostic-tone="error"] { --diagnostic-ink: var(--semantic-error-text); }
+[data-diagnostic-tone="warning"] { --diagnostic-ink: var(--semantic-attention-text); }
+[data-diagnostic-tone="info"] { --diagnostic-ink: var(--semantic-info-text); }
+[data-diagnostic-tone="waived"] { --diagnostic-ink: var(--semantic-inactive-text); }
 .diagnostic-label { color: var(--diagnostic-ink, var(--ink)); font-weight: 650; }
 .facts [data-diagnostic-tone] dd { color: var(--diagnostic-ink); font-weight: 700; }
 .dashboard-health .facts dd { font-variant-numeric: tabular-nums; }
@@ -230,10 +240,10 @@ nav [aria-current] { font-weight: 700; text-decoration-thickness: .14em; }
   background: var(--lifecycle-color);
 }
 .lifecycle-bar rect { fill: var(--lifecycle-color); }
-.lifecycle-draft { --lifecycle-color: light-dark(#60748c, #9fb3ca); }
-.lifecycle-in_review { --lifecycle-color: light-dark(#986227, #e0aa63); }
-.lifecycle-approved { --lifecycle-color: light-dark(#187466, #70c5b6); }
-.lifecycle-obsolete { --lifecycle-color: light-dark(#735891, #bba2d9); }
+.lifecycle-draft { --lifecycle-color: var(--semantic-attention); }
+.lifecycle-in_review { --lifecycle-color: var(--semantic-info); }
+.lifecycle-approved { --lifecycle-color: var(--semantic-success); }
+.lifecycle-obsolete { --lifecycle-color: var(--semantic-inactive); }
 .dashboard-health-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem; }
 .dashboard-health-heading h2 { margin: 0; }
 .dashboard-health .facts {
@@ -695,3 +705,13 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
   min-inline-size: 8rem;
   vertical-align: top;
 }
+
+/* Authored diagrams share the portal controls; their SVG is native Mermaid output. */
+.mermaid-diagram { border: 1px solid var(--line); border-radius: .5rem; padding: .75rem; margin-block: 1rem; min-width: 0; }
+.diagram-controls { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.diagram-viewport { overflow: hidden; min-height: 8rem; max-height: 65vh; touch-action: none; cursor: grab; }
+.diagram-drawing { transform-origin: center; width: 100%; }
+.diagram-drawing > svg { display: block; margin-inline: auto; max-width: 100%; height: auto; }
+.diagram-source pre { white-space: pre; overflow: auto; }
+.diagram-dialog { width: 100vw; height: 100vh; max-width: 100vw; max-height: 100vh; box-sizing: border-box; }
+.diagram-dialog .diagram-viewport { max-height: 78vh; }
