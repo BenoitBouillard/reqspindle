@@ -28,3 +28,7 @@ Use existing local supported Python on a suitable machine, Chrome only for appli
 ## Completion gates
 
 Independent implementation review and correction, explicit owner acceptance, separate merge/release/publication authorization, version v0.5.1 planned not guaranteed. No production implementation, acceptance, merge or release authorization from this document. Keep prompts narrow: one feasibility/validation handoff, focused work packages after authorization, evidence summaries rather than repeated full context. No automatic release on tests passing.
+
+## Feasibility evidence and remaining gate
+
+See [design feasibility record](../reviews/m5-1-design-feasibility.md). Engineering validation and reported standalone evaluator/SDK/real-client feasibility are established for the tested revision; S1 and D1 corrections are recorded. Use full diagnostic populations, deep isolated observations, strict quoted-string PyYAML candidate, and tested SDK 1.x API as proposed integration refinements. N1 requires explicit owner disposition before approving architecture or authorizing implementation. Metadata handling, existing-parent scope and safe native mechanisms remain open. Do not schedule full regression or product acceptance before implementation. Reuse unaffected evidence, and execute only affected conformance/native checks after correction as required.
