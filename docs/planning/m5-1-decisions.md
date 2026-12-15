@@ -265,11 +265,15 @@ See [revision-bound validation and feasibility record](../reviews/m5-1-design-fe
 | M5.1-A51 | Reuse PyYAML with explicit string representation and strict reparse; preserve unrelated authored values and exact no-op bytes. |
 | M5.1-A52 | Use official Python MCP SDK 1.26.0 as initial compatibility reference and Claude Desktop as first general-purpose acceptance client; no provider dependency. |
 
-See [proposed concurrency specification amendment](../reviews/m5-1-concurrency-amendment.md) and [independent design review packet](../reviews/m5-1-design-review-candidate.md). A49 resolves the design direction, not the formal functional baseline or verification of native guarantees. REQ-329, REQ-331 and TST-314 amendments are proposed, not applied; REQ-330/332 and TST-313 remain unchanged. No implementation authorization.
+See [proposed concurrency specification amendment](../reviews/m5-1-concurrency-amendment.md) and [independent design review packet](../reviews/m5-1-design-review-candidate.md). A49 resolves the design direction, not the formal functional baseline or verification of native guarantees. The original proposal covered REQ-329/331 and TST-314; the revised proposal now covers REQ-329/330/331 and TST-307/314, none applied. REQ-332 and TST-313 remain unchanged. No implementation authorization.
 
 ## Independent design review round one
 
 Verdict CORRECTIONS_REQUIRED at 3843ef371b499f5b1463915b43f010c8e1511b1c. See [response](../reviews/m5-1-design-round-1-response.md) and [revised proposed amendment](../reviews/m5-1-concurrency-amendment.md). Proposed corrections cover H1–H3/M1–M4/L1–L2. The A49 proposal now includes REQ-329/330/331 and TST-307/314; none applied. Global per-user apply coordination, bounded fail-closed discovery and initial metadata restriction are proposed design refinements, not additional owner decisions. Corrected schema vectors and bounded Linux feasibility remain before implementation authorization. Targeted independent re-review and explicit amendment approval remain outstanding.
+
+## Independent design review round two
+
+CORRECTIONS_REQUIRED at d6d56f550f0d45ac7659672440b4979d95dd4044: five round-one findings closed, four residual contract corrections. See [round-two response](../reviews/m5-1-design-round-2-response.md). The reviewer confirmed the normative scope REQ-329/330/331 and TST-307/314; the TST-307 wording alone is reconciled with TST-314. Private target observations, transfer-role lifecycle, aborted_before_mutation terminal state and exact private Git observation binding are design refinements for independent review, not new owner-approved decisions. Corrected conformance and Linux-native feasibility gates remain pending. No approved record modified or implementation authorized.
 
 ## Remaining definition
 

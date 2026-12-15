@@ -1215,6 +1215,13 @@
         },
         "expected_post_observation": {
           "$ref": "#/$defs/ExpectedPostObservation"
+        },
+        "reference_git_observations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/GitObservation"
+          },
+          "minItems": 1
         }
       },
       "required": [
@@ -1232,7 +1239,8 @@
         "reference_evaluation_digest",
         "simulated_evaluation_digest",
         "eligible",
-        "expected_post_observation"
+        "expected_post_observation",
+        "reference_git_observations"
       ],
       "additionalProperties": false
     },
@@ -1308,7 +1316,10 @@
                     "clean",
                     "dirty"
                   ]
-                }
+                },
+                "minItems": 1,
+                "maxItems": 1,
+                "uniqueItems": true
               },
               "reason": {
                 "enum": [
@@ -1324,13 +1335,194 @@
             ],
             "additionalProperties": false
           }
+        },
+        "git_observations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/GitObservation"
+          },
+          "minItems": 1
         }
       },
       "required": [
         "snapshot",
         "next_id_observation",
         "unchanged_authority",
-        "workspace_expectations"
+        "workspace_expectations",
+        "git_observations"
+      ],
+      "additionalProperties": false
+    },
+    "GitIndexEntry": {
+      "type": "object",
+      "properties": {
+        "path_hex": {
+          "type": "string",
+          "pattern": "^(?:[0-9a-f]{2})+(?![\\s\\S])"
+        },
+        "mode": {
+          "type": "string",
+          "pattern": "^[0-7]{6}(?![\\s\\S])"
+        },
+        "object_id": {
+          "type": "string",
+          "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})(?![\\s\\S])"
+        },
+        "stage": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        }
+      },
+      "required": [
+        "path_hex",
+        "mode",
+        "object_id",
+        "stage"
+      ],
+      "additionalProperties": false
+    },
+    "GitIndexFlag": {
+      "type": "object",
+      "properties": {
+        "path_hex": {
+          "type": "string",
+          "pattern": "^(?:[0-9a-f]{2})+(?![\\s\\S])"
+        },
+        "flag": {
+          "type": "string",
+          "pattern": "^[A-Za-z](?![\\s\\S])"
+        }
+      },
+      "required": [
+        "path_hex",
+        "flag"
+      ],
+      "additionalProperties": false
+    },
+    "GitStatusEntry": {
+      "type": "object",
+      "properties": {
+        "path_hex": {
+          "type": "string",
+          "pattern": "^(?:[0-9a-f]{2})+(?![\\s\\S])"
+        },
+        "index_status": {
+          "type": "string",
+          "pattern": "^[ MADRCUT?!](?![\\s\\S])"
+        },
+        "worktree_status": {
+          "type": "string",
+          "pattern": "^[ MADRCUT?!](?![\\s\\S])"
+        }
+      },
+      "required": [
+        "path_hex",
+        "index_status",
+        "worktree_status"
+      ],
+      "additionalProperties": false
+    },
+    "GitEligibilityEntry": {
+      "type": "object",
+      "properties": {
+        "path_hex": {
+          "type": "string",
+          "pattern": "^(?:[0-9a-f]{2})+(?![\\s\\S])"
+        },
+        "state": {
+          "enum": [
+            "tracked",
+            "unignored_untracked",
+            "ignored_untracked",
+            "absent"
+          ]
+        }
+      },
+      "required": [
+        "path_hex",
+        "state"
+      ],
+      "additionalProperties": false
+    },
+    "GitObservation": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "$ref": "https://reqspindle.invalid/schema/artifacts-0.1.schema.json#/$defs/sourceKey"
+        },
+        "index_digest": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}(?![\\s\\S])"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "index_entries": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/GitIndexEntry"
+          }
+        },
+        "index_flags": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/GitIndexFlag"
+          }
+        },
+        "status_entries": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/GitStatusEntry"
+          }
+        },
+        "tracked_paths": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(?:[0-9a-f]{2})+(?![\\s\\S])"
+          },
+          "uniqueItems": true
+        },
+        "unignored_untracked_paths": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(?:[0-9a-f]{2})+(?![\\s\\S])"
+          },
+          "uniqueItems": true
+        },
+        "watched_eligibility": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/GitEligibilityEntry"
+          }
+        },
+        "supplemental_changed": {
+          "type": "boolean"
+        },
+        "workspace": {
+          "enum": [
+            "clean",
+            "dirty"
+          ]
+        }
+      },
+      "required": [
+        "source",
+        "index_digest",
+        "index_entries",
+        "index_flags",
+        "status_entries",
+        "tracked_paths",
+        "unignored_untracked_paths",
+        "watched_eligibility",
+        "supplemental_changed",
+        "workspace"
       ],
       "additionalProperties": false
     }

@@ -41,7 +41,8 @@
             "restoring",
             "applied",
             "restored",
-            "recovery_required"
+            "recovery_required",
+            "aborted_before_mutation"
           ]
         },
         "files": {
@@ -115,6 +116,33 @@
                   "type": "string",
                   "pattern": "^op-[0-9]{6}(?![\\s\\S])"
                 }
+              },
+              "target_location_state": {
+                "enum": [
+                  "verified",
+                  "absent",
+                  "unknown"
+                ]
+              },
+              "target_observed_location": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/OperationalLocation"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "target_observed_identity": {
+                "anyOf": [
+                  {
+                    "$ref": "https://reqspindle.invalid/planning/m5-1/identity-manifests-0.1.schema.json#/$defs/NativeIdentity"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
               }
             },
             "required": [
@@ -127,7 +155,10 @@
               "after_blob",
               "observed_written",
               "phase",
-              "operational_objects"
+              "operational_objects",
+              "target_location_state",
+              "target_observed_location",
+              "target_observed_identity"
             ],
             "additionalProperties": false,
             "allOf": [
@@ -151,6 +182,35 @@
                     "before_blob": {
                       "type": "string",
                       "pattern": "^before/[0-9]{6}\\.bin(?![\\s\\S])"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "target_location_state": {
+                      "const": "verified"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "target_observed_location": {
+                      "type": "object"
+                    },
+                    "target_observed_identity": {
+                      "type": "object"
+                    }
+                  }
+                },
+                "else": {
+                  "properties": {
+                    "target_observed_location": {
+                      "type": "null"
+                    },
+                    "target_observed_identity": {
+                      "type": "null"
                     }
                   }
                 }
@@ -208,7 +268,10 @@
                   "quarantine_intent",
                   "quarantined",
                   "exchange_intent",
-                  "exchanged"
+                  "exchanged",
+                  "target_transferred",
+                  "target_observed",
+                  "aborted_before_mutation"
                 ]
               },
               "reason": {
@@ -231,6 +294,17 @@
                     "type": "null"
                   }
                 ]
+              },
+              "related_object_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^op-[0-9]{6}(?![\\s\\S])"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
               }
             },
             "required": [
@@ -238,7 +312,8 @@
               "ordinal",
               "event",
               "reason",
-              "object_id"
+              "object_id",
+              "related_object_id"
             ],
             "additionalProperties": false
           }
@@ -252,7 +327,8 @@
                   "enum": [
                     "applied",
                     "restored",
-                    "recovery_required"
+                    "recovery_required",
+                    "aborted_before_mutation"
                   ]
                 },
                 "reason": {
@@ -318,7 +394,8 @@
                 "enum": [
                   "applied",
                   "restored",
-                  "recovery_required"
+                  "recovery_required",
+                  "aborted_before_mutation"
                 ]
               }
             }
@@ -334,6 +411,242 @@
             "properties": {
               "disposition": {
                 "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "applied"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "disposition": {
+                "properties": {
+                  "outcome": {
+                    "const": "applied"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "restored"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "disposition": {
+                "properties": {
+                  "outcome": {
+                    "const": "restored"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "recovery_required"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "disposition": {
+                "properties": {
+                  "outcome": {
+                    "const": "recovery_required"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "aborted_before_mutation"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "disposition": {
+                "properties": {
+                  "outcome": {
+                    "const": "aborted_before_mutation"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "applied"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "project_mutation": {
+                "const": "occurred"
+              },
+              "files": {
+                "items": {
+                  "properties": {
+                    "phase": {
+                      "const": "written"
+                    },
+                    "target_location_state": {
+                      "const": "verified"
+                    },
+                    "observed_written": {
+                      "type": "object"
+                    }
+                  }
+                }
+              },
+              "operational_objects": {
+                "items": {
+                  "properties": {
+                    "state": {
+                      "enum": [
+                        "removed",
+                        "transferred"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "restored"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "project_mutation": {
+                "enum": [
+                  "possible",
+                  "occurred"
+                ]
+              },
+              "files": {
+                "items": {
+                  "properties": {
+                    "phase": {
+                      "enum": [
+                        "restored",
+                        "not_attempted",
+                        "prepared"
+                      ]
+                    },
+                    "target_location_state": {
+                      "enum": [
+                        "verified",
+                        "absent"
+                      ]
+                    }
+                  }
+                }
+              },
+              "operational_objects": {
+                "items": {
+                  "properties": {
+                    "state": {
+                      "enum": [
+                        "removed",
+                        "transferred",
+                        "intended"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "aborted_before_mutation"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "project_mutation": {
+                "const": "none"
+              },
+              "files": {
+                "items": {
+                  "properties": {
+                    "phase": {
+                      "enum": [
+                        "prepared",
+                        "not_attempted"
+                      ]
+                    },
+                    "observed_written": {
+                      "type": "null"
+                    }
+                  }
+                }
+              },
+              "operational_objects": {
+                "items": {
+                  "properties": {
+                    "state": {
+                      "const": "intended"
+                    },
+                    "identity": {
+                      "type": "null"
+                    },
+                    "location_state": {
+                      "enum": [
+                        "absent",
+                        "unknown"
+                      ]
+                    }
+                  }
+                }
+              },
+              "progress": {
+                "items": {
+                  "properties": {
+                    "event": {
+                      "enum": [
+                        "prepared",
+                        "aborted_before_mutation",
+                        "terminal"
+                      ]
+                    }
+                  }
+                }
               }
             }
           }
@@ -395,7 +708,8 @@
                   "retained",
                   "reconciled",
                   "removed",
-                  "preserved_elsewhere"
+                  "preserved_elsewhere",
+                  "transferred_to_target"
                 ]
               },
               "observed_digest": {
@@ -449,7 +763,19 @@
                 "enum": [
                   "verified",
                   "absent",
-                  "unknown"
+                  "unknown",
+                  "transferred"
+                ]
+              },
+              "target_ordinal": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
                 ]
               }
             },
@@ -463,7 +789,8 @@
               "reason",
               "object_id",
               "actual_location",
-              "location_state"
+              "location_state",
+              "target_ordinal"
             ],
             "additionalProperties": false,
             "allOf": [
@@ -510,6 +837,84 @@
                   "properties": {
                     "actual_location": {
                       "type": "null"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "kind": {
+                      "const": "target"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "target_ordinal": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "location_state": {
+                      "enum": [
+                        "verified",
+                        "absent"
+                      ]
+                    },
+                    "resolution": {
+                      "enum": [
+                        "original_confirmed",
+                        "retained",
+                        "reconciled",
+                        "removed",
+                        "preserved_elsewhere"
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "resolution": {
+                      "const": "transferred_to_target"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "kind": {
+                      "const": "staged"
+                    },
+                    "target_ordinal": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "object_id": {
+                      "type": "string",
+                      "pattern": "^op-[0-9]{6}(?![\\s\\S])"
+                    },
+                    "location_state": {
+                      "const": "transferred"
+                    },
+                    "actual_location": {
+                      "type": "null"
+                    },
+                    "observed_digest": {
+                      "type": "null"
+                    },
+                    "preserved_copy": {
+                      "type": "null"
+                    }
+                  }
+                },
+                "else": {
+                  "properties": {
+                    "location_state": {
+                      "enum": [
+                        "verified",
+                        "absent"
+                      ]
                     }
                   }
                 }
@@ -662,7 +1067,8 @@
           "enum": [
             "verified",
             "unknown",
-            "absent"
+            "absent",
+            "transferred"
           ]
         },
         "identity": {
@@ -701,7 +1107,19 @@
             "intended",
             "present",
             "removed",
-            "uncertain"
+            "uncertain",
+            "transferred"
+          ]
+        },
+        "transferred_to_target": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
           ]
         }
       },
@@ -715,7 +1133,8 @@
         "identity",
         "expected_identity",
         "digest",
-        "state"
+        "state",
+        "transferred_to_target"
       ],
       "additionalProperties": false,
       "allOf": [
@@ -759,6 +1178,97 @@
             "properties": {
               "digest": {
                 "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "transferred"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "kind": {
+                "const": "staged"
+              },
+              "location_state": {
+                "const": "transferred"
+              },
+              "observed_location": {
+                "type": "null"
+              },
+              "identity": {
+                "type": "object"
+              },
+              "transferred_to_target": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "location_state": {
+                "enum": [
+                  "verified",
+                  "unknown",
+                  "absent"
+                ]
+              },
+              "transferred_to_target": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "removed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "location_state": {
+                "const": "absent"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "present"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "location_state": {
+                "const": "verified"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "uncertain"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "location_state": {
+                "const": "unknown"
               }
             }
           }

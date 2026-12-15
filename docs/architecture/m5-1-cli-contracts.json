@@ -613,6 +613,69 @@
               }
             }
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "applied"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "recovery": {
+                "properties": {
+                  "project_mutation": {
+                    "const": "occurred"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "no_changes"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "recovery": {
+                "properties": {
+                  "project_mutation": {
+                    "const": "none"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "restored"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "recovery": {
+                "properties": {
+                  "project_mutation": {
+                    "enum": [
+                      "possible",
+                      "occurred"
+                    ]
+                  }
+                }
+              }
+            }
+          }
         }
       ]
     }
