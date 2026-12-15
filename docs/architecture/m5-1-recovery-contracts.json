@@ -1,0 +1,518 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reqspindle.invalid/planning/m5-1/recovery-0.1.schema.json",
+  "title": "Draft private recovery contracts",
+  "description": "Journal and explicit operator resolution. Schema validity is not proof of durable writes, path safety or completed recovery. Verify all identities, digest references, event ordering and coverage of potentially affected paths.",
+  "$defs": {
+    "journal": {
+      "type": "object",
+      "properties": {
+        "journal_version": {
+          "const": "0.1"
+        },
+        "transaction_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}(?![\\s\\S])"
+        },
+        "tool_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "preview_id": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}(?![\\s\\S])"
+        },
+        "snapshot_id": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}(?![\\s\\S])"
+        },
+        "change_set_id": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}(?![\\s\\S])"
+        },
+        "authority": {
+          "$ref": "https://reqspindle.invalid/planning/m5-1/identity-manifests-0.1.schema.json#/$defs/Authority"
+        },
+        "state": {
+          "enum": [
+            "prepared",
+            "applying",
+            "validating",
+            "restoring",
+            "applied",
+            "restored",
+            "recovery_required"
+          ]
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "ordinal": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "source": {
+                "$ref": "https://reqspindle.invalid/schema/artifacts-0.1.schema.json#/$defs/sourceKey"
+              },
+              "path": {
+                "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/$defs/path"
+              },
+              "before": {
+                "anyOf": [
+                  {
+                    "$ref": "https://reqspindle.invalid/planning/m5-1/identity-manifests-0.1.schema.json#/$defs/PreState"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "before_blob": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^(before|after)/[0-9]{6}\\.bin(?![\\s\\S])"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "after": {
+                "$ref": "https://reqspindle.invalid/planning/m5-1/identity-manifests-0.1.schema.json#/$defs/AfterState"
+              },
+              "after_blob": {
+                "type": "string",
+                "pattern": "^after/[0-9]{6}\\.bin(?![\\s\\S])"
+              },
+              "observed_written": {
+                "anyOf": [
+                  {
+                    "$ref": "https://reqspindle.invalid/planning/m5-1/identity-manifests-0.1.schema.json#/$defs/PreState"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "phase": {
+                "enum": [
+                  "prepared",
+                  "write_intent",
+                  "written",
+                  "restore_intent",
+                  "restored",
+                  "conflict",
+                  "uncertain",
+                  "not_attempted"
+                ]
+              },
+              "staging": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/$defs/path"
+                    },
+                    "kind": {
+                      "enum": [
+                        "staged",
+                        "displaced",
+                        "quarantine"
+                      ]
+                    },
+                    "identity": {
+                      "anyOf": [
+                        {
+                          "$ref": "https://reqspindle.invalid/planning/m5-1/identity-manifests-0.1.schema.json#/$defs/NativeIdentity"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "digest": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "^sha256:[0-9a-f]{64}(?![\\s\\S])"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "state": {
+                      "enum": [
+                        "intended",
+                        "present",
+                        "removed",
+                        "uncertain"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "path",
+                    "kind",
+                    "identity",
+                    "digest",
+                    "state"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "ordinal",
+              "source",
+              "path",
+              "before",
+              "before_blob",
+              "after",
+              "after_blob",
+              "observed_written",
+              "phase",
+              "staging"
+            ],
+            "additionalProperties": false,
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "before": {
+                      "type": "null"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "before_blob": {
+                      "type": "null"
+                    }
+                  }
+                },
+                "else": {
+                  "properties": {
+                    "before_blob": {
+                      "type": "string",
+                      "pattern": "^before/[0-9]{6}\\.bin(?![\\s\\S])"
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "minItems": 1
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "progress": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "sequence": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "ordinal": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "event": {
+                "enum": [
+                  "prepared",
+                  "stage_intent",
+                  "staged",
+                  "write_intent",
+                  "written",
+                  "validate_intent",
+                  "validated",
+                  "restore_intent",
+                  "restored",
+                  "cleanup_intent",
+                  "cleaned",
+                  "conflict",
+                  "uncertain",
+                  "terminal"
+                ]
+              },
+              "reason": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "sequence",
+              "ordinal",
+              "event",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "disposition": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "outcome": {
+                  "enum": [
+                    "applied",
+                    "restored",
+                    "recovery_required"
+                  ]
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "evidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "required": [
+                "outcome",
+                "reason",
+                "evidence"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "journal_version",
+        "transaction_id",
+        "tool_version",
+        "preview_id",
+        "snapshot_id",
+        "change_set_id",
+        "authority",
+        "state",
+        "files",
+        "sequence",
+        "progress",
+        "disposition"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "enum": [
+                  "applied",
+                  "restored",
+                  "recovery_required"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "disposition": {
+                "type": "object"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "disposition": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "resolution": {
+      "type": "object",
+      "properties": {
+        "resolution_version": {
+          "const": "0.1"
+        },
+        "transaction_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}(?![\\s\\S])"
+        },
+        "preview_id": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}(?![\\s\\S])"
+        },
+        "journal_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}(?![\\s\\S])"
+        },
+        "disposition": {
+          "const": "manual_resolved"
+        },
+        "operator_decision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "paths": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "$ref": "https://reqspindle.invalid/schema/artifacts-0.1.schema.json#/$defs/sourceKey"
+              },
+              "path": {
+                "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/$defs/path"
+              },
+              "kind": {
+                "enum": [
+                  "target",
+                  "staging",
+                  "displaced",
+                  "quarantine"
+                ]
+              },
+              "resolution": {
+                "enum": [
+                  "original_confirmed",
+                  "retained",
+                  "reconciled",
+                  "removed",
+                  "preserved_elsewhere"
+                ]
+              },
+              "observed_digest": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^sha256:[0-9a-f]{64}(?![\\s\\S])"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "preserved_copy": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "source",
+              "path",
+              "kind",
+              "resolution",
+              "observed_digest",
+              "preserved_copy",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "unresolved_paths": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "$ref": "https://reqspindle.invalid/schema/artifacts-0.1.schema.json#/$defs/sourceKey"
+              },
+              "path": {
+                "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/$defs/path"
+              }
+            },
+            "required": [
+              "source",
+              "path"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 0
+        },
+        "validation": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/properties/status"
+            },
+            "integrity": {
+              "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/properties/integrity"
+            },
+            "evaluation_complete": {
+              "type": "boolean"
+            },
+            "report_digest": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^sha256:[0-9a-f]{64}(?![\\s\\S])"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "status",
+            "integrity",
+            "evaluation_complete",
+            "report_digest"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "resolution_version",
+        "transaction_id",
+        "preview_id",
+        "journal_digest",
+        "disposition",
+        "operator_decision",
+        "rationale",
+        "paths",
+        "unresolved_paths",
+        "validation"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

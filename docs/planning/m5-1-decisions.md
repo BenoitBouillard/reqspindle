@@ -240,9 +240,17 @@ Owner authorization (verbatim):
 
 See [writing and recovery design](../architecture/m5-1-writing-recovery.md) and [draft implementation plan](m5-1-implementation-plan.md). The native candidates, private state details, manual receipt and work-package sequencing are reviewable design refinements. No implementation authorization or native feasibility evidence.
 
+## Implementation organization and contract consolidation
+
+On 2026-12-15 the owner confirmed the six work packages and requested consolidation and a single Codex feasibility/validation intervention.
+
+> Je valide l'organisation du plan d'implémentation en six Work Packages. Consolide les contrats et schémas JSON restants, puis prépare une intervention unique de Codex pour la validation déterministe et les expérimentations de faisabilité.
+
+See [implementation plan](m5-1-implementation-plan.md) and [consolidation note](../architecture/m5-1-contract-consolidation.md). Work-package organization is agreed; detailed design/plan approval and implementation authorization remain separate. No feasibility result is claimed.
+
 ## Remaining definition
 
-The functional direction D01–D30 is agreed. Round-one corrections passed reported deterministic validation and targeted independent review. The owner formally approved the functional specification and authorized promotion of 69 artifacts in [the approval record](../reviews/m5-1-specification-approval.md). Architecture direction A01–A48 is agreed; component and interface definitions remain draft. Detailed allocations are approved and integrated; MCP wire, Change Set syntax, identity, preview, CLI and writing/recovery designs are recorded as draft, together with a proposed implementation plan. Exact nested schema composition, identity normalization, journal/receipt schema, limit calibration, native feasibility and independent design/plan review remain outstanding. Confirm actual local MCP client compatibility before implementation authorization. Architecture approval and implementation authorization remain separate.
+The functional direction D01–D30 is agreed. Round-one corrections passed reported deterministic validation and targeted independent review. The owner formally approved the functional specification and authorized promotion of 69 artifacts in [the approval record](../reviews/m5-1-specification-approval.md). Architecture direction A01–A48 is agreed; component and interface definitions remain draft. Detailed allocations are approved and integrated; MCP wire, Change Set syntax, identity, preview, CLI and writing/recovery designs are recorded as draft, together with a proposed implementation plan. Contract schemas and normalization are consolidated as draft; executable schema checks, limit calibration, native/client feasibility and independent design/plan review remain outstanding. Confirm actual local MCP client compatibility before implementation authorization. Architecture approval and implementation authorization remain separate.
 
 Reuse the existing engineering model, validation rules and policies, M4 coverage semantics and M5 federation contract. The new actor, use cases, requirements and acceptance cases have definitive IDs and are approved; the six new architecture artifacts remain draft pending architecture review and approval. The detailed commands, schemas and implementation techniques remain proposals until reviewed and approved.
 
