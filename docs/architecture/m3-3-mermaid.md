@@ -1,6 +1,6 @@
 # M3.3 Mermaid rendering — technical design proposal
 
-Status: specification amendment approved; technical design ready for implementation planning following independent review. F-01 and F-02 must be resolved before implementation authorization. See the [security amendment approval](../reviews/m3-3-security-amendment-approval.md).
+Status: initial specification amendment approved; subsequent feasibility checks F-01 and F-02 failed against that contract. The owner agreed to a narrower supported diagram scope; exact further amendments and the draft implementation plan are in [m3-3-implementation-plan.md](../planning/m3-3-implementation-plan.md), pending targeted review and explicit approval. Implementation remains unauthorized. See the [security amendment approval](../reviews/m3-3-security-amendment-approval.md).
 
 Approved functional baseline: `c27e29091b86e7177cf56f5e90765a1b51d09cfa`. See [functional decisions](../planning/m3-3-decisions.md), [specification approval](../reviews/m3-3-specification-approval.md), RSP-REQ-338–344 and RSP-TST-319–324. The owner reported validation of the clean, synchronized worktree at this baseline on 2026-12-15: 38 files, 613 artifacts, zero diagnostics, valid integrity, compliant policies and complete evaluation. No new implementation tests were executed.
 
