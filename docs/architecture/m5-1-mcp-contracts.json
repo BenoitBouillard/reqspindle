@@ -9,7 +9,7 @@
       "properties": {
         "id": {
           "type": "string",
-          "pattern": "^[A-Z][A-Z0-9]*-(ACT|UC|REQ|CMP|IFC|TST|EXE|RSK|ADR|REL)-(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})$"
+          "pattern": "^[A-Z][A-Z0-9]*-(ACT|UC|REQ|CMP|IFC|TST|EXE|RSK|ADR|REL)-(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})(?![\\s\\S])"
         },
         "type": {
           "enum": [
@@ -38,7 +38,7 @@
         },
         "source": {
           "type": "string",
-          "pattern": "^[a-z][a-z0-9-]*$"
+          "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
         }
       },
       "required": [
@@ -55,7 +55,7 @@
       "properties": {
         "source_id": {
           "type": "string",
-          "pattern": "^[A-Z][A-Z0-9]*-(ACT|UC|REQ|CMP|IFC|TST|EXE|RSK|ADR|REL)-(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})$"
+          "pattern": "^[A-Z][A-Z0-9]*-(ACT|UC|REQ|CMP|IFC|TST|EXE|RSK|ADR|REL)-(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})(?![\\s\\S])"
         },
         "type": {
           "enum": [
@@ -72,7 +72,7 @@
         },
         "target_id": {
           "type": "string",
-          "pattern": "^[A-Z][A-Z0-9]*-(ACT|UC|REQ|CMP|IFC|TST|EXE|RSK|ADR|REL)-(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})$"
+          "pattern": "^[A-Z][A-Z0-9]*-(ACT|UC|REQ|CMP|IFC|TST|EXE|RSK|ADR|REL)-(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})(?![\\s\\S])"
         },
         "distance": {
           "type": "integer",
@@ -134,7 +134,7 @@
           "anyOf": [
             {
               "type": "string",
-              "pattern": "^[a-z][a-z0-9-]*$"
+              "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
             },
             {
               "type": "null"
@@ -160,7 +160,7 @@
       "properties": {
         "expected_snapshot_id": {
           "type": "string",
-          "pattern": "^sha256:[a-f0-9]{64}$"
+          "pattern": "^sha256:[a-f0-9]{64}(?![\\s\\S])"
         }
       },
       "required": [],
@@ -193,7 +193,7 @@
               "anyOf": [
                 {
                   "type": "string",
-                  "pattern": "^sha256:[a-f0-9]{64}$"
+                  "pattern": "^sha256:[a-f0-9]{64}(?![\\s\\S])"
                 },
                 {
                   "type": "null"
@@ -257,7 +257,7 @@
                   "type": "array",
                   "items": {
                     "type": "string",
-                    "pattern": "^[a-z][a-z0-9-]*$"
+                    "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
                   }
                 },
                 {
@@ -564,7 +564,7 @@
       "properties": {
         "expected_snapshot_id": {
           "type": "string",
-          "pattern": "^sha256:[a-f0-9]{64}$"
+          "pattern": "^sha256:[a-f0-9]{64}(?![\\s\\S])"
         },
         "query": {
           "type": "string"
@@ -576,7 +576,7 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "pattern": "^[A-Z][A-Z0-9]*-(ACT|UC|REQ|CMP|IFC|TST|EXE|RSK|ADR|REL)-(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})$"
+                "pattern": "^[A-Z][A-Z0-9]*-(ACT|UC|REQ|CMP|IFC|TST|EXE|RSK|ADR|REL)-(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})(?![\\s\\S])"
               }
             },
             "type": {
@@ -611,21 +611,21 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "pattern": "^[A-Z][A-Z0-9]*$"
+                "pattern": "^[A-Z][A-Z0-9]*(?![\\s\\S])"
               }
             },
             "source": {
               "type": "array",
               "items": {
                 "type": "string",
-                "pattern": "^[a-z][a-z0-9-]*$"
+                "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
               }
             },
             "milestone": {
               "type": "array",
               "items": {
                 "type": "string",
-                "pattern": "^M[1-9][0-9]*$"
+                "pattern": "^M[1-9][0-9]*(?![\\s\\S])"
               }
             },
             "tag": {
@@ -679,7 +679,7 @@
               "anyOf": [
                 {
                   "type": "string",
-                  "pattern": "^sha256:[a-f0-9]{64}$"
+                  "pattern": "^sha256:[a-f0-9]{64}(?![\\s\\S])"
                 },
                 {
                   "type": "null"
@@ -743,7 +743,7 @@
                   "type": "array",
                   "items": {
                     "type": "string",
-                    "pattern": "^[a-z][a-z0-9-]*$"
+                    "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
                   }
                 },
                 {
@@ -940,11 +940,11 @@
       "properties": {
         "expected_snapshot_id": {
           "type": "string",
-          "pattern": "^sha256:[a-f0-9]{64}$"
+          "pattern": "^sha256:[a-f0-9]{64}(?![\\s\\S])"
         },
         "id": {
           "type": "string",
-          "pattern": "^[A-Z][A-Z0-9]*-(ACT|UC|REQ|CMP|IFC|TST|EXE|RSK|ADR|REL)-(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})$"
+          "pattern": "^[A-Z][A-Z0-9]*-(ACT|UC|REQ|CMP|IFC|TST|EXE|RSK|ADR|REL)-(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})(?![\\s\\S])"
         },
         "fields": {
           "type": "array",
@@ -1010,7 +1010,7 @@
               "anyOf": [
                 {
                   "type": "string",
-                  "pattern": "^sha256:[a-f0-9]{64}$"
+                  "pattern": "^sha256:[a-f0-9]{64}(?![\\s\\S])"
                 },
                 {
                   "type": "null"
@@ -1074,7 +1074,7 @@
                   "type": "array",
                   "items": {
                     "type": "string",
-                    "pattern": "^[a-z][a-z0-9-]*$"
+                    "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
                   }
                 },
                 {
@@ -1110,11 +1110,11 @@
                       "properties": {
                         "id": {
                           "type": "string",
-                          "pattern": "^[A-Z][A-Z0-9]*-(ACT|UC|REQ|CMP|IFC|TST|EXE|RSK|ADR|REL)-(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})$"
+                          "pattern": "^[A-Z][A-Z0-9]*-(ACT|UC|REQ|CMP|IFC|TST|EXE|RSK|ADR|REL)-(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})(?![\\s\\S])"
                         },
                         "source": {
                           "type": "string",
-                          "pattern": "^[a-z][a-z0-9-]*$"
+                          "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
                         },
                         "schema_version": {
                           "enum": [
@@ -1722,11 +1722,11 @@
       "properties": {
         "expected_snapshot_id": {
           "type": "string",
-          "pattern": "^sha256:[a-f0-9]{64}$"
+          "pattern": "^sha256:[a-f0-9]{64}(?![\\s\\S])"
         },
         "id": {
           "type": "string",
-          "pattern": "^[A-Z][A-Z0-9]*-(ACT|UC|REQ|CMP|IFC|TST|EXE|RSK|ADR|REL)-(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})$"
+          "pattern": "^[A-Z][A-Z0-9]*-(ACT|UC|REQ|CMP|IFC|TST|EXE|RSK|ADR|REL)-(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})(?![\\s\\S])"
         },
         "direction": {
           "enum": [
@@ -1798,7 +1798,7 @@
               "anyOf": [
                 {
                   "type": "string",
-                  "pattern": "^sha256:[a-f0-9]{64}$"
+                  "pattern": "^sha256:[a-f0-9]{64}(?![\\s\\S])"
                 },
                 {
                   "type": "null"
@@ -1862,7 +1862,7 @@
                   "type": "array",
                   "items": {
                     "type": "string",
-                    "pattern": "^[a-z][a-z0-9-]*$"
+                    "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
                   }
                 },
                 {
@@ -2070,11 +2070,11 @@
       "properties": {
         "expected_snapshot_id": {
           "type": "string",
-          "pattern": "^sha256:[a-f0-9]{64}$"
+          "pattern": "^sha256:[a-f0-9]{64}(?![\\s\\S])"
         },
         "id": {
           "type": "string",
-          "pattern": "^[A-Z][A-Z0-9]*-(ACT|UC|REQ|CMP|IFC|TST|EXE|RSK|ADR|REL)-(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})$"
+          "pattern": "^[A-Z][A-Z0-9]*-(ACT|UC|REQ|CMP|IFC|TST|EXE|RSK|ADR|REL)-(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})(?![\\s\\S])"
         },
         "direction": {
           "enum": [
@@ -2146,7 +2146,7 @@
               "anyOf": [
                 {
                   "type": "string",
-                  "pattern": "^sha256:[a-f0-9]{64}$"
+                  "pattern": "^sha256:[a-f0-9]{64}(?![\\s\\S])"
                 },
                 {
                   "type": "null"
@@ -2210,7 +2210,7 @@
                   "type": "array",
                   "items": {
                     "type": "string",
-                    "pattern": "^[a-z][a-z0-9-]*$"
+                    "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
                   }
                 },
                 {
@@ -2457,7 +2457,7 @@
       "properties": {
         "expected_snapshot_id": {
           "type": "string",
-          "pattern": "^sha256:[a-f0-9]{64}$"
+          "pattern": "^sha256:[a-f0-9]{64}(?![\\s\\S])"
         },
         "filters": {
           "type": "object",
@@ -2483,14 +2483,14 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "pattern": "^[A-Z][A-Z0-9]*-(ACT|UC|REQ|CMP|IFC|TST|EXE|RSK|ADR|REL)-(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})$"
+                "pattern": "^[A-Z][A-Z0-9]*-(ACT|UC|REQ|CMP|IFC|TST|EXE|RSK|ADR|REL)-(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})(?![\\s\\S])"
               }
             },
             "source": {
               "type": "array",
               "items": {
                 "type": "string",
-                "pattern": "^[a-z][a-z0-9-]*$"
+                "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
               }
             },
             "outcome": {
@@ -2546,7 +2546,7 @@
               "anyOf": [
                 {
                   "type": "string",
-                  "pattern": "^sha256:[a-f0-9]{64}$"
+                  "pattern": "^sha256:[a-f0-9]{64}(?![\\s\\S])"
                 },
                 {
                   "type": "null"
@@ -2610,7 +2610,7 @@
                   "type": "array",
                   "items": {
                     "type": "string",
-                    "pattern": "^[a-z][a-z0-9-]*$"
+                    "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
                   }
                 },
                 {
@@ -2840,11 +2840,11 @@
       "properties": {
         "expected_snapshot_id": {
           "type": "string",
-          "pattern": "^sha256:[a-f0-9]{64}$"
+          "pattern": "^sha256:[a-f0-9]{64}(?![\\s\\S])"
         },
         "id": {
           "type": "string",
-          "pattern": "^[A-Z][A-Z0-9]*-(ACT|UC|REQ|CMP|IFC|TST|RSK|ADR)-(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})$"
+          "pattern": "^[A-Z][A-Z0-9]*-(ACT|UC|REQ|CMP|IFC|TST|RSK|ADR)-(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})(?![\\s\\S])"
         },
         "include_descendants": {
           "type": "boolean"
@@ -2856,14 +2856,14 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "pattern": "^[A-Z][A-Z0-9]*$"
+                "pattern": "^[A-Z][A-Z0-9]*(?![\\s\\S])"
               }
             },
             "milestone": {
               "type": "array",
               "items": {
                 "type": "string",
-                "pattern": "^M[1-9][0-9]*$"
+                "pattern": "^M[1-9][0-9]*(?![\\s\\S])"
               }
             },
             "tag": {
@@ -2877,14 +2877,14 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "pattern": "^[A-Z][A-Z0-9]*-(CMP|IFC)-(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})$"
+                "pattern": "^[A-Z][A-Z0-9]*-(CMP|IFC)-(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})(?![\\s\\S])"
               }
             },
             "addresses": {
               "type": "array",
               "items": {
                 "type": "string",
-                "pattern": "^[A-Z][A-Z0-9]*-UC-(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})$"
+                "pattern": "^[A-Z][A-Z0-9]*-UC-(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})(?![\\s\\S])"
               }
             }
           },
@@ -2931,7 +2931,7 @@
               "anyOf": [
                 {
                   "type": "string",
-                  "pattern": "^sha256:[a-f0-9]{64}$"
+                  "pattern": "^sha256:[a-f0-9]{64}(?![\\s\\S])"
                 },
                 {
                   "type": "null"
@@ -2995,7 +2995,7 @@
                   "type": "array",
                   "items": {
                     "type": "string",
-                    "pattern": "^[a-z][a-z0-9-]*$"
+                    "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
                   }
                 },
                 {
@@ -3269,7 +3269,7 @@
       "properties": {
         "expected_snapshot_id": {
           "type": "string",
-          "pattern": "^sha256:[a-f0-9]{64}$"
+          "pattern": "^sha256:[a-f0-9]{64}(?![\\s\\S])"
         },
         "code": {
           "type": "string",
@@ -3315,7 +3315,7 @@
               "anyOf": [
                 {
                   "type": "string",
-                  "pattern": "^sha256:[a-f0-9]{64}$"
+                  "pattern": "^sha256:[a-f0-9]{64}(?![\\s\\S])"
                 },
                 {
                   "type": "null"
@@ -3379,7 +3379,7 @@
                   "type": "array",
                   "items": {
                     "type": "string",
-                    "pattern": "^[a-z][a-z0-9-]*$"
+                    "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
                   }
                 },
                 {
@@ -3576,11 +3576,11 @@
       "properties": {
         "expected_snapshot_id": {
           "type": "string",
-          "pattern": "^sha256:[a-f0-9]{64}$"
+          "pattern": "^sha256:[a-f0-9]{64}(?![\\s\\S])"
         },
         "source": {
           "type": "string",
-          "pattern": "^[a-z][a-z0-9-]*$"
+          "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
         },
         "code": {
           "type": "string",
@@ -3626,7 +3626,7 @@
               "anyOf": [
                 {
                   "type": "string",
-                  "pattern": "^sha256:[a-f0-9]{64}$"
+                  "pattern": "^sha256:[a-f0-9]{64}(?![\\s\\S])"
                 },
                 {
                   "type": "null"
@@ -3690,7 +3690,7 @@
                   "type": "array",
                   "items": {
                     "type": "string",
-                    "pattern": "^[a-z][a-z0-9-]*$"
+                    "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
                   }
                 },
                 {
@@ -4007,7 +4007,7 @@
       "properties": {
         "expected_snapshot_id": {
           "type": "string",
-          "pattern": "^sha256:[a-f0-9]{64}$"
+          "pattern": "^sha256:[a-f0-9]{64}(?![\\s\\S])"
         },
         "kind": {
           "enum": [
@@ -4061,7 +4061,7 @@
               "anyOf": [
                 {
                   "type": "string",
-                  "pattern": "^sha256:[a-f0-9]{64}$"
+                  "pattern": "^sha256:[a-f0-9]{64}(?![\\s\\S])"
                 },
                 {
                   "type": "null"
@@ -4125,7 +4125,7 @@
                   "type": "array",
                   "items": {
                     "type": "string",
-                    "pattern": "^[a-z][a-z0-9-]*$"
+                    "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
                   }
                 },
                 {
@@ -4365,7 +4365,7 @@
       "properties": {
         "expected_snapshot_id": {
           "type": "string",
-          "pattern": "^sha256:[a-f0-9]{64}$"
+          "pattern": "^sha256:[a-f0-9]{64}(?![\\s\\S])"
         }
       },
       "required": [],
@@ -4398,7 +4398,7 @@
               "anyOf": [
                 {
                   "type": "string",
-                  "pattern": "^sha256:[a-f0-9]{64}$"
+                  "pattern": "^sha256:[a-f0-9]{64}(?![\\s\\S])"
                 },
                 {
                   "type": "null"
@@ -4462,7 +4462,7 @@
                   "type": "array",
                   "items": {
                     "type": "string",
-                    "pattern": "^[a-z][a-z0-9-]*$"
+                    "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
                   }
                 },
                 {
@@ -4504,7 +4504,7 @@
                   "anyOf": [
                     {
                       "type": "string",
-                      "pattern": "^sha256:[a-f0-9]{64}$"
+                      "pattern": "^sha256:[a-f0-9]{64}(?![\\s\\S])"
                     },
                     {
                       "type": "null"
@@ -4515,7 +4515,7 @@
                   "anyOf": [
                     {
                       "type": "string",
-                      "pattern": "^sha256:[a-f0-9]{64}$"
+                      "pattern": "^sha256:[a-f0-9]{64}(?![\\s\\S])"
                     },
                     {
                       "type": "null"
@@ -5589,7 +5589,7 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "pattern": "^[A-Z][A-Z0-9]*-(ACT|UC|REQ|CMP|IFC|TST|EXE|RSK|ADR|REL)-(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})$"
+                "pattern": "^[A-Z][A-Z0-9]*-(ACT|UC|REQ|CMP|IFC|TST|EXE|RSK|ADR|REL)-(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})(?![\\s\\S])"
               }
             },
             "type": {
@@ -5624,21 +5624,21 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "pattern": "^[A-Z][A-Z0-9]*$"
+                "pattern": "^[A-Z][A-Z0-9]*(?![\\s\\S])"
               }
             },
             "source": {
               "type": "array",
               "items": {
                 "type": "string",
-                "pattern": "^[a-z][a-z0-9-]*$"
+                "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
               }
             },
             "milestone": {
               "type": "array",
               "items": {
                 "type": "string",
-                "pattern": "^M[1-9][0-9]*$"
+                "pattern": "^M[1-9][0-9]*(?![\\s\\S])"
               }
             },
             "tag": {
@@ -5666,7 +5666,7 @@
       "properties": {
         "id": {
           "type": "string",
-          "pattern": "^[A-Z][A-Z0-9]*-(ACT|UC|REQ|CMP|IFC|TST|EXE|RSK|ADR|REL)-(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})$"
+          "pattern": "^[A-Z][A-Z0-9]*-(ACT|UC|REQ|CMP|IFC|TST|EXE|RSK|ADR|REL)-(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})(?![\\s\\S])"
         },
         "fields": {
           "type": "array",
@@ -5710,7 +5710,7 @@
       "properties": {
         "id": {
           "type": "string",
-          "pattern": "^[A-Z][A-Z0-9]*-(ACT|UC|REQ|CMP|IFC|TST|EXE|RSK|ADR|REL)-(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})$"
+          "pattern": "^[A-Z][A-Z0-9]*-(ACT|UC|REQ|CMP|IFC|TST|EXE|RSK|ADR|REL)-(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})(?![\\s\\S])"
         },
         "direction": {
           "enum": [
@@ -5756,7 +5756,7 @@
       "properties": {
         "id": {
           "type": "string",
-          "pattern": "^[A-Z][A-Z0-9]*-(ACT|UC|REQ|CMP|IFC|TST|EXE|RSK|ADR|REL)-(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})$"
+          "pattern": "^[A-Z][A-Z0-9]*-(ACT|UC|REQ|CMP|IFC|TST|EXE|RSK|ADR|REL)-(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})(?![\\s\\S])"
         },
         "direction": {
           "enum": [
@@ -5824,14 +5824,14 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "pattern": "^[A-Z][A-Z0-9]*-(ACT|UC|REQ|CMP|IFC|TST|EXE|RSK|ADR|REL)-(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})$"
+                "pattern": "^[A-Z][A-Z0-9]*-(ACT|UC|REQ|CMP|IFC|TST|EXE|RSK|ADR|REL)-(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})(?![\\s\\S])"
               }
             },
             "source": {
               "type": "array",
               "items": {
                 "type": "string",
-                "pattern": "^[a-z][a-z0-9-]*$"
+                "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
               }
             },
             "outcome": {
@@ -5861,7 +5861,7 @@
       "properties": {
         "id": {
           "type": "string",
-          "pattern": "^[A-Z][A-Z0-9]*-(ACT|UC|REQ|CMP|IFC|TST|RSK|ADR)-(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})$"
+          "pattern": "^[A-Z][A-Z0-9]*-(ACT|UC|REQ|CMP|IFC|TST|RSK|ADR)-(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})(?![\\s\\S])"
         },
         "include_descendants": {
           "type": "boolean"
@@ -5873,14 +5873,14 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "pattern": "^[A-Z][A-Z0-9]*$"
+                "pattern": "^[A-Z][A-Z0-9]*(?![\\s\\S])"
               }
             },
             "milestone": {
               "type": "array",
               "items": {
                 "type": "string",
-                "pattern": "^M[1-9][0-9]*$"
+                "pattern": "^M[1-9][0-9]*(?![\\s\\S])"
               }
             },
             "tag": {
@@ -5894,14 +5894,14 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "pattern": "^[A-Z][A-Z0-9]*-(CMP|IFC)-(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})$"
+                "pattern": "^[A-Z][A-Z0-9]*-(CMP|IFC)-(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})(?![\\s\\S])"
               }
             },
             "addresses": {
               "type": "array",
               "items": {
                 "type": "string",
-                "pattern": "^[A-Z][A-Z0-9]*-UC-(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})$"
+                "pattern": "^[A-Z][A-Z0-9]*-UC-(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})(?![\\s\\S])"
               }
             }
           },
@@ -5938,7 +5938,7 @@
       "properties": {
         "source": {
           "type": "string",
-          "pattern": "^[a-z][a-z0-9-]*$"
+          "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
         },
         "code": {
           "type": "string",

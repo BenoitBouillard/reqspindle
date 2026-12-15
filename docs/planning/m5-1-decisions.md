@@ -248,6 +248,10 @@ On 2026-12-15 the owner confirmed the six work packages and requested consolidat
 
 See [implementation plan](m5-1-implementation-plan.md) and [consolidation note](../architecture/m5-1-contract-consolidation.md). Work-package organization is agreed; detailed design/plan approval and implementation authorization remain separate. No feasibility result is claimed.
 
+## Consolidated feasibility evidence (2026-12-15)
+
+See [revision-bound validation and feasibility record](../reviews/m5-1-design-feasibility.md) for the owner-supplied Codex results at `e1e0212f4ff009414b63736bd885819c98f72b0e`, source hashes and limitations. Engineering PASS (675 artifacts, 102 allocations, 285/285 approved definition coverage, zero diagnostics). S1 exact-string schema anchors and D1 untracked-file wording corrected in this documentation successor; targeted S1 checks passed on proposed fix, not a full successor vector rerun. General-purpose Claude Desktop prototype demonstrated; ChatGPT not verified. Native N1 concurrency/pathname displacement and metadata strategy remain open; no implementation authorization. Further owner decision and independent review required.
+
 ## Remaining definition
 
 The functional direction D01–D30 is agreed. Round-one corrections passed reported deterministic validation and targeted independent review. The owner formally approved the functional specification and authorized promotion of 69 artifacts in [the approval record](../reviews/m5-1-specification-approval.md). Architecture direction A01–A48 is agreed; component and interface definitions remain draft. Detailed allocations are approved and integrated; MCP wire, Change Set syntax, identity, preview, CLI and writing/recovery designs are recorded as draft, together with a proposed implementation plan. Contract schemas and normalization are consolidated as draft; executable schema checks, limit calibration, native/client feasibility and independent design/plan review remain outstanding. Confirm actual local MCP client compatibility before implementation authorization. Architecture approval and implementation authorization remain separate.
