@@ -113,3 +113,7 @@ The owner agreed to the six-work-package organization. [Contract consolidation](
 ## A49–A52 post-feasibility design
 
 See ../reviews/m5-1-design-feasibility.md for evidence and ../reviews/m5-1-concurrency-amendment.md for the proposed functional amendment. Cooperative concurrency, fail-closed metadata handling, strict PyYAML serialization and SDK/client reference are owner-agreed design directions. The writing/recovery and CLI contracts specify conditional candidate behavior; no amendment of approved normative records is implied. Preserve the six-WP organization and all existing allocation edges. Independent review, explicit amendment approval and subsequent architecture/plan approval remain separate gates.
+
+## Current amendment and review gate (2026-12-15)
+
+The round-three independent design review closed the remaining four findings and confirmed the amendment scope. The owner approved and authorized integration of the exact normative amendment at 049d9caf2d7b40a83a30ea1ef04c8464d8ebee15; see ../reviews/m5-1-concurrency-amendment-approval.md. Earlier proposed-amendment statements are historical. The six architecture artifacts remain draft and all 102 allocations remain unchanged. Executable conformance, engineering validation and Linux feasibility precede separate architecture/plan approval, promotion and final baseline validation; no implementation authorization.
