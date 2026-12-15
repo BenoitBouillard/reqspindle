@@ -66,3 +66,24 @@ Only explicitly selected documents enter the portal. Non-blocking broken-referen
 ## Scope discipline
 
 Keep the portal static and read-only. Reuse existing mechanisms wherever applicable and avoid introducing a document-management system, document-specific approval workflow or independent document inventory authored by users. The exact requirements, acceptance cases, affected schemas, rules, architecture and implementation plan will be determined and reviewed separately. No implementation or specification amendment is authorized by this record.
+
+## Draft specification mapping
+
+The initial draft specification comprises ten new requirements (RSP-REQ-345–354) in [m3-4.yaml](../requirements/m3-4.yaml) and eight acceptance definitions (RSP-TST-325–332) in [m3-4.yaml](../../tests/acceptance/m3-4.yaml). All are draft. The ID ranges follow the M3.3 and checked M5.1 catalogues.
+
+| Decisions | Draft requirements |
+| --- | --- |
+| 01, 02, 13 | REQ-345 |
+| 03, 07, 20, 21 | REQ-346 |
+| 04, 10, 22 | REQ-347 |
+| 06, 08, 14, 18 | REQ-348 |
+| 04, 05, 19 | REQ-349 |
+| 09, 12 | REQ-350 |
+| 14, 15, 16 | REQ-351 |
+| 17 | REQ-352 |
+| 11, 23, 25 | REQ-353 |
+| 24 | REQ-354 |
+
+Reuse the existing actors, use cases, components and transverse obligations; no existing approved artifact is modified in this draft. Proposed elaborations for review include version-matched authoring guidance, preservation of authored references in normalized inspection, attributable diagnostics, explicit qualification of omitted content, and source/content digest binding. The detailed compatibility, diagnostic and schema impacts and any needed amendments to existing contracts must be reviewed before specification approval. Existing security and publication obligations are not relaxed.
+
+No implementation or verification execution is asserted. Run deterministic engineering validation using the installed baseline before independent specification review; compare diagnostic identities and definition coverage, and review any required existing requirement amendments.
