@@ -3,7 +3,7 @@ artifacts:
   - id: RSP-REQ-345
     type: requirement
     title: "Document declarations"
-    status: draft
+    status: approved
     tags: [M3.4]
     description: "ReqSpindle shall introduce artifact schema 0.3 for YAML bundles and single-artifact Markdown front matter, with an optional documents field on every existing artifact kind containing a list of Markdown file references with optional heading fragments. Preserve the existing schema 0.2 authoring capabilities and accept 0.1, 0.2 and 0.3 concurrently without rewriting existing inputs; the 0.1 and 0.2 format contracts remain unchanged. No authored title, additional reference object, DOC artifact, separate document configuration or document lifecycle is required. Preserve the authored references in normalized artifact inspection and continue to accept existing artifacts without the field."
     relationships:
@@ -13,7 +13,7 @@ artifacts:
   - id: RSP-REQ-346
     type: requirement
     title: "Document resolution and identity"
-    status: draft
+    status: approved
     tags: [M3.4]
     description: "ReqSpindle shall resolve each declared document path relative to the source file declaring the item (YAML bundle or Markdown front matter), allowing parent-relative segments only within the declaring item's source repository. Reject unsafe access, including absolute or external paths, repository escapes and Git metadata, under existing source-access restrictions. Identify documents by source identity and normalized logical file path, independent of the heading fragment; collect each selected file once per source. Distinct sources with equal paths remain distinct. No cross-repository document reference syntax is introduced."
     relationships:
@@ -24,7 +24,7 @@ artifacts:
   - id: RSP-REQ-347
     type: requirement
     title: "Document reference validation"
-    status: draft
+    status: approved
     tags: [M3.4]
     description: "Both reqspindle validate and reqspindle build shall evaluate declared document references within their applicable collection scope using the same documented heading-anchor convention as portal navigation, compatible with GitHub heading anchors. Report invalid document targets and missing sections as attributable fixed-severity, non-configurable warnings identifying the declaring item and reference, which shall not by themselves block validation or generation; do not generate a functioning link to an unavailable target. Preserve existing structural validation, security and operational failure semantics and publication gates; a malformed field is not a valid reference list."
     relationships:
@@ -35,7 +35,7 @@ artifacts:
   - id: RSP-REQ-348
     type: requirement
     title: "Document catalogue"
-    status: draft
+    status: approved
     tags: [M3.4]
     description: "The portal shall provide a Documents catalogue in its shared navigation, with a list and a repository/directory tree of the distinct available documents explicitly selected by item declarations. The catalogue shall include the complete selected document even when a declaration references only a section. Do not select additional files from ordinary Markdown links or directory membership. Distinguish documents from engineering artifacts; no duplicate entry per referring item or heading."
     relationships:
@@ -46,7 +46,7 @@ artifacts:
   - id: RSP-REQ-349
     type: requirement
     title: "Document consultation"
-    status: draft
+    status: approved
     tags: [M3.4]
     description: "The portal shall provide a read-only page for each included document using the shared accessible, responsive portal presentation. Display its complete supported Markdown content, extract its title from the first Markdown heading or use the filename if absent, extract referenced section titles, and provide a table of contents from the headings. Use deterministic heading anchors compatible with GitHub, including repeated headings. Opening a document reference with a valid fragment shall navigate to the corresponding section."
     relationships:
@@ -57,7 +57,7 @@ artifacts:
   - id: RSP-REQ-350
     type: requirement
     title: "Item-document navigation"
-    status: draft
+    status: approved
     tags: [M3.4]
     description: "The portal shall display declared document references on the declaring item's detail page using automatically extracted document and applicable section titles and provide navigation to available targets. Each included document shall display links back to all declaring items, retaining whether each reference targets the whole document or a particular section. Unavailable references shall remain identifiable. Documentary references shall not create typed engineering relationships, change engineering graph edges, or contribute to engineering traceability matrices, including requirement-to-test and requirement-to-allocation matrices, or coverage."
     relationships:
@@ -68,7 +68,7 @@ artifacts:
   - id: RSP-REQ-351
     type: requirement
     title: "Markdown link resolution"
-    status: draft
+    status: approved
     tags: [M3.4]
     description: "On document and item Markdown surfaces, the portal shall resolve explicit relative Markdown links to already included documents, including valid section fragments, and support heading links within the current document and explicit item-ID links using the existing item link convention. Resolve document paths within the authored source context. Unresolved local links remain identifiable as non-clickable text; do not collect unselected linked files or automatically convert bare item identifiers into links. Preserve existing authorized external link behavior."
     relationships:
@@ -79,7 +79,7 @@ artifacts:
   - id: RSP-REQ-352
     type: requirement
     title: "Document search"
-    status: draft
+    status: approved
     tags: [M3.4]
     description: "The portal shall present results of the shared-header global search on a dedicated global search results page, separate from the artifact catalogue. Include matching engineering items and available documents using deterministic existing search semantics, indexing documents by title, logical path and textual Markdown content. Provide All, Artifacts and Documents result filters, with All selected by default. Document results shall identify their source and open the document page. Existing artifact catalogue search and filter semantics shall remain unchanged; documents are not engineering artifacts for artifact counts or filters. Preserve safe query encoding and the absence of persistent browser storage."
     relationships:
@@ -92,7 +92,7 @@ artifacts:
   - id: RSP-REQ-353
     type: requirement
     title: "Controlled document rendering"
-    status: draft
+    status: approved
     tags: [M3.4]
     description: "Apply the existing controlled Markdown, Mermaid rendering and local raster media obligations to document pages, resolving image paths relative to the document and retaining source-owned authorization, format and resource restrictions. Use the existing safety mechanisms and documented finite document-size limits; rejected or unavailable content shall not be silently represented as complete, and unrelated available content remains consultable under existing generation semantics. No new image format, automatic external retrieval, rendering engine or special isolation mechanism is introduced. Document authoring syntax, heading convention, restrictions and diagnostic behavior shall be described in the version-matched Engineering Guide."
     relationships:
@@ -108,7 +108,7 @@ artifacts:
   - id: RSP-REQ-354
     type: requirement
     title: "Document provenance and publication"
-    status: draft
+    status: approved
     tags: [M3.4]
     description: "For each included document, ReqSpindle shall expose its logical source identity, path, evaluated Git revision, local-change qualification and source access, with committed source links when configured. Bind included document content to its source and digest in the deterministic generated inventory. Apply existing static, offline, relocatable and publication obligations: official publication requires document content matching the corresponding committed source, including when dirty workspaces are otherwise permitted; unestablished content must not be presented as committed or silently authorized. Preserve separate owner publication authority."
     relationships:

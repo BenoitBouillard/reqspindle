@@ -390,13 +390,14 @@ artifacts:
   method: automated
   level: acceptance
   steps:
-  - Mix YAML bundles and single-artifact Markdown front matter at both versions, include an empty YAML bundle,
-    and cross-link 0.1 and 0.2 artifacts. Exercise 0.1 implementation_refs, unknown version, invalid Markdown
-    cardinality and next-id across the mixed collection.
+  - Mix YAML bundles and single-artifact Markdown front matter at all three supported versions, include an empty
+    YAML bundle, and cross-link 0.1, 0.2 and 0.3 artifacts. Exercise invalid 0.1 implementation_refs and invalid
+    0.1/0.2 documents, unknown version, invalid Markdown cardinality and next-id across the mixed collection.
   - Execute the applicable fixture oracles for this case in docs/verification/m4-acceptance-oracles.md.
   expected:
-  - Both supported versions share graph identities and endpoint rules. Invalid variants retain the contract
-    diagnostics and next-id counts canonical declarations across supported envelopes without reserving them.
+  - All three supported versions share graph identities and endpoint rules without rewriting inputs; existing 0.1
+    and 0.2 format contracts remain unchanged. Invalid variants retain the contract diagnostics and next-id counts
+    canonical declarations across supported envelopes without reserving them.
   relationships:
   - type: verifies
     target: RSP-REQ-246

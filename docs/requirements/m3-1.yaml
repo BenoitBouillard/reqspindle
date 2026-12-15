@@ -27,7 +27,7 @@ artifacts:
     title: "Global search entry"
     status: approved
     tags: [M3.1, I1]
-    description: "Global search from the shared header shall navigate to the unified catalogue with the entered query applied using existing search semantics. The query shall be encoded safely and shall not require persistent browser storage."
+    description: "Global search from the shared header shall navigate to the global search results page, separate from the artifact catalogue, with the entered query applied using existing search semantics and the result types specified by RSP-REQ-352. The query shall be encoded safely and shall not require persistent browser storage."
     relationships:
       - {type: derives_from, target: RSP-REQ-070}
       - {type: derives_from, target: RSP-REQ-124}

@@ -3,7 +3,7 @@ artifacts:
   - id: RSP-TST-325
     type: test_case
     title: "Document declarations and confined collection"
-    status: draft
+    status: approved
     tags: [M3.4]
     method: automated
     level: acceptance
@@ -19,7 +19,7 @@ artifacts:
   - id: RSP-TST-326
     type: test_case
     title: "Document reference diagnostics"
-    status: draft
+    status: approved
     tags: [M3.4]
     method: automated
     level: acceptance
@@ -35,7 +35,7 @@ artifacts:
   - id: RSP-TST-327
     type: test_case
     title: "Document catalogue and consultation"
-    status: draft
+    status: approved
     tags: [M3.4]
     method: automated
     level: acceptance
@@ -52,7 +52,7 @@ artifacts:
   - id: RSP-TST-328
     type: test_case
     title: "Document and item Markdown navigation"
-    status: draft
+    status: approved
     tags: [M3.4]
     method: automated
     level: acceptance
@@ -67,7 +67,7 @@ artifacts:
   - id: RSP-TST-329
     type: test_case
     title: "Global document search"
-    status: draft
+    status: approved
     tags: [M3.4]
     method: automated
     level: acceptance
@@ -82,7 +82,7 @@ artifacts:
   - id: RSP-TST-330
     type: test_case
     title: "Rich and bounded document rendering"
-    status: draft
+    status: approved
     tags: [M3.4]
     method: automated
     level: acceptance
@@ -97,7 +97,7 @@ artifacts:
   - id: RSP-TST-331
     type: test_case
     title: "Document provenance and publication"
-    status: draft
+    status: approved
     tags: [M3.4]
     method: automated
     level: acceptance
@@ -112,7 +112,7 @@ artifacts:
   - id: RSP-TST-332
     type: test_case
     title: "Document authoring guidance"
-    status: draft
+    status: approved
     tags: [M3.4]
     method: manual
     level: acceptance

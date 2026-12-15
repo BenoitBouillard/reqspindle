@@ -4,7 +4,7 @@
 
 On 2026-12-15, the project owner agreed to the item-declared document approach, including a minimal list of Markdown paths with optional section anchors and no author-supplied title. The owner subsequently agreed to the consolidated decisions below and requested that they be recorded on a dedicated branch before further functional definition. In the subsequent functional-definition discussion on 2026-12-15, the owner explicitly agreed to all recommended decisions M3.4-14 through M3.4-25.
 
-This is a functional decision record, not an approved specification, implementation plan, implementation authorization, acceptance, integration or publication authorization. The decision identifiers are for this planning record only. On 2026-12-15, after the initial deterministic validation report at `48d018b57d12d7560965a9930ab414d7f25bacb5`, the owner explicitly accepted the proposed resolutions of F1–F3 and O1–O3. The decisions below incorporate those clarifications; exact normative amendments remain subject to independent review and specification approval.
+This functional decision record is part of the specification explicitly approved by the owner on 2026-12-16 at `2ac679903842e72b3e293fbe95e20c4b20799d94`; see the [approval record](../reviews/m3-4-specification-approval.md). It is not an architecture approval, implementation plan, implementation authorization, acceptance, integration or publication authorization. The decision identifiers are for this planning record only. On 2026-12-15, after the initial deterministic validation report at `48d018b57d12d7560965a9930ab414d7f25bacb5`, the owner explicitly accepted the proposed resolutions of F1–F3 and O1–O3. The decisions below incorporate those clarifications; the exact normative amendments were independently reviewed and approved, including the accepted editorial clarification N3.
 
 M3.4 builds on the static engineering portal, M5 multi-repository collection and the accepted M3.3 rich Markdown and Mermaid functionality. The initial branch base is main at `0603c312a8419a1b006f3d08cedc64b21de2663c`, which contains the accepted M3.3 candidate `24b3c594a3df90466881e0f89ab2ca655af59301`. Existing engineering and publication obligations remain applicable unless explicitly amended and approved.
 
@@ -60,17 +60,17 @@ The owner has agreed to the 25 functional decisions above. The following details
 - Search integration and result representation, catalogue and page layout, and precise source access behavior.
 - Document size limits, deterministic inventory and publication checks, and reuse of existing rendering and media mechanisms.
 
-Only explicitly selected documents enter the portal. Non-blocking broken-reference warnings do not override existing security or publication gates. The exact requirements and acceptance cases remain subject to separate specification approval.
+Only explicitly selected documents enter the portal. Non-blocking broken-reference warnings do not override existing security or publication gates. The approved requirements and acceptance cases establish the functional contract; technical design and implementation remain separate gates.
 
 ## Scope discipline
 
-Keep the portal static and read-only. Reuse existing mechanisms wherever applicable and avoid introducing a document-management system, document-specific approval workflow or independent document inventory authored by users. The exact requirements, acceptance cases, affected schemas, rules, architecture and implementation plan will be determined and reviewed separately. No implementation or specification amendment is authorized by this record.
+Keep the portal static and read-only. Reuse existing mechanisms wherever applicable and avoid introducing a document-management system, document-specific approval workflow or independent document inventory authored by users. The requirements and acceptance cases are approved; the affected schema contracts, rules, architecture and implementation plan will be determined and reviewed separately. No implementation is authorized by this record.
 
-## Draft specification mapping
+## Approved specification mapping
 
-The initial draft specification comprises ten new requirements (RSP-REQ-345–354) in [m3-4.yaml](../requirements/m3-4.yaml) and eight acceptance definitions (RSP-TST-325–332) in [m3-4.yaml](../../tests/acceptance/m3-4.yaml). All are draft. The ID ranges follow the M3.3 and checked M5.1 catalogues.
+The approved specification comprises ten new requirements (RSP-REQ-345–354) in [m3-4.yaml](../requirements/m3-4.yaml) and eight acceptance definitions (RSP-TST-325–332) in [m3-4.yaml](../../tests/acceptance/m3-4.yaml). All are approved. The ID ranges follow the M3.3 and checked M5.1 catalogues.
 
-| Decisions | Draft requirements |
+| Decisions | Approved requirements |
 | --- | --- |
 | 01, 02, 13 | REQ-345 |
 | 03, 07, 20, 21 | REQ-346 |
@@ -83,6 +83,6 @@ The initial draft specification comprises ten new requirements (RSP-REQ-345–35
 | 11, 23, 25 | REQ-353 |
 | 24 | REQ-354 |
 
-Reuse the existing actors, use cases, components and transverse obligations; no existing approved artifact is modified in this draft. Proposed elaborations for review include version-matched authoring guidance, preservation of authored references in normalized inspection, attributable diagnostics, explicit qualification of omitted content, and source/content digest binding. The detailed compatibility, diagnostic and schema impacts and any needed amendments to existing contracts must be reviewed before specification approval. Existing security and publication obligations are not relaxed.
+Reuse the existing actors, use cases, components and transverse obligations. Only the approved amendments to REQ-246, REQ-152, TST-232 and TST-123 are applied to existing artifacts. The specification includes version-matched authoring guidance, preservation of authored references in normalized inspection, attributable diagnostics, explicit qualification of omitted content, and source/content digest binding. Detailed design obligations and M5.1 reconciliation are retained in the approval record. Existing security and publication obligations are not relaxed.
 
-The initial deterministic validation is recorded in [the validation report](../reviews/m3-4-specification-validation.md). The corrected draft and exact proposed amendments are documented in [the validation response](../reviews/m3-4-specification-validation-response.md). No implementation or verification execution is asserted for the corrected draft.
+The initial deterministic validation is recorded in [the validation report](../reviews/m3-4-specification-validation.md). The corrected draft and reviewed amendments are documented in [the validation response](../reviews/m3-4-specification-validation-response.md) and [round-two report](../reviews/m3-4-specification-validation-round-2.md). The owner approval record authorizes their application and the N3 clarification. Post-approval validation remains to be recorded; no implementation or software verification execution is asserted.

@@ -24,9 +24,9 @@ artifacts:
     level: acceptance
     description: "M3.1 I1: Header search"
     steps:
-      - "From overview and artifact detail enter a title term, exact ID and a query containing URL-sensitive characters; submit to the unified catalogue."
+      - "From overview and artifact detail enter a title term, exact ID and a query containing URL-sensitive characters; submit to the separate global search results page."
     expected:
-      - "Existing search semantics and encoded query are preserved; catalogue results match direct search; no persistent state or external request."
+      - "Existing search semantics and encoded query are preserved; artifact results agree with the corresponding direct artifact catalogue search where applicable; no persistent state or external request. The global search page includes documents and result filtering as specified by RSP-REQ-352."
     relationships:
       - {type: verifies, target: RSP-REQ-152}
   - id: RSP-TST-124
