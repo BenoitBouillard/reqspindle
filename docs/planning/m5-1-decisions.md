@@ -252,9 +252,24 @@ See [implementation plan](m5-1-implementation-plan.md) and [consolidation note](
 
 See [revision-bound validation and feasibility record](../reviews/m5-1-design-feasibility.md) for the owner-supplied Codex results at `e1e0212f4ff009414b63736bd885819c98f72b0e`, source hashes and limitations. Engineering PASS (675 artifacts, 102 allocations, 285/285 approved definition coverage, zero diagnostics). S1 exact-string schema anchors and D1 untracked-file wording corrected in this documentation successor; targeted S1 checks passed on proposed fix, not a full successor vector rerun. General-purpose Claude Desktop prototype demonstrated; ChatGPT not verified. Native N1 concurrency/pathname displacement and metadata strategy remain open; no implementation authorization. Further owner decision and independent review required.
 
+## Post-feasibility decisions A49–A52
+
+2026-12-15. Owner authorization (verbatim):
+
+> Je valide les décisions de conception M5.1 suivantes : A49, A50, A51, A52. Finalise les contrats, identifie les éventuels amendements nécessaires aux spécifications approuvées et prépare la revue indépendante de conception.
+
+| ID | Owner-agreed direction |
+| --- | --- |
+| M5.1-A49 | Cooperative concurrency contract: operator keeps selected context quiescent during apply and recovery; retain detected conflicting versions, stop and explicitly require recovery. A race may displace a conflicting file from its original name; no absolute pathname isolation. |
+| M5.1-A50 | Inspect, preserve and verify relevant native file metadata; refuse before mutation when preservation cannot be established. |
+| M5.1-A51 | Reuse PyYAML with explicit string representation and strict reparse; preserve unrelated authored values and exact no-op bytes. |
+| M5.1-A52 | Use official Python MCP SDK 1.26.0 as initial compatibility reference and Claude Desktop as first general-purpose acceptance client; no provider dependency. |
+
+See [proposed concurrency specification amendment](../reviews/m5-1-concurrency-amendment.md) and [independent design review packet](../reviews/m5-1-design-review-candidate.md). A49 resolves the design direction, not the formal functional baseline or verification of native guarantees. REQ-329, REQ-331 and TST-314 amendments are proposed, not applied; REQ-330/332 and TST-313 remain unchanged. No implementation authorization.
+
 ## Remaining definition
 
-The functional direction D01–D30 is agreed. Round-one corrections passed reported deterministic validation and targeted independent review. The owner formally approved the functional specification and authorized promotion of 69 artifacts in [the approval record](../reviews/m5-1-specification-approval.md). Architecture direction A01–A48 is agreed; component and interface definitions remain draft. Detailed allocations are approved and integrated; MCP wire, Change Set syntax, identity, preview, CLI and writing/recovery designs are recorded as draft, together with a proposed implementation plan. Contract schemas and normalization are consolidated as draft; executable schema checks, limit calibration, native/client feasibility and independent design/plan review remain outstanding. Confirm actual local MCP client compatibility before implementation authorization. Architecture approval and implementation authorization remain separate.
+The functional direction D01–D30 is agreed. Round-one corrections passed reported deterministic validation and targeted independent review. The owner formally approved the functional specification and authorized promotion of 69 artifacts in [the approval record](../reviews/m5-1-specification-approval.md). Architecture direction A01–A52 is agreed; component and interface definitions remain draft. Detailed allocations are approved and integrated; MCP wire, Change Set syntax, identity, preview, CLI and writing/recovery designs are recorded as draft, together with a proposed implementation plan. Contract schemas and normalization are consolidated as draft; basic MCP client feasibility was demonstrated, S1/D1 corrected and A49–A52 direction agreed. Formal concurrency amendment, targeted successor checks as applicable, native implementation verification, limit calibration and independent design/plan review remain outstanding. Architecture approval and implementation authorization remain separate.
 
 Reuse the existing engineering model, validation rules and policies, M4 coverage semantics and M5 federation contract. The new actor, use cases, requirements and acceptance cases have definitive IDs and are approved; the six new architecture artifacts remain draft pending architecture review and approval. The detailed commands, schemas and implementation techniques remain proposals until reviewed and approved.
 

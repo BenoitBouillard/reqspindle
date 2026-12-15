@@ -109,3 +109,7 @@ A41–A48 are owner-agreed directions, recorded in the [decision register](../pl
 ## Consolidated contract baseline
 
 The owner agreed to the six-work-package organization. [Contract consolidation](m5-1-contract-consolidation.md) completes draft nested projection composition, identity manifests and private recovery shapes. The remaining executable validation, native/client feasibility, and independent review are gates, not implementation authorization.
+
+## A49–A52 post-feasibility design
+
+See ../reviews/m5-1-design-feasibility.md for evidence and ../reviews/m5-1-concurrency-amendment.md for the proposed functional amendment. Cooperative concurrency, fail-closed metadata handling, strict PyYAML serialization and SDK/client reference are owner-agreed design directions. The writing/recovery and CLI contracts specify conditional candidate behavior; no amendment of approved normative records is implied. Preserve the six-WP organization and all existing allocation edges. Independent review, explicit amendment approval and subsequent architecture/plan approval remain separate gates.
