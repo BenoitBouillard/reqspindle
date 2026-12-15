@@ -3,7 +3,7 @@ artifacts:
   - id: RSP-TST-319
     type: test_case
     title: "Mermaid Markdown across portal surfaces"
-    status: draft
+    status: approved
     tags: [M3.3]
     method: automated
     level: acceptance
@@ -19,7 +19,7 @@ artifacts:
   - id: RSP-TST-320
     type: test_case
     title: "Offline and on-demand portal rendering"
-    status: draft
+    status: approved
     tags: [M3.3]
     method: automated
     level: acceptance
@@ -34,7 +34,7 @@ artifacts:
   - id: RSP-TST-321
     type: test_case
     title: "Diagram consultation and image exports"
-    status: draft
+    status: approved
     tags: [M3.3]
     method: automated
     level: acceptance
@@ -50,7 +50,7 @@ artifacts:
   - id: RSP-TST-322
     type: test_case
     title: "Diagram rendering failure containment"
-    status: draft
+    status: approved
     tags: [M3.3]
     method: automated
     level: acceptance
@@ -64,7 +64,7 @@ artifacts:
   - id: RSP-TST-323
     type: test_case
     title: "Untrusted diagrams and resource limits"
-    status: draft
+    status: approved
     tags: [M3.3]
     method: automated
     level: acceptance
@@ -81,7 +81,7 @@ artifacts:
   - id: RSP-TST-324
     type: test_case
     title: "Installed Mermaid authoring guidance"
-    status: draft
+    status: approved
     tags: [M3.3]
     method: manual
     level: acceptance

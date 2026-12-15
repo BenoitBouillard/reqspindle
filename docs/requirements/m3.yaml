@@ -234,7 +234,7 @@ artifacts:
     title: "Safe Markdown rendering"
     status: approved
     milestone: M3
-    description: "ReqSpindle shall render controlled Markdown with contextual escaping and allowlisted markup and links; no executable scripts, arbitrary HTML/styles, executable schemes, active embeds or automatic external retrieval. Image references are inert text or placeholders except the authorized, validated local raster subset specified by RSP-REQ-171 and RSP-REQ-172. Preserve authored values in normalized inspection."
+    description: "ReqSpindle shall render controlled Markdown with contextual escaping and allowlisted markup and links; no executable scripts, arbitrary HTML/styles, executable schemes, active embeds or automatic external retrieval. Image references are inert text or placeholders except the authorized, validated local raster subset specified by RSP-REQ-171 and RSP-REQ-172. Preserve authored values in normalized inspection. The controlled Mermaid rendering defined by RSP-REQ-338 and RSP-REQ-343 is an authorized extension; only the trusted portal renderer may generate diagram markup. It does not authorize authored executable markup, arbitrary SVG references or active embeds."
     relationships:
       - {type: addresses, target: RSP-UC-017}
       - {type: allocated_to, target: RSP-CMP-007}

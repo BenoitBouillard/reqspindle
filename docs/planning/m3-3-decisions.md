@@ -2,7 +2,7 @@
 
 ## Status and authority
 
-The project owner established M3.3 and selected Mermaid on 2026-12-14 (roadmap decision commit `c83dc9db09ae36998de70848ccfca69b55df50b7`). In the subsequent functional-definition discussion the owner explicitly agreed to decisions 01–06 (option A for 06), 07–10 as recommended, and 11–15 as recommended after clarification of the security risks and the proportionality of the isolation requirement. On 2026-12-15 the owner also prioritized M3.3 delivery before completion of M5.1 and approved decisions 16–20 and the proportionate functional scope (seven new requirements, two proposed amendments, six acceptance cases, no new actors or use cases). This record captures functional decisions as of 2026-12-15. It is not approval of a complete specification, architecture, implementation plan, or implementation authorization.
+The project owner established M3.3 and selected Mermaid on 2026-12-14 (roadmap decision commit `c83dc9db09ae36998de70848ccfca69b55df50b7`). In the subsequent functional-definition discussion the owner explicitly agreed to decisions 01–06 (option A for 06), 07–10 as recommended, and 11–15 as recommended after clarification of the security risks and the proportionality of the isolation requirement. On 2026-12-15 the owner also prioritized M3.3 delivery before completion of M5.1 and approved decisions 16–20 and the proportionate functional scope (seven new requirements, two proposed amendments, six acceptance cases, no new actors or use cases). This record captures functional decisions as of 2026-12-15. The functional specification and exact amendments were subsequently approved by the owner at the reviewed revision; see the [approval record](../reviews/m3-3-specification-approval.md). Architecture, implementation plan and implementation authorization remain separate.
 
 M3.3 extends the existing static portal on the M5 baseline, independently of M5.1. Existing engineering validation, deterministic generation, offline consultation, relocatability, security and publication obligations remain applicable unless explicitly revised and approved.
 
@@ -25,7 +25,6 @@ M3.3 extends the existing static portal on the M5 baseline, independently of M5.
 | M3.3-13 (A) | Invalid Mermaid syntax alone does not block portal generation or publication. | Consistent with browser rendering and independent engineering validation. Existing security and publication gates still apply. |
 | M3.3-14 (C) | Treat diagram input as untrusted and render each diagram in an isolated environment with enforced security configuration. Neutralize or reject unauthorized active content, external resources and configuration bypasses. | Protect portal integrity and confidentiality. Native Mermaid and browser protections may satisfy the requirement if verified; no bespoke mechanism is mandated. |
 | M3.3-15 (B) | Apply ReqSpindle-defined resource limits, without new project configuration. | Protect browser availability while keeping configuration simple. |
-
 | M3.3-16 (A) | Bundle a fixed Mermaid release in the installed ReqSpindle package and generated portal; no download or separate runtime installation. | Preserve offline use and reproducibility. |
 | M3.3-17 (A) | Enable Mermaid Markdown rendering without new project configuration. | Avoid unnecessary configuration and migration. |
 | M3.3-18 (B) | Extend the version-matched Engineering Guide with examples, supported syntax, and restrictions; refer to upstream documentation for detail. | Support human and AI authors without duplicating an entire upstream guide. |
@@ -36,11 +35,11 @@ M3.3 extends the existing static portal on the M5 baseline, independently of M5.
 
 The owner agreed to reuse RSP-UC-002, RSP-UC-017 and RSP-UC-018, and the existing guide-consultation use case RSP-UC-028 where applicable. No new actors, use cases, components, CLI commands, configuration keys, schemas, validation rules or policies are introduced. Existing static hosting, relocatability, determinism, media and publication obligations remain applicable. M3.3 is prioritized before completion of M5.1; preserve the M5.1 branch and reconcile the delivered baseline when resuming it. Release numbering remains subject to separate owner authorization.
 
-Draft requirements: RSP-REQ-338–344 in [m3-3.yaml](../requirements/m3-3.yaml). Draft acceptance cases: RSP-TST-319–324 in [m3-3.yaml](../../tests/acceptance/m3-3.yaml). The ID ranges follow the checked M5.1 requirement and test catalogues to avoid their known IDs.
+Approved requirements: RSP-REQ-338–344 in [m3-3.yaml](../requirements/m3-3.yaml). Approved acceptance definitions: RSP-TST-319–324 in [m3-3.yaml](../../tests/acceptance/m3-3.yaml). The ID ranges follow the checked M5.1 requirement and test catalogues to avoid their known IDs.
 
-### Proposed amendments to approved requirements
+### Approved amendments to existing requirements
 
-These are proposed exact additions for independent specification review. They are not yet normative amendments; retain the existing approved YAML records until the owner approves the revised text. Existing obligations and regression tests remain in force.
+These exact additions were reviewed and explicitly approved, and are applied to the existing approved YAML records. Existing obligations and unaffected regression tests remain in force.
 
 - **RSP-REQ-088:** append to the existing description: "The controlled Mermaid rendering defined by RSP-REQ-338 and RSP-REQ-343 is an authorized extension; only the trusted portal renderer may generate diagram markup. It does not authorize authored executable markup, arbitrary SVG references or active embeds."
 - **RSP-REQ-170:** append to the existing description: "Recognize and display authored Mermaid blocks as specified by RSP-REQ-338 through RSP-REQ-343, preserving other Markdown rendering and existing security boundaries."
@@ -53,6 +52,6 @@ These are proposed exact additions for independent specification review. They ar
 - Establish isolation and enforced security configuration, including prevention of unauthorized network requests and unsafe exported SVG. Verify compatibility with full-screen, zoom/pan, theme changes and SVG/PNG exports.
 - Define practical resource limits, including input and rendering workload; verify graceful containment of excessive or invalid input. Do not introduce new engineering validity ceilings.
 - Preserve deterministic generated portal files, local assets, root and nested HTTP deployment and read-only source repositories. Browser-generated SVG is not itself a generated portal build file.
-- Review the draft requirements, acceptance definitions and proposed approved-requirement amendments. Obtain explicit owner specification approval and implementation authorization as separate gates.
+- Complete technical design, address the four non-blocking recommendations in the specification approval record, obtain independent design review and separate owner implementation authorization.
 
 No implementation or verification results are asserted by this decision record.

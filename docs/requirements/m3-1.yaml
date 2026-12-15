@@ -257,7 +257,7 @@ artifacts:
     title: "Readable Markdown and document navigation"
     status: approved
     tags: [M3.1, I4]
-    description: "Render authored Markdown with consistent readable headings, tables, lists, quotations and code blocks. Resolve internal artifact or document links where an authorized generated destination exists; unavailable targets shall remain identifiable without inventing a route or copying unrelated files. Preserve authored values in normalized inspection and the existing security boundaries for HTML, scripts, styles, active embeds, external navigation and automatic external retrieval."
+    description: "Render authored Markdown with consistent readable headings, tables, lists, quotations and code blocks. Resolve internal artifact or document links where an authorized generated destination exists; unavailable targets shall remain identifiable without inventing a route or copying unrelated files. Preserve authored values in normalized inspection and the existing security boundaries for HTML, scripts, styles, active embeds, external navigation and automatic external retrieval. Recognize and display authored Mermaid blocks as specified by RSP-REQ-338 through RSP-REQ-343, preserving other Markdown rendering and existing security boundaries."
     relationships:
       - {type: derives_from, target: RSP-REQ-088}
       - {type: derives_from, target: RSP-REQ-089}
