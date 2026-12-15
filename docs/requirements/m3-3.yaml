@@ -1,0 +1,81 @@
+schema_version: '0.1'
+artifacts:
+  - id: RSP-REQ-338
+    type: requirement
+    title: "Mermaid Markdown diagrams"
+    status: draft
+    tags: [M3.3]
+    description: "ReqSpindle shall recognize fenced Markdown code blocks with the mermaid language identifier and render author-maintained diagrams on all existing portal-rendered Markdown surfaces, for every applicable artifact kind and source repository. Support diagram types available in the bundled Mermaid version subject to security restrictions; preserve other Markdown and the original authored source. Diagram labels, including artifact identifiers, shall not create automatic artifact navigation or engineering relationships."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-170}
+      - {type: addresses, target: RSP-UC-002}
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-007}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-339
+    type: requirement
+    title: "Autonomous on-demand diagram rendering"
+    status: draft
+    tags: [M3.3]
+    description: "ReqSpindle shall distribute a pinned Mermaid release with its installed package and the generated portal, requiring no additional user runtime installation, project configuration or external retrieval. Load Mermaid only when a diagram needs rendering and render in the browser when the diagram becomes visible, not during build. Preserve existing static hosting, offline consultation, relocatability and deterministic generated portal output."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-086}
+      - {type: derives_from, target: RSP-REQ-093}
+      - {type: derives_from, target: RSP-REQ-094}
+      - {type: addresses, target: RSP-UC-017}
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-007}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-340
+    type: requirement
+    title: "Diagram consultation"
+    status: draft
+    tags: [M3.3]
+    description: "The portal shall display diagrams responsively in its light and dark themes, using the common visual language without inferring engineering status. Provide accessible controls to view and copy the authored diagram source, enlarge the diagram to full screen, zoom and pan it, and return to normal consultation."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-170}
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-341
+    type: requirement
+    title: "Diagram image export"
+    status: draft
+    tags: [M3.3]
+    description: "The portal shall let the reader export a successfully rendered diagram as SVG or PNG without an external service. Each exported image shall represent the rendered diagram, remain usable independently of the portal, and comply with the diagram security restrictions."
+    relationships:
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-342
+    type: requirement
+    title: "Local diagram rendering failures"
+    status: draft
+    tags: [M3.3]
+    description: "If a diagram is invalid, unsupported, rejected or cannot be rendered, the portal shall display a local explanatory error and preserve accessible, copyable source without preventing consultation of the remaining page or other valid diagrams. Mermaid syntax alone shall not affect engineering validation, build success or publication eligibility; existing validation and publication gates remain applicable."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-088}
+      - {type: addresses, target: RSP-UC-017}
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-007}
+      - {type: allocated_to, target: RSP-CMP-008}
+  - id: RSP-REQ-343
+    type: requirement
+    title: "Safe and bounded diagram rendering"
+    status: draft
+    tags: [M3.3]
+    description: "ReqSpindle shall treat diagram input as untrusted, render diagrams in isolation under an enforced security configuration that authored content cannot override, and neutralize or reject unauthorized active content and external resource retrieval. Prevent diagram input from compromising other portal content or producing unsafe exported images. Apply built-in resource limits to contain excessive rendering workloads and preserve page usability; provide the local failure behavior defined for diagrams when a limit is exceeded."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-088}
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-007}
+      - {type: allocated_to, target: RSP-CMP-008}
+      - {type: mitigates, target: RSP-RSK-003}
+  - id: RSP-REQ-344
+    type: requirement
+    title: "Mermaid authoring guidance"
+    status: draft
+    tags: [M3.3]
+    description: "The version-matched Engineering Guide shall document Mermaid Markdown authoring, supported diagram types and version-specific limitations, security and resource restrictions, rendering and error behavior, and representative engineering examples. Refer to upstream Mermaid documentation for additional syntax and explain that diagram content does not establish engineering relationships."
+    relationships:
+      - {type: addresses, target: RSP-UC-002}
+      - {type: addresses, target: RSP-UC-028}
+      - {type: allocated_to, target: RSP-CMP-001}

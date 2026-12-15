@@ -1,0 +1,94 @@
+schema_version: '0.1'
+artifacts:
+  - id: RSP-TST-319
+    type: test_case
+    title: "Mermaid Markdown across portal surfaces"
+    status: draft
+    tags: [M3.3]
+    method: automated
+    level: acceptance
+    description: "M3.3 acceptance procedure. Mermaid Markdown across portal surfaces."
+    steps:
+      - "Inventory existing Markdown rendering surfaces. Create valid representative diagram blocks covering the documented supported diagram families, ordinary Markdown, non-Mermaid fenced code and repeated diagrams; exercise each surface and applicable artifact kind, including a federated source."
+      - "Build and consult the portal; inspect rendered diagrams, preserved source, ordinary Markdown and graph data. Include artifact IDs as labels."
+    expected:
+      - "All recognized blocks on existing Markdown surfaces render for supported, permitted syntax. Non-Mermaid Markdown and original source remain intact. Artifact identifiers in labels produce no automatic navigation or graph edges; source repositories are unchanged."
+    relationships:
+      - {type: verifies, target: RSP-REQ-338}
+      - {type: verifies, target: RSP-REQ-340}
+  - id: RSP-TST-320
+    type: test_case
+    title: "Offline and on-demand portal rendering"
+    status: draft
+    tags: [M3.3]
+    method: automated
+    level: acceptance
+    description: "M3.3 acceptance procedure. Offline and on-demand portal rendering."
+    steps:
+      - "Install the candidate wheel in the supported environment without separate Mermaid or Node runtime; disconnect external network access. Build the same committed fixture twice in new directories using the same inputs and toolchain. Verify inventory and compare output paths and bytes."
+      - "Serve the generated portal at root and nested paths. Observe network requests and rendering on a page without diagrams, a page with an off-screen diagram and a page with visible diagrams; scroll to the off-screen diagram."
+    expected:
+      - "Both builds succeed and generated paths and bytes match. No external resources are needed. Mermaid is not loaded until needed, and off-screen diagrams render when visible. Both deployments operate without configuration changes or extra runtime installation."
+    relationships:
+      - {type: verifies, target: RSP-REQ-339}
+  - id: RSP-TST-321
+    type: test_case
+    title: "Diagram consultation and image exports"
+    status: draft
+    tags: [M3.3]
+    method: automated
+    level: acceptance
+    description: "M3.3 acceptance procedure. Diagram consultation and image exports."
+    steps:
+      - "Consult representative diagrams including one larger than its initial viewport; exercise narrow and wide layouts, both themes, source view and copy, full-screen enlargement, zoom, pan, keyboard controls and return to normal view."
+      - "Export SVG and PNG under both themes; open the files independently of the portal, checking that the full rendered diagram is retained and legible."
+    expected:
+      - "Controls are accessible and operate as described. The diagram adapts to viewport and theme; no lifecycle meaning is inferred. Copied source matches authored source. Both exports depict the full rendered diagram and require no network or portal resources."
+    relationships:
+      - {type: verifies, target: RSP-REQ-340}
+      - {type: verifies, target: RSP-REQ-341}
+  - id: RSP-TST-322
+    type: test_case
+    title: "Diagram rendering failure containment"
+    status: draft
+    tags: [M3.3]
+    method: automated
+    level: acceptance
+    description: "M3.3 acceptance procedure. Diagram rendering failure containment."
+    steps:
+      - "Use otherwise valid committed fixtures differing only in valid versus malformed, unsupported or rejected Mermaid source. Run validate and build with the publication gate; include unrelated valid diagrams and ordinary Markdown on the same page. Exercise a rendering failure."
+    expected:
+      - "Mermaid syntax alone introduces no validation diagnostic, exit or eligibility rejection and does not prevent generation. Each failed diagram shows a local explanatory state and accessible copyable source. Other page content and valid diagrams remain usable; existing publication gates remain effective."
+    relationships:
+      - {type: verifies, target: RSP-REQ-342}
+  - id: RSP-TST-323
+    type: test_case
+    title: "Untrusted diagrams and resource limits"
+    status: draft
+    tags: [M3.3]
+    method: automated
+    level: acceptance
+    description: "M3.3 acceptance procedure. Untrusted diagrams and resource limits."
+    steps:
+      - "Exercise representative malicious labels, HTML/script and CSS injection attempts, configuration overrides, executable links, external resource references and inputs at and beyond the documented rendering bounds. Observe browser network requests and protected portal content while rendering and exercising diagram controls."
+      - "Inspect SVG and PNG exports of accepted diagrams and attempts to export rejected content; open SVG independently in a controlled environment and check for unauthorized active content and external retrieval. Follow failures with normal diagram consultation."
+    expected:
+      - "Authored input cannot override the enforced security configuration or alter protected portal content; unauthorized code and external retrieval do not occur. Work beyond the defined limits is contained with a local failure state, and the page remains usable. Exported images do not contain unauthorized active content or depend on external resources."
+    relationships:
+      - {type: verifies, target: RSP-REQ-341}
+      - {type: verifies, target: RSP-REQ-342}
+      - {type: verifies, target: RSP-REQ-343}
+  - id: RSP-TST-324
+    type: test_case
+    title: "Installed Mermaid authoring guidance"
+    status: draft
+    tags: [M3.3]
+    method: manual
+    level: acceptance
+    description: "M3.3 acceptance procedure. Installed Mermaid authoring guidance."
+    steps:
+      - "Inspect the installed version-matched Engineering Guide. Follow its authoring examples in a representative project and consult the resulting diagrams; check the documented version, supported syntax and restrictions against the bundled renderer."
+    expected:
+      - "Guidance is available from the installed package, examples work as documented, and supported types, limitations, security and resource restrictions, error behavior, and the documentary nature of diagram content are accurately explained."
+    relationships:
+      - {type: verifies, target: RSP-REQ-344}
