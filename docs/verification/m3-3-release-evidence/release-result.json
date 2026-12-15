@@ -1,0 +1,28 @@
+{
+  "id": 483917441,
+  "url": "https://github.com/BenoitBouillard/reqspindle/releases/tag/v0.5.1",
+  "draft": false,
+  "tag": "v0.5.1",
+  "commit": "36291532f837ff1de153e24f2833dfbe9c56f26d",
+  "assets": [
+    {
+      "name": "reqspindle-0.5.1-py3-none-any.whl",
+      "size": 2098269,
+      "digest": "sha256:277a3b5a47f3b6305eeaf105348f46ec51e33fc735ed5aec72ae99c9f168cd0d",
+      "browser_download_url": "https://github.com/BenoitBouillard/reqspindle/releases/download/v0.5.1/reqspindle-0.5.1-py3-none-any.whl"
+    },
+    {
+      "name": "reqspindle-0.5.1.tar.gz",
+      "size": 2035794,
+      "digest": "sha256:6e0c951e2ef1a08d5f3f861bb61ad4411bb0489d9a52034a66b25ef40a221834",
+      "browser_download_url": "https://github.com/BenoitBouillard/reqspindle/releases/download/v0.5.1/reqspindle-0.5.1.tar.gz"
+    },
+    {
+      "name": "SHA256SUMS",
+      "size": 190,
+      "digest": "sha256:cc5325b2f52889e7d828427b0bedddd8ea9a4ef37a60d3eda56339cd06216d92",
+      "browser_download_url": "https://github.com/BenoitBouillard/reqspindle/releases/download/v0.5.1/SHA256SUMS"
+    }
+  ],
+  "published_at": "2026-12-15T21:35:17Z"
+}

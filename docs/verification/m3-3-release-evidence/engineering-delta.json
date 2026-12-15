@@ -1,0 +1,10 @@
+{
+  "added": [
+    "RSP-REL-004"
+  ],
+  "removed": [],
+  "changed_existing": [],
+  "before_diagnostics": [],
+  "after_diagnostics": [],
+  "coverage_equal": true
+}

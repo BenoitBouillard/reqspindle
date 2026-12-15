@@ -1,0 +1,22 @@
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ '294 matches · 294 available'
+- '294 matches · 294 available · Page 1 of 1'
+                              ^
+
+    at dashboard (file:///Users/benoitbouillard/Projects/reqspindle/frontend/test/portal-smoke.mjs:405:14)
+    at async file:///Users/benoitbouillard/Projects/reqspindle/frontend/test/portal-smoke.mjs:544:7 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '294 matches · 294 available',
+  expected: '294 matches · 294 available · Page 1 of 1',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v26.15.0

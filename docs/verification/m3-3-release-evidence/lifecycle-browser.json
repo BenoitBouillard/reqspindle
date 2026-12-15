@@ -1,0 +1,190 @@
+{
+  "browser": "159.0.8154.59",
+  "baseline": false,
+  "actual": [
+    {
+      "cycle": 1,
+      "direction": "back",
+      "restored": true,
+      "token": "c631b544-3e6a-4cf6-b53f-61c238c64c7e",
+      "events": [
+        {
+          "type": "pageshow",
+          "persisted": false,
+          "trusted": true
+        },
+        {
+          "type": "pagehide",
+          "persisted": true,
+          "trusted": true
+        },
+        {
+          "type": "pageshow",
+          "persisted": true,
+          "trusted": true
+        }
+      ],
+      "reasons": null,
+      "checks": {
+        "rendered": true,
+        "svgAndPngAvailable": true,
+        "oldUrlRevoked": true,
+        "oldDownloadAbsent": true,
+        "deferredStillLazy": true
+      }
+    },
+    {
+      "cycle": 2,
+      "direction": "forward",
+      "restored": true,
+      "token": "c631b544-3e6a-4cf6-b53f-61c238c64c7e",
+      "events": [
+        {
+          "type": "pageshow",
+          "persisted": false,
+          "trusted": true
+        },
+        {
+          "type": "pagehide",
+          "persisted": true,
+          "trusted": true
+        },
+        {
+          "type": "pageshow",
+          "persisted": true,
+          "trusted": true
+        },
+        {
+          "type": "pagehide",
+          "persisted": true,
+          "trusted": true
+        },
+        {
+          "type": "pageshow",
+          "persisted": true,
+          "trusted": true
+        }
+      ],
+      "reasons": null,
+      "checks": {
+        "rendered": true,
+        "svgAndPngAvailable": true,
+        "oldUrlRevoked": true,
+        "oldDownloadAbsent": true,
+        "deferredStillLazy": true
+      }
+    },
+    {
+      "cycle": 3,
+      "direction": "back",
+      "restored": true,
+      "token": "c631b544-3e6a-4cf6-b53f-61c238c64c7e",
+      "events": [
+        {
+          "type": "pageshow",
+          "persisted": false,
+          "trusted": true
+        },
+        {
+          "type": "pagehide",
+          "persisted": true,
+          "trusted": true
+        },
+        {
+          "type": "pageshow",
+          "persisted": true,
+          "trusted": true
+        },
+        {
+          "type": "pagehide",
+          "persisted": true,
+          "trusted": true
+        },
+        {
+          "type": "pageshow",
+          "persisted": true,
+          "trusted": true
+        },
+        {
+          "type": "pagehide",
+          "persisted": true,
+          "trusted": true
+        },
+        {
+          "type": "pageshow",
+          "persisted": true,
+          "trusted": true
+        }
+      ],
+      "reasons": null,
+      "checks": {
+        "rendered": true,
+        "svgAndPngAvailable": true,
+        "oldUrlRevoked": true,
+        "oldDownloadAbsent": true,
+        "deferredStillLazy": true,
+        "deferredRenderedOnScroll": true
+      }
+    }
+  ],
+  "simulated": [
+    {
+      "cycle": 1,
+      "events": [
+        {
+          "type": "pagehide",
+          "persisted": true,
+          "trusted": false
+        },
+        {
+          "type": "pageshow",
+          "persisted": true,
+          "trusted": false
+        }
+      ],
+      "pendingPngCancelled": true,
+      "staleDownloadsAbsent": true
+    },
+    {
+      "cycle": 2,
+      "events": [
+        {
+          "type": "pagehide",
+          "persisted": true,
+          "trusted": false
+        },
+        {
+          "type": "pageshow",
+          "persisted": true,
+          "trusted": false
+        }
+      ],
+      "pendingPngCancelled": true,
+      "staleDownloadsAbsent": true
+    },
+    {
+      "cycle": 3,
+      "events": [
+        {
+          "type": "pagehide",
+          "persisted": true,
+          "trusted": false
+        },
+        {
+          "type": "pageshow",
+          "persisted": true,
+          "trusted": false
+        }
+      ],
+      "pendingPngCancelled": true,
+      "staleDownloadsAbsent": true
+    },
+    {
+      "deferredVisibilityRestored": true
+    },
+    {
+      "heldNativeResultDiscarded": true,
+      "freshResultExportable": true
+    }
+  ]
+}

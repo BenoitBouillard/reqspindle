@@ -1,0 +1,46 @@
+{
+  "tool_version": "0.5.1",
+  "status": "success",
+  "summary": {
+    "artifacts": 614,
+    "errors": 0,
+    "files": 39,
+    "infos": 0,
+    "waived": 0,
+    "warnings": 0
+  },
+  "integrity": "valid",
+  "policy_compliance": "compliant",
+  "evaluation_complete": true,
+  "diagnostics_complete": true,
+  "diagnostics": [],
+  "sources": [
+    {
+      "commit": "36291532f837ff1de153e24f2833dfbe9c56f26d",
+      "key": "reqspindle",
+      "workspace": "clean"
+    }
+  ],
+  "definition_coverage": {
+    "assessed": 256,
+    "covered": 256,
+    "excluded": {
+      "draft": 35,
+      "in_review": 0,
+      "obsolete": 3
+    },
+    "methods": {
+      "automated_only": 217,
+      "both": 5,
+      "manual_only": 34,
+      "uncovered": 0
+    },
+    "missing": {
+      "ineligible_only": 0,
+      "no_test_links": 0
+    },
+    "percent": "100.00",
+    "state": "applicable",
+    "uncovered": 0
+  }
+}

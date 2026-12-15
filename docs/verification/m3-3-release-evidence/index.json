@@ -1,0 +1,108 @@
+{
+  "accepted_implementation_commit": "24b3c594a3df90466881e0f89ab2ca655af59301",
+  "acceptance_record_commit": "3a47f9fb913b44aac15be520eda33bc7ef000cc1",
+  "authorization_commit": "e24d475a168aef1a085f7cf9b2df66af1bc958aa",
+  "release_commit": "36291532f837ff1de153e24f2833dfbe9c56f26d",
+  "tag": "v0.5.1",
+  "annotated_tag_object": "c6f7e0bf82cd83e0e319e7ffcda7fc103af3ed30",
+  "unchanged_implementation_trees": {
+    "src": {
+      "accepted_tree": "d77a159e3663c2052a4441cfccdc2bd4e9c19bea",
+      "release_tree": "d77a159e3663c2052a4441cfccdc2bd4e9c19bea"
+    },
+    "frontend": {
+      "accepted_tree": "db8c7fe1675f69801f024d710f7ef771729d636d",
+      "release_tree": "db8c7fe1675f69801f024d710f7ef771729d636d"
+    },
+    "schemas": {
+      "accepted_tree": "be99960f5352cee1548329506e4eed2c1111b545",
+      "release_tree": "be99960f5352cee1548329506e4eed2c1111b545"
+    },
+    "tests": {
+      "accepted_tree": "3fec0394947e81717b127924fd5908e61e07cd1a",
+      "release_tree": "3fec0394947e81717b127924fd5908e61e07cd1a"
+    }
+  },
+  "preserved_work_m5_1": "f1ce5da6426ee6fc574b7a34d5a7aa5a235124db",
+  "source_sdist_wheel_installed_bytes_match": true,
+  "wheel_built_from_sdist": true,
+  "environment": {
+    "os": "macOS 27.2 arm64",
+    "python": "3.11.7",
+    "git": "2.54.0",
+    "chrome": "159.0.8154.59",
+    "node": "26.15.0",
+    "npm": "11.21.3",
+    "playwright": "1.58.2",
+    "esbuild": "0.27.3"
+  },
+  "release": {
+    "id": 483917441,
+    "url": "https://github.com/BenoitBouillard/reqspindle/releases/tag/v0.5.1",
+    "draft": false,
+    "tag": "v0.5.1",
+    "commit": "36291532f837ff1de153e24f2833dfbe9c56f26d",
+    "assets": [
+      {
+        "name": "reqspindle-0.5.1-py3-none-any.whl",
+        "size": 2098269,
+        "digest": "sha256:277a3b5a47f3b6305eeaf105348f46ec51e33fc735ed5aec72ae99c9f168cd0d",
+        "browser_download_url": "https://github.com/BenoitBouillard/reqspindle/releases/download/v0.5.1/reqspindle-0.5.1-py3-none-any.whl"
+      },
+      {
+        "name": "reqspindle-0.5.1.tar.gz",
+        "size": 2035794,
+        "digest": "sha256:6e0c951e2ef1a08d5f3f861bb61ad4411bb0489d9a52034a66b25ef40a221834",
+        "browser_download_url": "https://github.com/BenoitBouillard/reqspindle/releases/download/v0.5.1/reqspindle-0.5.1.tar.gz"
+      },
+      {
+        "name": "SHA256SUMS",
+        "size": 190,
+        "digest": "sha256:cc5325b2f52889e7d828427b0bedddd8ea9a4ef37a60d3eda56339cd06216d92",
+        "browser_download_url": "https://github.com/BenoitBouillard/reqspindle/releases/download/v0.5.1/SHA256SUMS"
+      }
+    ],
+    "published_at": "2026-12-15T21:35:17Z"
+  },
+  "pages_commit": "64afaf2d25f8df1e8609e9caae5b838ef2d4ea88",
+  "evidence_sha256": {
+    "SHA256SUMS": "cc5325b2f52889e7d828427b0bedddd8ea9a4ef37a60d3eda56339cd06216d92",
+    "build-result.json": "0505c8f212f931a089d5a8df52683c024be47eec1f82c4db15220babf81eb972",
+    "consultation.json": "8d2905a046ca8a2aa43f32d3b2ff897f913abc362abdb3836374329c6c25388f",
+    "download-result.json": "6226fdda03414b492c7281f9a490ee9d3f40ba4a98e3972e1c51f5dfcd2d866d",
+    "engineering-delta.json": "82cf6ac9246bd954d7fb8853d494c0750e3aac7930e55b719871433ee439a729",
+    "fixture-harness-on-real-portal.txt": "0b388f3baa57554fc1302dbec8510a0574ca0f7e8b7cfd39d84c123550153c24",
+    "lifecycle-browser.json": "884d64e86dc4328d23f88e238e39a1c973a2fdc786fbcf90225b4af095f74804",
+    "lifecycle-build.json": "6a0cc1667b833723fb6778e4140166d5fd0de4f8bd1bbe9f518f9d2f4767985e",
+    "live-browser.json": "e50659a5b3d414cf6eee5843df76030c5d8dbde023e02f82e05b49cd344d0a6b",
+    "live-result.json": "f46da022ef9ac2e8b0ee4938dcf63934df0929302dbd523ef13b01ffe7688510",
+    "pages-result.json": "963523eb19e58b22f09ac7ecf955e91bccddedb6c3b43e9023c484073a2368a3",
+    "release-result.json": "5efa7b6963bb2fd71a21b09853fc421ac5a55c1d45dbb3b3e9bd2e91ce84cbc2",
+    "standard-browser.json": "0265184ac85a6f39c5e4d2841c59592a7177699f2074fbb0f7e420e0577d92fc",
+    "tests.txt": "6e4a78725fbdfa08cedb8518b3c8d34f6bac4cdbfec1c2857f2f1f4df7877a06",
+    "validation-summary.json": "f660488b475281d31dadb336a5aea4def125da944a0e82e8d6bfe807c6da1151",
+    "verify-live.mjs": "318af0c691d1551556fa2cafb26e6751be774291fb7868e9d7c952ab512130d1",
+    "verify-portal.mjs": "cae47c4748a60968edf9963838fdd2bcf68f0aeffb412cda302d53101ed36020"
+  },
+  "commands": [
+    "git merge --ff-only work-m3.3 (on main, after recording owner authorization)",
+    ".venv/bin/python -m build --no-isolation --sdist --outdir build/release-v0.5.1/dist",
+    ".venv/bin/python -m build --no-isolation --wheel --outdir \"$PWD/build/release-v0.5.1/dist\" build/release-v0.5.1/sdist/reqspindle-0.5.1",
+    ".venv/bin/python -m pip install --no-deps --force-reinstall build/release-v0.5.1/dist/*.whl",
+    ".venv/bin/python -m pytest -q -rs tests/m3/test_mermaid.py tests/m3/test_portal_build.py tests/m32/test_cli.py",
+    ".venv/bin/reqspindle validate --project . --format json",
+    ".venv/bin/reqspindle build --project . --output-dir build/release-v0.5.1/portal --require-publishable --format json",
+    ".venv/bin/python scripts/verify_m3_output.py 0 /tmp/m33-v051-build.json build/release-v0.5.1/portal",
+    "node build/release-v0.5.1/verify-portal.mjs build/release-v0.5.1/portal",
+    "RSP_BROWSER_EXECUTABLE=\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" RSP_ACCEPTANCE=1 node frontend/test/portal-smoke.mjs build/release-v0.5.1/standard-portal",
+    "node frontend/test/mermaid-lifecycle-smoke.mjs /private/tmp/m33-owned/bfcache-project/build/release-v0.5.1/lifecycle-portal",
+    "git push --atomic origin main refs/tags/v0.5.1",
+    "python3 /private/tmp/m33_release_actions.py draft (GitHub draft creation, asset upload and digest verification)",
+    "python3 /private/tmp/m33_release_actions.py publish (publish verified draft by release id)",
+    "git -C /private/tmp/m33-owned/v051-pages push origin refs/heads/gh-pages:refs/heads/gh-pages",
+    "python3 /private/tmp/m33_wait_pages.py",
+    "python3 /private/tmp/m33_verify_live.py (all 654 public inventory files)",
+    "python3 /private/tmp/m33_verify_release_downloads.py",
+    "node build/release-v0.5.1/verify-live.mjs"
+  ]
+}

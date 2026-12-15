@@ -1,0 +1,19 @@
+{
+  "assets": [
+    {
+      "name": "reqspindle-0.5.1-py3-none-any.whl",
+      "size": 2098269,
+      "digest": "sha256:277a3b5a47f3b6305eeaf105348f46ec51e33fc735ed5aec72ae99c9f168cd0d"
+    },
+    {
+      "name": "reqspindle-0.5.1.tar.gz",
+      "size": 2035794,
+      "digest": "sha256:6e0c951e2ef1a08d5f3f861bb61ad4411bb0489d9a52034a66b25ef40a221834"
+    },
+    {
+      "name": "SHA256SUMS",
+      "size": 190,
+      "digest": "sha256:cc5325b2f52889e7d828427b0bedddd8ea9a4ef37a60d3eda56339cd06216d92"
+    }
+  ]
+}
