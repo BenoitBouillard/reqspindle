@@ -557,7 +557,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 }
 .artifact-detail h2 { margin-block-start: 0; }
 .detail-actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-block-end: 1rem; }
-.detail-actions > *, .artifact-detail button {
+.detail-actions > *, .artifact-detail button, .diagram-controls :is(button, summary) {
   font: inherit;
   color: var(--accent);
   background: var(--surface);
@@ -715,3 +715,23 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 .diagram-source pre { white-space: pre; overflow: auto; }
 .diagram-dialog { width: 100vw; height: 100vh; max-width: 100vw; max-height: 100vh; box-sizing: border-box; }
 .diagram-dialog .diagram-viewport { max-height: 78vh; }
+
+.diagram-actions { position: relative; margin-inline-start: auto; }
+.diagram-actions > summary {
+  display: flex; justify-content: center; list-style: none; min-inline-size: 1.5rem;
+}
+.diagram-actions > summary::-webkit-details-marker { display: none; }
+.diagram-actions > summary:hover { background: var(--highlight); }
+.diagram-actions-panel {
+  position: absolute; inset-block-start: calc(100% + .35rem); inset-inline-end: 0; z-index: 5;
+  display: flex; flex-direction: column; gap: .35rem; padding: .5rem;
+  inline-size: max-content; max-inline-size: calc(100vw - 4rem);
+  color: var(--ink); background: var(--surface); border: 1px solid var(--line);
+  border-radius: .35rem; box-shadow: 0 .4rem 1rem #0003;
+}
+.diagram-actions-panel :is(button, a) { justify-content: start; text-align: start; }
+
+@media (max-width: 48rem) {
+  .diagram-controls > button .diagram-button-label { display: none; }
+  .diagram-controls > button { justify-content: center; gap: 0; min-inline-size: 2.5rem; min-block-size: 2.5rem; }
+}

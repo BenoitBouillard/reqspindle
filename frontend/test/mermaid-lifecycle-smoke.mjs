@@ -49,7 +49,12 @@ async function ready(page, index = 0) {
     return [...node.querySelectorAll(".diagram-controls button")].every(button => !button.disabled);
   }, index);
 }
+async function showActions(block) {
+  const menu = block.locator(".diagram-actions");
+  if (await menu.count() && !await menu.evaluate(node => node.open)) await menu.locator("summary").click();
+}
 async function prepared(page, format = "SVG") {
+  await showActions(block(page));
   await block(page).getByRole("button", {name:`Export ${format}`,exact:true}).click();
   const link = block(page).getByRole("link", {name:`Download ${format}`,exact:true}); await link.waitFor();
   return link.getAttribute("href");
@@ -87,6 +92,7 @@ try {
     if (baseline) {
       await page.waitForTimeout(150);
       assert.equal(await block(page).locator(".diagram-drawing svg").count(), 0);
+      await showActions(block(page));
       assert.equal(await block(page).getByRole("button", {name:"Export SVG",exact:true}).isDisabled(), true);
       await cleared(page, oldUrl);
       await block(page,1).scrollIntoViewIfNeeded(); await page.waitForTimeout(150);
@@ -148,6 +154,7 @@ try {
       dispatchEvent(new PageTransitionEvent("pageshow", {persisted:true}));
     });
     await stale.waitForTimeout(50);
+    await showActions(block(stale));
     assert.equal(await block(stale).getByRole("button", {name:"Export SVG",exact:true}).isDisabled(), true);
     await stale.evaluate(() => { window.holdRender = false; window.finishRender(); }); await ready(stale);
     assert.match(await block(stale).locator(".diagram-drawing svg").getAttribute("id"), /-2$/);

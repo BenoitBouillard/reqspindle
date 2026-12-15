@@ -5,6 +5,7 @@ import {createServer} from "node:http";
 import {readFile, writeFile} from "node:fs/promises";
 import {resolve, extname, sep} from "node:path";
 import {chromium} from "@playwright/test";
+import {checkDiagramControls} from "./mermaid-controls-smoke.mjs";
 
 const root = resolve(process.argv[2]), cases = JSON.parse(await readFile(process.argv[3], "utf8"));
 const exported = new Map(), retrieved = [], unexpected = [], blocked = [], results = [];
@@ -44,14 +45,23 @@ const page = await context.newPage();
 page.setDefaultTimeout(20000);
 const path = id => "/artifacts/" + createHash("sha256").update(id).digest("hex") + ".html";
 const route = (name, prefix = "") => origin + prefix + path(cases[name].id);
+async function showActions(block) {
+  const menu = block.locator(".diagram-actions");
+  if (!await menu.evaluate(node => node.open)) await menu.locator("summary").click();
+}
+async function diagramAction(block, label) {
+  await showActions(block);
+  await block.getByRole("button", {name:label,exact:true}).click();
+}
 async function loaded(name, prefix = "", success = true) {
   await page.goto(route(name, prefix));
   const block = page.locator(".mermaid-diagram").first();
   await block.scrollIntoViewIfNeeded();
   await page.waitForFunction(() => {
     const status = document.querySelector(".mermaid-diagram [role=status]");
-    return status && status.textContent !== "Rendering diagram…";
+    return document.querySelector(".mermaid-diagram .diagram-drawing svg") || status?.textContent.startsWith("Diagram unavailable:");
   });
+  await showActions(block);
   if (success) {
     assert.equal(await block.getByRole("button", {name:"Export SVG",exact:true}).isEnabled(), true, `${name}: ${await block.getByRole("status").textContent()}`);
     assert.equal(await block.locator(".diagram-source code").textContent(), cases[name].source);
@@ -106,7 +116,7 @@ try {
       assert.equal(await page.locator('.diagram-drawing script').count(), 0);
       if (['html', 'config', 'css'].includes(name)) assert.equal(await page.locator('.diagram-drawing foreignObject').count(), 0, name);
       const block = page.locator(".mermaid-diagram").first();
-      await block.getByRole("button", {name:"Export PNG",exact:true}).click();
+      await diagramAction(block, "Export PNG");
       await page.waitForFunction(() => {
         const text = document.querySelector('.mermaid-diagram [role=status]').textContent;
         return text === "Download ready." || text.includes("export failed");
@@ -127,9 +137,14 @@ try {
     }
     assert.match(await block.getByRole("status").textContent(), /unavailable|failed/i, name);
     assert.equal(await block.locator(".diagram-drawing svg").count(), 0);
+    assert.equal(await block.locator(".diagram-source").evaluate(node => node.open), true);
+    assert.equal(await block.locator(".diagram-viewport").evaluate(node => {
+      const event = new WheelEvent("wheel", {deltaY:-100,bubbles:true,cancelable:true});
+      node.dispatchEvent(event); return event.defaultPrevented;
+    }), false, "Unavailable diagrams must not intercept page scrolling");
     assert.equal(await block.getByRole("button", {name:"Export SVG",exact:true}).isDisabled(), true);
     assert.equal(await block.getByRole("button", {name:"Export PNG",exact:true}).isDisabled(), true);
-    await block.getByRole("button", {name:"Copy source",exact:true}).click();
+    await diagramAction(block, "Copy source");
     assert.equal(await page.evaluate(() => window.copied), cases[name].source);
     if (name === "image-external") {
       const violations = await page.evaluate(() => window.csp.filter(item => item.directive === "img-src" && item.blocked === "https://example.invalid/image.png"));
@@ -158,11 +173,11 @@ try {
     block = await loaded("flowchart");
     await page.evaluate(theme => { document.documentElement.dataset.theme = theme; }, theme);
     await page.waitForFunction(() => !document.querySelector('.mermaid-diagram button[disabled]'));
-    await block.getByRole("button", {name:"Copy source",exact:true}).click();
+    await diagramAction(block, "Copy source");
     assert.equal(await page.evaluate(() => window.copied), cases.flowchart.source);
     await block.getByRole("button", {name:"Enlarge diagram",exact:true}).click();
     assert.equal(await page.getByRole("dialog").count(), 1);
-    const viewport = page.getByRole("region", {name:/Diagram. Arrow/});
+    const viewport = block.locator(".diagram-viewport");
     await viewport.focus(); await page.keyboard.press("+"); await page.keyboard.press("ArrowRight");
     assert.match(await block.locator(".diagram-drawing").getAttribute("style"), /scale\(1.25\)/);
     const bounds = await viewport.boundingBox();
@@ -173,7 +188,7 @@ try {
     await page.keyboard.press("Escape");
     assert.equal(await page.getByRole("dialog").count(), 0);
     for (const format of ["SVG", "PNG"]) {
-      await block.getByRole("button", {name:`Export ${format}`,exact:true}).click();
+      await diagramAction(block, `Export ${format}`);
       const download = block.getByRole("link", {name:`Download ${format}`,exact:true}); await download.waitFor();
       const pending = page.waitForEvent("download");
       await download.click();
@@ -197,14 +212,15 @@ try {
     }
     await page.evaluate(theme => { document.documentElement.dataset.theme = theme === "dark" ? "light" : "dark"; }, theme);
     await page.waitForFunction(() => window.ownedUrls.size === 0);
-    assert.equal(await block.getByRole("link", {name:/Download/}).count(), 0);
+    assert.equal(await block.locator(".diagram-controls a").count(), 0);
     results.push(`controls/full independent exports/theme invalidation ${theme}`);
   }
+  results.push(...await checkDiagramControls(page, () => loaded("flowchart")));
   block = await loaded("large");
   const diagramBounds = await block.locator(".diagram-drawing svg").evaluate(svg => ({height:svg.viewBox.baseVal.height, viewport:svg.closest('.diagram-viewport').clientHeight}));
   assert.ok(diagramBounds.height > diagramBounds.viewport);
   await block.getByRole("button", {name:"Zoom in",exact:true}).click();
-  await block.getByRole("button", {name:"Export PNG",exact:true}).click();
+  await diagramAction(block, "Export PNG");
   const largeLink = block.getByRole("link", {name:"Download PNG",exact:true}); await largeLink.waitFor();
   const pendingLarge = page.waitForEvent("download"); await largeLink.click();
   const largeBytes = await readFile(await (await pendingLarge).path());
@@ -212,10 +228,10 @@ try {
   results.push("large diagram PNG retains full viewBox height independently of viewport zoom");
   block = await loaded("sequence");
   await page.evaluate(() => { Image.prototype.decode = async () => { throw new Error("Injected decode failure"); }; });
-  await block.getByRole("button", {name:"Export PNG",exact:true}).click();
+  await diagramAction(block, "Export PNG");
   await page.waitForFunction(() => document.querySelector('.mermaid-diagram [role=status]').textContent.includes("export failed"));
   assert.equal(await page.evaluate(() => window.ownedUrls.size), 0);
-  assert.equal(await block.getByRole("link", {name:/Download/}).count(), 0);
+  assert.equal(await block.locator(".diagram-controls a").count(), 0);
   results.push("failed export releases owned Blob URLs and references");
   await page.setViewportSize({width:360,height:800});
   await loaded("sequence");
@@ -255,12 +271,13 @@ try {
   await page.route(assetUrl, route => route.fulfill({contentType:"text/javascript", body:
     `let count=0; export async function renderDiagram(){return ++count === 1 ? ${JSON.stringify(validSvg)} : ${JSON.stringify(nativeError)}}`}));
   block = await loaded("flowchart");
-  await block.getByRole("button", {name:"Export SVG",exact:true}).click();
+  await diagramAction(block, "Export SVG");
   await block.getByRole("link", {name:"Download SVG",exact:true}).waitFor();
   await page.evaluate(() => { document.documentElement.dataset.theme = "dark"; });
   await page.waitForFunction(() => document.querySelector('.mermaid-diagram [role=status]').textContent.includes("native limit violation"));
   assert.equal(await block.locator(".diagram-drawing svg").count(), 0);
-  assert.equal(await block.getByRole("link", {name:/Download/}).count(), 0);
+  assert.equal(await block.locator(".diagram-controls a").count(), 0);
+  await showActions(block);
   assert.equal(await block.getByRole("button", {name:"Export SVG",exact:true}).isDisabled(), true);
   assert.equal(await page.evaluate(() => window.ownedUrls.size), 0);
   await page.unroute(assetUrl);
@@ -269,15 +286,15 @@ try {
   await page.evaluate(() => {
     Image.prototype.decode = function() { window.pendingImage = this; return new Promise(resolve => { window.finishDecode = resolve; }); };
   });
-  await block.getByRole("button", {name:"Export PNG",exact:true}).click();
+  await diagramAction(block, "Export PNG");
   await page.waitForFunction(() => window.ownedUrls.size === 1);
   await page.evaluate(() => { document.documentElement.dataset.theme = "dark"; });
   await page.waitForFunction(() => window.ownedUrls.size === 0 && window.pendingImage.getAttribute("src") === "");
   await page.evaluate(() => window.finishDecode());
-  assert.equal(await block.getByRole("link", {name:/Download/}).count(), 0);
+  assert.equal(await block.locator(".diagram-controls a").count(), 0);
   results.push("pending PNG invalidated on theme change; URL and temporary image reference released");
   await page.waitForFunction(() => !document.querySelector('.mermaid-diagram button[disabled]'));
-  await block.getByRole("button", {name:"Export SVG",exact:true}).click();
+  await diagramAction(block, "Export SVG");
   await block.getByRole("link", {name:"Download SVG",exact:true}).waitFor();
   await page.evaluate(() => dispatchEvent(new PageTransitionEvent("pagehide")));
   assert.equal(await page.evaluate(() => window.ownedUrls.size), 0);

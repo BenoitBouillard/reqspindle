@@ -32,10 +32,34 @@ export function diagrams() {
     controls.className = "diagram-controls"; viewport.className = "diagram-viewport";
     drawing.className = "diagram-drawing"; viewport.append(drawing);
     viewport.tabIndex = 0; viewport.setAttribute("role", "region");
-    viewport.setAttribute("aria-label", "Diagram. Arrow keys pan; plus and minus zoom; zero resets.");
+    viewport.setAttribute("aria-label", "Diagram. Scroll or pinch to zoom. Arrow keys pan; plus and minus zoom; zero resets.");
+    const more = element("details"), toggle = element("summary", "…"), menu = element("div");
+    more.className = "diagram-actions"; menu.className = "diagram-actions-panel";
+    toggle.setAttribute("aria-label", "Diagram actions"); toggle.title = "Diagram actions";
+    menu.setAttribute("role", "group"); menu.setAttribute("aria-label", "Diagram actions");
+    more.append(toggle, menu);
+    more.addEventListener("keydown", event => {
+      if (event.key === "Escape" && more.open) {
+        more.open = false; toggle.focus(); event.preventDefault(); event.stopPropagation();
+      }
+    });
+    document.addEventListener("click", event => {
+      if (event.target instanceof Node && !more.contains(event.target)) more.open = false;
+    });
+    more.addEventListener("focusout", event => {
+      if (event.relatedTarget instanceof Node && !more.contains(event.relatedTarget)) more.open = false;
+    });
     const copy = action("Copy source", "copy");
-    copy.addEventListener("click", () => { void copyText(source, feedback); });
-    const enlarge = action("Enlarge diagram", "maximize");
+    copy.addEventListener("click", () => {
+      more.open = false; toggle.focus(); void copyText(source, feedback);
+    });
+    function cameraAction(label: string, icon: string) {
+      const button = action("", icon), text = element("span", label);
+      text.className = "diagram-button-label"; button.append(text);
+      button.setAttribute("aria-label", label); button.title = label;
+      return button;
+    }
+    const enlarge = cameraAction("Enlarge diagram", "maximize");
     enlarge.addEventListener("click", () => {
       const marker = document.createComment("diagram location"), dialog = element("dialog");
       dialog.className = "diagram-dialog"; dialog.setAttribute("aria-label", "Enlarged diagram");
@@ -48,12 +72,27 @@ export function diagrams() {
     let zoom = 1, x = 0, y = 0;
     function position() { drawing.style.transform = `translate(${x}px, ${y}px) scale(${zoom})`; }
     function reset() { zoom = 1; x = y = 0; position(); }
-    function scale(factor: number) { zoom = Math.max(.1, Math.min(8, zoom * factor)); position(); }
-    controls.append(copy, enlarge);
+    function scale(factor: number, anchor?: {x: number; y: number}) {
+      const next = Math.max(.1, Math.min(8, zoom * factor));
+      if (anchor) {
+        const bounds = drawing.getBoundingClientRect(), ratio = next / zoom;
+        x += (anchor.x - (bounds.left + bounds.width / 2)) * (1 - ratio);
+        y += (anchor.y - (bounds.top + bounds.height / 2)) * (1 - ratio);
+      }
+      zoom = next; position();
+    }
+    viewport.addEventListener("wheel", event => {
+      if (!rendered || suspended || event.deltaY === 0) return;
+      event.preventDefault();
+      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? viewport.clientHeight : 1;
+      const delta = Math.max(-1000, Math.min(1000, event.deltaY * unit));
+      scale(Math.exp(-delta * .002), {x: event.clientX, y: event.clientY});
+    }, {passive: false});
+    controls.append(enlarge);
     for (const [label, icon, run] of [
       ["Zoom in", "plus", () => scale(1.25)], ["Zoom out", "minus", () => scale(.8)],
       ["Reset diagram", "crosshair", reset],
-    ] as const) { const button = action(label, icon); button.addEventListener("click", run); controls.append(button); }
+    ] as const) { const button = cameraAction(label, icon); button.addEventListener("click", run); controls.append(button); }
     viewport.addEventListener("keydown", event => {
       if (event.target !== viewport) return;
       switch (event.key) {
@@ -79,7 +118,8 @@ export function diagrams() {
       if (viewport.hasPointerCapture(event.pointerId)) viewport.releasePointerCapture(event.pointerId);
     });
     const downloads = element("span"), svgButton = action("Export SVG", "download"), pngButton = action("Export PNG", "download");
-    controls.append(svgButton, pngButton, downloads);
+    menu.append(copy, svgButton, pngButton, downloads);
+    controls.append(more);
     block.prepend(controls, feedback, viewport);
     let revision = 0, rendered: SVGSVGElement | undefined, visible = false, suspended = false;
     const urls = new Set<string>();
@@ -88,6 +128,7 @@ export function diagrams() {
     function revoke(value: string) { URL.revokeObjectURL(value); urls.delete(value); }
     function clearDownloads() { for (const value of urls) URL.revokeObjectURL(value); urls.clear(); downloads.replaceChildren(); }
     function invalidate() {
+      more.open = false;
       revision++; cancelExport?.(); cancelExport = undefined; rendered = undefined; drawing.replaceChildren(); clearDownloads();
       svgButton.disabled = pngButton.disabled = true;
     }
@@ -157,7 +198,7 @@ export function diagrams() {
           if (current !== revision) return;
           drawing.replaceChildren(); rendered = undefined; clearDownloads();
           feedback.textContent = error instanceof Error ? `Diagram unavailable: ${error.message}` : "Diagram rendering failed.";
-          block.querySelector("details")?.setAttribute("open", "");
+          block.querySelector(".diagram-source")?.setAttribute("open", "");
         }
       });
     }

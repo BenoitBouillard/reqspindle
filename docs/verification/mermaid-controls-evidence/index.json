@@ -1,0 +1,63 @@
+{
+  "base_commit": "0603c312a8419a1b006f3d08cedc64b21de2663c",
+  "branch": "codex/mermaid-controls",
+  "requirements": [
+    "RSP-REQ-340",
+    "RSP-REQ-341",
+    "RSP-REQ-344"
+  ],
+  "test_definitions": [
+    "RSP-TST-321",
+    "RSP-TST-320",
+    "RSP-TST-323",
+    "RSP-TST-324"
+  ],
+  "tested_files_sha256": {
+    "frontend/src/diagrams.ts": "37f40c4b8fa91e6eb452fa7b7e01ffbc5f4106d40cc8230d2faec5c335949178",
+    "frontend/test/mermaid-smoke.mjs": "5a2d9cbe38a3c8154b7d26ca18a2313c0e7c47ffe69bd0cf1a642ec399439390",
+    "frontend/test/mermaid-controls-smoke.mjs": "f42c261a17ab1d6bd22744460f0aada2c657695a1cd147c78645fa48ca5f1204",
+    "frontend/test/mermaid-lifecycle-smoke.mjs": "d4b8228235dc7d60604dc111d7e37716c0594dcb1ded8930ab81039f9cd3a97f",
+    "src/reqspindle/portal/templates/status.css": "a75c258ac608f792d72da720c359f86e64f428b635c828e536c3b97ae54b2efe",
+    "src/reqspindle/portal/templates/portal.js": "5eb194569616224698d8f79454b0043bcb14ef21c762f0ab00bb6c86813b965b",
+    "src/reqspindle/guides/engineering-guide.md": "152d408c5bc0741618ac97e92b3c033ad19bc51b43ba91c3bc42c8f1bcf8f986"
+  },
+  "development_wheel_sha256": "768d8d94e93109bca073426710466aece122e360ffbbbcbeb0afc52c12086bd7",
+  "source_installed_changed_resources_match": true,
+  "engineering_records_and_definition_coverage_unchanged": true,
+  "environment": {
+    "os": "macOS 27.2 arm64",
+    "python": "3.11.7",
+    "git": "2.54.0",
+    "chrome": "159.0.8154.59",
+    "node": "26.15.0",
+    "npm": "11.21.3",
+    "playwright": "1.58.2",
+    "esbuild": "0.27.3"
+  },
+  "evidence_sha256": {
+    "actions-dark.png": "3b2686e0172e5c5d303cfdf5bd899bd06292cc1ed9ca72602618821e478dae16",
+    "actions-light.png": "f6f98aee82a7af84740e3e80fb1f401ac7e0cb10fce08a0bc916b339a83dc446",
+    "browser.json": "faa012fd872ea29652d25fa554003d3f39e68fced9214070006f7d4e9f9c66ce",
+    "build-result.json": "5245a8dc1939f8bdb71981bd3739b5b9c9195d0bcd4caebc8a39dba31c9d87f9",
+    "frontend.txt": "5e5adff892c773f972946aa1ec93b46fedfa775bd693c9000e6201781b6b8575",
+    "guides.txt": "ca4e3fdd2eefdcd3a22c9c7339b629d78d2f543e7c44b16a2b410386ca3645f1",
+    "lifecycle.json": "ecb11ec2817b2b62d9474077da23eb5f9c43c2c1eee01a0ed27256ead814a918",
+    "python.txt": "6e9b1c781a16776ec8f81fa57c9bda18df19465e984feada153abe8eaeef03bd",
+    "validation-summary.json": "0d92357b5c40bab71e95d3c0af63f8c7a4aa002008503c515fd2976fa3c7435f"
+  },
+  "commands": [
+    "npm --prefix frontend run typecheck",
+    "npm --prefix frontend run build",
+    "npm --prefix frontend test",
+    ".venv/bin/python -m build --no-isolation --wheel --outdir build/mermaid-controls/wheel",
+    ".venv/bin/python -m pip install --no-deps --force-reinstall build/mermaid-controls/wheel/*.whl",
+    ".venv/bin/reqspindle build --project /private/tmp/reqspindle-m33-fixture2 --output-dir \"$PWD/build/mermaid-controls/portal-final2\" --require-publishable --format json",
+    "RSP_CONTROL_SCREENSHOTS=\"$PWD/build/mermaid-controls/screenshots\" node frontend/test/mermaid-smoke.mjs build/mermaid-controls/portal-final2 /tmp/m33-cases.json /private/tmp/m33-owned/exported-guides/engineering-guide.md",
+    "node frontend/test/mermaid-lifecycle-smoke.mjs build/mermaid-controls/lifecycle-final2",
+    ".venv/bin/python -m pytest -q -rs tests/m3/test_mermaid.py tests/m3/test_portal_detail.py tests/m32/test_onboarding.py",
+    ".venv/bin/reqspindle docs --output-dir /private/tmp/m33-owned/controls-guides",
+    ".venv/bin/reqspindle docs --output-dir /private/tmp/m33-owned/controls-guides --check",
+    ".venv/bin/reqspindle validate --project . --format json",
+    ".venv/bin/python scripts/verify_m3_output.py 0 /tmp/mermaid-controls-build.json build/mermaid-controls/portal-final2"
+  ]
+}

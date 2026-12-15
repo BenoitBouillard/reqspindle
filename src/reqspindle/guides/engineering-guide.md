@@ -216,9 +216,15 @@ syntax; invalid syntax alone does not affect publication eligibility. A failed,
 unsupported or rejected diagram shows a local explanation and preserves its
 source; other content remains usable.
 
-Use Diagram source and Copy source to inspect or reuse the authored text.
+Use Diagram source to inspect the authored text. The … (Diagram actions) menu
+contains Copy source, Export SVG and Export PNG. Open it with Enter or Space,
+use Tab to reach its actions, and press Escape to close it. In narrow views, the
+diagram toolbar uses icons with accessible names and hover tooltips; menu actions
+retain their labels to distinguish the export formats.
 Enlarge diagram opens a full-screen dialog; Escape or Close diagram returns to
-the page. Drag to pan, use the zoom buttons, or focus the diagram and use arrow
+the page. Drag to pan. Scroll the mouse wheel or pinch the trackpad over the
+diagram to zoom around the pointer; scrolling outside the diagram keeps normal
+page scrolling. You can also use the zoom buttons, or focus the diagram and use arrow
 keys to pan, plus/minus to zoom and zero to reset. Light and dark themes follow
 the portal theme. Export SVG or Export PNG prepares a local download of the full
 diagram, independent of the current zoom/pan. Exports are available only after a

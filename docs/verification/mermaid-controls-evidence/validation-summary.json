@@ -1,0 +1,17 @@
+{
+  "tool_version": "0.5.1",
+  "status": "success",
+  "summary": {
+    "artifacts": 614,
+    "errors": 0,
+    "files": 39,
+    "infos": 0,
+    "waived": 0,
+    "warnings": 0
+  },
+  "integrity": "valid",
+  "policy_compliance": "compliant",
+  "evaluation_complete": true,
+  "diagnostics_complete": true,
+  "diagnostics": []
+}

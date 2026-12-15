@@ -1,0 +1,4 @@
+...................................................s                     [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/m32/test_onboarding.py:564: Windows handle-sharing semantics
+51 passed, 1 skipped in 25.95s

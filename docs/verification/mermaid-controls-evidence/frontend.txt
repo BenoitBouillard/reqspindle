@@ -1,0 +1,26 @@
+
+> test
+> node --disable-warning=ExperimentalWarning --test test/*.test.mjs
+
+✔ nested HTTP loader admits exact shards and rejects stale or modified data (19.21125ms)
+✔ CT-06 and DET-02 literal preimages and digests (3.005125ms)
+✔ strict UTF-8 and exact canonical number tokens (27.249583ms)
+✔ decoded values are owned, immutable, and keep every JSON key (0.256916ms)
+✔ assembled strings remain readable above the regexp stack limit (89.48075ms)
+✔ catalogue state round-trips exact facets, Unicode, related IDs, sorting and page (0.82825ms)
+✔ invalid selections are reported and absent choices remain exact constraints (0.145208ms)
+✔ catalogue search applies OR within facets and AND across facets and normalized terms (1.286625ms)
+✔ raw limit includes comments and UTF-16 surrogate pairs (0.773208ms)
+✔ directed diamond, shared descendants, filter and disjoint roots (1.275708ms)
+✔ node, edge and examination limits report partial results (7.123125ms)
+✔ hierarchy occurrence omissions are explicit and use only authoritative tuples (0.84775ms)
+✔ frontier expansion is local and stays inside the absolute depth limit (0.112959ms)
+✔ depth truncation depends on final edge coverage, regardless of traversal order (0.090375ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 204.708375
