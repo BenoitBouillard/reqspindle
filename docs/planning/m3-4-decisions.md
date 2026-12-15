@@ -4,7 +4,7 @@
 
 On 2026-12-15, the project owner agreed to the item-declared document approach, including a minimal list of Markdown paths with optional section anchors and no author-supplied title. The owner subsequently agreed to the consolidated decisions below and requested that they be recorded on a dedicated branch before further functional definition. In the subsequent functional-definition discussion on 2026-12-15, the owner explicitly agreed to all recommended decisions M3.4-14 through M3.4-25.
 
-This is a functional decision record, not an approved specification, implementation plan, implementation authorization, acceptance, integration or publication authorization. The decision identifiers are for this planning record only.
+This is a functional decision record, not an approved specification, implementation plan, implementation authorization, acceptance, integration or publication authorization. The decision identifiers are for this planning record only. On 2026-12-15, after the initial deterministic validation report at `48d018b57d12d7560965a9930ab414d7f25bacb5`, the owner explicitly accepted the proposed resolutions of F1–F3 and O1–O3. The decisions below incorporate those clarifications; exact normative amendments remain subject to independent review and specification approval.
 
 M3.4 builds on the static engineering portal, M5 multi-repository collection and the accepted M3.3 rich Markdown and Mermaid functionality. The initial branch base is main at `0603c312a8419a1b006f3d08cedc64b21de2663c`, which contains the accepted M3.3 candidate `24b3c594a3df90466881e0f89ab2ca655af59301`. Existing engineering and publication obligations remain applicable unless explicitly amended and approved.
 
@@ -14,22 +14,21 @@ M3.4 builds on the static engineering portal, M5 multi-repository collection and
 | --- | --- | --- |
 | M3.4-01 | Add an optional `documents` field common to all artifact kinds. | Associate documentary content with existing engineering items. |
 | M3.4-02 | Represent the field as a list of references to Markdown files, without additional authored metadata or mandatory titles. | Keep authoring minimal and avoid duplicate information. |
-| M3.4-03 | Resolve file paths relative to the YAML file declaring the item. | Preserve ordinary repository-relative authoring and document organization. |
+| M3.4-03 | Resolve file paths relative to the source file declaring the item, whether a YAML bundle or Markdown front matter. | Preserve ordinary repository-relative authoring and document organization. |
 | M3.4-04 | Allow an optional section fragment using a GitHub-compatible heading anchor convention. | Support precise references without custom section metadata. |
 | M3.4-05 | Extract document and referenced section titles from Markdown automatically; use the filename when no document title is available. | Avoid maintaining titles in both YAML and Markdown. |
 | M3.4-06 | Include the complete document in the portal even when a reference targets only one section; navigate to that section. | Preserve context and allow ordinary document consultation. |
 | M3.4-07 | Deduplicate documents referenced by multiple items or through multiple sections. | Maintain a single portal document rather than copies per reference. |
 | M3.4-08 | Generate the Documents catalogue from document references declared by items. | No separate list of documents to maintain. |
 | M3.4-09 | Provide bidirectional navigation between documents and their associated items, retaining section-level reference information where applicable. | Facilitate navigation from engineering items to supporting documents and back. |
-| M3.4-10 | Check existence of referenced documents and sections; invalid references produce non-blocking warnings. | Make broken references visible without treating them as engineering relationship failures. Existing security and publication gates still apply. |
+| M3.4-10 | Check existence of referenced documents and sections; ordinary invalid references produce fixed-severity, non-configurable, non-blocking warnings. | Make broken references visible without treating them as engineering relationship failures. Existing security and publication gates still apply. |
 | M3.4-11 | Reuse the rich Markdown rendering provided by M3.3, including Mermaid diagrams and applicable existing rendering restrictions. | Maintain a consistent portal and avoid a second renderer. |
 | M3.4-12 | Document references do not establish typed engineering relationships or affect engineering traceability matrices. | Distinguish documentary navigation from authoritative engineering relationships. |
 | M3.4-13 | Do not introduce a DOC artifact kind, separate document configuration or additional document lifecycle. | Git remains the document source of truth; ReqSpindle provides consultation. |
-
 | M3.4-14 (B) | Resolve ordinary Markdown document links only to documents already selected through item declarations; do not recursively collect linked documents. | Preserve explicit selection and avoid accidental disclosure. |
 | M3.4-15 (B) | Support explicit Markdown links to engineering item IDs, using the existing portal link convention (e.g. `[RSP-REQ-088](RSP-REQ-088)`); do not automatically link bare ID mentions. | Reuse existing navigation without inferring engineering relationships. |
 | M3.4-16 | Support links to headings in the current document and other included documents. Unresolved local Markdown links remain visible as non-clickable text. | Preserve ordinary document navigation and readable content. |
-| M3.4-17 (B) | Include documents in global portal search, indexing title, path and textual content, with a filter distinguishing items and documents. | Provide a unified engineering consultation experience. |
+| M3.4-17 (B) | Include documents in global portal search, indexing title, path and textual content, on a separate global search results page with All (default), Artifacts and Documents filters; keep the artifact catalogue unchanged. | Provide a unified engineering consultation experience. |
 | M3.4-18 (C) | Provide both list and directory-tree views in the Documents catalogue. | Support lookup by title and browsing the source organization. |
 | M3.4-19 | Provide an integrated document page with rich Markdown, automatic table of contents, associated items, provenance and source access. Navigate directly to a referenced heading when supplied. | Reuse the portal visual language and support contextual consultation. |
 | M3.4-20 (B) | Resolve document paths within the declaring item's source repository, permitting parent-relative segments only while remaining confined to that repository. No cross-repository document reference syntax. | Support existing repository layouts while retaining confinement. |
@@ -49,7 +48,7 @@ documents:
   - ../architecture/portal.md#security
 ```
 
-The first entry references a whole document; the second references the Security section of a document. No `title` property or structured reference object is required. The exact schema and validation contract remain to be specified.
+The first entry references a whole document; the second references the Security section of a document. No `title` property or structured reference object is required. The owner selected artifact schema 0.3 for the field, retaining unchanged support for schemas 0.1 and 0.2 with no mandatory migration. The exact schema and validation contract remain to be designed.
 
 ## Remaining specification and design details
 
@@ -86,4 +85,4 @@ The initial draft specification comprises ten new requirements (RSP-REQ-345–35
 
 Reuse the existing actors, use cases, components and transverse obligations; no existing approved artifact is modified in this draft. Proposed elaborations for review include version-matched authoring guidance, preservation of authored references in normalized inspection, attributable diagnostics, explicit qualification of omitted content, and source/content digest binding. The detailed compatibility, diagnostic and schema impacts and any needed amendments to existing contracts must be reviewed before specification approval. Existing security and publication obligations are not relaxed.
 
-No implementation or verification execution is asserted. Run deterministic engineering validation using the installed baseline before independent specification review; compare diagnostic identities and definition coverage, and review any required existing requirement amendments.
+The initial deterministic validation is recorded in [the validation report](../reviews/m3-4-specification-validation.md). The corrected draft and exact proposed amendments are documented in [the validation response](../reviews/m3-4-specification-validation-response.md). No implementation or verification execution is asserted for the corrected draft.

@@ -5,7 +5,7 @@ artifacts:
     title: "Document declarations"
     status: draft
     tags: [M3.4]
-    description: "ReqSpindle shall accept an optional documents field on every existing artifact kind, containing a list of Markdown file references with optional heading fragments. No authored title, additional reference object, DOC artifact, separate document configuration or document lifecycle is required. Preserve the authored references in normalized artifact inspection and continue to accept existing artifacts without the field."
+    description: "ReqSpindle shall introduce artifact schema 0.3 for YAML bundles and single-artifact Markdown front matter, with an optional documents field on every existing artifact kind containing a list of Markdown file references with optional heading fragments. Preserve the existing schema 0.2 authoring capabilities and accept 0.1, 0.2 and 0.3 concurrently without rewriting existing inputs; the 0.1 and 0.2 format contracts remain unchanged. No authored title, additional reference object, DOC artifact, separate document configuration or document lifecycle is required. Preserve the authored references in normalized artifact inspection and continue to accept existing artifacts without the field."
     relationships:
       - {type: addresses, target: RSP-UC-002}
       - {type: allocated_to, target: RSP-CMP-002}
@@ -15,7 +15,7 @@ artifacts:
     title: "Document resolution and identity"
     status: draft
     tags: [M3.4]
-    description: "ReqSpindle shall resolve each declared document path relative to the YAML file declaring the item, allowing parent-relative segments only within the declaring item's source repository. Reject unsafe access, including absolute or external paths, repository escapes and Git metadata, under existing source-access restrictions. Identify documents by source identity and normalized logical file path, independent of the heading fragment; collect each selected file once per source. Distinct sources with equal paths remain distinct. No cross-repository document reference syntax is introduced."
+    description: "ReqSpindle shall resolve each declared document path relative to the source file declaring the item (YAML bundle or Markdown front matter), allowing parent-relative segments only within the declaring item's source repository. Reject unsafe access, including absolute or external paths, repository escapes and Git metadata, under existing source-access restrictions. Identify documents by source identity and normalized logical file path, independent of the heading fragment; collect each selected file once per source. Distinct sources with equal paths remain distinct. No cross-repository document reference syntax is introduced."
     relationships:
       - {type: addresses, target: RSP-UC-002}
       - {type: addresses, target: RSP-UC-017}
@@ -26,7 +26,7 @@ artifacts:
     title: "Document reference validation"
     status: draft
     tags: [M3.4]
-    description: "Both reqspindle validate and reqspindle build shall evaluate declared document references within their applicable collection scope using the same documented heading-anchor convention as portal navigation, compatible with GitHub heading anchors. Report invalid document targets and missing sections as attributable non-blocking warnings identifying the declaring item and reference; do not generate a functioning link to an unavailable target. Preserve existing structural validation, security and operational failure semantics and publication gates; a malformed field is not a valid reference list."
+    description: "Both reqspindle validate and reqspindle build shall evaluate declared document references within their applicable collection scope using the same documented heading-anchor convention as portal navigation, compatible with GitHub heading anchors. Report invalid document targets and missing sections as attributable fixed-severity, non-configurable warnings identifying the declaring item and reference, which shall not by themselves block validation or generation; do not generate a functioning link to an unavailable target. Preserve existing structural validation, security and operational failure semantics and publication gates; a malformed field is not a valid reference list."
     relationships:
       - {type: addresses, target: RSP-UC-001}
       - {type: addresses, target: RSP-UC-017}
@@ -59,7 +59,7 @@ artifacts:
     title: "Item-document navigation"
     status: draft
     tags: [M3.4]
-    description: "The portal shall display declared document references on the declaring item's detail page using automatically extracted document and applicable section titles and provide navigation to available targets. Each included document shall display links back to all declaring items, retaining whether each reference targets the whole document or a particular section. Unavailable references shall remain identifiable. Documentary references shall not create typed engineering relationships, change engineering graph edges, or contribute to requirement-to-test traceability or coverage."
+    description: "The portal shall display declared document references on the declaring item's detail page using automatically extracted document and applicable section titles and provide navigation to available targets. Each included document shall display links back to all declaring items, retaining whether each reference targets the whole document or a particular section. Unavailable references shall remain identifiable. Documentary references shall not create typed engineering relationships, change engineering graph edges, or contribute to engineering traceability matrices, including requirement-to-test and requirement-to-allocation matrices, or coverage."
     relationships:
       - {type: derives_from, target: RSP-REQ-071}
       - {type: addresses, target: RSP-UC-018}
@@ -81,10 +81,11 @@ artifacts:
     title: "Document search"
     status: draft
     tags: [M3.4]
-    description: "The portal shall include available documents in global full-text search using their title, logical path and textual Markdown content, with deterministic existing search semantics and a filter distinguishing engineering items and documents. Document results shall identify their source and open the document page. Existing artifact-only search and filter semantics shall remain available; documents are not engineering artifacts for artifact counts or filters."
+    description: "The portal shall present results of the shared-header global search on a dedicated global search results page, separate from the artifact catalogue. Include matching engineering items and available documents using deterministic existing search semantics, indexing documents by title, logical path and textual Markdown content. Provide All, Artifacts and Documents result filters, with All selected by default. Document results shall identify their source and open the document page. Existing artifact catalogue search and filter semantics shall remain unchanged; documents are not engineering artifacts for artifact counts or filters. Preserve safe query encoding and the absence of persistent browser storage."
     relationships:
       - {type: derives_from, target: RSP-REQ-070}
       - {type: derives_from, target: RSP-REQ-121}
+      - {type: derives_from, target: RSP-REQ-152}
       - {type: addresses, target: RSP-UC-018}
       - {type: allocated_to, target: RSP-CMP-007}
       - {type: allocated_to, target: RSP-CMP-008}
