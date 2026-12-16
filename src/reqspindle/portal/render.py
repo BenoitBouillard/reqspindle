@@ -68,13 +68,22 @@ def _local_url(url):
     return bool(parts) and all(part not in {".", ".."} for part in parts)
 
 
+def leading_heading(body: str) -> bool:
+    """True when the first displayed Markdown block is a heading (a genuine leading title, M3.6 A5)."""
+    tokens = markdown_parser().parse(body)
+    return bool(tokens) and tokens[0].type == "heading_open"
+
+
 def render_markdown(body: str, *, resolve_link: Callable[[str], str | None],
                     resolve_image: Callable[[str], Media], shift: int = 2,
-                    heading_ids: tuple[str, ...] | None = None) -> Markup:
+                    heading_ids: tuple[str, ...] | None = None, title: list | None = None) -> Markup:
     """Convert Markdown data through a closed tag and attribute allowlist.
 
-    Engineering documents shift headings by one level and carry the safe heading
-    identifiers computed by `reqspindle.documents.headings`, in document order.
+    Engineering documents shift headings so that their authored hierarchy starts below the page
+    title and carry the safe heading identifiers computed by `reqspindle.documents.headings`, in
+    document order. When `title` is a list and the document has a genuine leading heading, that
+    heading's inline content is appended to it and omitted from the body; its identifier is
+    consumed so that later anchors are unchanged.
     """
     pieces = []
     link_tags = []
@@ -158,6 +167,13 @@ def render_markdown(body: str, *, resolve_link: Callable[[str], str | None],
         elif token.content:
             pieces.append(escape(token.content))
 
-    for token in markdown_parser().parse(body):
+    tokens = markdown_parser().parse(body)
+    if title is not None and tokens and tokens[0].type == "heading_open":
+        next(anchors, None)
+        emit(tokens[1])
+        title.append(Markup("".join(pieces)))
+        pieces.clear()
+        tokens = tokens[3:]
+    for token in tokens:
         emit(token)
     return Markup("".join(pieces))

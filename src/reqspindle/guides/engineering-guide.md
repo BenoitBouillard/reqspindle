@@ -393,3 +393,24 @@ blocked by the portal CSP. Strict mode does not disable every user-activated HTT
 link; follow diagram links only when you trust their destination. Do not treat
 strict mode as a guarantee against engine defects or expensive layouts. Reconsider
 the trust assumptions before hosting untrusted projects for other users.
+
+## Portal presentation preferences
+
+The portal remembers two presentation preferences in the reader's browser:
+whether the navigation sidebar is expanded or compact on wider screens, and
+the optional columns chosen in each catalogue and in the Diagnostics table.
+Use the Compact navigation button at the top of the sidebar to switch modes;
+in compact mode each destination keeps its icon, its accessible name and a
+tooltip. Reset in a catalogue or in the Diagnostics table restores its default
+columns and forgets its stored selection, together with clearing its search and
+filters. ID and title columns cannot be hidden.
+
+These values are kept only in the browser's local storage, under keys scoped
+to the location where the portal is hosted. Portals hosted under different paths
+of one origin keep separate preferences, and regenerating a portal at the same
+location keeps them. Nothing else is stored: no engineering data, identifiers,
+search queries, filters or results. Preferences are never sent to a server,
+synchronized, added to shared URLs or written to generated output. When nothing
+is stored, the portal uses its defaults; invalid or obsolete stored values are
+ignored; when browser storage is unavailable the controls still work for the
+current page. Clear the site data in the browser to remove them.

@@ -6,6 +6,7 @@ import type { CatalogueState } from "./catalogue-state.ts";
 import type { JsonObject } from "./canonical.ts";
 import type { Edge } from "./graph.ts";
 import { indexRows, matchRows, order, relevance } from "./search.ts";
+import { forgetColumns, storeColumns, storedColumns } from "./preferences.ts";
 
 export type CatalogueRow = {
   id: string;
@@ -42,7 +43,11 @@ export function catalogue(parent: HTMLElement, rows: CatalogueRow[], artifacts: 
   const byKey = new Map(columns.map(column => [column.key, column]));
   const sortKeys = new Set(byKey.keys());
   const defaultColumns = columns.filter(column => column.default).map(column => column.key);
-  let visible = new Set(defaultColumns);
+  // Column selection is a presentation preference per catalogue (RSP-REQ-355); ID and title stay pinned.
+  const preference = "catalogue:" + (document.documentElement.dataset.artifactType || "all");
+  const optionalColumns = columns.filter(column => !pinned.has(column.key)).map(column => column.key);
+  const stored = storedColumns(preference, optionalColumns);
+  let visible = stored ? new Set([...pinned, ...stored]) : new Set(defaultColumns);
   const knownIds = new Set(rows.map(row => row.id));
   const indexedRows = indexRows(rows);
   const incoming = new Map<string, Edge[]>();
@@ -139,6 +144,7 @@ export function catalogue(parent: HTMLElement, rows: CatalogueRow[], artifacts: 
     input.addEventListener("change", () => {
       if (input.checked) visible.add(column.key);
       else visible.delete(column.key);
+      storeColumns(preference, optionalColumns, visible);
       rebuildHeader();
       draw();
     });
@@ -318,6 +324,7 @@ export function catalogue(parent: HTMLElement, rows: CatalogueRow[], artifacts: 
   reset.addEventListener("click", () => {
     state = emptyCatalogueState();
     visible = new Set(defaultColumns);
+    forgetColumns(preference);
     for (const [key, input] of columnInputs) input.checked = visible.has(key);
     restoreControls();
     rebuildHeader();

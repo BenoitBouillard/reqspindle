@@ -118,6 +118,67 @@ details[open] > .disclosure > .portal-icon { rotate: 90deg; }
 .domain-nav a:hover,
 .domain-nav [aria-current] { background: var(--highlight); color: var(--accent); }
 .domain-nav [aria-current] { border-inline-start-color: var(--accent); }
+/* Navigation modes (M3.6 B3): expanded by default, compact rail on wider screens. */
+.nav-toggle {
+  display: flex;
+  inline-size: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--line);
+  border-radius: .3rem;
+  background: var(--surface);
+  color: var(--muted);
+  font: inherit;
+  font-size: .875rem;
+  padding: .28rem .5rem;
+  cursor: pointer;
+}
+.nav-toggle:hover { background: var(--highlight); color: var(--accent); }
+.nav-toggle > .portal-icon:nth-of-type(2), .nav-toggle[aria-pressed="true"] > .portal-icon:nth-of-type(1) { display: none; }
+.nav-toggle[aria-pressed="true"] > .portal-icon:nth-of-type(2) { display: block; }
+@media (min-width: 48.0625rem) {
+  :root[data-nav="compact"] .portal-layout { grid-template-columns: 3.75rem minmax(0, 1fr); }
+  :root[data-nav="compact"] .portal-sidebar { padding-inline: .45rem; }
+  :root[data-nav="compact"] .desktop-sidebar :is(.nav-toggle, .domain-nav a) {
+    position: relative;
+    justify-content: center;
+    padding: .45rem;
+  }
+  :root[data-nav="compact"] .desktop-sidebar .domain-nav h2,
+  :root[data-nav="compact"] .desktop-sidebar :is(.nav-toggle, .domain-nav a) > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  :root[data-nav="compact"] .desktop-sidebar .domain-nav ul + h2 + ul {
+    border-block-start: 1px solid var(--line);
+    margin-block-start: .4rem;
+    padding-block-start: .4rem;
+  }
+  /* The visually hidden label doubles as a tooltip on pointer hover and keyboard focus. */
+  :root[data-nav="compact"] .desktop-sidebar :is(.nav-toggle, .domain-nav a):is(:hover, :focus-visible) > span {
+    z-index: 10;
+    inset-block-start: 50%;
+    inset-inline-start: calc(100% + .55rem);
+    translate: 0 -50%;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    padding: .25rem .55rem;
+    border: 1px solid var(--line);
+    border-radius: .3rem;
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 .25rem .6rem #0003;
+    font-size: .875rem;
+    font-weight: 600;
+  }
+}
 main {
   box-sizing: border-box;
   width: 100%;
@@ -167,8 +228,8 @@ h1 { margin: 0 0 .85rem; font-size: clamp(1.6rem, 3vw, 2rem); }
 .dashboard-health .facts dd { font-variant-numeric: tabular-nums; }
 a { color: var(--accent); }
 :is(a, summary, button, input, select):focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-nav:not(.document-contents) { display: flex; flex-wrap: wrap; gap: .45rem .9rem; margin-block: .75rem; }
-nav:not(.document-contents) a { display: block; min-height: 1.5rem; }
+nav:where(:not(.document-contents)) { display: flex; flex-wrap: wrap; gap: .45rem .9rem; margin-block: .75rem; }
+nav:where(:not(.document-contents)) a { display: block; min-height: 1.5rem; }
 nav [aria-current] { font-weight: 700; text-decoration-thickness: .14em; }
 .dashboard-headline, .dashboard-types, .lifecycle-legend {
   list-style: none;
@@ -544,23 +605,28 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 }
 
 
-.artifact-detail {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(15rem, 1fr);
-  gap: 1.25rem;
-  align-items: start;
-}
-.detail-primary, .detail-context { min-width: 0; }
-.artifact-detail section, .detail-context > details {
+/* Artifact and document pages: one content flow using the available width (M3.6 B1, B2). */
+.artifact-detail { display: flow-root; min-width: 0; }
+.detail-section {
   background: var(--surface);
   border: 1px solid var(--line);
   padding: 1rem;
   border-radius: .5rem;
   margin-block: 0 .85rem;
+  min-width: 0;
 }
 .artifact-detail h2 { margin-block-start: 0; }
+.detail-section > summary { display: flex; list-style: none; }
+.detail-section > summary::-webkit-details-marker { display: none; }
+.detail-section > summary h2 { display: inline; margin: 0; font-size: 1.25rem; }
+.detail-section[open] > summary { margin-block-end: .75rem; }
+.detail-technical h3 { margin-block: 1.1rem .4rem; font-size: 1.05rem; }
+.detail-technical h3:first-of-type { margin-block-start: 0; }
+.detail-header .lifecycle-badge { vertical-align: baseline; }
+.document-markdown { margin-block: 1rem 1.5rem; }
+.document-section section { margin: 0; }
 .detail-actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-block-end: 1rem; }
-.detail-actions > *, .artifact-detail button, .diagram-controls :is(button, summary) {
+.detail-actions > *, .artifact-detail button:not(.nav-toggle), .diagram-controls :is(button, summary) {
   font: inherit;
   color: var(--accent);
   background: var(--surface);
@@ -588,9 +654,6 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 .artifact-markdown img { display: block; max-width: 100%; height: auto; }
 .detail-image-dialog { max-width: 90vw; max-height: 90vh; color: var(--ink); background: var(--surface); }
 .detail-image-dialog img { display: block; max-width: 100%; max-height: 75vh; object-fit: contain; }
-@media (max-width: 62rem) {
-  .artifact-detail { grid-template-columns: minmax(0, 1fr); }
-}
 .lifecycle-badge, .relationship-count {
   display: inline-block;
   padding: .1rem .5rem;

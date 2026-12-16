@@ -18,7 +18,7 @@ from .data import write_portal_data
 from .identity import GENERATION_FILE, generation_proof, route_for_artifact, route_for_document
 from .inventory import InventoryEntry, StageSink
 from .media import reference
-from .render import Media, render_markdown, safe_external_url
+from .render import Media, leading_heading, render_markdown, safe_external_url
 from .options import source_link
 
 ENVIRONMENT = Environment(
@@ -43,7 +43,7 @@ NAVIGATION = (
         ("catalogue/risk/index.html", "Risks", "triangle-exclamation-point"),
     )),
     ("Verification", (
-        ("traceability/index.html", "Traceability", "list-checks"),
+        ("traceability/index.html", "Traceability", "grid-2x2-check"),
         ("catalogue/test_case/index.html", "Test cases", "clipboard-check"),
         ("catalogue/test_execution/index.html", "Test executions", "flask-conical"),
     )),
@@ -279,6 +279,7 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version, media
     """Emit portable consultation pages into an owned sink."""
     css = _asset(sink, "status.css", "css")
     js = _asset(sink, "portal.js", "js")
+    head_js = _asset(sink, "head.js", "js")
     graph_js = _asset(sink, "graph-canvas.js", "js")
     mermaid_js = _asset(sink, "mermaid.js", "js")
     icons = _asset(sink, "icons.svg", "svg")
@@ -291,7 +292,7 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version, media
     catalogue_template = InventoryEntry("catalogue.json", len(catalogue_spec), sha256(catalogue_spec).hexdigest())
     catalogue_specification = json.loads(catalogue_spec)
     proof, encoded, generation_id = generation_proof(
-        normalized, generator_version=generator_version, assets=(css, js, graph_js, mermaid_js, icons, notices),
+        normalized, generator_version=generator_version, assets=(css, js, head_js, graph_js, mermaid_js, icons, notices),
         templates=(template_entry, catalogue_template),
     )
     sink.write(GENERATION_FILE, encoded)
@@ -338,7 +339,7 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version, media
             generator_version=generator_version, summary_facts=HEALTH_FACTS if dashboard else SUMMARY_FACTS,
             dashboard=dashboard, coverage=coverage["global"] if coverage else None,
             federation=federation,
-            bootstrap=bootstrap, js=js.path, graph_js=graph_js.path, mermaid_js=mermaid_js.path, icons=icons.path, notices=notices.path,
+            bootstrap=bootstrap, js=js.path, head_js=head_js.path, graph_js=graph_js.path, mermaid_js=mermaid_js.path, icons=icons.path, notices=notices.path,
             status_icons=status_icons, view=view, artifact_id=record["id"] if record else "",
             artifact_type=artifact_type, source_urls=source_urls, authored_urls=authored_urls,
             page=path, href=lambda target: relpath(target, dirname(path) or "."), status=status,
@@ -574,9 +575,15 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version, media
         source = sources[key[0]]
         used = {}
         items = document_headings[key]
+        # A genuine leading heading becomes the page title (M3.6 A5); the remaining authored
+        # hierarchy starts at level two so that no level is newly skipped.
+        title_html = []
+        rest = items[1:] if items and leading_heading(row["text"]) else items
+        shift = 2 - min((item.level for item in rest), default=1)
         body = render_markdown(row["text"], resolve_link=link_resolver(key[0], key[1], path, key),
                                resolve_image=image_resolver(key[0], key[1], used, allow_parent=True),
-                               shift=1, heading_ids=tuple(item.anchor for item in items))
+                               shift=shift, heading_ids=tuple(item.anchor for item in items),
+                               title=title_html)
         referring = []
         for declaration in declarations.get(key, ()):
             fragment = declaration["fragment"]
@@ -597,7 +604,9 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version, media
             (source_url(source, "revision_url"), "Committed revision"),
         ) if url]
         page(path, document_titles[key], document={
-            "source": key[0], "path": key[1], "contents": _contents(items), "body": body,
+            "source": key[0], "path": key[1], "contents": _contents(rest), "body": body,
+            "title_html": title_html[0] if title_html else None,
+            "title_anchor": items[0].anchor if title_html else None,
             "referring": referring, "text": row["text"], "committed": committed, "links": links,
             "project": key in project_identities,
             "media": list(used.values()),
@@ -696,8 +705,11 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version, media
         evidence = record.get("evidence")
         if isinstance(evidence, str) and safe_external_url(evidence):
             authored_urls.append((evidence, "Authored evidence"))
+        milestone_applicable = record["type"] in ("requirement", "test_case")
         availability = {
             "Description": "Present" if "description" in record else "Absent",
+            "Milestone": ("Present" if "milestone" in record else "Absent") if milestone_applicable
+            else "Inapplicable",
             "Markdown": "Present" if "body" in record else "Absent",
             "Tags": "Present" if "tags" in record else "Absent",
             "Execution outcome": ("Present" if "outcome" in record else "Absent")
@@ -723,6 +735,7 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version, media
                                   "relationships", "implementation_refs", "documents"}}
         detail = {
             "primary": primary, "groups": groups, "body": body, "normalized": _json(record),
+            "milestone": record.get("milestone", "Absent") if milestone_applicable else None,
             "coverage": coverage_by_id.get(identity), "coverage_policy": coverage_policy.get(identity),
             "implementation_refs": implementation_refs,
             "traceability": ("traceability/index.html?" + urlencode({"id": identity})

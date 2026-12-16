@@ -2,6 +2,7 @@ import { catalogueUrl, emptyCatalogueState, readCatalogueState } from "./catalog
 import { action, disclosure, element, labeled, link, status, withIcon } from "./controls.ts";
 import { indexRows, matchRows, order, relevance } from "./search.ts";
 import { compactPagination, compactTable } from "./table.ts";
+import { forgetColumns, storeColumns, storedColumns } from "./preferences.ts";
 
 export type HealthRow = {
   id: string;
@@ -46,7 +47,9 @@ export function healthTable(parent: HTMLElement, label: string, rows: HealthRow[
   const reset = action("Reset", "rotate-ccw");
   form.append(labeled(query, "Search"), filters, labeled(sort, "Sort by"));
   if (groups.length) form.append(labeled(grouping, "Group by"));
-  const visible = new Set<string>();
+  // Optional column selection is a presentation preference per table (RSP-REQ-355).
+  const preference = "health:" + label;
+  const visible = new Set<string>(optional.length ? storedColumns(preference, optional) ?? [] : []);
   const columnInputs: HTMLInputElement[] = [];
   if (optional.length) {
     const menu = element("details"), controls = element("div");
@@ -55,12 +58,14 @@ export function healthTable(parent: HTMLElement, label: string, rows: HealthRow[
     for (const name of optional) {
       const field = element("input"), caption = element("label");
       field.type = "checkbox";
+      field.checked = visible.has(name);
       columnInputs.push(field);
       caption.append(field, name);
       controls.append(caption);
       field.addEventListener("change", () => {
         if (field.checked) visible.add(name);
         else visible.delete(name);
+        storeColumns(preference, optional, visible);
         draw();
       });
     }
@@ -283,6 +288,7 @@ export function healthTable(parent: HTMLElement, label: string, rows: HealthRow[
     selected.clear();
     download.disabled = true;
     for (const field of columnInputs) field.checked = false;
+    if (optional.length) forgetColumns(preference);
     restoreFilters();
     apply();
   });

@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-mermaid-asset="{{ href(mermaid_js) }}" lang="en" data-tool-version="{{ generator_version }}" data-theme="{{ theme }}" data-generation="{{ generation_id }}" data-bootstrap="{{ href(bootstrap.path) }}" data-bootstrap-sha256="{{ bootstrap.sha256 }}" data-bootstrap-size="{{ bootstrap.size }}" data-icons="{{ href(icons) }}" data-view="{{ view }}" data-artifact-id="{{ artifact_id }}" data-artifact-type="{{ artifact_type }}" data-page-size="{{ page_size }}"{% if view == "graph" %} data-graph-asset="{{ href(graph_js) }}"{% endif %}>
+<html data-mermaid-asset="{{ href(mermaid_js) }}" data-portal-root="{{ href('index.html') }}" lang="en" data-tool-version="{{ generator_version }}" data-theme="{{ theme }}" data-generation="{{ generation_id }}" data-bootstrap="{{ href(bootstrap.path) }}" data-bootstrap-sha256="{{ bootstrap.sha256 }}" data-bootstrap-size="{{ bootstrap.size }}" data-icons="{{ href(icons) }}" data-view="{{ view }}" data-artifact-id="{{ artifact_id }}" data-artifact-type="{{ artifact_type }}" data-page-size="{{ page_size }}"{% if view == "graph" %} data-graph-asset="{{ href(graph_js) }}"{% endif %}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,6 +7,7 @@
   <title>{{ title }} · ReqSpindle</title>
   {# The shared CSS positions the Cytoscape container without injecting an inline stylesheet. #}
   <link rel="stylesheet" href="{{ href(css) }}"{% if view == "graph" %} id="__________cytoscape_stylesheet"{% endif %}>
+  <script src="{{ href(head_js) }}"></script>
   {% if view and (graph_available or view in ("diagnostics", "rules", "waivers")) %}<script type="module" src="{{ href(js) }}"></script>{% endif %}
 </head>
 <body>
@@ -68,7 +69,10 @@
   </header>
   <div class="portal-layout">
   <div class="portal-sidebar">
-    <div class="desktop-sidebar">{{ sidebar() }}</div>
+    <div class="desktop-sidebar">
+      <button type="button" class="nav-toggle icon-label" aria-pressed="false">{{ icon("panel-left-close") }}{{ icon("panel-left-open") }}<span>Compact navigation</span></button>
+      {{ sidebar() }}
+    </div>
     <details class="mobile-sidebar">
       <summary><span class="icon-label">{{ icon("menu") }}<span>Portal navigation</span></span></summary>
       {{ sidebar() }}
@@ -78,7 +82,7 @@
     <nav class="breadcrumbs" aria-label="Breadcrumb"><ol>{% for path, label in breadcrumbs %}
       <li>{% if not loop.first %}{{ icon("chevron-right") }}{% endif %}{% if path %}<a href="{{ href(path) }}">{{ label }}</a>{% else %}<span aria-current="page">{{ label }}</span>{% endif %}</li>
     {% endfor %}</ol></nav>
-    <h1>{{ title }}</h1>
+    <h1{% if document and document.title_anchor %} id="{{ document.title_anchor }}"{% endif %}>{% if document and document.title_html %}{{ document.title_html }}{% else %}{{ title }}{% endif %}</h1>
     {% if dashboard %}
     {% if federation %}
     <p>{{ "Source-local consultation" if federation.context == "federated-source" else "Federated project" }} ·
@@ -151,125 +155,128 @@
     </section>
     {% endif %}
     {% if detail %}
-    <p id="overview" class="metadata"><strong class="artifact-identity">{{ record.id }}</strong> · {{ record.type.replace("_", " ").capitalize() }} · <span class="lifecycle-badge lifecycle-{{ record.status }}">{{ record.status }}</span></p>
+    <p id="overview" class="metadata detail-header"><strong class="artifact-identity">{{ record.id }}</strong>
+      · <span>{{ record.type.replace("_", " ").capitalize() }}</span>
+      · <span class="lifecycle-badge lifecycle-{{ record.status }}">{{ record.status }}</span>
+      {% if detail.milestone is not none %}· <span>Milestone: {{ detail.milestone }}</span>{% endif %}
+      · <span>Tags: {% if record.tags is defined %}{{ record.tags | join(", ") if record.tags else "Empty" }}{% else %}Absent{% endif %}</span>
+      · <a href="#diagnostics">{% if not detail.diagnostics_complete %}Diagnostic selection incomplete{% elif detail.diagnostics %}{{ detail.diagnostics | length }} selected diagnostic{{ "" if detail.diagnostics | length == 1 else "s" }}{% else %}No selected diagnostics{% endif %}</a></p>
     <div class="detail-actions" aria-label="Artifact actions">
       <button type="button" class="icon-label" data-copy="id">{{ icon("copy") }}<span>Copy ID</span></button>
       <button type="button" class="icon-label" data-copy="link">{{ icon("copy") }}<span>Copy link</span></button>
       <a class="icon-label" href="{{ href(detail.explore) }}">{{ icon("network") }}<span>Explore relationships</span></a>
-      {% if detail.traceability %}<a class="icon-label" href="{{ href(detail.traceability) }}">{{ icon("list-checks") }}<span>View traceability scope</span></a>{% endif %}
+      {% if detail.traceability %}<a class="icon-label" href="{{ href(detail.traceability) }}">{{ icon("grid-2x2-check") }}<span>View traceability scope</span></a>{% endif %}
       {% if detail.decomposition %}<a class="icon-label" href="{{ href(detail.decomposition) }}">{{ icon("list-tree") }}<span>Decomposition</span></a>{% endif %}
       {% if source_urls %}<a class="icon-label" href="{{ source_urls[0][0] }}" rel="noopener noreferrer">{{ icon("external-link") }}<span>View source</span></a>{% endif %}
     </div>
     <p id="copy-status" role="status"></p>
     <div class="artifact-detail">
-      <div class="detail-primary">
-        <section aria-labelledby="authored">
-          <h2 id="authored">Description</h2>
-          <p class="description">{{ record.description }}</p>
-          {% if detail.coverage %}
-          <h3>Test coverage</h3>
-          <p>Direct coverage {{ "covered" if detail.coverage.direct_covered else "uncovered" }}
-          · {{ detail.coverage.eligible_test_count }} eligible tests
-          · {{ "assessed" if detail.coverage.assessed else "outside the approved population" }}</p>
-          {% if detail.coverage.missing_reason %}<p>{{ detail.coverage.missing_reason|replace("_", " ")|capitalize }}</p>{% endif %}
-          {% set descendants = detail.coverage.descendant_coverage %}
-          <p>Descendants {{ descendants.covered }} of {{ descendants.assessed }}
-          {% if descendants.percent %}({{ descendants.percent }}%){% else %} (not applicable){% endif %}</p>
-          <p>Coverage policy {{ detail.coverage_policy.outcome|replace("_", " ") }}{% if detail.coverage_policy.severity %} · {{ detail.coverage_policy.severity }}{% endif %}</p>
-          {% endif %}
-          {% if detail.primary %}{{ fields(detail.primary) }}{% endif %}
-          {% for url, text in authored_urls %}<p><a href="{{ url }}" rel="noopener noreferrer" class="icon-label">{{ icon("external-link") }}<span>{{ text }}</span></a></p>{% endfor %}
-          {% if detail.implementation_refs %}
-          <h3>Implementation references</h3>
-          <ol>{% for item in detail.implementation_refs %}
-            <li>{% if item.url %}<a href="{{ item.url }}" rel="noreferrer"><code>{{ item.path }}</code></a>{% else %}<code>{{ item.path }}</code> <span>(committed source link unavailable)</span>{% endif %}
-            {% if item.selector is defined %}<code>{{ item.selector }}</code>{% endif %}</li>
-          {% endfor %}</ol>
-          {% if detail.location.workspace == "dirty" %}<p>Reference links denote committed HEAD, which may differ from the working tree.</p>{% endif %}
-          {% endif %}
-          <div class="artifact-markdown">{{ detail.body }}</div>
-        </section>
-        {% if detail.documents is not none %}
-        <section aria-labelledby="documents">
-          <h2 id="documents">Documents</h2>
-          {% if detail.documents %}<ol class="declared-documents">{% for item in detail.documents %}
-            <li>{% if item.state == "resolved" %}<a class="icon-label" href="{{ href(item.route) }}">{{ icon("file-text") }}<span>{{ item.title }}</span></a>{% if item.section %} <span>· Section: {{ item.section }}</span>{% else %} <span>· Whole document</span>{% endif %}
-            {% else %}<span class="icon-label unavailable-document">{{ icon("triangle-exclamation-point") }}<span><code>{{ item.reference }}</code> (unavailable: {{ item.reason }})</span></span>{% if item.route %} <a href="{{ href(item.route) }}">{{ item.title }}</a>{% endif %}{% endif %}</li>
-          {% endfor %}</ol>{% else %}<p>No documents are declared.</p>{% endif %}
-        </section>
+      <section class="detail-section detail-diagnostics-section" aria-labelledby="diagnostics">
+        <h2 id="diagnostics">Selected diagnostics</h2>
+        {% if not detail.diagnostics_complete %}<p class="icon-label diagnostic-label" data-diagnostic-tone="warning">{{ icon("triangle-exclamation-point") }}<span>Diagnostic selection is incomplete.</span></p>{% endif %}
+        {% if detail.diagnostics %}<ul class="detail-diagnostics">{% for path, diagnostic, glyph in detail.diagnostics %}<li><span class="icon-label diagnostic-label" data-diagnostic-tone="{{ diagnostic.severity }}">{{ icon(glyph) }}<strong>{{ diagnostic.severity|capitalize }}</strong></span><a href="{{ href(path) }}">{{ diagnostic.message }}</a><code>{{ diagnostic.code }}</code></li>{% endfor %}</ul>
+        {% elif detail.diagnostics_complete %}<p>No selected diagnostics for this artifact.</p>{% endif %}
+        {% if detail.diagnostics or not detail.diagnostics_complete %}<a class="icon-label" href="{{ href(detail.diagnostic_selection) }}">{{ icon("activity") }}<span>Explore artifact diagnostics</span></a>{% endif %}
+      </section>
+      <section class="detail-section" aria-labelledby="authored">
+        <h2 id="authored">Description</h2>
+        <p class="description">{{ record.description }}</p>
+        {% if detail.primary %}{{ fields(detail.primary) }}{% endif %}
+        {% for url, text in authored_urls %}<p><a href="{{ url }}" rel="noopener noreferrer" class="icon-label">{{ icon("external-link") }}<span>{{ text }}</span></a></p>{% endfor %}
+        {% if detail.implementation_refs %}
+        <h3>Implementation references</h3>
+        <ol>{% for item in detail.implementation_refs %}
+          <li>{% if item.url %}<a href="{{ item.url }}" rel="noreferrer"><code>{{ item.path }}</code></a>{% else %}<code>{{ item.path }}</code> <span>(committed source link unavailable)</span>{% endif %}
+          {% if item.selector is defined %}<code>{{ item.selector }}</code>{% endif %}</li>
+        {% endfor %}</ol>
+        {% if detail.location.workspace == "dirty" %}<p>Reference links denote committed HEAD, which may differ from the working tree.</p>{% endif %}
         {% endif %}
-        <section aria-labelledby="relationships">
-          <h2 id="relationships">Relationships</h2>
-          {% if not detail.groups and not detail.external %}<p>No direct relationships.</p>{% endif %}
-          {% if detail.external %}<ul aria-label="External relationships">{% for edge in detail.external %}
-            <li>{{ edge.type }} · <code>{{ edge.target }}</code> · External to this source</li>
-          {% endfor %}</ul>{% endif %}
-          {% for anchor, label, direction, kind, links in detail.groups %}
-          <h3 id="{{ anchor }}" class="icon-label">{{ icon("network") }}<span>{{ label }}</span><span class="relationship-count" aria-label="{{ links|length }} relationships">{{ links|length }}</span></h3>
-          <ul class="detail-relationships">
-            {% for path, peer, source, target in links %}
-            <li data-source="{{ source }}" data-target="{{ target }}" data-relation="{{ kind }}"><a class="relationship-row" href="{{ href(path) }}" aria-label="{{ peer.id }} · {{ peer.title }} · {{ peer.type }} · {{ peer.status }}"><span class="artifact-identity">{{ peer.id }}</span><span>{{ peer.title }}</span><span class="lifecycle-badge lifecycle-{{ peer.status }}">{{ peer.status }}</span></a></li>
-            {% endfor %}
-          </ul>
-          <details class="relationship-technical"><summary>Relationship details</summary><p>{{ direction }} · <code>{{ kind }}</code></p><ul>{% for path, peer, source, target in links %}<li>{{ source }} → {{ target }}</li>{% endfor %}</ul></details>
+        <div class="artifact-markdown">{{ detail.body }}</div>
+      </section>
+      {% if detail.coverage %}
+      <section class="detail-section" aria-labelledby="coverage">
+        <h2 id="coverage">Test coverage</h2>
+        <p>Direct coverage {{ "covered" if detail.coverage.direct_covered else "uncovered" }}
+        · {{ detail.coverage.eligible_test_count }} eligible tests
+        · {{ "assessed" if detail.coverage.assessed else "outside the approved population" }}</p>
+        {% if detail.coverage.missing_reason %}<p>{{ detail.coverage.missing_reason|replace("_", " ")|capitalize }}</p>{% endif %}
+        {% set descendants = detail.coverage.descendant_coverage %}
+        <p>Descendants {{ descendants.covered }} of {{ descendants.assessed }}
+        {% if descendants.percent %}({{ descendants.percent }}%){% else %} (not applicable){% endif %}</p>
+        <p>Coverage policy {{ detail.coverage_policy.outcome|replace("_", " ") }}{% if detail.coverage_policy.severity %} · {{ detail.coverage_policy.severity }}{% endif %}</p>
+      </section>
+      {% endif %}
+      {% if detail.documents is not none %}
+      <section class="detail-section" aria-labelledby="documents">
+        <h2 id="documents">Documents</h2>
+        {% if detail.documents %}<ol class="declared-documents">{% for item in detail.documents %}
+          <li>{% if item.state == "resolved" %}<a class="icon-label" href="{{ href(item.route) }}">{{ icon("file-text") }}<span>{{ item.title }}</span></a>{% if item.section %} <span>· Section: {{ item.section }}</span>{% else %} <span>· Whole document</span>{% endif %}
+          {% else %}<span class="icon-label unavailable-document">{{ icon("triangle-exclamation-point") }}<span><code>{{ item.reference }}</code> (unavailable: {{ item.reason }})</span></span>{% if item.route %} <a href="{{ href(item.route) }}">{{ item.title }}</a>{% endif %}{% endif %}</li>
+        {% endfor %}</ol>{% else %}<p>No documents are declared.</p>{% endif %}
+      </section>
+      {% endif %}
+      <section class="detail-section" aria-labelledby="relationships">
+        <h2 id="relationships">Relationships</h2>
+        {% if not detail.groups and not detail.external %}<p>No direct relationships.</p>{% endif %}
+        {% if detail.external %}<ul aria-label="External relationships">{% for edge in detail.external %}
+          <li>{{ edge.type }} · <code>{{ edge.target }}</code> · External to this source</li>
+        {% endfor %}</ul>{% endif %}
+        {% for anchor, label, direction, kind, links in detail.groups %}
+        <h3 id="{{ anchor }}" class="icon-label">{{ icon("network") }}<span>{{ label }}</span><span class="relationship-count" aria-label="{{ links|length }} relationships">{{ links|length }}</span></h3>
+        <ul class="detail-relationships">
+          {% for path, peer, source, target in links %}
+          <li data-source="{{ source }}" data-target="{{ target }}" data-relation="{{ kind }}"><a class="relationship-row" href="{{ href(path) }}" aria-label="{{ peer.id }} · {{ peer.title }} · {{ peer.type }} · {{ peer.status }}"><span class="artifact-identity">{{ peer.id }}</span><span>{{ peer.title }}</span><span class="lifecycle-badge lifecycle-{{ peer.status }}">{{ peer.status }}</span></a></li>
           {% endfor %}
-        </section>
-      </div>
-      <aside class="detail-context" aria-label="Artifact context">
-        <section>
-          <h2>Properties</h2>
-          {{ fields({"Type": record.type, "Lifecycle": record.status, "Milestone": record.get("milestone", "Absent") if record.type in ("requirement", "test_case") else "Inapplicable", "Tags": record.get("tags", "Absent")}) }}
-        </section>
-        <section>
-          <h2 id="diagnostics">Selected diagnostics</h2>
-          {% if not detail.diagnostics_complete %}<p>Diagnostic selection is incomplete.</p>{% endif %}
-          {% if detail.diagnostics %}<ul class="detail-diagnostics">{% for path, diagnostic, glyph in detail.diagnostics %}<li><span class="icon-label diagnostic-label" data-diagnostic-tone="{{ diagnostic.severity }}">{{ icon(glyph) }}<strong>{{ diagnostic.severity|capitalize }}</strong></span><a href="{{ href(path) }}">{{ diagnostic.message }}</a><code>{{ diagnostic.code }}</code></li>{% endfor %}</ul>
-          {% elif detail.diagnostics_complete %}<p>No selected diagnostics for this artifact.</p>{% endif %}
-          {% if detail.diagnostics or not detail.diagnostics_complete %}<a class="icon-label" href="{{ href(detail.diagnostic_selection) }}">{{ icon("activity") }}<span>Explore artifact diagnostics</span></a>{% endif %}
-        </section>
-        <section>
-          <h2 id="provenance">Provenance</h2>
-          <p>{{ detail.location.source }} · <code>{{ detail.location.path }}</code></p>
-          <details><summary>Source revision</summary>{{ fields(detail.location) }}</details>
-          <ul>
-            <li><a href="{{ href('provenance/index.html') }}">Project source provenance</a></li>
-            {% for url, text in source_urls %}<li><a href="{{ url }}" rel="noopener noreferrer">{{ text }}</a></li>{% endfor %}
-          </ul>
-          {% if detail.media %}<details><summary>Image provenance</summary>{% for resource in detail.media %}{{ fields(resource) }}{% endfor %}</details>{% endif %}
-        </section>
-        <details class="record-details"><summary id="availability">Field availability</summary>{{ fields(detail.availability) }}</details>
-        <details class="record-details"><summary id="normalized">Normalized record</summary><pre>{{ detail.normalized }}</pre><button type="button" class="icon-label" data-copy="record">{{ icon("copy") }}<span>Copy normalized record</span></button></details>
-      </aside>
+        </ul>
+        <details class="relationship-technical"><summary>Relationship details</summary><p>{{ direction }} · <code>{{ kind }}</code></p><ul>{% for path, peer, source, target in links %}<li>{{ source }} → {{ target }}</li>{% endfor %}</ul></details>
+        {% endfor %}
+      </section>
+      <details class="detail-section detail-technical">
+        <summary class="icon-label disclosure">{{ icon("chevron-right") }}<h2>Source and technical details</h2></summary>
+        <h3 id="provenance">Provenance</h3>
+        <p>{{ detail.location.source }} · <code>{{ detail.location.path }}</code></p>
+        {{ fields(detail.location) }}
+        <ul>
+          <li><a href="{{ href('provenance/index.html') }}">Project source provenance</a></li>
+          {% for url, text in source_urls %}<li><a href="{{ url }}" rel="noopener noreferrer">{{ text }}</a></li>{% endfor %}
+        </ul>
+        {% if detail.media %}<h3>Image provenance</h3>{% for resource in detail.media %}{{ fields(resource) }}{% endfor %}{% endif %}
+        <h3 id="availability">Field availability</h3>
+        {{ fields(detail.availability) }}
+        <h3 id="normalized">Normalized record</h3>
+        <pre>{{ detail.normalized }}</pre>
+        <button type="button" class="icon-label" data-copy="record">{{ icon("copy") }}<span>Copy normalized record</span></button>
+      </details>
     </div>
     {% elif document %}
     <p class="metadata"><span class="icon-label">{{ icon("file-text") }}<span>Document</span></span>{% if document.project %} · <span class="project-document">Project document</span>{% endif %} · {{ document.source }} · <code>{{ document.path }}</code>{% if not document.committed %} · <span class="uncommitted-document">Not established as committed</span>{% endif %}</p>
     <div class="artifact-detail document-detail">
-      <div class="detail-primary">
-        <nav class="document-contents" aria-labelledby="contents"><h2 id="contents">Contents</h2>
+      <details class="detail-section document-section" open>
+        <summary class="icon-label disclosure">{{ icon("chevron-right") }}<h2 id="contents">Contents</h2></summary>
+        <nav class="document-contents" aria-labelledby="contents">
           {% if document.contents %}{{ contents(document.contents) }}{% else %}<p>No headings.</p>{% endif %}
         </nav>
-        <article class="artifact-markdown document-markdown" aria-label="Document content">{{ document.body }}</article>
-      </div>
-      <aside class="detail-context" aria-label="Document context">
-        {% if document.project %}
-        <section aria-labelledby="project-selection">
-          <h2 id="project-selection">Project selection</h2>
-          <p>Selected as a project document by <code>reqspindle.yaml</code>{% if federation %} of source {{ document.source }}{% endif %}.</p>
-        </section>
-        {% endif %}
+      </details>
+      <details class="detail-section document-section">
+        <summary class="icon-label disclosure">{{ icon("chevron-right") }}<h2 id="referring">Declaring items <span class="relationship-count">{{ document.referring | length }}</span></h2></summary>
         <section aria-labelledby="referring">
-          <h2 id="referring">Declaring items</h2>
+          {% if document.project %}
+          <h3 id="project-selection">Project selection</h3>
+          <p>Selected as a project document by <code>reqspindle.yaml</code>{% if federation %} of source {{ document.source }}{% endif %}.</p>
+          {% endif %}
           {% if document.referring %}<ul>{% for item in document.referring %}<li><a href="{{ href(item.route) }}"><strong>{{ item.id }}</strong> {{ item.title }}</a> · {% if item.anchor %}<a href="#{{ item.anchor }}">{{ item.scope }}</a>{% elif item.unavailable %}<span class="unavailable-document">{{ item.scope }}</span>{% else %}{{ item.scope }}{% endif %}</li>{% endfor %}</ul>
           {% else %}<p>No declaring items.</p>{% endif %}
         </section>
-        <section aria-labelledby="document-provenance">
-          <h2 id="document-provenance">Provenance</h2>
-          {{ fields(document.provenance) }}
-          {% if document.links %}<ul>{% for url, text in document.links %}<li><a href="{{ url }}" rel="noopener noreferrer">{{ text }}</a></li>{% endfor %}</ul>{% endif %}
-          {% if document.media %}<details><summary>Image provenance</summary>{% for resource in document.media %}{{ fields(resource) }}{% endfor %}</details>{% endif %}
-        </section>
-        <details class="record-details"><summary id="markdown-source">Markdown source</summary><pre>{{ document.text }}</pre></details>
-      </aside>
+      </details>
+      <article class="artifact-markdown document-markdown" aria-label="Document content">{{ document.body }}</article>
+      <details class="detail-section document-section">
+        <summary class="icon-label disclosure">{{ icon("chevron-right") }}<h2 id="document-provenance">Source and provenance</h2></summary>
+        {{ fields(document.provenance) }}
+        {% if document.links %}<ul>{% for url, text in document.links %}<li><a href="{{ url }}" rel="noopener noreferrer">{{ text }}</a></li>{% endfor %}</ul>{% endif %}
+        {% if document.media %}<h3>Image provenance</h3>{% for resource in document.media %}{{ fields(resource) }}{% endfor %}{% endif %}
+        <h3 id="markdown-source">Markdown source</h3>
+        <pre>{{ document.text }}</pre>
+      </details>
     </div>
     {% elif document_catalogue %}
     <nav class="document-views" aria-label="Document views">
