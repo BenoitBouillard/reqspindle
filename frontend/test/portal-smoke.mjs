@@ -61,6 +61,13 @@ async function catalogueColumns(page, origin) {
   assert.equal(await first.locator('[data-column="components"]').count(), 0);
   assert.deepEqual(await first.locator('[data-column="interfaces"] a').allTextContents(), ["ALL-IFC-001"]);
   assert.equal(await first.locator('[data-column="description"]').textContent(), "The project shall report service readiness.");
+  // Amended RSP-TST-129 / RSP-REQ-355: the selection is retained; Reset restores the catalogue defaults.
+  await page.reload();
+  await table.getByRole("columnheader", {name: "Interfaces"}).waitFor();
+  assert.equal(await table.getByRole("columnheader", {name: "Components"}).count(), 0);
+  await menu.getByRole("button", {name: "Reset"}).click();
+  await table.getByRole("columnheader", {name: "Components"}).waitFor();
+  assert.equal(await table.getByRole("columnheader", {name: "Interfaces"}).count(), 0);
   await page.reload();
   await table.getByRole("columnheader", {name: "Components"}).waitFor();
   assert.equal(await table.getByRole("columnheader", {name: "Interfaces"}).count(), 0);
