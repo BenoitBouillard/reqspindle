@@ -35,7 +35,7 @@ Evidence applicability: the two browser smokes ran on portals built by the wheel
 | RSP-TST-329 (REQ-352) | Portal data 0.6 document rows include project-only and dual-selected documents once; browser global search finds unique text, title and path terms, once per source/path, with the Documents filter; unselected term returns 0 results; federated search per source. |
 | RSP-TST-330 (REQ-353) | Project document rendering: Mermaid, authorized image served from `media/`, unauthorized image omitted; over-limit document excluded. `test_330_shared_budgets`: one aggregate and count budget consumed in configuration-then-item order, one read per identity. |
 | RSP-TST-331 (REQ-354) | `test_331_provenance_and_publication`: byte-identical repeat builds, no host path, proof v6 binding the declarations and manifest 0.3 listing the configuration-selected file once with `committed_match`; modified and untracked project documents give `DOCUMENT_NOT_COMMITTED` and `--require-publishable` rejects. Federated build 0.7, proof v7, manifest 0.4, portal data 0.7. `test_331_federated_publication_gate`: official federated verifier accepts a clean project-tier build and rejects a build/proof version mismatch. |
-| RSP-TST-332 (REQ-353) | Automated part only: `test_332_guide_example` validates and builds the installed guide's project-document example without any item declaration and checks the documented terms. **The M3.5 step of this manual case has not been executed.** A [walkthrough](m3-5-tst-332-walkthrough.md) is prepared; the agent dry-ran its steps 2 and 4 on the candidate to check the procedure (exit 0, report 0.7, build 0.6, overview section present). This dry run is not the manual acceptance execution. |
+| RSP-TST-332 (REQ-353) | `test_332_guide_example` validates and builds the installed guide's project-document example without any item declaration and checks the documented terms. The agent dry-ran steps 2 and 4 of the prepared [walkthrough](m3-5-tst-332-walkthrough.md) (exit 0, report 0.7, build 0.6, overview section present). No manual execution: by [owner decision](../reviews/m3-5-tst-332-verification-decision.md), this evidence with the M3.5 browser smoke is accepted as equivalent for the M3.5 step of this candidate. |
 
 ## Retained obligations
 
@@ -48,5 +48,5 @@ Evidence applicability: the two browser smokes ran on portals built by the wheel
 
 - A stray `src/reqspindle/guides/guides` symbolic link, created by a local setup command, was committed in `a20e448` and removed in `eeb2104`; it never reached a tested wheel after removal.
 - The federated build previously skipped sources without artifacts for media and committed-match collection; it now also processes a source that contributes only project documents (design C9). Not exercised by a test: every fixture source declares at least one artifact.
-- RSP-TST-332 M3.5 step pending (above). No second platform or browser was used.
+- RSP-TST-332 M3.5 step: equivalent evidence accepted by the owner instead of a manual execution (above). No second platform or browser was used.
 - The independent consolidated review and owner acceptance are pending; nothing here accepts the work.

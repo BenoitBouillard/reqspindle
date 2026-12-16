@@ -1,7 +1,7 @@
 # RSP-TST-332 manual walkthrough — Engineering Guide, project documents
 
 Human-executable procedure for the M3.5 step of the manual acceptance case
-[RSP-TST-332](../../tests/acceptance/m3-4.yaml) (RSP-REQ-353). **Not executed.**
+[RSP-TST-332](../../tests/acceptance/m3-4.yaml) (RSP-REQ-353). **Not executed manually**: the owner accepted equivalent evidence for this candidate ([decision](../reviews/m3-5-tst-332-verification-decision.md)); the procedure remains available.
 The automated supporting check `test_332_guide_example` in `tests/m35` is
 recorded in [the implementation record](m3-5-implementation.md) and does not
 replace this procedure. The M3.4 steps of RSP-TST-332 remain covered by the
