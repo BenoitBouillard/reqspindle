@@ -68,7 +68,7 @@ Expected: exit 0, `report_version` `0.5`, `status` `success`, no
 
 Append these entries to `documents`, commit, and validate again:
 `../design/audit.md#retention`, `../design/missing.md`,
-`../../outside.md`, `/etc/x.md`, `../design/audit.txt`.
+`../../../outside.md`, `/etc/x.md`, `../design/audit.txt`.
 
 Expected: exit 0 and `policy_compliance` unchanged. One
 `DOCUMENT_SECTION_MISSING` (`#retention`, reason `section_missing`) and four
