@@ -156,6 +156,8 @@ The `portal-smoke` acceptance run adds the explorer acceptance, copy actions and
 
 ## G3 review handoff
 
+> **Update.** The G3 review of `42b8e2a` returned NOT_READY_FOR_G3 (F-01 to F-03). The corrected product revision is `2c8531e`: see [G3 corrections](m3-6-g3-corrections.md) and the [closure review request](../reviews/m3-6-g3-closure-review-request.md), which supersede the candidate line below.
+
 - **Candidate:** branch `work-m3.6`; product revision `b432b6e`; head as pushed, which adds record commits only.
 - **Review scope:** the diff `ff41315..work-m3.6`. Lots A and B against the approved plan and specification; the preference storage design in `frontend/src/preferences.ts` and `frontend/src/head.ts`; the template, CSS and renderer changes; the harness updates above.
 - **Evidence:** this record, the [baseline validation](../reviews/m3-6-approved-baseline-validation.md), `tests/m36`, `frontend/test/m36-smoke.mjs`.
