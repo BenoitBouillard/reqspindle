@@ -19,6 +19,7 @@ const MEMBERS = {
   diagnostic: ["records"],
   rule: ["catalogue", "settings", "results"],
   waiver: ["declarations", "usage"],
+  document: ["documents"],
   assembly: ["record_key", "row_kind", "row_size", "row_sha256", "part_count", "parts"],
 } as const;
 
@@ -140,7 +141,9 @@ export async function openPortalData(page: URL, anchor: BootstrapAnchor,
   }
   const raw = await verifiedBytes(url, anchor.size, anchor.sha256, fetcher, signal);
   const declared = object(readJson(raw)).schema_version;
-  if (declared !== "0.1" && declared !== "0.2" && declared !== "0.3") throw new TypeError("Unsupported portal version");
+  if (typeof declared !== "string" || !["0.1", "0.2", "0.3", "0.4", "0.5"].includes(declared)) {
+    throw new TypeError("Unsupported portal version");
+  }
   const version: string = declared;
   const extra = version !== "0.1" ? ["traceability_index", "global_coverage"] : [];
   const bootstrap = dataObject(raw, anchor.generation, "bootstrap", ["mode", "facts", "directory", ...extra], version);
@@ -164,7 +167,7 @@ export async function openPortalData(page: URL, anchor: BootstrapAnchor,
     const descriptor = await shard(ref, abort);
     const kind = descriptor.row_kind;
     if (kind !== "artifact" && kind !== "search" && kind !== "adjacency" && kind !== "diagnostic" &&
-        kind !== "rule" && kind !== "waiver") throw new TypeError("Invalid assembled shard kind");
+        kind !== "rule" && kind !== "waiver" && kind !== "document") throw new TypeError("Invalid assembled shard kind");
     const size = integer(descriptor.row_size, ASSEMBLY_LIMIT, SHARD_LIMIT + 1);
     const digest = hexadecimal(descriptor.row_sha256);
     const parts = array(descriptor.parts);
@@ -190,13 +193,14 @@ export async function openPortalData(page: URL, anchor: BootstrapAnchor,
     if (bytesToHex(hash.digest()) !== digest) throw new TypeError("Assembled portal shard digest changed");
     const document = dataObject(result, anchor.generation, kind, MEMBERS[kind], version);
     let key: string = kind === "waiver" ? "waivers" : kind;
-    if (kind === "artifact" || kind === "diagnostic" || kind === "search" || kind === "adjacency") {
+    if (kind === "artifact" || kind === "diagnostic" || kind === "search" || kind === "adjacency" ||
+        kind === "document") {
       const rows = array(document[MEMBERS[kind][0]]);
       if (rows.length !== 1) throw new TypeError("An assembled shard must hold one logical row");
       const row = object(rows[0]);
       const actual = kind === "artifact" ? object(row.record).id :
         kind === "diagnostic" ? String(integer(row.ordinal, 999, 0)) :
-        kind === "search" ? row.id : row.source;
+        kind === "search" ? row.id : kind === "document" ? `${String(row.source)}:${String(row.path)}` : row.source;
       if (typeof actual !== "string") throw new TypeError("Invalid assembled row identifier");
       key = actual;
     }

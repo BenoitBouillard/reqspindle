@@ -49,10 +49,16 @@ def _local_url(url):
 
 
 def render_markdown(body: str, *, resolve_link: Callable[[str], str | None],
-                    resolve_image: Callable[[str], Media]) -> Markup:
-    """Convert Markdown data through a closed tag and attribute allowlist."""
+                    resolve_image: Callable[[str], Media], shift: int = 2,
+                    heading_ids: tuple[str, ...] | None = None) -> Markup:
+    """Convert Markdown data through a closed tag and attribute allowlist.
+
+    Engineering documents shift headings by one level and carry the safe heading
+    identifiers computed by `reqspindle.documents.headings`, in document order.
+    """
     pieces = []
     link_tags = []
+    anchors = iter(heading_ids or ())
 
     def emit(token):
         kind = token.type
@@ -109,7 +115,12 @@ def render_markdown(body: str, *, resolve_link: Callable[[str], str | None],
             close = "/" if token.nesting == -1 else ""
             tag = token.tag
             if re.fullmatch(r"h[1-6]", tag):
-                tag = "h" + str(min(6, int(tag[1]) + 2))
+                tag = "h" + str(min(6, int(tag[1]) + shift))
+                if heading_ids is not None and not close:
+                    anchor = next(anchors)
+                    if not re.fullmatch(r"[hu]-[a-z0-9_-]*", anchor):
+                        raise ValueError("Unsafe heading identifier")
+                    attributes = f' id="{anchor}"'
             if tag == "table" and not close:
                 pieces.append('<div class="markdown-table" role="region" aria-label="Markdown table" tabindex="0">')
             pieces.append("<" + close + tag + attributes + ">")

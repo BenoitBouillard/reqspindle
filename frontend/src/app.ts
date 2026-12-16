@@ -10,6 +10,8 @@ import type { JsonObject, JsonValue } from "./canonical.ts";
 import { action, copyText, element, status, withIcon } from "./controls.ts";
 import { projectHealth } from "./health.ts";
 import { catalogue } from "./catalogue.ts";
+import { globalSearch } from "./global-search.ts";
+import type { GlobalRow } from "./global-search.ts";
 import { graphView } from "./explorer.ts";
 import { TraceReader } from "./trace-reader.ts";
 import { traceabilityView } from "./traceability.ts";
@@ -20,6 +22,7 @@ const page = new URL(location.href);
 const root = document.documentElement.dataset;
 const panel = document.querySelector<HTMLElement>("#interactive");
 type Data = Awaited<ReturnType<typeof openPortalData>>;
+const federated = (data: Data) => ["0.3", "0.5"].includes(String(data.bootstrap.schema_version));
 
 function object(value: JsonValue | undefined): JsonObject {
   if (!value || typeof value !== "object" || Array.isArray(value) || value instanceof JsonNumber) {
@@ -75,7 +78,7 @@ async function main(parent: HTMLElement) {
   const graph = ["graph", "decomposition"].includes(view);
   const kinds = new Set(graph ? ["artifact", "adjacency"] : view === "diagnostics" ? ["diagnostic", "rule", "artifact", "waiver"] :
     view === "rules" ? ["rule"] : view === "waivers" ? ["waiver", "artifact", "diagnostic", "rule"] :
-    ["artifact", "adjacency", "diagnostic"]);
+    view === "search" ? ["artifact", "adjacency", "diagnostic", "document"] : ["artifact", "adjacency", "diagnostic"]);
   const { documents, incomplete } = await load(data, kinds);
   const entries = documents.filter(row => row.kind === "artifact").flatMap(row => list(row.records).map(object));
   const artifacts = entries.map(row => object(row.record));
@@ -90,7 +93,7 @@ async function main(parent: HTMLElement) {
     const visibleEdges = view === "decomposition" ? edges.filter(edge => edge.type === "derives_from") : edges;
     const nodes = artifacts.map(row => ({
       id: text(row.id), title: text(row.title), type: text(row.type), lifecycle: text(row.status),
-      ...(data.bootstrap.schema_version === "0.3" && {owner: owners.get(text(row.id)) ?? ""}),
+      ...(federated(data) && {owner: owners.get(text(row.id)) ?? ""}),
     }));
     const renderer: typeof import("./graph-canvas.ts") | null = view === "graph" && graphAsset
       ? await import(new URL(graphAsset, page).href).catch(() => null) : null;
@@ -103,7 +106,7 @@ async function main(parent: HTMLElement) {
   if (view === "diagnostics" || view === "rules" || view === "waivers") {
     const healthView = view;
     const facts = object(data.bootstrap.facts);
-    if (data.bootstrap.schema_version === "0.3") {
+    if (federated(data)) {
       const sourceRows = list(object(facts.provenance).sources).map(object);
       const chooser = element("select");
       const all = element("option", "All sources"); all.value = ""; chooser.append(all);
@@ -155,7 +158,7 @@ async function main(parent: HTMLElement) {
     (facets[key] ??= []).push(value);
     relatedFacets.set(id, facets);
   }
-  if (data.bootstrap.schema_version === "0.3") {
+  if (federated(data)) {
     for (const [id, source] of owners) facet(id, "Source", source);
   }
   for (const {source, target, type} of edges) {
@@ -169,7 +172,8 @@ async function main(parent: HTMLElement) {
     facet(id, "Diagnostic outcome", text(diagnostic.outcome));
   }
   const coverage = new Map<string, JsonObject>();
-  if (data.bootstrap.traceability_index && (!root.artifactType || root.artifactType === "requirement")) {
+  if (view !== "search" && data.bootstrap.traceability_index &&
+      (!root.artifactType || root.artifactType === "requirement")) {
     const controller = new AbortController();
     window.addEventListener("pagehide", () => controller.abort(), {once: true});
     const reader = new TraceReader(data, controller.signal);
@@ -199,27 +203,33 @@ async function main(parent: HTMLElement) {
       fields: [id, title, owners.get(id) ?? "", strings(row.tags).join(" "),
         ...authored.flatMap(([, value]) => strings(value))]};
   });
+  if (view === "search") {
+    const documentRows: GlobalRow[] = documents.filter(row => row.kind === "document")
+      .flatMap(row => list(row.documents).map(object)).map(row => {
+        const source = text(row.source), path = text(row.path), title = text(row.title);
+        const digest = bytesToHex(sha256(encoder.encode(JSON.stringify([source, path]))));
+        return {id: path, kind: "document", title, source, facets: {},
+          url: new URL(`documents/${digest}.html`, address).href, fields: [title, path, source, text(row.text)]};
+      });
+    const artifactRows: GlobalRow[] = catalogueRows.map(row => ({
+      id: row.id, kind: "artifact", title: row.title, source: owners.get(row.id) ?? "", url: row.url,
+      fields: row.fields, facets: row.facets,
+    }));
+    globalSearch(parent, [...artifactRows, ...documentRows], page, new URL("catalogue/index.html", address), incomplete);
+    return;
+  }
   const validation = object(object(data.bootstrap.facts).validation);
   const restitution = object(validation.restitution);
   catalogue(parent, catalogueRows, availableArtifacts, edges, incomplete,
             restitution.diagnostics_complete === true, pageSize, artifact);
 }
 
-if (root.view === "artifact") {
-  const feedback = document.querySelector<HTMLElement>("#copy-status");
-  const values = {
-    id: root.artifactId ?? "",
-    link: location.href.split(/[?#]/, 1)[0] ?? location.href,
-    record: document.querySelector("#normalized + pre")?.textContent ?? "",
-  };
-  document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach(button => {
-    button.addEventListener("click", async () => {
-      const key = button.dataset.copy;
-      if (!feedback || (key !== "id" && key !== "link" && key !== "record")) return;
-      await copyText(values[key], feedback);
-    });
-  });
-  document.querySelectorAll<HTMLImageElement>(".artifact-markdown img").forEach(image => {
+if (root.view === "document") {
+  enlargeImages(".document-markdown img");
+}
+
+function enlargeImages(selector: string) {
+  document.querySelectorAll<HTMLImageElement>(selector).forEach(image => {
     const enlarge = action("Enlarge image", "zoom-in");
     if (image.alt) enlarge.setAttribute("aria-label", "Enlarge image: " + image.alt);
     (image.closest("a") ?? image).after(enlarge);
@@ -239,6 +249,23 @@ if (root.view === "artifact") {
       dialog.showModal();
     });
   });
+}
+
+if (root.view === "artifact") {
+  const feedback = document.querySelector<HTMLElement>("#copy-status");
+  const values = {
+    id: root.artifactId ?? "",
+    link: location.href.split(/[?#]/, 1)[0] ?? location.href,
+    record: document.querySelector("#normalized + pre")?.textContent ?? "",
+  };
+  document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach(button => {
+    button.addEventListener("click", async () => {
+      const key = button.dataset.copy;
+      if (!feedback || (key !== "id" && key !== "link" && key !== "record")) return;
+      await copyText(values[key], feedback);
+    });
+  });
+  enlargeImages(".artifact-markdown img");
 }
 
 if (panel) void main(panel).catch(() => {

@@ -10,7 +10,7 @@ const {version} = JSON.parse(await read("package.json"));
 const icons = [
   "activity", "arrow-down", "arrow-right", "arrow-up", "arrow-up-down", "boxes", "chevron-left",
   "chevron-down", "chevron-right", "circle-check", "circle-question-mark", "circle-x", "clipboard-check", "columns-3",
-  "copy", "crosshair", "download", "external-link", "file-code",
+  "copy", "crosshair", "download", "external-link", "file-code", "file-text", "folder",
   "flask-conical", "git-pull-request", "info", "layout-dashboard", "library-big", "list-checks",
   "list-filter", "list-tree", "maximize", "menu", "minus", "network", "plug", "plus", "rotate-ccw", "search",
   "shield-check", "shield-off", "tag", "triangle-exclamation-point", "users", "workflow", "x", "zoom-in",

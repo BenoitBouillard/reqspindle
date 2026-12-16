@@ -6,15 +6,16 @@ from hashlib import sha256
 from importlib.resources import files
 import json
 from posixpath import dirname, relpath
-from urllib.parse import urlencode
+from urllib.parse import unquote, urlencode
 
 from jinja2 import Environment, PackageLoader, StrictUndefined, select_autoescape
 
 from ..configuration import identity_key
+from ..documents import headings, title_of
 from ..report import render_json
 from ..schema import TYPES
 from .data import write_portal_data
-from .identity import GENERATION_FILE, generation_proof, route_for_artifact
+from .identity import GENERATION_FILE, generation_proof, route_for_artifact, route_for_document
 from .inventory import InventoryEntry, StageSink
 from .media import reference
 from .render import Media, render_markdown, safe_external_url
@@ -30,6 +31,7 @@ NAVIGATION = (
     ("Project", (
         ("index.html", "Overview", "layout-dashboard"),
         ("catalogue/index.html", "All artifacts", "library-big"),
+        ("documents/index.html", "Documents", "file-text"),
     )),
     ("Engineering", (
         ("catalogue/actor/index.html", "Actors", "users"),
@@ -58,6 +60,9 @@ NAVIGATION = (
 )
 NAVIGATION_LABELS = {route: label for _, links in NAVIGATION for route, label, _ in links}
 NAVIGATION_LABELS["sources/index.html"] = "Sources"
+NAVIGATION_LABELS["search/index.html"] = "Search"
+DETAIL_ANCHORS = frozenset({"overview", "authored", "relationships", "diagnostics",
+                            "provenance", "availability", "normalized"})
 HEADLINE_TYPES = ("requirement", "test_case", "use_case")
 LIFECYCLE = (
     ("draft", "Draft"), ("in_review", "In review"), ("approved", "Approved"), ("obsolete", "Obsolete"),
@@ -138,6 +143,10 @@ def _location(path, title, record):
     if path == "index.html":
         return section, ((None, "Overview"),)
     crumbs = [("index.html", "Overview")]
+    if path.startswith("documents/") and path != "documents/index.html":
+        crumbs.append(("documents/index.html", "Documents"))
+        crumbs.append((None, "Tree" if path == "documents/tree.html" else title))
+        return "documents/index.html", crumbs
     if section.startswith("catalogue/") and section != "catalogue/index.html":
         crumbs.append(("catalogue/index.html", "All artifacts"))
     label = NAVIGATION_LABELS.get(section, title)
@@ -235,6 +244,37 @@ def _catalogue_columns(specification, kind):
     ]
 
 
+def _document_tree(rows):
+    """Group catalogue rows by source, then directory, for native disclosure widgets."""
+    sources = {}
+    for row in rows:
+        node = sources.setdefault(row["source"], {"name": row["source"], "dirs": {}, "files": []})
+        *parents, _ = row["path"].split("/")
+        for name in parents:
+            node = node["dirs"].setdefault(name, {"name": name, "dirs": {}, "files": []})
+        node["files"].append(row)
+
+    def freeze(node):
+        return {"name": node["name"], "dirs": [freeze(node["dirs"][key]) for key in sorted(node["dirs"])],
+                "files": sorted(node["files"], key=lambda row: row["path"])}
+
+    return [freeze(sources[key]) for key in sorted(sources)]
+
+
+def _contents(items):
+    """Nest heading links by level for the document table of contents."""
+    root = {"level": 0, "children": []}
+    stack = [root]
+    for item in items:
+        node = {"level": item.level, "title": item.title or "Untitled section", "anchor": item.anchor,
+                "children": []}
+        while stack[-1]["level"] >= item.level:
+            stack.pop()
+        stack[-1]["children"].append(node)
+        stack.append(node)
+    return root["children"]
+
+
 def render_status_pages(normalized, sink: StageSink, *, generator_version, media=None):
     """Emit portable consultation pages into an owned sink."""
     css = _asset(sink, "status.css", "css")
@@ -255,7 +295,9 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version, media
         templates=(template_entry, catalogue_template),
     )
     sink.write(GENERATION_FILE, encoded)
-    bootstrap = write_portal_data(proof, generation_id, sink)
+    texts = {(row["source"], row["path"]): row["text"]
+             for row in normalized.get("documents", {}).get("files", ())}
+    bootstrap = write_portal_data(proof, generation_id, sink, texts)
     render = ENVIRONMENT.get_template("status.html")
     semantic = proof["input"]
     status = dict(_status(proof))
@@ -281,11 +323,12 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version, media
 
     def page(path, title, *, unavailable=None, rows=(), first_row=1, pages=(),
              rows_title="Records", record=None, source_urls=(), authored_urls=(),
-             dashboard=None, columns=None, detail=None):
+             dashboard=None, columns=None, detail=None, document=None, document_catalogue=None):
         segments = path.split("/")
-        view = "artifact" if record else segments[0]
+        view = "artifact" if record else "document" if document else segments[0]
         artifact_type = segments[1] if view == "catalogue" and segments[1] in TYPES else ""
-        if view not in {"artifact", "catalogue", "diagnostics", "rules", "waivers", "graph", "decomposition", "traceability"}:
+        if view not in {"artifact", "document", "catalogue", "diagnostics", "rules", "waivers", "graph",
+                        "decomposition", "traceability", "search"}:
             view = ""
         active_section, breadcrumbs = _location(path, title, record)
         html = render.render(
@@ -300,7 +343,8 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version, media
             page=path, href=lambda target: relpath(target, dirname(path) or "."), status=status,
             rows=rows, rows_title=rows_title, first_row=first_row,
             pages=pages, unavailable=unavailable, record=record, graph_available=graph is not None,
-            page_size=size, columns=columns, detail=detail,
+            page_size=size, columns=columns, detail=detail, document=document,
+            document_catalogue=document_catalogue,
         )
         sink.write(path, html.encode("utf-8"))
 
@@ -392,13 +436,142 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version, media
     selected = {}
     for ordinal, diagnostic in enumerate(semantic["diagnostics"]):
         selected.setdefault(diagnostic["artifact_id"], []).append((ordinal, diagnostic))
-    documents = {}
+    artifact_files = {}
     for entry in entries:
         loc = entry["location"]
         key = (loc["source"], loc["path"]) if federation else loc["path"]
-        documents.setdefault(key, []).append(entry["record"]["id"])
+        artifact_files.setdefault(key, []).append(entry["record"]["id"])
     resource_rows = {(row["source"], row["path"]) if federation else row["path"]: row
                      for row in semantic["resources"]}
+
+    # Engineering documents (M3.4): facts and bytes come only from the bound input.
+    bound = normalized["documents"] if "documents" in normalized else {"files": (), "references": ()}
+    document_files = {(row["source"], row["path"]): row for row in bound["files"]}
+    document_routes = {key: route_for_document(*key) for key in document_files}
+    if len(set(document_routes.values())) != len(document_routes):
+        raise ValueError("Document route collision")
+    document_headings = {key: headings(row["text"]) for key, row in document_files.items()}
+    document_titles = {key: title_of(row["text"], row["path"]) for key, row in document_files.items()}
+    references_by_item = {}
+    declarations = {}
+    for row in bound["references"]:
+        references_by_item.setdefault(row["artifact"], []).append(row)
+        if row["state"] == "resolved":
+            declarations.setdefault((row["source"], row["path"]), []).append(row)
+
+    def section(key, fragment):
+        """Heading with the exact slug of a percent-decoded fragment, if any."""
+        try:
+            slug = unquote(fragment, errors="strict")
+        except UnicodeDecodeError:
+            return None
+        return next((item for item in document_headings[key] if slug and item.slug == slug), None)
+
+    def link_resolver(source_key, origin, page_path, current=None):
+        def resolve(value):
+            target, separator, anchor = value.partition("#")
+            fragment = anchor
+            if target in routes:
+                if separator and anchor not in DETAIL_ANCHORS:
+                    return None
+                destination = routes[target]
+            elif not target and separator:
+                destination = page_path
+                if current is not None:
+                    heading = section(current, anchor)
+                    if heading is None:
+                        return None
+                    fragment = heading.anchor
+                elif anchor not in DETAIL_ANCHORS:
+                    return None
+            else:
+                logical = reference(origin, target, allow_parent=True)
+                key = (source_key, logical)
+                if key in document_routes:
+                    destination = document_routes[key]
+                    if separator:
+                        heading = section(key, anchor)
+                        if heading is None:
+                            return None
+                        fragment = heading.anchor
+                else:
+                    if separator and anchor not in DETAIL_ANCHORS:
+                        return None
+                    matches = artifact_files.get(key if federation else logical, ())
+                    if len(matches) != 1:
+                        return None
+                    destination = routes[matches[0]]
+            return relpath(destination, dirname(page_path)) + separator + fragment
+
+        return resolve
+
+    def image_resolver(source_key, origin, used, *, allow_parent=False):
+        def resolve(value):
+            logical = reference(origin, value, allow_parent=allow_parent)
+            media_key = (source_key, logical) if federation else logical
+            resolved = (media or {}).get(media_key)
+            if resolved and resolved.url:
+                used[media_key] = resource_rows[media_key]
+            return resolved or Media(status="Image omitted: local raster authorization required")
+
+        return resolve
+
+    def source_url(source, name, path=None):
+        template = (source_options.get(source["key"], {}).get(name) if federation
+                    else semantic["options"][f"source_links.{name}"]["value"])
+        if not template or not source["commit"]:
+            return None
+        try:
+            return source_link(template, source=source["key"], revision=source["commit"], path=path)
+        except ValueError:
+            return None
+
+    catalogue_rows = sorted(
+        ({"title": document_titles[key], "source": key[0], "path": key[1], "route": document_routes[key]}
+         for key in document_files),
+        key=lambda row: (row["title"], row["source"], row["path"]),
+    )
+    empty_documents = ("Engineering documents are unavailable." if graph is None
+                       else "No documents are declared by items.")
+    for mode, path, title in (("list", "documents/index.html", "Documents"),
+                              ("tree", "documents/tree.html", "Documents tree")):
+        page(path, title, unavailable=None if catalogue_rows else empty_documents,
+             document_catalogue={"mode": mode, "rows": catalogue_rows,
+                                 "tree": _document_tree(catalogue_rows) if mode == "tree" else ()})
+    page("search/index.html", "Search", unavailable=(
+        "Search is unavailable because the engineering graph is unavailable." if graph is None else None))
+
+    for key, row in document_files.items():
+        path = document_routes[key]
+        source = sources[key[0]]
+        used = {}
+        items = document_headings[key]
+        body = render_markdown(row["text"], resolve_link=link_resolver(key[0], key[1], path, key),
+                               resolve_image=image_resolver(key[0], key[1], used, allow_parent=True),
+                               shift=1, heading_ids=tuple(item.anchor for item in items))
+        referring = []
+        for declaration in declarations.get(key, ()):
+            heading = section(key, declaration["fragment"]) if declaration["fragment"] is not None else None
+            referring.append({
+                "route": routes[declaration["artifact"]], "id": declaration["artifact"],
+                "title": by_id[declaration["artifact"]]["record"]["title"],
+                "scope": f"Section: {heading.title or heading.slug}" if heading else "Whole document",
+                "anchor": heading.anchor if heading else None,
+            })
+        committed = row["provenance"] == "committed_match"
+        links = [(url, label) for url, label in (
+            (source_url(source, "file_url", key[1]), "Committed source file"),
+            (source_url(source, "revision_url"), "Committed revision"),
+        ) if url]
+        page(path, document_titles[key], document={
+            "source": key[0], "path": key[1], "contents": _contents(items), "body": body,
+            "referring": referring, "text": row["text"], "committed": committed, "links": links,
+            "media": list(used.values()),
+            "provenance": {"Source": key[0], "Path": key[1], "Revision": source["commit"] or "Unavailable",
+                           "Workspace": source["workspace"], "Size": f'{row["size"]} bytes',
+                           "SHA-256": row["sha256"],
+                           "Committed match": "Established" if committed else "Not established as committed"},
+        })
     external = {}
     if federation:
         for edge in federation["edge_states"]:
@@ -469,34 +642,22 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version, media
                 source_urls.append((url, label))
         if source["workspace"] == "dirty":
             provenance["notice"] = "The committed source may differ from the working tree."
-        def resolve_link(value):
-            target, separator, anchor = value.partition("#")
-            if separator and anchor not in {"overview", "authored", "relationships", "diagnostics",
-                                           "provenance", "availability", "normalized"}:
-                return None
-            if target in routes:
-                destination = routes[target]
-            elif not target and separator:
-                destination = path
-            else:
-                logical = reference(location["path"], target, allow_parent=True)
-                doc_key = (source["key"], logical) if federation else logical
-                matches = documents.get(doc_key, ())
-                if len(matches) != 1:
-                    return None
-                destination = routes[matches[0]]
-            return relpath(destination, dirname(path)) + separator + anchor
-
-        def resolve_image(value):
-            logical = reference(location["path"], value)
-            media_key = (source["key"], logical) if federation else logical
-            resolved = (media or {}).get(media_key)
-            if resolved and resolved.url:
-                used_media[media_key] = resource_rows[media_key]
-            return resolved or Media(status="Image omitted: local raster authorization required")
-
         used_media = {}
-        body = render_markdown(record.get("body", ""), resolve_link=resolve_link, resolve_image=resolve_image)
+        body = render_markdown(record.get("body", ""),
+                               resolve_link=link_resolver(source["key"], location["path"], path),
+                               resolve_image=image_resolver(source["key"], location["path"], used_media))
+        declared = []
+        for row in references_by_item.get(identity, ()):
+            key = row["source"], row["path"]
+            available = key in document_files
+            heading = section(key, row["fragment"]) if available and row["fragment"] is not None else None
+            declared.append({
+                "reference": row["reference"], "state": row["state"],
+                "reason": (row["reason"] or "").replace("_", " "),
+                "route": document_routes[key] + (f"#{heading.anchor}" if heading else "") if available else None,
+                "title": document_titles.get(key),
+                "section": (heading.title or heading.slug) if heading else None,
+            })
         authored_urls = []
         evidence = record.get("evidence")
         if isinstance(evidence, str) and safe_external_url(evidence):
@@ -525,7 +686,7 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version, media
         selection = urlencode({"root": identity})
         primary = {key: value for key, value in record.items()
                    if key not in {"id", "title", "type", "status", "description", "body", "tags", "milestone",
-                                  "relationships", "implementation_refs"}}
+                                  "relationships", "implementation_refs", "documents"}}
         detail = {
             "primary": primary, "groups": groups, "body": body, "normalized": _json(record),
             "coverage": coverage_by_id.get(identity), "coverage_policy": coverage_policy.get(identity),
@@ -540,6 +701,7 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version, media
             "location": {**provenance, "revision": source["commit"], "workspace": source["workspace"]},
             "availability": availability, "media": list(used_media.values()),
             "external": external.get(identity, ()),
+            "documents": declared if "documents" in record else None,
         }
         page(path, record["title"], record=record, source_urls=source_urls,
              authored_urls=authored_urls, detail=detail)
