@@ -183,7 +183,9 @@ bytes even when generated content is identical.
 Use artifact schema 0.3 to attach repository Markdown documents to any item
 type with the optional `documents` list. Files using 0.1 and 0.2 stay valid
 and unchanged; 0.1, 0.2 and 0.3 files can be mixed in one collection. Schema
-0.3 keeps every 0.2 field, including `implementation_refs`.
+0.3 keeps every 0.2 field, including `implementation_refs`. In this example
+the item is declared in `artifacts/requirements.yaml` and the document is
+`docs/architecture/audit.md`:
 
 ```yaml
 schema_version: "0.3"
@@ -210,12 +212,20 @@ percent-decoded UTF-8 and compared exactly, so `#café` and `#caf%C3%A9` both
 select "Café". Only a document named by an item declaration is included; a
 section reference includes the whole document once.
 
+Keep documents outside the `include` patterns of the source: a Markdown file
+matched by `include` is read as an artifact file and fails without artifact
+front matter. A project created by `reqspindle init` includes
+`docs/<kind>/*.md`, so place documents in another directory such as
+`docs/design/` and, from `docs/requirements/requirements.yaml`, refer to
+`../design/audit.md`.
+
 `reqspindle validate` and `reqspindle build` check every reference after a
 valid graph has been established. An unusable reference produces the warning
 `DOCUMENT_REFERENCE_INVALID` with a reason: `invalid`, `outside_source`,
 `unsafe`, `missing`, `limit` or `encoding`. A fragment without a matching
-heading produces `DOCUMENT_SECTION_MISSING`. Both name the item, its file and
-the literal reference. They have fixed warning severity, cannot be configured
+heading produces `DOCUMENT_SECTION_MISSING`. Both report the declaring file;
+in JSON output they also carry the item as `artifact_id` and a `document`
+object with the literal `reference` and the `reason`. They have fixed warning severity, cannot be configured
 or waived, do not change policy compliance or exit codes, and do not by
 themselves block generation. A malformed `documents` field (not a list,
 blank or repeated entries) remains the structural error
