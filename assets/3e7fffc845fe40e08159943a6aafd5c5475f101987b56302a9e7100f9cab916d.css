@@ -745,5 +745,8 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 .document-contents > ol { padding-inline-start: 1rem; }
 .uncommitted-document, .unavailable-document { color: var(--semantic-attention-text); }
 .declared-documents li { margin-block: .25rem; }
+.project-documents h2 { margin: 0 0 .75rem; font-size: 1.1rem; }
+.project-document-list { margin: 0 0 .5rem; padding-inline-start: 1.25rem; overflow-wrap: anywhere; }
+.project-document-list code { color: var(--muted); }
 .search-results li { margin-block: .5rem; }
 #interactive fieldset { border: 1px solid var(--line); display: inline-flex; gap: .75rem; margin: .5rem 0; }
