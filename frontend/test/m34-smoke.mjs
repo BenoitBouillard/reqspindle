@@ -1,4 +1,8 @@
-/** M3.4 browser smoke: header/global search, document pages and catalogue (RSP-TST-123, 327-330). */
+/**
+ * M3.4 browser smoke (RSP-TST-123, 273, 279, 327-331).
+ * Usage: node m34-smoke.mjs <standalone> [<federated> <cli-first.json> <cli-first.csv>]
+ * The standalone bytes are served both at the server root and under a nested path.
+ */
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import {readFile} from "node:fs/promises";
@@ -13,9 +17,10 @@ const types = {".html": "text/html", ".js": "text/javascript", ".css": "text/css
 const base = "/test/nested/m34";
 const server = createServer(async (req, res) => {
   const path = new URL(req.url, "http://localhost").pathname;
-  const [mode, ...segments] = path.slice(base.length + 1).split("/");
+  const nested = path.startsWith(base + "/");
+  const [mode, ...segments] = nested ? path.slice(base.length + 1).split("/") : ["standalone", ...path.slice(1).split("/")];
   const root = roots.get(mode);
-  if (!path.startsWith(base + "/") || !root) return res.writeHead(404).end();
+  if (!root) return res.writeHead(404).end();
   const file = resolve(root, ...segments.map(decodeURIComponent));
   if (!file.startsWith(root + sep)) return res.writeHead(404).end();
   try {
@@ -26,14 +31,16 @@ const server = createServer(async (req, res) => {
 });
 await new Promise(ready => server.listen(0, "127.0.0.1", ready));
 const origin = "http://127.0.0.1:" + server.address().port;
-const url = origin + base + "/standalone";
+const mounts = [origin, origin + base + "/standalone"];
+const expectedJson = process.argv[4] ? JSON.parse(await readFile(process.argv[4], "utf8")) : undefined;
+const expectedCsv = process.argv[5] ? await readFile(process.argv[5]) : undefined;
 const hash = value => createHash("sha256").update(value).digest("hex");
 const artifact = id => `artifacts/${hash(id)}.html`;
 const documentRoute = (source, path) => `documents/${hash(JSON.stringify([source, path]))}.html`;
 const browser = await chromium.launch({executablePath: process.env.CHROME_BIN, args: ["--no-sandbox"]});
 const checks = [];
 try {
-  const context = await browser.newContext({viewport: {width: 1100, height: 900}});
+  const context = await browser.newContext({viewport: {width: 1100, height: 900}, acceptDownloads: true});
   const requests = [], errors = [];
   await context.route(target => target.origin !== origin, route => {
     requests.push(route.request().url());
@@ -42,6 +49,13 @@ try {
   const page = await context.newPage();
   page.on("pageerror", error => errors.push(error.message));
   const results = () => page.locator(".search-results li").evaluateAll(rows => rows.map(row => row.textContent.trim()));
+  const download = async link => {
+    const pending = page.waitForEvent("download");
+    await link.click();
+    return readFile(await (await pending).path());
+  };
+  for (const url of mounts) {
+  const where = url === origin ? "root" : "nested";
 
   // RSP-TST-123 / 329: header search from overview and detail opens the separate results page.
   for (const [start, query] of [["index.html", "Café"], [artifact("DEMO-UC-001"), "DEMO-UC-001"],
@@ -55,7 +69,7 @@ try {
     assert.equal(await page.getByRole("searchbox", {name: "Search query"}).inputValue(), query);
     assert.equal(await page.getByRole("radio", {name: "All"}).isChecked(), true);
   }
-  checks.push("header search (overview, detail, URL-sensitive query)");
+  checks.push(`${where}: ` + "header search (overview, detail, URL-sensitive query)");
   await page.goto(`${url}/search/index.html?q=DEMO-UC-001`);
   await page.locator(".search-results li").first().waitFor();
   assert.match((await results())[0], /^Check the service\s*Artifact · DEMO-UC-001 · Source minimal/u);
@@ -82,13 +96,13 @@ try {
   await page.goto(`${url}/search/index.html?q=Guide+Title`);
   await page.getByRole("link", {name: "Guide Title"}).first().click();
   await page.waitForURL(new RegExp(documentRoute("minimal", "docs/guide.md") + "$", "u"));
-  checks.push("global results: exact ID/path, filters, reset, unselected term, navigation");
+  checks.push(`${where}: ` + "global results: exact ID/path, filters, reset, unselected term, navigation");
 
   // N2: the artifact catalogue remains separate and unchanged.
   await page.goto(refine.replace(/^.*\/catalogue\//u, `${url}/catalogue/`));
   await page.locator("[data-artifact-id]").first().waitFor();
   assert.equal(await page.locator("#global-query").inputValue(), "");
-  checks.push("artifact catalogue refinement link");
+  checks.push(`${where}: ` + "artifact catalogue refinement link");
 
   // RSP-TST-327 / 328 / 330: document page navigation, keyboard focus, rendering.
   await page.goto(`${url}/${documentRoute("minimal", "docs/guide.md")}`);
@@ -99,6 +113,31 @@ try {
   assert.equal(new URL(page.url()).hash, "#u-" + hash("café").slice(0, 24));
   await page.locator(".document-markdown .mermaid-diagram").first().scrollIntoViewIfNeeded();
   await page.locator(".document-markdown .diagram-drawing svg").first().waitFor();
+  // RSP-TST-330 / REQ-353: the shared Mermaid controls and exports operate on document pages.
+  const diagram = page.locator(".mermaid-diagram").filter({hasText: "A --> B"});  // stable while moved into the dialog
+  const drawing = diagram.locator(".diagram-drawing");
+  await diagram.getByRole("button", {name: "Zoom in", exact: true}).click();
+  assert.match(await drawing.getAttribute("style"), /scale\(1\.25\)/u);
+  await diagram.getByRole("button", {name: "Reset diagram", exact: true}).click();
+  assert.match(await drawing.getAttribute("style"), /scale\(1\)/u);
+  await diagram.getByRole("region", {name: /Diagram\. Arrow/u}).focus();
+  await page.keyboard.press("+");
+  assert.match(await drawing.getAttribute("style"), /scale\(1\.25\)/u);
+  await page.keyboard.press("0");
+  await diagram.getByRole("button", {name: "Enlarge diagram", exact: true}).click();
+  await page.getByRole("dialog").waitFor();
+  await page.keyboard.press("Escape");
+  assert.equal(await page.getByRole("dialog").count(), 0);
+  for (const format of ["SVG", "PNG"]) {
+    await diagram.getByRole("button", {name: `Export ${format}`, exact: true}).click();
+    const bytes = await download(diagram.getByRole("link", {name: `Download ${format}`, exact: true}));
+    if (format === "SVG") {
+      const text = bytes.toString("utf8");
+      assert.match(text, /^<svg[\s\S]*>A<[\s\S]*>B</u);
+      assert.doesNotMatch(text, /<image|<feImage|<img|<script|onerror=|foreignObject/u);
+    } else assert.deepEqual([...bytes.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10]);
+  }
+  checks.push(`${where}: ` + "document Mermaid controls, keyboard zoom, enlarge, SVG and PNG exports");
   const invalid = page.locator(".document-markdown .mermaid-diagram").nth(1);
   await invalid.scrollIntoViewIfNeeded();
   await invalid.getByText(/^Diagram unavailable/u).waitFor();
@@ -110,7 +149,7 @@ try {
   assert.equal(await page.locator(".unavailable-link").count(), 2);
   await page.goto(`${url}/${documentRoute("minimal", "docs/guide.md")}#h-setup-1`);
   assert.equal(await page.locator("#h-setup-1").textContent(), "Setup");
-  checks.push("document page: TOC keyboard, direct section URL, valid and invalid Mermaid, image enlarge, unavailable links");
+  checks.push(`${where}: ` + "document page: TOC keyboard, direct section URL, valid and invalid Mermaid, image enlarge, unavailable links");
 
   await page.goto(`${url}/documents/tree.html`);
   const summary = page.locator(".document-tree summary").first();
@@ -121,7 +160,16 @@ try {
   await page.getByRole("link", {name: "notes.md"}).focus();
   await page.keyboard.press("Enter");
   await page.waitForURL(new RegExp(documentRoute("minimal", "docs/notes.md") + "$", "u"));
-  checks.push("tree view keyboard disclosure and navigation");
+  checks.push(`${where}: ` + "tree view keyboard disclosure and navigation");
+
+  // Review finding F1: a missing-section declaration keeps a working backlink without a section anchor.
+  await page.goto(`${url}/${documentRoute("minimal", "docs/section-only.md")}`);
+  const backlink = page.locator("#referring + ul li");
+  assert.match(await backlink.innerText(), /DEMO-UC-001 Check the service · Section unavailable: #absent \(section missing\)/u);
+  assert.equal(await backlink.getByRole("link").count(), 1);
+  await backlink.getByRole("link").click();
+  await page.waitForURL(new RegExp(artifact("DEMO-UC-001") + "$", "u"));
+  checks.push(`${where}: ` + "missing-section backlink");
 
   await page.setViewportSize({width: 390, height: 900});
   for (const route of [documentRoute("minimal", "docs/guide.md"), "documents/index.html", "documents/tree.html",
@@ -130,7 +178,8 @@ try {
     assert(await page.locator("html").evaluate(html => html.scrollWidth <= html.clientWidth), route);
   }
   await page.setViewportSize({width: 1100, height: 900});
-  checks.push("narrow viewport without page-level horizontal overflow");
+  checks.push(`${where}: ` + "narrow viewport without page-level horizontal overflow");
+  }
   if (roots.has("federated")) {
     // Federated portal data 0.5: same logical path in two sources stays distinct; confinement holds.
     const federated = origin + base + "/federated";
@@ -147,6 +196,35 @@ try {
     await page.goto(`${federated}/${artifact("FIRST-REQ-001")}`);
     assert.match(await page.locator("#documents").locator("xpath=..").innerText(), /outside source/u);
     checks.push("federated portal data 0.5: per-source documents, search and confinement");
+
+    // RSP-TST-273 / REQ-284: source controls on portal data 0.5.
+    await page.goto(`${federated}/sources/index.html`);
+    const sourcesText = await page.locator("main").innerText();
+    assert.match(sourcesText, /first/u);
+    assert.match(sourcesText, /second/u);
+    await page.goto(`${federated}/catalogue/index.html`);
+    const list = page.locator("#interactive");
+    await list.getByRole("status").waitFor();
+    await list.getByText("Filters", {exact: true}).first().click();
+    await list.getByRole("listbox", {name: "Source", exact: true}).selectOption("second");
+    assert.deepEqual(await list.locator("[data-artifact-id]").evaluateAll(rows => rows.map(row => row.dataset.artifactId)),
+      ["SECOND-REQ-001"]);
+    await page.goto(`${federated}/rules/index.html`);
+    await page.locator("#interactive").getByRole("combobox", {name: /^Source/u}).selectOption("second");
+    await page.locator("#interactive").getByRole("table").first().waitFor();
+    checks.push("federated portal data 0.5: sources page, catalogue source filter, rules source selection");
+
+    // RSP-TST-279 / REQ-290: federated traceability scope and exports on portal data 0.5.
+    await page.goto(`${federated}/traceability/index.html?source=first`);
+    await page.getByText("1 visible requirements", {exact: false}).first().waitFor();
+    await page.getByRole("button", {name: "Prepare JSON"}).click();
+    const json = JSON.parse((await download(page.getByRole("link", {name: "Download JSON"}))).toString("utf8"));
+    assert.equal(json.requirements[0].source, "first");
+    if (expectedJson) assert.deepEqual(json, expectedJson);
+    await page.getByRole("button", {name: "Prepare CSV"}).click();
+    const csv = await download(page.getByRole("link", {name: "Download CSV"}));
+    if (expectedCsv) assert.ok(csv.equals(expectedCsv), "CSV differs from the CLI");
+    checks.push(`federated traceability source scope with JSON${expectedJson ? " and CSV CLI parity" : ""}`);
   }
   assert.deepEqual(requests, []);
   assert.deepEqual(errors, []);
