@@ -9,7 +9,6 @@ import {readFile} from "node:fs/promises";
 import {createServer} from "node:http";
 import {extname, resolve, sep} from "node:path";
 import {chromium} from "@playwright/test";
-import {checkDiagramControls} from "./mermaid-controls-smoke.mjs";
 
 const roots = new Map([["standalone", resolve(process.argv[2])]]);
 if (process.argv[3]) roots.set("federated", resolve(process.argv[3]));
@@ -124,7 +123,7 @@ try {
   assert.match(await drawing.getAttribute("style"), /scale\(1\.25\)/u);
   await diagram.getByRole("button", {name: "Reset diagram", exact: true}).click();
   assert.match(await drawing.getAttribute("style"), /scale\(1\)/u);
-  await diagram.getByRole("region", {name: /Diagram\. Arrow/u}).focus();
+  await diagram.getByRole("region", {name: /^Diagram\. .*Arrow keys pan/u}).focus();
   await page.keyboard.press("+");
   assert.match(await drawing.getAttribute("style"), /scale\(1\.25\)/u);
   await page.keyboard.press("0");
@@ -145,19 +144,66 @@ try {
     } else assert.deepEqual([...bytes.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10]);
   }
   checks.push(`${where}: ` + "document Mermaid controls, keyboard zoom, enlarge, SVG and PNG exports");
-  // Integration impact: the shared Mermaid action menu, wheel zoom and narrow toolbar on a document page.
-  const documentDiagram = async () => {
+  // Integration impact (RSP-TST-330 with the integrated Mermaid controls): on a document page that also
+  // contains an invalid diagram, the valid diagram keeps the actions disclosure, pointer-anchored wheel zoom
+  // and the narrow icon-only toolbar.
+  {
+    const menu = diagram.locator(".diagram-actions"), toggle = menu.locator("summary");
+    const isOpen = () => menu.evaluate(node => node.open);
+    const zoom = () => drawing.evaluate(node => new DOMMatrix(getComputedStyle(node).transform).a);
     await page.goto(`${url}/${documentRoute("minimal", "docs/guide.md")}`);
-    const block = page.locator(".mermaid-diagram").filter({hasText: "A --> B"});
-    await block.scrollIntoViewIfNeeded();
-    await block.locator(".diagram-drawing svg").waitFor();
-    return block;
-  };
-  for (const result of await checkDiagramControls(page, documentDiagram)) checks.push(`${where}: document page ${result}`);
+    await diagram.scrollIntoViewIfNeeded();
+    await drawing.locator("svg").waitFor();
+    assert.equal(await isOpen(), false);
+    assert.equal(await diagram.getByRole("button", {name: "Copy source", exact: true}).count(), 0);
+    assert.deepEqual(await diagram.locator(".diagram-controls > button").evaluateAll(nodes => nodes.map(node => node.getAttribute("aria-label"))),
+      ["Enlarge diagram", "Zoom in", "Zoom out", "Reset diagram"]);
+    await toggle.focus();
+    await page.keyboard.press("Enter");
+    assert.equal(await isOpen(), true);
+    await page.keyboard.press("Tab");
+    assert.match(await page.locator(":focus").textContent(), /Copy source/u);
+    await page.keyboard.press("Enter");
+    assert.equal(await isOpen(), false);
+    assert.equal(await page.evaluate(() => window.copied), await diagram.locator(".diagram-source code").textContent());
+    assert.equal(await toggle.evaluate(node => node === document.activeElement), true);
+    await page.keyboard.press("Space");
+    assert.equal(await isOpen(), true);
+    await page.keyboard.press("Escape");
+    assert.equal(await isOpen(), false);
+    const node = drawing.locator(".node").first();
+    const before = await node.boundingBox(), anchor = {x: before.x + before.width / 2, y: before.y + before.height / 2};
+    const scroll = await page.evaluate(() => scrollY);
+    await page.mouse.move(anchor.x, anchor.y);
+    await page.mouse.wheel(0, -120);
+    await drawing.evaluate(node => new Promise(done => {
+      const check = () => new DOMMatrix(getComputedStyle(node).transform).a > 1 ? done() : requestAnimationFrame(check);
+      check();
+    }));
+    const after = await node.boundingBox();
+    assert.ok(Math.abs(after.x + after.width / 2 - anchor.x) < 1 && Math.abs(after.y + after.height / 2 - anchor.y) < 1);
+    assert.equal(await page.evaluate(() => scrollY), scroll);
+    await diagram.getByRole("button", {name: "Reset diagram", exact: true}).click();
+    assert.equal(await zoom(), 1);
+    await page.setViewportSize({width: 360, height: 850});
+    await diagram.scrollIntoViewIfNeeded();
+    for (const button of await diagram.locator(".diagram-controls > button").all()) {
+      assert.equal(await button.getAttribute("title"), await button.getAttribute("aria-label"));
+      assert.equal(await button.locator(".diagram-button-label").evaluate(node => getComputedStyle(node).display), "none");
+      assert.equal(await button.locator(".portal-icon").isVisible(), true);
+    }
+    await toggle.click();
+    const panel = await diagram.locator(".diagram-actions-panel").boundingBox();
+    assert.ok(panel.x >= 0 && panel.x + panel.width <= 360);
+    assert.equal(await diagram.getByRole("button", {name: /Export (SVG|PNG)/u}).count(), 2);
+    await page.keyboard.press("Escape");
+    await page.setViewportSize({width: 1100, height: 900});
+    checks.push(`${where}: ` + "document Mermaid actions disclosure, source copy, wheel zoom at pointer, narrow icon toolbar");
+  }
   const invalid = page.locator(".document-markdown .mermaid-diagram").nth(1);
   await invalid.scrollIntoViewIfNeeded();
   await invalid.getByText(/^Diagram unavailable/u).waitFor();
-  assert.equal(await invalid.locator("details").evaluate(node => node.open), true);
+  assert.equal(await invalid.locator("details.diagram-source").evaluate(node => node.open), true);
   assert.match(await page.locator(".document-markdown pre code").filter({hasText: "print"}).textContent(), /print/u);
   await page.getByRole("button", {name: "Enlarge image: authorized"}).click();
   await page.getByRole("dialog").waitFor();
