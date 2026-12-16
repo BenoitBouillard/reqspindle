@@ -98,6 +98,9 @@ def test_offline_installed_schema_graph():
         # M3.4 document-aware successors (RSP-ADR-014); released versions unchanged.
         ("artifacts", "0.3"), ("report", "0.5"), ("report", "0.6"),
         ("build-result", "0.4"), ("build-result", "0.5"),
+        # M3.5 configuration 0.5 and project-document successors; released versions unchanged.
+        ("config", "0.5"), ("report", "0.7"), ("report", "0.8"),
+        ("build-result", "0.6"), ("build-result", "0.7"),
     }
     for schema in VERSIONED_SCHEMAS.values():
         Draft202012Validator.check_schema(schema)
