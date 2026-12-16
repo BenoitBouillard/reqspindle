@@ -38,7 +38,7 @@ artifacts:
     title: "Responsive accessible shell"
     status: approved
     tags: [M3.1, I1]
-    description: "The shell shall preserve readable content and keyboard navigation at desktop and narrow viewport widths; the sidebar shall be collapsible on narrow screens with an accessible control. Light and dark appearance shall follow the system setting."
+    description: "The shell shall preserve readable content and keyboard navigation at desktop and narrow viewport widths; the navigation sidebar shall be collapsible with an accessible control: on narrow screens as a disclosed menu, and on wider screens between an expanded mode and a compact mode that keeps every navigation destination reachable, distinguishable and labeled with its accessible name. Light and dark appearance shall follow the system setting."
     relationships:
       - {type: derives_from, target: RSP-REQ-091}
       - {type: addresses, target: RSP-UC-018}
@@ -113,7 +113,7 @@ artifacts:
     title: "Accessible and consistent dashboard"
     status: approved
     tags: [M3.1, I2]
-    description: "The overview shall use the I1 shell, consistent local icons, compact headline cards, readable lifecycle visualization with textual counts and labels, artifact links and a secondary technical-information disclosure. It shall adapt to narrow viewports, remain keyboard accessible. No personal preferences, configurable widgets or persistent browser state shall be introduced."
+    description: "The overview shall use the I1 shell, consistent local icons, compact headline cards, readable lifecycle visualization with textual counts and labels, artifact links and a secondary technical-information disclosure. It shall adapt to narrow viewports, remain keyboard accessible. No configurable widgets or personal workspace shall be introduced, and no browser-persisted state other than the presentation preferences permitted by RSP-REQ-355."
     relationships:
       - {type: derives_from, target: RSP-REQ-084}
       - {type: derives_from, target: RSP-REQ-091}
@@ -137,10 +137,10 @@ artifacts:
       - {type: allocated_to, target: RSP-CMP-008}
   - id: RSP-REQ-161
     type: requirement
-    title: "Type-specific columns and temporary selection"
+    title: "Type-specific columns and column selection"
     status: approved
     tags: [M3.1, I3]
-    description: "The catalogue shall allow readers to show or hide applicable optional columns for the current view, including description, tags and relevant authored or resolved relationship fields. ID and title shall remain visible. Values shall reflect authoritative data, distinguish absent, unavailable and inapplicable fields, and retain exact linked identities when multiple related artifacts exist. Column selection shall not persist beyond the current view except through explicit nonpersonal URL state."
+    description: "The catalogue shall allow readers to show or hide applicable optional columns for the current view, including description, tags and relevant authored or resolved relationship fields. ID and title shall remain visible. Values shall reflect authoritative data, distinguish absent, unavailable and inapplicable fields, and retain exact linked identities when multiple related artifacts exist. Column selection shall be retained independently for each catalogue as a presentation preference under RSP-REQ-355; reset shall restore the default columns of the current catalogue."
     relationships:
       - {type: derives_from, target: RSP-REQ-069}
       - {type: derives_from, target: RSP-REQ-119}
@@ -182,7 +182,7 @@ artifacts:
     title: "Accessible catalogue presentation"
     status: approved
     tags: [M3.1, I3]
-    description: "The catalogue shall present a single interactive table. Tables and controls shall be keyboard accessible, responsive and readable in system light and dark themes. No personal persistence, coverage calculation or verification assessment shall be introduced."
+    description: "The catalogue shall present a single interactive table. Tables and controls shall be keyboard accessible, responsive and readable in system light and dark themes. No coverage calculation or verification assessment shall be introduced, and no personal persistence other than the presentation preferences permitted by RSP-REQ-355."
     relationships:
       - {type: derives_from, target: RSP-REQ-084}
       - {type: derives_from, target: RSP-REQ-091}
@@ -214,7 +214,7 @@ artifacts:
     title: "Contextual artifact detail layout"
     status: approved
     tags: [M3.1, I4]
-    description: "All ten artifact types shall use the common I1 shell and a responsive detail layout prioritizing the canonical ID, title, lifecycle, description and applicable authored content. The primary area shall show type-specific content and relationships; secondary properties, diagnostic context and source information shall remain readily accessible. Raw normalized data and technical details shall be secondary disclosures. Preserve exact authored fields, canonical routes and existing section anchors, distinguishing absent, unavailable and inapplicable values."
+    description: "All ten artifact types shall use the common I1 shell and a responsive detail layout prioritizing the canonical ID, title, lifecycle, description and applicable authored content. The page shall present one content flow using the available width, without a permanent secondary column. Identity and applicable metadata shall be presented once, in the page header; applicable or incomplete diagnostics shall be visible before authored content; test coverage shall be presented separately from the description; type-specific content, documents and relationships shall follow. Source information and technical inspection data, including field availability and the normalized record, shall remain accessible in a section collapsed by default. Preserve exact authored fields, canonical routes and existing section anchors, distinguishing absent, unavailable and inapplicable values."
     relationships:
       - {type: derives_from, target: RSP-REQ-071}
       - {type: derives_from, target: RSP-REQ-072}
@@ -257,7 +257,7 @@ artifacts:
     title: "Readable Markdown and document navigation"
     status: approved
     tags: [M3.1, I4]
-    description: "Render authored Markdown with consistent readable headings, tables, lists, quotations and code blocks. Resolve internal artifact or document links where an authorized generated destination exists; unavailable targets shall remain identifiable without inventing a route or copying unrelated files. Preserve authored values in normalized inspection and the existing security boundaries for HTML, scripts, styles, active embeds, external navigation and automatic external retrieval. Recognize and display authored Mermaid blocks as specified by RSP-REQ-338 through RSP-REQ-343, preserving other Markdown rendering and existing security boundaries."
+    description: "Render authored Markdown with consistent readable headings, tables, lists, quotations and code blocks. Resolve internal artifact or document links where an authorized generated destination exists; unavailable targets shall remain identifiable without inventing a route or copying unrelated files. Preserve authored values in normalized inspection and the existing security boundaries for HTML, scripts, styles, active embeds, external navigation and automatic external retrieval. Recognize and display authored Mermaid blocks as specified by RSP-REQ-338 through RSP-REQ-343, preserving other Markdown rendering and existing security boundaries. Tables shall size columns according to their content and favor readability: short identifiers and ordinary text shall remain readable without needless fragmentation, compact indicator columns shall remain compact, long content shall wrap where necessary, a table shall scroll within its own region when it cannot fit the available width, and unintended page-level horizontal overflow shall not be introduced."
     relationships:
       - {type: derives_from, target: RSP-REQ-088}
       - {type: derives_from, target: RSP-REQ-089}
@@ -403,7 +403,7 @@ artifacts:
     title: "Diagnostic selection and contextual details"
     status: approved
     tags: [M3.1, I6]
-    description: "The diagnostic explorer shall preserve search, positive combinable filters, sorting and grouping by rule, category, severity, outcome, artifact and source location, with pagination and temporary optional column selection. Provide contextual detail exposing every released field of each available record and its applicable exact references. Export the exact selected records and scope completeness using the existing export contract, without inferring resolution or modifying data."
+    description: "The diagnostic explorer shall preserve search, positive combinable filters, sorting and grouping by rule, category, severity, outcome, artifact and source location, with pagination and optional column selection. Column selection shall be retained as a presentation preference under RSP-REQ-355; reset shall restore the default columns. Provide contextual detail exposing every released field of each available record and its applicable exact references. Export the exact selected records and scope completeness using the existing export contract, without inferring resolution or modifying data."
     relationships:
       - {type: derives_from, target: RSP-REQ-076}
       - {type: derives_from, target: RSP-REQ-111}
@@ -453,7 +453,7 @@ artifacts:
     title: "Consistent read-only project health presentation"
     status: approved
     tags: [M3.1, I6]
-    description: "The three project health pages shall reuse the shared portal shell, compact table controls, local icons, system theme, responsive layout and keyboard-accessible detail panels. Use textual status and severity labels rather than color alone. Preserve the existing authoritative validation and projection semantics, including diagnostic-only mode, without client-side reevaluation, editing rules or waivers, quality scoring, external runtime requests or personal persistence."
+    description: "The three project health pages shall reuse the shared portal shell, compact table controls, local icons, system theme, responsive layout and keyboard-accessible detail panels. Use textual status and severity labels rather than color alone. Preserve the existing authoritative validation and projection semantics, including diagnostic-only mode, without client-side reevaluation, editing rules or waivers, quality scoring, external runtime requests or personal persistence other than the presentation preferences permitted by RSP-REQ-355."
     relationships:
       - {type: derives_from, target: RSP-REQ-065}
       - {type: derives_from, target: RSP-REQ-089}

@@ -558,7 +558,7 @@ artifacts:
     title: "Specialized catalogue metadata"
     status: approved
     milestone: M3
-    description: "Specialized catalogues shall show applicable type-specific authored metadata; no persistent column preferences."
+    description: "Specialized catalogues shall show applicable type-specific authored metadata; column preferences shall persist only as defined by RSP-REQ-355."
     relationships:
       - {type: derives_from, target: RSP-REQ-069}
       - {type: addresses, target: RSP-UC-018}

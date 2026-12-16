@@ -1,6 +1,6 @@
 # M3.6 — Preliminary design, implementation and verification plan
 
-Status: draft for independent review. No implementation is authorized. [Decisions](m3-6-decisions.md) · [Amendments](m3-6-specification-amendments.md) · [Table feasibility](../verification/m3-6-table-feasibility.md)
+Status: approved at combined G1/G2 ([approval record](../reviews/m3-6-g1-g2-approval.md)); implementation of Lots A and B authorized on `work-m3.6`. [Decisions](m3-6-decisions.md) · [Amendments](m3-6-specification-amendments.md) · [Table feasibility](../verification/m3-6-table-feasibility.md)
 
 ## Engineering impact
 

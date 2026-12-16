@@ -26,7 +26,7 @@ artifacts:
     steps:
       - "From overview and artifact detail enter a title term, exact ID and a query containing URL-sensitive characters; submit to the separate global search results page."
     expected:
-      - "Existing search semantics and encoded query are preserved; artifact results agree with the corresponding direct artifact catalogue search where applicable; no persistent state or external request. The global search page includes documents and result filtering as specified by RSP-REQ-352."
+      - "Existing search semantics and encoded query are preserved; artifact results agree with the corresponding direct artifact catalogue search where applicable; no persisted query or result state, no browser-persisted state other than the presentation preferences permitted by RSP-REQ-355, and no external request. The global search page includes documents and result filtering as specified by RSP-REQ-352."
     relationships:
       - {type: verifies, target: RSP-REQ-152}
   - id: RSP-TST-124
@@ -39,8 +39,10 @@ artifacts:
     description: "M3.1 I1: Responsive accessible shell"
     steps:
       - "Inspect desktop and narrow views across the portal in Chrome, including diagnostic severities and counters, artifact IDs and consultation counts. Exercise keyboard navigation, sidebar toggle and system light/dark appearance."
+      - "At desktop width, switch the navigation between expanded and compact modes by pointer and keyboard and follow destinations in each mode."
     expected:
-      - "Navigation remains accessible; main content is readable and not obscured; content and links remain available; avoid unnecessary duplication; technical facts remain available and separately labeled; severity and waived outcome have readable text and distinct treatments; IDs and counts are readable in both themes; no personal storage."
+      - "Navigation remains accessible; main content is readable and not obscured; content and links remain available; avoid unnecessary duplication; technical facts remain available and separately labeled; severity and waived outcome have readable text and distinct treatments; IDs and counts are readable in both themes; no browser-persisted state other than the presentation preferences permitted by RSP-REQ-355."
+      - "Compact mode keeps every destination reachable, visually distinguishable and exposed with its accessible name; the current section stays identified."
     relationships:
       - {type: verifies, target: RSP-REQ-153}
       - {type: verifies, target: RSP-REQ-154}
@@ -99,7 +101,7 @@ artifacts:
     steps:
       - "Review overview at desktop and narrow widths in Chrome, with system light/dark appearance and keyboard navigation. Inspect the essential counts, lifecycle labels, health facts, links and technical disclosure."
     expected:
-      - "Readable layout, consistent I1 styling and local icons; lifecycle information is not color-only; essential facts and links remain accessible and filtering is clear; no external runtime requests or personal persistence."
+      - "Readable layout, consistent I1 styling and local icons; lifecycle information is not color-only; essential facts and links remain accessible and filtering is clear; no external runtime requests; no browser-persisted state other than the presentation preferences permitted by RSP-REQ-355."
     relationships:
       - {type: verifies, target: RSP-REQ-159}
   - id: RSP-TST-129
@@ -112,8 +114,10 @@ artifacts:
     description: "M3.1 I3: Catalogue table and column fidelity"
     steps:
       - "Build a mixed fixture covering all ten artifact types with multiple resolved relations, missing optional fields and authored execution and release fields. Inspect the unified and each specialized catalogue, toggle optional columns, and follow ID, title and relationship links."
+      - "Inspect column headings, status values and identifiers at desktop and narrow widths."
     expected:
-      - "Each catalogue uses the documented default columns and exact authoritative values; ID and title remain visible and link to canonical pages; optional columns toggle without persistence; related IDs resolve exactly; absent, unavailable and inapplicable values remain distinguishable."
+      - "Each catalogue uses the documented default columns and exact authoritative values; ID and title remain visible and link to canonical pages; optional columns toggle and the selection follows RSP-REQ-355; related IDs resolve exactly; absent, unavailable and inapplicable values remain distinguishable."
+      - "Column headings, status values and identifiers remain readable without needless fragmentation; the table scrolls within its region when needed; the page has no unintended horizontal overflow."
     relationships:
       - {type: verifies, target: RSP-REQ-160}
       - {type: verifies, target: RSP-REQ-161}
@@ -156,7 +160,7 @@ artifacts:
     steps:
       - "Inspect desktop and narrow tables in Chrome with system themes and keyboard navigation. Exercise pagination and artifact links. Check for duplicate lists, external requests and persistent state."
     expected:
-      - "Readable, accessible tables and controls; one visible interactive table; pagination and canonical links remain usable, with applied query/filter scope labeled; no external runtime dependencies or personal persistence; no inferred coverage or verification status."
+      - "Readable, accessible tables and controls; one visible interactive table; pagination and canonical links remain usable, with applied query/filter scope labeled; no external runtime dependencies; no browser-persisted state other than the presentation preferences permitted by RSP-REQ-355; no inferred coverage or verification status."
     relationships:
       - {type: verifies, target: RSP-REQ-164}
   - id: RSP-TST-133
@@ -197,8 +201,10 @@ artifacts:
     description: "M3.1 I4: Artifact layout and field fidelity"
     steps:
       - "Build a mixed fixture containing all ten types, long Markdown, optional missing fields, authored test steps and expected results, execution evidence and release sources. Inspect each canonical detail page at desktop and narrow widths in Chrome; compare displayed properties and normalized inspection with authoritative records."
+      - "Open the technical section by pointer and keyboard, follow each retained section anchor directly, and copy the normalized record."
     expected:
-      - "Common shell and responsive two-column layout (stacked when narrow); all applicable authored values are readable without technical JSON as the primary presentation; exact canonical routes and existing anchors retained; absent, unavailable and inapplicable fields distinguished."
+      - "Common shell and a single content flow at desktop and narrow widths with no permanent secondary column; identity and applicable metadata appear once in the header; applicable or incomplete diagnostics are visible before authored content; test coverage is separate from the description; technical inspection is in a section collapsed by default; all applicable authored values are readable without technical JSON as the primary presentation; exact canonical routes and existing anchors retained; absent, unavailable and inapplicable fields distinguished."
+      - "Each retained anchor reveals its target, including inside the collapsed section; the copied normalized record is exact."
     relationships:
       - {type: verifies, target: RSP-REQ-167}
   - id: RSP-TST-136
@@ -226,8 +232,10 @@ artifacts:
     description: "M3.1 I4: Markdown and internal navigation"
     steps:
       - "Render representative headings, tables, lists, quotations, code, internal artifact/document references, missing links and hostile markup or URLs. Compare the rendered content and exact normalized values; monitor Chrome network requests."
+      - "Render tables containing representative short identifiers (such as DEC-001, APS-UC-026 and RSP-REQ-354), check marks, short numbers and status values, long prose, many narrow columns and long unbroken strings, in artifact bodies and documents at desktop and narrow widths."
     expected:
       - "Readable supported Markdown, correct authorized local routes, identifiable unresolved references; unsafe HTML, scripts, styles, active embeds and unsafe URLs inert; no automatic external requests or loss of authored values."
+      - "The representative identifiers are not split; ordinary prose remains readable without needless breaks inside words; compact indicator columns stay compact; long content wraps where necessary; a table scrolls only within its own region when it cannot fit; the page has no unintended horizontal overflow."
     relationships:
       - {type: verifies, target: RSP-REQ-170}
   - id: RSP-TST-138
@@ -271,7 +279,7 @@ artifacts:
     steps:
       - "Use a fixture with distinguishable IDs and titles, multiple roots, both directions, depths, multiple artifact and relationship types and exact endpoints. Exercise root search, combined filters, reset, selected-node expansion beyond configured depth, branch collapse and share view in each explorer. Open shared links in a fresh tab, including existing single-root detail links, and test malformed or unavailable criteria at root and nested hosting paths, including a syntactically valid endpoint ID absent from the portal."
     expected:
-      - "Root search and selections, direction, depth and positive OR/AND filter results match the seeded population and existing traversal rules. Shared URLs restore the same bounded population and visible controls on the same portal, including collapsed and explicitly expanded branches; expansion is local to the selected branch and capped at eight hops; reset restores entry defaults; old links remain valid; an unavailable endpoint is explicitly reported and cleared while valid criteria are retained; invalid state is explicit and safe; no personal storage."
+      - "Root search and selections, direction, depth and positive OR/AND filter results match the seeded population and existing traversal rules. Shared URLs restore the same bounded population and visible controls on the same portal, including collapsed and explicitly expanded branches; expansion is local to the selected branch and capped at eight hops; reset restores entry defaults; old links remain valid; an unavailable endpoint is explicitly reported and cleared while valid criteria are retained; invalid state is explicit and safe; no persisted exploration state, and no browser-persisted state other than the presentation preferences permitted by RSP-REQ-355."
     relationships:
       - {type: verifies, target: RSP-REQ-175}
       - {type: verifies, target: RSP-REQ-178}
@@ -301,7 +309,7 @@ artifacts:
     steps:
       - "Inspect both explorers in Chrome at desktop and narrow widths, system light/dark themes and keyboard-only navigation. Exercise textual alternatives and graphical actions; inspect bundled assets, notices and browser network/storage behavior."
     expected:
-      - "Readable graph and tree, accessible controls and equivalent textual navigation; consistent I1–I4 styling; no external runtime requests, personal storage, new engineering evaluation, editing, export or impact assessment; any added dependency and its notices are local."
+      - "Readable graph and tree, accessible controls and equivalent textual navigation; consistent I1–I4 styling; no external runtime requests, no browser-persisted state other than the presentation preferences permitted by RSP-REQ-355, new engineering evaluation, editing, export or impact assessment; any added dependency and its notices are local."
     relationships:
       - {type: verifies, target: RSP-REQ-179}
   - id: RSP-TST-143
@@ -358,7 +366,7 @@ artifacts:
     steps:
       - "Follow dashboard, artifact, rule, diagnostic and waiver links in full and diagnostic-only fixtures, including clipped results. Restore shared criteria in a fresh tab and exercise invalid criteria, keyboard controls, narrow widths and system themes in Chrome. Inspect network and storage behavior."
     expected:
-      - "Links identify exact available records or filtered populations; aggregate counts are not confused with available records; unavailable destinations and malformed criteria are explicit; readable consistent controls and details; no reevaluation, mutation, external requests or personal persistence."
+      - "Links identify exact available records or filtered populations; aggregate counts are not confused with available records; unavailable destinations and malformed criteria are explicit; readable consistent controls and details; no reevaluation, mutation or external requests; no browser-persisted state other than the presentation preferences permitted by RSP-REQ-355."
     relationships:
       - {type: verifies, target: RSP-REQ-184}
       - {type: verifies, target: RSP-REQ-185}

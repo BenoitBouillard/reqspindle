@@ -72,7 +72,7 @@ artifacts:
     steps:
       - "Compare all catalogue IDs, common and type-specific fields with the fixture graph; sort and filter."
     expected:
-      - "No missing or extra IDs; exact fields and canonical links; no persistent preferences."
+      - "No missing or extra IDs; exact fields and canonical links; no browser-persisted state other than the presentation preferences permitted by RSP-REQ-355."
     relationships:
       - {type: verifies, target: RSP-REQ-069}
       - {type: verifies, target: RSP-REQ-119}

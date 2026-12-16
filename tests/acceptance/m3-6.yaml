@@ -1,0 +1,25 @@
+schema_version: '0.1'
+artifacts:
+  - id: RSP-TST-333
+    type: test_case
+    title: "Presentation preference persistence"
+    status: approved
+    tags: [M3.6]
+    method: automated
+    level: acceptance
+    description: "M3.6 acceptance procedure. Presentation preference persistence."
+    steps:
+      - "With empty browser storage, open the portal and record default navigation mode and columns."
+      - "Change the navigation mode and different optional columns in two catalogues and one project health table; navigate, reload and reopen in a new browser session."
+      - "Rebuild the portal at the same location and reload; open a second portal under a different path of the same origin and change its preferences; return to the first."
+      - "Reset one catalogue and the diagnostics table; then seed malformed, unknown-column and obsolete values; then make storage reads and writes fail."
+      - "After exercising search, filters, sorting, graph and matrix views, inspect local and session storage, cookies, IndexedDB, copied URLs and network requests."
+    expected:
+      - "Defaults apply when nothing is stored."
+      - "Each preference is restored for its own table only; reset restores defaults and discards the stored selection for that table alone; preferences survive regeneration of the same hosted portal, and portals under different paths of the same origin keep independent preferences."
+      - "Invalid values are ignored and pages and controls stay usable without script errors, including when storage is unavailable."
+      - "Storage holds only the permitted presentation preferences; no engineering data, identifiers, queries, filters or results; no request carries preferences; URLs and generated output are unaffected."
+      - "Stored values cannot hide the ID and title columns or essential diagnostic information."
+      - "Reset keeps its existing effect on search and filters in addition to forgetting the column selection."
+    relationships:
+      - {type: verifies, target: RSP-REQ-355}

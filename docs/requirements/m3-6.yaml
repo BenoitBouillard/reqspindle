@@ -1,0 +1,13 @@
+schema_version: '0.1'
+artifacts:
+  - id: RSP-REQ-355
+    type: requirement
+    title: "Local presentation preferences"
+    status: approved
+    tags: [M3.6]
+    description: "The portal shall retain the expanded or compact navigation mode and, independently for each catalogue and project health table offering column selection, the selected optional columns, using browser-local storage only, and shall restore them across page navigation, reloads and browser sessions. Without a stored preference the portal shall use its defaults. Invalid, obsolete or inapplicable stored values shall be ignored, and consultation and the controls shall remain usable when browser storage is unavailable. Only these presentation preferences may be stored: no engineering data, artifact identifiers, search queries or results, filters, project content or sensitive information shall be persisted, and no preference shall be transmitted or synchronized. Preferences shall be independent for separately hosted portals, including portals hosted under different paths of the same origin, and shall survive regeneration of the same hosted portal. Table reset shall restore the default columns and discard the stored selection for that table only. A stored selection shall apply to optional columns only and shall not hide mandatory columns or essential diagnostic information. Preferences shall not alter engineering data, generated output or shared URLs."
+    relationships:
+      - {type: derives_from, target: RSP-REQ-153}
+      - {type: addresses, target: RSP-UC-018}
+      - {type: addresses, target: RSP-UC-020}
+      - {type: allocated_to, target: RSP-CMP-008}
