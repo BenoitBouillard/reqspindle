@@ -12,6 +12,51 @@ from ..schema import portal_schema, validator
 from .canonical import freeze
 
 SCHEMA = validator(portal_schema("normalized-input-2"))
+DOCUMENT_SCHEMA = validator(portal_schema("normalized-input-4"))
+
+
+def validate_documents(documents, records):
+    """Check that document facts are internally consistent with the bound graph."""
+    from ..documents import headings, parse_reference
+
+    files = {}
+    for row in documents["files"]:
+        raw = row["text"].encode("utf-8")
+        key = row["source"], row["path"]
+        if (key in files or len(raw) != row["size"] or sha256(raw).hexdigest() != row["sha256"]
+                or row["text"].startswith("\ufeff")):
+            raise ValueError("Inconsistent bound document bytes")
+        files[key] = row
+    if list(files) != sorted(files):
+        raise ValueError("Unordered bound documents")
+    expected = [(entry["record"]["id"], index, value, entry["location"])
+                for entry in records for index, value in enumerate(entry["record"].get("documents", ()))]
+    rows = documents["references"]
+    if len(rows) != len(expected):
+        raise ValueError("Document references differ from declarations")
+    used = set()
+    for row, (identity, index, value, place) in zip(rows, expected):
+        path, fragment, reason = parse_reference(place["path"], value)
+        key = row["source"], row["path"]
+        if ((row["artifact"], row["index"], row["reference"], row["source"]) != (
+                identity, index, value, place["source"])
+                or (row["path"], row["fragment"]) != (path, fragment)
+                or (reason is not None and (row["state"], row["reason"]) != ("target_unavailable", reason))
+                or (row["state"] == "resolved") != (row["reason"] is None)
+                or (row["state"] == "section_missing") != (row["reason"] == "section_missing")):
+            raise ValueError("Inconsistent document reference fact")
+        if row["state"] != "target_unavailable":
+            if key not in files:
+                raise ValueError("Resolved document reference lacks bound bytes")
+            used.add(key)
+            slugs = {heading.slug for heading in headings(files[key]["text"])}
+            if (fragment is not None and fragment in slugs) != (row["state"] == "resolved" and fragment is not None):
+                raise ValueError("Inconsistent document section resolution")
+        elif key in files:
+            raise ValueError("Unavailable document reference has bound bytes")
+    if used != files.keys():
+        raise ValueError("Bound document is not selected by a declaration")
+    return sum(row["state"] != "resolved" for row in rows)
 
 
 def validate_graph(graph):
@@ -156,7 +201,8 @@ def validate_coverage(data, records, usage):
 
 def freeze_input(data):
     """Admit justified data without consulting sources or reevaluating rules."""
-    SCHEMA.validate(data)
+    documents = data.get("documents") if data.get("input_version") == 4 else None
+    (SCHEMA if documents is None else DOCUMENT_SCHEMA).validate(data)
     evaluation = data["evaluation"]
     graph = data["graph"]
     engineering = data["mode"] == "engineering"
@@ -169,7 +215,7 @@ def freeze_input(data):
         raise ValueError("Inconsistent portal graph availability")
     if evaluation["summary"] is None or evaluation["restitution"] is None:
         raise ValueError("Portal input requires complete restitution facts")
-    if data["catalogue"] != catalogue():
+    if data["catalogue"] != catalogue(documents=documents is not None):
         raise ValueError("Portal input does not match the installed rule catalogue")
     provenance = data["provenance"]
     sources = provenance["sources"]
@@ -188,10 +234,14 @@ def freeze_input(data):
         ]:
             raise ValueError("Portal input lacks complete policy results")
         records = validate_graph(graph)
+        unresolved = 0 if documents is None else validate_documents(documents, graph["artifacts"])
         if evaluation["summary"]["artifacts"] != len(records):
             raise ValueError("Portal graph and summary counts disagree")
     else:
         records = {}
+        unresolved = 0
+        if documents is not None:
+            raise ValueError("Document facts require an engineering graph")
         if data["results"] is not None or data["resources"]:
             raise ValueError("Unavailable policy results or media cannot be supplied")
 
@@ -214,7 +264,9 @@ def freeze_input(data):
     ledger = validate_coverage(data, records, usage_by_key) if engineering else {}
     if engineering:
         for severity, bucket in (("error", "errors"), ("warning", "warnings"), ("info", "infos")):
-            if sum(row["violations_by_severity"][severity] for row in data["results"]) != evaluation["summary"][bucket]:
+            document_warnings = unresolved if severity == "warning" else 0
+            if (sum(row["violations_by_severity"][severity] for row in data["results"]) + document_warnings
+                    != evaluation["summary"][bucket]):
                 raise ValueError("Complete severity totals differ from authoritative policy results")
         if sum(row["summary"]["waived"] for row in data["results"]) != evaluation["summary"]["waived"]:
             raise ValueError("Complete waiver total differs from authoritative policy results")

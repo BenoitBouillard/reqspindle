@@ -735,3 +735,15 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
   .diagram-controls > button .diagram-button-label { display: none; }
   .diagram-controls > button { justify-content: center; gap: 0; min-inline-size: 2.5rem; min-block-size: 2.5rem; }
 }
+
+/* Engineering documents (M3.4) */
+.document-views { display: flex; gap: 1rem; margin-block: .5rem 1rem; }
+.document-views a[aria-current="page"] { font-weight: 650; text-decoration: none; }
+.document-tree ul { list-style: none; padding-inline-start: 1.25rem; }
+.document-tree summary { cursor: pointer; }
+.document-contents ol { padding-inline-start: 1.25rem; }
+.document-contents > ol { padding-inline-start: 1rem; }
+.uncommitted-document, .unavailable-document { color: var(--semantic-attention-text); }
+.declared-documents li { margin-block: .25rem; }
+.search-results li { margin-block: .5rem; }
+#interactive fieldset { border: 1px solid var(--line); display: inline-flex; gap: .75rem; margin: .5rem 0; }

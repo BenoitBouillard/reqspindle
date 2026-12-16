@@ -321,11 +321,25 @@ async function openNavigation(page) {
 }
 
 async function headerSearch(page, base, term) {
-  const input = page.getByRole("searchbox", {name: "Search artifacts"});
+  // Amended RSP-REQ-152 / RSP-TST-123 (M3.4): the header opens the separate global search page;
+  // the artifact results agree with the unchanged catalogue reached through its refinement link.
+  const input = page.getByRole("searchbox", {name: "Search artifacts and documents"});
   await input.fill(term);
   await input.press("Enter");
+  await page.waitForURL(url => url.pathname === new URL(base + "/search/index.html").pathname);
+  assert.equal(new URL(page.url()).searchParams.get("q"), term);
+  const panel = page.locator("#interactive");
+  await panel.getByRole("status").waitFor();
+  assert.equal(await panel.getByRole("radio", {name: "All"}).isChecked(), true);
+  await panel.getByRole("radio", {name: "Artifacts"}).check();
+  const found = await panel.locator(".search-results li p").evaluateAll(rows =>
+    rows.map(row => row.textContent.split(" · ")[1]));
+  await panel.getByRole("link", {name: "Open in artifact catalogue"}).click();
   await page.waitForURL(url => url.pathname === new URL(base + "/catalogue/index.html").pathname);
   assert.equal(new URL(page.url()).searchParams.get("q"), term);
+  await page.locator("#interactive").getByRole("status").waitFor();
+  const listed = await tableIds(page.locator("#interactive"));
+  assert.deepEqual(listed, found.slice(0, listed.length));
 }
 
 async function checkIcon(label, symbol) {

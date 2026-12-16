@@ -5,9 +5,9 @@ from hashlib import sha256
 
 from ..report import render_json
 from .canonical import json_value, read_json
-from .data import ASSEMBLY_LIMIT, BOOTSTRAP_LIMIT, PART_SIZE, SCHEMAS, SHARD_LIMIT
+from ..documents import title_of
+from .data import ASSEMBLY_LIMIT, BOOTSTRAP_LIMIT, PART_SIZE, REVISIONS, SCHEMAS, SHARD_LIMIT, document_key
 from .inventory import path_parts
-from .identity import FEDERATION_DOMAIN, GENERATION_DOMAIN
 from .trace_data import verify_trace
 
 
@@ -60,14 +60,16 @@ def _assemble(descriptor, root, inventory, generation, visited, revision):
         raise ValueError("Portal assembly does not match the authorized row")
     document = _decode(data, descriptor["row_kind"], generation, revision)
     kind = document["kind"]
-    if kind in {"artifact", "diagnostic", "adjacency", "search"}:
+    if kind in {"artifact", "diagnostic", "adjacency", "search", "document"}:
         member = {"artifact": "records", "diagnostic": "records", "adjacency": "tuples",
-                  "search": "fields"}[kind]
+                  "search": "fields", "document": "documents"}[kind]
         if len(document[member]) != 1:
             raise ValueError("A portal assembly must contain one logical row")
         row = document[member][0]
         if kind == "artifact":
             key = row["record"]["id"]
+        elif kind == "document":
+            key = document_key(row)
         else:
             key = str(row[{"diagnostic": "ordinal", "adjacency": "source", "search": "id"}[kind]])
     else:
@@ -83,7 +85,7 @@ def verify_projection(root, proof, entries):
     generation = sha256(render_json(proof)).hexdigest()
     semantic = proof["input"]
     visited = set()
-    revision = {GENERATION_DOMAIN: "0.2", FEDERATION_DOMAIN: "0.3"}.get(proof["domain"], "0.1")
+    revision = REVISIONS.get(proof["domain"], "0.1")
     bootstrap = _decode(_read(root, "portal.json", inventory, BOOTSTRAP_LIMIT, visited),
                         "bootstrap", generation, revision)
     if bootstrap["facts"] != semantic["facts"] or bootstrap["mode"] != semantic["mode"]:
@@ -95,6 +97,7 @@ def verify_projection(root, proof, entries):
     edges = set()
     rules = None
     waivers = None
+    documents = {}
     while descriptors:
         descriptor = descriptors.pop()
         path = descriptor["path"]
@@ -128,6 +131,12 @@ def verify_projection(root, proof, entries):
                 if ordinal in diagnostics:
                     raise ValueError("Repeated projected diagnostic ordinal")
                 diagnostics[ordinal] = entry["record"], entry["scope"]
+        elif kind == "document":
+            for row in document["documents"]:
+                identity = row["source"], row["path"]
+                if identity in documents:
+                    raise ValueError("Repeated projected document")
+                documents[identity] = row
         elif kind == "rule" and rules is None:
             rules = tuple(document[key] for key in ("catalogue", "settings", "results"))
         elif kind == "waiver" and waivers is None:
@@ -146,6 +155,14 @@ def verify_projection(root, proof, entries):
     expected_diagnostics = dict(enumerate(zip(semantic["diagnostics"], semantic["diagnostic_scope"], strict=True)))
     if artifacts != expected_artifacts or edges != expected_edges or diagnostics != expected_diagnostics:
         raise ValueError("Projected artifact, relationship or diagnostic population changed")
+    bound = {(row["source"], row["path"]): row for row in semantic.get("documents", {}).get("files", ())}
+    if documents.keys() != bound.keys() or any(
+        sha256(row["text"].encode("utf-8")).hexdigest() != bound[key]["sha256"]
+        or len(row["text"].encode("utf-8")) != bound[key]["size"]
+        or row["title"] != title_of(row["text"], row["path"])
+        for key, row in documents.items()
+    ):
+        raise ValueError("Projected document population differs from the generation proof")
     if revision != "0.1":
         coverage = semantic["coverage"]
         if bootstrap["global_coverage"] != (coverage["global"] if coverage is not None else None):

@@ -4,7 +4,7 @@ from dataclasses import dataclass, field
 from typing import Literal
 
 from .coverage import RequirementCoverage, compute_coverage
-from .report import FEDERATION_MESSAGES, MESSAGES, OPERATIONAL, render_json
+from .report import DOCUMENT_MESSAGES, FEDERATION_MESSAGES, MESSAGES, OPERATIONAL, render_json
 
 WaiverKey = tuple[str, str, str | None, str | None]
 
@@ -46,6 +46,7 @@ class EvaluationSnapshot:
     coverage_policy: tuple | None = None
     coverage_waiver_usage: tuple | None = None
     federation: object | None = None
+    documents: object | None = None
 
 
 @dataclass
@@ -65,13 +66,15 @@ class Evaluation:
     coverage_policy: tuple | None = None
     coverage_waiver_usage: tuple | None = None
     federation: object | None = None
+    documents: object | None = None
 
     def add(self, code, loc=None, artifact_id=None, related=(), *,
             severity="error", **details):
         related = list(related)
         item = {
             "code": code, "severity": severity,
-            "message": MESSAGES[code] if code in MESSAGES else FEDERATION_MESSAGES[code],
+            "message": (MESSAGES.get(code) or FEDERATION_MESSAGES.get(code)
+                        or DOCUMENT_MESSAGES[code]),
             "artifact_id": artifact_id, "location": loc, "related_locations": related,
             "related_location_count": len(related), "details_complete": True,
             **details,
@@ -95,7 +98,7 @@ class Evaluation:
             counts["error"], counts["warning"], counts["info"], counts["waived"],
             operational, tuple(self.diagnostic_contexts.items()), frozenset(self.matched_waivers),
             self.coverage, self.coverage_policy, self.coverage_waiver_usage,
-            self.federation,
+            self.federation, self.documents,
         )
 
 
@@ -134,5 +137,7 @@ def evaluate_resolved_stages(run, root, inspect_source, discover_paths,
         results, ledger, usage = evaluate_policies(graph, run, facts)
         run.policy_results = results
         run.coverage, run.coverage_policy, run.coverage_waiver_usage = facts, ledger, usage
+        from .documents import evaluate_documents
+        run.documents = evaluate_documents(run, graph, {run.provenance["key"]: root})
     except Exception:
         run.add("INTERNAL_FAILURE")

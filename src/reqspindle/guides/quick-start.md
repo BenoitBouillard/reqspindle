@@ -82,6 +82,8 @@ relationship before approving a definition. Run the test and record execution
 evidence separately. Artifact 0.2 can carry ordered `implementation_refs`
 with literal repository paths and optional text selectors on either manual
 or automated definitions.
+Artifact 0.3 adds an optional `documents` list of repository Markdown files
+for any item; see Engineering documents in the Engineering Guide.
 
 ## Maintain the guides
 

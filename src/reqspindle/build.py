@@ -10,7 +10,8 @@ from .configuration import CONFIG_PATH, read_common, resolve_engineering
 from .engine import authorize, evaluate_resolved
 from .evaluation import Evaluation
 from .portal.input import freeze_input
-from .portal.media import collect
+from .documents import normalized as normalized_documents
+from .portal.media import collect, committed_paths
 from .portal.options import PortalOverrides, resolve_portal_options
 from .portal.output import generate, open_output
 from .report import Problem, location, render_json
@@ -39,19 +40,20 @@ def _configuration(run, root):
     return None
 
 
-def _handoff(report, code, scope, usage, settings, resources, coverage):
+def _handoff(report, code, scope, usage, settings, resources, coverage, documents=None):
     sources = report["sources"]
     validation = {key: report[key] for key in (
         "status", "integrity", "policy_compliance", "evaluation_complete", "summary",
     )}
     validation.update(exit_code=code, graph_available=report["graph"] is not None,
                       restitution={key: report[key] for key in ("diagnostic_counts", "diagnostics_complete")})
-    return freeze_input({
-        "input_version": 2, "mode": "engineering" if report["graph"] is not None else "diagnostic_only",
+    data = {
+        "input_version": 2 if documents is None else 4, "mode": "engineering" if report["graph"] is not None else "diagnostic_only",
         "evaluation": validation, "qualified_restitution": True,
         "provenance": {"project": report["project"], "project_id": None, "sources": sources,
                        "cleanliness": sources[0]["workspace"] if sources else "unknown"},
-        "graph": report["graph"], "catalogue": catalogue(), "settings": report["effective_policies"],
+        "graph": report["graph"], "catalogue": catalogue(documents=documents is not None),
+        "settings": report["effective_policies"],
         "waivers": report["waivers"], "results": report["policy_results"],
         "diagnostics": report["diagnostics"], "diagnostic_scope": scope, "waiver_usage": usage,
         "portal_options": settings, "resources": list(resources),
@@ -61,7 +63,10 @@ def _handoff(report, code, scope, usage, settings, resources, coverage):
              "verifies": [{"test_id": test, "eligible": eligible} for test, eligible in fact.tests]}
             for identity, fact in coverage.items()
         ],
-    })
+    }
+    if documents is not None:
+        data["documents"] = documents
+    return freeze_input(data)
 
 
 def _build(request, state):
@@ -115,8 +120,17 @@ def _build_standalone(root, common, settings, run, state, stack):
         return
     state["generation_started"] = True
     try:
-        media, resources = collect(root, report, settings["resources.include"]["value"])
-        normalized = _handoff(report, code, scope, usage, settings, resources, snapshot.coverage)
+        facts = snapshot.documents
+        files = () if facts is None else tuple(facts.files.values())
+        media, resources = collect(root, report, settings["resources.include"]["value"],
+                                   documents=[(item.path, item.text) for item in files])
+        documents = None
+        if facts is not None:
+            source = report["sources"][0]
+            matched = committed_paths(root, source["commit"],
+                                      {item.path: item.text.encode("utf-8") for item in files})
+            documents = normalized_documents(facts, {(source["key"], path) for path in matched})
+        normalized = _handoff(report, code, scope, usage, settings, resources, snapshot.coverage, documents)
         if media:
             return generate(output, normalized, media=media)
         return generate(output, normalized)

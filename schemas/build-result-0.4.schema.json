@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reqspindle.invalid/schema/build-result-0.4.schema.json",
+  "title": "ReqSpindle document-aware build result 0.4",
+  "type": "object",
+  "properties": {
+    "build_version": {
+      "const": "0.4"
+    },
+    "tool_version": {
+      "$ref": "https://reqspindle.invalid/planning/m4/build-result-0.2.schema.json#/properties/tool_version"
+    },
+    "status": {
+      "$ref": "https://reqspindle.invalid/planning/m4/build-result-0.2.schema.json#/properties/status"
+    },
+    "exit_code": {
+      "$ref": "https://reqspindle.invalid/planning/m4/build-result-0.2.schema.json#/properties/exit_code"
+    },
+    "validation": {
+      "$ref": "https://reqspindle.invalid/planning/m4/build-result-0.2.schema.json#/properties/validation"
+    },
+    "generation": {
+      "$ref": "https://reqspindle.invalid/planning/m4/build-result-0.2.schema.json#/properties/generation"
+    },
+    "publication": {
+      "type": "object",
+      "properties": {
+        "policy": {
+          "anyOf": [
+            {
+              "enum": [
+                "validated",
+                "integrity_valid",
+                "diagnostic_allowed"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "require_clean": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "gate_requested": {
+          "type": "boolean"
+        },
+        "eligible": {
+          "type": "boolean"
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "NO_VERIFIED_GENERATION",
+              "BUILD_FAILURE",
+              "POLICY_NOT_ESTABLISHED",
+              "VALIDATION_NOT_SUCCESS",
+              "INTEGRITY_NOT_VALID",
+              "MODE_NOT_ALLOWED",
+              "CLEAN_REQUIRED_DIRTY",
+              "CLEAN_REQUIRED_UNKNOWN",
+              "MEDIA_NOT_COMMITTED",
+              "DOCUMENT_NOT_COMMITTED"
+            ]
+          },
+          "maxItems": 9,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "policy",
+        "require_clean",
+        "gate_requested",
+        "eligible",
+        "reasons"
+      ],
+      "additionalProperties": false
+    },
+    "diagnostics": {
+      "type": "object",
+      "properties": {
+        "engineering": {
+          "oneOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "https://reqspindle.invalid/schema/report-0.5.schema.json#/$defs/diagnostic"
+              },
+              "maxItems": 1000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "portal": {
+          "$ref": "https://reqspindle.invalid/planning/m4/build-result-0.2.schema.json#/properties/diagnostics/properties/portal"
+        }
+      },
+      "required": [
+        "engineering",
+        "portal"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "build_version",
+    "tool_version",
+    "status",
+    "exit_code",
+    "validation",
+    "generation",
+    "publication",
+    "diagnostics"
+  ],
+  "additionalProperties": false
+}

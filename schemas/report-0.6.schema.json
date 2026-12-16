@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reqspindle.invalid/schema/report-0.6.schema.json",
+  "title": "ReqSpindle document-aware federated validation report 0.6",
+  "type": "object",
+  "properties": {
+    "report_version": {
+      "const": "0.6"
+    },
+    "tool_version": {
+      "$ref": "https://reqspindle.invalid/schema/report-0.4.schema.json#/properties/tool_version"
+    },
+    "status": {
+      "$ref": "https://reqspindle.invalid/schema/report-0.4.schema.json#/properties/status"
+    },
+    "project": {
+      "$ref": "https://reqspindle.invalid/schema/report-0.4.schema.json#/properties/project"
+    },
+    "context": {
+      "$ref": "https://reqspindle.invalid/schema/report-0.4.schema.json#/properties/context"
+    },
+    "selection": {
+      "$ref": "https://reqspindle.invalid/schema/report-0.4.schema.json#/properties/selection"
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/diagnostic"
+      },
+      "maxItems": 1000
+    },
+    "diagnostics_complete": {
+      "$ref": "https://reqspindle.invalid/schema/report-0.4.schema.json#/properties/diagnostics_complete"
+    },
+    "diagnostic_counts": {
+      "$ref": "https://reqspindle.invalid/schema/report-0.4.schema.json#/properties/diagnostic_counts"
+    },
+    "sources": {
+      "$ref": "https://reqspindle.invalid/schema/report-0.4.schema.json#/properties/sources"
+    },
+    "collection_complete": {
+      "$ref": "https://reqspindle.invalid/schema/report-0.4.schema.json#/properties/collection_complete"
+    },
+    "integrity": {
+      "$ref": "https://reqspindle.invalid/schema/report-0.4.schema.json#/properties/integrity"
+    },
+    "evaluation_complete": {
+      "$ref": "https://reqspindle.invalid/schema/report-0.4.schema.json#/properties/evaluation_complete"
+    },
+    "policy_compliance": {
+      "$ref": "https://reqspindle.invalid/schema/report-0.4.schema.json#/properties/policy_compliance"
+    },
+    "graph": {
+      "$ref": "https://reqspindle.invalid/schema/report-0.5.schema.json#/properties/graph"
+    },
+    "coverage": {
+      "$ref": "https://reqspindle.invalid/schema/report-0.4.schema.json#/properties/coverage"
+    },
+    "summary": {
+      "$ref": "https://reqspindle.invalid/schema/report-0.4.schema.json#/properties/summary"
+    },
+    "graph_availability": {
+      "$ref": "https://reqspindle.invalid/schema/report-0.4.schema.json#/properties/graph_availability"
+    },
+    "observed_edges": {
+      "$ref": "https://reqspindle.invalid/schema/report-0.4.schema.json#/properties/observed_edges"
+    },
+    "edge_states": {
+      "$ref": "https://reqspindle.invalid/schema/report-0.4.schema.json#/properties/edge_states"
+    },
+    "dependencies": {
+      "$ref": "https://reqspindle.invalid/schema/report-0.4.schema.json#/properties/dependencies"
+    }
+  },
+  "required": [
+    "report_version",
+    "tool_version",
+    "status",
+    "project",
+    "context",
+    "selection",
+    "diagnostics",
+    "diagnostics_complete",
+    "diagnostic_counts",
+    "sources",
+    "collection_complete",
+    "integrity",
+    "evaluation_complete",
+    "policy_compliance",
+    "graph",
+    "coverage",
+    "summary",
+    "graph_availability",
+    "observed_edges",
+    "edge_states",
+    "dependencies"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "diagnostic": {
+      "oneOf": [
+        {
+          "$ref": "https://reqspindle.invalid/schema/report-0.4.schema.json#/$defs/diagnostic"
+        },
+        {
+          "$ref": "https://reqspindle.invalid/schema/report-0.5.schema.json#/$defs/document_diagnostic"
+        }
+      ]
+    }
+  }
+}

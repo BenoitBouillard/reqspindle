@@ -52,7 +52,8 @@ class Rule:
             "title": self.code.replace("_", " ").capitalize(),
             "description": self.description, "intrinsic_applicability": self.applicability,
             "contextual_activation": self.activation,
-            "defaults": self.settings({}), "configurable": self.category != "integrity",
+            "defaults": self.settings({}),
+            "configurable": self.category not in ("integrity", "document"),
             "by_status": waivable, "waivable": waivable,
         }
 
@@ -117,7 +118,16 @@ POLICIES = tuple(sorted((
 MESSAGES.update((rule.code, rule.description) for rule in POLICIES)
 
 
-def catalogue(*, federated=False):
+DOCUMENT_RULES = (
+    ("DOCUMENT_REFERENCE_INVALID",
+     "Fixed document check: a declared reference is invalid, outside its source, unsafe, "
+     "missing, over a limit or not UTF-8 without a BOM."),
+    ("DOCUMENT_SECTION_MISSING",
+     "Fixed document check: a declared fragment matches no heading of an available document."),
+)
+
+
+def catalogue(*, federated=False, documents=False):
     invariants = [
         Rule(code, "integrity", unit,
              "Maximal cyclic groups of requirements connected by derives_from."
@@ -132,6 +142,12 @@ def catalogue(*, federated=False):
             Rule(code, "integrity", "project", "Mandatory project integrity check.",
                  message, ((None, "error"),))
             for code, message in FEDERATION_MESSAGES.items()
+        )
+    if documents:
+        invariants.extend(
+            Rule(code, "document", "artifact", "Every declared document reference.",
+                 description, ((None, "warning"),))
+            for code, description in DOCUMENT_RULES
         )
     return [rule.metadata() for rule in sorted((*invariants, *POLICIES), key=lambda rule: rule.code)]
 

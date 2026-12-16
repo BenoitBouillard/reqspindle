@@ -348,7 +348,8 @@ artifacts:
   title: Mixed artifact versions
   status: approved
   milestone: M4
-  description: ReqSpindle shall accept schema 0.1 and 0.2 bundles concurrently without rewriting existing inputs.
+  description: ReqSpindle shall accept schema 0.1, 0.2 and 0.3 bundles and supported single-artifact Markdown front
+    matter concurrently without rewriting existing inputs. Schema 0.1 and 0.2 format contracts remain unchanged.
   relationships:
   - type: derives_from
     target: RSP-REQ-024

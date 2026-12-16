@@ -10,6 +10,7 @@ class VerifiedGeneration:
     content_fingerprint: str
     manifest_digest: str
     committed_media: bool = True
+    committed_documents: bool = True
 
 
 VALIDATION_FIELDS = ("status", "integrity", "policy_compliance", "evaluation_complete",
@@ -29,7 +30,7 @@ def diagnostic(code):
 
 def publication_decision(*, policy, require_clean, gate_requested, validation, mode,
                          cleanliness, active, failed, committed_media=True,
-                         context="standalone", collection_complete=None):
+                         committed_documents=True, context="standalone", collection_complete=None):
     reasons = []
     if failed:
         reasons.append("BUILD_FAILURE")
@@ -52,6 +53,8 @@ def publication_decision(*, policy, require_clean, gate_requested, validation, m
 
         if not committed_media:
             reasons.append("MEDIA_NOT_COMMITTED")
+        if not committed_documents:
+            reasons.append("DOCUMENT_NOT_COMMITTED")
         if context == "federated-source":
             reasons.append("SOURCE_LOCAL_SCOPE")
         elif context == "federated-project":
@@ -86,10 +89,14 @@ def make_result(*, settings, report, validation_exit, generation, generation_sta
         gate_requested=gate_requested, validation=validation, mode=mode,
         cleanliness=workspace, active=generation is not None, failed=generation is None or recovery,
         committed_media=generation.committed_media if generation else True,
+        committed_documents=generation.committed_documents if generation else True,
         context=context, collection_complete=complete,
     )
     return code, {
-        "build_version": "0.2" if context == "standalone" else "0.3",
+        # Document-aware runs (RSP-ADR-014) use the successor build-result contracts.
+        "build_version": (("0.2", "0.3"), ("0.4", "0.5"))[
+            bool(report) and report["report_version"] in ("0.5", "0.6")
+        ][context != "standalone"],
         "tool_version": version("reqspindle"),
         "status": ("success", "gate_rejected", "failure")[code], "exit_code": code,
         "validation": validation,
@@ -122,6 +129,6 @@ def encode_result(result):
     from .report import render_json
     from .schema import VERSIONED_SCHEMAS, validator
 
-    if result["build_version"] == "0.3":
-        validator(VERSIONED_SCHEMAS["build-result", "0.3"]).validate(result)
+    if result["build_version"] in ("0.3", "0.4", "0.5"):
+        validator(VERSIONED_SCHEMAS["build-result", result["build_version"]]).validate(result)
     return render_json(result)

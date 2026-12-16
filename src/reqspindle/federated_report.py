@@ -3,6 +3,7 @@
 from importlib.metadata import version
 
 from .coverage import project_coverage
+from .documents import warning_count
 from .report import render_json
 from .schema import VERSIONED_SCHEMAS, validator
 
@@ -50,7 +51,8 @@ def reports(command, snapshot, diagnostics, recovery, selected=(), *, shown=None
     code = 2 if recovery or snapshot.operational else int(snapshot.errors > 0)
     detected = len(snapshot.diagnostics) + int(recovery)
     payload = {
-        version_key: "0.4" if engineering else "0.3", "tool_version": version("reqspindle"),
+        version_key: ("0.4" if snapshot.documents is None else "0.6") if engineering else "0.3",
+        "tool_version": version("reqspindle"),
         "status": ("success", "invalid", "failure")[code], "context": common.context,
         "project": common.document["project"], "selection": sorted(set(selected)),
         "sources": [source_report(source, engineering=engineering)
@@ -64,7 +66,8 @@ def reports(command, snapshot, diagnostics, recovery, selected=(), *, shown=None
         available = all(source.policy_results is not None for source in federation.sources.values())
         compliance = "not_evaluated"
         if available:
-            if snapshot.errors or snapshot.warnings or snapshot.infos:
+            warnings = snapshot.warnings - warning_count(snapshot.diagnostics)
+            if snapshot.errors or warnings or snapshot.infos:
                 compliance = "non_compliant"
             elif snapshot.waived:
                 compliance = "compliant_with_waivers"
@@ -89,8 +92,10 @@ def reports(command, snapshot, diagnostics, recovery, selected=(), *, shown=None
 
 def encode(report):
     if "context" in report:
-        key = ("report", "0.4") if "report_version" in report else ("policies", "0.3")
+        key = ("report", report["report_version"]) if "report_version" in report else ("policies", "0.3")
         validator(VERSIONED_SCHEMAS[key]).validate(report)
+    elif report.get("report_version") == "0.5":
+        validator(VERSIONED_SCHEMAS["report", "0.5"]).validate(report)
     elif report.get("rules_version") == "0.3":
         validator(VERSIONED_SCHEMAS["rules", "0.3"]).validate(report)
     return render_json(report)

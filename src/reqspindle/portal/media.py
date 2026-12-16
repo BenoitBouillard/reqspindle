@@ -81,18 +81,42 @@ class MediaBudget:
     consumed: int = 0
 
 
-def collect(root, report, allowed, *, budget=None):
+def committed_paths(root, commit, payloads):
+    """Logical paths whose bytes equal the blob recorded at the observed HEAD."""
+    matched = set()
+    if not payloads:
+        return matched
+    try:
+        with _isolated_git(root) as (git, args, _, head, _):
+            if head == commit:
+                algorithm = "sha1" if len(head) == 40 else "sha256"
+                for path, data in payloads.items():
+                    oid = new(algorithm, f"blob {len(data)}\0".encode() + data).hexdigest().encode()
+                    lines = git("--literal-pathspecs", *args, "ls-tree", "-z", head,
+                                "--", path).stdout.split(b"\0")
+                    metadata = lines[0].partition(b"\t")[0].split()
+                    if metadata in ([b"100644", b"blob", oid], [b"100755", b"blob", oid]):
+                        matched.add(path)
+    except (OSError, Problem):
+        pass
+    return matched
+
+
+def collect(root, report, allowed, *, budget=None, documents=()):
     graph = report["graph"]
     if not graph or not allowed:
         return {}, []
     wanted = set(allowed)
     referenced = set()
     parser = markdown_parser()
-    for entry in graph["artifacts"]:
-        for token in parser.parse(entry["record"].get("body", "")):
+    bodies = [(entry["location"]["path"], entry["record"].get("body", ""), False)
+              for entry in graph["artifacts"]]
+    bodies.extend((path, text, True) for path, text in documents)
+    for origin, body, parent in bodies:
+        for token in parser.parse(body):
             for child in token.children or ():
                 if child.type == "image":
-                    path = reference(entry["location"]["path"], child.attrGet("src") or "")
+                    path = reference(origin, child.attrGet("src") or "", allow_parent=parent)
                     if path in wanted:
                         referenced.add(path)
 
@@ -121,20 +145,9 @@ def collect(root, report, allowed, *, budget=None):
         payloads[route] = data
         resources.append({"status": "included", "resource": resource, "bytes_base64": b64encode(data).decode("ascii")})
 
-    if resources:
-        try:
-            with _isolated_git(root) as (git, args, _, head, _):
-                if head == source["commit"]:
-                    algorithm = "sha1" if len(head) == 40 else "sha256"
-                    for item in resources:
-                        resource = item["resource"]
-                        data = payloads[resource_route(resource)]
-                        oid = new(algorithm, f"blob {len(data)}\0".encode() + data).hexdigest().encode()
-                        lines = git("--literal-pathspecs", *args, "ls-tree", "-z", head,
-                                    "--", resource["path"]).stdout.split(b"\0")
-                        metadata = lines[0].partition(b"\t")[0].split()
-                        if metadata in ([b"100644", b"blob", oid], [b"100755", b"blob", oid]):
-                            resource["provenance"] = "committed_match"
-        except (OSError, Problem):
-            pass
+    matched = committed_paths(root, source["commit"], {
+        item["resource"]["path"]: payloads[resource_route(item["resource"])] for item in resources})
+    for item in resources:
+        if item["resource"]["path"] in matched:
+            item["resource"]["provenance"] = "committed_match"
     return results, resources

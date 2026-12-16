@@ -95,6 +95,9 @@ def test_offline_installed_schema_graph():
         ("build-result", "0.1"), ("build-result", "0.2"), ("next-id-report", "0.1"),
         ("config", "0.4"), ("report", "0.4"), ("rules", "0.3"), ("policies", "0.3"),
         ("build-result", "0.3"), ("traceability", "0.2"),
+        # M3.4 document-aware successors (RSP-ADR-014); released versions unchanged.
+        ("artifacts", "0.3"), ("report", "0.5"), ("report", "0.6"),
+        ("build-result", "0.4"), ("build-result", "0.5"),
     }
     for schema in VERSIONED_SCHEMAS.values():
         Draft202012Validator.check_schema(schema)

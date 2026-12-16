@@ -445,7 +445,7 @@ export function traceabilityView(parent: HTMLElement, data: PortalData, current:
   const provenance = object(object(data.bootstrap.facts).provenance);
   const owners = new Map<string, string>();
   const ownerKeys: string[] = [];
-  const federated = data.bootstrap.schema_version === "0.3";
+  const federated = ["0.3", "0.5"].includes(String(data.bootstrap.schema_version));
   if (federated && Array.isArray(provenance.sources)) {
     for (const source of provenance.sources.map(object)) {
       const key = text(source.key);

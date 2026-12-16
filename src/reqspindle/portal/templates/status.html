@@ -40,6 +40,15 @@
     {% endfor %}
     </dl>
   {% endmacro %}
+  {% macro contents(nodes) %}
+    <ol>{% for node in nodes %}<li><a href="#{{ node.anchor }}">{{ node.title }}</a>{% if node.children %}{{ contents(node.children) }}{% endif %}</li>{% endfor %}</ol>
+  {% endmacro %}
+  {% macro document_tree(node, depth) %}
+    <details{% if depth < 2 %} open{% endif %}><summary class="icon-label">{{ icon("folder" if depth else "file-code") }}<span>{{ node.name }}</span></summary>
+      <ul>{% for child in node.dirs %}<li>{{ document_tree(child, depth + 1) }}</li>{% endfor %}
+      {% for row in node.files %}<li><a class="icon-label" href="{{ href(row.route) }}">{{ icon("file-text") }}<span>{{ row.title }}</span></a> <code>{{ row.path.split("/")[-1] }}</code></li>{% endfor %}</ul>
+    </details>
+  {% endmacro %}
   {% macro field_value(value) %}
     {%- if value is mapping -%}{{ fields(value) }}
     {%- elif value is sequence and value is not string -%}
@@ -51,9 +60,9 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="portal-header">
     <a class="brand" href="{{ href('index.html') }}">{{ project }}</a>
-    <form class="global-search" role="search" aria-label="Project artifacts" method="get" action="{{ href('catalogue/index.html') }}">
-      <label class="visually-hidden" for="global-query">Search artifacts</label>
-      <input id="global-query" type="search" name="q" maxlength="4096" placeholder="Search artifacts" autocomplete="off">
+    <form class="global-search" role="search" aria-label="Project search" method="get" action="{{ href('search/index.html') }}">
+      <label class="visually-hidden" for="global-query">Search artifacts and documents</label>
+      <input id="global-query" type="search" name="q" maxlength="4096" placeholder="Search artifacts and documents" autocomplete="off">
       <button type="submit" class="icon-label">{{ icon("search") }}<span>Search</span></button>
     </form>
   </header>
@@ -168,6 +177,15 @@
           {% endif %}
           <div class="artifact-markdown">{{ detail.body }}</div>
         </section>
+        {% if detail.documents is not none %}
+        <section aria-labelledby="documents">
+          <h2 id="documents">Documents</h2>
+          {% if detail.documents %}<ol class="declared-documents">{% for item in detail.documents %}
+            <li>{% if item.state == "resolved" %}<a class="icon-label" href="{{ href(item.route) }}">{{ icon("file-text") }}<span>{{ item.title }}</span></a>{% if item.section %} <span>· Section: {{ item.section }}</span>{% else %} <span>· Whole document</span>{% endif %}
+            {% else %}<span class="icon-label unavailable-document">{{ icon("triangle-exclamation-point") }}<span><code>{{ item.reference }}</code> (unavailable: {{ item.reason }})</span></span>{% if item.route %} <a href="{{ href(item.route) }}">{{ item.title }}</a>{% endif %}{% endif %}</li>
+          {% endfor %}</ol>{% else %}<p>No documents are declared.</p>{% endif %}
+        </section>
+        {% endif %}
         <section aria-labelledby="relationships">
           <h2 id="relationships">Relationships</h2>
           {% if not detail.groups and not detail.external %}<p>No direct relationships.</p>{% endif %}
@@ -211,6 +229,44 @@
         <details class="record-details"><summary id="normalized">Normalized record</summary><pre>{{ detail.normalized }}</pre><button type="button" class="icon-label" data-copy="record">{{ icon("copy") }}<span>Copy normalized record</span></button></details>
       </aside>
     </div>
+    {% elif document %}
+    <p class="metadata"><span class="icon-label">{{ icon("file-text") }}<span>Document</span></span> · {{ document.source }} · <code>{{ document.path }}</code>{% if not document.committed %} · <span class="uncommitted-document">Not established as committed</span>{% endif %}</p>
+    <div class="artifact-detail document-detail">
+      <div class="detail-primary">
+        <nav class="document-contents" aria-labelledby="contents"><h2 id="contents">Contents</h2>
+          {% if document.contents %}{{ contents(document.contents) }}{% else %}<p>No headings.</p>{% endif %}
+        </nav>
+        <article class="artifact-markdown document-markdown" aria-label="Document content">{{ document.body }}</article>
+      </div>
+      <aside class="detail-context" aria-label="Document context">
+        <section aria-labelledby="referring">
+          <h2 id="referring">Declaring items</h2>
+          {% if document.referring %}<ul>{% for item in document.referring %}<li><a href="{{ href(item.route) }}"><strong>{{ item.id }}</strong> {{ item.title }}</a> · {% if item.anchor %}<a href="#{{ item.anchor }}">{{ item.scope }}</a>{% elif item.unavailable %}<span class="unavailable-document">{{ item.scope }}</span>{% else %}{{ item.scope }}{% endif %}</li>{% endfor %}</ul>
+          {% else %}<p>No declaring items.</p>{% endif %}
+        </section>
+        <section aria-labelledby="document-provenance">
+          <h2 id="document-provenance">Provenance</h2>
+          {{ fields(document.provenance) }}
+          {% if document.links %}<ul>{% for url, text in document.links %}<li><a href="{{ url }}" rel="noopener noreferrer">{{ text }}</a></li>{% endfor %}</ul>{% endif %}
+          {% if document.media %}<details><summary>Image provenance</summary>{% for resource in document.media %}{{ fields(resource) }}{% endfor %}</details>{% endif %}
+        </section>
+        <details class="record-details"><summary id="markdown-source">Markdown source</summary><pre>{{ document.text }}</pre></details>
+      </aside>
+    </div>
+    {% elif document_catalogue %}
+    <nav class="document-views" aria-label="Document views">
+      <a class="icon-label" href="{{ href('documents/index.html') }}"{% if document_catalogue.mode == "list" %} aria-current="page"{% endif %}>{{ icon("list-checks") }}<span>List</span></a>
+      <a class="icon-label" href="{{ href('documents/tree.html') }}"{% if document_catalogue.mode == "tree" %} aria-current="page"{% endif %}>{{ icon("list-tree") }}<span>Tree</span></a>
+    </nav>
+    {% if document_catalogue.rows %}
+    {% if document_catalogue.mode == "list" %}
+    <ol class="records document-list">{% for row in document_catalogue.rows %}
+      <li><h3><a class="icon-label" href="{{ href(row.route) }}">{{ icon("file-text") }}<span>{{ row.title }}</span></a></h3><p>{{ row.source }} · <code>{{ row.path }}</code></p></li>
+    {% endfor %}</ol>
+    {% else %}
+    <div class="document-tree">{% for node in document_catalogue.tree %}{{ document_tree(node, 0) }}{% endfor %}</div>
+    {% endif %}
+    {% endif %}
     {% elif view %}
     <div id="interactive">{% if columns and graph_available %}<p class="catalogue-scope">Loading catalogue…</p>{% endif %}</div>
     {% endif %}
