@@ -1,0 +1,13 @@
+schema_version: "0.1"
+artifacts:
+  - id: RSP-REL-005
+    type: release
+    title: ReqSpindle v0.5.2
+    status: draft
+    kind: released
+    product_version: "0.5.2"
+    description: Records the integrated source pin of accepted M3.4 merged with the separately authorized Mermaid controls enhancement on main. The annotated v0.5.2 tag identifies the final revision including release preparation. This release record remains draft and carries no typed relationships under the current endpoint vocabulary.
+    sources:
+      - key: reqspindle
+        revision_policy: pinned
+        commit: "415c9534e27ab65287d7118f125ba4ed4c293912"
