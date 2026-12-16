@@ -47,6 +47,32 @@ Evidence applicability: the two browser smokes ran on portals built by the wheel
 ## Findings, deviations and limitations
 
 - A stray `src/reqspindle/guides/guides` symbolic link, created by a local setup command, was committed in `a20e448` and removed in `eeb2104`; it never reached a tested wheel after removal.
-- The federated build previously skipped sources without artifacts for media and committed-match collection; it now also processes a source that contributes only project documents (design C9). Not exercised by a test: every fixture source declares at least one artifact.
+- The federated build previously skipped sources without artifacts for media and committed-match collection; it now also processes a source that contributes only project documents (design C9). Initially not exercised; covered since the targeted corrections (V-01 below).
 - RSP-TST-332 M3.5 step: equivalent evidence accepted by the owner instead of a manual execution (above). No second platform or browser was used.
 - The independent consolidated review and owner acceptance are pending; nothing here accepts the work.
+
+## Targeted review corrections
+
+The consolidated independent review of `de0ce786faa6faad4364dda25363eb06cbe92d43` raised F-01, F-02, V-01 and V-02. The corrections are in `2c47f33a51cd853c6c3e24bd92365f6369ff7971` (tree `e4759dfb2c680b45d8e1ddbc999967ddbc7dc77d`). No requirement, acceptance definition, engineering ID, approval status or design contract changed; C1 changed in wording only.
+
+| Finding | Correction | Evidence |
+| --- | --- | --- |
+| F-01: overview ID collision for a federated source keyed `heading` | Source-group headings use the distinct `project-source-<key>` ID, which each group's list references with `aria-labelledby`; the section keeps `project-documents-heading`. | `test_325_327_331_federation`: with source `heading`, every overview ID is unique and the lists are labelled `project-source-first`, `-heading`, `-third`. Restoring the old prefix in the installed template makes the test fail. Browser: each source list is found by its accessible name (`first`, `heading`, `third`). |
+| F-02: C1 exit codes; guide version selection | C1 now states `validate` and `policies` exit 1 and `build` exit 2 for a malformed `documents` value, as observed on the wheel for standalone and federated runs. The guide names the successor versions only when documents are evaluated and an evaluated source configuration contains `documents`, as in C5, and says that otherwise artifact-tier runs keep the M3.4 versions and runs without document evaluation keep the released ones. No product behavior changed. | `docs --check` current; installed guide identical to source; `test_332_guide_example` and `tests/m32/test_onboarding.py` pass. |
+| V-01: document-only source, source-specific raster authorization, committed provenance, `DOCUMENT_NOT_COMMITTED` | The federation fixture adds source `heading`, with no artifact, one configuration-selected document and `portal.resources.include: [images/ok.png]`. | Validate reports the source `complete` with no artifact. `--require-publishable` build 0.7 is eligible. Manifest: the document is `committed_match` with its size and digest, and the only resource is (`heading`, `images/ok.png`). The authorized image is rendered from `media/` on the `heading` page and omitted on the `first` page, where it is not authorized. After an uncommitted change to the document: provenance `unknown`, publication reason `DOCUMENT_NOT_COMMITTED`, not eligible, and `--require-publishable` gives `gate_rejected` (exit 1). |
+| V-02: project-tier federated browser smoke | `frontend/test/m35-smoke.mjs` now runs on the fixture's `portal-heading` output (portal data 0.7, four sources) and adds the M3.4 source and traceability checks: the sources page, the catalogue source filter and the rules source selection; traceability `?source=first` with downloaded JSON and CSV compared with the CLI's `traceability --source first` exports, which the fixture writes. | Smoke result below. |
+
+Targeted verification on the same environment (Node 26.15.0 for the smoke). The wheel was built from the working tree whose `src` equals `2c47f33` (SHA-256 `9d246a6da9ce4bd302b00a7adf1d45d5216dba9b04f28df0c0c39fb223d537a8`); installed template, guide and bundle checked identical to the committed sources.
+
+| Command | Result |
+| --- | --- |
+| `.venv/bin/python -m pytest -q -rfs tests/m34 tests/m35` | 20 passed. |
+| `.venv/bin/python -m pytest -q -rfs tests/m32/test_onboarding.py` | 47 passed, 1 skipped (Windows only). |
+| `node frontend/test/m35-smoke.mjs <test_327_329_330_portal>/portal <federation>/portal-heading <federation>/traceability-first.json <federation>/traceability-first.csv` | 16 check groups passed: the 12 root and nested groups; federated grouping with labelled lists, per-source identities and search; sources, catalogue filter and rules selection; traceability source scope with JSON and CSV CLI parity; no external requests, page errors or browser storage. |
+| `reqspindle docs --output-dir <dir>` then `--check` | All three guides `current`. |
+| `.venv/bin/reqspindle validate --project .` | Exit 0; 43 files, 634 artifacts, 0 diagnostics; integrity valid, compliant. |
+
+Reused evidence: the full regression (1,334 passed at `2ba833e`), the M3.4 browser smoke, frontend typecheck, tests and bundle reproduction. The corrections change one template attribute value inside the federated Project documents groups, which artifact-tier and pre-M3.4 portals never render; one design sentence; one guide paragraph; and tests. The bundle and generator code are unchanged.
+
+The [owner decision on RSP-TST-332](../reviews/m3-5-tst-332-verification-decision.md) still applies. F-02 changes only the guide's version-selection sentence, not the project-document example or the walkthrough procedure. The decision's automated evidence, `test_332_guide_example`, was rerun on the corrected guide and passed; the browser smoke on which it also relies passed above.
+
