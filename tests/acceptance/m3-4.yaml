@@ -11,8 +11,10 @@ artifacts:
     steps:
       - "Create schema 0.3 artifacts of every existing kind with and without documents, including a Markdown-front-matter decision record and YAML bundle declarations; reference whole documents and sections, relative parent paths, equivalent normalized paths, shared files and two sources with the same logical path. Mix supported 0.1, 0.2 and 0.3 inputs in the same collection, retaining valid 0.2 implementation_refs and cross-version engineering links. Include separate invalid 0.1 and 0.2 inputs containing documents."
       - "Exercise validate and build on the standalone and federated fixtures. Inspect normalized authored references, distinct document identities, and collected content. Include absolute paths, external URLs, escaping paths, Git metadata and unsafe symlinks."
+      - "Exercise configuration 0.5 standalone and federated-source document declarations with no artifact references, with both declaration mechanisms selecting the same source/path, and with distinct sources selecting equal logical paths. Mix supported legacy and 0.5 source configurations in a federation. Check earlier configuration versions and a federated-project configuration containing documents, root-relative paths, and forbidden section fragments. Inspect applicable versioned outputs and unchanged artifact schemas."
     expected:
       - "All three supported versions coexist without input rewriting, preserving existing identities, valid cross-version links and 0.2 authoring capabilities. Schema 0.1 and 0.2 inputs containing documents are rejected under unchanged legacy contracts. Declared references are preserved and supported relative references resolve from their declaring file, including Markdown front matter, within their declaring source. Shared documents are collected once per source/path, and equal paths in different sources remain distinct. Unsafe targets are not read or included and existing source-access protections remain effective."
+      - "Only supported owning-source configurations admit the list; legacy schemas and integration configurations reject the new field. Whole-document paths resolve within the declaring source, duplicates across mechanisms share one identity, distinct sources stay distinct, and inputs are not rewritten. Existing projects require no migration. Changed output contracts have explicit versions and unaffected released contracts remain usable."
     relationships:
       - {type: verifies, target: RSP-REQ-345}
       - {type: verifies, target: RSP-REQ-346}
@@ -27,8 +29,10 @@ artifacts:
     steps:
       - "Create references to available documents and headings (including repeated and non-ASCII headings under the documented GitHub-compatible convention), missing files, missing headings and invalid reference targets. Include an invalid field shape in a separate fixture."
       - "Run validate and build with the same source scope and inspect attributable diagnostics and generated navigation. Compare engineering graph, requirement-to-test and requirement-to-allocation matrices and coverage with an equivalent fixture without document references. Inspect rule classification and exercise policy configuration to establish that ordinary document-reference warnings cannot be configured to become blocking errors."
+      - "Exercise project-only valid, missing, unsafe, oversized and fragment-bearing references, malformed configuration lists, and attempts to configure or waive their warning codes. Compare graph, both traceability matrices, coverage, policy outcomes and existing artifact diagnostic attribution against an equivalent artifact-only or no-document fixture."
     expected:
       - "Valid references resolve consistently; ordinary invalid references and missing targets produce attributable fixed-severity, non-configurable warnings which do not by themselves block validation or generation, and no working link to the missing target. Malformed field structure and unsafe or operational failures retain applicable existing semantics. Documentary references do not change graph edges, requirement-to-test or requirement-to-allocation matrices, or coverage."
+      - "Configuration reference warnings retain the existing fixed non-configurable/non-waivable classification, source, configuration location and literal reference without a fabricated artifact ID. Invalid targets do not get functioning links; malformed lists and operational failures retain existing failure semantics. Graph, matrices, coverage and policy outcomes are unchanged."
     relationships:
       - {type: verifies, target: RSP-REQ-347}
       - {type: verifies, target: RSP-REQ-350}
@@ -43,8 +47,10 @@ artifacts:
     steps:
       - "Build a fixture containing multiple declared documents in nested directories and sources, including a document without headings and one selected only by a section, repeated references and an unselected file."
       - "Consult both catalogue views and document pages; exercise table-of-contents links, direct section URLs, title fallback, item detail references, and reverse links from documents to declaring items. Exercise keyboard navigation and visible focus for catalogue list/tree controls, table of contents and section links, using the existing portal accessibility criteria."
+      - "Build standalone and federated fixtures with project-only, artifact-only, dual-selected, missing and unselected documents, and a fixture with no project declarations. Inspect the overview, both catalogue views, document-page project identification and actual item backlinks, including missing-section declarations for dual-selected documents. Exercise direct links, keyboard operation, visible focus and narrow viewports."
     expected:
       - "Only explicitly selected available documents appear, once per source/path, in both catalogue views. Documents show their complete supported content, automatic titles, heading navigation and correct item references including section information; unselected files do not appear. Existing portal navigation and responsive consultation remain usable; document navigation controls are keyboard-operable with visible focus and appropriate accessible names."
+      - "Project Documents appears only when project references are declared, groups by source where applicable, provides direct links for available project documents and identifies unavailable targets without links. Artifact-only documents are not listed in this section. All available selected documents appear once in the common catalogue; project identification and actual backlinks coexist without fabricated artifacts or lost section scope."
     relationships:
       - {type: verifies, target: RSP-REQ-348}
       - {type: verifies, target: RSP-REQ-349}
@@ -75,8 +81,10 @@ artifacts:
     steps:
       - "Create selected documents with distinct title, path and text search terms, repeated terms shared with items and different source identities; include an unselected file with a unique term."
       - "Submit queries from the shared header on overview and artifact detail pages, including exact IDs and URL-sensitive characters; inspect the dedicated global results destination. Exercise All, Artifacts and Documents filters, reset and navigation from results. Repeat equivalent searches and inspect the separate artifact catalogue search, filters and counts."
+      - "Include a project-only document and a dual-selected document with unique title, path and text search terms, including distinct sources, and exercise the existing global search and filters."
     expected:
       - "Title, path and textual content are searchable with deterministic semantics. The header opens the separate global results page with the safely encoded query applied and All selected by default. Result type and source are identifiable, links open the corresponding pages, filtering and reset work, and unselected content is not indexed. Existing artifact catalogue search, filters and artifact counts remain correct; no persistent state or external request is introduced."
+      - "Project documents are searchable through the same deterministic document index; dual-selected documents occur once per source/path. Existing artifact counts and catalogue behavior remain unchanged."
     relationships:
       - {type: verifies, target: RSP-REQ-352}
   - id: RSP-TST-330
@@ -90,8 +98,10 @@ artifacts:
     steps:
       - "Use documents with headings, tables, lists, ordinary code, supported and invalid Mermaid diagrams, authorized and unauthorized raster media relative to the document, unsafe HTML and URLs, and documents at and above the documented size limit."
       - "Build and consult offline with browser verification of rendering, image handling, diagram controls and failure states; inspect network activity, generated inventory and the usability of unrelated valid content."
+      - "Include configuration-selected documents in the controlled-rendering, source-owned media and size-limit fixtures; exercise shared aggregate limits and deduplication across both declaration mechanisms."
     expected:
       - "Existing Markdown and Mermaid behavior and local raster restrictions apply to documents, including established diagram failure and export behavior. No unauthorized active content or off-origin automatic retrieval is introduced; existing narrow Mermaid exception remains unchanged. Rejected or limited document content is explicitly qualified, and unrelated available content remains consultable under applicable generation semantics."
+      - "The same rendering, authorization, per-document and aggregate limits apply regardless of declaration mechanism, with no second document collection budget."
     relationships:
       - {type: verifies, target: RSP-REQ-353}
   - id: RSP-TST-331
@@ -105,8 +115,10 @@ artifacts:
     steps:
       - "Build identical committed standalone and federated fixtures twice with fixed inputs and toolchain. Inspect source identity, path, revision, digest, committed source links when configured, inventory and output bytes; serve under root and nested paths offline."
       - "Modify a referenced document without committing, add an untracked referenced document and exercise the applicable dirty-workspace publication option; check generation, provenance and official publication eligibility. Test that undeclared files are not included."
+      - "Include project-only and dual-selected documents in the committed, modified and untracked standalone and federated fixtures and inspect their document identities, digests and committed qualification in the generation proof, inventory and publication gate."
     expected:
       - "Identical inputs produce identical output; the portal is self-contained and relocatable. Provenance and inventory identify included document content without incidental host paths. Modified or untracked content is not misrepresented as committed and does not qualify for official publication, even with otherwise permitted dirty workspaces. Technical eligibility never grants publication authority."
+      - "Configuration-selected documents obey the same committed-content and publication gates and are bound once per source/path to the verified output. Existing artifact-selected behavior remains unchanged."
     relationships:
       - {type: verifies, target: RSP-REQ-354}
   - id: RSP-TST-332
@@ -119,7 +131,9 @@ artifacts:
     description: "M3.4 acceptance procedure. Document authoring guidance."
     steps:
       - "Inspect the installed version-matched Engineering Guide and follow its examples for whole-document and section references, link conventions, validation diagnostics, multi-source confinement, rendering restrictions and document-size limits."
+      - "Inspect the installed guide and follow a project-only configuration document example, including a federated source example or its documented equivalent; check catalogue, overview and search access without creating an artifact association."
     expected:
       - "Guidance accurately describes the implemented authoring syntax and heading convention, supported rendering, restrictions and diagnostic behavior; representative examples work as documented."
+      - "The guide correctly explains the configuration version, declaration ownership, path rules, compatibility, diagnostics and publication constraints. The example works without an artificial artifact declaration."
     relationships:
       - {type: verifies, target: RSP-REQ-353}
