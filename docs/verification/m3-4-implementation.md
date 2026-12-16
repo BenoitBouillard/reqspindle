@@ -69,10 +69,10 @@ two m32 nodes below) fail identically at the starting revision, installed with
   keeps rules 0.3 because an approved M4 regression requires it; the document
   rules are published in the document-aware generator catalogue instead.
   Recorded in the architecture, ADR-014 and plan.
-- Toolchain deviation: bundles were rebuilt with Node 26.15.0/npm 11.21.3
-  rather than the documented 24.22.3/11.19.1 and the unchanged lockfile;
-  rebuilding is deterministic on this toolchain, but equality under the pinned
-  toolchain was not executed.
+- Toolchain: bundles were rebuilt with Node 26.15.0/npm 11.21.3 and the
+  unchanged lockfile; the rebuild was byte-identical to the committed assets.
+  Superseded by the [owner toolchain decision](../reviews/m3-4-toolchain-decision.md),
+  which accepts this evidence and closes review obligation V3.
 - Not executed: the M5 federated consultation smoke and the Mermaid lifecycle
   smoke (no scripted fixtures; their code paths are unchanged apart from the
   shared portal-data version check, which the M3.4 federated browser pass

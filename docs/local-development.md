@@ -46,7 +46,7 @@ PYTHONPATH="$PWD/build/local-source" .venv/bin/python -m reqspindle build \
 
 Open [http://127.0.0.1:8001/](http://127.0.0.1:8001/). To see a subsequent build, stop the server with Ctrl+C and run the block again. Each build requires a new or empty destination. An already running server continues to serve the directory it was started with.
 
-When changing `frontend/src/`, use Node 24.22.3 and npm 11.19.1. Install the pinned dependencies on first use and after lockfile changes. Check the TypeScript and rebuild the browser bundle before generating another portal.
+When changing `frontend/src/`, use a Node.js release line still supported by the Node.js project (24 or later) with its bundled npm (11 or later). Exact versions are not prescribed. Install the locked dependencies with `npm ci` on first use and after lockfile changes; never update `package-lock.json` incidentally. Check the TypeScript and rebuild the browser bundle before generating another portal. Record `node --version` and `npm --version` in any evidence that rebuilds or reproduces the bundle. A committed bundle must be reproduced byte for byte by `npm ci` and `npm run build` under the recorded toolchain; if another toolchain produces different bytes, rebuild and commit the bundle with that toolchain recorded rather than mixing outputs.
 
 ```sh
 npm --prefix frontend ci
