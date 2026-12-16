@@ -423,7 +423,9 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 .catalogue-table td[data-column="description"] { min-inline-size: 14rem; }
 .catalogue-table [data-column="executed_at"] { white-space: nowrap; }
 .catalogue-table td a { text-underline-offset: .15em; }
+.catalogue-table tr[data-lifecycle] td { background: color-mix(in srgb, var(--lifecycle-color) 9%, var(--surface)); }
 .catalogue-table :is(tr:hover, tr:focus-within) td { background: var(--highlight); }
+.catalogue-table :is(tr:hover, tr:focus-within)[data-lifecycle] td { background: color-mix(in srgb, var(--lifecycle-color) 20%, var(--surface)); }
 .catalogue-missing { color: var(--muted); font-style: italic; }
 .catalogue-pagination { align-items: center; justify-content: flex-end; gap: .55rem; }
 .catalogue-pagination[hidden] { display: none; }

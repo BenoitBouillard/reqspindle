@@ -251,6 +251,12 @@ export function catalogue(parent: HTMLElement, rows: CatalogueRow[], artifacts: 
     for (const {row} of onPage) {
       const tr = element("tr");
       tr.dataset.artifactId = row.id;
+      // The row tint repeats the lifecycle status; the Status column keeps its text.
+      const lifecycle = row.record.status;
+      if (typeof lifecycle === "string" && lifecycleStatuses.includes(lifecycle)) {
+        tr.dataset.lifecycle = lifecycle;
+        tr.classList.add(`lifecycle-${lifecycle}`);
+      }
       for (const column of columns) {
         if (!visible.has(column.key)) continue;
         const td = element("td");
