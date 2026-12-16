@@ -456,7 +456,7 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version, media
     declarations = {}
     for row in bound["references"]:
         references_by_item.setdefault(row["artifact"], []).append(row)
-        if row["state"] == "resolved":
+        if row["state"] != "target_unavailable":  # resolved or section_missing: the document is bound
             declarations.setdefault((row["source"], row["path"]), []).append(row)
 
     def section(key, fragment):
@@ -551,12 +551,17 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version, media
                                shift=1, heading_ids=tuple(item.anchor for item in items))
         referring = []
         for declaration in declarations.get(key, ()):
-            heading = section(key, declaration["fragment"]) if declaration["fragment"] is not None else None
+            fragment = declaration["fragment"]
+            heading = section(key, fragment) if declaration["state"] == "resolved" and fragment is not None else None
+            if declaration["state"] == "section_missing":
+                scope = f"Section unavailable: #{fragment} (section missing)"
+            else:
+                scope = f"Section: {heading.title or heading.slug}" if heading else "Whole document"
             referring.append({
                 "route": routes[declaration["artifact"]], "id": declaration["artifact"],
                 "title": by_id[declaration["artifact"]]["record"]["title"],
-                "scope": f"Section: {heading.title or heading.slug}" if heading else "Whole document",
-                "anchor": heading.anchor if heading else None,
+                "scope": scope, "anchor": heading.anchor if heading else None,
+                "unavailable": declaration["state"] == "section_missing",
             })
         committed = row["provenance"] == "committed_match"
         links = [(url, label) for url, label in (

@@ -241,7 +241,7 @@
       <aside class="detail-context" aria-label="Document context">
         <section aria-labelledby="referring">
           <h2 id="referring">Declaring items</h2>
-          {% if document.referring %}<ul>{% for item in document.referring %}<li><a href="{{ href(item.route) }}"><strong>{{ item.id }}</strong> {{ item.title }}</a> · {% if item.anchor %}<a href="#{{ item.anchor }}">{{ item.scope }}</a>{% else %}{{ item.scope }}{% endif %}</li>{% endfor %}</ul>
+          {% if document.referring %}<ul>{% for item in document.referring %}<li><a href="{{ href(item.route) }}"><strong>{{ item.id }}</strong> {{ item.title }}</a> · {% if item.anchor %}<a href="#{{ item.anchor }}">{{ item.scope }}</a>{% elif item.unavailable %}<span class="unavailable-document">{{ item.scope }}</span>{% else %}{{ item.scope }}{% endif %}</li>{% endfor %}</ul>
           {% else %}<p>No declaring items.</p>{% endif %}
         </section>
         <section aria-labelledby="document-provenance">

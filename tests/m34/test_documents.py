@@ -62,7 +62,7 @@ REFERENCES = [
     "../docs/guide.md#setup-1", "../docs/sub/other.md#details", "../docs/guide.md#nope",
     "../docs/missing.md", "../../outside.md", "../.git/x.md", "/etc/x.md", "https://example.org/x.md",
     "../docs/guide.txt", "../docs/bom.md", "../docs/latin.md", "../docs/large.md", "../docs/link.md",
-    "../docs/edge.md",
+    "../docs/edge.md", "../docs/section-only.md#absent",
 ]
 EXPECTED = [
     ("DOCUMENT_REFERENCE_INVALID", "../docs/missing.md", "missing"),
@@ -76,6 +76,7 @@ EXPECTED = [
     ("DOCUMENT_REFERENCE_INVALID", "../docs/large.md", "limit"),
     ("DOCUMENT_REFERENCE_INVALID", "../docs/link.md", "unsafe"),
     ("DOCUMENT_SECTION_MISSING", "../docs/guide.md#nope", "section_missing"),
+    ("DOCUMENT_SECTION_MISSING", "../docs/section-only.md#absent", "section_missing"),
 ]
 
 
@@ -117,6 +118,7 @@ def documented(project_factory):
     (docs / "guide.md").write_text(GUIDE, encoding="utf-8")
     (docs / "sub/other.md").write_text(OTHER, encoding="utf-8")
     (docs / "unselected.md").write_text(UNSELECTED, encoding="utf-8")
+    (docs / "section-only.md").write_text("# Section only\n\n## Present\n", encoding="utf-8")
     (docs / "notes.md").write_text("Plain notes without headings.\n", encoding="utf-8")
     (docs / "guide.txt").write_text("# Text\n", encoding="utf-8")
     (docs / "bom.md").write_bytes(b"\xef\xbb\xbf# Bom\n")
@@ -248,10 +250,16 @@ def test_326_invariance_and_classification(documented, project_factory):
     config = documented / "reqspindle.yaml"
     original = config.read_text()
     for extra in ("policies:\n  DOCUMENT_REFERENCE_INVALID:\n    severity: error\n",
-                  "waivers:\n  - rule: DOCUMENT_SECTION_MISSING\n    artifact: DEMO-UC-001\n    reason: x\n"):
+                  "waivers:\n  - rule: DOCUMENT_SECTION_MISSING\n    artifact: DEMO-UC-001\n    rationale: x\n"):
         config.write_text(original.replace('config_version: "0.3"', 'config_version: "0.3"') + extra)
         rejected = run("validate", documented, code=1)
         assert [row["code"] for row in rejected["diagnostics"]] == ["CONFIG_INVALID"]
+    for control in ("policies:\n  REQUIREMENT_WITHOUT_ORIGIN:\n    severity: error\n",
+                    "waivers:\n  - rule: USE_CASE_WITHOUT_ACTOR\n    artifact: DEMO-UC-001\n    rationale: x\n"):
+        config.write_text(original + control)  # the same configuration shape is valid for ordinary rules
+        accepted = subprocess.run([sys.executable, "-m", "reqspindle", "validate", "--project", str(documented),
+                                   "--format", "json"], capture_output=True)
+        assert "CONFIG_INVALID" not in [row["code"] for row in json.loads(accepted.stdout)["diagnostics"]]
     config.write_text(original)
 
 
@@ -284,14 +292,14 @@ def test_327_328_330_portal_documents(documented, tmp_path):
     assert (result["build_version"], result["generation"]["status"]) == ("0.4", "verified")
     guide, other = ("minimal", "docs/guide.md"), ("minimal", "docs/sub/other.md")
     routes = {key: route_for_document(*key) for key in (guide, other)}
-    assert len(list((out / "documents").iterdir())) == 6
-    assert len(json.loads((out / "manifest.json").read_text())["documents"]) == 4  # edge.md at exactly 1 MiB
+    assert len(list((out / "documents").iterdir())) == 7
+    assert len(json.loads((out / "manifest.json").read_text())["documents"]) == 5  # edge.md at exactly 1 MiB
     output = b"".join(tree(out).values())
     assert b"uniqueunselectedterm" not in output and b"# Large" not in output
     for name in ("index.html", "tree.html"):
         page = read_page(out / "documents", name)
         listed = [link for link in page.links if link.endswith(".html") and len(link) > 60]
-        assert len(listed) == len(set(listed)) == 4, name
+        assert len(listed) == len(set(listed)) == 5, name
     notes = ("minimal", "docs/notes.md")
     routes[notes] = route_for_document(*notes)
     listing = (out / "documents/index.html").read_text()
@@ -436,6 +444,57 @@ def test_332_guide_example(project_factory):
     commit(project)
     report = run("validate", project)
     assert report["report_version"] == "0.5" and document_warnings(report) == []
+    # The init layout note: documents outside include patterns, referenced from docs/requirements.
+    initialized = project.parent / "initialized"
+    subprocess.run(["git", "init", "-q", str(initialized)], check=True)
+    subprocess.run([sys.executable, "-m", "reqspindle", "init", "--project", str(initialized), "--name", "Init",
+                    "--namespace", "DEMO"], check=True, capture_output=True)
+    (initialized / "docs/design").mkdir()
+    (initialized / "docs/design/audit.md").write_text("# Audit\n\n## Retention period\n")
+    record = dict(example["artifacts"][0], documents=["../design/audit.md", "../design/audit.md#retention-period"])
+    (initialized / "docs/requirements/requirements.yaml").write_text(
+        yaml.safe_dump({"schema_version": "0.3", "artifacts": [record]}))
+    commit(initialized)
+    report = run("validate", initialized)
+    assert report["report_version"] == "0.5" and document_warnings(report) == []
+    (initialized / "docs/architecture/audit.md").write_text("# Audit\n")
+    assert "MARKDOWN_INVALID" in [row["code"] for row in run("validate", initialized, code=1)["diagnostics"]]
     for token in ("DOCUMENT_REFERENCE_INVALID", "DOCUMENT_SECTION_MISSING", "1 MiB", "1,000", "16 MiB",
-                  "outside_source", "portal.resources.include", "DOCUMENT_NOT_COMMITTED", "#caf%C3%A9"):
+                  "outside_source", "portal.resources.include", "DOCUMENT_NOT_COMMITTED", "#caf%C3%A9",
+                  "artifacts/requirements.yaml", "../design/audit.md", "artifact_id"):
         assert token in section, token
+
+
+def declaring_items(page):
+    """The list items of a document page's Declaring items section."""
+    section = page.split('<h2 id="referring">', 1)[1].split("</section>", 1)[0]
+    return re.findall(r"<li>(.*?)</li>", section)
+
+
+# RSP-REQ-350 / RSP-TST-327 (review finding F1): missing-section references keep the reverse link.
+def test_350_327_missing_section_reverse_navigation(documented, tmp_path):
+    out = tmp_path / "portal"
+    run("build", documented, "--output-dir", str(out))
+    item = f'href="../{route_for_artifact("DEMO-UC-001")}"'
+
+    only = route_for_document("minimal", "docs/section-only.md")
+    page = (out / only).read_text()
+    assert declaring_items(page) == [
+        f'<a {item}><strong>DEMO-UC-001</strong> Check the service</a> · '
+        '<span class="unavailable-document">Section unavailable: #absent (section missing)</span>']
+    assert 'href="#' not in page.split('<h2 id="referring">', 1)[1].split("</section>", 1)[0]
+    assert Path(only).name in (out / "documents/index.html").read_text()
+    assert Path(only).name in (out / "documents/tree.html").read_text()
+
+    rows = declaring_items((out / route_for_document("minimal", "docs/guide.md")).read_text())
+    mine = [row for row in rows if item in row]
+    assert len(mine) == 5  # authored order: whole, two equivalent Café sections, Setup (2nd), missing
+    assert "Whole document" in mine[0] and 'href="#h-setup-1"' in mine[3]
+    assert mine[4].endswith('<span class="unavailable-document">Section unavailable: #nope (section missing)</span>')
+    assert "h-nope" not in mine[4]
+    assert any(f'href="../{route_for_artifact("DEMO-ADR-001")}"' in row and 'href="#h-setup"' in row for row in rows)
+
+    detail = (out / route_for_artifact("DEMO-UC-001")).read_text()
+    entry = detail.split("../docs/section-only.md#absent", 1)[0].rsplit("<li>", 1)[1] + "../docs/section-only.md#absent"
+    entry += detail.split("../docs/section-only.md#absent", 1)[1].split("</li>", 1)[0]
+    assert f'href="../{only}"' in entry and "#h-absent" not in entry and "(unavailable: section missing)" in entry
