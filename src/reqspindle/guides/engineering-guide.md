@@ -288,7 +288,11 @@ the same rules as item references, without a `#fragment`: a fragment makes
 the entry an invalid target. `..` segments are allowed only while the path
 stays inside the repository. Entries must be unique, non-blank strings; any
 other list shape is the configuration error `CONFIG_INVALID`. There is no
-globbing, recursion or title, and ordinary links never add documents.
+globbing, recursion or title, and ordinary links never add documents. As for
+item references, keep these documents outside the source's `include`
+patterns; in a project created by `reqspindle init`, use a directory such as
+`docs/design/` and add `context: standalone` when changing `config_version`
+to `"0.5"`.
 
 In a federation, each source declares its own documents in its
 `federated-source` configuration; a `federated-project` integration
