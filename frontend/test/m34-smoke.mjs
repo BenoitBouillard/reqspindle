@@ -9,6 +9,7 @@ import {readFile} from "node:fs/promises";
 import {createServer} from "node:http";
 import {extname, resolve, sep} from "node:path";
 import {chromium} from "@playwright/test";
+import {assertOnlyPreferences} from "./preferences-check.mjs";
 
 const roots = new Map([["standalone", resolve(process.argv[2])]]);
 if (process.argv[3]) roots.set("federated", resolve(process.argv[3]));
@@ -109,7 +110,8 @@ try {
 
   // RSP-TST-327 / 328 / 330: document page navigation, keyboard focus, rendering.
   await page.goto(`${url}/${documentRoute("minimal", "docs/guide.md")}`);
-  const toc = page.locator(".document-contents a").nth(1);
+  // M3.6: the leading title heading is the page title, so the first Contents entry is the first section.
+  const toc = page.locator(".document-contents a").first();
   await toc.focus();
   assert.equal(await toc.evaluate(node => node === document.activeElement && node.matches(":focus-visible")), true);
   await page.keyboard.press("Enter");
@@ -290,8 +292,8 @@ try {
   }
   assert.deepEqual(requests, []);
   assert.deepEqual(errors, []);
-  assert.equal(await page.evaluate(() => localStorage.length + sessionStorage.length), 0);
-  checks.push("no external requests, page errors or browser storage");
+  await assertOnlyPreferences(page);
+  checks.push("no external requests or page errors; browser storage limited to permitted preferences");
   console.log(JSON.stringify({passed: checks}, null, 1));
 } finally {
   await browser.close();

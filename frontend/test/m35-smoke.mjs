@@ -11,6 +11,7 @@ import {readFile} from "node:fs/promises";
 import {createServer} from "node:http";
 import {extname, resolve, sep} from "node:path";
 import {chromium} from "@playwright/test";
+import {assertOnlyPreferences} from "./preferences-check.mjs";
 
 const roots = new Map([["standalone", resolve(process.argv[2])]]);
 if (process.argv[3]) roots.set("federated", resolve(process.argv[3]));
@@ -77,12 +78,15 @@ try {
 
     // RSP-TST-327 / 330: project-only and dual-selected document pages.
     assert.match(await page.locator(".metadata").first().innerText(), /Project document/u);
+    // M3.6: declaring items are a collapsible section, closed by default.
+    await page.locator("summary:has(#referring)").click();
     await page.getByRole("heading", {name: "Project selection"}).waitFor();
-    assert.match(await page.locator("aside.detail-context").innerText(), /No declaring items\./u);
+    assert.match(await page.locator('section[aria-labelledby="referring"]').innerText(), /No declaring items\./u);
     await page.locator(".mermaid-diagram svg").first().waitFor();
     assert.equal(await page.locator('img[alt="authorized"]').count(), 1);
     await page.getByRole("link", {name: "shared guide"}).click();
     await page.waitForURL(new RegExp(documentRoute("minimal", "docs/guide.md") + "#h-setup$", "u"));
+    await page.locator("summary:has(#referring)").click();
     await page.getByRole("heading", {name: "Project selection"}).waitFor();
     const referring = await page.locator('section[aria-labelledby="referring"] li').allInnerTexts();
     assert.equal(referring.length, 2);
@@ -147,7 +151,8 @@ try {
       ["Third shared", "Third guide"]);
     await section().getByRole("link", {name: "Third guide"}).click();
     await page.waitForURL(new RegExp(documentRoute("third", "docs/guide.md") + "$", "u"));
-    assert.match(await page.locator("aside.detail-context").innerText(), /of source third/u);
+    await page.locator("summary:has(#referring)").click();
+    assert.match(await page.locator('section[aria-labelledby="referring"]').innerText(), /of source third/u);
     await page.goto(`${federated}/search/index.html?q=federatedtermsecond`);
     await page.locator(".search-results li").first().waitFor();
     assert.match((await results())[0], /Document · docs\/guide\.md · Source second/u);
@@ -186,8 +191,8 @@ try {
   }
   assert.deepEqual(requests, []);
   assert.deepEqual(errors, []);
-  assert.equal(await page.evaluate(() => localStorage.length + sessionStorage.length), 0);
-  checks.push("no external requests, page errors or browser storage");
+  await assertOnlyPreferences(page);
+  checks.push("no external requests or page errors; browser storage limited to permitted preferences");
   console.log(JSON.stringify({passed: checks}, null, 1));
 } finally {
   await browser.close();

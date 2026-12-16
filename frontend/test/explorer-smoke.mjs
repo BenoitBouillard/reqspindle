@@ -1,6 +1,7 @@
 /** Chrome acceptance procedures for RSP-TST-139–142, including the RSP-TST-043 diamond. */
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
+import { assertOnlyPreferences } from "./preferences-check.mjs";
 
 export async function explorerAcceptance(page, base) {
   const panel = page.locator("#interactive");
@@ -324,5 +325,5 @@ export async function explorerAcceptance(page, base) {
     assert.equal(await tab.locator(".graph-count").textContent(), "2 unique artifacts and 0 directed edges.");
   });
   assert(await page.locator("html").evaluate(html => html.scrollWidth <= html.clientWidth));
-  assert.deepEqual(await page.evaluate(() => [localStorage.length, sessionStorage.length]), [0, 0]);
+  await assertOnlyPreferences(page);
 }

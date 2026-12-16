@@ -79,7 +79,9 @@ export function storedColumns(table: string, optional: readonly string[]): Set<s
   }
   if (!Array.isArray(value)) return null;
   const allowed = new Set(optional);
-  return new Set(value.filter((item): item is string => typeof item === "string" && allowed.has(item)));
+  const kept = value.filter((item): item is string => typeof item === "string" && allowed.has(item));
+  // A selection whose every name is obsolete or invalid is ignored as a whole; an empty one is kept.
+  return value.length && !kept.length ? null : new Set(kept);
 }
 
 export function storeColumns(table: string, optional: readonly string[], selected: ReadonlySet<string>): void {

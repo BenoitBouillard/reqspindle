@@ -6,6 +6,7 @@ import { readFile, stat } from "node:fs/promises";
 import { extname, resolve, sep } from "node:path";
 import { chromium } from "@playwright/test";
 import { explorerAcceptance } from "./explorer-smoke.mjs";
+import { assertOnlyPreferences } from "./preferences-check.mjs";
 
 const project = resolve(process.argv[2]);
 const id = process.argv[3] ?? "ALL-EXE-001";
@@ -119,8 +120,7 @@ async function cataloguePages(page, base) {
   assert.equal(await panel.locator('[data-artifact-id="ALL-REL-002"] [data-column="product_version"]').textContent(),
     "Inapplicable");
   assert(await page.locator("html").evaluate(html => html.scrollWidth <= html.clientWidth));
-  assert.deepEqual(await page.evaluate(async () =>
-    [localStorage.length, sessionStorage.length, (await indexedDB.databases()).length]), [0, 0, 0]);
+  await assertOnlyPreferences(page);
   await page.goto(base + "/diagnostics/index.html");
   await panel.getByRole("link", {name: /Information [1-9]/}).click();
   await panel.getByRole("status").waitFor();
@@ -200,7 +200,7 @@ async function acceptance(page, origin, output) {
     ["Copy ID", "ALL-REQ-003"], ["Copy link", origin + route("ALL-REQ-003")],
     ["Copy normalized record", await page.locator("#normalized + pre").textContent()],
   ]) {
-    if (label === "Copy normalized record") await page.locator("#normalized").click();
+    if (label === "Copy normalized record") await page.getByText("Source and technical details", {exact: true}).click();
     await page.getByRole("button", {name: label, exact: true}).click();
     assert.equal(await page.evaluate(() => navigator.clipboard.readText()), expected);
   }
@@ -479,8 +479,7 @@ async function diagnosticOnly(page, base) {
   await panel.getByLabel("Search").fill("WAIVER_UNUSED");
   assert.equal(await panel.locator('[data-column="Violations"]').textContent(), "Unavailable");
   assert(await page.locator("html").evaluate(html => html.scrollWidth <= html.clientWidth));
-  assert.deepEqual(await page.evaluate(async () =>
-    [localStorage.length, sessionStorage.length, (await indexedDB.databases()).length]), [0, 0, 0]);
+  await assertOnlyPreferences(page);
 }
 
 const files = await archive();
