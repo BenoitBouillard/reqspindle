@@ -1,0 +1,327 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reqspindle.invalid/schema/report-0.5.schema.json",
+  "title": "ReqSpindle document-aware validation report 0.5",
+  "type": "object",
+  "properties": {
+    "report_version": {
+      "const": "0.5"
+    },
+    "tool_version": {
+      "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/properties/tool_version"
+    },
+    "status": {
+      "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/properties/status"
+    },
+    "project": {
+      "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/properties/project"
+    },
+    "sources": {
+      "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/properties/sources"
+    },
+    "summary": {
+      "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/properties/summary"
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/diagnostic"
+      },
+      "maxItems": 1000
+    },
+    "graph": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/graph"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "integrity": {
+      "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/properties/integrity"
+    },
+    "policy_compliance": {
+      "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/properties/policy_compliance"
+    },
+    "evaluation_complete": {
+      "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/properties/evaluation_complete"
+    },
+    "diagnostics_complete": {
+      "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/properties/diagnostics_complete"
+    },
+    "diagnostic_counts": {
+      "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/properties/diagnostic_counts"
+    },
+    "effective_policies": {
+      "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/properties/effective_policies"
+    },
+    "waivers": {
+      "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/properties/waivers"
+    },
+    "policy_results": {
+      "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/properties/policy_results"
+    },
+    "coverage": {
+      "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/properties/coverage"
+    },
+    "coverage_policy": {
+      "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/properties/coverage_policy"
+    }
+  },
+  "required": [
+    "report_version",
+    "tool_version",
+    "status",
+    "project",
+    "sources",
+    "summary",
+    "diagnostics",
+    "graph",
+    "integrity",
+    "policy_compliance",
+    "evaluation_complete",
+    "diagnostics_complete",
+    "diagnostic_counts",
+    "effective_policies",
+    "waivers",
+    "policy_results",
+    "coverage",
+    "coverage_policy"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/allOf/0"
+    },
+    {
+      "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/allOf/1"
+    },
+    {
+      "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/allOf/2"
+    },
+    {
+      "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/allOf/3"
+    },
+    {
+      "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/allOf/4"
+    },
+    {
+      "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/allOf/5"
+    },
+    {
+      "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/allOf/6"
+    },
+    {
+      "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/allOf/7"
+    },
+    {
+      "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/allOf/8"
+    },
+    {
+      "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/allOf/9"
+    },
+    {
+      "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/allOf/10"
+    },
+    {
+      "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/allOf/11"
+    },
+    {
+      "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/allOf/12"
+    },
+    {
+      "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/allOf/13"
+    },
+    {
+      "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/allOf/14"
+    },
+    {
+      "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/allOf/15"
+    }
+  ],
+  "$defs": {
+    "graph": {
+      "type": "object",
+      "properties": {
+        "artifacts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "location": {
+                "type": "object",
+                "properties": {
+                  "source": {
+                    "$ref": "https://reqspindle.invalid/schema/artifacts-0.1.schema.json#/$defs/sourceKey"
+                  },
+                  "path": {
+                    "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/$defs/path"
+                  }
+                },
+                "required": [
+                  "source",
+                  "path"
+                ],
+                "additionalProperties": false
+              },
+              "record": {
+                "$ref": "https://reqspindle.invalid/schema/artifacts-0.3.schema.json#/$defs/artifact"
+              }
+            },
+            "required": [
+              "location",
+              "record"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "incoming": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "https://reqspindle.invalid/schema/artifacts-0.1.schema.json#/$defs/artifactId"
+          },
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "$ref": "https://reqspindle.invalid/schema/artifacts-0.1.schema.json#/$defs/artifactId"
+                },
+                "edge_index": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "source",
+                "edge_index"
+              ],
+              "additionalProperties": false
+            },
+            "uniqueItems": true
+          }
+        }
+      },
+      "required": [
+        "artifacts",
+        "incoming"
+      ],
+      "additionalProperties": false
+    },
+    "diagnostic": {
+      "oneOf": [
+        {
+          "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/$defs/diagnostic"
+        },
+        {
+          "$ref": "#/$defs/document_diagnostic"
+        }
+      ]
+    },
+    "document_diagnostic": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "enum": [
+            "DOCUMENT_REFERENCE_INVALID",
+            "DOCUMENT_SECTION_MISSING"
+          ]
+        },
+        "severity": {
+          "const": "warning"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "artifact_id": {
+          "$ref": "https://reqspindle.invalid/schema/artifacts-0.1.schema.json#/$defs/artifactId"
+        },
+        "location": {
+          "$ref": "https://reqspindle.invalid/planning/m4/report-0.3.schema.json#/$defs/location"
+        },
+        "related_locations": {
+          "type": "array",
+          "maxItems": 0
+        },
+        "related_location_count": {
+          "const": 0
+        },
+        "details_complete": {
+          "const": true
+        },
+        "document": {
+          "type": "object",
+          "properties": {
+            "reference": {
+              "$ref": "https://reqspindle.invalid/schema/artifacts-0.3.schema.json#/$defs/documentReference"
+            },
+            "reason": {
+              "enum": [
+                "invalid",
+                "outside_source",
+                "unsafe",
+                "missing",
+                "limit",
+                "encoding",
+                "section_missing"
+              ]
+            }
+          },
+          "required": [
+            "reference",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "code",
+        "severity",
+        "message",
+        "artifact_id",
+        "location",
+        "related_locations",
+        "related_location_count",
+        "details_complete",
+        "document"
+      ],
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "code": {
+            "const": "DOCUMENT_SECTION_MISSING"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "document": {
+            "properties": {
+              "reason": {
+                "const": "section_missing"
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "document": {
+            "properties": {
+              "reason": {
+                "not": {
+                  "const": "section_missing"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

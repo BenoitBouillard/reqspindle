@@ -89,7 +89,7 @@ A run is **document-aware** when its evaluated graph contains at least one recor
 | Portal data | 0.2 / 0.3 | 0.4 (adds `document` rows) | 0.5 |
 | Portal manifest | 0.1 / 0.2 | 0.3 (adds `documents`) | 0.4 |
 
-`reqspindle rules` lists the installed catalogue and therefore emits rules 0.4, which adds the two document rules; consumers needing rules 0.3 can pin v0.5.1. `policies` 0.2/0.3, traceability exports, `next-id` report 0.1 and configuration formats are unchanged. The browser accepts portal data 0.1–0.5. HTML pages change for every run (navigation, header search target, search and catalogue pages); HTML is not a versioned contract. No migration is required; schemas 0.1 and 0.2 files are byte-identical.
+The context-free `reqspindle rules` command is unchanged (rules 0.3): it has no project and so cannot be document-aware, and its consumers keep their released contract. The two fixed document rules appear in the document-aware rule catalogue carried by normalized input 4/5 (`normalized-input-4#/$defs/catalogue`) and so on the portal rules page of document-aware runs; their codes and fixed severity are also visible in every diagnostic. `policies` 0.2/0.3, traceability exports, `next-id` report 0.1 and configuration formats are unchanged. The browser accepts portal data 0.1–0.5. HTML pages change for every run (navigation, header search target, search and catalogue pages); HTML is not a versioned contract. No migration is required; schemas 0.1 and 0.2 files are byte-identical.
 
 ## 10. M5.1 reconciliation (D9)
 

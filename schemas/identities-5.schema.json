@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reqspindle.invalid/schema/identities-5.schema.json",
+  "title": "ReqSpindle document-aware generation proof (reqspindle-generation-v5)",
+  "type": "object",
+  "properties": {
+    "domain": {
+      "const": "reqspindle-generation-v5"
+    },
+    "input": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "$ref": "https://reqspindle.invalid/schema/identities-3.schema.json#/properties/input/properties/mode"
+        },
+        "facts": {
+          "$ref": "https://reqspindle.invalid/schema/identities-3.schema.json#/properties/input/properties/facts"
+        },
+        "graph": {
+          "anyOf": [
+            {
+              "$ref": "https://reqspindle.invalid/schema/report-0.5.schema.json#/$defs/graph"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "catalogue": {
+          "$ref": "https://reqspindle.invalid/schema/normalized-input-4.schema.json#/$defs/catalogue"
+        },
+        "settings": {
+          "$ref": "https://reqspindle.invalid/schema/identities-3.schema.json#/properties/input/properties/settings"
+        },
+        "waivers": {
+          "$ref": "https://reqspindle.invalid/schema/identities-3.schema.json#/properties/input/properties/waivers"
+        },
+        "results": {
+          "$ref": "https://reqspindle.invalid/schema/identities-3.schema.json#/properties/input/properties/results"
+        },
+        "diagnostics": {
+          "type": "array",
+          "items": {
+            "$ref": "https://reqspindle.invalid/schema/report-0.6.schema.json#/$defs/diagnostic"
+          }
+        },
+        "diagnostic_scope": {
+          "$ref": "https://reqspindle.invalid/schema/identities-3.schema.json#/properties/input/properties/diagnostic_scope"
+        },
+        "waiver_usage": {
+          "$ref": "https://reqspindle.invalid/schema/identities-3.schema.json#/properties/input/properties/waiver_usage"
+        },
+        "options": {
+          "$ref": "https://reqspindle.invalid/schema/identities-3.schema.json#/properties/input/properties/options"
+        },
+        "resources": {
+          "$ref": "https://reqspindle.invalid/schema/identities-3.schema.json#/properties/input/properties/resources"
+        },
+        "omissions": {
+          "$ref": "https://reqspindle.invalid/schema/identities-3.schema.json#/properties/input/properties/omissions"
+        },
+        "generator_version": {
+          "$ref": "https://reqspindle.invalid/schema/identities-3.schema.json#/properties/input/properties/generator_version"
+        },
+        "assets": {
+          "$ref": "https://reqspindle.invalid/schema/identities-3.schema.json#/properties/input/properties/assets"
+        },
+        "templates": {
+          "$ref": "https://reqspindle.invalid/schema/identities-3.schema.json#/properties/input/properties/templates"
+        },
+        "coverage": {
+          "$ref": "https://reqspindle.invalid/schema/identities-3.schema.json#/properties/input/properties/coverage"
+        },
+        "coverage_policy": {
+          "$ref": "https://reqspindle.invalid/schema/identities-3.schema.json#/properties/input/properties/coverage_policy"
+        },
+        "traceability_facts": {
+          "$ref": "https://reqspindle.invalid/schema/identities-3.schema.json#/properties/input/properties/traceability_facts"
+        },
+        "documents": {
+          "type": "object",
+          "properties": {
+            "files": {
+              "type": "array",
+              "items": {
+                "$ref": "https://reqspindle.invalid/schema/normalized-input-4.schema.json#/$defs/file"
+              },
+              "maxItems": 1000
+            },
+            "references": {
+              "type": "array",
+              "items": {
+                "$ref": "https://reqspindle.invalid/schema/normalized-input-4.schema.json#/$defs/reference"
+              }
+            }
+          },
+          "required": [
+            "files",
+            "references"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "mode",
+        "facts",
+        "graph",
+        "catalogue",
+        "settings",
+        "waivers",
+        "results",
+        "diagnostics",
+        "diagnostic_scope",
+        "waiver_usage",
+        "options",
+        "resources",
+        "omissions",
+        "generator_version",
+        "assets",
+        "templates",
+        "coverage",
+        "coverage_policy",
+        "traceability_facts",
+        "documents"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "domain",
+    "input"
+  ],
+  "additionalProperties": false
+}

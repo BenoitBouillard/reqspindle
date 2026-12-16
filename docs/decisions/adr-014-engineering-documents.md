@@ -21,7 +21,7 @@ artifacts:
 
 M3.4 adds an optional `documents` field (artifact schema 0.3) whose references must be checked by both `validate` and `build`, rendered in the portal and bound into publication provenance. Every released machine-readable contract that carries artifact records, diagnostics or the rule catalogue uses closed vocabularies. See the [M3.4 design contracts](../architecture/m3-4-documents.md).
 
-Proposal: the evaluator resolves and reads declared documents once, after a valid graph, inside each declaring source's confined root, and records reference states, fixed-severity warnings and document bytes as evaluation facts. The generator renders only those facts (RSP-REQ-083). Runs whose graph contains a record with `documents` emit successor versions of the report, build result, normalized input, generation proof, portal data and manifest; all other runs keep the released versions unchanged. The installed rule catalogue gains two non-configurable document warning rules, so context-free rules discovery moves to 0.4.
+Proposal: the evaluator resolves and reads declared documents once, after a valid graph, inside each declaring source's confined root, and records reference states, fixed-severity warnings and document bytes as evaluation facts. The generator renders only those facts (RSP-REQ-083). Runs whose graph contains a record with `documents` emit successor versions of the report, build result, normalized input, generation proof, portal data and manifest; all other runs keep the released versions unchanged. Two non-configurable document warning rules join the rule catalogue of document-aware generator input; the context-free `rules` command keeps rules 0.3 unchanged.
 
 ## Alternatives and consequences
 

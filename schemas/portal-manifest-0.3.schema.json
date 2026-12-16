@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reqspindle.invalid/schema/portal-manifest-0.3.schema.json",
+  "title": "ReqSpindle document-aware portal manifest 0.3",
+  "type": "object",
+  "properties": {
+    "kind": {
+      "$ref": "https://reqspindle.invalid/planning/m3/portal-manifest-0.1.schema.json#/properties/kind"
+    },
+    "manifest_version": {
+      "const": "0.3"
+    },
+    "generator_version": {
+      "$ref": "https://reqspindle.invalid/planning/m3/portal-manifest-0.1.schema.json#/properties/generator_version"
+    },
+    "generation_id": {
+      "$ref": "https://reqspindle.invalid/planning/m3/portal-manifest-0.1.schema.json#/properties/generation_id"
+    },
+    "content_fingerprint": {
+      "$ref": "https://reqspindle.invalid/planning/m3/portal-manifest-0.1.schema.json#/properties/content_fingerprint"
+    },
+    "ownership": {
+      "$ref": "https://reqspindle.invalid/planning/m3/portal-manifest-0.1.schema.json#/properties/ownership"
+    },
+    "provenance": {
+      "$ref": "https://reqspindle.invalid/planning/m3/portal-manifest-0.1.schema.json#/properties/provenance"
+    },
+    "inventory": {
+      "$ref": "https://reqspindle.invalid/planning/m3/portal-manifest-0.1.schema.json#/properties/inventory"
+    },
+    "resources": {
+      "$ref": "https://reqspindle.invalid/planning/m3/portal-manifest-0.1.schema.json#/properties/resources"
+    },
+    "generation_proof": {
+      "$ref": "https://reqspindle.invalid/planning/m3/portal-manifest-0.1.schema.json#/properties/generation_proof"
+    },
+    "documents": {
+      "type": "array",
+      "items": {
+        "$ref": "https://reqspindle.invalid/schema/normalized-input-4.schema.json#/$defs/file"
+      },
+      "maxItems": 1000
+    }
+  },
+  "required": [
+    "kind",
+    "manifest_version",
+    "generator_version",
+    "generation_id",
+    "content_fingerprint",
+    "ownership",
+    "provenance",
+    "inventory",
+    "resources",
+    "generation_proof",
+    "documents"
+  ],
+  "additionalProperties": false
+}

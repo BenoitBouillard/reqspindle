@@ -1,0 +1,697 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reqspindle.invalid/schema/normalized-input-4.schema.json",
+  "title": "ReqSpindle document-aware normalized generator input 4",
+  "type": "object",
+  "properties": {
+    "input_version": {
+      "const": 4
+    },
+    "mode": {
+      "$ref": "https://reqspindle.invalid/planning/m4/normalized-input-2.schema.json#/properties/mode"
+    },
+    "evaluation": {
+      "$ref": "https://reqspindle.invalid/planning/m4/normalized-input-2.schema.json#/properties/evaluation"
+    },
+    "qualified_restitution": {
+      "$ref": "https://reqspindle.invalid/planning/m4/normalized-input-2.schema.json#/properties/qualified_restitution"
+    },
+    "provenance": {
+      "$ref": "https://reqspindle.invalid/planning/m4/normalized-input-2.schema.json#/properties/provenance"
+    },
+    "graph": {
+      "anyOf": [
+        {
+          "$ref": "https://reqspindle.invalid/schema/report-0.5.schema.json#/$defs/graph"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "catalogue": {
+      "$ref": "https://reqspindle.invalid/schema/normalized-input-4.schema.json#/$defs/catalogue"
+    },
+    "settings": {
+      "$ref": "https://reqspindle.invalid/planning/m4/normalized-input-2.schema.json#/properties/settings"
+    },
+    "waivers": {
+      "$ref": "https://reqspindle.invalid/planning/m4/normalized-input-2.schema.json#/properties/waivers"
+    },
+    "results": {
+      "$ref": "https://reqspindle.invalid/planning/m4/normalized-input-2.schema.json#/properties/results"
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": {
+        "$ref": "https://reqspindle.invalid/schema/report-0.5.schema.json#/$defs/diagnostic"
+      },
+      "maxItems": 1000
+    },
+    "diagnostic_scope": {
+      "$ref": "https://reqspindle.invalid/planning/m4/normalized-input-2.schema.json#/properties/diagnostic_scope"
+    },
+    "waiver_usage": {
+      "$ref": "https://reqspindle.invalid/planning/m4/normalized-input-2.schema.json#/properties/waiver_usage"
+    },
+    "portal_options": {
+      "$ref": "https://reqspindle.invalid/planning/m4/normalized-input-2.schema.json#/properties/portal_options"
+    },
+    "resources": {
+      "$ref": "https://reqspindle.invalid/planning/m4/normalized-input-2.schema.json#/properties/resources"
+    },
+    "coverage": {
+      "$ref": "https://reqspindle.invalid/planning/m4/normalized-input-2.schema.json#/properties/coverage"
+    },
+    "coverage_policy": {
+      "$ref": "https://reqspindle.invalid/planning/m4/normalized-input-2.schema.json#/properties/coverage_policy"
+    },
+    "traceability_facts": {
+      "$ref": "https://reqspindle.invalid/planning/m4/normalized-input-2.schema.json#/properties/traceability_facts"
+    },
+    "documents": {
+      "type": "object",
+      "properties": {
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
+              },
+              "path": {
+                "type": "string",
+                "maxLength": 4096,
+                "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))[^\\\\/\\x00-\\x1f]+(?:/[^\\\\/\\x00-\\x1f]+)*(?![\\s\\S])"
+              },
+              "size": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1048576
+              },
+              "sha256": {
+                "type": "string",
+                "maxLength": 64,
+                "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+              },
+              "provenance": {
+                "enum": [
+                  "committed_match",
+                  "unknown"
+                ]
+              },
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "source",
+              "path",
+              "size",
+              "sha256",
+              "provenance",
+              "text"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 1000
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "artifact": {
+                "$ref": "https://reqspindle.invalid/schema/artifacts-0.1.schema.json#/$defs/artifactId"
+              },
+              "index": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "reference": {
+                "$ref": "https://reqspindle.invalid/schema/artifacts-0.3.schema.json#/$defs/documentReference"
+              },
+              "source": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
+              },
+              "path": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 4096,
+                    "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))[^\\\\/\\x00-\\x1f]+(?:/[^\\\\/\\x00-\\x1f]+)*(?![\\s\\S])"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "fragment": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "state": {
+                "enum": [
+                  "resolved",
+                  "target_unavailable",
+                  "section_missing"
+                ]
+              },
+              "reason": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "invalid",
+                      "outside_source",
+                      "unsafe",
+                      "missing",
+                      "limit",
+                      "encoding",
+                      "section_missing"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "artifact",
+              "index",
+              "reference",
+              "source",
+              "path",
+              "fragment",
+              "state",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "files",
+        "references"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "input_version",
+    "mode",
+    "evaluation",
+    "qualified_restitution",
+    "provenance",
+    "graph",
+    "catalogue",
+    "settings",
+    "waivers",
+    "results",
+    "diagnostics",
+    "diagnostic_scope",
+    "waiver_usage",
+    "portal_options",
+    "resources",
+    "coverage",
+    "coverage_policy",
+    "traceability_facts",
+    "documents"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "$ref": "https://reqspindle.invalid/planning/m4/normalized-input-2.schema.json#/allOf/0"
+    },
+    {
+      "if": {
+        "required": [
+          "mode"
+        ],
+        "properties": {
+          "mode": {
+            "const": "engineering"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "graph": {
+            "type": "object"
+          },
+          "evaluation": {
+            "properties": {
+              "graph_available": {
+                "const": true
+              },
+              "evaluation_complete": {
+                "const": true
+              },
+              "integrity": {
+                "const": "valid"
+              }
+            },
+            "oneOf": [
+              {
+                "properties": {
+                  "status": {
+                    "const": "success"
+                  },
+                  "exit_code": {
+                    "const": 0
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "status": {
+                    "const": "invalid"
+                  },
+                  "exit_code": {
+                    "const": 1
+                  }
+                }
+              }
+            ],
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "summary": {
+                      "required": [
+                        "errors"
+                      ],
+                      "properties": {
+                        "errors": {
+                          "const": 0
+                        }
+                      }
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "status": {
+                      "const": "success"
+                    },
+                    "exit_code": {
+                      "const": 0
+                    }
+                  }
+                },
+                "else": {
+                  "properties": {
+                    "status": {
+                      "const": "invalid"
+                    },
+                    "exit_code": {
+                      "const": 1
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "summary": {
+                      "anyOf": [
+                        {
+                          "required": [
+                            "errors"
+                          ],
+                          "properties": {
+                            "errors": {
+                              "minimum": 1
+                            }
+                          }
+                        },
+                        {
+                          "required": [
+                            "infos"
+                          ],
+                          "properties": {
+                            "infos": {
+                              "minimum": 1
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "policy_compliance": {
+                      "const": "non_compliant"
+                    }
+                  }
+                },
+                "else": {
+                  "if": {
+                    "properties": {
+                      "summary": {
+                        "required": [
+                          "warnings"
+                        ],
+                        "properties": {
+                          "warnings": {
+                            "minimum": 1
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "policy_compliance": {
+                        "enum": [
+                          "compliant",
+                          "compliant_with_waivers",
+                          "non_compliant"
+                        ]
+                      }
+                    }
+                  },
+                  "else": {
+                    "if": {
+                      "properties": {
+                        "summary": {
+                          "required": [
+                            "waived"
+                          ],
+                          "properties": {
+                            "waived": {
+                              "minimum": 1
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "then": {
+                      "properties": {
+                        "policy_compliance": {
+                          "const": "compliant_with_waivers"
+                        }
+                      }
+                    },
+                    "else": {
+                      "properties": {
+                        "policy_compliance": {
+                          "const": "compliant"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "waiver_usage": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "properties": {
+                    "usage": {
+                      "enum": [
+                        "used",
+                        "unused"
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "graph": {
+            "const": null
+          },
+          "evaluation": {
+            "properties": {
+              "graph_available": {
+                "const": false
+              },
+              "evaluation_complete": {
+                "const": false
+              },
+              "status": {
+                "const": "invalid"
+              },
+              "exit_code": {
+                "const": 1
+              },
+              "integrity": {
+                "enum": [
+                  "invalid",
+                  "not_evaluated"
+                ]
+              },
+              "policy_compliance": {
+                "const": "not_evaluated"
+              },
+              "summary": {
+                "required": [
+                  "errors"
+                ],
+                "properties": {
+                  "errors": {
+                    "minimum": 1
+                  }
+                }
+              }
+            }
+          },
+          "waiver_usage": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "properties": {
+                    "usage": {
+                      "enum": [
+                        "used",
+                        "unknown"
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "results": {
+            "const": null
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "reference": {
+      "type": "object",
+      "properties": {
+        "artifact": {
+          "$ref": "https://reqspindle.invalid/schema/artifacts-0.1.schema.json#/$defs/artifactId"
+        },
+        "index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reference": {
+          "$ref": "https://reqspindle.invalid/schema/artifacts-0.3.schema.json#/$defs/documentReference"
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
+        },
+        "path": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 4096,
+              "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))[^\\\\/\\x00-\\x1f]+(?:/[^\\\\/\\x00-\\x1f]+)*(?![\\s\\S])"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fragment": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "state": {
+          "enum": [
+            "resolved",
+            "target_unavailable",
+            "section_missing"
+          ]
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "enum": [
+                "invalid",
+                "outside_source",
+                "unsafe",
+                "missing",
+                "limit",
+                "encoding",
+                "section_missing"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "artifact",
+        "index",
+        "reference",
+        "source",
+        "path",
+        "fragment",
+        "state",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "file": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
+        },
+        "path": {
+          "type": "string",
+          "maxLength": 4096,
+          "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))[^\\\\/\\x00-\\x1f]+(?:/[^\\\\/\\x00-\\x1f]+)*(?![\\s\\S])"
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1048576
+        },
+        "sha256": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+        },
+        "provenance": {
+          "enum": [
+            "committed_match",
+            "unknown"
+          ]
+        }
+      },
+      "required": [
+        "source",
+        "path",
+        "size",
+        "sha256",
+        "provenance"
+      ],
+      "additionalProperties": false
+    },
+    "catalogue": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "https://reqspindle.invalid/schema/rules-0.3.schema.json#/properties/rules/oneOf/0/items/oneOf/0"
+          },
+          {
+            "$ref": "https://reqspindle.invalid/schema/rules-0.3.schema.json#/properties/rules/oneOf/0/items/oneOf/1"
+          },
+          {
+            "$ref": "https://reqspindle.invalid/schema/normalized-input-4.schema.json#/$defs/document_rule"
+          }
+        ]
+      }
+    },
+    "document_rule": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "$ref": "https://reqspindle.invalid/planning/m4/rules-0.2.schema.json#/properties/rules/oneOf/0/items/properties/title"
+        },
+        "description": {
+          "$ref": "https://reqspindle.invalid/planning/m4/rules-0.2.schema.json#/properties/rules/oneOf/0/items/properties/description"
+        },
+        "unit": {
+          "$ref": "https://reqspindle.invalid/planning/m4/rules-0.2.schema.json#/properties/rules/oneOf/0/items/properties/unit"
+        },
+        "intrinsic_applicability": {
+          "$ref": "https://reqspindle.invalid/planning/m4/rules-0.2.schema.json#/properties/rules/oneOf/0/items/properties/intrinsic_applicability"
+        },
+        "contextual_activation": {
+          "$ref": "https://reqspindle.invalid/planning/m4/rules-0.2.schema.json#/properties/rules/oneOf/0/items/properties/contextual_activation"
+        },
+        "defaults": {
+          "$ref": "https://reqspindle.invalid/planning/m4/rules-0.2.schema.json#/properties/rules/oneOf/0/items/properties/defaults"
+        },
+        "code": {
+          "enum": [
+            "DOCUMENT_REFERENCE_INVALID",
+            "DOCUMENT_SECTION_MISSING"
+          ]
+        },
+        "category": {
+          "const": "document"
+        },
+        "configurable": {
+          "const": false
+        },
+        "by_status": {
+          "const": false
+        },
+        "waivable": {
+          "const": false
+        }
+      },
+      "required": [
+        "title",
+        "description",
+        "category",
+        "unit",
+        "intrinsic_applicability",
+        "contextual_activation",
+        "defaults",
+        "configurable",
+        "by_status",
+        "waivable",
+        "code"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
