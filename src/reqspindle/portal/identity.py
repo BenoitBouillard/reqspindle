@@ -1,6 +1,7 @@
 """Canonical publishable generation proof and noncircular manifest identity."""
 
 from hashlib import sha256
+import json
 
 from ..build_result import publication_decision
 from ..report import render_json
@@ -12,10 +13,14 @@ GENERATION_FILE = "generation.json"
 HISTORICAL_DOMAIN = "reqspindle-generation-v1"
 GENERATION_DOMAIN = "reqspindle-generation-v2"
 FEDERATION_DOMAIN = "reqspindle-generation-v3"
+DOCUMENT_DOMAIN = "reqspindle-generation-v4"
+FEDERATED_DOCUMENT_DOMAIN = "reqspindle-generation-v5"
 PROOF_SCHEMAS = {
     HISTORICAL_DOMAIN: validator(portal_schema("identities-1")),
     GENERATION_DOMAIN: validator(portal_schema("identities-2")),
     FEDERATION_DOMAIN: validator(portal_schema("identities-3")),
+    DOCUMENT_DOMAIN: validator(portal_schema("identities-4")),
+    FEDERATED_DOCUMENT_DOMAIN: validator(portal_schema("identities-5")),
 }
 
 
@@ -25,12 +30,29 @@ def validate_proof(proof):
         raise ValueError("Unsupported generation proof domain")
     PROOF_SCHEMAS[domain].validate(proof)
 
-MANIFEST_SCHEMA = validator(portal_schema("portal-manifest-0.1"))
-FEDERATION_MANIFEST_SCHEMA = validator(portal_schema("portal-manifest-0.2"))
+MANIFEST_SCHEMAS = {
+    (False, False): ("0.1", validator(portal_schema("portal-manifest-0.1"))),
+    (True, False): ("0.2", validator(portal_schema("portal-manifest-0.2"))),
+    (False, True): ("0.3", validator(portal_schema("portal-manifest-0.3"))),
+    (True, True): ("0.4", validator(portal_schema("portal-manifest-0.4"))),
+}
+
+
+def proof_documents(documents):
+    """Bind each included document without its text, plus every reference fact."""
+    return {"files": [{key: value for key, value in row.items() if key != "text"}
+                      for row in documents["files"]],
+            "references": documents["references"]}
 
 
 def route_for_artifact(identity: str) -> str:
     return f"artifacts/{sha256(identity.encode('utf-8')).hexdigest()}.html"
+
+
+def route_for_document(source: str, path: str) -> str:
+    """Deterministic page route for a document identity (source key, logical path)."""
+    identity = json.dumps([source, path], ensure_ascii=False, separators=(",", ":"))
+    return f"documents/{sha256(identity.encode('utf-8')).hexdigest()}.html"
 
 
 def generation_proof(normalized, *, generator_version, assets=(), templates=()):
@@ -41,12 +63,15 @@ def generation_proof(normalized, *, generator_version, assets=(), templates=()):
     policy = options["publication.policy"]["value"]
     require_clean = options["publication.require_clean"]["value"]
     federation = source.get("federation")
+    documents = source.get("documents")
     _, conditional = publication_decision(
         policy=policy, require_clean=require_clean, gate_requested=False,
         validation=source["evaluation"], mode=mode, cleanliness=source["provenance"]["cleanliness"],
         active=True, failed=False,
         committed_media=all(item["resource"]["provenance"] == "committed_match"
                             for item in source["resources"] if item["status"] == "included"),
+        committed_documents=all(row["provenance"] == "committed_match"
+                                for row in (documents or {}).get("files", ())),
         context=federation["context"] if federation else "standalone",
         collection_complete=federation["collection_complete"] if federation else None,
     )
@@ -70,7 +95,8 @@ def generation_proof(normalized, *, generator_version, assets=(), templates=()):
     if len(resource_keys) != len(set(resource_keys)):
         raise ValueError("Duplicate logical portal resource")
     proof = {
-        "domain": FEDERATION_DOMAIN if federation else GENERATION_DOMAIN,
+        "domain": ((GENERATION_DOMAIN, FEDERATION_DOMAIN), (DOCUMENT_DOMAIN, FEDERATED_DOCUMENT_DOMAIN))[
+            documents is not None][bool(federation)],
         "input": {
             **{name: source[name] for name in (
                 "mode", "graph", "catalogue", "settings", "waivers", "results",
@@ -86,6 +112,8 @@ def generation_proof(normalized, *, generator_version, assets=(), templates=()):
             "templates": [file.wire() for file in sorted(templates, key=lambda row: row.path)],
         },
     }
+    if documents is not None:
+        proof["input"]["documents"] = proof_documents(documents)
     validate_proof(proof)
     raw = render_json(proof)
     return proof, raw, sha256(raw).hexdigest()
@@ -110,8 +138,10 @@ def manifest_for_proof(proof, entries):
         ownership["project_key"] = {"project": project, "source": sources[0]["key"]} if (
             project is not None and sources
         ) else None
+    documents = semantic.get("documents")
+    manifest_version, schema = MANIFEST_SCHEMAS[bool(federation), documents is not None]
     manifest = {
-        "manifest_version": "0.2" if federation else "0.1", "kind": "reqspindle_portal",
+        "manifest_version": manifest_version, "kind": "reqspindle_portal",
         "generator_version": semantic["generator_version"], "generation_id": generation_id,
         "content_fingerprint": content_fingerprint(rows), "ownership": ownership,
         "provenance": provenance, "inventory": [row.wire() for row in rows],
@@ -119,7 +149,7 @@ def manifest_for_proof(proof, entries):
     }
     if federation:
         manifest["context"] = federation["context"]
-        FEDERATION_MANIFEST_SCHEMA.validate(manifest)
-    else:
-        MANIFEST_SCHEMA.validate(manifest)
+    if documents is not None:
+        manifest["documents"] = documents["files"]
+    schema.validate(manifest)
     return manifest

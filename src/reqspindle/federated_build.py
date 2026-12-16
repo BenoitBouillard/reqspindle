@@ -9,13 +9,14 @@ from pathlib import Path
 from . import filesystem as fs
 from .build_result import diagnostic
 from .configuration import CONFIG_PATH
+from .documents import evaluate_federation, normalized as normalized_documents
 from .federated_graph import evaluate_graph
 from .federation import collect_federation
 from .git_source import git_binding, verify_observations
 from .portal.canonical import freeze
 from .portal.destination import UnsafeDestination
-from .portal.input import validate_graph
-from .portal.media import MediaBudget, collect as collect_media
+from .portal.input import validate_documents, validate_graph
+from .portal.media import MediaBudget, collect as collect_media, committed_paths
 from .portal.options import PortalOverrides, resolve_portal_options
 from .portal.output import generate, open_output
 from .report import Problem, render_json
@@ -24,9 +25,10 @@ from .rules import catalogue
 from .schema import portal_schema, validator
 
 NORMALIZED = validator(portal_schema("normalized-input-3"))
+DOCUMENT_NORMALIZED = validator(portal_schema("normalized-input-5"))
 
 
-def normalized_input(snapshot, report, exit_code, settings, source_options, resources):
+def normalized_input(snapshot, report, exit_code, settings, source_options, resources, documents=None):
     local = report["context"] == "federated-source"
     graph = (snapshot.federation.observed_graph if local and report["integrity"] == "valid"
              else report["graph"])
@@ -47,11 +49,11 @@ def normalized_input(snapshot, report, exit_code, settings, source_options, reso
         for ordinal, item in enumerate(report["diagnostics"])
     ]
     data = {
-        "input_version": 3, "mode": "engineering" if graph is not None else "diagnostic_only",
+        "input_version": 3 if documents is None else 5, "mode": "engineering" if graph is not None else "diagnostic_only",
         "evaluation": validation, "qualified_restitution": True,
         "provenance": {"project": report["project"], "project_id": settings["project_id"]["value"],
                        "sources": report["sources"], "cleanliness": cleanliness},
-        "graph": graph, "catalogue": catalogue(federated=True),
+        "graph": graph, "catalogue": catalogue(federated=True, documents=documents is not None),
         "settings": None, "waivers": None, "results": None, "waiver_usage": None,
         "diagnostics": report["diagnostics"], "diagnostic_scope": scope,
         "coverage": coverage, "coverage_policy": (
@@ -67,9 +69,17 @@ def normalized_input(snapshot, report, exit_code, settings, source_options, reso
             "context", "collection_complete", "dependencies", "edge_states", "observed_edges",
         )}},
     }
-    NORMALIZED.validate(data)
+    if documents is None:
+        NORMALIZED.validate(data)
+    else:
+        data["documents"] = documents
+        DOCUMENT_NORMALIZED.validate(data)
     if graph is not None:
         validate_graph(graph)
+        if documents is not None:
+            validate_documents(documents, graph["artifacts"])
+    elif documents is not None:
+        raise ValueError("Document facts require an engineering graph")
     return freeze(data)
 
 
@@ -144,6 +154,7 @@ def build_federation(request, state, root, run, common, settings, stack):
     try:
         bindings = collect_federation(root, common, run, stack)
         evaluate_graph(run)
+        evaluate_federation(run, bindings)
     except Problem as exc:
         run.add(str(exc), {"source": None, "path": exc.path or CONFIG_PATH})
         state["validation_exit"], state["report"] = validation_report(run.snapshot())
@@ -179,21 +190,30 @@ def build_federation(request, state, root, run, common, settings, stack):
             rows.setdefault(entry["location"]["source"], []).append(entry)
     budget = MediaBudget()
     media, resources = {}, []
+    facts = snapshot.documents if graph is not None else None
+    committed = set()
     try:
         for source in report["sources"]:
             key = source["key"]
             if key not in rows or key not in options:
                 continue
             binding = bindings[key]
+            files = [item for (owner, _), item in sorted((facts.files if facts else {}).items())
+                     if owner == key]
             binding.check()
             rendered, inventory = collect_media(
                 binding.root, {"graph": {"artifacts": rows[key]}, "sources": [source]},
                 options[key]["resources"], budget=budget,
+                documents=[(item.path, item.text) for item in files],
             )
+            if source["commit"] is not None:
+                committed.update((key, path) for path in committed_paths(
+                    binding.root, source["commit"], {item.path: item.text.encode("utf-8") for item in files}))
             binding.check()
             media.update({(key, path): item for path, item in rendered.items()})
             resources.extend(inventory)
-        normalized = normalized_input(snapshot, report, code, settings, options, resources)
+        documents = None if facts is None else normalized_documents(facts, committed)
+        normalized = normalized_input(snapshot, report, code, settings, options, resources, documents)
         return generate(output, normalized, media=media)
     except (OSError, ValueError, Problem):
         state["portal"].append(diagnostic("GENERATION_FAILED"))

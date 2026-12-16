@@ -71,4 +71,6 @@ def generate(writer, normalized, *, media=None):
     verified = verify_staged_inventory(writer.directory, proof, entries)
     return VerifiedGeneration(normalized["mode"], verified.content_fingerprint, verified.manifest_digest,
                               all(item.get("resource", {}).get("provenance") == "committed_match"
-                                  for item in normalized["resources"] if item["status"] == "included"))
+                                  for item in normalized["resources"] if item["status"] == "included"),
+                              all(row["provenance"] == "committed_match"
+                                  for row in normalized.get("documents", {}).get("files", ())))

@@ -4,7 +4,7 @@ from hashlib import sha256
 
 from ..report import render_json
 from ..schema import portal_schema, validator
-from .identity import FEDERATION_DOMAIN
+from .identity import DOCUMENT_DOMAIN, FEDERATED_DOCUMENT_DOMAIN, FEDERATION_DOMAIN, GENERATION_DOMAIN
 from .trace_data import write_trace
 
 SHARD_TARGET = 256 * 1024
@@ -13,16 +13,32 @@ BOOTSTRAP_LIMIT = 8 * 1024 * 1024
 ASSEMBLY_LIMIT = 64 * 1024 * 1024
 PART_SIZE = 1024 * 1024
 SCHEMAS = {revision: validator(portal_schema(f"portal-data-{revision}"))
-           for revision in ("0.1", "0.2", "0.3")}
+           for revision in ("0.1", "0.2", "0.3", "0.4", "0.5")}
 SCHEMA = SCHEMAS["0.2"]
+REVISIONS = {GENERATION_DOMAIN: "0.2", FEDERATION_DOMAIN: "0.3",
+             DOCUMENT_DOMAIN: "0.4", FEDERATED_DOCUMENT_DOMAIN: "0.5"}
 
 
-def write_portal_data(proof, generation, sink):
+def document_key(row):
+    return f'{row["source"]}:{row["path"]}'
+
+
+def document_rows(proof, texts):
+    """Searchable document rows in proof order; text is bound by the proof digest."""
+    from ..documents import title_of
+
+    return [{"source": row["source"], "path": row["path"],
+             "title": title_of(texts[row["source"], row["path"]], row["path"]),
+             "text": texts[row["source"], row["path"]]}
+            for row in proof["input"].get("documents", {}).get("files", ())]
+
+
+def write_portal_data(proof, generation, sink, texts=None):
     """Emit the available populations and a digest-addressed directory."""
     if sha256(render_json(proof)).hexdigest() != generation:
         raise ValueError("Portal data must bind to the exact generation proof")
     semantic = proof["input"]
-    revision = "0.3" if proof["domain"] == FEDERATION_DOMAIN else "0.2"
+    revision = REVISIONS[proof["domain"]]
     schema = SCHEMAS[revision]
 
     def wrap(kind, **data):
@@ -89,6 +105,8 @@ def write_portal_data(proof, generation, sink):
         edges = ({"source": entry["record"]["id"], **edge}
                  for entry in graph["artifacts"] for edge in entry["record"].get("relationships", ()))
         directory += partition("adjacency", "tuples", edges)
+    if "documents" in semantic:
+        directory += partition("document", "documents", document_rows(proof, texts or {}), document_key)
     directory.append(emit(wrap("rule", catalogue=semantic["catalogue"],
                                settings=semantic["settings"], results=semantic["results"])))
     if semantic["waivers"] is not None:
