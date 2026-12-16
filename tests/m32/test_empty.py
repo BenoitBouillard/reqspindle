@@ -50,7 +50,8 @@ def test_discovery_successor(project_factory):
     (project / ".gitignore").write_bytes(b"ignored.yaml\n")
     (project / "artifacts/ignored.yaml").write_bytes(b"not valid: [")
     (project / "artifacts/UPPER.YAML").write_bytes(b"not valid: [")
-    (project / "artifacts/use-cases.yaml").rename(project / "artifacts/Use-Cases.yaml")
+    # git mv records the case-only rename on case-insensitive file systems too (core.ignorecase).
+    git(project, "mv", "artifacts/use-cases.yaml", "artifacts/Use-Cases.yaml")
     commit(project)
     report = validate(project, 0)
     assert report["summary"]["files"] == report["summary"]["artifacts"] == 2

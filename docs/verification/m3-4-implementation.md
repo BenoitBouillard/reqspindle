@@ -117,6 +117,33 @@ adba31b56b5aed9b49c1da5c359e189e38455474e28346b7350b03636c3d8ca3  owner-step2-va
 c12fc9e6db369407b51ba34819336b317f4db4f8d6c51d87552acabe5420e00d  owner-step3-validate.json
 ```
 
+## RSP-TST-203 and RSP-TST-206 fixture correction
+
+On owner request after the TST-332 execution, the two failures recorded above
+as pre-existing were investigated. Both come from test fixtures that assumed a
+case-sensitive file system. The product behaves as specified on macOS APFS
+(case-insensitive). No acceptance criterion or product code changed.
+
+- `tests/m32/test_empty.py::test_discovery_successor` (RSP-TST-203) renamed
+  `use-cases.yaml` to `Use-Cases.yaml` with a plain file rename. With Git's
+  default `core.ignorecase=true` on macOS the commit kept `use-cases.yaml`.
+  ReqSpindle inspects Git with `core.ignorecase=false`
+  (`src/reqspindle/git_source.py`) and correctly reported the source `dirty`:
+  the committed path differs from the file on disk. The fixture now renames
+  with `git mv`, which records the case-only rename on any file system.
+- `tests/m32/test_next_id.py::test_206_git_independence_and_nested_marker`
+  (RSP-TST-206) created `inputs/ignored.YAML` and later wrote
+  `inputs/ignored.yaml`. On a case-insensitive file system both names are the
+  same file, which keeps its upper-case name, so the case-sensitive include
+  `inputs/ignored.yaml` correctly matched nothing. The upper-case-extension
+  fixture is now `inputs/upper.YAML`; the case it checks is unchanged.
+
+Result on the same environment with the installed candidate wheel:
+`.venv/bin/python -m pytest -q -rfs tests/m32` gave 125 passed and 3 skipped
+(two Windows-only, one optional v0.3.1 reference interpreter), with both nodes
+passing. Statements above that describe these two failures as pre-existing
+describe the earlier revisions and are superseded from this commit on.
+
 Design: [architecture](../architecture/m3-4-documents.md),
 [ADR-014](../decisions/adr-014-engineering-documents.md),
 [implementation plan](../planning/m3-4-implementation-plan.md).

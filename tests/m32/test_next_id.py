@@ -144,7 +144,8 @@ def test_206_git_independence_and_nested_marker(project, monkeypatch):
     assert cli(project).stdout == before.stdout
     bundle(project, "DEMO-REQ-999", path="inputs/.GiT/history.yaml")
     bundle(project, "DEMO-REQ-999", path="inputs/ignored.txt")
-    bundle(project, "DEMO-REQ-999", path="inputs/ignored.YAML")
+    # Distinct base name: on a case-insensitive file system ignored.YAML would alias the later ignored.yaml.
+    bundle(project, "DEMO-REQ-999", path="inputs/upper.YAML")
     after = cli(project)
     assert before.returncode == after.returncode == 0
     assert before.stdout == after.stdout
