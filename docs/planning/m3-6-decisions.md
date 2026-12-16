@@ -73,3 +73,11 @@ Given on 2026-12-16 after independent review of candidate `27ee43a`. These decis
 | M3.6-A5 | Preserve authored document structure. Suppress the redundant title heading only when it is a genuine leading heading; when authored content precedes the first heading, keep it in place. Preserve inline links, formatting, heading hierarchy and deterministic anchors. | Decided |
 
 No owner arbitration is currently open. Interpretation applied under A5, for confirmation at G1: a title heading that stays in place also stays in Contents.
+
+### Attributable owner approval — A5
+
+2026-12-16, 14:21 (Europe/Paris), in the independent review conversation for candidate `27ee43aff05d2088cdbdbca524daf72c9c504138`:
+
+> For M3.6 A5, I approve preserving authored document structure and suppressing the repeated title only for a leading title heading. This resolves A5 only and does not constitute G1/G2 approval.
+
+This statement resolves A5 only. It does not approve the combined G1/G2 gate or authorize implementation, integration, release or publication. The Contents interpretation above remains subject to confirmation at G1; closure of F-03 requires independent review of the aligned specification and design.
