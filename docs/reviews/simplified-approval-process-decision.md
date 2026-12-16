@@ -29,3 +29,19 @@ Compare the candidate and baseline diagnostic identities, artifact and relations
 - Correction: `AGENTS.md` no longer applies the new process "from M3.1 onward", which contradicted its transition clause.
 - Limitations: links to documents not selected as Project Documents (engineering conventions, M4 amendments) show as unavailable in the portal. The test suite was not run; no tested input changed. The manual `m2.yml` workflow expects report version 0.2 and rejects both parent and candidate reports.
 - Not performed: independent engineering review, integration, release or publication.
+
+## Independent review and G3 owner acceptance
+
+2026-12-16. The independent engineering review of candidate `3f51bf6e6ce12416031ea06be0e278158d495cdc`, tree `1cc88edb1ec6f30dcc67e6e6a8c6dc2dcfda5d85`, against base `ca4dc19d1c72c2473f9f0795de4d0adf25bcb010`, concluded READY_FOR_G3 with zero blocking findings and two non-blocking recommendations.
+
+The reviewer inspected the complete candidate diff, both commits, applicable engineering policies, product contracts, configuration schema and recorded validation evidence. The review confirmed preservation of human authority, independent review, lifecycle and traceability discipline, verification obligations, publication authority and product scope. The previous functional and configuration evidence was considered applicable after inspection of the intervening documentation-only correction; it does not establish exact final portal payload or provenance. The reviewer did not repeat executable or browser verification; the runtime regression suite was not executed.
+
+Non-blocking dispositions:
+- NB-01: unavailable links to unselected Markdown documents — deferred by the owner.
+- NB-02: historical manual m2.yml workflow expects report version 0.2 — pre-existing issue, deferred for separate treatment if still used.
+
+The project owner explicitly approved the revision-bound G3 request on 2026-12-16, responding “J’approuve”. This accepts the simplified engineering process, recorded validation and independent review, defers NB-01 and NB-02, authorizes integration into main, and authorizes application to current and future work without reopening prior approvals or widening existing authorizations.
+
+No new product release or official portal publication is authorized. Publication requires a separate explicit authorization after verification of the final generated payload under the applicable publication contract. No product artifact status changes are involved.
+
+The acceptance record is appended without changing the reviewed process or any collected engineering artifact or selected Project Document. Integration is authorized as a fast-forward from the reviewed base, including this approval record.
