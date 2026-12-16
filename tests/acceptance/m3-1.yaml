@@ -158,9 +158,9 @@ artifacts:
     level: acceptance
     description: "M3.1 I3: Catalogue visual usability"
     steps:
-      - "Inspect desktop and narrow tables in Chrome with system themes and keyboard navigation. Exercise pagination and artifact links. Check for duplicate lists, external requests and persistent state."
+      - "Inspect desktop and narrow tables in Chrome with system themes and keyboard navigation. Exercise pagination and artifact links. Check for duplicate lists, external requests and persistent state. Inspect the default lifecycle status presentation in each catalogue, explicitly hide the Status column, reload and reset."
     expected:
-      - "Readable, accessible tables and controls; one visible interactive table; pagination and canonical links remain usable, with applied query/filter scope labeled; no external runtime dependencies; no browser-persisted state other than the presentation preferences permitted by RSP-REQ-355; no inferred coverage or verification status."
+      - "Readable, accessible tables and controls; one visible interactive table; pagination and canonical links remain usable, with applied query/filter scope labeled; no external runtime dependencies; no browser-persisted state other than the presentation preferences permitted by RSP-REQ-355; no inferred coverage or verification status. Lifecycle status is not communicated exclusively by colour in the default presentation. Supplementary lifecycle colour cues may remain without visible status text only where the user explicitly hides the textual status column under RSP-REQ-091. Reset restores the default non-color-only presentation; a test execution's Outcome is not a lifecycle status indicator."
     relationships:
       - {type: verifies, target: RSP-REQ-164}
   - id: RSP-TST-133

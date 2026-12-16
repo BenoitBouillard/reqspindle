@@ -435,7 +435,7 @@ artifacts:
     steps:
       - "Consult representative projects in desktop Chrome, with keyboard, and narrow view; exercise bounded graph/search and record timings."
     expected:
-      - "Readable layout, meaningful labels, visible focus, non-color-only status and text alternatives; explicit limits/omissions, no hidden engineering validity cap; measurements recorded without contractual latency thresholds."
+      - "Readable layout, meaningful labels, visible focus, non-color-only status and text alternatives (the sole exception for status is the explicit user choice permitted by RSP-REQ-091); explicit limits/omissions, no hidden engineering validity cap; measurements recorded without contractual latency thresholds."
     relationships:
       - {type: verifies, target: RSP-REQ-091}
       - {type: verifies, target: RSP-REQ-092}

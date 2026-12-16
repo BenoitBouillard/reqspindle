@@ -265,7 +265,7 @@ artifacts:
     title: "Usable responsive portal"
     status: approved
     milestone: M3
-    description: "ReqSpindle shall provide semantic HTML, keyboard navigation, visible focus, meaningful labels, adequate contrast, non-color-only status, readable responsive layouts, textual graph alternatives during JavaScript-enabled static HTTP consultation. Apply the approved simplified verification policy using Chrome; English UI preserves authored language. No formal WCAG conformance claim or exhaustive physical-device campaign."
+    description: "ReqSpindle shall provide semantic HTML, keyboard navigation, visible focus, meaningful labels, adequate contrast, non-color-only status (subject to the explicit user-choice exception below), readable responsive layouts, textual graph alternatives during JavaScript-enabled static HTTP consultation. Apply the approved simplified verification policy using Chrome; English UI preserves authored language. No formal WCAG conformance claim or exhaustive physical-device campaign. Status information shall not rely exclusively on colour in the default presentation. Users may explicitly hide textual status indicators through configurable column selections while retaining supplementary colour cues. No other exception to the non-color-only status obligation is introduced."
     relationships:
       - {type: addresses, target: RSP-UC-018}
       - {type: allocated_to, target: RSP-CMP-007}
