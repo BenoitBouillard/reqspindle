@@ -178,6 +178,78 @@ separate. Authorization binds the verified payload and the SHA-256 of the exact
 integration configuration bytes. Changing a comment changes those authorization
 bytes even when generated content is identical.
 
+## Engineering documents
+
+Use artifact schema 0.3 to attach repository Markdown documents to any item
+type with the optional `documents` list. Files using 0.1 and 0.2 stay valid
+and unchanged; 0.1, 0.2 and 0.3 files can be mixed in one collection. Schema
+0.3 keeps every 0.2 field, including `implementation_refs`.
+
+```yaml
+schema_version: "0.3"
+artifacts:
+  - id: DEMO-REQ-001
+    type: requirement
+    title: Audit trail
+    status: draft
+    description: The service shall record every configuration change.
+    documents:
+      - ../docs/architecture/audit.md
+      - ../docs/architecture/audit.md#retention-period
+```
+
+Each entry is `PATH` or `PATH#FRAGMENT`. `PATH` is a relative POSIX path to a
+`.md` file, resolved from the directory of the file that declares the item and
+never percent-decoded. It must stay inside the declaring source; absolute
+paths, backslashes, `:`, `?`, control characters, `.git` segments and links
+are refused. Entries must be unique and non-blank. A fragment selects a
+heading with the GitHub convention: lowercase the heading text, drop
+characters other than letters, marks, numbers, `_`, `-` and spaces, and
+replace spaces with `-`; repeated headings get `-1`, `-2`. Fragments are
+percent-decoded UTF-8 and compared exactly, so `#café` and `#caf%C3%A9` both
+select "Café". Only a document named by an item declaration is included; a
+section reference includes the whole document once.
+
+`reqspindle validate` and `reqspindle build` check every reference after a
+valid graph has been established. An unusable reference produces the warning
+`DOCUMENT_REFERENCE_INVALID` with a reason: `invalid`, `outside_source`,
+`unsafe`, `missing`, `limit` or `encoding`. A fragment without a matching
+heading produces `DOCUMENT_SECTION_MISSING`. Both name the item, its file and
+the literal reference. They have fixed warning severity, cannot be configured
+or waived, do not change policy compliance or exit codes, and do not by
+themselves block generation. A malformed `documents` field (not a list,
+blank or repeated entries) remains the structural error
+`ARTIFACT_SCHEMA_INVALID`. An unreadable document after a successful
+existence check is the operational failure `INPUT_UNREADABLE`.
+
+A document may hold at most 1 MiB of UTF-8 without a byte-order mark; a run
+includes at most 1,000 documents and 16 MiB of document text, counted in
+reference order. Documents never create relationships, coverage or
+traceability. In a federated project each reference stays inside the source
+that declares the item; documents of another source are not reachable.
+
+Runs whose items declare `documents` emit successor output versions: report
+0.5 (federated 0.6), build result 0.4 (0.5), generator input 4 (5), portal
+data 0.4 (0.5) and manifest 0.3 (0.4). Other runs keep the released versions.
+
+The portal lists documents under Documents, as a list and as a source and
+directory tree. A document page shows a table of contents, the content with
+linked headings, the declaring items with the selected section, provenance
+and the Markdown source. Item pages list their declared documents in authored
+order and mark unavailable ones with the reason. Document content follows
+the same rules as item Markdown: no raw HTML, Mermaid fences render as
+diagrams, and PNG, JPEG or WebP images resolve relative to the document and
+appear only when listed in `portal.resources.include`. Links to item IDs,
+`#fragment` headings of the same document and relative `.md` links to an
+included document of the same source become portal links; other links stay
+visible as unavailable text, and linked files are never collected.
+Publication eligibility reports `DOCUMENT_NOT_COMMITTED` when an included
+document's bytes do not match the committed revision.
+
+The header search opens the Search page, which finds items and documents by
+title, path, source and text with All, Artifacts and Documents filters. Use
+"Open in artifact catalogue" for artifact facets and sorting.
+
 ## Authored Mermaid diagrams
 
 The portal bundles Mermaid **12.4.1** locally. Put a diagram in a standard
