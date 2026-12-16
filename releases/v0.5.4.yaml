@@ -1,0 +1,13 @@
+schema_version: "0.1"
+artifacts:
+  - id: RSP-REL-007
+    type: release
+    title: ReqSpindle v0.5.4
+    status: draft
+    kind: released
+    product_version: "0.5.4"
+    description: Records the integrated source pin of accepted M3.6 fast-forwarded into main. The annotated v0.5.4 tag identifies the final revision including release preparation. This release record remains draft and carries no typed relationships under the current endpoint vocabulary.
+    sources:
+      - key: reqspindle
+        revision_policy: pinned
+        commit: "c4cb0c39d5cae5bca4ab473fefa073dc69fbe2fd"
