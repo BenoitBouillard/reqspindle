@@ -228,7 +228,9 @@ try {
 
   // Review finding F1: a missing-section declaration keeps a working backlink without a section anchor.
   await page.goto(`${url}/${documentRoute("minimal", "docs/section-only.md")}`);
-  const backlink = page.locator("#referring + ul li");
+  // M3.6 (RSP-REQ-327): declaring items sit in a disclosure that is closed by default.
+  await page.locator("summary:has(#referring)").click();
+  const backlink = page.locator('section[aria-labelledby="referring"] li');
   assert.match(await backlink.innerText(), /DEMO-UC-001 Check the service · Section unavailable: #absent \(section missing\)/u);
   assert.equal(await backlink.getByRole("link").count(), 1);
   await backlink.getByRole("link").click();
