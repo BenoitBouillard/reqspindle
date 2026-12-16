@@ -1,0 +1,71 @@
+{
+ "accepted_m3_4_baseline": {
+  "commit": "39625ba797f1fcf19c53f42f7eb30929a06f5fbc",
+  "artifacts": 633,
+  "added": [
+   "RSP-REL-005"
+  ],
+  "removed": [],
+  "changed_existing": [],
+  "before_diagnostics": [],
+  "after_diagnostics": [],
+  "global_coverage_equal": true,
+  "before_global_coverage": {
+   "assessed": 266,
+   "covered": 266,
+   "percent": "100.00"
+  }
+ },
+ "main_before_integration": {
+  "commit": "b0cc9a4b736365dfd51178e51740b9da275b284a",
+  "artifacts": 614,
+  "added": [
+   "RSP-ADR-014",
+   "RSP-REL-005",
+   "RSP-REQ-345",
+   "RSP-REQ-346",
+   "RSP-REQ-347",
+   "RSP-REQ-348",
+   "RSP-REQ-349",
+   "RSP-REQ-350",
+   "RSP-REQ-351",
+   "RSP-REQ-352",
+   "RSP-REQ-353",
+   "RSP-REQ-354",
+   "RSP-TST-325",
+   "RSP-TST-326",
+   "RSP-TST-327",
+   "RSP-TST-328",
+   "RSP-TST-329",
+   "RSP-TST-330",
+   "RSP-TST-331",
+   "RSP-TST-332"
+  ],
+  "removed": [],
+  "changed_existing": [
+   "RSP-REQ-152",
+   "RSP-REQ-246",
+   "RSP-TST-123",
+   "RSP-TST-232"
+  ],
+  "before_diagnostics": [],
+  "after_diagnostics": [],
+  "global_coverage_equal": false,
+  "before_global_coverage": {
+   "assessed": 256,
+   "covered": 256,
+   "percent": "100.00"
+  }
+ },
+ "release": {
+  "commit": "cb54b28b06a16b69113cd9abff42c8bd26d099a7",
+  "artifacts": 634,
+  "files": 43,
+  "global_coverage": {
+   "assessed": 266,
+   "covered": 266,
+   "uncovered": 0,
+   "percent": "100.00"
+  }
+ }
+}

@@ -1,0 +1,11 @@
+{
+  "status": "built",
+  "commit": "cc8cd1d359ea11d92f65d22ae5ab981da48670fc",
+  "url": "https://api.github.com/repos/BenoitBouillard/reqspindle/pages/builds/1470299754",
+  "created_at": "2026-12-16T05:25:57Z",
+  "updated_at": "2026-12-16T05:26:20Z",
+  "duration": 23543,
+  "error": {
+    "message": null
+  }
+}

@@ -1,0 +1,16 @@
+{
+ "version": "0.5.2",
+ "package_files": 117,
+ "by_extension": {
+  ".py": 48,
+  ".md": 3,
+  ".yaml": 2,
+  ".txt": 4,
+  ".json": 54,
+  ".js": 3,
+  ".svg": 1,
+  ".css": 1,
+  ".html": 1
+ },
+ "source_sdist_wheel_installed_mismatches": []
+}

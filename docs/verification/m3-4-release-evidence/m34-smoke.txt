@@ -1,0 +1,26 @@
+{
+ "passed": [
+  "root: header search (overview, detail, URL-sensitive query)",
+  "root: global results: exact ID/path, filters, reset, unselected term, navigation",
+  "root: artifact catalogue refinement link",
+  "root: document Mermaid controls, keyboard zoom, enlarge, SVG and PNG exports",
+  "root: document Mermaid actions disclosure, source copy, wheel zoom at pointer, narrow icon toolbar",
+  "root: document page: TOC keyboard, direct section URL, valid and invalid Mermaid, image enlarge, unavailable links",
+  "root: tree view keyboard disclosure and navigation",
+  "root: missing-section backlink",
+  "root: narrow viewport without page-level horizontal overflow",
+  "nested: header search (overview, detail, URL-sensitive query)",
+  "nested: global results: exact ID/path, filters, reset, unselected term, navigation",
+  "nested: artifact catalogue refinement link",
+  "nested: document Mermaid controls, keyboard zoom, enlarge, SVG and PNG exports",
+  "nested: document Mermaid actions disclosure, source copy, wheel zoom at pointer, narrow icon toolbar",
+  "nested: document page: TOC keyboard, direct section URL, valid and invalid Mermaid, image enlarge, unavailable links",
+  "nested: tree view keyboard disclosure and navigation",
+  "nested: missing-section backlink",
+  "nested: narrow viewport without page-level horizontal overflow",
+  "federated portal data 0.5: per-source documents, search and confinement",
+  "federated portal data 0.5: sources page, catalogue source filter, rules source selection",
+  "federated traceability source scope with JSON and CSV CLI parity",
+  "no external requests, page errors or browser storage"
+ ]
+}

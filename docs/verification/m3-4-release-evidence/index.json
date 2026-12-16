@@ -1,0 +1,111 @@
+{
+  "authorization_commit": "3e31c3fd229f03a7e8b845505fe346e93f2f58c7",
+  "accepted_implementation_commit": "a426587f0eb29344f40046227a0ab786159a8baa",
+  "accepted_baseline_commit": "39625ba797f1fcf19c53f42f7eb30929a06f5fbc",
+  "main_before_integration": "b0cc9a4b736365dfd51178e51740b9da275b284a",
+  "mermaid_controls_commit": "89d2cf854c278068367ca7ea0fb3950646960653",
+  "integration_merge_commit": "415c9534e27ab65287d7118f125ba4ed4c293912",
+  "release_preparation_commit": "0a5c74e",
+  "release_commit": "cb54b28b06a16b69113cd9abff42c8bd26d099a7",
+  "tag": "v0.5.2",
+  "annotated_tag_object": "44674708266ba81366b7d55122fb545d3706b676",
+  "preserved_work_m5_1": "f1ce5da6426ee6fc574b7a34d5a7aa5a235124db",
+  "bundle_regenerated_from_merged_sources": true,
+  "bundle_byte_reproduced": true,
+  "source_sdist_wheel_installed_bytes_match": true,
+  "wheel_built_from_sdist": true,
+  "tested_and_final_distribution_contents_identical": true,
+  "environment": {
+    "os": "macOS 27.2 arm64",
+    "python": "3.11.7",
+    "git": "2.54.0",
+    "chrome": "159.0.8154.59",
+    "node": "26.15.0",
+    "npm": "11.21.3",
+    "playwright": "1.58.2",
+    "esbuild": "0.27.3"
+  },
+  "release": {
+    "id": 484307013,
+    "url": "https://github.com/BenoitBouillard/reqspindle/releases/tag/v0.5.2",
+    "draft": false,
+    "tag": "v0.5.2",
+    "commit": "cb54b28b06a16b69113cd9abff42c8bd26d099a7",
+    "assets": [
+      {
+        "name": "reqspindle-0.5.2-py3-none-any.whl",
+        "size": 2134532,
+        "digest": "sha256:eb486d56c7c98189e734e7e9e4665daf16f17968b96c13591e4c967fdab481e8",
+        "browser_download_url": "https://github.com/BenoitBouillard/reqspindle/releases/download/v0.5.2/reqspindle-0.5.2-py3-none-any.whl"
+      },
+      {
+        "name": "reqspindle-0.5.2.tar.gz",
+        "size": 2060231,
+        "digest": "sha256:548806e1d8a9f76586b41907846728b072f21e1556ddd0b9d4e3c792cd176449",
+        "browser_download_url": "https://github.com/BenoitBouillard/reqspindle/releases/download/v0.5.2/reqspindle-0.5.2.tar.gz"
+      },
+      {
+        "name": "SHA256SUMS",
+        "size": 190,
+        "digest": "sha256:430aa6602f404c0f22afa9480f31e63db25c3e65a36f96d8da7e846037f44166",
+        "browser_download_url": "https://github.com/BenoitBouillard/reqspindle/releases/download/v0.5.2/SHA256SUMS"
+      }
+    ],
+    "published_at": "2026-12-16T05:25:05Z"
+  },
+  "pages_commit": "cc8cd1d359ea11d92f65d22ae5ab981da48670fc",
+  "pages_parent": "64afaf2d25f8df1e8609e9caae5b838ef2d4ea88",
+  "portal": {
+    "generation_id": "19fac2b5297b69f7343bee2c7f7f2c559cd8ddfaeadd0e99c088bd379ecb4d6e",
+    "content_fingerprint": "ce8db15a36ba299882dc59cc9b27b3d782b3d215c1d8ca10c0ca40e8e39ac72c",
+    "manifest_sha256": "76138aed24b0d00c06b748f4279ba7999f7e6a3401837ecbc727ccc6e611344f",
+    "files": 678
+  },
+  "evidence_sha256": {
+    "SHA256SUMS": "430aa6602f404c0f22afa9480f31e63db25c3e65a36f96d8da7e846037f44166",
+    "build-result.json": "43849135900287cf3ed16f145e6fa62f8c0d339253469157da9a0edf20cf716c",
+    "consultation.json": "624e1cc2746fd15dea0a65940ef9ce0d3212e57a19707d35f6af4579ac268116",
+    "distribution-bytes.json": "b0b45c0075060aa0bf7e41235c876ac8102c08d324b5a4897b66ec8efd267d27",
+    "download-result.json": "724b9f2b44134e1b79423ef14ff10ec28ede0b3fe258704beae76a78cd15ee49",
+    "engineering-delta.json": "6a53569f649ecbd48f7eca71a7c3828b97945d065309ee2d737e2d45efa75e69",
+    "guides.txt": "5c7009bddc4f2e5d56e36ccb481e2af20dd4739be87affa011dd417c19302e76",
+    "lifecycle-smoke.json": "a949b3f8f79ee5f59dbdd90357c9b13e32fe1ff421654278efe2e8dd7e2ff81d",
+    "live-browser.json": "12d75bb78c0aa39fddf74629d88e0e7ac09d77f2d739f76bdf1fca92cf4b36e2",
+    "live-result.json": "f55924b5d142641701c0de57eaedd9780dc6b04f19b841da142bf5c8a1f0634d",
+    "m34-smoke.txt": "c243a1986f4c2af6edef45063ccba0d21f058148599a6215a86a9bbd4e982999",
+    "mermaid-smoke.json": "f760180d68dad617aaa4feb1f0ab3122155d326673a829d6fe73f5530ae25c94",
+    "pages-result.json": "4b77ab15db5559c3171d6c1c246f9d512317ce140ba1bfeab95b42b9036f35fc",
+    "release-result.json": "40be759d2fca0a65fe854c923466f128f90e806aca442a72c7594df2eb7ad634",
+    "standard-browser.json": "f148aff88a1a5810817608ca6f849cc93a50dcad6a2777fb3be25cc444744731",
+    "tests.txt": "d273796b0b7f3e749de7fc8ab88a5606d437084984cedaaa98e5ef0f2a285c14",
+    "validation-summary.json": "ee2576f1bf948410f9c6fe56ce80ca430a4d39d1426c5d025686a58844458433",
+    "verify-live.mjs": "e4e40e03bad6ccf887ebb0e347e780ff3aa04bb5ef20f1d8b856672491856fc8",
+    "verify-portal.mjs": "e877d515db35d26a4e5d5df54771c70e2034a93028442c64e3ad43abbb0b4863"
+  },
+  "commands": [
+    "git merge --no-ff work-m3.4 (on main at b0cc9a4, after owner authorization 3e31c3f); status.css resolved by keeping both blocks",
+    "npm --prefix frontend ci && npm --prefix frontend run typecheck && npm --prefix frontend run build (twice, byte-identical) && npm --prefix frontend run test",
+    ".venv/bin/python -m build --no-isolation --sdist --outdir build/release-v0.5.2/dist",
+    ".venv/bin/python -m build --no-isolation --wheel --outdir \"$PWD/build/release-v0.5.2/dist\" build/release-v0.5.2/sdist/reqspindle-0.5.2",
+    ".venv/bin/python -m pip install --no-deps --force-reinstall build/release-v0.5.2/dist/reqspindle-0.5.2-py3-none-any.whl",
+    ".venv/bin/python -m pytest -q -rfs -p no:cacheprovider tests/m2 tests/m3 tests/m32 tests/m4 tests/m5 tests/m34",
+    ".venv/bin/python -m pytest --basetemp=<scratch>/m34-portals tests/m34/test_documents.py::test_327_328_330_portal_documents tests/m34/test_documents.py::test_325_331_federated_sources",
+    ".venv/bin/reqspindle traceability --project <federated integration> --source first --format json|csv",
+    "CHROME_BIN=\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" node frontend/test/m34-smoke.mjs <standalone> <federated> <cli-first.json> <cli-first.csv>",
+    ".venv/bin/reqspindle build --project /private/tmp/reqspindle-m33-fixture2 --output-dir build/release-v0.5.2/mermaid-portal --require-publishable --format json",
+    "RSP_CONTROL_SCREENSHOTS=build/release-v0.5.2/screenshots node frontend/test/mermaid-smoke.mjs build/release-v0.5.2/mermaid-portal /tmp/m33-cases.json <scratch>/guides/engineering-guide.md",
+    "node frontend/test/mermaid-lifecycle-smoke.mjs build/release-v0.5.2/lifecycle-portal",
+    "RSP_BROWSER_EXECUTABLE=\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" RSP_ACCEPTANCE=1 node frontend/test/portal-smoke.mjs build/release-v0.5.2/standard-portal",
+    ".venv/bin/reqspindle docs --output-dir <scratch>/guides; ... --check",
+    ".venv/bin/reqspindle validate --project <clean clone of cb54b28> --format json (and of 39625ba, b0cc9a4 for identity delta)",
+    ".venv/bin/reqspindle build --project <fresh clone at v0.5.2> --output-dir build/release-v0.5.2/official-portal --require-publishable --format json",
+    ".venv/bin/python scripts/verify_m3_output.py 0 build/release-v0.5.2/official-build.json build/release-v0.5.2/official-portal",
+    "node build/release-v0.5.2/verify-portal.mjs build/release-v0.5.2/portal",
+    "git push --atomic origin main refs/tags/v0.5.2",
+    "python3 <scratch>/rel_actions.py draft; python3 <scratch>/rel_actions.py publish",
+    "python3 <scratch>/rel_downloads.py; shasum -a 256 -c SHA256SUMS",
+    "python3 <scratch>/stage_pages.py; git push origin refs/heads/gh-pages:refs/heads/gh-pages",
+    "python3 <scratch>/wait_pages.py; python3 <scratch>/verify_live.py (all 678 public inventory files)",
+    "node build/release-v0.5.2/verify-live.mjs"
+  ]
+}

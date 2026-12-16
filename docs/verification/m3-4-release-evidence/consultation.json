@@ -1,0 +1,21 @@
+{
+  "browser": "159.0.8154.59",
+  "results": [
+    {
+      "prefix": "/",
+      "catalogueIds": 634,
+      "lifecyclePopulations": "exact across all pages",
+      "sourceRecord": "exact",
+      "theme": "light"
+    },
+    {
+      "prefix": "/nested/release",
+      "catalogueIds": 634,
+      "lifecyclePopulations": "exact across all pages",
+      "sourceRecord": "exact",
+      "theme": "dark"
+    }
+  ],
+  "external": [],
+  "errors": []
+}
