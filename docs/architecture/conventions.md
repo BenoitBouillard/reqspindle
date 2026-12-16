@@ -8,6 +8,8 @@ Lifecycle states are `draft`, `in_review`, `approved` and `obsolete`. Review gat
 
 ### Approval and transition discipline
 
+For ReqSpindle development, apply the [engineering approval process](../engineering-process.md). Its grouped gates change the timing and scope of human decisions, not the artifact lifecycle, approval authority or evidence semantics.
+
 All artifact approvals require explicit, attributable human authorization. An approval may cover a precisely identified group of artifacts and authorize an agent to apply approved review criteria. Record the authorization, reviewed revision, affected artifact IDs and resulting decisions in Git. Passing validation, successful tests or a commit do not independently confer approval.
 
 Before approving an engineering baseline, inspect the lifecycle and semantic consistency of its linked artifacts. Review newly introduced diagnostics and existing unresolved diagnostics. Correct inconsistencies or explicitly document their disposition; do not approve unrelated artifacts solely to eliminate warnings.

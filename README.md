@@ -57,7 +57,7 @@ python -m http.server 8000 --bind 127.0.0.1 --directory build/portal
 
 Open `http://127.0.0.1:8000/`. The catalogue, detail pages and selected diagnostics are available as HTML. Search, filters and graph controls load local assets. The output tree is a standalone artifact. A second build requires another new or empty directory.
 
-For a CI gate, pass `--require-publishable`, capture stdout outside the project, and inspect both the exit code and the build result. Exit 0 means verified generation and a successful requested gate. Exit 1 means a verified local artifact with a rejected gate. Exit 2 means invocation, configuration, generation or result delivery failed. Verify the manifest digest, content fingerprint and inventory before consuming eligible output. The [restricted GitHub Actions rehearsal](.github/workflows/m3-checkpoint.yml) runs the same checks, keeps accepted and rejected review output distinct, and serves the accepted tree at root and nested paths. The official GitHub Pages portal uses verified eligible output generated from the clean release revision. [Official Engineering Portal](https://benoitbouillard.github.io/reqspindle/)
+For a CI gate, pass `--require-publishable`, capture stdout outside the project, and inspect both the exit code and the build result. Exit 0 means verified generation and a successful requested gate. Exit 1 means a verified local artifact with a rejected gate. Exit 2 means invocation, configuration, generation or result delivery failed. Verify the manifest digest, content fingerprint and inventory before consuming eligible output. The [restricted GitHub Actions rehearsal](.github/workflows/m3-checkpoint.yml) runs the same checks, keeps accepted and rejected review output distinct, and serves the accepted tree at root and nested paths. The official GitHub Pages portal uses verified eligible output generated from the clean, explicitly authorized accepted release revision. [Official Engineering Portal](https://benoitbouillard.github.io/reqspindle/)
 
 ## Develop and verify
 
@@ -80,6 +80,8 @@ The [local development guide](docs/local-development.md) covers running the CLI 
 | Baselines | [Baseline definitions](releases/baselines.yaml) |
 
 ## Work with the repository
+
+The [engineering approval process](docs/engineering-process.md), [AI execution policy](docs/ai-execution-policy.md) and [verification execution policy](docs/verification-execution-policy.md) govern ReqSpindle's own development, not projects using the tool. They are selected as Project Documents in the Engineering Portal.
 
 Start with [AGENTS.md](AGENTS.md) and review the affected requirements before proposing implementation changes. The [project configuration](reqspindle.yaml) points to this repository's own artifact directories. [Examples](examples/README.md) include a minimal project and a proposed ApiScale collection layout. They use independent namespaces.
 

@@ -1,6 +1,6 @@
 # Proposed implementation roadmap
 
-The requirement ranges below use the `RSP-REQ-` prefix. Every milestone has a demonstration or acceptance gate. The catalogue is a planning baseline for review.
+The requirement ranges below use the `RSP-REQ-` prefix. Every milestone has a demonstration or acceptance gate. The catalogue is a planning baseline for review. For current and future work, use the [engineering approval process](../engineering-process.md); historical milestone approval records below retain their original meaning.
 
 | Milestone | Objective and applicable requirements | Deliverables | Acceptance gate |
 | --- | --- | --- | --- |

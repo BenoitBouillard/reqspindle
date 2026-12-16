@@ -4,7 +4,7 @@
 - Identify affected requirement and test IDs before implementing a change. Associate new functionality with an existing or proposed requirement and keep the work within the agreed scope.
 - Only the project owner and explicitly designated maintainers approve engineering artifacts and decisions. Agents may propose changes and apply explicitly authorized, scoped approval criteria; record the authorization, reviewed revision, affected IDs and resulting decisions in Git before applying approval status changes. ADR acceptance requires both `approved` and `accepted`. Do not infer approval from a commit, push, validation or passing test.
 - Propose changes to approved artifacts as reviewable revisions. Normative changes to approved requirements require renewed human approval. Keep intentionally deferred artifacts in draft and document their deferral. Approval of an actor, component or interface does not authorize future implementation scope.
-- For each milestone, record the applicable human specification approval and implementation authorization as separate gates from implementation and verification.
+- Follow the [engineering approval process](docs/engineering-process.md): G1 specification approval, G2 design approval and implementation authorization, G3 implementation acceptance and integration authorization. Combine or omit inapplicable gates only within the documented tailoring rules; never infer authorization or bypass applicable review and verification. Explicit release and official publication authorization remains mandatory.
 - Never reuse an artifact ID. Preserve complete obsolete records and relevant references. When replacement is required, approve the successor before or in the same commit as obsolescence; document applicability limits and review incoming links.
 - Maintain typed requirement-to-test traceability whenever you create, change or retire tests. Keep definition approval, implementation and execution evidence distinct; preserve unaffected regression obligations. Risk approval does not establish mitigation effectiveness or residual risk acceptance.
 - Before baseline approval, review lifecycle and semantic consistency of linked artifacts. Compare diagnostics by stable identity, not counts alone, and resolve or explicitly disposition outstanding findings. Never approve unrelated artifacts or weaken policies solely to suppress warnings. Follow the [engineering conventions](docs/architecture/conventions.md).
@@ -27,7 +27,7 @@
 
 ## Execution policies
 
-- Follow [AI execution policy](docs/ai-execution-policy.md) and [Verification execution policy](docs/verification-execution-policy.md) from M3.1 onward.
+- Follow the [engineering approval process](docs/engineering-process.md), [AI execution policy](docs/ai-execution-policy.md) and [Verification execution policy](docs/verification-execution-policy.md) from M3.1 onward.
 - Prefer targeted reads, deterministic checks and concise evidence-based reports. Do not repeat valid verification solely because a new agent performs a review.
 - Use one suitable test environment: local (existing venv and Chrome), otherwise Codex cloud, otherwise single Linux/Python GitHub Actions fallback. Preserve explicit approved verification obligations and report any conflict before changing them.
 

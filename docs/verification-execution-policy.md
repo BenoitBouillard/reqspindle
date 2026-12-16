@@ -13,6 +13,8 @@ These are alternatives, not mandatory successive campaigns. Use the fallback for
 
 ## Execution by phase
 
+Apply the [engineering approval process](engineering-process.md). Combining approval requests does not combine definition approval with verification evidence, remove applicable checks or confer publication authority. For tailored changes, record the applicable verification and its rationale; independent review precedes the applicable human acceptance.
+
 | Phase | Default verification |
 | --- | --- |
 | Functional definition | No software tests |

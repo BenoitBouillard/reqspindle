@@ -26,7 +26,9 @@ For verification, assess the latest valid, applicable execution for each eligibl
 
 The initial policy proposes conservative applicability checks. The team still needs to decide how to reuse evidence across unrelated source changes, how to identify acceptable hardware configurations and how to authenticate manual evidence before M7.
 
-## Reduced M3 verification
+## Reduced M3 verification (historical)
+
+The following records the reduced M3 workflow. Subsequent work follows the [engineering approval process](../engineering-process.md); explicit release and publication decisions remain required but may be recorded in the same approval message when their applicable conditions are satisfied.
 
 Use the [23 active acceptance cases](../../tests/acceptance/m3.yaml) carrying milestone M3. Cases without that milestone are outside the current acceptance gate. The original matrix, refinement criteria, budgets and observation registry are historical. See [scope reduction](../planning/m3-scope-reduction.md).
 
