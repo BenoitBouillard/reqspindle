@@ -438,3 +438,35 @@ def test_332_guide_example(project_factory, tmp_path):
                   "DOCUMENT_REFERENCE_INVALID", "artifact_id: null", "#fragment", "1 MiB", "report 0.7",
                   "DOCUMENT_NOT_COMMITTED", "portal.resources.include", "no migration"):
         assert token in section, token
+
+
+# RSP-TST-331: the official federated publication verifier accepts the project tier and keeps its gates.
+def test_331_federated_publication_gate(project_factory, tmp_path):
+    from contextlib import ExitStack
+
+    from reqspindle import filesystem as fs
+    from reqspindle.portal.publication import AcceptedBaseline, PublicationAuthorization, verify_federated_publication
+
+    source(tmp_path, project_factory, "first", "0.5", documents=["docs/guide.md"])
+    source(tmp_path, project_factory, "second", "0.4", item_documents=["../docs/guide.md"])
+    integration = tmp_path / "integration"
+    integration.mkdir()
+    (integration / "reqspindle.yaml").write_text(yaml.safe_dump({
+        "config_version": "0.5", "context": "federated-project", "project": "Federated",
+        "sources": {"first": "../first", "second": "../second"}}))
+    out = tmp_path / "stage"
+    result = run("build", integration, "--output-dir", str(out), "--require-publishable")
+    assert (result["build_version"], result["publication"]["eligible"]) == ("0.7", True)
+    manifest = json.loads((out / "manifest.json").read_bytes())
+    acceptance = AcceptedBaseline(manifest["generation_id"], result["generation"]["manifest_digest"])
+    authorization = PublicationAuthorization(
+        acceptance, result["federation_config_sha256"], result["tool_version"],
+        tuple((row["key"], row["commit"], row["branch"], row["workspace"]) for row in result["sources"]),
+        (), "test audience", "test destination")
+    with ExitStack() as stack:
+        stage, config = fs.anchor_directory(out, stack), fs.anchor_directory(integration, stack)
+        verify_federated_publication(stage, config, result, acceptance, authorization,
+                                     audience="test audience", destination="test destination")
+        with pytest.raises(ValueError, match="federated proof"):
+            verify_federated_publication(stage, config, dict(result, build_version="0.5"), acceptance, authorization,
+                                         audience="test audience", destination="test destination")
