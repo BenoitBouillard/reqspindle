@@ -410,3 +410,31 @@ def test_325_327_331_federation(project_factory, tmp_path):
     forbidden = yaml.safe_load((integration / "reqspindle.yaml").read_text())
     (integration / "reqspindle.yaml").write_text(yaml.safe_dump(dict(forbidden, documents=["docs/guide.md"])))
     assert codes(run("validate", integration, code=1)) == ["CONFIG_INVALID"]
+
+
+# RSP-TST-332 (automated part): the installed guide's project-document example works without an item.
+def test_332_guide_example(project_factory, tmp_path):
+    from importlib.resources import files
+
+    guide = files("reqspindle").joinpath("guides", "engineering-guide.md").read_text(encoding="utf-8")
+    section = guide.split("## Project documents", 1)[1].split("\n## ", 1)[0]
+    example = yaml.safe_load(section.split("```yaml\n", 1)[1].split("```", 1)[0])
+    project = project_factory(committed=False)
+    (project / "artifacts/health-check.md").unlink()
+    (project / "reqspindle.yaml").write_text(yaml.safe_dump(example))
+    (project / "docs").mkdir()
+    for name in example["documents"]:
+        (project / name).write_text(f"# {Path(name).stem.replace('-', ' ').capitalize()}\n")
+    commit(project)
+    report = run("validate", project)
+    assert report["report_version"] == "0.7" and document_warnings(report) == []
+    assert all("documents" not in entry["record"] for entry in report["graph"]["artifacts"])
+    out = tmp_path / "portal"
+    run("build", project, "--output-dir", str(out))
+    overview = (out / "index.html").read_text()
+    for name in example["documents"]:
+        assert Path(route_for_document("demo", name)).name in overview
+    for token in ('config_version: "0.5"', "federated-source", "federated-project", "CONFIG_INVALID",
+                  "DOCUMENT_REFERENCE_INVALID", "artifact_id: null", "#fragment", "1 MiB", "report 0.7",
+                  "DOCUMENT_NOT_COMMITTED", "portal.resources.include", "no migration"):
+        assert token in section, token

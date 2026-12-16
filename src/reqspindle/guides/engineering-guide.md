@@ -260,6 +260,64 @@ The header search opens the Search page, which finds items and documents by
 title, path, source and text with All, Artifacts and Documents filters. Use
 "Open in artifact catalogue" for artifact facets and sorting.
 
+## Project documents
+
+Select whole documents for the project, without inventing an item, with a
+`documents` list at the root of the source's own `reqspindle.yaml`. The list
+needs configuration version 0.5 with an explicit `context` of `standalone` or
+`federated-source`; configurations 0.1 to 0.4 keep their contracts and reject
+the key, and existing projects need no migration. Version 0.5 otherwise
+accepts exactly the 0.4 settings.
+
+```yaml
+config_version: "0.5"
+context: standalone
+project: Demo
+sources:
+  - key: demo
+    path: .
+    namespaces: [DEMO]
+    include: [artifacts/*.yaml]
+documents:
+  - docs/engineering-process.md
+  - docs/system-scope.md
+```
+
+Each entry is a path to a `.md` file relative to the repository root, using
+the same rules as item references, without a `#fragment`: a fragment makes
+the entry an invalid target. `..` segments are allowed only while the path
+stays inside the repository. Entries must be unique, non-blank strings; any
+other list shape is the configuration error `CONFIG_INVALID`. There is no
+globbing, recursion or title, and ordinary links never add documents.
+
+In a federation, each source declares its own documents in its
+`federated-source` configuration; a `federated-project` integration
+configuration (0.4 or 0.5) cannot contain the key. Sources using 0.4 and 0.5
+can be mixed. A source can only select its own files.
+
+A document selected by the configuration and by items is included once, and
+item pages, backlinks and section scopes stay as declared. Both mechanisms
+share the 1 MiB, 1,000-document and 16 MiB limits, counted first over
+configuration entries in source order, then over item references.
+Unusable entries produce `DOCUMENT_REFERENCE_INVALID` with the same reasons
+and fixed, non-configurable, non-waivable warning severity. They are located
+at the source's `reqspindle.yaml` and carry `artifact_id: null` and the
+literal `reference`.
+
+Runs whose configurations contain `documents`, even an empty list, emit
+report 0.7 (federated 0.8), build result 0.6 (0.7), generator input 6 (7),
+generation proof v6 (v7) and portal data 0.6 (0.7); manifests stay 0.3
+(0.4). Runs without the key keep the versions above.
+
+The overview shows a Project documents section, grouped by source in a
+federation, with a link to each available document and the unavailable
+entries without links. It is hidden when no entry is declared and never lists
+documents selected only by items. Project documents appear in the Documents
+catalogue and the Search page, and their pages are marked "Project document".
+Rendering, image authorization through the source's
+`portal.resources.include`, provenance and `DOCUMENT_NOT_COMMITTED` apply
+unchanged.
+
 ## Authored Mermaid diagrams
 
 The portal bundles Mermaid **12.4.1** locally. Put a diagram in a standard
