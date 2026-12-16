@@ -1,0 +1,116 @@
+# M3.6 — Preliminary design, implementation and verification plan
+
+Status: draft for independent review. No implementation is authorized. [Decisions](m3-6-decisions.md) · [Amendments](m3-6-specification-amendments.md) · [Table feasibility](../verification/m3-6-table-feasibility.md)
+
+## Engineering impact
+
+| Area | Requirements | Test cases | Change |
+| --- | --- | --- | --- |
+| Artifact detail | REQ-167 (amend); REQ-071, 125, 168, 169 (unchanged) | TST-135 (amend); TST-136 | Full-width flow |
+| Documents | REQ-349 (amend); REQ-348, 350, 351, 353, 354 (unchanged) | TST-327 (amend); TST-326, 328, 330, 332 | Disclosures, title once |
+| Markdown tables | REQ-170 (amend); REQ-088, 353 (unchanged) | TST-137 (amend) | Wrapping contract |
+| Shell | REQ-153 (amend); REQ-091, 150, 151, 154 (unchanged) | TST-124 (amend); TST-060, 122 | Compact mode |
+| Preferences | REQ-355 (new); REQ-119, 159, 161, 164, 185, 352 (amend) | TST-333 (new); TST-038, 123, 128, 129, 132, 140, 142, 146, 329 (amend) | Narrow storage exception |
+
+Unchanged on purpose: REQ-070, 074, 178 and 184 exclude persisting search, exploration or personal data, which REQ-355 also excludes. REQ-179 governs the visualization dependency, not the shell. REQ-152 only says storage is not required. Draft requirements of the deferred workspace are untouched.
+
+The amended set and the two new artifacts were applied to a temporary clone: validation reports 637 artifacts, 0 errors, 0 warnings. The baseline reports 635 and no diagnostics.
+
+**Architecture and documents**
+
+- `docs/architecture/m3-4-documents.md`: the document page description changes (layout, and the leading title heading is not repeated; heading shift adjusts so no level is skipped).
+- `docs/planning/m3-1-portal-ux.md`: its two-column I4 design and "no persistent preferences" statements are historical and superseded for M3.6 scope by this record. Not rewritten.
+- No schema, report, configuration or data format change. No ADR needed. Generation identifiers change as for any template change.
+- M5.1 reconciliation obligations remain.
+
+## Target layout
+
+### Artifact detail
+
+1. Breadcrumb, title.
+2. Header line: ID, type, lifecycle, milestone where applicable, tags, diagnostic summary (`#overview`, `#diagnostics`). "Absent" stays explicit.
+3. Actions.
+4. Diagnostics block, only when there are diagnostics or selection is incomplete.
+5. Description, type-specific fields, references, authored body (`#authored`).
+6. Test coverage, its own section, where applicable.
+7. Documents.
+8. Relationships (`#relationships`).
+9. Closed section "Source and technical details": provenance and links (`#provenance`), image provenance, field availability including inapplicable fields (`#availability`), normalized record and copy action (`#normalized`).
+
+### Document page
+
+1. Breadcrumb, title. The title carries the leading heading's anchor.
+2. Header line: document, project-document mark, source, path, uncommitted warning.
+3. **Contents**, open by default, unnumbered, indented about 1rem per level.
+4. **Declaring items** (with count), closed by default, including project selection and section scope.
+5. Body.
+6. Closed section "Source and provenance": provenance fields, committed links, image provenance, Markdown source.
+
+The title rule applies when the title heading is the first content of the document. Otherwise the heading stays in place and is only omitted from Contents. Following an anchor must reveal its target even inside a closed section.
+
+Content width with current padding: 616 to 944 px at 1280 (about 1128 with compact navigation); 1043 to 1584 px at 1920 (about 1768). Calculated, not rendered.
+
+### Navigation
+
+A toggle in the sidebar; compact rail with icons, visually hidden labels and tooltips; a distinct icon for Traceability (it shares `list-checks` with Requirements). The narrow-screen menu is unchanged. The state is applied by a small local script in the document head, on every page including those without `portal.js`, within the existing CSP.
+
+## Lot A — defect corrections
+
+| Step | Change | Files |
+| --- | --- | --- |
+| A1 | Scoped wrapping; identifier no-wrap in tables | `status.css`, `explorer.ts` |
+| A2 | Short and long word handling in Markdown table cells | `portal/render.py` |
+| A3 | Contents: scope the `nav` rule, remove list numbering, indentation | `status.css` |
+| A4 | Overview panel gap, duplicated Provenance heading, traceability row-header alignment | `status.css`, `status.html`, `static.py` |
+
+Requirements: REQ-160, 170, 349, 154. Tests: TST-137, 129, 327.
+
+## Lot B — enhancements
+
+| Step | Change | Files |
+| --- | --- | --- |
+| B1 | Artifact detail layout | `status.html`, `status.css`, `app.ts` |
+| B2 | Document page layout and single title | `status.html`, `static.py` |
+| B3 | Navigation modes and preference storage | `status.html`, `status.css`, new head script, `static.py` |
+| B4 | Column preferences | `catalogue.ts`, `health-table.ts` |
+| B5 | Engineering Guide statement on stored preferences | `guides/engineering-guide.md` (managed guide, version-matched) |
+
+Lot A precedes Lot B. B1 and B2 are independent; B4 depends on the storage helper from B3.
+
+**Known test updates, not weakening:** storage-empty assertions in `portal-smoke.mjs`, `explorer-smoke.mjs`, `m34-smoke.mjs`, `m35-smoke.mjs` become "only permitted keys"; `m35-smoke.mjs` selects `aside.detail-context`; `m34-smoke.mjs` picks the second Contents link; tests asserting document heading levels may need review.
+
+## Verification strategy
+
+One local environment (macOS, existing virtual environment, Chrome), per the verification policy.
+
+### Before specification approval
+
+Done: table experiments, real-page wrapping sweep, diagram width check, presentation control inventory, amendment validation. Nothing else is judged necessary.
+
+### During implementation
+
+| Subject | Automated | Manual |
+| --- | --- | --- |
+| Artifact detail: information, anchors, copy, diagnostics present, absent and incomplete | Python static tests, smoke | Walkthrough including test case, test execution and release pages |
+| Documents: hierarchy, repeated and numbered headings, title cases, anchors in closed sections | Python, `m34`/`m35` smoke | Walkthrough |
+| Tables and catalogue labels | Renderer unit tests; browser check for split identifiers and page overflow at 390 and 1280 | Spot check |
+| Navigation and preferences | TST-333 browser test including invalid and unavailable storage | Keyboard, focus, accessible names, narrow widths |
+| Shared CSS on other views | Existing smoke tests | Short pass over overview, search, traceability, graph, health pages, in light and dark |
+| Federated Sources view, diagnostic-only portal | `m5` tests and smoke | Toggle and layout check |
+| Mermaid | Existing `mermaid` smoke tests | Full-width display and controls |
+
+Full applicable suite at the end of each lot, or once if both are integrated together. Reuse earlier evidence only for unaffected behavior. Visual walkthroughs for artifact and document pages (including TST-332 walkthrough screenshots) do not carry over. Firefox and Safari are not claimed.
+
+## Gates
+
+Route proposed: simple functional evolution. After independent specification and design review, one combined **G1 + G2** request for both lots; then independent implementation review and **G3**, once or per lot. Release and publication need their own explicit authorization.
+
+## Risks
+
+| Risk | Mitigation |
+| --- | --- |
+| Long unbroken values widen pages after the wrapping change | `break-word`; overflow check across views |
+| Narrow prose column beside identifier columns on phones | Accepted trade-off; table still readable |
+| Stored state from one portal affects another on the same origin | Keys scoped per hosted portal |
+| Navigation flashes before state is applied | Head script, checked in the browser |
+| Information lost in relocation | TST-135 field comparison against the normalized record |
