@@ -22,7 +22,7 @@ const page = new URL(location.href);
 const root = document.documentElement.dataset;
 const panel = document.querySelector<HTMLElement>("#interactive");
 type Data = Awaited<ReturnType<typeof openPortalData>>;
-const federated = (data: Data) => ["0.3", "0.5"].includes(String(data.bootstrap.schema_version));
+const federated = (data: Data) => ["0.3", "0.5", "0.7"].includes(String(data.bootstrap.schema_version));
 
 function object(value: JsonValue | undefined): JsonObject {
   if (!value || typeof value !== "object" || Array.isArray(value) || value instanceof JsonNumber) {

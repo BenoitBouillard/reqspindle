@@ -141,7 +141,7 @@ export async function openPortalData(page: URL, anchor: BootstrapAnchor,
   }
   const raw = await verifiedBytes(url, anchor.size, anchor.sha256, fetcher, signal);
   const declared = object(readJson(raw)).schema_version;
-  if (typeof declared !== "string" || !["0.1", "0.2", "0.3", "0.4", "0.5"].includes(declared)) {
+  if (typeof declared !== "string" || !["0.1", "0.2", "0.3", "0.4", "0.5", "0.6", "0.7"].includes(declared)) {
     throw new TypeError("Unsupported portal version");
   }
   const version: string = declared;
