@@ -146,11 +146,13 @@ def evaluate_context(root, run, stack, *, settings_only=False, sources=(), feder
             raise SourceSelectionError("Select declared --source keys in a federated project.")
         if common.context != "standalone":
             from .federation import collect_federation
+            from .documents import evaluate_federation
             from .federated_graph import evaluate_graph
 
             bindings = collect_federation(root, common, run, stack, settings_only=settings_only)
             if not settings_only:
                 evaluate_graph(run)
+                evaluate_federation(run, bindings)
             return bindings
         run.configuration = resolve_engineering(common)
     except FileNotFoundError:

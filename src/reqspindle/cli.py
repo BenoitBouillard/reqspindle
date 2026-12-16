@@ -174,7 +174,8 @@ def dispatch(options, parser, trace):
     from .restitution import discovery_report, render_m2_text, validation_report
 
     def encode_json(payload):
-        if "context" in payload or payload.get("rules_version") == "0.3":
+        if ("context" in payload or payload.get("rules_version") == "0.3"
+                or payload.get("report_version") == "0.5"):
             return versioned_json(payload)
         return render_json(payload)
 

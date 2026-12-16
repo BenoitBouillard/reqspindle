@@ -51,6 +51,12 @@ FEDERATION_MESSAGES = {
 }
 
 
+DOCUMENT_MESSAGES = {
+    "DOCUMENT_REFERENCE_INVALID": "A declared document reference is not usable.",
+    "DOCUMENT_SECTION_MISSING": "A declared document section does not exist.",
+}
+
+
 class InstalledSchemaError(RuntimeError):
     """The trusted local schema resource could not be loaded."""
 
