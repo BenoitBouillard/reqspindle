@@ -1,0 +1,288 @@
+<!doctype html>
+<html data-mermaid-asset="../assets/1f29e3a75c859e82a511989e95a60fa858ef40f32504269d70eeec3e2bd603f8.js" data-portal-root="../index.html" lang="en" data-tool-version="0.5.4" data-theme="system" data-generation="c057ebcd75ab1a1ba0706cab59aeb6cd897c7d9f5fe3b1b56c88ae67b733549f" data-bootstrap="../portal.json" data-bootstrap-sha256="cb1f7492d6cf9dc9cea1c7680a521ed90951a0904f523610fa9a28a089955582" data-bootstrap-size="2652" data-icons="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg" data-view="artifact" data-artifact-id="RSP-TST-333" data-artifact-type="" data-page-size="50">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; style-src-elem 'self' 'unsafe-inline'; style-src-attr 'unsafe-inline'; img-src 'self' blob:; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'">
+  <title>Presentation preference persistence · ReqSpindle</title>
+  
+  <link rel="stylesheet" href="../assets/6485850d6ba00b07a6e88c0e59094a0efdaac7694db9b4e8cadf98ce7b550574.css">
+  <script src="../assets/c90ea62b383f92b48936ad6fa6934f7ed0b42bbb6628d86b1a5aaa7f205cae41.js"></script>
+  <script type="module" src="../assets/9575f41314bd302101b76cb5e1cc73ceab11eaca0fd6af024485e95c0b182d61.js"></script>
+</head>
+<body>
+  
+  
+  
+  
+  
+  
+  
+  
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="portal-header">
+    <a class="brand" href="../index.html">ReqSpindle</a>
+    <form class="global-search" role="search" aria-label="Project search" method="get" action="../search/index.html">
+      <label class="visually-hidden" for="global-query">Search artifacts and documents</label>
+      <input id="global-query" type="search" name="q" maxlength="4096" placeholder="Search artifacts and documents" autocomplete="off">
+      <button type="submit" class="icon-label"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#search"></use></svg><span>Search</span></button>
+    </form>
+  </header>
+  <div class="portal-layout">
+  <div class="portal-sidebar">
+    <div class="desktop-sidebar">
+      <button type="button" class="nav-toggle icon-label" aria-pressed="false"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#panel-left-close"></use></svg><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#panel-left-open"></use></svg><span>Compact navigation</span></button>
+      
+  <nav class="domain-nav" aria-label="Portal">
+    <h2>Project</h2>
+    <ul>
+      <li><a class="icon-label" href="../index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#layout-dashboard"></use></svg><span>Overview</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#library-big"></use></svg><span>All artifacts</span></a></li>
+    
+      <li><a class="icon-label" href="../documents/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#file-text"></use></svg><span>Documents</span></a></li>
+    </ul>
+  
+    <h2>Engineering</h2>
+    <ul>
+      <li><a class="icon-label" href="../catalogue/actor/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#users"></use></svg><span>Actors</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/use_case/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#workflow"></use></svg><span>Use cases</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/requirement/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#list-checks"></use></svg><span>Requirements</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/component/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#boxes"></use></svg><span>Components</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/interface/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#plug"></use></svg><span>Interfaces</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/decision/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#git-pull-request"></use></svg><span>Decisions</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/risk/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#triangle-exclamation-point"></use></svg><span>Risks</span></a></li>
+    </ul>
+  
+    <h2>Verification</h2>
+    <ul>
+      <li><a class="icon-label" href="../traceability/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#grid-2x2-check"></use></svg><span>Traceability</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/test_case/index.html" aria-current="location"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#clipboard-check"></use></svg><span>Test cases</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/test_execution/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#flask-conical"></use></svg><span>Test executions</span></a></li>
+    </ul>
+  
+    <h2>Exploration</h2>
+    <ul>
+      <li><a class="icon-label" href="../graph/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#network"></use></svg><span>Relationships</span></a></li>
+    
+      <li><a class="icon-label" href="../decomposition/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#list-tree"></use></svg><span>Decomposition</span></a></li>
+    </ul>
+  
+    <h2>Project management</h2>
+    <ul>
+      <li><a class="icon-label" href="../catalogue/release/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#tag"></use></svg><span>Releases</span></a></li>
+    </ul>
+  
+    <h2>Project health</h2>
+    <ul>
+      <li><a class="icon-label" href="../diagnostics/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#activity"></use></svg><span>Diagnostics</span></a></li>
+    
+      <li><a class="icon-label" href="../rules/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#shield-check"></use></svg><span>Rules &amp; policies</span></a></li>
+    
+      <li><a class="icon-label" href="../waivers/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#shield-off"></use></svg><span>Waivers</span></a></li>
+    </ul>
+  </nav>
+  
+    </div>
+    <details class="mobile-sidebar">
+      <summary><span class="icon-label"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#menu"></use></svg><span>Portal navigation</span></span></summary>
+      
+  <nav class="domain-nav" aria-label="Portal">
+    <h2>Project</h2>
+    <ul>
+      <li><a class="icon-label" href="../index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#layout-dashboard"></use></svg><span>Overview</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#library-big"></use></svg><span>All artifacts</span></a></li>
+    
+      <li><a class="icon-label" href="../documents/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#file-text"></use></svg><span>Documents</span></a></li>
+    </ul>
+  
+    <h2>Engineering</h2>
+    <ul>
+      <li><a class="icon-label" href="../catalogue/actor/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#users"></use></svg><span>Actors</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/use_case/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#workflow"></use></svg><span>Use cases</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/requirement/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#list-checks"></use></svg><span>Requirements</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/component/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#boxes"></use></svg><span>Components</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/interface/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#plug"></use></svg><span>Interfaces</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/decision/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#git-pull-request"></use></svg><span>Decisions</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/risk/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#triangle-exclamation-point"></use></svg><span>Risks</span></a></li>
+    </ul>
+  
+    <h2>Verification</h2>
+    <ul>
+      <li><a class="icon-label" href="../traceability/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#grid-2x2-check"></use></svg><span>Traceability</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/test_case/index.html" aria-current="location"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#clipboard-check"></use></svg><span>Test cases</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/test_execution/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#flask-conical"></use></svg><span>Test executions</span></a></li>
+    </ul>
+  
+    <h2>Exploration</h2>
+    <ul>
+      <li><a class="icon-label" href="../graph/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#network"></use></svg><span>Relationships</span></a></li>
+    
+      <li><a class="icon-label" href="../decomposition/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#list-tree"></use></svg><span>Decomposition</span></a></li>
+    </ul>
+  
+    <h2>Project management</h2>
+    <ul>
+      <li><a class="icon-label" href="../catalogue/release/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#tag"></use></svg><span>Releases</span></a></li>
+    </ul>
+  
+    <h2>Project health</h2>
+    <ul>
+      <li><a class="icon-label" href="../diagnostics/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#activity"></use></svg><span>Diagnostics</span></a></li>
+    
+      <li><a class="icon-label" href="../rules/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#shield-check"></use></svg><span>Rules &amp; policies</span></a></li>
+    
+      <li><a class="icon-label" href="../waivers/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#shield-off"></use></svg><span>Waivers</span></a></li>
+    </ul>
+  </nav>
+  
+    </details>
+  </div>
+  <main id="main" tabindex="-1">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol>
+      <li><a href="../index.html">Overview</a></li>
+    
+      <li><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#chevron-right"></use></svg><a href="../catalogue/index.html">All artifacts</a></li>
+    
+      <li><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#chevron-right"></use></svg><a href="../catalogue/test_case/index.html">Test cases</a></li>
+    
+      <li><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#chevron-right"></use></svg><span aria-current="page">RSP-TST-333</span></li>
+    </ol></nav>
+    <h1>Presentation preference persistence</h1>
+    
+    
+    <p id="overview" class="metadata detail-header"><strong class="artifact-identity">RSP-TST-333</strong>
+      · <span>Test case</span>
+      · <span class="lifecycle-badge lifecycle-approved">approved</span>
+      · <span>Milestone: Absent</span>
+      · <span>Tags: M3.6</span>
+      · <a href="#diagnostics">No selected diagnostics</a></p>
+    <div class="detail-actions" aria-label="Artifact actions">
+      <button type="button" class="icon-label" data-copy="id"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#copy"></use></svg><span>Copy ID</span></button>
+      <button type="button" class="icon-label" data-copy="link"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#copy"></use></svg><span>Copy link</span></button>
+      <a class="icon-label" href="../graph/index.html?root=RSP-TST-333"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#network"></use></svg><span>Explore relationships</span></a>
+      <a class="icon-label" href="../traceability/index.html?id=RSP-TST-333"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#grid-2x2-check"></use></svg><span>View traceability scope</span></a>
+      
+      
+    </div>
+    <p id="copy-status" role="status"></p>
+    <div class="artifact-detail">
+      <section class="detail-section detail-diagnostics-section" aria-labelledby="diagnostics">
+        <h2 id="diagnostics">Selected diagnostics</h2>
+        
+        <p>No selected diagnostics for this artifact.</p>
+        
+      </section>
+      <section class="detail-section" aria-labelledby="authored">
+        <h2 id="authored">Description</h2>
+        <p class="description">M3.6 acceptance procedure. Presentation preference persistence.</p>
+        
+    <dl class="detail-fields">
+    
+      <div><dt>Method</dt><dd>automated</dd></div>
+    
+      <div><dt>Level</dt><dd>acceptance</dd></div>
+    
+      <div><dt>Steps</dt><dd><ol><li>With empty browser storage, open the portal and record default navigation mode and columns.</li><li>Change the navigation mode and different optional columns in two catalogues and one project health table; navigate, reload and reopen in a new browser session.</li><li>Rebuild the portal at the same location and reload; open a second portal under a different path of the same origin and change its preferences; return to the first.</li><li>Reset one catalogue and the diagnostics table; then seed malformed, unknown-column and obsolete values; then make storage reads and writes fail.</li><li>After exercising search, filters, sorting, graph and matrix views, inspect local and session storage, cookies, IndexedDB, copied URLs and network requests.</li></ol></dd></div>
+    
+      <div><dt>Expected</dt><dd><ol><li>Defaults apply when nothing is stored.</li><li>Each preference is restored for its own table only; reset restores defaults and discards the stored selection for that table alone; preferences survive regeneration of the same hosted portal, and portals under different paths of the same origin keep independent preferences.</li><li>Invalid values are ignored and pages and controls stay usable without script errors, including when storage is unavailable.</li><li>Storage holds only the permitted presentation preferences; no engineering data, identifiers, queries, filters or results; no request carries preferences; URLs and generated output are unaffected.</li><li>Stored values cannot hide the ID and title columns or essential diagnostic information.</li><li>Reset keeps its existing effect on search and filters in addition to forgetting the column selection.</li></ol></dd></div>
+    
+    </dl>
+  
+        
+        
+        <div class="artifact-markdown"></div>
+      </section>
+      
+      
+      <section class="detail-section" aria-labelledby="relationships">
+        <h2 id="relationships">Relationships</h2>
+        
+        
+        
+        <h3 id="relationships-outgoing-verifies" class="icon-label"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#network"></use></svg><span>Verified requirements</span><span class="relationship-count" aria-label="1 relationships">1</span></h3>
+        <ul class="detail-relationships">
+          
+          <li data-source="RSP-TST-333" data-target="RSP-REQ-355" data-relation="verifies"><a class="relationship-row" href="5f47a7ed6aebc410d73b7efa1125c6f85c9277ef3a5336b305ba187e4d2ee7e9.html" aria-label="RSP-REQ-355 · Local presentation preferences · requirement · approved"><span class="artifact-identity">RSP-REQ-355</span><span>Local presentation preferences</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+          
+        </ul>
+        <details class="relationship-technical"><summary>Relationship details</summary><p>Outgoing · <code>verifies</code></p><ul><li>RSP-TST-333 → RSP-REQ-355</li></ul></details>
+        
+      </section>
+      <details class="detail-section detail-technical">
+        <summary class="icon-label disclosure"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#chevron-right"></use></svg><h2>Source and technical details</h2></summary>
+        <h3 id="provenance">Provenance</h3>
+        <p>reqspindle · <code>tests/acceptance/m3-6.yaml</code></p>
+        
+    <dl class="detail-fields">
+    
+      <div><dt>Source</dt><dd>reqspindle</dd></div>
+    
+      <div><dt>Path</dt><dd>tests/acceptance/m3-6.yaml</dd></div>
+    
+      <div><dt>Revision</dt><dd>6d5e32a244c83a38c06925c6fd126a65521d7d1f</dd></div>
+    
+      <div><dt>Workspace</dt><dd>clean</dd></div>
+    
+    </dl>
+  
+        <ul>
+          <li><a href="../provenance/index.html">Project source provenance</a></li>
+          
+        </ul>
+        
+        <h3 id="availability">Field availability</h3>
+        
+    <dl class="detail-fields">
+    
+      <div><dt>Description</dt><dd>Present</dd></div>
+    
+      <div><dt>Milestone</dt><dd>Absent</dd></div>
+    
+      <div><dt>Markdown</dt><dd>Absent</dd></div>
+    
+      <div><dt>Tags</dt><dd>Present</dd></div>
+    
+      <div><dt>Execution outcome</dt><dd>Inapplicable</dd></div>
+    
+      <div><dt>Policy evaluation</dt><dd>Available</dd></div>
+    
+    </dl>
+  
+        <h3 id="normalized">Normalized record</h3>
+        <pre>{&#34;description&#34;:&#34;M3.6 acceptance procedure. Presentation preference persistence.&#34;,&#34;expected&#34;:[&#34;Defaults apply when nothing is stored.&#34;,&#34;Each preference is restored for its own table only; reset restores defaults and discards the stored selection for that table alone; preferences survive regeneration of the same hosted portal, and portals under different paths of the same origin keep independent preferences.&#34;,&#34;Invalid values are ignored and pages and controls stay usable without script errors, including when storage is unavailable.&#34;,&#34;Storage holds only the permitted presentation preferences; no engineering data, identifiers, queries, filters or results; no request carries preferences; URLs and generated output are unaffected.&#34;,&#34;Stored values cannot hide the ID and title columns or essential diagnostic information.&#34;,&#34;Reset keeps its existing effect on search and filters in addition to forgetting the column selection.&#34;],&#34;id&#34;:&#34;RSP-TST-333&#34;,&#34;level&#34;:&#34;acceptance&#34;,&#34;method&#34;:&#34;automated&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-REQ-355&#34;,&#34;type&#34;:&#34;verifies&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;steps&#34;:[&#34;With empty browser storage, open the portal and record default navigation mode and columns.&#34;,&#34;Change the navigation mode and different optional columns in two catalogues and one project health table; navigate, reload and reopen in a new browser session.&#34;,&#34;Rebuild the portal at the same location and reload; open a second portal under a different path of the same origin and change its preferences; return to the first.&#34;,&#34;Reset one catalogue and the diagnostics table; then seed malformed, unknown-column and obsolete values; then make storage reads and writes fail.&#34;,&#34;After exercising search, filters, sorting, graph and matrix views, inspect local and session storage, cookies, IndexedDB, copied URLs and network requests.&#34;],&#34;tags&#34;:[&#34;M3.6&#34;],&#34;title&#34;:&#34;Presentation preference persistence&#34;,&#34;type&#34;:&#34;test_case&#34;}
+</pre>
+        <button type="button" class="icon-label" data-copy="record"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#copy"></use></svg><span>Copy normalized record</span></button>
+      </details>
+    </div>
+    
+    
+    
+    
+    
+    
+    <footer class="portal-footer">
+      
+      <p class="tool-version">ReqSpindle 0.5.4 · <a href="../third-party-notices.txt">Third-party notices</a></p>
+    </footer>
+  </main>
+  </div>
+</body>
+</html>

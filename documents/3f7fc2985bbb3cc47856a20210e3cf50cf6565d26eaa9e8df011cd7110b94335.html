@@ -1,0 +1,342 @@
+<!doctype html>
+<html data-mermaid-asset="../assets/1f29e3a75c859e82a511989e95a60fa858ef40f32504269d70eeec3e2bd603f8.js" data-portal-root="../index.html" lang="en" data-tool-version="0.5.4" data-theme="system" data-generation="c057ebcd75ab1a1ba0706cab59aeb6cd897c7d9f5fe3b1b56c88ae67b733549f" data-bootstrap="../portal.json" data-bootstrap-sha256="cb1f7492d6cf9dc9cea1c7680a521ed90951a0904f523610fa9a28a089955582" data-bootstrap-size="2652" data-icons="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg" data-view="document" data-artifact-id="" data-artifact-type="" data-page-size="50">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; style-src-elem 'self' 'unsafe-inline'; style-src-attr 'unsafe-inline'; img-src 'self' blob:; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'">
+  <title>Engineering approval process · ReqSpindle</title>
+  
+  <link rel="stylesheet" href="../assets/6485850d6ba00b07a6e88c0e59094a0efdaac7694db9b4e8cadf98ce7b550574.css">
+  <script src="../assets/c90ea62b383f92b48936ad6fa6934f7ed0b42bbb6628d86b1a5aaa7f205cae41.js"></script>
+  <script type="module" src="../assets/9575f41314bd302101b76cb5e1cc73ceab11eaca0fd6af024485e95c0b182d61.js"></script>
+</head>
+<body>
+  
+  
+  
+  
+  
+  
+  
+  
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="portal-header">
+    <a class="brand" href="../index.html">ReqSpindle</a>
+    <form class="global-search" role="search" aria-label="Project search" method="get" action="../search/index.html">
+      <label class="visually-hidden" for="global-query">Search artifacts and documents</label>
+      <input id="global-query" type="search" name="q" maxlength="4096" placeholder="Search artifacts and documents" autocomplete="off">
+      <button type="submit" class="icon-label"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#search"></use></svg><span>Search</span></button>
+    </form>
+  </header>
+  <div class="portal-layout">
+  <div class="portal-sidebar">
+    <div class="desktop-sidebar">
+      <button type="button" class="nav-toggle icon-label" aria-pressed="false"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#panel-left-close"></use></svg><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#panel-left-open"></use></svg><span>Compact navigation</span></button>
+      
+  <nav class="domain-nav" aria-label="Portal">
+    <h2>Project</h2>
+    <ul>
+      <li><a class="icon-label" href="../index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#layout-dashboard"></use></svg><span>Overview</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#library-big"></use></svg><span>All artifacts</span></a></li>
+    
+      <li><a class="icon-label" href="index.html" aria-current="location"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#file-text"></use></svg><span>Documents</span></a></li>
+    </ul>
+  
+    <h2>Engineering</h2>
+    <ul>
+      <li><a class="icon-label" href="../catalogue/actor/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#users"></use></svg><span>Actors</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/use_case/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#workflow"></use></svg><span>Use cases</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/requirement/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#list-checks"></use></svg><span>Requirements</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/component/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#boxes"></use></svg><span>Components</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/interface/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#plug"></use></svg><span>Interfaces</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/decision/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#git-pull-request"></use></svg><span>Decisions</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/risk/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#triangle-exclamation-point"></use></svg><span>Risks</span></a></li>
+    </ul>
+  
+    <h2>Verification</h2>
+    <ul>
+      <li><a class="icon-label" href="../traceability/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#grid-2x2-check"></use></svg><span>Traceability</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/test_case/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#clipboard-check"></use></svg><span>Test cases</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/test_execution/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#flask-conical"></use></svg><span>Test executions</span></a></li>
+    </ul>
+  
+    <h2>Exploration</h2>
+    <ul>
+      <li><a class="icon-label" href="../graph/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#network"></use></svg><span>Relationships</span></a></li>
+    
+      <li><a class="icon-label" href="../decomposition/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#list-tree"></use></svg><span>Decomposition</span></a></li>
+    </ul>
+  
+    <h2>Project management</h2>
+    <ul>
+      <li><a class="icon-label" href="../catalogue/release/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#tag"></use></svg><span>Releases</span></a></li>
+    </ul>
+  
+    <h2>Project health</h2>
+    <ul>
+      <li><a class="icon-label" href="../diagnostics/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#activity"></use></svg><span>Diagnostics</span></a></li>
+    
+      <li><a class="icon-label" href="../rules/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#shield-check"></use></svg><span>Rules &amp; policies</span></a></li>
+    
+      <li><a class="icon-label" href="../waivers/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#shield-off"></use></svg><span>Waivers</span></a></li>
+    </ul>
+  </nav>
+  
+    </div>
+    <details class="mobile-sidebar">
+      <summary><span class="icon-label"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#menu"></use></svg><span>Portal navigation</span></span></summary>
+      
+  <nav class="domain-nav" aria-label="Portal">
+    <h2>Project</h2>
+    <ul>
+      <li><a class="icon-label" href="../index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#layout-dashboard"></use></svg><span>Overview</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#library-big"></use></svg><span>All artifacts</span></a></li>
+    
+      <li><a class="icon-label" href="index.html" aria-current="location"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#file-text"></use></svg><span>Documents</span></a></li>
+    </ul>
+  
+    <h2>Engineering</h2>
+    <ul>
+      <li><a class="icon-label" href="../catalogue/actor/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#users"></use></svg><span>Actors</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/use_case/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#workflow"></use></svg><span>Use cases</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/requirement/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#list-checks"></use></svg><span>Requirements</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/component/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#boxes"></use></svg><span>Components</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/interface/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#plug"></use></svg><span>Interfaces</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/decision/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#git-pull-request"></use></svg><span>Decisions</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/risk/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#triangle-exclamation-point"></use></svg><span>Risks</span></a></li>
+    </ul>
+  
+    <h2>Verification</h2>
+    <ul>
+      <li><a class="icon-label" href="../traceability/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#grid-2x2-check"></use></svg><span>Traceability</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/test_case/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#clipboard-check"></use></svg><span>Test cases</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/test_execution/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#flask-conical"></use></svg><span>Test executions</span></a></li>
+    </ul>
+  
+    <h2>Exploration</h2>
+    <ul>
+      <li><a class="icon-label" href="../graph/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#network"></use></svg><span>Relationships</span></a></li>
+    
+      <li><a class="icon-label" href="../decomposition/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#list-tree"></use></svg><span>Decomposition</span></a></li>
+    </ul>
+  
+    <h2>Project management</h2>
+    <ul>
+      <li><a class="icon-label" href="../catalogue/release/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#tag"></use></svg><span>Releases</span></a></li>
+    </ul>
+  
+    <h2>Project health</h2>
+    <ul>
+      <li><a class="icon-label" href="../diagnostics/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#activity"></use></svg><span>Diagnostics</span></a></li>
+    
+      <li><a class="icon-label" href="../rules/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#shield-check"></use></svg><span>Rules &amp; policies</span></a></li>
+    
+      <li><a class="icon-label" href="../waivers/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#shield-off"></use></svg><span>Waivers</span></a></li>
+    </ul>
+  </nav>
+  
+    </details>
+  </div>
+  <main id="main" tabindex="-1">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol>
+      <li><a href="../index.html">Overview</a></li>
+    
+      <li><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#chevron-right"></use></svg><a href="index.html">Documents</a></li>
+    
+      <li><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#chevron-right"></use></svg><span aria-current="page">Engineering approval process</span></li>
+    </ol></nav>
+    <h1 id="h-engineering-approval-process">Engineering approval process</h1>
+    
+    
+    <p class="metadata"><span class="icon-label"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#file-text"></use></svg><span>Document</span></span> · <span class="project-document">Project document</span> · reqspindle · <code>docs/engineering-process.md</code></p>
+    <div class="artifact-detail document-detail">
+      <details class="detail-section document-section" open>
+        <summary class="icon-label disclosure"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#chevron-right"></use></svg><h2 id="contents">Contents</h2></summary>
+        <nav class="document-contents" aria-labelledby="contents">
+          
+    <ol><li><a href="#h-1-three-ordinary-approval-gates">1. Three ordinary approval gates</a></li><li><a href="#h-2-tailor-to-impact">2. Tailor to impact</a></li><li><a href="#h-3-decision-authority-and-correction-loops">3. Decision authority and correction loops</a></li><li><a href="#h-4-amendments-after-approval">4. Amendments after approval</a></li><li><a href="#h-5-compact-approval-record">5. Compact approval record</a></li><li><a href="#h-6-compatibility-and-transition">6. Compatibility and transition</a></li></ol>
+  
+        </nav>
+      </details>
+      <details class="detail-section document-section">
+        <summary class="icon-label disclosure"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#chevron-right"></use></svg><h2 id="referring">Declaring items <span class="relationship-count">0</span></h2></summary>
+        <section aria-labelledby="referring">
+          
+          <h3 id="project-selection">Project selection</h3>
+          <p>Selected as a project document by <code>reqspindle.yaml</code>.</p>
+          
+          <p>No declaring items.</p>
+        </section>
+      </details>
+      <article class="artifact-markdown document-markdown" aria-label="Document content"><p>Internal working policy for the ReqSpindle development project, approved in principle by the project owner on 2026-12-16. This policy supersedes conflicting internal gate sequencing for subsequent work, without changing product requirements, distributed guides, lifecycle states or historical approval records. Other projects may choose their own process.</p><h2 id="h-1-three-ordinary-approval-gates">1. Three ordinary approval gates</h2><div class="markdown-table" role="region" aria-label="Markdown table" tabindex="0"><table><thead><tr><th>Gate</th><th>Candidate and review</th><th>Human decision</th></tr></thead><tbody><tr><td>G1 <span class="cell-word">—</span> Specification</td><td>Scope, functional decisions, affected <span class="cell-word">actors/use</span> cases, requirements, acceptance definitions, traceability, deterministic validation and independent specification review</td><td>Approve the identified specification and artifact transitions</td></tr><tr><td>G2 <span class="cell-word">—</span> Design and implementation authorization</td><td>Architecture, significant decisions, feasibility where needed, implementation plan, verification obligations and independent design review</td><td>Approve design and explicitly authorize implementation within scope</td></tr><tr><td>G3 <span class="cell-word">—</span> Acceptance and integration</td><td>Implementation, applicable verification, deviations, residual risks, independent implementation review</td><td>Accept the identified candidate and authorize integration</td></tr></tbody></table></div><p>A gate approves an identified scope, not every item in the repository. G1 does not authorize implementation. G2 does not establish implementation completion. G3 does not independently establish that an unexecuted test passed.</p><section class="mermaid-diagram" aria-label="Mermaid diagram"><details class="diagram-source"><summary>Diagram source</summary><pre><code>flowchart TD
+    S[Specification and independent review] --&gt; G1[G1: Owner specification approval]
+    G1 --&gt; D[Design and independent review]
+    D --&gt; G2[G2: Owner design approval and implementation authorization]
+    G2 --&gt; I[Implementation, verification and independent review]
+    I --&gt; G3[G3: Owner acceptance and integration authorization]
+    G3 --&gt; M[Integrate accepted candidate]
+    M --&gt; P[Release or publish only with explicit applicable authorization]
+    classDef gate fill:#dbeafe,stroke:#2563eb,color:#172554
+    class G1,G2,G3 gate
+</code></pre></details></section>
+<p>Release and official publication remain explicit decisions. Include them in G3 only when the request clearly identifies their scope and applicable prerequisites, including accepted release baseline, generator, destination and payload identification where required by the governing publication contract. If exact release or publication evidence is not yet available or changes materially, obtain the remaining authorization before that action. Technical eligibility, a tag or a successful build never confers authority. Preserve the existing official site until an eligible authorized replacement exists.</p><h2 id="h-2-tailor-to-impact">2. Tailor to impact</h2><div class="markdown-table" role="region" aria-label="Markdown table" tabindex="0"><table><thead><tr><th>Change</th><th>Default ordinary gates</th></tr></thead><tbody><tr><td>Documentation, minor correction or <span class="cell-word">visual-only</span> change within existing approved scope</td><td>G3</td></tr><tr><td>Simple functional evolution</td><td>Combined G1 and G2 before implementation; G3</td></tr><tr><td>Complex functional evolution or major architecture change</td><td>G1, G2, G3</td></tr></tbody></table></div><p>Record the selected route and rationale before work. G1 may be omitted only if no new or normatively changed specification needs approval. G2 may be omitted only if no new design approval or implementation authorization is needed beyond the owner&#x27;s existing explicit scoped authorization. Otherwise obtain G2 or an explicit combined authorization before implementation. An apparently minor change must escalate if it changes approved behavior, compatibility, security, acceptance obligations or significant risk. A combined gate must meet all applicable entry criteria and identify every decision being requested.</p><p>For ongoing milestones, retain valid approvals and specific binding obligations. Apply the simplified sequencing to remaining work where compatible; never retroactively expand an existing authorization.</p><h2 id="h-3-decision-authority-and-correction-loops">3. Decision authority and correction loops</h2><p>The owner decides functional scope, significant architecture choices, changes to approved normative contracts, significant residual risks and unresolved material disagreements. Agents may choose routine technical details, organize work and correct non-normative inconsistencies within the authorized scope. Record material choices and rationale without requesting individual approval when covered by that scope.</p><p>ChatGPT normally prepares engineering definitions and conducts independent reviews in a separate context from the author or implementer. Codex normally implements and executes verification. Follow the <a href="50a4608cbf73ca8752257fa68cd331b7141916d7a87d41239189e056e5d108ec.html">AI execution policy</a> and <a href="76f4af6520bc3b1a8401f28d2e307838198612970003c768029e8e4008ddcce4.html">verification execution policy</a>.</p><section class="mermaid-diagram" aria-label="Mermaid diagram"><details class="diagram-source"><summary>Diagram source</summary><pre><code>flowchart TD
+    A[Author or implementer: candidate and evidence] --&gt; R[Independent reviewer]
+    R --&gt; B{Blocking finding?}
+    B --&gt;|No| G[Owner gate]
+    B --&gt;|Yes| E{Within approved scope?}
+    E --&gt;|Yes| C[Targeted correction and checks]
+    C --&gt; R
+    E --&gt;|No| O[Owner arbitration or targeted amendment]
+    O --&gt;|Authorized| C
+</code></pre></details></section>
+<p>Run correction/review loops without further owner intervention when the correction is within scope. The reviewer distinguishes blockers from non-blocking recommendations and retained verification obligations. Reuse earlier evidence only after checking applicability; focus subsequent reviews on open findings and material regressions. If access, verification capability or reviewer independence is missing, report the limitation rather than claim closure. Agents may hand off directly when capabilities support it; otherwise use concise revision-bound handoffs. This policy does not promise autonomous cross-environment communication.</p><h2 id="h-4-amendments-after-approval">4. Amendments after approval</h2><div class="markdown-table" role="region" aria-label="Markdown table" tabindex="0"><table><thead><tr><th>Change</th><th>Required action</th></tr></thead><tbody><tr><td>Typographical correction or clarification with no semantic change</td><td>Record and review impact; no renewed approval</td></tr><tr><td>Implementation defect correction within approved contract</td><td>Targeted verification and independent closure review; no renewed <span class="cell-word">design/specification</span> approval</td></tr><tr><td>Normative change to an approved requirement or acceptance contract</td><td>Explicit targeted human amendment before implementation</td></tr><tr><td>Significant change to approved architecture, scope or risk</td><td>Explicit targeted human amendment before proceeding</td></tr></tbody></table></div><p>Reopen only affected decisions and dependent evidence. Preserve unaffected approvals, regression obligations and historical records. If semantic equivalence is uncertain, escalate rather than silently changing approved meaning. Never weaken a test to make it pass.</p><h2 id="h-5-compact-approval-record">5. Compact approval record</h2><p>Present one request per applicable gate, with:</p><ul><li>milestone, gate(s), exact reviewed candidate Git revision and applicable baseline;</li><li>scoped artifact IDs and decisions, including proposed status transitions and intentional deferrals;</li><li>independent review conclusion, validation/verification evidence references and remaining limitations;</li><li>explicit deviations and significant residual risks requiring acceptance;</li><li>precise actions authorized next, including integration, release and publication only when requested and applicable.</li></ul><p>The owner may reply &quot;I approve&quot; or &quot;J&#x27;approuve&quot; to a single unambiguous, complete request. Preserve the attributable statement and its scope in Git before applying approval status changes or performing authorized actions. Record actual resulting transitions and revision. If the reply is ambiguous or conditional, do not infer missing authorization. A single concise record may cover multiple decisions and link to existing evidence; do not duplicate reports.</p><p>Only the owner or explicitly designated maintainer approves engineering artifacts. The <span class="unavailable-link" title="Link unavailable">engineering conventions (link unavailable)</span> retain the rules for lifecycle, successor artifacts, stable diagnostic identity and evidence. Definition approval, risk acceptance and verification outcomes remain distinct. Preserve all applicable security, functional and verification obligations.</p><h2 id="h-6-compatibility-and-transition">6. Compatibility and transition</h2><p>The 2026-12-13 engineering consistency principles remain intact: explicit human approval, semantic and lifecycle consistency, successor discipline, revision-bound evidence, diagnostic identity comparison and draft deferral. This policy changes the grouping of requests, not those principles. It does not amend RSP-REQ-096, RSP-ADR-011 or any product requirement, test, schema or managed guide. Official publication continues to follow the applicable accepted release and authorization contract.</p><p>Project Documents selection uses released configuration 0.5 with standalone context. It selects these internal policies without creating engineering artifacts or granting MCP retrieval authority. The owning repository&#x27;s artifact includes, namespace and policy severities remain unchanged. Validate the migrated configuration and build a review portal before integration; no publication is implied.</p></article>
+      <details class="detail-section document-section">
+        <summary class="icon-label disclosure"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#chevron-right"></use></svg><h2 id="document-provenance">Source and provenance</h2></summary>
+        
+    <dl class="detail-fields">
+    
+      <div><dt>Source</dt><dd>reqspindle</dd></div>
+    
+      <div><dt>Path</dt><dd>docs/engineering-process.md</dd></div>
+    
+      <div><dt>Revision</dt><dd>6d5e32a244c83a38c06925c6fd126a65521d7d1f</dd></div>
+    
+      <div><dt>Workspace</dt><dd>clean</dd></div>
+    
+      <div><dt>Size</dt><dd>8741 bytes</dd></div>
+    
+      <div><dt>Sha-256</dt><dd>fe356ba2afb8820fb1a8687e28817dd9c168a2d6993a350aaf8b2b955afc6ecd</dd></div>
+    
+      <div><dt>Committed match</dt><dd>Established</dd></div>
+    
+    </dl>
+  
+        
+        
+        <h3 id="markdown-source">Markdown source</h3>
+        <pre># Engineering approval process
+
+Internal working policy for the ReqSpindle development project, approved in principle by the project owner on 2026-12-16. This policy supersedes conflicting internal gate sequencing for subsequent work, without changing product requirements, distributed guides, lifecycle states or historical approval records. Other projects may choose their own process.
+
+## 1. Three ordinary approval gates
+
+| Gate | Candidate and review | Human decision |
+| --- | --- | --- |
+| G1 — Specification | Scope, functional decisions, affected actors/use cases, requirements, acceptance definitions, traceability, deterministic validation and independent specification review | Approve the identified specification and artifact transitions |
+| G2 — Design and implementation authorization | Architecture, significant decisions, feasibility where needed, implementation plan, verification obligations and independent design review | Approve design and explicitly authorize implementation within scope |
+| G3 — Acceptance and integration | Implementation, applicable verification, deviations, residual risks, independent implementation review | Accept the identified candidate and authorize integration |
+
+A gate approves an identified scope, not every item in the repository. G1 does not authorize implementation. G2 does not establish implementation completion. G3 does not independently establish that an unexecuted test passed.
+
+```mermaid
+flowchart TD
+    S[Specification and independent review] --&gt; G1[G1: Owner specification approval]
+    G1 --&gt; D[Design and independent review]
+    D --&gt; G2[G2: Owner design approval and implementation authorization]
+    G2 --&gt; I[Implementation, verification and independent review]
+    I --&gt; G3[G3: Owner acceptance and integration authorization]
+    G3 --&gt; M[Integrate accepted candidate]
+    M --&gt; P[Release or publish only with explicit applicable authorization]
+    classDef gate fill:#dbeafe,stroke:#2563eb,color:#172554
+    class G1,G2,G3 gate
+```
+
+Release and official publication remain explicit decisions. Include them in G3 only when the request clearly identifies their scope and applicable prerequisites, including accepted release baseline, generator, destination and payload identification where required by the governing publication contract. If exact release or publication evidence is not yet available or changes materially, obtain the remaining authorization before that action. Technical eligibility, a tag or a successful build never confers authority. Preserve the existing official site until an eligible authorized replacement exists.
+
+## 2. Tailor to impact
+
+| Change | Default ordinary gates |
+| --- | --- |
+| Documentation, minor correction or visual-only change within existing approved scope | G3 |
+| Simple functional evolution | Combined G1 and G2 before implementation; G3 |
+| Complex functional evolution or major architecture change | G1, G2, G3 |
+
+Record the selected route and rationale before work. G1 may be omitted only if no new or normatively changed specification needs approval. G2 may be omitted only if no new design approval or implementation authorization is needed beyond the owner&#39;s existing explicit scoped authorization. Otherwise obtain G2 or an explicit combined authorization before implementation. An apparently minor change must escalate if it changes approved behavior, compatibility, security, acceptance obligations or significant risk. A combined gate must meet all applicable entry criteria and identify every decision being requested.
+
+For ongoing milestones, retain valid approvals and specific binding obligations. Apply the simplified sequencing to remaining work where compatible; never retroactively expand an existing authorization.
+
+## 3. Decision authority and correction loops
+
+The owner decides functional scope, significant architecture choices, changes to approved normative contracts, significant residual risks and unresolved material disagreements. Agents may choose routine technical details, organize work and correct non-normative inconsistencies within the authorized scope. Record material choices and rationale without requesting individual approval when covered by that scope.
+
+ChatGPT normally prepares engineering definitions and conducts independent reviews in a separate context from the author or implementer. Codex normally implements and executes verification. Follow the [AI execution policy](ai-execution-policy.md) and [verification execution policy](verification-execution-policy.md).
+
+```mermaid
+flowchart TD
+    A[Author or implementer: candidate and evidence] --&gt; R[Independent reviewer]
+    R --&gt; B{Blocking finding?}
+    B --&gt;|No| G[Owner gate]
+    B --&gt;|Yes| E{Within approved scope?}
+    E --&gt;|Yes| C[Targeted correction and checks]
+    C --&gt; R
+    E --&gt;|No| O[Owner arbitration or targeted amendment]
+    O --&gt;|Authorized| C
+```
+
+Run correction/review loops without further owner intervention when the correction is within scope. The reviewer distinguishes blockers from non-blocking recommendations and retained verification obligations. Reuse earlier evidence only after checking applicability; focus subsequent reviews on open findings and material regressions. If access, verification capability or reviewer independence is missing, report the limitation rather than claim closure. Agents may hand off directly when capabilities support it; otherwise use concise revision-bound handoffs. This policy does not promise autonomous cross-environment communication.
+
+## 4. Amendments after approval
+
+| Change | Required action |
+| --- | --- |
+| Typographical correction or clarification with no semantic change | Record and review impact; no renewed approval |
+| Implementation defect correction within approved contract | Targeted verification and independent closure review; no renewed design/specification approval |
+| Normative change to an approved requirement or acceptance contract | Explicit targeted human amendment before implementation |
+| Significant change to approved architecture, scope or risk | Explicit targeted human amendment before proceeding |
+
+Reopen only affected decisions and dependent evidence. Preserve unaffected approvals, regression obligations and historical records. If semantic equivalence is uncertain, escalate rather than silently changing approved meaning. Never weaken a test to make it pass.
+
+## 5. Compact approval record
+
+Present one request per applicable gate, with:
+
+- milestone, gate(s), exact reviewed candidate Git revision and applicable baseline;
+- scoped artifact IDs and decisions, including proposed status transitions and intentional deferrals;
+- independent review conclusion, validation/verification evidence references and remaining limitations;
+- explicit deviations and significant residual risks requiring acceptance;
+- precise actions authorized next, including integration, release and publication only when requested and applicable.
+
+The owner may reply &#34;I approve&#34; or &#34;J&#39;approuve&#34; to a single unambiguous, complete request. Preserve the attributable statement and its scope in Git before applying approval status changes or performing authorized actions. Record actual resulting transitions and revision. If the reply is ambiguous or conditional, do not infer missing authorization. A single concise record may cover multiple decisions and link to existing evidence; do not duplicate reports.
+
+Only the owner or explicitly designated maintainer approves engineering artifacts. The [engineering conventions](architecture/conventions.md) retain the rules for lifecycle, successor artifacts, stable diagnostic identity and evidence. Definition approval, risk acceptance and verification outcomes remain distinct. Preserve all applicable security, functional and verification obligations.
+
+## 6. Compatibility and transition
+
+The 2026-12-13 engineering consistency principles remain intact: explicit human approval, semantic and lifecycle consistency, successor discipline, revision-bound evidence, diagnostic identity comparison and draft deferral. This policy changes the grouping of requests, not those principles. It does not amend RSP-REQ-096, RSP-ADR-011 or any product requirement, test, schema or managed guide. Official publication continues to follow the applicable accepted release and authorization contract.
+
+Project Documents selection uses released configuration 0.5 with standalone context. It selects these internal policies without creating engineering artifacts or granting MCP retrieval authority. The owning repository&#39;s artifact includes, namespace and policy severities remain unchanged. Validate the migrated configuration and build a review portal before integration; no publication is implied.
+</pre>
+      </details>
+    </div>
+    
+    
+    
+    
+    
+    
+    <footer class="portal-footer">
+      
+      <p class="tool-version">ReqSpindle 0.5.4 · <a href="../third-party-notices.txt">Third-party notices</a></p>
+    </footer>
+  </main>
+  </div>
+</body>
+</html>
