@@ -1,7 +1,8 @@
 /**
  * M3.5 browser smoke for project documents (RSP-TST-327, 328, 329, 330).
- * Usage: node m35-smoke.mjs <standalone> [<federated>]
- * Portals are the outputs of tests/m35 test_327_329_330_portal and test_325_327_331_federation.
+ * Usage: node m35-smoke.mjs <standalone> [<federated> [<traceability.json> <traceability.csv>]]
+ * Portals are the outputs of tests/m35 test_327_329_330_portal and test_325_327_331_federation
+ * (its portal-heading output); the optional CLI exports are traceability-first.json and .csv from the latter.
  * The standalone bytes are served both at the server root and under a nested path.
  */
 import assert from "node:assert/strict";
@@ -13,6 +14,8 @@ import {chromium} from "@playwright/test";
 
 const roots = new Map([["standalone", resolve(process.argv[2])]]);
 if (process.argv[3]) roots.set("federated", resolve(process.argv[3]));
+const expectedJson = process.argv[4] ? JSON.parse(await readFile(process.argv[4], "utf8")) : undefined;
+const expectedCsv = process.argv[5] ? await readFile(process.argv[5]) : undefined;
 const types = {".html": "text/html", ".js": "text/javascript", ".css": "text/css",
   ".svg": "image/svg+xml", ".json": "application/json", ".png": "image/png"};
 const base = "/test/nested/m35";
@@ -38,7 +41,7 @@ const documentRoute = (source, path) => `documents/${hash(JSON.stringify([source
 const browser = await chromium.launch({executablePath: process.env.CHROME_BIN, args: ["--no-sandbox"]});
 const checks = [];
 try {
-  const context = await browser.newContext({viewport: {width: 1100, height: 900}});
+  const context = await browser.newContext({viewport: {width: 1100, height: 900}, acceptDownloads: true});
   const requests = [], errors = [];
   await context.route(target => target.origin !== origin, route => {
     requests.push(route.request().url());
@@ -48,6 +51,11 @@ try {
   page.on("pageerror", error => errors.push(error.message));
   const results = () => page.locator(".search-results li").evaluateAll(rows => rows.map(row => row.textContent.trim()));
   const section = () => page.locator("section.project-documents");
+  const download = async link => {
+    const pending = page.waitForEvent("download");
+    await link.click();
+    return readFile(await (await pending).path());
+  };
   for (const url of mounts) {
     const where = url === origin ? "root" : "nested";
 
@@ -127,11 +135,15 @@ try {
     const federated = origin + base + "/federated";
     await page.goto(`${federated}/index.html`);
     await page.getByRole("heading", {name: "Project documents", level: 2}).waitFor();
-    assert.deepEqual(await section().getByRole("heading", {level: 3}).allInnerTexts(), ["first", "third"]);
-    const firstList = section().getByRole("list", {name: "first"});
+    // A source keyed "heading" labels its own list without colliding with the section heading (F-01).
+    assert.equal(await page.locator("#project-documents-heading").count(), 1);
+    assert.deepEqual(await section().getByRole("heading", {level: 3}).allInnerTexts(), ["first", "heading", "third"]);
+    const firstList = section().getByRole("list", {name: "first", exact: true});
     assert.deepEqual(await firstList.getByRole("link").allInnerTexts(), ["First guide"]);
     assert.match(await firstList.innerText(), /docs\/absent\.md \(unavailable: missing\)/u);
-    assert.deepEqual(await section().getByRole("list", {name: "third"}).getByRole("link").allInnerTexts(),
+    assert.deepEqual(await section().getByRole("list", {name: "heading", exact: true}).getByRole("link").allInnerTexts(),
+      ["Heading guide"]);
+    assert.deepEqual(await section().getByRole("list", {name: "third", exact: true}).getByRole("link").allInnerTexts(),
       ["Third shared", "Third guide"]);
     await section().getByRole("link", {name: "Third guide"}).click();
     await page.waitForURL(new RegExp(documentRoute("third", "docs/guide.md") + "$", "u"));
@@ -139,7 +151,38 @@ try {
     await page.goto(`${federated}/search/index.html?q=federatedtermsecond`);
     await page.locator(".search-results li").first().waitFor();
     assert.match((await results())[0], /Document · docs\/guide\.md · Source second/u);
-    checks.push("federated portal data 0.7: source grouping, per-source identities, search");
+    await page.goto(`${federated}/search/index.html?q=federatedtermheading`);
+    await page.locator(".search-results li").first().waitFor();
+    assert.match((await results())[0], /Document · docs\/guide\.md · Source heading/u);
+    checks.push("federated portal data 0.7: source grouping, labelled lists, per-source identities, search");
+
+    // RSP-TST-273 / REQ-284: source controls on portal data 0.7.
+    await page.goto(`${federated}/sources/index.html`);
+    const sourcesText = await page.locator("main").innerText();
+    for (const key of ["first", "heading", "second", "third"]) assert.match(sourcesText, new RegExp(key, "u"));
+    await page.goto(`${federated}/catalogue/index.html`);
+    const list = page.locator("#interactive");
+    await list.getByRole("status").waitFor();
+    await list.getByText("Filters", {exact: true}).first().click();
+    await list.getByRole("listbox", {name: "Source", exact: true}).selectOption("second");
+    assert.deepEqual(await list.locator("[data-artifact-id]").evaluateAll(rows => rows.map(row => row.dataset.artifactId)),
+      ["SECOND-REQ-001"]);
+    await page.goto(`${federated}/rules/index.html`);
+    await page.locator("#interactive").getByRole("combobox", {name: /^Source/u}).selectOption("second");
+    await page.locator("#interactive").getByRole("table").first().waitFor();
+    checks.push("federated portal data 0.7: sources page, catalogue source filter, rules source selection");
+
+    // RSP-TST-279 / REQ-290: federated traceability scope and exports on portal data 0.7.
+    await page.goto(`${federated}/traceability/index.html?source=first`);
+    await page.getByText("1 visible requirements", {exact: false}).first().waitFor();
+    await page.getByRole("button", {name: "Prepare JSON"}).click();
+    const json = JSON.parse((await download(page.getByRole("link", {name: "Download JSON"}))).toString("utf8"));
+    assert.equal(json.requirements[0].source, "first");
+    if (expectedJson) assert.deepEqual(json, expectedJson);
+    await page.getByRole("button", {name: "Prepare CSV"}).click();
+    const csv = await download(page.getByRole("link", {name: "Download CSV"}));
+    if (expectedCsv) assert.ok(csv.equals(expectedCsv), "CSV differs from the CLI");
+    checks.push(`federated portal data 0.7: traceability source scope with JSON${expectedJson ? " and CSV CLI parity" : ""}`);
   }
   assert.deepEqual(requests, []);
   assert.deepEqual(errors, []);

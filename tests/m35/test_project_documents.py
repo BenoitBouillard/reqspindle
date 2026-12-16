@@ -334,23 +334,35 @@ def test_331_provenance_and_publication(project, tmp_path):
     assert gated["status"] == "gate_rejected"
 
 
-def source(tmp_path, project_factory, key, config_version, documents=None, item_documents=None):
+IMAGES = "\n![authorized](../images/ok.png) ![unauthorized](../images/no.png)\n"
+
+
+def source(tmp_path, project_factory, key, config_version, documents=None, item_documents=None, *,
+           artifacts=True, resources=None):
     root = project_factory(name=key, committed=False)
     shutil.rmtree(root / "artifacts")
     (root / "records").mkdir()
     (root / "docs").mkdir()
-    (root / "docs/guide.md").write_text(f"# {key.capitalize()} guide\n\nfederatedterm{key}\n")
+    (root / "docs/guide.md").write_text(f"# {key.capitalize()} guide\n\nfederatedterm{key}\n{IMAGES}")
     (root / "docs/shared.md").write_text(f"# {key.capitalize()} shared\n")
+    (root / "images").mkdir()
+    for name in ("ok.png", "no.png"):
+        Image.new("RGB", (4, 3), "teal").save(root / "images" / name)
     record = {"id": f"{key.upper()}-REQ-001", "type": "requirement", "title": key, "status": "draft",
               "description": "Fixture."}
     if item_documents is not None:
         record["documents"] = item_documents
-    (root / "records/items.yaml").write_text(yaml.safe_dump(
-        {"schema_version": "0.3" if item_documents is not None else "0.2", "artifacts": [record]}))
+    if artifacts:
+        (root / "records/items.yaml").write_text(yaml.safe_dump(
+            {"schema_version": "0.3" if item_documents is not None else "0.2", "artifacts": [record]}))
+    else:
+        (root / "records/.keep").write_text("")
     config = {"config_version": config_version, "context": "federated-source", "project": key,
               "sources": [{"key": key, "path": ".", "namespaces": [key.upper()], "include": ["records/*.yaml"]}]}
     if documents is not None:
         config["documents"] = documents
+    if resources is not None:
+        config["portal"] = {"resources": {"include": resources}}
     (root / "reqspindle.yaml").write_text(yaml.safe_dump(config))
     commit(root)
     return root
@@ -388,8 +400,8 @@ def test_325_327_331_federation(project_factory, tmp_path):
         {"source": "third", "references": ["docs/shared.md", "docs/guide.md"]}]
     overview = (out / "index.html").read_text()
     section = overview.split('<h2 id="project-documents-heading">', 1)[1].split("</section>", 1)[0]
-    assert re.findall(r'<h3 id="project-documents-([a-z-]+)">', section) == ["first", "third"]
-    first, third = section.split('<h3 id="project-documents-third">')
+    assert re.findall(r'<h3 id="project-source-([a-z-]+)">', section) == ["first", "third"]
+    first, third = section.split('<h3 id="project-source-third">')
     assert Path(route_for_document("first", "docs/guide.md")).name in first
     assert "<code>docs/absent.md</code> (unavailable: missing)" in first
     assert [Path(route_for_document("third", name)).name in third for name in ("docs/shared.md", "docs/guide.md")] == [True, True]
@@ -400,6 +412,52 @@ def test_325_327_331_federation(project_factory, tmp_path):
     assert "of source third" in third_page and len(declaring_items(third_page)) == 1
     local = run("validate", tmp_path / "first")
     assert local["report_version"] == "0.8"
+
+    # A document-only source keyed "heading" (no overview ID collision), source-specific raster authorization
+    # and committed provenance (design C9).
+    source(tmp_path, project_factory, "heading", "0.5", documents=["docs/guide.md"], artifacts=False,
+           resources=["images/ok.png"])
+    (integration / "reqspindle.yaml").write_text(yaml.safe_dump({
+        "config_version": "0.5", "context": "federated-project", "project": "Federated",
+        "sources": dict(sources, heading="../heading")}))
+    report = run("validate", integration)
+    assert ("heading", "complete") in [(row["key"], row["outcome"]) for row in report["sources"]]
+    assert not [row for row in report["graph"]["artifacts"] if row["location"]["source"] == "heading"]
+    out = tmp_path / "portal-heading"
+    result = run("build", integration, "--output-dir", str(out), "--require-publishable")
+    assert (result["build_version"], result["publication"]["eligible"]) == ("0.7", True)
+    # CLI references for the traceability export parity checked by frontend/test/m35-smoke.mjs.
+    trace = run("traceability", integration, "--source", "first")
+    assert [row["source"] for row in trace["requirements"]] == ["first"]
+    (tmp_path / "traceability-first.json").write_text(json.dumps(trace), encoding="utf-8")
+    (tmp_path / "traceability-first.csv").write_bytes(run("traceability", integration, "--source", "first", fmt="csv"))
+    manifest = json.loads((out / "manifest.json").read_text())
+    raw = (tmp_path / "heading/docs/guide.md").read_bytes()
+    assert {"source": "heading", "path": "docs/guide.md", "size": len(raw), "sha256": sha256(raw).hexdigest(),
+            "provenance": "committed_match"} in manifest["documents"]
+    authorized = r'<img loading="lazy" src="\.\./media/[0-9a-f]{64}\.png" alt="authorized">'
+    heading_page = (out / route_for_document("heading", "docs/guide.md")).read_text()
+    assert re.search(authorized, heading_page) and "unauthorized (Image omitted" in heading_page
+    first_page = (out / route_for_document("first", "docs/guide.md")).read_text()
+    assert not re.search(authorized, first_page) and first_page.count("(Image omitted") == 2
+    assert [(row["source"], row["path"]) for row in manifest["resources"]] == [("heading", "images/ok.png")]
+    overview = (out / "index.html").read_text()
+    ids = re.findall(r' id="([^"]+)"', overview)
+    assert len(ids) == len(set(ids)) and ids.count("project-documents-heading") == 1
+    section = overview.split('<h2 id="project-documents-heading">', 1)[1].split("</section>", 1)[0]
+    assert re.findall(r'<h3 id="project-source-([a-z-]+)">', section) == ["first", "heading", "third"]
+    assert re.findall(r'<ul [^>]*aria-labelledby="([^"]+)"', section) == [
+        "project-source-first", "project-source-heading", "project-source-third"]
+    (tmp_path / "heading/docs/guide.md").write_text(raw.decode() + "\nchanged\n")
+    dirty = run("build", integration, "--output-dir", str(tmp_path / "portal-dirty"), "--allow-dirty")
+    assert "DOCUMENT_NOT_COMMITTED" in dirty["publication"]["reasons"] and not dirty["publication"]["eligible"]
+    files = json.loads((tmp_path / "portal-dirty/manifest.json").read_text())["documents"]
+    assert {(row["source"], row["path"]): row["provenance"] for row in files}[("heading", "docs/guide.md")] == "unknown"
+    gated = run("build", integration, "--output-dir", str(tmp_path / "portal-gated"), "--allow-dirty",
+                "--require-publishable", code=1)
+    assert gated["status"] == "gate_rejected"
+    (integration / "reqspindle.yaml").write_text(yaml.safe_dump({
+        "config_version": "0.5", "context": "federated-project", "project": "Federated", "sources": sources}))
     legacy = tmp_path / "second/reqspindle.yaml"
     legacy.write_text(legacy.read_text().replace("config_version: '0.4'", "config_version: '0.3'")
                       .replace("context: federated-source\n", ""))

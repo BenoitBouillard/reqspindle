@@ -308,10 +308,12 @@ and fixed, non-configurable, non-waivable warning severity. They are located
 at the source's `reqspindle.yaml` and carry `artifact_id: null` and the
 literal `reference`.
 
-Runs whose configurations contain `documents`, even an empty list, emit
-report 0.7 (federated 0.8), build result 0.6 (0.7), generator input 6 (7),
-generation proof v6 (v7) and portal data 0.6 (0.7); manifests stay 0.3
-(0.4). Runs without the key keep the versions above.
+When documents are evaluated and at least one evaluated source configuration
+contains `documents`, even an empty list, runs emit report 0.7 (federated
+0.8), build result 0.6 (0.7), generator input 6 (7), generation proof v6 (v7)
+and portal data 0.6 (0.7); manifests stay 0.3 (0.4). Otherwise, runs whose
+items declare documents keep the versions above, and runs that evaluate no
+documents, such as a rejected configuration, keep the released versions.
 
 The overview shows a Project documents section, grouped by source in a
 federation, with a link to each available document and the unavailable

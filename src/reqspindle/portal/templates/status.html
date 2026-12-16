@@ -92,8 +92,8 @@
     <section class="dashboard-panel project-documents" aria-labelledby="project-documents-heading">
       <h2 id="project-documents-heading">Project documents</h2>
       {% for group in project_documents.groups %}
-      {% if project_documents.federated %}<h3 id="project-documents-{{ group.source }}">{{ group.source }}</h3>{% endif %}
-      <ul class="declared-documents project-document-list"{% if project_documents.federated %} aria-labelledby="project-documents-{{ group.source }}"{% endif %}>
+      {% if project_documents.federated %}<h3 id="project-source-{{ group.source }}">{{ group.source }}</h3>{% endif %}
+      <ul class="declared-documents project-document-list"{% if project_documents.federated %} aria-labelledby="project-source-{{ group.source }}"{% endif %}>
         {% for item in group["items"] %}<li>{% if item.route %}<a class="icon-label" href="{{ href(item.route) }}">{{ icon("file-text") }}<span>{{ item.title }}</span></a> <code>{{ item.path }}</code>{% else %}<span class="icon-label unavailable-document">{{ icon("triangle-exclamation-point") }}<span><code>{{ item.reference }}</code> (unavailable: {{ item.reason }})</span></span>{% endif %}</li>
         {% endfor %}
       </ul>
