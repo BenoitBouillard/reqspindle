@@ -76,19 +76,23 @@ def leading_heading(body: str) -> bool:
 
 def render_markdown(body: str, *, resolve_link: Callable[[str], str | None],
                     resolve_image: Callable[[str], Media], shift: int = 2,
-                    heading_ids: tuple[str, ...] | None = None, title: list | None = None) -> Markup:
+                    heading_ids: tuple[str, ...] | None = None, title: list | None = None,
+                    levels: tuple[int, ...] | None = None) -> Markup:
     """Convert Markdown data through a closed tag and attribute allowlist.
 
     Engineering documents shift headings so that their authored hierarchy starts below the page
     title and carry the safe heading identifiers computed by `reqspindle.documents.headings`, in
     document order. When `title` is a list and the document has a genuine leading heading, that
     heading's inline content is appended to it and omitted from the body; its identifier is
-    consumed so that later anchors are unchanged.
+    consumed so that later anchors are unchanged. `levels`, when given, sets the rendered level of
+    each displayed heading in order (the promoted title excluded) instead of the uniform `shift`.
     """
     pieces = []
     link_tags = []
+    heading_tags = []
     cells = 0
     anchors = iter(heading_ids or ())
+    rendered_levels = iter(levels or ())
 
     def emit(token):
         nonlocal cells
@@ -151,7 +155,13 @@ def render_markdown(body: str, *, resolve_link: Callable[[str], str | None],
             close = "/" if token.nesting == -1 else ""
             tag = token.tag
             if re.fullmatch(r"h[1-6]", tag):
-                tag = "h" + str(min(6, int(tag[1]) + shift))
+                if levels is None:
+                    tag = "h" + str(min(6, int(tag[1]) + shift))
+                elif not close:
+                    tag = "h" + str(next(rendered_levels))
+                    heading_tags.append(tag)
+                else:
+                    tag = heading_tags.pop()
                 if heading_ids is not None and not close:
                     anchor = next(anchors)
                     if not re.fullmatch(r"[hu]-[a-z0-9_-]*", anchor):

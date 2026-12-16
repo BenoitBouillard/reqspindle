@@ -1,5 +1,5 @@
 /**
- * M3.6 browser smoke (RSP-TST-124, 129, 135, 137, 327, 333).
+ * M3.6 browser smoke (RSP-TST-124, 129, 135, 137, 327, 333; G3 review F-01 to F-03).
  * Usage: node m36-smoke.mjs <fixtures>   where <fixtures> is the output of scripts/m36_browser_fixture.py.
  * Mounts: /a/portal (types-1, then regenerated types-2), /b/portal (documents), /inc/portal (incomplete
  * diagnostics) and the documents portal again at the server root, all on one origin.
@@ -19,18 +19,21 @@ const mounts = new Map([["/a/portal/", dirs["types-1"]], ["/b/portal/", dirs.doc
   ["/inc/portal/", dirs.incomplete], ["/", dirs.documents]]);
 const types = {".html": "text/html", ".js": "text/javascript", ".css": "text/css",
   ".svg": "image/svg+xml", ".json": "application/json", ".png": "image/png", ".txt": "text/plain"};
-const methods = [];
+const methods = [], missing = [];
 const server = createServer(async (req, res) => {
   methods.push(req.method);
   const path = new URL(req.url, "http://localhost").pathname;
   const [prefix, root] = [...mounts].find(([prefix]) => path.startsWith(prefix));
   const file = resolve(root, ...path.slice(prefix.length).split("/").map(decodeURIComponent));
   if (!file.startsWith(root + sep)) return res.writeHead(404).end();
+  let bytes;
   try {
-    res.writeHead(200, {"Content-Type": types[extname(file)] ?? "application/octet-stream"}).end(await readFile(file));
+    bytes = await readFile(file);
   } catch {
-    res.writeHead(404).end();
+    missing.push(path);
+    return res.writeHead(404).end();
   }
+  res.writeHead(200, {"Content-Type": types[extname(file)] ?? "application/octet-stream"}).end(bytes);
 });
 await new Promise(ready => server.listen(0, "127.0.0.1", ready));
 const origin = "http://127.0.0.1:" + server.address().port;
@@ -39,6 +42,8 @@ const profile = await mkdtemp(join(tmpdir(), "m36-profile-"));
 const checks = [], errors = [], external = [], requested = [];
 const launch = () => chromium.launchPersistentContext(profile, {
   executablePath: process.env.CHROME_BIN, args: ["--no-sandbox"], viewport: {width: 1280, height: 900},
+  // Playwright disables the back/forward cache by default; let Chrome decide (G3 F-01).
+  ignoreDefaultArgs: ["--disable-back-forward-cache"],
 });
 
 async function instrument(context) {
@@ -451,6 +456,87 @@ try {
   }
   await page.setViewportSize({width: 1280, height: 900});
   checks.push("137/129: identifiers, headings and statuses unsplit; indicators compact; prose wraps; table-local scrolling only; no page overflow at 1280 and 375");
+
+  // ---------- G3 F-01: a page restored from the back/forward cache applies current preferences ----------
+  {
+    const search = target => target.locator("#interactive").getByRole("searchbox", {name: "Search", exact: true});
+    await page.goto(A + "diagnostics/index.html");
+    await headers(page);
+    await page.evaluate(() => { window.__bfToken = "diagnostics"; });
+    await catalogue(page, A + "catalogue/index.html?q=token");
+    await page.evaluate(() => { window.__bfToken = "catalogue"; });
+    assert.equal(await search(page).inputValue(), "token");
+    const navBefore = (await nav(page))[0];
+    await page.goto(A + "search/index.html");
+    // Change every preference from another tab while both pages wait in the cache.
+    const other = await context.newPage();
+    await catalogue(other, A + "catalogue/index.html");
+    const expectedAll = await flip(other, "check");
+    await other.locator(".nav-toggle").click();
+    const navAfter = (await nav(other))[0];
+    assert.notEqual(navAfter, navBefore);
+    await other.goto(A + "diagnostics/index.html");
+    await headers(other);
+    await (await columns(other)).first().click();
+    const expectedDiagnostics = await headers(other);
+    await other.close();
+    await page.goBack({waitUntil: "commit"});
+    await page.waitForFunction(() => document.readyState === "complete");
+    assert.equal(await page.evaluate(() => window.__bfToken), "catalogue", "catalogue restored from the back/forward cache");
+    assert.deepEqual(await headers(page), expectedAll);
+    assert.equal((await nav(page))[0], navAfter);
+    assert.match(page.url(), /[?&]q=token/u);
+    assert.equal(await search(page).inputValue(), "token");
+    await page.goBack({waitUntil: "commit"});
+    await page.waitForFunction(() => document.readyState === "complete");
+    assert.equal(await page.evaluate(() => window.__bfToken), "diagnostics", "diagnostics restored from the back/forward cache");
+    assert.deepEqual(await headers(page), expectedDiagnostics);
+    assert.equal((await nav(page))[0], navAfter);
+    assert.equal(await page.locator(".nav-toggle").getAttribute("aria-pressed"), String(navAfter === "compact"));
+  }
+  checks.push("F-01: actual Chrome back/forward cache restoration applies the current navigation mode and catalogue and Diagnostics columns, keeping the URL query and search field");
+
+  // ---------- G3 F-02: long identifiers outside tables and wide title images ----------
+  {
+    const longId = "DEMO-REQ-1" + "0".repeat(120);
+    const artifactPage = id => B + "artifacts/" + createHash("sha256").update(id).digest("hex") + ".html";
+    const fits = selector => page.locator(selector).evaluateAll(nodes => nodes.map(node => {
+      const box = node.getBoundingClientRect(), parent = node.parentElement.getBoundingClientRect();
+      return box.right <= Math.max(parent.right, document.documentElement.clientWidth) + 0.5;
+    }));
+    for (const width of [1280, 375]) {
+      await page.setViewportSize({width, height: 900});
+      for (const url of [artifactPage(longId), artifactPage("DEMO-UC-001")]) {
+        await page.goto(url);
+        await page.locator(".artifact-identity").first().waitFor();
+        assert.equal(await overflow(page), 0, `${width} ${url} overflow`);
+        assert((await fits(".artifact-identity:not(td)")).every(Boolean), `${width} identifiers within their line`);
+        const short = await page.locator(".artifact-identity:not(td)").evaluateAll(nodes =>
+          nodes.filter(node => node.textContent.trim().length < 20).map(node => node.getClientRects().length));
+        assert(short.length > 0 && short.every(count => count === 1), `${width} short identifiers on one box`);
+        const {split} = await splitWords(page, ".artifact-identity:not(td)");
+        assert(split.every(word => word.length > 40), `${width} short identifiers unsplit: ${split}`);
+      }
+      await page.goto(artifactPage(longId));
+      const longLines = await lines(page, `.detail-header .artifact-identity`);
+      assert(width === 375 ? longLines[0] > 1 : longLines[0] >= 1, `${width} long identifier wraps only when needed`);
+      await documentPage("Banner title");
+      assert.equal(await overflow(page), 0, `${width} banner overflow`);
+      await page.waitForFunction(() => document.querySelector("h1 img")?.complete && document.querySelector("h1 img").naturalWidth > 0);
+      const image = await page.locator("h1 img").evaluate(node => [node.getBoundingClientRect().width,
+        node.closest("h1").getBoundingClientRect().width, node.naturalWidth]);
+      assert(image[2] === 2400 && image[0] <= image[1] + 0.5, `${width} title image within the heading: ${image}`);
+    }
+    await page.setViewportSize({width: 1280, height: 900});
+  }
+  checks.push("F-02: exceptionally long valid identifiers wrap within the line outside tables, short identifiers stay whole, a wide authorized title image stays within the heading; no page overflow at 1280 and 375");
+
+  // ---------- G3 F-03: mixed heading structure ----------
+  await documentPage("Alpha");
+  assert.deepEqual(await page.locator("article :is(h2, h3, h4, h5, h6)").evaluateAll(nodes =>
+    nodes.map(node => node.tagName + ":" + node.textContent)), ["H2:Beta", "H2:Gamma", "H3:Delta"]);
+  assert.deepEqual(await page.locator(".document-contents a").allInnerTexts(), ["Beta", "Gamma", "Delta"]);
+  checks.push("F-03: a leading H1 followed by an H2 and another H1 renders without a skipped level, matching Contents");
 
   // ---------- RSP-TST-333: runtime boundaries after exercising other views ----------
   await catalogue(page, A + "catalogue/index.html");

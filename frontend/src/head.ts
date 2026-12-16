@@ -51,6 +51,10 @@ document.addEventListener("DOMContentLoaded", () => {
   reveal(location.hash)?.scrollIntoView();
 });
 window.addEventListener("hashchange", () => reveal(location.hash));
+// A page restored from the back/forward cache keeps its old DOM: apply the current preference (M3.6 F-01).
+window.addEventListener("pageshow", event => {
+  if (event.persisted) apply(navigationMode());
+});
 document.addEventListener("click", event => {
   const target = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a[href^='#']") : null;
   if (target) reveal(target.hash);

@@ -4,12 +4,15 @@ Usage: python scripts/m36_browser_fixture.py <empty output directory>
 
 Writes four portals with the installed `reqspindle`:
 - types-1, types-2: the all-types acceptance fixture, then a regenerated build after one more commit;
-- documents: documents with leading, non-leading, repeated, numbered and absent headings, and tables;
+- documents: documents with leading, non-leading, repeated, numbered, mixed and absent headings,
+  tables, a title led by a wide authorized image and an exceptionally long valid identifier (G3 F-02, F-03);
 - incomplete: a valid graph whose diagnostic selection is clipped (more than 1,000 diagnostics).
 """
 
 import json
 from pathlib import Path
+import struct
+import zlib
 import shutil
 import subprocess
 import sys
@@ -47,7 +50,20 @@ DOCUMENTS = {
     "many.md": "# One\n\n# 1. Two\n\n## 2.1 Sub\n\n# One\n",
     "plain.md": "Plain notes without headings.\n",
     "tables.md": TABLE,
+    "mixed.md": "# Alpha\n\n## Beta\n\n# Gamma\n\n### Delta\n",
+    "banner.md": "# ![Wide banner](wide.png) Banner title\n\nText under a wide title image.\n",
 }
+# A valid identifier far longer than a narrow line (requirement numbers have no upper bound).
+LONG_ID = "DEMO-REQ-1" + "0" * 120
+
+
+def png(width, height):
+    """A small valid single-colour PNG of the given size."""
+    def chunk(kind, data):
+        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+    rows = b"".join(b"\x00" + b"\x40\x80\xc0" * width for _ in range(height))
+    return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0))
+            + chunk(b"IDAT", zlib.compress(rows)) + chunk(b"IEND", b""))
 
 
 def git(root, *args):
@@ -87,7 +103,8 @@ def main(out):
     shutil.copytree(ROOT / "examples" / "minimal", documents)
     git(documents, "init", "-q")
     config = documents / "reqspindle.yaml"
-    config.write_text(config.read_text().replace('"0.1"', '"0.3"'))
+    config.write_text(config.read_text().replace('"0.1"', '"0.3"')
+                      + 'portal:\n  resources:\n    include: ["docs/wide.png"]\n')
     (documents / "artifacts/health-check.md").unlink()
     records = [
         {"id": "DEMO-UC-001", "type": "use_case", "title": "Check the service", "status": "draft",
@@ -97,11 +114,15 @@ def main(out):
         {"id": "DEMO-REQ-001", "type": "requirement", "title": "Respond", "status": "approved",
          "description": "The service shall respond.",
          "relationships": [{"type": "addresses", "target": "DEMO-UC-001"}]},
+        {"id": LONG_ID, "type": "requirement", "title": "Exceptionally long identifier", "status": "draft",
+         "description": "Wraps only when longer than the line.",
+         "relationships": [{"type": "addresses", "target": "DEMO-UC-001"}]},
     ]
     (documents / "artifacts/use-cases.yaml").write_text(yaml.safe_dump({"schema_version": "0.3", "artifacts": records}))
     (documents / "docs").mkdir()
     for name, text in DOCUMENTS.items():
         (documents / "docs" / name).write_text(text, encoding="utf-8")
+    (documents / "docs/wide.png").write_bytes(png(2400, 160))
     commit(documents, "Documents")
     results["documents"] = build(documents, out / "documents")
 

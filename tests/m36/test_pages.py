@@ -19,6 +19,8 @@ DOCUMENTS = {
     "many.md": "# One\n\n# 1. Two\n\n## 2.1 Sub\n\n# One\n",
     "h2only.md": "## Only\n\n### Child\n",
     "plain.md": "Plain notes without headings.\n",
+    "mixed.md": "# Alpha\n\n## Beta\n\n# Gamma\n\n### Delta\n\n# Alpha\n",
+    "jump.md": "Lead text.\n\n## Part\n\n#### Detail\n\n## Part\n",
 }
 
 
@@ -167,3 +169,31 @@ def test_355_153_shell_assets(portal):
     traceability = re.search(r'href="\.\./traceability/index\.html"[^>]*>(.*?)</a>', html, re.S).group(1)
     requirements = re.search(r'href="\.\./catalogue/requirement/index\.html"[^>]*>(.*?)</a>', html, re.S).group(1)
     assert "#grid-2x2-check" in traceability and "#list-checks" in requirements
+
+
+# M3.6 G3 review F-03: mixed structures follow the authored outline below the title, without skipped levels.
+def test_349_327_mixed_heading_levels(portal):
+    html = page(portal, "mixed.md")
+    alpha, beta, gamma, delta, alpha_again = anchors("mixed.md")
+    assert f'<h1 id="{alpha}">Alpha</h1>' in html
+    assert contents(html) == [beta, gamma, delta, alpha_again]
+    text = body(html)
+    for anchor, tag, label in ((beta, "h2", "Beta"), (gamma, "h2", "Gamma"), (delta, "h3", "Delta"),
+                               (alpha_again, "h2", "Alpha")):
+        assert f'<{tag} id="{anchor}">{label}</{tag}>' in text
+    html = page(portal, "jump.md")
+    part, detail, part_again = anchors("jump.md")
+    assert "<h1>Part</h1>" in html and contents(html) == [part, detail, part_again]
+    text = body(html)
+    assert f'<h2 id="{part}">Part</h2>' in text and f'<h3 id="{detail}">Detail</h3>' in text
+    assert f'<h2 id="{part_again}">Part</h2>' in text
+    # Every document page: no heading level is skipped after the page title.
+    for name in DOCUMENTS:
+        levels = [int(level) for level in re.findall(r"<h([1-6])[ >]", page(portal, name).split("</header>", 1)[-1])]
+        assert all(b <= a + 1 for a, b in zip(levels, levels[1:])), (name, levels)
+
+
+# M3.6 G3 review: a listing page whose duplicate heading is removed keeps the #records anchor.
+def test_records_anchor_retained(portal):
+    html = (portal / "provenance/index.html").read_text(encoding="utf-8")
+    assert '<h2 id="records">' not in html and 'id="records" aria-label=' in html

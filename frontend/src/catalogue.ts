@@ -336,6 +336,16 @@ export function catalogue(parent: HTMLElement, rows: CatalogueRow[], artifacts: 
     rebuildHeader();
     apply();
   });
+  // A page restored from the back/forward cache shows the selection current at that time; reread it
+  // so a change made on another page applies (M3.6 F-01). URL state and filters are untouched.
+  window.addEventListener("pageshow", event => {
+    if (!event.persisted) return;
+    const current = storedColumns(preference, optionalColumns);
+    visible = current ? new Set([...pinned, ...current]) : new Set(defaultColumns);
+    for (const [key, input] of columnInputs) input.checked = visible.has(key);
+    rebuildHeader();
+    draw();
+  });
   restoreControls();
   rebuildHeader();
   const summary = element("div");

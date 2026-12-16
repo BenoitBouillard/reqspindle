@@ -300,7 +300,7 @@
     {% if rows %}
     {# A heading repeating the page title is omitted (M3.6 A4). #}
     <section {% if rows_title != title %}aria-labelledby="records">
-      <h2 id="records">{{ rows_title }}</h2>{% else %}aria-label="{{ rows_title }}">{% endif %}
+      <h2 id="records">{{ rows_title }}</h2>{% else %}id="records" aria-label="{{ rows_title }}">{% endif %}
       <ol class="records" start="{{ first_row }}">{% for row in rows %}
         <li id="{{ row.anchor }}">
           <h3>{% if row.url %}<a href="{{ href(row.url) }}">{{ row.title }}</a>{% else %}{{ row.title }}{% endif %}</h3>

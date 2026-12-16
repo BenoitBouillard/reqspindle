@@ -27,6 +27,8 @@
 :root[data-theme="dark"] { color-scheme: dark; }
 body { margin: 0; }
 .icon-label { display: inline-flex; align-items: center; gap: .4rem; max-width: 100%; }
+/* Text of a flex label wraps when longer than the line, as before M3.6 scoped wrapping (F-02). */
+.icon-label > span { min-inline-size: 0; overflow-wrap: anywhere; }
 .icon-label[hidden] { display: none; }
 .portal-icon {
   display: block;
@@ -187,7 +189,7 @@ main {
 }
 .breadcrumbs { margin: 0 0 1.25rem; color: var(--muted); font-size: .875rem; }
 .breadcrumbs ol { display: flex; flex-wrap: wrap; gap: .25rem .6rem; list-style: none; margin: 0; padding: 0; }
-.breadcrumbs li { display: flex; align-items: center; gap: .35rem; }
+.breadcrumbs li { display: flex; align-items: center; gap: .35rem; min-inline-size: 0; overflow-wrap: anywhere; }  /* M3.6 F-02 */
 .breadcrumbs a { min-height: auto; }
 .portal-footer {
   margin-block-start: 2rem;
@@ -217,8 +219,13 @@ h1 { margin: 0 0 .85rem; font-size: clamp(1.6rem, 3vw, 2rem); }
   font-size: .95em;
   font-weight: 650;
 }
-/* Identifiers are short and must not be split (M3.6 A1); cells listing several stay breakable between them. */
-.artifact-identity:not(td), td.artifact-identity a { white-space: nowrap; }
+/* Identifiers are short and must not be split (M3.6 A1); cells listing several stay breakable between them.
+   Outside tables an identifier is an atomic box capped at the line width: it moves whole to the next
+   line and wraps only when it is longer than the line itself (M3.6 F-02). */
+td.artifact-identity a { white-space: nowrap; }
+.artifact-identity:not(td) { display: inline-block; max-inline-size: 100%; overflow-wrap: anywhere; }
+/* An authorized image promoted into a document title stays within the heading (M3.6 F-02). */
+h1 img { max-inline-size: 100%; height: auto; vertical-align: middle; }
 [data-diagnostic-tone="error"] { --diagnostic-ink: var(--semantic-error-text); }
 [data-diagnostic-tone="warning"] { --diagnostic-ink: var(--semantic-attention-text); }
 [data-diagnostic-tone="info"] { --diagnostic-ink: var(--semantic-info-text); }
@@ -678,6 +685,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 .relationship-row:hover { background: var(--highlight); }
 .relationship-technical { color: var(--muted); font-size: .85rem; }
 .detail-diagnostics li { display: grid; gap: .22rem; padding: .5rem 0; border-bottom: 1px solid var(--line); }
+.detail-diagnostics li > * { min-inline-size: 0; overflow-wrap: anywhere; }  /* long codes and messages (M3.6 F-02) */
 @media (max-width: 35rem) {
   .relationship-row { grid-template-columns: minmax(0, 1fr) auto; }
   .relationship-row > span:nth-child(2) { grid-row: 2; grid-column: 1 / -1; }
@@ -705,7 +713,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
   font-variant-numeric: tabular-nums;
 }
 .health-explorer .catalogue-table th { white-space: nowrap; }
-.health-explorer .catalogue-table td { white-space: normal; }
+.health-explorer .catalogue-table td { white-space: normal; overflow-wrap: anywhere; }  /* pre-M3.6 behaviour kept for health tables (F-02) */
 .health-explorer .catalogue-table td > button,
 .health-explorer .catalogue-toolbar > label select {
   border: 1px solid var(--line);

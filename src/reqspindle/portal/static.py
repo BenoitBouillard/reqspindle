@@ -261,6 +261,21 @@ def _document_tree(rows):
     return [freeze(sources[key]) for key in sorted(sources)]
 
 
+def _outline_levels(items):
+    """Rendered levels below the page title: two plus each heading's depth in the authored outline.
+
+    The depth is computed exactly as the Contents nesting, so a leading H1 followed by an H2 and
+    another H1, or an authored jump from H2 to H4, never yields a skipped level (M3.6 F-03).
+    """
+    stack, levels = [], []
+    for item in items:
+        while stack and stack[-1] >= item.level:
+            stack.pop()
+        levels.append(min(6, 2 + len(stack)))
+        stack.append(item.level)
+    return tuple(levels)
+
+
 def _contents(items):
     """Nest heading links by level for the document table of contents."""
     root = {"level": 0, "children": []}
@@ -575,15 +590,14 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version, media
         source = sources[key[0]]
         used = {}
         items = document_headings[key]
-        # A genuine leading heading becomes the page title (M3.6 A5); the remaining authored
-        # hierarchy starts at level two so that no level is newly skipped.
+        # A genuine leading heading becomes the page title (M3.6 A5); the remaining headings
+        # follow their authored outline from level two, without a skipped level (F-03).
         title_html = []
         rest = items[1:] if items and leading_heading(row["text"]) else items
-        shift = 2 - min((item.level for item in rest), default=1)
         body = render_markdown(row["text"], resolve_link=link_resolver(key[0], key[1], path, key),
                                resolve_image=image_resolver(key[0], key[1], used, allow_parent=True),
-                               shift=shift, heading_ids=tuple(item.anchor for item in items),
-                               title=title_html)
+                               heading_ids=tuple(item.anchor for item in items),
+                               levels=_outline_levels(rest), title=title_html)
         referring = []
         for declaration in declarations.get(key, ()):
             fragment = declaration["fragment"]

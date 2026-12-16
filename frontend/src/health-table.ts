@@ -292,6 +292,14 @@ export function healthTable(parent: HTMLElement, label: string, rows: HealthRow[
     restoreFilters();
     apply();
   });
+  // Back/forward cache restoration: reread the stored column selection (M3.6 F-01).
+  window.addEventListener("pageshow", event => {
+    if (!event.persisted || !optional.length) return;
+    visible.clear();
+    for (const name of storedColumns(preference, optional) ?? []) visible.add(name);
+    columnInputs.forEach((field, index) => { field.checked = visible.has(optional[index] ?? ""); });
+    draw();
+  });
   section.append(context, form, notice, summary, scroll);
   parent.replaceChildren(section);
   restore();
