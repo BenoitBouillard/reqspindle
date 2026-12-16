@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reqspindle.invalid/schema/normalized-input-7.schema.json",
+  "title": "ReqSpindle project-document normalized generator input 7",
+  "type": "object",
+  "properties": {
+    "input_version": {
+      "const": 7
+    },
+    "mode": {
+      "$ref": "https://reqspindle.invalid/schema/normalized-input-5.schema.json#/properties/mode"
+    },
+    "evaluation": {
+      "$ref": "https://reqspindle.invalid/schema/normalized-input-5.schema.json#/properties/evaluation"
+    },
+    "qualified_restitution": {
+      "$ref": "https://reqspindle.invalid/schema/normalized-input-5.schema.json#/properties/qualified_restitution"
+    },
+    "provenance": {
+      "$ref": "https://reqspindle.invalid/schema/normalized-input-5.schema.json#/properties/provenance"
+    },
+    "graph": {
+      "$ref": "https://reqspindle.invalid/schema/normalized-input-5.schema.json#/properties/graph"
+    },
+    "catalogue": {
+      "$ref": "https://reqspindle.invalid/schema/normalized-input-5.schema.json#/properties/catalogue"
+    },
+    "settings": {
+      "$ref": "https://reqspindle.invalid/schema/normalized-input-5.schema.json#/properties/settings"
+    },
+    "waivers": {
+      "$ref": "https://reqspindle.invalid/schema/normalized-input-5.schema.json#/properties/waivers"
+    },
+    "results": {
+      "$ref": "https://reqspindle.invalid/schema/normalized-input-5.schema.json#/properties/results"
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": {
+        "$ref": "https://reqspindle.invalid/schema/report-0.8.schema.json#/$defs/diagnostic"
+      }
+    },
+    "diagnostic_scope": {
+      "$ref": "https://reqspindle.invalid/schema/normalized-input-5.schema.json#/properties/diagnostic_scope"
+    },
+    "waiver_usage": {
+      "$ref": "https://reqspindle.invalid/schema/normalized-input-5.schema.json#/properties/waiver_usage"
+    },
+    "portal_options": {
+      "$ref": "https://reqspindle.invalid/schema/normalized-input-5.schema.json#/properties/portal_options"
+    },
+    "resources": {
+      "$ref": "https://reqspindle.invalid/schema/normalized-input-5.schema.json#/properties/resources"
+    },
+    "coverage": {
+      "$ref": "https://reqspindle.invalid/schema/normalized-input-5.schema.json#/properties/coverage"
+    },
+    "coverage_policy": {
+      "$ref": "https://reqspindle.invalid/schema/normalized-input-5.schema.json#/properties/coverage_policy"
+    },
+    "traceability_facts": {
+      "$ref": "https://reqspindle.invalid/schema/normalized-input-5.schema.json#/properties/traceability_facts"
+    },
+    "federation": {
+      "$ref": "https://reqspindle.invalid/schema/normalized-input-5.schema.json#/properties/federation"
+    },
+    "documents": {
+      "type": "object",
+      "properties": {
+        "files": {
+          "$ref": "https://reqspindle.invalid/schema/normalized-input-4.schema.json#/properties/documents/properties/files"
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "$ref": "https://reqspindle.invalid/schema/normalized-input-6.schema.json#/$defs/reference"
+          }
+        },
+        "project": {
+          "$ref": "https://reqspindle.invalid/schema/normalized-input-6.schema.json#/$defs/project"
+        }
+      },
+      "required": [
+        "files",
+        "references",
+        "project"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "input_version",
+    "mode",
+    "evaluation",
+    "qualified_restitution",
+    "provenance",
+    "graph",
+    "catalogue",
+    "settings",
+    "waivers",
+    "results",
+    "diagnostics",
+    "diagnostic_scope",
+    "waiver_usage",
+    "portal_options",
+    "resources",
+    "coverage",
+    "coverage_policy",
+    "traceability_facts",
+    "federation",
+    "documents"
+  ],
+  "additionalProperties": false
+}

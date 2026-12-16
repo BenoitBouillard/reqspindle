@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reqspindle.invalid/schema/build-result-0.7.schema.json",
+  "title": "ReqSpindle project-document build result 0.7",
+  "type": "object",
+  "properties": {
+    "build_version": {
+      "const": "0.7"
+    },
+    "tool_version": {
+      "$ref": "https://reqspindle.invalid/schema/build-result-0.5.schema.json#/properties/tool_version"
+    },
+    "status": {
+      "$ref": "https://reqspindle.invalid/schema/build-result-0.5.schema.json#/properties/status"
+    },
+    "exit_code": {
+      "$ref": "https://reqspindle.invalid/schema/build-result-0.5.schema.json#/properties/exit_code"
+    },
+    "validation": {
+      "$ref": "https://reqspindle.invalid/schema/build-result-0.5.schema.json#/properties/validation"
+    },
+    "generation": {
+      "$ref": "https://reqspindle.invalid/schema/build-result-0.5.schema.json#/properties/generation"
+    },
+    "publication": {
+      "$ref": "https://reqspindle.invalid/schema/build-result-0.5.schema.json#/properties/publication"
+    },
+    "diagnostics": {
+      "type": "object",
+      "properties": {
+        "engineering": {
+          "oneOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "https://reqspindle.invalid/schema/report-0.8.schema.json#/$defs/diagnostic"
+              },
+              "maxItems": 1000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "portal": {
+          "$ref": "https://reqspindle.invalid/schema/build-result-0.5.schema.json#/properties/diagnostics/properties/portal"
+        }
+      },
+      "required": [
+        "engineering",
+        "portal"
+      ],
+      "additionalProperties": false
+    },
+    "context": {
+      "$ref": "https://reqspindle.invalid/schema/build-result-0.5.schema.json#/properties/context"
+    },
+    "sources": {
+      "$ref": "https://reqspindle.invalid/schema/build-result-0.5.schema.json#/properties/sources"
+    },
+    "collection_complete": {
+      "$ref": "https://reqspindle.invalid/schema/build-result-0.5.schema.json#/properties/collection_complete"
+    },
+    "federation_config_sha256": {
+      "$ref": "https://reqspindle.invalid/schema/build-result-0.5.schema.json#/properties/federation_config_sha256"
+    }
+  },
+  "required": [
+    "build_version",
+    "tool_version",
+    "status",
+    "exit_code",
+    "validation",
+    "generation",
+    "publication",
+    "diagnostics",
+    "context",
+    "sources",
+    "collection_complete",
+    "federation_config_sha256"
+  ],
+  "additionalProperties": false
+}

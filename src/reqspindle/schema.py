@@ -33,6 +33,8 @@ VERSIONED_SCHEMAS = {
         ("report", "0.4"), ("policies", "0.3"), ("rules", "0.3"), ("traceability", "0.2"),
         ("build-result", "0.3"), ("artifacts", "0.3"), ("report", "0.5"), ("report", "0.6"),
         ("build-result", "0.4"), ("build-result", "0.5"),
+        ("config", "0.5"), ("report", "0.7"), ("report", "0.8"),
+        ("build-result", "0.6"), ("build-result", "0.7"),
     )
 }
 SCHEMAS = {kind: VERSIONED_SCHEMAS[kind, "0.1"] for kind in ("artifacts", "config", "report")}
@@ -44,9 +46,11 @@ PORTAL_SCHEMA_NAMES = (
     "normalized-input-3", "identities-3", "portal-data-0.3", "portal-manifest-0.2",
     "normalized-input-4", "normalized-input-5", "identities-4", "identities-5",
     "portal-data-0.4", "portal-data-0.5", "portal-manifest-0.3", "portal-manifest-0.4",
+    "normalized-input-6", "normalized-input-7", "identities-6", "identities-7",
+    "portal-data-0.6", "portal-data-0.7",
 )
-M4_SCHEMA_NAMES = PORTAL_SCHEMA_NAMES[7:-12]
-M5_SCHEMA_NAMES = PORTAL_SCHEMA_NAMES[-12:]
+M4_SCHEMA_NAMES = PORTAL_SCHEMA_NAMES[7:-18]
+M5_SCHEMA_NAMES = PORTAL_SCHEMA_NAMES[-18:]
 PORTAL_SCHEMA_IDS = {
     **{f"https://reqspindle.invalid/planning/m3/{name}.schema.json": name
        for name in PORTAL_SCHEMA_NAMES[:7]},

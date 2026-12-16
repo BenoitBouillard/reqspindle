@@ -1,0 +1,223 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reqspindle.invalid/schema/normalized-input-6.schema.json",
+  "title": "ReqSpindle project-document normalized generator input 6",
+  "type": "object",
+  "properties": {
+    "input_version": {
+      "const": 6
+    },
+    "mode": {
+      "$ref": "https://reqspindle.invalid/schema/normalized-input-4.schema.json#/properties/mode"
+    },
+    "evaluation": {
+      "$ref": "https://reqspindle.invalid/schema/normalized-input-4.schema.json#/properties/evaluation"
+    },
+    "qualified_restitution": {
+      "$ref": "https://reqspindle.invalid/schema/normalized-input-4.schema.json#/properties/qualified_restitution"
+    },
+    "provenance": {
+      "$ref": "https://reqspindle.invalid/schema/normalized-input-4.schema.json#/properties/provenance"
+    },
+    "graph": {
+      "$ref": "https://reqspindle.invalid/schema/normalized-input-4.schema.json#/properties/graph"
+    },
+    "catalogue": {
+      "$ref": "https://reqspindle.invalid/schema/normalized-input-4.schema.json#/properties/catalogue"
+    },
+    "settings": {
+      "$ref": "https://reqspindle.invalid/schema/normalized-input-4.schema.json#/properties/settings"
+    },
+    "waivers": {
+      "$ref": "https://reqspindle.invalid/schema/normalized-input-4.schema.json#/properties/waivers"
+    },
+    "results": {
+      "$ref": "https://reqspindle.invalid/schema/normalized-input-4.schema.json#/properties/results"
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": {
+        "$ref": "https://reqspindle.invalid/schema/report-0.7.schema.json#/$defs/diagnostic"
+      },
+      "maxItems": 1000
+    },
+    "diagnostic_scope": {
+      "$ref": "https://reqspindle.invalid/schema/normalized-input-4.schema.json#/properties/diagnostic_scope"
+    },
+    "waiver_usage": {
+      "$ref": "https://reqspindle.invalid/schema/normalized-input-4.schema.json#/properties/waiver_usage"
+    },
+    "portal_options": {
+      "$ref": "https://reqspindle.invalid/schema/normalized-input-4.schema.json#/properties/portal_options"
+    },
+    "resources": {
+      "$ref": "https://reqspindle.invalid/schema/normalized-input-4.schema.json#/properties/resources"
+    },
+    "coverage": {
+      "$ref": "https://reqspindle.invalid/schema/normalized-input-4.schema.json#/properties/coverage"
+    },
+    "coverage_policy": {
+      "$ref": "https://reqspindle.invalid/schema/normalized-input-4.schema.json#/properties/coverage_policy"
+    },
+    "traceability_facts": {
+      "$ref": "https://reqspindle.invalid/schema/normalized-input-4.schema.json#/properties/traceability_facts"
+    },
+    "documents": {
+      "type": "object",
+      "properties": {
+        "files": {
+          "$ref": "https://reqspindle.invalid/schema/normalized-input-4.schema.json#/properties/documents/properties/files"
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "$ref": "https://reqspindle.invalid/schema/normalized-input-6.schema.json#/$defs/reference"
+          }
+        },
+        "project": {
+          "$ref": "https://reqspindle.invalid/schema/normalized-input-6.schema.json#/$defs/project"
+        }
+      },
+      "required": [
+        "files",
+        "references",
+        "project"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "input_version",
+    "mode",
+    "evaluation",
+    "qualified_restitution",
+    "provenance",
+    "graph",
+    "catalogue",
+    "settings",
+    "waivers",
+    "results",
+    "diagnostics",
+    "diagnostic_scope",
+    "waiver_usage",
+    "portal_options",
+    "resources",
+    "coverage",
+    "coverage_policy",
+    "traceability_facts",
+    "documents"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "$ref": "https://reqspindle.invalid/schema/normalized-input-4.schema.json#/allOf/0"
+    },
+    {
+      "$ref": "https://reqspindle.invalid/schema/normalized-input-4.schema.json#/allOf/1"
+    }
+  ],
+  "$defs": {
+    "reference": {
+      "oneOf": [
+        {
+          "$ref": "https://reqspindle.invalid/schema/normalized-input-4.schema.json#/$defs/reference"
+        },
+        {
+          "$ref": "#/$defs/configuration_reference"
+        }
+      ]
+    },
+    "configuration_reference": {
+      "type": "object",
+      "properties": {
+        "origin": {
+          "const": "configuration"
+        },
+        "index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reference": {
+          "$ref": "https://reqspindle.invalid/schema/artifacts-0.3.schema.json#/$defs/documentReference"
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
+        },
+        "path": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 4096,
+              "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))[^\\\\/\\x00-\\x1f]+(?:/[^\\\\/\\x00-\\x1f]+)*(?![\\s\\S])"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fragment": {
+          "type": "null"
+        },
+        "state": {
+          "enum": [
+            "resolved",
+            "target_unavailable"
+          ]
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "enum": [
+                "invalid",
+                "outside_source",
+                "unsafe",
+                "missing",
+                "limit",
+                "encoding"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "origin",
+        "index",
+        "reference",
+        "source",
+        "path",
+        "fragment",
+        "state",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "project": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
+          },
+          "references": {
+            "type": "array",
+            "items": {
+              "$ref": "https://reqspindle.invalid/schema/artifacts-0.3.schema.json#/$defs/documentReference"
+            },
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "source",
+          "references"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}
