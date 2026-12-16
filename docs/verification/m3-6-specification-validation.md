@@ -8,12 +8,12 @@ Status: deterministic validation of a proposal. It approves nothing and is not i
 | --- | --- |
 | Baseline `main` | `9788c75d4c1dee83bbcc9f46b94b5031fe6ee8c5` |
 | Branch merge used as validation base | `e940683` (same canonical artifacts and configuration as `main`) |
-| Specification patch | `docs/planning/m3-6-specification.patch`, SHA-256 `f17a87bff71c9c9e6dab521f335ee6bae2857af121981ab99dcfd3d22be4e64f` |
-| Tree of `e940683` with the patch applied | `22cb75c222ac5e4a0089d3bdda30685717e5ffba` |
+| Specification patch | `docs/planning/m3-6-specification.patch`, SHA-256 `599a64f8e0ed9db28c65225dd5ec9691967258b09987b852f23c19227b41ee78` |
+| Tree of `e940683` with the patch applied | `ee2e8f6763201353bd2d2e4ccb96f20c8196013d` |
 | Tool | ReqSpindle 0.5.3, installed in the local virtual environment. Its package matches `src/reqspindle`, apart from the packaged `schemas` directory |
 | Environment | macOS, 2026-12-16 |
 
-The patch changes only requirements, acceptance definitions and one architecture document. Canonical files on the branch are not modified.
+The patch changes only requirements, acceptance definitions and two architecture documents. Canonical files on the branch are not modified.
 
 ## Reproduce
 
@@ -53,7 +53,7 @@ Coverage reports definition links, not executed tests.
 | Artifacts | Transition on G1 approval |
 | --- | --- |
 | RSP-REQ-355, RSP-TST-333 | draft → approved |
-| RSP-REQ-070, 074, 119, 153, 159, 161, 164, 167, 170, 178, 181, 184, 185, 349, 352 | approved; renewed approval of the amended text |
+| RSP-REQ-119, 153, 159, 161, 164, 167, 170, 181, 185, 349, 352 | approved; renewed approval of the amended text |
 | RSP-TST-038, 123, 124, 128, 129, 132, 135, 137, 140, 142, 146, 327, 329 | approved; renewed approval of the amended text |
 
-G2 scope additionally covers the design and verification plan and the change to `docs/architecture/m3-4-documents.md`. No other artifact changes state.
+G2 scope additionally covers the design and verification plan and the changes to `docs/architecture/m3-4-documents.md` and `docs/architecture/m3-portal.md`. No other artifact changes state.

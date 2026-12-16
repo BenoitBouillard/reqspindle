@@ -11,8 +11,21 @@ index ef0cafe..af16552 100644
  - **Item pages.** A "Documents" section lists each declared reference in authored order: linked document title and section title when available, otherwise the literal reference marked unavailable with its reason. The normalized record keeps the authored list.
  - **Markdown links.** On item and document surfaces: item IDs using the existing convention; `#fragment` on document pages to a heading of the same document; relative `*.md` links (resolved from the authoring file, percent-decoded as before) to an included document of the same source, with a valid fragment when present; existing links to Markdown artifact files and external HTTP(S) links unchanged. Anything else stays visible as non-clickable "link unavailable" text. Linked files are never collected.
  - **Global search (D5).** Artifact rows are built exactly as for the all-artifacts catalogue and matched with the same `search.ts` normalization, conjunction and weighting; document rows use fields title (weight 8), logical path (4), source (2) and Markdown text (1), with an exact logical-path match ranked first like an exact ID. Results are ordered by exactness, rank, identifier/path, then artifacts before documents, then source. Filters All (default), Artifacts and Documents; reset; result type and source shown; state in the URL only (`q`, `type`). An "Open in artifact catalogue" link carries the query to the unchanged catalogue for facets and sorting (N2). The artifact catalogue, its facets and artifact counts are unchanged; documents are not artifacts.
+diff --git a/docs/architecture/m3-portal.md b/docs/architecture/m3-portal.md
+index 33e6a6a..d0cf36f 100644
+--- a/docs/architecture/m3-portal.md
++++ b/docs/architecture/m3-portal.md
+@@ -18,6 +18,8 @@ Generate addressable relative HTML pages, CSS and locally bundled TypeScript usi
+ 
+ Show independent integrity, compliance, blocking validation, evaluation and diagnostic completeness, plus descriptive counts. All ten types and authored fields are consultable, with type-specific catalogues, normalized copy and direct incoming/outgoing edge navigation. Use deterministic full-text search over IDs, titles, descriptions, Markdown, tags and applicable text metadata; positive filters use OR within a facet, AND across facets and search terms. Reset restores the unfiltered set. Show absent, unavailable and inapplicable facts distinctly; no inferred negatives, semantic query language or personal persistence. URL sharing is optional.
+ 
++M3.6 supersession: the statements above excluding personal storage and personal persistence no longer apply to the presentation preferences permitted by [RSP-REQ-355](../requirements/m3-6.yaml). Every other exclusion remains.
++
+ Graphs explore exact directed authored edges, with roots, direction/type/depth controls, expansion/collapse, recentering, canonical navigation and explicit bounds. Decomposition uses derives_from only, unique identity counts and independent hierarchy occurrences. Shared canonical nodes remain reachable through other enabled branches. Textual alternatives are required; no inferred impact, coverage or satisfaction.
+ 
+ Show every selected M2 diagnostic with every released field, clipping/completeness, artifactless records, search/filter/group/sort and selected export. Keep installed rule/policy catalogue, exact available outcomes and waiver used/unused/unknown independent of diagnostic absence. Provenance exposes source key, full HEAD, cleanliness, logical paths/locations and optional explicitly configured committed links, with dirty checkout caveat. No incidental host data, discovered remotes or credentials.
 diff --git a/docs/requirements/m3-1.yaml b/docs/requirements/m3-1.yaml
-index f197d5e..bf3068a 100644
+index f197d5e..571e042 100644
 --- a/docs/requirements/m3-1.yaml
 +++ b/docs/requirements/m3-1.yaml
 @@ -38,7 +38,7 @@ artifacts:
@@ -73,15 +86,6 @@ index f197d5e..bf3068a 100644
      relationships:
        - {type: derives_from, target: RSP-REQ-088}
        - {type: derives_from, target: RSP-REQ-089}
-@@ -362,7 +362,7 @@ artifacts:
-     title: "Shareable exploration criteria"
-     status: approved
-     tags: [M3.1, I5]
--    description: "The graph and hierarchy shall support copying a safe nonpersonal URL encoding the current exploration roots, direction, depth, applicable filters and branch visibility state (including selected-node expansion) needed to reproduce the bounded population. Opening the URL on the same generated portal shall restore the corresponding exploration selection; invalid or unavailable state shall be indicated without unsafe navigation or silently claiming exact restoration. Preserve existing single-root links from artifact pages. No personal persistence or saved-view storage is introduced."
-+    description: "The graph and hierarchy shall support copying a safe nonpersonal URL encoding the current exploration roots, direction, depth, applicable filters and branch visibility state (including selected-node expansion) needed to reproduce the bounded population. Opening the URL on the same generated portal shall restore the corresponding exploration selection; invalid or unavailable state shall be indicated without unsafe navigation or silently claiming exact restoration. Preserve existing single-root links from artifact pages. No saved-view storage is introduced, and no personal persistence other than the presentation preferences permitted by RSP-REQ-355."
-     relationships:
-       - {type: derives_from, target: RSP-REQ-074}
-       - {type: derives_from, target: RSP-REQ-124}
 @@ -403,7 +403,7 @@ artifacts:
      title: "Diagnostic selection and contextual details"
      status: approved
@@ -91,15 +95,6 @@ index f197d5e..bf3068a 100644
      relationships:
        - {type: derives_from, target: RSP-REQ-076}
        - {type: derives_from, target: RSP-REQ-111}
-@@ -439,7 +439,7 @@ artifacts:
-     title: "Contextual project health navigation"
-     status: approved
-     tags: [M3.1, I6]
--    description: "Diagnostics, rules, waivers and artifact pages shall support direct navigation to applicable existing exact records and filtered populations. Rule violation counts may open matching available violated diagnostics, but shall explicitly distinguish aggregate results from clipped or unavailable diagnostic records. Preserve existing contextual links and use safe shareable URL criteria for search, filters, sort, grouping where applicable, and pagination; no invented cross-references or persistent personal data."
-+    description: "Diagnostics, rules, waivers and artifact pages shall support direct navigation to applicable existing exact records and filtered populations. Rule violation counts may open matching available violated diagnostics, but shall explicitly distinguish aggregate results from clipped or unavailable diagnostic records. Preserve existing contextual links and use safe shareable URL criteria for search, filters, sort, grouping where applicable, and pagination; no invented cross-references, and no persistent personal data other than the presentation preferences permitted by RSP-REQ-355."
-     relationships:
-       - {type: derives_from, target: RSP-REQ-132}
-       - {type: derives_from, target: RSP-REQ-133}
 @@ -453,7 +453,7 @@ artifacts:
      title: "Consistent read-only project health presentation"
      status: approved
@@ -133,7 +128,7 @@ index c531c8d..b64975d 100644
        - {type: derives_from, target: RSP-REQ-121}
 diff --git a/docs/requirements/m3-6.yaml b/docs/requirements/m3-6.yaml
 new file mode 100644
-index 0000000..ba4457f
+index 0000000..55f880a
 --- /dev/null
 +++ b/docs/requirements/m3-6.yaml
 @@ -0,0 +1,13 @@
@@ -144,34 +139,16 @@ index 0000000..ba4457f
 +    title: "Local presentation preferences"
 +    status: draft
 +    tags: [M3.6]
-+    description: "The portal shall retain the expanded or compact navigation mode and, independently for each catalogue and project health table offering column selection, the selected optional columns, using browser-local storage only, and shall restore them across page navigation, reloads and browser sessions. Without a stored preference the portal shall use its defaults. Invalid, obsolete or inapplicable stored values shall be ignored, and consultation and the controls shall remain usable when browser storage is unavailable. Only these presentation preferences may be stored: no engineering data, artifact identifiers, search queries or results, filters, project content or sensitive information shall be persisted, and no preference shall be transmitted or synchronized. Preferences shall be independent for separately hosted portals, including portals hosted under different paths of the same origin, and shall survive regeneration of the same hosted portal. Table reset shall restore the default columns and discard the stored selection for that table only. Preferences shall not alter engineering data, generated output or shared URLs."
++    description: "The portal shall retain the expanded or compact navigation mode and, independently for each catalogue and project health table offering column selection, the selected optional columns, using browser-local storage only, and shall restore them across page navigation, reloads and browser sessions. Without a stored preference the portal shall use its defaults. Invalid, obsolete or inapplicable stored values shall be ignored, and consultation and the controls shall remain usable when browser storage is unavailable. Only these presentation preferences may be stored: no engineering data, artifact identifiers, search queries or results, filters, project content or sensitive information shall be persisted, and no preference shall be transmitted or synchronized. Preferences shall be independent for separately hosted portals, including portals hosted under different paths of the same origin, and shall survive regeneration of the same hosted portal. Table reset shall restore the default columns and discard the stored selection for that table only. A stored selection shall apply to optional columns only and shall not hide mandatory columns or essential diagnostic information. Preferences shall not alter engineering data, generated output or shared URLs."
 +    relationships:
 +      - {type: derives_from, target: RSP-REQ-153}
 +      - {type: addresses, target: RSP-UC-018}
 +      - {type: addresses, target: RSP-UC-020}
 +      - {type: allocated_to, target: RSP-CMP-008}
 diff --git a/docs/requirements/m3.yaml b/docs/requirements/m3.yaml
-index f0f0feb..9444fc0 100644
+index f0f0feb..3a78fde 100644
 --- a/docs/requirements/m3.yaml
 +++ b/docs/requirements/m3.yaml
-@@ -52,7 +52,7 @@ artifacts:
-     title: "Full-text search and positive filters"
-     status: approved
-     milestone: M3
--    description: "ReqSpindle shall search IDs, titles, descriptions, Markdown bodies, tags and applicable text metadata globally and within catalogues, with combinable positive common, type, direct-relationship and diagnostic filters, sorting and reset. Missing or unavailable facts shall not match positive predicates or imply confirmed negatives. No personal persistence or arbitrary Boolean query language."
-+    description: "ReqSpindle shall search IDs, titles, descriptions, Markdown bodies, tags and applicable text metadata globally and within catalogues, with combinable positive common, type, direct-relationship and diagnostic filters, sorting and reset. Missing or unavailable facts shall not match positive predicates or imply confirmed negatives. No arbitrary Boolean query language, and no personal persistence other than the presentation preferences permitted by RSP-REQ-355."
-     relationships:
-       - {type: addresses, target: RSP-UC-018}
-       - {type: allocated_to, target: RSP-CMP-008}
-@@ -90,7 +90,7 @@ artifacts:
-     title: "Progressive graph exploration"
-     status: approved
-     milestone: M3
--    description: "ReqSpindle shall support multiple roots, depth, expansion, collapse, recentering, type, edge and direction filters, canonical links and explicit omissions, with a textual alternative. No personal persistence, impact or transitive satisfaction."
-+    description: "ReqSpindle shall support multiple roots, depth, expansion, collapse, recentering, type, edge and direction filters, canonical links and explicit omissions, with a textual alternative. No personal persistence other than the presentation preferences permitted by RSP-REQ-355, impact or transitive satisfaction."
-     relationships:
-       - {type: addresses, target: RSP-UC-019}
-       - {type: allocated_to, target: RSP-CMP-008}
 @@ -558,7 +558,7 @@ artifacts:
      title: "Specialized catalogue metadata"
      status: approved
@@ -313,10 +290,10 @@ index 9181129..9903423 100644
        - {type: verifies, target: RSP-REQ-352}
 diff --git a/tests/acceptance/m3-6.yaml b/tests/acceptance/m3-6.yaml
 new file mode 100644
-index 0000000..ed70c22
+index 0000000..928cadb
 --- /dev/null
 +++ b/tests/acceptance/m3-6.yaml
-@@ -0,0 +1,23 @@
+@@ -0,0 +1,25 @@
 +schema_version: '0.1'
 +artifacts:
 +  - id: RSP-TST-333
@@ -338,6 +315,8 @@ index 0000000..ed70c22
 +      - "Each preference is restored for its own table only; reset restores defaults and discards the stored selection for that table alone; preferences survive regeneration of the same hosted portal, and portals under different paths of the same origin keep independent preferences."
 +      - "Invalid values are ignored and pages and controls stay usable without script errors, including when storage is unavailable."
 +      - "Storage holds only the permitted presentation preferences; no engineering data, identifiers, queries, filters or results; no request carries preferences; URLs and generated output are unaffected."
++      - "Stored values cannot hide the ID and title columns or essential diagnostic information."
++      - "Reset keeps its existing effect on search and filters in addition to forgetting the column selection."
 +    relationships:
 +      - {type: verifies, target: RSP-REQ-355}
 diff --git a/tests/acceptance/m3.yaml b/tests/acceptance/m3.yaml

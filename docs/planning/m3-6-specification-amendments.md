@@ -1,6 +1,6 @@
 # M3.6 — Proposed amendments to existing specification
 
-Status: draft for independent specification review. Owner decisions are recorded in [the decision record](m3-6-decisions.md). Canonical approved artifacts are unchanged.
+Status: draft for targeted independent closure review. Owner decisions are recorded in [the decision record](m3-6-decisions.md). Canonical approved artifacts are unchanged.
 
 Baseline: `9788c75d4c1dee83bbcc9f46b94b5031fe6ee8c5` (`main`). The exact canonical changes are in [the specification patch](m3-6-specification.patch), which also carries the architecture change; this document explains them. Existing `verifies` links, methods and unmentioned sentences, steps and expectations are preserved. "Lot" names the implementation lot that needs the change.
 
@@ -25,8 +25,9 @@ Two genuine gaps: no approved requirement permits or describes persisted prefere
     persisted, and no preference shall be transmitted or synchronized. Preferences shall be independent
     for separately hosted portals, including portals hosted under different paths of the same origin,
     and shall survive regeneration of the same hosted portal. Table reset shall restore the default columns
-    and discard the stored selection for that table only. Preferences shall not alter engineering data,
-    generated output or shared URLs.'
+    and discard the stored selection for that table only. A stored selection shall apply to optional columns
+    only and shall not hide mandatory columns or essential diagnostic information. Preferences shall not
+    alter engineering data, generated output or shared URLs.'
   relationships:
   - type: derives_from
     target: RSP-REQ-153
@@ -67,36 +68,14 @@ Two genuine gaps: no approved requirement permits or describes persisted prefere
     storage is unavailable.
   - Storage holds only the permitted presentation preferences; no engineering data, identifiers, queries,
     filters or results; no request carries preferences; URLs and generated output are unaffected.
+  - Stored values cannot hide the ID and title columns or essential diagnostic information.
+  - Reset keeps its existing effect on search and filters in addition to forgetting the column selection.
   relationships:
   - type: verifies
     target: RSP-REQ-355
 ```
 
 ## Requirement amendments
-
-### RSP-REQ-070 — Full-text search and positive filters
-
-In `docs/requirements/m3.yaml`.
-
-Lot B. In `description`, replace:
-
-> No personal persistence or arbitrary Boolean query language.
-
-with:
-
-> No arbitrary Boolean query language, and no personal persistence other than the presentation preferences permitted by RSP-REQ-355.
-
-### RSP-REQ-074 — Progressive graph exploration
-
-In `docs/requirements/m3.yaml`.
-
-Lot B. In `description`, replace:
-
-> No personal persistence
-
-with:
-
-> No personal persistence other than the presentation preferences permitted by RSP-REQ-355
 
 ### RSP-REQ-119 — Specialized catalogue metadata
 
@@ -186,18 +165,6 @@ Lot A. Append to `description`:
 
 > Tables shall size columns according to their content and favor readability: short identifiers and ordinary text shall remain readable without needless fragmentation, compact indicator columns shall remain compact, long content shall wrap where necessary, a table shall scroll within its own region when it cannot fit the available width, and unintended page-level horizontal overflow shall not be introduced.
 
-### RSP-REQ-178 — Shareable exploration criteria
-
-In `docs/requirements/m3-1.yaml`.
-
-Lot B. In `description`, replace:
-
-> No personal persistence or saved-view storage is introduced.
-
-with:
-
-> No saved-view storage is introduced, and no personal persistence other than the presentation preferences permitted by RSP-REQ-355.
-
 ### RSP-REQ-181 — Diagnostic selection and contextual details
 
 In `docs/requirements/m3-1.yaml`.
@@ -209,18 +176,6 @@ Lot B. In `description`, replace:
 with:
 
 > with pagination and optional column selection. Column selection shall be retained as a presentation preference under RSP-REQ-355; reset shall restore the default columns.
-
-### RSP-REQ-184 — Contextual project health navigation
-
-In `docs/requirements/m3-1.yaml`.
-
-Lot B. In `description`, replace:
-
-> no invented cross-references or persistent personal data.
-
-with:
-
-> no invented cross-references, and no persistent personal data other than the presentation preferences permitted by RSP-REQ-355.
 
 ### RSP-REQ-185 — Consistent read-only project health presentation
 
