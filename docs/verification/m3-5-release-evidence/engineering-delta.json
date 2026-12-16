@@ -1,0 +1,13 @@
+{
+  "accepted_commit": "9b68e2a92fda589be9f45007d724ed83bbb6503a",
+  "release_commit": "fe856c41300abc5de3fee4dfa8d7e2c85a569f48",
+  "accepted_artifacts": 634,
+  "release_artifacts": 635,
+  "added": [
+    "RSP-REL-006"
+  ],
+  "method": "git diff of engineering sources: only releases/v0.5.3.yaml adds an artifact",
+  "diagnostics_before": [],
+  "diagnostics_after": [],
+  "coverage_equal": true
+}

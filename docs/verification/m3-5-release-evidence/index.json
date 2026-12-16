@@ -1,0 +1,22 @@
+{
+  "authorization_commits": [
+    "aca9c07fe443cd3d3c0d58d2811faaa6fc70ae83",
+    "8754a1523f221305d0c5dd1809c1ce61cbcdf98d"
+  ],
+  "accepted_implementation_commit": "9b68e2a92fda589be9f45007d724ed83bbb6503a",
+  "main_before_integration": "224c97cc424dc593196045e971285864c12cd3bd",
+  "integrated_commit": "8754a1523f221305d0c5dd1809c1ce61cbcdf98d",
+  "release_commit": "fe856c41300abc5de3fee4dfa8d7e2c85a569f48",
+  "release_tree": "f87a34c64d2652a78034ed0a797f2101de0a11ee",
+  "tag": "v0.5.3",
+  "annotated_tag_object": "d3ae05ba2d3b442fc850e5c355675f54c86224ec",
+  "preserved_work_m5_1": "f1ce5da6426ee6fc574b7a34d5a7aa5a235124db",
+  "github_release": "pending",
+  "pages_commit": "64fb9a5e5f0ba92c8bf9757c543a6e30debe6576",
+  "pages_parent": "cc8cd1d359ea11d92f65d22ae5ab981da48670fc",
+  "portal": {
+    "generation_id": "d6929cbe7d6f491a704ae8f43e5eb4808a01204decfd42c5c2fe2bcfe02e35db",
+    "content_fingerprint": "849d472e927246a9004bb5bc19a3a319b1df1fcbd6c9a7f4a3628c761afbc368",
+    "manifest_sha256": "4c813f578f83b0cca1f584b9154a07251f960f09c56479eb58915b7dff0aa2e4"
+  }
+}
