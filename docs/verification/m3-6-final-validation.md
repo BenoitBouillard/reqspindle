@@ -2,7 +2,8 @@
 
 **Date:** 2026-12-16  
 **Result:** passed, with the owner-accepted F-04 deviation recorded as a deviation, not as a pass.  
-**Executed by:** the implementing agent. This is not an independent review.
+**Executed by:** the implementing agent. This is not an independent review.  
+**Complete candidate:** `48dca143dce0d03da910fd8fdbe14ba235ad298a` (tree `7a0f79f7b86b2f35957587bba7428ac69ffaf079`), see [the later integration of the portal script](#complete-candidate-with-the-local-portal-script).
 
 This record executes the [F-04 validation handoff](../reviews/m3-6-f04-disposition.md#remaining-g3-handoff).
 
@@ -10,7 +11,7 @@ This record executes the [F-04 validation handoff](../reviews/m3-6-f04-dispositi
 
 | Item | Revision |
 | --- | --- |
-| Validated candidate | `0520b1c03a10bd95ff335d67fd6f759514972265` (tree `6e3aec4196f8753cabf70f54fc078be61791be1f`) |
+| Candidate of the validation and catalogue check | `0520b1c03a10bd95ff335d67fd6f759514972265` (tree `6e3aec4196f8753cabf70f54fc078be61791be1f`) |
 | Accepted specification baseline | `9fb301b4afcab996f3daf4ee6b7b0c4f86f9dbbf` |
 | Product implementation | `2c8531e9d24a7c1970678188163eb9f9b2309510` |
 
@@ -57,6 +58,35 @@ The fixture has one test execution. Text/background contrast was not measured ag
 ## Reused verification
 
 The product revision is unchanged, so these results from the [G3 corrections record](m3-6-g3-corrections.md#verification-at-2c8531e) are reused and were not executed again: 1,343 passed, 4 skipped, 0 failed; frontend typecheck, 14 Node tests and reproducible bundles; 15 M3.6 smoke check groups; portal, M3.4, M3.5, traceability, Mermaid and empty-portal smokes. They do not cover the amended wording of RSP-TST-060 and RSP-TST-132; the catalogue check above covers the added TST-132 steps. No additional TST-060 execution was made for its added exception.
+
+## Complete candidate with the local portal script
+
+At the owner's request, commit `a2a9cd33beeb2656fc9f53b8f2981b1558f03a5a` was merged into the candidate by `48dca14`. Compared with `0520b1c`, it adds `scripts/portal.sh` (SHA-256 `3145fa9a6dc3fc5e14a6c735dd2f48e26c22eed8b26a971d7531c6efbc5cb701`), its description in [local development](../local-development.md#preview-the-portal) and one `.gitignore` line; the other difference is the two records of this validation. `src`, `frontend`, `schemas`, `setup.py`, `pyproject.toml`, `MANIFEST.in` and `reqspindle.yaml` are unchanged, so the product verification above and the catalogue check are reused.
+
+At `48dca14`: `validate` exit 0, 46 files, 637 artifacts, no diagnostics; `policies` exit 0; requirement-to-test coverage 267/267.
+
+### Script verification
+
+Run on a local clone at `48dca14` with the project `.venv` linked into it, so that the checkout's `build/portal` was not touched. macOS, GNU bash 3.2.57. The browser opener was replaced by a stub that records the URL. ShellCheck is not installed and was not run. The script has no requirement or test case ID; it is a development convenience.
+
+| Check | Result |
+| --- | --- |
+| `bash -n`; `--help`, `-h` | Passed; exit 0 with usage |
+| Unknown option; `--port` missing, `0`, `abc`, `70000`, `08000` | Exit 2 with a message; nothing built |
+| Default port already in use on loopback; `--port` in use with a portal present | Exit 1; nothing built, existing portal unchanged |
+| Build from checkout sources, `--port`, `--no-open` | HTTP 200, listening on 127.0.0.1 only, 686 files; browser not opened |
+| Without `--no-open` | Opener called with the served URL |
+| `--installed` | HTTP 200; output identical to the build from sources |
+| Module origin in source mode | The clone's `src/reqspindle` |
+| Real build failure (unreadable `reqspindle.yaml`) | Exit 1; previous portal kept, no temporary directory left, nothing served |
+| Documentation | Options, output directory, address and failure behaviour match the observations; the manual preview steps are unchanged by the merge |
+
+Observations, with no change made to the script:
+
+- An invalid project (tested with a malformed artifact file) is not a build failure: ReqSpindle reports `Build: success`, `Validation: invalid`, and the script replaces the previous portal with that diagnostic portal and serves it.
+- The port check does not refuse a port held by a wildcard (`0.0.0.0`) listener on macOS; the script then also listens on 127.0.0.1. Its own servers, bound to 127.0.0.1, are detected.
+- The default mode without `--port` was only exercised while port 8000 was in use. Ctrl+C was not simulated; test servers were stopped with `SIGTERM`.
+- Linux (`xdg-open`) was not exercised.
 
 ## Limitations
 
