@@ -9,6 +9,7 @@ import {readFile} from "node:fs/promises";
 import {createServer} from "node:http";
 import {extname, resolve, sep} from "node:path";
 import {chromium} from "@playwright/test";
+import {checkDiagramControls} from "./mermaid-controls-smoke.mjs";
 
 const roots = new Map([["standalone", resolve(process.argv[2])]]);
 if (process.argv[3]) roots.set("federated", resolve(process.argv[3]));
@@ -45,6 +46,9 @@ try {
   await context.route(target => target.origin !== origin, route => {
     requests.push(route.request().url());
     return route.abort();
+  });
+  await context.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", {value: {writeText: async value => { window.copied = value; }}});
   });
   const page = await context.newPage();
   page.on("pageerror", error => errors.push(error.message));
@@ -129,6 +133,9 @@ try {
   await page.keyboard.press("Escape");
   assert.equal(await page.getByRole("dialog").count(), 0);
   for (const format of ["SVG", "PNG"]) {
+    // Copy source and the exports are grouped in the shared Diagram actions disclosure.
+    const actions = diagram.locator(".diagram-actions");
+    if (!await actions.evaluate(node => node.open)) await actions.locator("summary").click();
     await diagram.getByRole("button", {name: `Export ${format}`, exact: true}).click();
     const bytes = await download(diagram.getByRole("link", {name: `Download ${format}`, exact: true}));
     if (format === "SVG") {
@@ -138,6 +145,15 @@ try {
     } else assert.deepEqual([...bytes.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10]);
   }
   checks.push(`${where}: ` + "document Mermaid controls, keyboard zoom, enlarge, SVG and PNG exports");
+  // Integration impact: the shared Mermaid action menu, wheel zoom and narrow toolbar on a document page.
+  const documentDiagram = async () => {
+    await page.goto(`${url}/${documentRoute("minimal", "docs/guide.md")}`);
+    const block = page.locator(".mermaid-diagram").filter({hasText: "A --> B"});
+    await block.scrollIntoViewIfNeeded();
+    await block.locator(".diagram-drawing svg").waitFor();
+    return block;
+  };
+  for (const result of await checkDiagramControls(page, documentDiagram)) checks.push(`${where}: document page ${result}`);
   const invalid = page.locator(".document-markdown .mermaid-diagram").nth(1);
   await invalid.scrollIntoViewIfNeeded();
   await invalid.getByText(/^Diagram unavailable/u).waitFor();
