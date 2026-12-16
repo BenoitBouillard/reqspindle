@@ -44,6 +44,11 @@ flowchart LR
   A --> B
 ```
 
+```mermaid
+flowchart LR
+  A -->
+```
+
 ```python
 print("code")
 ```
@@ -57,6 +62,7 @@ REFERENCES = [
     "../docs/guide.md#setup-1", "../docs/sub/other.md#details", "../docs/guide.md#nope",
     "../docs/missing.md", "../../outside.md", "../.git/x.md", "/etc/x.md", "https://example.org/x.md",
     "../docs/guide.txt", "../docs/bom.md", "../docs/latin.md", "../docs/large.md", "../docs/link.md",
+    "../docs/edge.md",
 ]
 EXPECTED = [
     ("DOCUMENT_REFERENCE_INVALID", "../docs/missing.md", "missing"),
@@ -115,7 +121,8 @@ def documented(project_factory):
     (docs / "guide.txt").write_text("# Text\n", encoding="utf-8")
     (docs / "bom.md").write_bytes(b"\xef\xbb\xbf# Bom\n")
     (docs / "latin.md").write_bytes(b"# Caf\xe9\n")
-    (docs / "large.md").write_bytes(b"# Large\n" + b"x" * (1024 * 1024))
+    (docs / "large.md").write_bytes(b"# Large\n" + b"x" * (1024 * 1024 - 7))
+    (docs / "edge.md").write_bytes(b"# Edge\n" + b"x" * (1024 * 1024 - 7))
     (docs / "link.md").symlink_to("guide.md")
     (project / "images").mkdir()
     for name in ("ok.png", "no.png"):
@@ -277,13 +284,14 @@ def test_327_328_330_portal_documents(documented, tmp_path):
     assert (result["build_version"], result["generation"]["status"]) == ("0.4", "verified")
     guide, other = ("minimal", "docs/guide.md"), ("minimal", "docs/sub/other.md")
     routes = {key: route_for_document(*key) for key in (guide, other)}
-    assert len(list((out / "documents").iterdir())) == 5
+    assert len(list((out / "documents").iterdir())) == 6
+    assert len(json.loads((out / "manifest.json").read_text())["documents"]) == 4  # edge.md at exactly 1 MiB
     output = b"".join(tree(out).values())
     assert b"uniqueunselectedterm" not in output and b"# Large" not in output
     for name in ("index.html", "tree.html"):
         page = read_page(out / "documents", name)
         listed = [link for link in page.links if link.endswith(".html") and len(link) > 60]
-        assert len(listed) == len(set(listed)) == 3, name
+        assert len(listed) == len(set(listed)) == 4, name
     notes = ("minimal", "docs/notes.md")
     routes[notes] = route_for_document(*notes)
     listing = (out / "documents/index.html").read_text()
@@ -302,7 +310,7 @@ def test_327_328_330_portal_documents(documented, tmp_path):
     assert f'href="../{item}"' in body
     assert body.count("(link unavailable)") == 2
     assert 'href="https://example.org/x"' in body and "&lt;script&gt;" in body and "<script>alert" not in body
-    assert "<table>" in body and 'class="mermaid-diagram"' in body and "print(&#34;code&#34;)" in body
+    assert "<table>" in body and body.count('class="mermaid-diagram"') == 2 and "print(&#34;code&#34;)" in body
     assert re.search(r'<img loading="lazy" src="\.\./media/[0-9a-f]{64}\.png" alt="authorized">', body)
     assert "unauthorized (Image omitted" in body
     assert "Section: Café" in body and "Whole document" in body and "Section: Setup" in body
