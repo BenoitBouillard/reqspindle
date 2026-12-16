@@ -122,7 +122,7 @@ main {
   box-sizing: border-box;
   width: 100%;
   padding: 1rem clamp(1rem, 4vw, 3rem) 2rem;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 .breadcrumbs { margin: 0 0 1.25rem; color: var(--muted); font-size: .875rem; }
 .breadcrumbs ol { display: flex; flex-wrap: wrap; gap: .25rem .6rem; list-style: none; margin: 0; padding: 0; }
@@ -149,14 +149,15 @@ main {
 @media (max-width: 32rem) {
   .portal-header { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
 }
-h1, h2, h3 { line-height: 1.2; overflow-wrap: anywhere; }
+h1, h2, h3 { line-height: 1.2; overflow-wrap: break-word; }
 h1 { margin: 0 0 .85rem; font-size: clamp(1.6rem, 3vw, 2rem); }
 .artifact-identity {
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
   font-size: .95em;
   font-weight: 650;
-  overflow-wrap: anywhere;
 }
+/* Identifiers are short and must not be split (M3.6 A1); cells listing several stay breakable between them. */
+.artifact-identity:not(td), td.artifact-identity a { white-space: nowrap; }
 [data-diagnostic-tone="error"] { --diagnostic-ink: var(--semantic-error-text); }
 [data-diagnostic-tone="warning"] { --diagnostic-ink: var(--semantic-attention-text); }
 [data-diagnostic-tone="info"] { --diagnostic-ink: var(--semantic-info-text); }
@@ -166,8 +167,8 @@ h1 { margin: 0 0 .85rem; font-size: clamp(1.6rem, 3vw, 2rem); }
 .dashboard-health .facts dd { font-variant-numeric: tabular-nums; }
 a { color: var(--accent); }
 :is(a, summary, button, input, select):focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-nav { display: flex; flex-wrap: wrap; gap: .45rem .9rem; margin-block: .75rem; }
-nav a { display: block; min-height: 1.5rem; }
+nav:not(.document-contents) { display: flex; flex-wrap: wrap; gap: .45rem .9rem; margin-block: .75rem; }
+nav:not(.document-contents) a { display: block; min-height: 1.5rem; }
 nav [aria-current] { font-weight: 700; text-decoration-thickness: .14em; }
 .dashboard-headline, .dashboard-types, .lifecycle-legend {
   list-style: none;
@@ -198,6 +199,7 @@ nav [aria-current] { font-weight: 700; text-decoration-thickness: .14em; }
   font-variant-numeric: tabular-nums;
 }
 .dashboard-section { margin-block-start: 1.6rem; }
+.dashboard-headline + .dashboard-panel, .dashboard-panel + .dashboard-panel { margin-block-start: .75rem; }
 .dashboard-engineering {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -261,9 +263,9 @@ h2 { font-size: 1.25rem; }
 .portal-status { margin-block: 0 1rem; }
 summary { cursor: pointer; font-weight: 650; }
 dt { color: var(--muted); font-weight: 600; }
-dd { margin: 0; overflow-wrap: anywhere; }
-.metadata { color: var(--muted); margin-block: .25rem .5rem; overflow-wrap: anywhere; }
-.description { white-space: pre-wrap; overflow-wrap: anywhere; }
+dd { margin: 0; overflow-wrap: break-word; }
+.metadata { color: var(--muted); margin-block: .25rem .5rem; overflow-wrap: break-word; }
+.description { white-space: pre-wrap; overflow-wrap: break-word; }
 .record-details { margin-block: .75rem; }
 [id]:target { scroll-margin-block-start: 1rem; }
 .records li:target { outline: 2px solid var(--accent); }
@@ -344,6 +346,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
   background: var(--surface);
 }
 .catalogue-table :is(th, td) {
+  overflow-wrap: normal;
   padding: .45rem .65rem;
   text-align: start;
   vertical-align: top;
@@ -578,7 +581,10 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 .artifact-markdown pre { white-space: pre; overflow: auto; padding: .75rem; background: var(--canvas); }
 .markdown-table { overflow-x: auto; }
 .markdown-table table { border-collapse: collapse; }
-.markdown-table :is(th, td) { border: 1px solid var(--line); padding: .35rem .65rem; }
+.markdown-table :is(th, td) { border: 1px solid var(--line); padding: .35rem .65rem; overflow-wrap: normal; }
+/* Renderer word classes (M3.6 A2): short compound words stay whole, very long words may break anywhere. */
+.markdown-table .cell-word { white-space: nowrap; }
+.markdown-table .cell-long { overflow-wrap: anywhere; }
 .artifact-markdown img { display: block; max-width: 100%; height: auto; }
 .detail-image-dialog { max-width: 90vw; max-height: 90vh; color: var(--ink); background: var(--surface); }
 .detail-image-dialog img { display: block; max-width: 100%; max-height: 75vh; object-fit: contain; }
@@ -705,6 +711,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
   min-inline-size: 8rem;
   vertical-align: top;
 }
+.table-scroll th[scope="row"] { text-align: start; }
 
 /* Authored diagrams share the portal controls; their SVG is native Mermaid output. */
 .mermaid-diagram { border: 1px solid var(--line); border-radius: .5rem; padding: .75rem; margin-block: 1rem; min-width: 0; }
@@ -741,8 +748,9 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 .document-views a[aria-current="page"] { font-weight: 650; text-decoration: none; }
 .document-tree ul { list-style: none; padding-inline-start: 1.25rem; }
 .document-tree summary { cursor: pointer; }
-.document-contents ol { padding-inline-start: 1.25rem; }
-.document-contents > ol { padding-inline-start: 1rem; }
+.document-contents ol { list-style: none; margin: 0; padding-inline-start: 1rem; }
+.document-contents > ol { padding-inline-start: 0; }
+.document-contents li { margin-block: .2rem; }
 .uncommitted-document, .unavailable-document { color: var(--semantic-attention-text); }
 .declared-documents li { margin-block: .25rem; }
 .project-documents h2 { margin: 0 0 .75rem; font-size: 1.1rem; }

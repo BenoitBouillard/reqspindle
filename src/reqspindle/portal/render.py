@@ -21,6 +21,26 @@ _TAGS = frozenset({
 })
 _UNSAFE_URL = re.compile(r"[\\\x00-\x20\x7f]|%(?:[01][0-9a-f]|7f|5c)", re.IGNORECASE)
 _LOCAL_ROUTE = re.compile(r"(?:\.\./)*(?:[a-z0-9_.-]+/)*[a-z0-9_.-]+(?:#[a-z0-9_-]+)?")
+# Table cell words (M3.6 A2): a short word containing a break opportunity stays whole;
+# a very long word may break anywhere. The threshold is a delegated presentation detail.
+_CELL_WORD_LIMIT = 24
+_CELL_SPLIT = re.compile(r"(\s+)")
+_CELL_BREAK = re.compile(r"[-\u2010-\u2015/?]")
+
+
+def _cell_text(text):
+    """Escape a parsed text token of a table cell, marking word wrapping without changing the text."""
+    pieces = []
+    for part in _CELL_SPLIT.split(text):
+        if not part or part.isspace():
+            pieces.append(escape(part))
+        elif len(part) > _CELL_WORD_LIMIT:
+            pieces.append('<span class="cell-long">' + escape(part) + "</span>")
+        elif _CELL_BREAK.search(part):
+            pieces.append('<span class="cell-word">' + escape(part) + "</span>")
+        else:
+            pieces.append(escape(part))
+    return "".join(pieces)
 
 
 @dataclass(frozen=True)
@@ -58,13 +78,17 @@ def render_markdown(body: str, *, resolve_link: Callable[[str], str | None],
     """
     pieces = []
     link_tags = []
+    cells = 0
     anchors = iter(heading_ids or ())
 
     def emit(token):
+        nonlocal cells
         kind = token.type
         if kind == "inline":
             for child in token.children or ():
                 emit(child)
+        elif kind == "text" and cells:
+            pieces.append(_cell_text(token.content))
         elif kind in {"text", "html_inline", "html_block", "text_special"}:
             pieces.append(escape(token.content))
         elif kind in {"fence", "code_block"}:
@@ -75,7 +99,10 @@ def render_markdown(body: str, *, resolve_link: Callable[[str], str | None],
             else:
                 pieces.append("<pre><code>" + escape(token.content) + "</code></pre>\n")
         elif kind == "code_inline":
-            pieces.append("<code>" + escape(token.content) + "</code>")
+            word = ("" if not cells or not token.content.strip() else
+                    ' class="cell-long"' if len(token.content) > _CELL_WORD_LIMIT else
+                    ' class="cell-word"' if _CELL_BREAK.search(token.content) else "")
+            pieces.append("<code" + word + ">" + escape(token.content) + "</code>")
         elif kind in {"hardbreak", "softbreak", "hr"}:
             pieces.append({"hardbreak": "<br>\n", "softbreak": "\n", "hr": "<hr>\n"}[kind])
         elif kind == "link_open":
@@ -121,6 +148,8 @@ def render_markdown(body: str, *, resolve_link: Callable[[str], str | None],
                     if not re.fullmatch(r"[hu]-[a-z0-9_-]*", anchor):
                         raise ValueError("Unsafe heading identifier")
                     attributes = f' id="{anchor}"'
+            if tag in {"th", "td"}:
+                cells += -1 if close else 1
             if tag == "table" and not close:
                 pieces.append('<div class="markdown-table" role="region" aria-label="Markdown table" tabindex="0">')
             pieces.append("<" + close + tag + attributes + ">")
