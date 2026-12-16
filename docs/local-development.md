@@ -35,7 +35,13 @@ PYTHONPATH="$PWD/build/local-source" .venv/bin/python -m reqspindle validate --p
 
 ## Preview the portal
 
-Build into a fresh output directory and serve that same directory on loopback.
+`scripts/portal.sh` regenerates this project's portal into `build/portal` from the checkout sources and serves it on [http://127.0.0.1:8000/](http://127.0.0.1:8000/). It checks the port first and keeps the previous portal if the build fails. Options: `--port PORT`, `--no-open` (do not open the browser) and `--installed` (use the wheel installed in `.venv`). Stop it with Ctrl+C.
+
+```sh
+scripts/portal.sh
+```
+
+To do the same by hand, build into a fresh output directory and serve that same directory on loopback.
 
 ```sh
 output_dir=$(mktemp -d "$PWD/build/portal-dev.XXXXXX")
