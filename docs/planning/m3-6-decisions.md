@@ -2,7 +2,7 @@
 
 Status: draft proposal. The owner decisions below were given on 2026-12-16. This record is not a G1, G2 or G3 approval and authorizes no implementation, integration, release or publication.
 
-Baseline: `ca4dc19d1c72c2473f9f0795de4d0adf25bcb010` (v0.5.3).
+Baseline: `9788c75` (`main`: v0.5.3 and the accepted G1/G2/G3 process). The measurements were taken on `ca4dc19`; product code is identical.
 
 ## Proposed milestone
 
@@ -26,7 +26,7 @@ Proposed roadmap row:
 | M3.6-D06 | Show the document title once and omit it from Contents, preserving heading hierarchy and anchors. | Accepted |
 | M3.6-D07 | No reading mode or fullscreen control. | Rejected proposal |
 | M3.6-D08 | Keep the current padding and margin strategy; reassess after the other changes. | Deferred |
-| M3.6-D09 | An 8ch minimum cell width is not approved. Investigate generic solutions before implementation. | Experiments complete, see [table feasibility](../verification/m3-6-table-feasibility.md); recommendation awaits approval |
+| M3.6-D09 | An 8ch minimum cell width is not approved. Investigate generic solutions before implementation. | Experiments complete, see [table feasibility](../verification/m3-6-table-feasibility.md); direction accepted by A2 |
 
 Table of contents corrections retained: scope the global `nav` rule, remove duplicate numbering, correct indentation, preserve hierarchy and anchors.
 
@@ -36,7 +36,7 @@ Table of contents corrections retained: scope the global `nav` rule, remove dupl
 
 | Preference | Scope | Default | Reset |
 | --- | --- | --- | --- |
-| Navigation expanded or compact | Per hosted portal | Expanded | The toggle |
+| Navigation expanded or compact | Per hosted portal location | Expanded | The toggle |
 | Optional columns, All artifacts and each type catalogue | Per portal and catalogue | Current defaults | Catalogue Reset restores and forgets |
 | Optional columns, diagnostics table (and any other health table that offers them) | Per portal and table | None selected | Table Reset |
 
@@ -58,13 +58,18 @@ Table of contents corrections retained: scope the global `nav` rule, remove dupl
 
 ### Behavior
 
-No stored value: defaults. Invalid or unknown values: ignored, unknown column keys dropped. Storage unavailable or full: controls work for the current page. Nothing is added to URLs or generated data.
+Stored values are kept when the portal is regenerated at the same location. No stored value: defaults. Invalid or unknown values: ignored, unknown column keys dropped. Storage unavailable or full: controls work for the current page. Nothing is added to URLs or generated data.
 
-## Remaining decisions requiring owner arbitration
+## Owner decisions on open items
 
-| ID | Question | Alternatives | Recommendation |
-| --- | --- | --- | --- |
-| M3.6-A1 | The G1/G2/G3 process is on `work-simplified-approvals` (two commits, `3f51bf6`), not on `main`. | (a) integrate it first; (b) proceed on the branch text and integrate later | (a). Approvals should cite a process present in the baseline |
-| M3.6-A2 | Accept the table solution: the renderer marks short hyphenated or slashed words as unbreakable and very long words as breakable, in table cells only. | (a) accept; (b) CSS only, identifiers still split at hyphens | (a). Only tested option meeting all D09 outcomes. It depends on word length and punctuation, not on identifier patterns or column names |
-| M3.6-A3 | Collapse large relationship groups (101 rows on one component page)? Not covered by D01 to D09. | (a) defer; (b) add to Lot B | (a). Keeps scope; full width already helps |
-| M3.6-A4 | Align Search and Traceability control styling? Not covered by D01 to D09. | (a) defer; (b) add to Lot B | (a). Cosmetic |
+Given on 2026-12-16 after independent review of candidate `27ee43a`. These decisions are not G1 or G2 approval and authorize no implementation.
+
+| ID | Decision | Disposition |
+| --- | --- | --- |
+| M3.6-A1 | Reconcile the milestone branch with `main`, which contains the approved engineering process. | Decided, done in `e940683` |
+| M3.6-A2 | Use the generic Markdown renderer solution for tables, subject to closure of finding F-04. | Accepted with condition |
+| M3.6-A3 | Collapsible relationship groups. | Deferred |
+| M3.6-A4 | Alignment of Search and Traceability controls. | Deferred |
+| M3.6-A5 | Preserve authored document structure. Suppress the redundant title heading only when it is a genuine leading heading; when authored content precedes the first heading, keep it in place. Preserve inline links, formatting, heading hierarchy and deterministic anchors. | Decided |
+
+No owner arbitration is currently open. Interpretation applied under A5, for confirmation at G1: a title heading that stays in place also stays in Contents.

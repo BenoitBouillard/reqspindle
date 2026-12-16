@@ -1,0 +1,355 @@
+diff --git a/docs/architecture/m3-4-documents.md b/docs/architecture/m3-4-documents.md
+index ef0cafe..af16552 100644
+--- a/docs/architecture/m3-4-documents.md
++++ b/docs/architecture/m3-4-documents.md
+@@ -66,7 +66,7 @@ Per document 1 MiB (1,048,576 bytes); per run 16 MiB of document bytes and 1,000
+ - **Routes.** Document page `documents/<sha256 of the canonical JSON array [source, path]>.html`; catalogue list `documents/index.html` and tree `documents/tree.html`; global search `search/index.html`. Routes are deterministic and independent of host paths.
+ - **Navigation.** "Documents" is added to the Project group of the shared navigation. The header form submits `q` to the global search page (amended REQ-152).
+ - **Catalogue.** Static list (title, path, source; ordered by title, source, path) and static tree grouped by source then directory, using native disclosure widgets; links between the two views. Only available documents selected by declarations appear, once per identity.
+-- **Document page.** Title, source and path, table of contents (nested heading links), the complete rendered document with headings shifted by one level and carrying anchors, declaring items with "Whole document" or "Section: title" per reference, provenance (source, path, revision, workspace state, size, SHA-256, committed-match status, committed links when configured) and the Markdown source in a disclosure. A document whose bytes are not established as committed is labelled accordingly.
++- **Document page.** Title, source and path; then separate collapsible Contents (nested heading links, without added numbering) and Declaring items ("Whole document" or "Section: title" per reference) sections; the complete rendered document; and a collapsed section holding provenance (source, path, revision, workspace state, size, SHA-256, committed-match status, committed links when configured) and the Markdown source. There is no permanent secondary column (M3.6). A genuine leading heading, with no displayed authored content before it, is presented once as the page title, keeping its inline links, formatting and anchor, and is not a Contents entry; a title heading preceded by content stays in place and in Contents. Heading levels preserve the authored hierarchy without introducing a skipped level, and anchors are unchanged. A document whose bytes are not established as committed is labelled accordingly.
+ - **Item pages.** A "Documents" section lists each declared reference in authored order: linked document title and section title when available, otherwise the literal reference marked unavailable with its reason. The normalized record keeps the authored list.
+ - **Markdown links.** On item and document surfaces: item IDs using the existing convention; `#fragment` on document pages to a heading of the same document; relative `*.md` links (resolved from the authoring file, percent-decoded as before) to an included document of the same source, with a valid fragment when present; existing links to Markdown artifact files and external HTTP(S) links unchanged. Anything else stays visible as non-clickable "link unavailable" text. Linked files are never collected.
+ - **Global search (D5).** Artifact rows are built exactly as for the all-artifacts catalogue and matched with the same `search.ts` normalization, conjunction and weighting; document rows use fields title (weight 8), logical path (4), source (2) and Markdown text (1), with an exact logical-path match ranked first like an exact ID. Results are ordered by exactness, rank, identifier/path, then artifacts before documents, then source. Filters All (default), Artifacts and Documents; reset; result type and source shown; state in the URL only (`q`, `type`). An "Open in artifact catalogue" link carries the query to the unchanged catalogue for facets and sorting (N2). The artifact catalogue, its facets and artifact counts are unchanged; documents are not artifacts.
+diff --git a/docs/requirements/m3-1.yaml b/docs/requirements/m3-1.yaml
+index f197d5e..bf3068a 100644
+--- a/docs/requirements/m3-1.yaml
++++ b/docs/requirements/m3-1.yaml
+@@ -38,7 +38,7 @@ artifacts:
+     title: "Responsive accessible shell"
+     status: approved
+     tags: [M3.1, I1]
+-    description: "The shell shall preserve readable content and keyboard navigation at desktop and narrow viewport widths; the sidebar shall be collapsible on narrow screens with an accessible control. Light and dark appearance shall follow the system setting."
++    description: "The shell shall preserve readable content and keyboard navigation at desktop and narrow viewport widths; the navigation sidebar shall be collapsible with an accessible control: on narrow screens as a disclosed menu, and on wider screens between an expanded mode and a compact mode that keeps every navigation destination reachable, distinguishable and labeled with its accessible name. Light and dark appearance shall follow the system setting."
+     relationships:
+       - {type: derives_from, target: RSP-REQ-091}
+       - {type: addresses, target: RSP-UC-018}
+@@ -113,7 +113,7 @@ artifacts:
+     title: "Accessible and consistent dashboard"
+     status: approved
+     tags: [M3.1, I2]
+-    description: "The overview shall use the I1 shell, consistent local icons, compact headline cards, readable lifecycle visualization with textual counts and labels, artifact links and a secondary technical-information disclosure. It shall adapt to narrow viewports, remain keyboard accessible. No personal preferences, configurable widgets or persistent browser state shall be introduced."
++    description: "The overview shall use the I1 shell, consistent local icons, compact headline cards, readable lifecycle visualization with textual counts and labels, artifact links and a secondary technical-information disclosure. It shall adapt to narrow viewports, remain keyboard accessible. No configurable widgets or personal workspace shall be introduced, and no browser-persisted state other than the presentation preferences permitted by RSP-REQ-355."
+     relationships:
+       - {type: derives_from, target: RSP-REQ-084}
+       - {type: derives_from, target: RSP-REQ-091}
+@@ -137,10 +137,10 @@ artifacts:
+       - {type: allocated_to, target: RSP-CMP-008}
+   - id: RSP-REQ-161
+     type: requirement
+-    title: "Type-specific columns and temporary selection"
++    title: "Type-specific columns and column selection"
+     status: approved
+     tags: [M3.1, I3]
+-    description: "The catalogue shall allow readers to show or hide applicable optional columns for the current view, including description, tags and relevant authored or resolved relationship fields. ID and title shall remain visible. Values shall reflect authoritative data, distinguish absent, unavailable and inapplicable fields, and retain exact linked identities when multiple related artifacts exist. Column selection shall not persist beyond the current view except through explicit nonpersonal URL state."
++    description: "The catalogue shall allow readers to show or hide applicable optional columns for the current view, including description, tags and relevant authored or resolved relationship fields. ID and title shall remain visible. Values shall reflect authoritative data, distinguish absent, unavailable and inapplicable fields, and retain exact linked identities when multiple related artifacts exist. Column selection shall be retained independently for each catalogue as a presentation preference under RSP-REQ-355; reset shall restore the default columns of the current catalogue."
+     relationships:
+       - {type: derives_from, target: RSP-REQ-069}
+       - {type: derives_from, target: RSP-REQ-119}
+@@ -182,7 +182,7 @@ artifacts:
+     title: "Accessible catalogue presentation"
+     status: approved
+     tags: [M3.1, I3]
+-    description: "The catalogue shall present a single interactive table. Tables and controls shall be keyboard accessible, responsive and readable in system light and dark themes. No personal persistence, coverage calculation or verification assessment shall be introduced."
++    description: "The catalogue shall present a single interactive table. Tables and controls shall be keyboard accessible, responsive and readable in system light and dark themes. No coverage calculation or verification assessment shall be introduced, and no personal persistence other than the presentation preferences permitted by RSP-REQ-355."
+     relationships:
+       - {type: derives_from, target: RSP-REQ-084}
+       - {type: derives_from, target: RSP-REQ-091}
+@@ -214,7 +214,7 @@ artifacts:
+     title: "Contextual artifact detail layout"
+     status: approved
+     tags: [M3.1, I4]
+-    description: "All ten artifact types shall use the common I1 shell and a responsive detail layout prioritizing the canonical ID, title, lifecycle, description and applicable authored content. The primary area shall show type-specific content and relationships; secondary properties, diagnostic context and source information shall remain readily accessible. Raw normalized data and technical details shall be secondary disclosures. Preserve exact authored fields, canonical routes and existing section anchors, distinguishing absent, unavailable and inapplicable values."
++    description: "All ten artifact types shall use the common I1 shell and a responsive detail layout prioritizing the canonical ID, title, lifecycle, description and applicable authored content. The page shall present one content flow using the available width, without a permanent secondary column. Identity and applicable metadata shall be presented once, in the page header; applicable or incomplete diagnostics shall be visible before authored content; test coverage shall be presented separately from the description; type-specific content, documents and relationships shall follow. Source information and technical inspection data, including field availability and the normalized record, shall remain accessible in a section collapsed by default. Preserve exact authored fields, canonical routes and existing section anchors, distinguishing absent, unavailable and inapplicable values."
+     relationships:
+       - {type: derives_from, target: RSP-REQ-071}
+       - {type: derives_from, target: RSP-REQ-072}
+@@ -257,7 +257,7 @@ artifacts:
+     title: "Readable Markdown and document navigation"
+     status: approved
+     tags: [M3.1, I4]
+-    description: "Render authored Markdown with consistent readable headings, tables, lists, quotations and code blocks. Resolve internal artifact or document links where an authorized generated destination exists; unavailable targets shall remain identifiable without inventing a route or copying unrelated files. Preserve authored values in normalized inspection and the existing security boundaries for HTML, scripts, styles, active embeds, external navigation and automatic external retrieval. Recognize and display authored Mermaid blocks as specified by RSP-REQ-338 through RSP-REQ-343, preserving other Markdown rendering and existing security boundaries."
++    description: "Render authored Markdown with consistent readable headings, tables, lists, quotations and code blocks. Resolve internal artifact or document links where an authorized generated destination exists; unavailable targets shall remain identifiable without inventing a route or copying unrelated files. Preserve authored values in normalized inspection and the existing security boundaries for HTML, scripts, styles, active embeds, external navigation and automatic external retrieval. Recognize and display authored Mermaid blocks as specified by RSP-REQ-338 through RSP-REQ-343, preserving other Markdown rendering and existing security boundaries. Tables shall size columns according to their content and favor readability: short identifiers and ordinary text shall remain readable without needless fragmentation, compact indicator columns shall remain compact, long content shall wrap where necessary, a table shall scroll within its own region when it cannot fit the available width, and unintended page-level horizontal overflow shall not be introduced."
+     relationships:
+       - {type: derives_from, target: RSP-REQ-088}
+       - {type: derives_from, target: RSP-REQ-089}
+@@ -362,7 +362,7 @@ artifacts:
+     title: "Shareable exploration criteria"
+     status: approved
+     tags: [M3.1, I5]
+-    description: "The graph and hierarchy shall support copying a safe nonpersonal URL encoding the current exploration roots, direction, depth, applicable filters and branch visibility state (including selected-node expansion) needed to reproduce the bounded population. Opening the URL on the same generated portal shall restore the corresponding exploration selection; invalid or unavailable state shall be indicated without unsafe navigation or silently claiming exact restoration. Preserve existing single-root links from artifact pages. No personal persistence or saved-view storage is introduced."
++    description: "The graph and hierarchy shall support copying a safe nonpersonal URL encoding the current exploration roots, direction, depth, applicable filters and branch visibility state (including selected-node expansion) needed to reproduce the bounded population. Opening the URL on the same generated portal shall restore the corresponding exploration selection; invalid or unavailable state shall be indicated without unsafe navigation or silently claiming exact restoration. Preserve existing single-root links from artifact pages. No saved-view storage is introduced, and no personal persistence other than the presentation preferences permitted by RSP-REQ-355."
+     relationships:
+       - {type: derives_from, target: RSP-REQ-074}
+       - {type: derives_from, target: RSP-REQ-124}
+@@ -403,7 +403,7 @@ artifacts:
+     title: "Diagnostic selection and contextual details"
+     status: approved
+     tags: [M3.1, I6]
+-    description: "The diagnostic explorer shall preserve search, positive combinable filters, sorting and grouping by rule, category, severity, outcome, artifact and source location, with pagination and temporary optional column selection. Provide contextual detail exposing every released field of each available record and its applicable exact references. Export the exact selected records and scope completeness using the existing export contract, without inferring resolution or modifying data."
++    description: "The diagnostic explorer shall preserve search, positive combinable filters, sorting and grouping by rule, category, severity, outcome, artifact and source location, with pagination and optional column selection. Column selection shall be retained as a presentation preference under RSP-REQ-355; reset shall restore the default columns. Provide contextual detail exposing every released field of each available record and its applicable exact references. Export the exact selected records and scope completeness using the existing export contract, without inferring resolution or modifying data."
+     relationships:
+       - {type: derives_from, target: RSP-REQ-076}
+       - {type: derives_from, target: RSP-REQ-111}
+@@ -439,7 +439,7 @@ artifacts:
+     title: "Contextual project health navigation"
+     status: approved
+     tags: [M3.1, I6]
+-    description: "Diagnostics, rules, waivers and artifact pages shall support direct navigation to applicable existing exact records and filtered populations. Rule violation counts may open matching available violated diagnostics, but shall explicitly distinguish aggregate results from clipped or unavailable diagnostic records. Preserve existing contextual links and use safe shareable URL criteria for search, filters, sort, grouping where applicable, and pagination; no invented cross-references or persistent personal data."
++    description: "Diagnostics, rules, waivers and artifact pages shall support direct navigation to applicable existing exact records and filtered populations. Rule violation counts may open matching available violated diagnostics, but shall explicitly distinguish aggregate results from clipped or unavailable diagnostic records. Preserve existing contextual links and use safe shareable URL criteria for search, filters, sort, grouping where applicable, and pagination; no invented cross-references, and no persistent personal data other than the presentation preferences permitted by RSP-REQ-355."
+     relationships:
+       - {type: derives_from, target: RSP-REQ-132}
+       - {type: derives_from, target: RSP-REQ-133}
+@@ -453,7 +453,7 @@ artifacts:
+     title: "Consistent read-only project health presentation"
+     status: approved
+     tags: [M3.1, I6]
+-    description: "The three project health pages shall reuse the shared portal shell, compact table controls, local icons, system theme, responsive layout and keyboard-accessible detail panels. Use textual status and severity labels rather than color alone. Preserve the existing authoritative validation and projection semantics, including diagnostic-only mode, without client-side reevaluation, editing rules or waivers, quality scoring, external runtime requests or personal persistence."
++    description: "The three project health pages shall reuse the shared portal shell, compact table controls, local icons, system theme, responsive layout and keyboard-accessible detail panels. Use textual status and severity labels rather than color alone. Preserve the existing authoritative validation and projection semantics, including diagnostic-only mode, without client-side reevaluation, editing rules or waivers, quality scoring, external runtime requests or personal persistence other than the presentation preferences permitted by RSP-REQ-355."
+     relationships:
+       - {type: derives_from, target: RSP-REQ-065}
+       - {type: derives_from, target: RSP-REQ-089}
+diff --git a/docs/requirements/m3-4.yaml b/docs/requirements/m3-4.yaml
+index c531c8d..b64975d 100644
+--- a/docs/requirements/m3-4.yaml
++++ b/docs/requirements/m3-4.yaml
+@@ -48,7 +48,7 @@ artifacts:
+     title: "Document consultation"
+     status: approved
+     tags: [M3.4]
+-    description: "The portal shall provide a read-only page for each included document using the shared accessible, responsive portal presentation. Display its complete supported Markdown content, extract its title from the first Markdown heading or use the filename if absent, extract referenced section titles, and provide a table of contents from the headings. Use deterministic heading anchors compatible with GitHub, including repeated headings. Opening a document reference with a valid fragment shall navigate to the corresponding section."
++    description: "The portal shall provide a read-only page for each included document using the shared accessible, responsive portal presentation. Display its complete supported Markdown content, extract its title from the first Markdown heading or use the filename if absent, extract referenced section titles, and provide a table of contents from the headings. Use deterministic heading anchors compatible with GitHub, including repeated headings. Opening a document reference with a valid fragment shall navigate to the corresponding section. Contents and declaring items, with their section scope, shall be separate collapsible sections near the beginning of the page, without a permanent secondary column. A heading that supplies the title and is a genuine leading heading, with no displayed authored content before it, shall be presented once, as the page title, and not again in the body or as a Contents entry; its meaningful inline links and formatting and its anchor shall be preserved. When authored content precedes that heading, it shall remain at its authored position and in Contents. In both cases the semantic heading hierarchy and deterministic anchors shall be preserved. The table of contents shall follow the heading hierarchy and shall not add numbering to authored headings."
+     relationships:
+       - {type: derives_from, target: RSP-REQ-170}
+       - {type: addresses, target: RSP-UC-018}
+@@ -81,7 +81,7 @@ artifacts:
+     title: "Document search"
+     status: approved
+     tags: [M3.4]
+-    description: "The portal shall present results of the shared-header global search on a dedicated global search results page, separate from the artifact catalogue. Include matching engineering items and available documents using deterministic existing search semantics, indexing documents by title, logical path and textual Markdown content. Provide All, Artifacts and Documents result filters, with All selected by default. Document results shall identify their source and open the document page. Existing artifact catalogue search and filter semantics shall remain unchanged; documents are not engineering artifacts for artifact counts or filters. Preserve safe query encoding and the absence of persistent browser storage."
++    description: "The portal shall present results of the shared-header global search on a dedicated global search results page, separate from the artifact catalogue. Include matching engineering items and available documents using deterministic existing search semantics, indexing documents by title, logical path and textual Markdown content. Provide All, Artifacts and Documents result filters, with All selected by default. Document results shall identify their source and open the document page. Existing artifact catalogue search and filter semantics shall remain unchanged; documents are not engineering artifacts for artifact counts or filters. Preserve safe query encoding; search queries, filters and results shall not be persisted, and search shall introduce no browser-persisted state other than that permitted by RSP-REQ-355."
+     relationships:
+       - {type: derives_from, target: RSP-REQ-070}
+       - {type: derives_from, target: RSP-REQ-121}
+diff --git a/docs/requirements/m3-6.yaml b/docs/requirements/m3-6.yaml
+new file mode 100644
+index 0000000..ba4457f
+--- /dev/null
++++ b/docs/requirements/m3-6.yaml
+@@ -0,0 +1,13 @@
++schema_version: '0.1'
++artifacts:
++  - id: RSP-REQ-355
++    type: requirement
++    title: "Local presentation preferences"
++    status: draft
++    tags: [M3.6]
++    description: "The portal shall retain the expanded or compact navigation mode and, independently for each catalogue and project health table offering column selection, the selected optional columns, using browser-local storage only, and shall restore them across page navigation, reloads and browser sessions. Without a stored preference the portal shall use its defaults. Invalid, obsolete or inapplicable stored values shall be ignored, and consultation and the controls shall remain usable when browser storage is unavailable. Only these presentation preferences may be stored: no engineering data, artifact identifiers, search queries or results, filters, project content or sensitive information shall be persisted, and no preference shall be transmitted or synchronized. Preferences shall be independent for separately hosted portals, including portals hosted under different paths of the same origin, and shall survive regeneration of the same hosted portal. Table reset shall restore the default columns and discard the stored selection for that table only. Preferences shall not alter engineering data, generated output or shared URLs."
++    relationships:
++      - {type: derives_from, target: RSP-REQ-153}
++      - {type: addresses, target: RSP-UC-018}
++      - {type: addresses, target: RSP-UC-020}
++      - {type: allocated_to, target: RSP-CMP-008}
+diff --git a/docs/requirements/m3.yaml b/docs/requirements/m3.yaml
+index f0f0feb..9444fc0 100644
+--- a/docs/requirements/m3.yaml
++++ b/docs/requirements/m3.yaml
+@@ -52,7 +52,7 @@ artifacts:
+     title: "Full-text search and positive filters"
+     status: approved
+     milestone: M3
+-    description: "ReqSpindle shall search IDs, titles, descriptions, Markdown bodies, tags and applicable text metadata globally and within catalogues, with combinable positive common, type, direct-relationship and diagnostic filters, sorting and reset. Missing or unavailable facts shall not match positive predicates or imply confirmed negatives. No personal persistence or arbitrary Boolean query language."
++    description: "ReqSpindle shall search IDs, titles, descriptions, Markdown bodies, tags and applicable text metadata globally and within catalogues, with combinable positive common, type, direct-relationship and diagnostic filters, sorting and reset. Missing or unavailable facts shall not match positive predicates or imply confirmed negatives. No arbitrary Boolean query language, and no personal persistence other than the presentation preferences permitted by RSP-REQ-355."
+     relationships:
+       - {type: addresses, target: RSP-UC-018}
+       - {type: allocated_to, target: RSP-CMP-008}
+@@ -90,7 +90,7 @@ artifacts:
+     title: "Progressive graph exploration"
+     status: approved
+     milestone: M3
+-    description: "ReqSpindle shall support multiple roots, depth, expansion, collapse, recentering, type, edge and direction filters, canonical links and explicit omissions, with a textual alternative. No personal persistence, impact or transitive satisfaction."
++    description: "ReqSpindle shall support multiple roots, depth, expansion, collapse, recentering, type, edge and direction filters, canonical links and explicit omissions, with a textual alternative. No personal persistence other than the presentation preferences permitted by RSP-REQ-355, impact or transitive satisfaction."
+     relationships:
+       - {type: addresses, target: RSP-UC-019}
+       - {type: allocated_to, target: RSP-CMP-008}
+@@ -558,7 +558,7 @@ artifacts:
+     title: "Specialized catalogue metadata"
+     status: approved
+     milestone: M3
+-    description: "Specialized catalogues shall show applicable type-specific authored metadata; no persistent column preferences."
++    description: "Specialized catalogues shall show applicable type-specific authored metadata; column preferences shall persist only as defined by RSP-REQ-355."
+     relationships:
+       - {type: derives_from, target: RSP-REQ-069}
+       - {type: addresses, target: RSP-UC-018}
+diff --git a/tests/acceptance/m3-1.yaml b/tests/acceptance/m3-1.yaml
+index e1ae807..929f388 100644
+--- a/tests/acceptance/m3-1.yaml
++++ b/tests/acceptance/m3-1.yaml
+@@ -26,7 +26,7 @@ artifacts:
+     steps:
+       - "From overview and artifact detail enter a title term, exact ID and a query containing URL-sensitive characters; submit to the separate global search results page."
+     expected:
+-      - "Existing search semantics and encoded query are preserved; artifact results agree with the corresponding direct artifact catalogue search where applicable; no persistent state or external request. The global search page includes documents and result filtering as specified by RSP-REQ-352."
++      - "Existing search semantics and encoded query are preserved; artifact results agree with the corresponding direct artifact catalogue search where applicable; no persisted query or result state, no browser-persisted state other than the presentation preferences permitted by RSP-REQ-355, and no external request. The global search page includes documents and result filtering as specified by RSP-REQ-352."
+     relationships:
+       - {type: verifies, target: RSP-REQ-152}
+   - id: RSP-TST-124
+@@ -39,8 +39,10 @@ artifacts:
+     description: "M3.1 I1: Responsive accessible shell"
+     steps:
+       - "Inspect desktop and narrow views across the portal in Chrome, including diagnostic severities and counters, artifact IDs and consultation counts. Exercise keyboard navigation, sidebar toggle and system light/dark appearance."
++      - "At desktop width, switch the navigation between expanded and compact modes by pointer and keyboard and follow destinations in each mode."
+     expected:
+-      - "Navigation remains accessible; main content is readable and not obscured; content and links remain available; avoid unnecessary duplication; technical facts remain available and separately labeled; severity and waived outcome have readable text and distinct treatments; IDs and counts are readable in both themes; no personal storage."
++      - "Navigation remains accessible; main content is readable and not obscured; content and links remain available; avoid unnecessary duplication; technical facts remain available and separately labeled; severity and waived outcome have readable text and distinct treatments; IDs and counts are readable in both themes; no browser-persisted state other than the presentation preferences permitted by RSP-REQ-355."
++      - "Compact mode keeps every destination reachable, visually distinguishable and exposed with its accessible name; the current section stays identified."
+     relationships:
+       - {type: verifies, target: RSP-REQ-153}
+       - {type: verifies, target: RSP-REQ-154}
+@@ -99,7 +101,7 @@ artifacts:
+     steps:
+       - "Review overview at desktop and narrow widths in Chrome, with system light/dark appearance and keyboard navigation. Inspect the essential counts, lifecycle labels, health facts, links and technical disclosure."
+     expected:
+-      - "Readable layout, consistent I1 styling and local icons; lifecycle information is not color-only; essential facts and links remain accessible and filtering is clear; no external runtime requests or personal persistence."
++      - "Readable layout, consistent I1 styling and local icons; lifecycle information is not color-only; essential facts and links remain accessible and filtering is clear; no external runtime requests; no browser-persisted state other than the presentation preferences permitted by RSP-REQ-355."
+     relationships:
+       - {type: verifies, target: RSP-REQ-159}
+   - id: RSP-TST-129
+@@ -112,8 +114,10 @@ artifacts:
+     description: "M3.1 I3: Catalogue table and column fidelity"
+     steps:
+       - "Build a mixed fixture covering all ten artifact types with multiple resolved relations, missing optional fields and authored execution and release fields. Inspect the unified and each specialized catalogue, toggle optional columns, and follow ID, title and relationship links."
++      - "Inspect column headings, status values and identifiers at desktop and narrow widths."
+     expected:
+-      - "Each catalogue uses the documented default columns and exact authoritative values; ID and title remain visible and link to canonical pages; optional columns toggle without persistence; related IDs resolve exactly; absent, unavailable and inapplicable values remain distinguishable."
++      - "Each catalogue uses the documented default columns and exact authoritative values; ID and title remain visible and link to canonical pages; optional columns toggle and the selection follows RSP-REQ-355; related IDs resolve exactly; absent, unavailable and inapplicable values remain distinguishable."
++      - "Column headings, status values and identifiers remain readable without needless fragmentation; the table scrolls within its region when needed; the page has no unintended horizontal overflow."
+     relationships:
+       - {type: verifies, target: RSP-REQ-160}
+       - {type: verifies, target: RSP-REQ-161}
+@@ -156,7 +160,7 @@ artifacts:
+     steps:
+       - "Inspect desktop and narrow tables in Chrome with system themes and keyboard navigation. Exercise pagination and artifact links. Check for duplicate lists, external requests and persistent state."
+     expected:
+-      - "Readable, accessible tables and controls; one visible interactive table; pagination and canonical links remain usable, with applied query/filter scope labeled; no external runtime dependencies or personal persistence; no inferred coverage or verification status."
++      - "Readable, accessible tables and controls; one visible interactive table; pagination and canonical links remain usable, with applied query/filter scope labeled; no external runtime dependencies; no browser-persisted state other than the presentation preferences permitted by RSP-REQ-355; no inferred coverage or verification status."
+     relationships:
+       - {type: verifies, target: RSP-REQ-164}
+   - id: RSP-TST-133
+@@ -197,8 +201,10 @@ artifacts:
+     description: "M3.1 I4: Artifact layout and field fidelity"
+     steps:
+       - "Build a mixed fixture containing all ten types, long Markdown, optional missing fields, authored test steps and expected results, execution evidence and release sources. Inspect each canonical detail page at desktop and narrow widths in Chrome; compare displayed properties and normalized inspection with authoritative records."
++      - "Open the technical section by pointer and keyboard, follow each retained section anchor directly, and copy the normalized record."
+     expected:
+-      - "Common shell and responsive two-column layout (stacked when narrow); all applicable authored values are readable without technical JSON as the primary presentation; exact canonical routes and existing anchors retained; absent, unavailable and inapplicable fields distinguished."
++      - "Common shell and a single content flow at desktop and narrow widths with no permanent secondary column; identity and applicable metadata appear once in the header; applicable or incomplete diagnostics are visible before authored content; test coverage is separate from the description; technical inspection is in a section collapsed by default; all applicable authored values are readable without technical JSON as the primary presentation; exact canonical routes and existing anchors retained; absent, unavailable and inapplicable fields distinguished."
++      - "Each retained anchor reveals its target, including inside the collapsed section; the copied normalized record is exact."
+     relationships:
+       - {type: verifies, target: RSP-REQ-167}
+   - id: RSP-TST-136
+@@ -226,8 +232,10 @@ artifacts:
+     description: "M3.1 I4: Markdown and internal navigation"
+     steps:
+       - "Render representative headings, tables, lists, quotations, code, internal artifact/document references, missing links and hostile markup or URLs. Compare the rendered content and exact normalized values; monitor Chrome network requests."
++      - "Render tables containing representative short identifiers (such as DEC-001, APS-UC-026 and RSP-REQ-354), check marks, short numbers and status values, long prose, many narrow columns and long unbroken strings, in artifact bodies and documents at desktop and narrow widths."
+     expected:
+       - "Readable supported Markdown, correct authorized local routes, identifiable unresolved references; unsafe HTML, scripts, styles, active embeds and unsafe URLs inert; no automatic external requests or loss of authored values."
++      - "The representative identifiers are not split; ordinary prose remains readable without needless breaks inside words; compact indicator columns stay compact; long content wraps where necessary; a table scrolls only within its own region when it cannot fit; the page has no unintended horizontal overflow."
+     relationships:
+       - {type: verifies, target: RSP-REQ-170}
+   - id: RSP-TST-138
+@@ -271,7 +279,7 @@ artifacts:
+     steps:
+       - "Use a fixture with distinguishable IDs and titles, multiple roots, both directions, depths, multiple artifact and relationship types and exact endpoints. Exercise root search, combined filters, reset, selected-node expansion beyond configured depth, branch collapse and share view in each explorer. Open shared links in a fresh tab, including existing single-root detail links, and test malformed or unavailable criteria at root and nested hosting paths, including a syntactically valid endpoint ID absent from the portal."
+     expected:
+-      - "Root search and selections, direction, depth and positive OR/AND filter results match the seeded population and existing traversal rules. Shared URLs restore the same bounded population and visible controls on the same portal, including collapsed and explicitly expanded branches; expansion is local to the selected branch and capped at eight hops; reset restores entry defaults; old links remain valid; an unavailable endpoint is explicitly reported and cleared while valid criteria are retained; invalid state is explicit and safe; no personal storage."
++      - "Root search and selections, direction, depth and positive OR/AND filter results match the seeded population and existing traversal rules. Shared URLs restore the same bounded population and visible controls on the same portal, including collapsed and explicitly expanded branches; expansion is local to the selected branch and capped at eight hops; reset restores entry defaults; old links remain valid; an unavailable endpoint is explicitly reported and cleared while valid criteria are retained; invalid state is explicit and safe; no persisted exploration state, and no browser-persisted state other than the presentation preferences permitted by RSP-REQ-355."
+     relationships:
+       - {type: verifies, target: RSP-REQ-175}
+       - {type: verifies, target: RSP-REQ-178}
+@@ -301,7 +309,7 @@ artifacts:
+     steps:
+       - "Inspect both explorers in Chrome at desktop and narrow widths, system light/dark themes and keyboard-only navigation. Exercise textual alternatives and graphical actions; inspect bundled assets, notices and browser network/storage behavior."
+     expected:
+-      - "Readable graph and tree, accessible controls and equivalent textual navigation; consistent I1–I4 styling; no external runtime requests, personal storage, new engineering evaluation, editing, export or impact assessment; any added dependency and its notices are local."
++      - "Readable graph and tree, accessible controls and equivalent textual navigation; consistent I1–I4 styling; no external runtime requests, no browser-persisted state other than the presentation preferences permitted by RSP-REQ-355, new engineering evaluation, editing, export or impact assessment; any added dependency and its notices are local."
+     relationships:
+       - {type: verifies, target: RSP-REQ-179}
+   - id: RSP-TST-143
+@@ -358,7 +366,7 @@ artifacts:
+     steps:
+       - "Follow dashboard, artifact, rule, diagnostic and waiver links in full and diagnostic-only fixtures, including clipped results. Restore shared criteria in a fresh tab and exercise invalid criteria, keyboard controls, narrow widths and system themes in Chrome. Inspect network and storage behavior."
+     expected:
+-      - "Links identify exact available records or filtered populations; aggregate counts are not confused with available records; unavailable destinations and malformed criteria are explicit; readable consistent controls and details; no reevaluation, mutation, external requests or personal persistence."
++      - "Links identify exact available records or filtered populations; aggregate counts are not confused with available records; unavailable destinations and malformed criteria are explicit; readable consistent controls and details; no reevaluation, mutation or external requests; no browser-persisted state other than the presentation preferences permitted by RSP-REQ-355."
+     relationships:
+       - {type: verifies, target: RSP-REQ-184}
+       - {type: verifies, target: RSP-REQ-185}
+diff --git a/tests/acceptance/m3-4.yaml b/tests/acceptance/m3-4.yaml
+index 9181129..9903423 100644
+--- a/tests/acceptance/m3-4.yaml
++++ b/tests/acceptance/m3-4.yaml
+@@ -48,9 +48,11 @@ artifacts:
+       - "Build a fixture containing multiple declared documents in nested directories and sources, including a document without headings and one selected only by a section, repeated references and an unselected file."
+       - "Consult both catalogue views and document pages; exercise table-of-contents links, direct section URLs, title fallback, item detail references, and reverse links from documents to declaring items. Exercise keyboard navigation and visible focus for catalogue list/tree controls, table of contents and section links, using the existing portal accessibility criteria."
+       - "Build standalone and federated fixtures with project-only, artifact-only, dual-selected, missing and unselected documents, and a fixture with no project declarations. Inspect the overview, both catalogue views, document-page project identification and actual item backlinks, including missing-section declarations for dual-selected documents. Exercise direct links, keyboard operation, visible focus and narrow viewports."
++      - "Use documents with a genuine leading title heading, including one with an inline link and formatting; introductory content before the first heading; several level-one, numbered and repeated headings; and no heading. Open and close Contents and declaring items by keyboard and follow their links and direct section URLs."
+     expected:
+       - "Only explicitly selected available documents appear, once per source/path, in both catalogue views. Documents show their complete supported content, automatic titles, heading navigation and correct item references including section information; unselected files do not appear. Existing portal navigation and responsive consultation remain usable; document navigation controls are keyboard-operable with visible focus and appropriate accessible names."
+       - "Project Documents appears only when project references are declared, groups by source where applicable, provides direct links for available project documents and identifies unavailable targets without links. Artifact-only documents are not listed in this section. All available selected documents appear once in the common catalogue; project identification and actual backlinks coexist without fabricated artifacts or lost section scope."
++      - "No permanent secondary column; Contents and declaring items are separate collapsible sections preserving section scope. A genuine leading title heading appears only once, as the page title with its inline links and formatting, and not as a Contents entry (the breadcrumb is not counted); a heading preceded by content stays in place and in Contents; a heading-free document takes its title from the filename; no numbering is added; heading levels keep the authored hierarchy without a newly skipped level; repeated headings and the title anchor resolve."
+     relationships:
+       - {type: verifies, target: RSP-REQ-348}
+       - {type: verifies, target: RSP-REQ-349}
+@@ -83,7 +85,7 @@ artifacts:
+       - "Submit queries from the shared header on overview and artifact detail pages, including exact IDs and URL-sensitive characters; inspect the dedicated global results destination. Exercise All, Artifacts and Documents filters, reset and navigation from results. Repeat equivalent searches and inspect the separate artifact catalogue search, filters and counts."
+       - "Include a project-only document and a dual-selected document with unique title, path and text search terms, including distinct sources, and exercise the existing global search and filters."
+     expected:
+-      - "Title, path and textual content are searchable with deterministic semantics. The header opens the separate global results page with the safely encoded query applied and All selected by default. Result type and source are identifiable, links open the corresponding pages, filtering and reset work, and unselected content is not indexed. Existing artifact catalogue search, filters and artifact counts remain correct; no persistent state or external request is introduced."
++      - "Title, path and textual content are searchable with deterministic semantics. The header opens the separate global results page with the safely encoded query applied and All selected by default. Result type and source are identifiable, links open the corresponding pages, filtering and reset work, and unselected content is not indexed. Existing artifact catalogue search, filters and artifact counts remain correct; no browser-persisted state other than the presentation preferences permitted by RSP-REQ-355, and no external request is introduced."
+       - "Project documents are searchable through the same deterministic document index; dual-selected documents occur once per source/path. Existing artifact counts and catalogue behavior remain unchanged."
+     relationships:
+       - {type: verifies, target: RSP-REQ-352}
+diff --git a/tests/acceptance/m3-6.yaml b/tests/acceptance/m3-6.yaml
+new file mode 100644
+index 0000000..ed70c22
+--- /dev/null
++++ b/tests/acceptance/m3-6.yaml
+@@ -0,0 +1,23 @@
++schema_version: '0.1'
++artifacts:
++  - id: RSP-TST-333
++    type: test_case
++    title: "Presentation preference persistence"
++    status: draft
++    tags: [M3.6]
++    method: automated
++    level: acceptance
++    description: "M3.6 acceptance procedure. Presentation preference persistence."
++    steps:
++      - "With empty browser storage, open the portal and record default navigation mode and columns."
++      - "Change the navigation mode and different optional columns in two catalogues and one project health table; navigate, reload and reopen in a new browser session."
++      - "Rebuild the portal at the same location and reload; open a second portal under a different path of the same origin and change its preferences; return to the first."
++      - "Reset one catalogue and the diagnostics table; then seed malformed, unknown-column and obsolete values; then make storage reads and writes fail."
++      - "After exercising search, filters, sorting, graph and matrix views, inspect local and session storage, cookies, IndexedDB, copied URLs and network requests."
++    expected:
++      - "Defaults apply when nothing is stored."
++      - "Each preference is restored for its own table only; reset restores defaults and discards the stored selection for that table alone; preferences survive regeneration of the same hosted portal, and portals under different paths of the same origin keep independent preferences."
++      - "Invalid values are ignored and pages and controls stay usable without script errors, including when storage is unavailable."
++      - "Storage holds only the permitted presentation preferences; no engineering data, identifiers, queries, filters or results; no request carries preferences; URLs and generated output are unaffected."
++    relationships:
++      - {type: verifies, target: RSP-REQ-355}
+diff --git a/tests/acceptance/m3.yaml b/tests/acceptance/m3.yaml
+index 3733f9a..6a0f19e 100644
+--- a/tests/acceptance/m3.yaml
++++ b/tests/acceptance/m3.yaml
+@@ -72,7 +72,7 @@ artifacts:
+     steps:
+       - "Compare all catalogue IDs, common and type-specific fields with the fixture graph; sort and filter."
+     expected:
+-      - "No missing or extra IDs; exact fields and canonical links; no persistent preferences."
++      - "No missing or extra IDs; exact fields and canonical links; no browser-persisted state other than the presentation preferences permitted by RSP-REQ-355."
+     relationships:
+       - {type: verifies, target: RSP-REQ-069}
+       - {type: verifies, target: RSP-REQ-119}
