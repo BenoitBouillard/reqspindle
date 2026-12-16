@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-16  
 **Gate:** G3, acceptance and integration ([engineering process](../engineering-process.md))  
-**Status:** pending the owner's decision. Nothing here is self-accepted.
+**Status:** accepted by the owner on 2026-12-16, see the [acceptance record](m3-6-implementation-acceptance.md). The text below is the request as submitted.
 
 ## Candidate
 
