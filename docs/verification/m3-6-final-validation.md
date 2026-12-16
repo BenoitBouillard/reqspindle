@@ -65,6 +65,8 @@ At the owner's request, commit `a2a9cd33beeb2656fc9f53b8f2981b1558f03a5a` was me
 
 At `48dca14`: `validate` exit 0, 46 files, 637 artifacts, no diagnostics; `policies` exit 0; requirement-to-test coverage 267/267.
 
+Before the push, `origin/work-m3.6` already held `c11e1b2f763eefb43d3c0012bdb1a04349acf021`, a rebased copy of `a2a9cd3` on `0520b1c`. It differs from `48dca14` only by not containing the two validation records. It was joined by a later merge that changed no file, so both commits are in the branch history and the results below apply to either.
+
 ### Script verification
 
 Run on a local clone at `48dca14` with the project `.venv` linked into it, so that the checkout's `build/portal` was not touched. macOS, GNU bash 3.2.57. The browser opener was replaced by a stub that records the URL. ShellCheck is not installed and was not run. The script has no requirement or test case ID; it is a development convenience.

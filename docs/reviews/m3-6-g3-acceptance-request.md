@@ -13,11 +13,11 @@
 | Catalogue check revision | `0520b1c03a10bd95ff335d67fd6f759514972265` (tree `6e3aec4196f8753cabf70f54fc078be61791be1f`); same product files |
 | Product implementation | `2c8531e9d24a7c1970678188163eb9f9b2309510` (tree `feea4e2b0c26243018495ff71d9491a917964bf8`) |
 | Approved specification amendment | `b94ffd211c46e458b9ff5d57a9d007bb8648e2d6` |
-| Relation to `origin/main` | Candidate 26 commits ahead, 0 behind at the time of this request |
+| Relation to `origin/main` | Candidate 26 commits ahead, 0 behind; the branch head has these records and the history join in addition |
 
 ## Scope
 
-M3.6 Lots A and B under the [combined G1/G2 approval](m3-6-g1-g2-approval.md), the [catalogue row tint](m3-6-catalogue-row-tint-authorization.md), and the [REQ-091 amendment](m3-6-f04-owner-amendment.md) with its aligned RSP-TST-060 and RSP-TST-132. Added at the owner's request: the local portal script `scripts/portal.sh` and its documentation (commit `a2a9cd3`, merged by `48dca14`). It is a development convenience outside the product package.
+M3.6 Lots A and B under the [combined G1/G2 approval](m3-6-g1-g2-approval.md), the [catalogue row tint](m3-6-catalogue-row-tint-authorization.md), and the [REQ-091 amendment](m3-6-f04-owner-amendment.md) with its aligned RSP-TST-060 and RSP-TST-132. Added at the owner's request: the local portal script `scripts/portal.sh` and its documentation (commit `a2a9cd3`, merged by `48dca14`; its rebased copy `c11e1b2`, already on the remote branch, has the same content and was joined without changing any file). It is a development convenience outside the product package.
 
 ## Review findings
 
