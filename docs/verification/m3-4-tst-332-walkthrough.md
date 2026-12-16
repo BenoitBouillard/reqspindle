@@ -6,11 +6,20 @@ executed by a human. Automated supporting evidence (`test_332_guide_example`) is
 recorded in [the implementation record](m3-4-implementation.md) and does not
 replace this procedure.
 
-Use any POSIX shell with Git, Python 3.11+ and a browser. `$CANDIDATE` is the
+Use any POSIX shell with Git, Python 3.11+ (`python3 --version`) and a browser. `$CANDIDATE` is the
 reviewed commit; `$W` is an empty scratch directory. Record the actual
 observation for every step marked **Record**.
 
 ## 1. Install the candidate and export the guide
+
+Set both variables first, in the same shell session as every later step
+(replace the SHA with the candidate under review):
+
+```bash
+CANDIDATE=de855b4509c61c98a5e92a20aca7efa418dd21fe
+W="$(cd "$(mktemp -d)" && pwd -P)"  # physical path: macOS /var is a symlink, and ReqSpindle refuses redirected destinations
+echo "$W"
+```
 
 ```bash
 git -C "$W" clone -q https://github.com/BenoitBouillard/reqspindle.git src
@@ -66,9 +75,23 @@ Expected: exit 0, `report_version` `0.5`, `status` `success`, no
 
 ## 3. Diagnostics and their classification
 
-Append these entries to `documents`, commit, and validate again:
-`../design/audit.md#retention`, `../design/missing.md`,
-`../../../outside.md`, `/etc/x.md`, `../design/audit.txt`.
+Add five invalid references below the four valid ones, commit and validate:
+
+```bash
+cat >> "$W/demo/docs/requirements/requirements.yaml" <<'YAML'
+      - ../design/audit.md#retention
+      - ../design/missing.md
+      - ../../../outside.md
+      - /etc/x.md
+      - ../design/audit.txt
+YAML
+git -C "$W/demo" add -A && git -C "$W/demo" commit -qm "invalid references"
+"$W/venv/bin/reqspindle" validate --project "$W/demo" --format json > "$W/v2.json"; echo "exit $?"
+python3 -c "import json; d=json.load(open('$W/v2.json')); print(d['report_version'], d['status'], d['policy_compliance']); [print(x['code'], x['severity'], x['artifact_id'], x['document']['reference'], x['document']['reason']) for x in d['diagnostics'] if 'document' in x]"
+```
+
+`../../../outside.md` goes three levels up from `docs/requirements/` and so
+leaves the project.
 
 Expected: exit 0 and `policy_compliance` unchanged. One
 `DOCUMENT_SECTION_MISSING` (`#retention`, reason `section_missing`) and four
@@ -100,26 +123,63 @@ Remove the copy.
 
 ## 4. Limits
 
+Create a document of exactly 1 MiB and one of 1 MiB + 1 byte, reference both,
+commit and validate:
+
 ```bash
 python3 -c "import sys; sys.stdout.write('# Big\n' + 'x' * (1024*1024 - 6))" > "$W/demo/docs/design/edge.md"
 python3 -c "import sys; sys.stdout.write('# Big\n' + 'x' * (1024*1024 - 5))" > "$W/demo/docs/design/over.md"
+cat >> "$W/demo/docs/requirements/requirements.yaml" <<'YAML'
+      - ../design/edge.md
+      - ../design/over.md
+YAML
+git -C "$W/demo" add -A && git -C "$W/demo" commit -qm "limits"
+"$W/venv/bin/reqspindle" validate --project "$W/demo" --format json > "$W/v4.json"; echo "exit $?"
+python3 -c "import json; d=json.load(open('$W/v4.json')); [print(x['code'], x['document']['reference'], x['document']['reason']) for x in d['diagnostics'] if 'document' in x and 'design/' in x['document']['reference'] and ('edge' in x['document']['reference'] or 'over' in x['document']['reference'])]"
 ```
 
-Reference both, commit and validate. Expected: `edge.md` (exactly 1 MiB)
-resolves; `over.md` gives reason `limit`. Optionally save `audit.md` with a
-UTF-8 BOM and observe reason `encoding`.
+Expected: exit 0; `over.md` gives reason `limit`; `edge.md` (exactly 1 MiB)
+has no diagnostic. Optionally save `audit.md` with a UTF-8 BOM and observe
+reason `encoding`.
 **Record:** reasons observed.
 
 ## 5. Portal rendering, links and restrictions
 
-Add to `audit.md` a Mermaid fence, a table, a raw `<script>` line, an image
-`![ok](../../images/ok.png)` and a link `[req](DEMO-REQ-001)`; add a PNG at
-`images/ok.png` and, to `reqspindle.yaml`, `portal: {resources: {include:
-[images/ok.png]}}` with `config_version` raised as the configuration guide
-requires. Commit, then:
+Append rich content to `audit.md`, add a PNG authorized by
+`portal.resources.include` (which needs `config_version: '0.3'`), commit:
+
+````bash
+cat >> "$W/demo/docs/design/audit.md" <<'MD'
+
+## Rendering
+
+```mermaid
+flowchart LR
+  Change --> Audit
+```
+
+| Event | Kept |
+| ----- | ---- |
+| change | 1 year |
+
+<script>alert("inline")</script>
+
+![retention chart](../../images/ok.png)
+
+See [the requirement](DEMO-REQ-001).
+MD
+mkdir -p "$W/demo/images"
+python3 -c "import struct,zlib,sys; c=lambda t,d: struct.pack('>I',len(d))+t+d+struct.pack('>I',zlib.crc32(t+d)); raw=b''.join(b'\x00'+b'\x20\x40\xa0'*40 for _ in range(30)); sys.stdout.buffer.write(b'\x89PNG\r\n\x1a\n'+c(b'IHDR',struct.pack('>IIBBBBB',40,30,8,2,0,0,0))+c(b'IDAT',zlib.compress(raw))+c(b'IEND',b''))" > "$W/demo/images/ok.png"
+sed -i.bak "s/^config_version: .*/config_version: '0.3'/" "$W/demo/reqspindle.yaml" && rm "$W/demo/reqspindle.yaml.bak"
+printf 'portal:\n  resources:\n    include: [images/ok.png]\n' >> "$W/demo/reqspindle.yaml"
+git -C "$W/demo" add -A && git -C "$W/demo" commit -qm "rendering"
+````
+
+Build (into an empty destination) and serve:
 
 ```bash
-"$W/venv/bin/reqspindle" build --project "$W/demo" --output-dir "$W/portal"
+rm -rf "$W/portal"
+"$W/venv/bin/reqspindle" build --project "$W/demo" --output-dir "$W/portal"; echo "exit $?"
 python3 -m http.server -d "$W/portal" 8000
 ```
 
@@ -127,7 +187,8 @@ Open `http://localhost:8000/documents/index.html`. Expected: Documents list
 and tree; the document page shows a table of contents, the diagram with its
 controls, the table, the script as text, the image, a working link to
 DEMO-REQ-001, and the declaring item with each selected section (and the
-missing `#retention` marked unavailable without a section link). Header
+missing `#retention` marked unavailable without a section link). Diagrams
+render when scrolled into view. Header
 search for `Retention` opens the Search page with the document listed.
 **Record:** screenshot or notes per observation; any external request seen in
 the browser's network panel (expected: none).
