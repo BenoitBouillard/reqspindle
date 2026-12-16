@@ -1,8 +1,8 @@
 # RSP-TST-332 manual walkthrough — Engineering Guide, engineering documents
 
 Human-executable procedure for the manual acceptance case
-[RSP-TST-332](../../tests/acceptance/m3-4.yaml) (RSP-REQ-353). It has not been
-executed by a human. Automated supporting evidence (`test_332_guide_example`) is
+[RSP-TST-332](../../tests/acceptance/m3-4.yaml) (RSP-REQ-353). Executed on 2026-12-16; results in
+[the implementation record](m3-4-implementation.md#rsp-tst-332-manual-execution). Automated supporting evidence (`test_332_guide_example`) is
 recorded in [the implementation record](m3-4-implementation.md) and does not
 replace this procedure.
 

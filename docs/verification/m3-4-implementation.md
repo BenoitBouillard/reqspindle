@@ -55,8 +55,67 @@ earlier typecheck, Node tests and byte-identical rebuild remain applicable. The
 are not repeated. The pre-existing TST-203/TST-206 failures were not
 reinvestigated.
 
-Remaining limitations: RSP-TST-332 human execution is pending. No second
-platform or browser was used.
+Remaining limitations: no second platform or browser was used. RSP-TST-332 was
+executed afterwards; see the next section.
+
+## RSP-TST-332 manual execution
+
+Executed on 2026-12-16 against candidate `de855b4` (version 0.5.1, installed
+from GitHub into an isolated virtual environment, macOS arm64, Chrome) by
+following the [walkthrough](m3-4-tst-332-walkthrough.md). This supersedes
+"not executed by a human" in the V4 row above.
+
+The project owner ran steps 1–3a on their machine. The implementing agent ran
+steps 4, 5 and 7 on a copy of the owner's demo project with exactly the
+walkthrough commands, and captured the observations, using the local wheel
+built from the same product sources (`875dcc4`, SHA-256 `32833dd3…550c`
+above). **The owner accepted
+the agent-run steps on that copy as part of this execution.** Step 6
+(optional) and the step 3 sub-cases below were not run manually.
+
+| Step | Run by | Observation | Evidence |
+| --- | --- | --- | --- |
+| 1. Install, export guide, `--check` | Owner | `0.5.1`; three guides `current` | Session record |
+| 2. Whole-document and section references (`init` layout) | Owner | Report 0.5, `success`, `compliant`, no document diagnostics; `#caf%C3%A9` and `#setup-1` resolve | `owner-step2-validate.json` |
+| 3a. Invalid references | Owner | Exit 0, `compliant`; `invalid` (`.txt`, absolute), `missing`, `outside_source`, `section_missing`, all warnings attributed to DEMO-REQ-001 | `owner-step3-validate.json` |
+| 3b. Document policy, malformed field, file under `docs/architecture` | Not run manually | Covered by `test_326_invariance_and_classification`, `test_326_malformed_and_unreadable` and `test_332_guide_example` | — |
+| 4. Size limits | Agent (copy) | `over.md` (1 MiB + 1 byte) reason `limit`; `edge.md` (exactly 1 MiB) resolves | `agent-step4-validate.json` |
+| 5. Portal rendering, links, search | Agent (copy) | List and tree; contents; diagram with controls; table; script shown as text with no script element; authorized image; link to DEMO-REQ-001; declaring item per section with `#retention` unavailable and no section link; header search "Retention" opens Search with the document. No external request or page error. | `01`–`08` PNG |
+| 6. Multi-source confinement | Not run (optional) | Covered by `test_325_331_federated_sources` and the federated browser pass | — |
+| 7. Uncommitted document | Agent (copy) | Build `success`, generation `verified`, publication ineligible with `DOCUMENT_NOT_COMMITTED`, exit 0; document page "Not established as committed", unchanged document "Established"; overview "Source state: dirty", "Ineligible" | `agent-step7-build.txt`, `09`–`13` PNG |
+
+Verdict: the installed guidance accurately describes the implemented syntax,
+heading convention, rendering, restrictions and diagnostics; its examples work
+as documented. No discrepancy between guide and product was observed.
+
+Running the walkthrough exposed defects in the procedure only: undefined
+`$W`/`$CANDIDATE`, a macOS temporary path through a symlink (refused as a
+redirected destination), a reference that did not leave the project, an
+unstated `config_version`, and unspecified content in steps 3–5. They were
+corrected in `1d0f0bf` and `e77f9a4` (walkthrough only; product and tests
+identical to `de855b4`).
+
+Evidence in [`m3-4-evidence/tst-332/`](m3-4-evidence/tst-332/) (SHA-256):
+
+```text
+48ae6ca19b1cd93ac27c65e21d8e540e0f1e9617f4fd969a62dffeb6488d9a9e  01-documents-list.png
+4a958629abb787d3f40e4a030aa221ea71f338c076cc7c0c4c84a1ea999dbd63  02-documents-tree.png
+ba922627865bcd014f5359a245d0e94412745efb68ddc969c7a31ebb693c891d  03-document-contents.png
+aba9184e575359cc7c672ce6b72e33562e14d10c49797c41640c5c551b996556  04-diagram-table-script-image-link.png
+b0d4a4bf5387a696fa389dd1e46f55ee6f9f8cd348685e1dfc83f52344bc5fb3  05-declaring-items.png
+fbc8bf694459fd5675c85d3662cfd650f09a67cb166768dae1022f69040dc7b5  06-requirement-from-link.png
+b249438a782b7ea7dceebf87f394db9f7372bfa62b579514110a1136d97c2d28  07-requirement-documents.png
+b3d986ebf257b667c1d3024f7c0b33249e419aef7ebb5fe76817d675aae3363d  08-header-search-retention.png
+eb96b8366eb7dee17013912fbc4e1b07d4a02911235886bf6cf103a60ece6685  09-build-allow-dirty-output.png
+b3daac09de73505e3de323342647e5c23708aff669d08c272410f886c1dcf358  10-modified-document-page.png
+0c01afc634be3a0003e0365fee859b835b979a07d8784309b890d22ff8c8f55d  11-modified-document-provenance.png
+4cd8ef90c96d6ec76918493802b0ffa885a9372032600b3078c6642e7c65d0b8  12-unchanged-document-provenance.png
+c821a06343cfca0baf5d00886bb0212ee18fb1fbe3d22e7528311df193d3a21c  13-source-and-build-information.png
+bf6a4578899dbac6ac46a647adaff3a65b085f50305954863dea0d66e343161c  agent-step4-validate.json
+65289601e2e18593b58a3fa8f97f9ed8df3dd29ce0e0ab139ea03b96930e49c5  agent-step7-build.txt
+adba31b56b5aed9b49c1da5c359e189e38455474e28346b7350b03636c3d8ca3  owner-step2-validate.json
+c12fc9e6db369407b51ba34819336b317f4db4f8d6c51d87552acabe5420e00d  owner-step3-validate.json
+```
 
 Design: [architecture](../architecture/m3-4-documents.md),
 [ADR-014](../decisions/adr-014-engineering-documents.md),

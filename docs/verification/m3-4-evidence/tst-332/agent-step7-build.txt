@@ -1,0 +1,16 @@
+$ echo "Uncommitted edit." >> "$W/demo/docs/design/audit.md"
+$ git -C "$W/demo" status --short
+ M docs/design/audit.md
+$ "$W/venv/bin/reqspindle" build --project "$W/demo" --output-dir "$W/portal7" --allow-dirty; echo "exit $?"
+Build: success
+Validation: success
+Generation: verified
+Publication eligible: no
+DOCUMENT_NOT_COMMITTED
+warning DOCUMENT_REFERENCE_INVALID: A declared document reference is not usable.
+warning DOCUMENT_REFERENCE_INVALID: A declared document reference is not usable.
+warning DOCUMENT_REFERENCE_INVALID: A declared document reference is not usable.
+warning DOCUMENT_REFERENCE_INVALID: A declared document reference is not usable.
+warning DOCUMENT_REFERENCE_INVALID: A declared document reference is not usable.
+warning DOCUMENT_SECTION_MISSING: A declared document section does not exist.
+exit 0
