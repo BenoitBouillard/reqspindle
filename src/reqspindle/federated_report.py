@@ -3,7 +3,7 @@
 from importlib.metadata import version
 
 from .coverage import project_coverage
-from .documents import warning_count
+from .documents import project_tier, warning_count
 from .report import render_json
 from .schema import VERSIONED_SCHEMAS, validator
 
@@ -51,7 +51,8 @@ def reports(command, snapshot, diagnostics, recovery, selected=(), *, shown=None
     code = 2 if recovery or snapshot.operational else int(snapshot.errors > 0)
     detected = len(snapshot.diagnostics) + int(recovery)
     payload = {
-        version_key: ("0.4" if snapshot.documents is None else "0.6") if engineering else "0.3",
+        version_key: ("0.4" if snapshot.documents is None else "0.8" if project_tier(snapshot.documents)
+                      else "0.6") if engineering else "0.3",
         "tool_version": version("reqspindle"),
         "status": ("success", "invalid", "failure")[code], "context": common.context,
         "project": common.document["project"], "selection": sorted(set(selected)),
@@ -94,8 +95,8 @@ def encode(report):
     if "context" in report:
         key = ("report", report["report_version"]) if "report_version" in report else ("policies", "0.3")
         validator(VERSIONED_SCHEMAS[key]).validate(report)
-    elif report.get("report_version") == "0.5":
-        validator(VERSIONED_SCHEMAS["report", "0.5"]).validate(report)
+    elif report.get("report_version") in ("0.5", "0.7"):
+        validator(VERSIONED_SCHEMAS["report", report["report_version"]]).validate(report)
     elif report.get("rules_version") == "0.3":
         validator(VERSIONED_SCHEMAS["rules", "0.3"]).validate(report)
     return render_json(report)

@@ -8,7 +8,8 @@ from ..configuration import CONFIG_PATH
 from ..filesystem import FILE_LIMIT, read_input
 from ..schema import VERSIONED_SCHEMAS, validator
 from .canonical import json_value, read_json
-from .identity import FEDERATED_DOCUMENT_DOMAIN, FEDERATION_DOMAIN, GENERATION_FILE, validate_proof
+from .identity import (FEDERATED_DOCUMENT_DOMAIN, FEDERATED_PROJECT_DOMAIN, FEDERATION_DOMAIN, GENERATION_FILE,
+                       validate_proof)
 from .inventory import MANIFEST, MAX_TREE_BYTES, InventoryEntry
 from .stage_verification import verify_staged_inventory
 
@@ -43,7 +44,7 @@ def verify_federated_publication(stage, configuration_root, build, acceptance, a
             or (audience, destination) != (authorization.audience, authorization.destination)):
         raise ValueError("Publication authorization does not cover this baseline or delivery")
 
-    if build.get("build_version") not in ("0.3", "0.5"):
+    if build.get("build_version") not in ("0.3", "0.5", "0.7"):
         raise ValueError("Official federation publication requires a federated build result")
     validator(VERSIONED_SCHEMAS["build-result", build["build_version"]]).validate(build)
     digest = sha256(read_input(configuration_root, CONFIG_PATH, FILE_LIMIT)).hexdigest()
@@ -53,7 +54,8 @@ def verify_federated_publication(stage, configuration_root, build, acceptance, a
     manifest_raw = read_input(stage, MANIFEST, MAX_TREE_BYTES, file_limit=MAX_TREE_BYTES)
     proof, manifest = (json_value(read_json(raw)) for raw in (proof_raw, manifest_raw))
     validate_proof(proof)
-    if proof["domain"] != {"0.3": FEDERATION_DOMAIN, "0.5": FEDERATED_DOCUMENT_DOMAIN}[build["build_version"]]:
+    if proof["domain"] != {"0.3": FEDERATION_DOMAIN, "0.5": FEDERATED_DOCUMENT_DOMAIN,
+                          "0.7": FEDERATED_PROJECT_DOMAIN}[build["build_version"]]:
         raise ValueError("Official federation publication requires a federated proof")
     semantic = proof["input"]
     facts = semantic["facts"]

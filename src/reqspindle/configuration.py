@@ -16,10 +16,12 @@ VALIDATORS = {
     "0.2": validator(portal_schema("m4-config-0.2")),
 }
 COMMON_KEYS = frozenset({"config_version", "project", "sources"})
-SUPPORTED_VERSIONS = frozenset({"0.1", "0.2", "0.3", "0.4"})
+SUPPORTED_VERSIONS = frozenset({"0.1", "0.2", "0.3", "0.4", "0.5"})
 V03 = portal_schema("m4-project-config-0.3")
 COMMON_V03 = validator({"$ref": V03["$id"] + "#/$defs/common"})
 COMMON_V04 = validator({"$ref": VERSIONED_SCHEMAS["config", "0.4"]["$id"] + "#/$defs/common"})
+COMMON_V05 = validator({"$ref": VERSIONED_SCHEMAS["config", "0.5"]["$id"] + "#/$defs/common"})
+CONTEXT_VALIDATORS = {"0.4": COMMON_V04, "0.5": COMMON_V05}
 
 
 @dataclass(frozen=True)
@@ -59,8 +61,8 @@ def decode_common(raw, *, file_binding=None, **parse_limits):
     if revision not in SUPPORTED_VERSIONS:
         raise Problem("CONFIG_VERSION_UNSUPPORTED")
     context = "standalone"
-    if revision == "0.4":
-        valid = COMMON_V04.is_valid(document)
+    if revision in CONTEXT_VALIDATORS:
+        valid = CONTEXT_VALIDATORS[revision].is_valid(document)
         if valid:
             context = document["context"]
     elif revision == "0.3":
@@ -81,8 +83,11 @@ def resolve_engineering(common):
     revision, document = common.version, common.document
     if common.context == "federated-project":
         raise Problem("CONFIG_INVALID")
-    if revision in {"0.3", "0.4"}:
-        document = {key: value for key, value in document.items() if key not in {"portal", "context"}}
+    # Configuration 0.5 (M3.5) adds only the owning source's documents list.
+    declared = document.get("documents") if revision == "0.5" else None
+    if revision in {"0.3", "0.4", "0.5"}:
+        document = {key: value for key, value in document.items()
+                    if key not in {"portal", "context", "documents"}}
         revision = document["config_version"] = "0.2"
     if not VALIDATORS[revision].is_valid(document):
         raise Problem("CONFIG_INVALID")
@@ -104,6 +109,7 @@ def resolve_engineering(common):
         document["project"], source, includes, common.bytes_used,
         effective_settings(document.get("policies", {})),
         [waivers[key] for key in sorted(waivers)],
+        None if declared is None else tuple(declared),
     )
 
 

@@ -175,7 +175,7 @@ def dispatch(options, parser, trace):
 
     def encode_json(payload):
         if ("context" in payload or payload.get("rules_version") == "0.3"
-                or payload.get("report_version") == "0.5"):
+                or payload.get("report_version") in ("0.5", "0.7")):
             return versioned_json(payload)
         return render_json(payload)
 

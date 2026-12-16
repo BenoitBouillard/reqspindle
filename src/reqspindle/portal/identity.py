@@ -15,13 +15,20 @@ GENERATION_DOMAIN = "reqspindle-generation-v2"
 FEDERATION_DOMAIN = "reqspindle-generation-v3"
 DOCUMENT_DOMAIN = "reqspindle-generation-v4"
 FEDERATED_DOCUMENT_DOMAIN = "reqspindle-generation-v5"
+PROJECT_DOCUMENT_DOMAIN = "reqspindle-generation-v6"
+FEDERATED_PROJECT_DOMAIN = "reqspindle-generation-v7"
 PROOF_SCHEMAS = {
     HISTORICAL_DOMAIN: validator(portal_schema("identities-1")),
     GENERATION_DOMAIN: validator(portal_schema("identities-2")),
     FEDERATION_DOMAIN: validator(portal_schema("identities-3")),
     DOCUMENT_DOMAIN: validator(portal_schema("identities-4")),
     FEDERATED_DOCUMENT_DOMAIN: validator(portal_schema("identities-5")),
+    PROJECT_DOCUMENT_DOMAIN: validator(portal_schema("identities-6")),
+    FEDERATED_PROJECT_DOMAIN: validator(portal_schema("identities-7")),
 }
+# Proof domain by (document tier, federated): no documents, artifact tier (M3.4), project tier (M3.5).
+DOMAINS = ((GENERATION_DOMAIN, FEDERATION_DOMAIN), (DOCUMENT_DOMAIN, FEDERATED_DOCUMENT_DOMAIN),
+           (PROJECT_DOCUMENT_DOMAIN, FEDERATED_PROJECT_DOMAIN))
 
 
 def validate_proof(proof):
@@ -38,11 +45,19 @@ MANIFEST_SCHEMAS = {
 }
 
 
+def document_tier(documents):
+    """0 without documents, 1 for the artifact tier, 2 when configurations declare documents."""
+    return 0 if documents is None else 2 if "project" in documents else 1
+
+
 def proof_documents(documents):
-    """Bind each included document without its text, plus every reference fact."""
-    return {"files": [{key: value for key, value in row.items() if key != "text"}
-                      for row in documents["files"]],
-            "references": documents["references"]}
+    """Bind each included document without its text, every reference fact and declarations."""
+    bound = {"files": [{key: value for key, value in row.items() if key != "text"}
+                       for row in documents["files"]],
+             "references": documents["references"]}
+    if "project" in documents:
+        bound["project"] = documents["project"]
+    return bound
 
 
 def route_for_artifact(identity: str) -> str:
@@ -95,8 +110,7 @@ def generation_proof(normalized, *, generator_version, assets=(), templates=()):
     if len(resource_keys) != len(set(resource_keys)):
         raise ValueError("Duplicate logical portal resource")
     proof = {
-        "domain": ((GENERATION_DOMAIN, FEDERATION_DOMAIN), (DOCUMENT_DOMAIN, FEDERATED_DOCUMENT_DOMAIN))[
-            documents is not None][bool(federation)],
+        "domain": DOMAINS[document_tier(documents)][bool(federation)],
         "input": {
             **{name: source[name] for name in (
                 "mode", "graph", "catalogue", "settings", "waivers", "results",

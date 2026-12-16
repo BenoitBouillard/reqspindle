@@ -13,6 +13,8 @@ class VerifiedGeneration:
     committed_documents: bool = True
 
 
+# (standalone, federated) build-result version for the report contract of the run.
+BUILD_VERSIONS = {"0.5": ("0.4", "0.5"), "0.6": ("0.4", "0.5"), "0.7": ("0.6", "0.7"), "0.8": ("0.6", "0.7")}
 VALIDATION_FIELDS = ("status", "integrity", "policy_compliance", "evaluation_complete",
                      "summary", "diagnostic_counts", "diagnostics_complete")
 MESSAGES = {
@@ -93,10 +95,10 @@ def make_result(*, settings, report, validation_exit, generation, generation_sta
         context=context, collection_complete=complete,
     )
     return code, {
-        # Document-aware runs (RSP-ADR-014) use the successor build-result contracts.
-        "build_version": (("0.2", "0.3"), ("0.4", "0.5"))[
-            bool(report) and report["report_version"] in ("0.5", "0.6")
-        ][context != "standalone"],
+        # Document-aware runs (RSP-ADR-014) use the successor build-result contracts;
+        # project-document runs (M3.5 C5) use their own successors.
+        "build_version": BUILD_VERSIONS.get(report and report["report_version"], ("0.2", "0.3"))[
+            context != "standalone"],
         "tool_version": version("reqspindle"),
         "status": ("success", "gate_rejected", "failure")[code], "exit_code": code,
         "validation": validation,
@@ -129,6 +131,6 @@ def encode_result(result):
     from .report import render_json
     from .schema import VERSIONED_SCHEMAS, validator
 
-    if result["build_version"] in ("0.3", "0.4", "0.5"):
+    if result["build_version"] in ("0.3", "0.4", "0.5", "0.6", "0.7"):
         validator(VERSIONED_SCHEMAS["build-result", result["build_version"]]).validate(result)
     return render_json(result)

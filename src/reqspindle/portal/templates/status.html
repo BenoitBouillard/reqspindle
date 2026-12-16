@@ -88,6 +88,18 @@
     <ul class="dashboard-headline" aria-label="Project totals">
       {% for row in dashboard.headline %}<li>{{ indicator(row) }}</li>{% endfor %}
     </ul>
+    {% if project_documents %}
+    <section class="dashboard-panel project-documents" aria-labelledby="project-documents-heading">
+      <h2 id="project-documents-heading">Project documents</h2>
+      {% for group in project_documents.groups %}
+      {% if project_documents.federated %}<h3 id="project-documents-{{ group.source }}">{{ group.source }}</h3>{% endif %}
+      <ul class="declared-documents project-document-list"{% if project_documents.federated %} aria-labelledby="project-documents-{{ group.source }}"{% endif %}>
+        {% for item in group["items"] %}<li>{% if item.route %}<a class="icon-label" href="{{ href(item.route) }}">{{ icon("file-text") }}<span>{{ item.title }}</span></a> <code>{{ item.path }}</code>{% else %}<span class="icon-label unavailable-document">{{ icon("triangle-exclamation-point") }}<span><code>{{ item.reference }}</code> (unavailable: {{ item.reason }})</span></span>{% endif %}</li>
+        {% endfor %}
+      </ul>
+      {% endfor %}
+    </section>
+    {% endif %}
     <section class="dashboard-panel" aria-labelledby="coverage-heading">
       <h2 id="coverage-heading">Requirement-to-test coverage</h2>
       {% if coverage and coverage.assessed %}
@@ -230,7 +242,7 @@
       </aside>
     </div>
     {% elif document %}
-    <p class="metadata"><span class="icon-label">{{ icon("file-text") }}<span>Document</span></span> · {{ document.source }} · <code>{{ document.path }}</code>{% if not document.committed %} · <span class="uncommitted-document">Not established as committed</span>{% endif %}</p>
+    <p class="metadata"><span class="icon-label">{{ icon("file-text") }}<span>Document</span></span>{% if document.project %} · <span class="project-document">Project document</span>{% endif %} · {{ document.source }} · <code>{{ document.path }}</code>{% if not document.committed %} · <span class="uncommitted-document">Not established as committed</span>{% endif %}</p>
     <div class="artifact-detail document-detail">
       <div class="detail-primary">
         <nav class="document-contents" aria-labelledby="contents"><h2 id="contents">Contents</h2>
@@ -239,6 +251,12 @@
         <article class="artifact-markdown document-markdown" aria-label="Document content">{{ document.body }}</article>
       </div>
       <aside class="detail-context" aria-label="Document context">
+        {% if document.project %}
+        <section aria-labelledby="project-selection">
+          <h2 id="project-selection">Project selection</h2>
+          <p>Selected as a project document by <code>reqspindle.yaml</code>{% if federation %} of source {{ document.source }}{% endif %}.</p>
+        </section>
+        {% endif %}
         <section aria-labelledby="referring">
           <h2 id="referring">Declaring items</h2>
           {% if document.referring %}<ul>{% for item in document.referring %}<li><a href="{{ href(item.route) }}"><strong>{{ item.id }}</strong> {{ item.title }}</a> · {% if item.anchor %}<a href="#{{ item.anchor }}">{{ item.scope }}</a>{% elif item.unavailable %}<span class="unavailable-document">{{ item.scope }}</span>{% else %}{{ item.scope }}{% endif %}</li>{% endfor %}</ul>

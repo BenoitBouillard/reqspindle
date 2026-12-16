@@ -323,7 +323,8 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version, media
 
     def page(path, title, *, unavailable=None, rows=(), first_row=1, pages=(),
              rows_title="Records", record=None, source_urls=(), authored_urls=(),
-             dashboard=None, columns=None, detail=None, document=None, document_catalogue=None):
+             dashboard=None, columns=None, detail=None, document=None, document_catalogue=None,
+             project_documents=None):
         segments = path.split("/")
         view = "artifact" if record else "document" if document else segments[0]
         artifact_type = segments[1] if view == "catalogue" and segments[1] in TYPES else ""
@@ -344,7 +345,7 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version, media
             rows=rows, rows_title=rows_title, first_row=first_row,
             pages=pages, unavailable=unavailable, record=record, graph_available=graph is not None,
             page_size=size, columns=columns, detail=detail, document=document,
-            document_catalogue=document_catalogue,
+            document_catalogue=document_catalogue, project_documents=project_documents,
         )
         sink.write(path, html.encode("utf-8"))
 
@@ -361,7 +362,40 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version, media
                  pages=pagination if ceiling > 1 else (), unavailable=empty if not rows else None,
                  rows_title=title)
 
-    page("index.html", project or "Project overview", dashboard=_dashboard(graph))
+    # Engineering documents (M3.4): facts and bytes come only from the bound input.
+    bound = normalized["documents"] if "documents" in normalized else {"files": (), "references": ()}
+    document_files = {(row["source"], row["path"]): row for row in bound["files"]}
+    document_routes = {key: route_for_document(*key) for key in document_files}
+    if len(set(document_routes.values())) != len(document_routes):
+        raise ValueError("Document route collision")
+    document_headings = {key: headings(row["text"]) for key, row in document_files.items()}
+    document_titles = {key: title_of(row["text"], row["path"]) for key, row in document_files.items()}
+    # Project documents (M3.5): configuration declarations bound in the input, grouped by source.
+    project_rows = [row for row in bound["references"] if "origin" in row]
+    project_identities = {(row["source"], row["path"]) for row in project_rows if row["state"] == "resolved"}
+    project_groups = []
+    for declaration in bound.get("project", ()):
+        if not declaration["references"]:
+            continue
+        seen, items = set(), []
+        for row in project_rows:
+            if row["source"] != declaration["source"]:
+                continue
+            key = row["source"], row["path"]
+            if row["state"] == "resolved":
+                if key in seen:
+                    continue
+                seen.add(key)
+                items.append({"route": document_routes[key], "title": document_titles[key], "path": key[1],
+                              "reference": row["reference"], "reason": None})
+            else:
+                items.append({"route": None, "title": None, "path": None, "reference": row["reference"],
+                              "reason": row["reason"].replace("_", " ")})
+        project_groups.append({"source": declaration["source"], "items": items})
+    project_documents = {"groups": project_groups, "federated": bool(federation)} if project_groups else None
+
+    page("index.html", project or "Project overview", dashboard=_dashboard(graph),
+         project_documents=project_documents)
     if federation:
         source_rows = [
             Row("scope", federation["context"],
@@ -444,17 +478,11 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version, media
     resource_rows = {(row["source"], row["path"]) if federation else row["path"]: row
                      for row in semantic["resources"]}
 
-    # Engineering documents (M3.4): facts and bytes come only from the bound input.
-    bound = normalized["documents"] if "documents" in normalized else {"files": (), "references": ()}
-    document_files = {(row["source"], row["path"]): row for row in bound["files"]}
-    document_routes = {key: route_for_document(*key) for key in document_files}
-    if len(set(document_routes.values())) != len(document_routes):
-        raise ValueError("Document route collision")
-    document_headings = {key: headings(row["text"]) for key, row in document_files.items()}
-    document_titles = {key: title_of(row["text"], row["path"]) for key, row in document_files.items()}
     references_by_item = {}
     declarations = {}
     for row in bound["references"]:
+        if "origin" in row:  # configuration declarations have no declaring item (M3.5)
+            continue
         references_by_item.setdefault(row["artifact"], []).append(row)
         if row["state"] != "target_unavailable":  # resolved or section_missing: the document is bound
             declarations.setdefault((row["source"], row["path"]), []).append(row)
@@ -532,7 +560,7 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version, media
         key=lambda row: (row["title"], row["source"], row["path"]),
     )
     empty_documents = ("Engineering documents are unavailable." if graph is None
-                       else "No documents are declared by items.")
+                       else "No documents are selected.")
     for mode, path, title in (("list", "documents/index.html", "Documents"),
                               ("tree", "documents/tree.html", "Documents tree")):
         page(path, title, unavailable=None if catalogue_rows else empty_documents,
@@ -571,6 +599,7 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version, media
         page(path, document_titles[key], document={
             "source": key[0], "path": key[1], "contents": _contents(items), "body": body,
             "referring": referring, "text": row["text"], "committed": committed, "links": links,
+            "project": key in project_identities,
             "media": list(used.values()),
             "provenance": {"Source": key[0], "Path": key[1], "Revision": source["commit"] or "Unavailable",
                            "Workspace": source["workspace"], "Size": f'{row["size"]} bytes',

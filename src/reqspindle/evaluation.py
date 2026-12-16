@@ -17,6 +17,7 @@ class ResolvedConfiguration:
     bytes_used: int
     settings: list
     waivers: list
+    documents: tuple | None = None
 
 
 @dataclass(frozen=True)
@@ -138,6 +139,8 @@ def evaluate_resolved_stages(run, root, inspect_source, discover_paths,
         run.policy_results = results
         run.coverage, run.coverage_policy, run.coverage_waiver_usage = facts, ledger, usage
         from .documents import evaluate_documents
-        run.documents = evaluate_documents(run, graph, {run.provenance["key"]: root})
+        key = run.provenance["key"]
+        run.documents = evaluate_documents(run, graph, {key: root},
+                                           declarations={key: getattr(run.configuration, "documents", None)})
     except Exception:
         run.add("INTERNAL_FAILURE")

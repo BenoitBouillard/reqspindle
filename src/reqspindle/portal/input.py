@@ -13,10 +13,12 @@ from .canonical import freeze
 
 SCHEMA = validator(portal_schema("normalized-input-2"))
 DOCUMENT_SCHEMA = validator(portal_schema("normalized-input-4"))
+PROJECT_SCHEMA = validator(portal_schema("normalized-input-6"))
 
 
 def validate_documents(documents, records):
     """Check that document facts are internally consistent with the bound graph."""
+    from ..configuration import CONFIG_PATH
     from ..documents import headings, parse_reference
 
     files = {}
@@ -29,16 +31,26 @@ def validate_documents(documents, records):
         files[key] = row
     if list(files) != sorted(files):
         raise ValueError("Unordered bound documents")
-    expected = [(entry["record"]["id"], index, value, entry["location"])
-                for entry in records for index, value in enumerate(entry["record"].get("documents", ()))]
+    # Configuration declarations (M3.5) precede item declarations in evaluation order.
+    project = documents.get("project", ())
+    sources = [entry["source"] for entry in project]
+    if sources != sorted(set(sources)):
+        raise ValueError("Unordered project document declarations")
+    expected = [(None, index, value, {"source": entry["source"], "path": CONFIG_PATH})
+                for entry in project for index, value in enumerate(entry["references"])]
+    expected += [(entry["record"]["id"], index, value, entry["location"])
+                 for entry in records for index, value in enumerate(entry["record"].get("documents", ()))]
     rows = documents["references"]
     if len(rows) != len(expected):
         raise ValueError("Document references differ from declarations")
     used = set()
     for row, (identity, index, value, place) in zip(rows, expected):
         path, fragment, reason = parse_reference(place["path"], value)
+        if identity is None and "#" in value:
+            path, fragment, reason = None, None, "invalid"
         key = row["source"], row["path"]
-        if ((row["artifact"], row["index"], row["reference"], row["source"]) != (
+        if (("origin" in row) != (identity is None)
+                or (row.get("artifact"), row["index"], row["reference"], row["source"]) != (
                 identity, index, value, place["source"])
                 or (row["path"], row["fragment"]) != (path, fragment)
                 or (reason is not None and (row["state"], row["reason"]) != ("target_unavailable", reason))
@@ -201,8 +213,8 @@ def validate_coverage(data, records, usage):
 
 def freeze_input(data):
     """Admit justified data without consulting sources or reevaluating rules."""
-    documents = data.get("documents") if data.get("input_version") == 4 else None
-    (SCHEMA if documents is None else DOCUMENT_SCHEMA).validate(data)
+    documents = data.get("documents") if data.get("input_version") in (4, 6) else None
+    {2: SCHEMA, 4: DOCUMENT_SCHEMA, 6: PROJECT_SCHEMA}.get(data.get("input_version"), SCHEMA).validate(data)
     evaluation = data["evaluation"]
     graph = data["graph"]
     engineering = data["mode"] == "engineering"

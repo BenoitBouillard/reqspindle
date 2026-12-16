@@ -9,6 +9,7 @@ from .build_result import diagnostic, make_result
 from .configuration import CONFIG_PATH, read_common, resolve_engineering
 from .engine import authorize, evaluate_resolved
 from .evaluation import Evaluation
+from .portal.identity import document_tier
 from .portal.input import freeze_input
 from .documents import normalized as normalized_documents
 from .portal.media import collect, committed_paths
@@ -48,7 +49,7 @@ def _handoff(report, code, scope, usage, settings, resources, coverage, document
     validation.update(exit_code=code, graph_available=report["graph"] is not None,
                       restitution={key: report[key] for key in ("diagnostic_counts", "diagnostics_complete")})
     data = {
-        "input_version": 2 if documents is None else 4, "mode": "engineering" if report["graph"] is not None else "diagnostic_only",
+        "input_version": (2, 4, 6)[document_tier(documents)], "mode": "engineering" if report["graph"] is not None else "diagnostic_only",
         "evaluation": validation, "qualified_restitution": True,
         "provenance": {"project": report["project"], "project_id": None, "sources": sources,
                        "cleanliness": sources[0]["workspace"] if sources else "unknown"},

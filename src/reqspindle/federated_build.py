@@ -15,6 +15,7 @@ from .federation import collect_federation
 from .git_source import git_binding, verify_observations
 from .portal.canonical import freeze
 from .portal.destination import UnsafeDestination
+from .portal.identity import document_tier
 from .portal.input import validate_documents, validate_graph
 from .portal.media import MediaBudget, collect as collect_media, committed_paths
 from .portal.options import PortalOverrides, resolve_portal_options
@@ -26,6 +27,7 @@ from .schema import portal_schema, validator
 
 NORMALIZED = validator(portal_schema("normalized-input-3"))
 DOCUMENT_NORMALIZED = validator(portal_schema("normalized-input-5"))
+PROJECT_NORMALIZED = validator(portal_schema("normalized-input-7"))
 
 
 def normalized_input(snapshot, report, exit_code, settings, source_options, resources, documents=None):
@@ -49,7 +51,7 @@ def normalized_input(snapshot, report, exit_code, settings, source_options, reso
         for ordinal, item in enumerate(report["diagnostics"])
     ]
     data = {
-        "input_version": 3 if documents is None else 5, "mode": "engineering" if graph is not None else "diagnostic_only",
+        "input_version": (3, 5, 7)[document_tier(documents)], "mode": "engineering" if graph is not None else "diagnostic_only",
         "evaluation": validation, "qualified_restitution": True,
         "provenance": {"project": report["project"], "project_id": settings["project_id"]["value"],
                        "sources": report["sources"], "cleanliness": cleanliness},
@@ -73,7 +75,7 @@ def normalized_input(snapshot, report, exit_code, settings, source_options, reso
         NORMALIZED.validate(data)
     else:
         data["documents"] = documents
-        DOCUMENT_NORMALIZED.validate(data)
+        (PROJECT_NORMALIZED if document_tier(documents) == 2 else DOCUMENT_NORMALIZED).validate(data)
     if graph is not None:
         validate_graph(graph)
         if documents is not None:
@@ -195,14 +197,15 @@ def build_federation(request, state, root, run, common, settings, stack):
     try:
         for source in report["sources"]:
             key = source["key"]
-            if key not in rows or key not in options:
-                continue
-            binding = bindings[key]
             files = [item for (owner, _), item in sorted((facts.files if facts else {}).items())
                      if owner == key]
+            # A source may contribute only configuration-selected documents (M3.5).
+            if key not in options or (key not in rows and not files):
+                continue
+            binding = bindings[key]
             binding.check()
             rendered, inventory = collect_media(
-                binding.root, {"graph": {"artifacts": rows[key]}, "sources": [source]},
+                binding.root, {"graph": {"artifacts": rows.get(key, [])}, "sources": [source]},
                 options[key]["resources"], budget=budget,
                 documents=[(item.path, item.text) for item in files],
             )

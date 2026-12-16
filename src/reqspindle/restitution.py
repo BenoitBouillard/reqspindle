@@ -6,7 +6,7 @@ from itertools import groupby
 
 from .configuration import identity_key
 from .coverage import project_coverage
-from .documents import warning_count
+from .documents import project_tier, warning_count
 from .rules import TEST_COVERAGE
 from .report import OPERATIONAL, diagnostic_key, render_json
 
@@ -214,7 +214,7 @@ def _validation_report(snapshot, diagnostics, recovery):
             compliance = "compliant_with_waivers" if snapshot.waived else "compliant"
     code = 2 if recovery or snapshot.operational else int(bool(errors))
     return code, {
-        "report_version": "0.3" if snapshot.documents is None else "0.5", "tool_version": version("reqspindle"), "status": STATUS[code],
+        "report_version": "0.3" if snapshot.documents is None else "0.7" if project_tier(snapshot.documents) else "0.5", "tool_version": version("reqspindle"), "status": STATUS[code],
         **configuration_fields(snapshot.configuration),
         "sources": [snapshot.provenance] if snapshot.provenance is not None else [],
         "integrity": snapshot.integrity, "evaluation_complete": complete,
