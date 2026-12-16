@@ -4,8 +4,8 @@ artifacts:
   - id: RSP-ADR-014
     type: decision
     title: Treat declared engineering documents as evaluated facts with document-aware output versions
-    status: draft
-    disposition: proposed
+    status: approved
+    disposition: accepted
     description: Resolve item-declared Markdown documents once in the evaluator, project them into the portal, and version only the outputs of runs that use document declarations.
     relationships:
       - {type: documents, target: RSP-REQ-345}
