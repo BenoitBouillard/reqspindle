@@ -1,0 +1,23 @@
+{
+  "browser": "159.0.8154.59",
+  "results": [
+    {
+      "prefix": "/",
+      "catalogueIds": 638,
+      "lifecyclePopulations": "exact across all pages",
+      "sourceRecord": "exact",
+      "preferences": "column selection and reset, compact navigation",
+      "theme": "light"
+    },
+    {
+      "prefix": "/nested/release",
+      "catalogueIds": 638,
+      "lifecyclePopulations": "exact across all pages",
+      "sourceRecord": "exact",
+      "preferences": "column selection and reset",
+      "theme": "dark"
+    }
+  ],
+  "external": [],
+  "errors": []
+}

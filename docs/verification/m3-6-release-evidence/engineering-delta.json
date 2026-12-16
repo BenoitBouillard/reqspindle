@@ -1,0 +1,89 @@
+{
+ "base": {
+  "summary": {
+   "artifacts": 637,
+   "errors": 0,
+   "files": 46,
+   "infos": 0,
+   "waived": 0,
+   "warnings": 0
+  },
+  "integrity": "valid",
+  "compliance": "compliant",
+  "diagnostics": [],
+  "coverage": {
+   "assessed": 267,
+   "covered": 267,
+   "excluded": {
+    "draft": 35,
+    "in_review": 0,
+    "obsolete": 3
+   },
+   "methods": {
+    "automated_only": 227,
+    "both": 6,
+    "manual_only": 34,
+    "uncovered": 0
+   },
+   "missing": {
+    "ineligible_only": 0,
+    "no_test_links": 0
+   },
+   "percent": "100.00",
+   "state": "applicable",
+   "uncovered": 0
+  }
+ },
+ "cand": {
+  "summary": {
+   "artifacts": 638,
+   "errors": 0,
+   "files": 47,
+   "infos": 0,
+   "waived": 0,
+   "warnings": 0
+  },
+  "integrity": "valid",
+  "compliance": "compliant",
+  "diagnostics": [],
+  "coverage": {
+   "assessed": 267,
+   "covered": 267,
+   "excluded": {
+    "draft": 35,
+    "in_review": 0,
+    "obsolete": 3
+   },
+   "methods": {
+    "automated_only": 227,
+    "both": 6,
+    "manual_only": 34,
+    "uncovered": 0
+   },
+   "missing": {
+    "ineligible_only": 0,
+    "no_test_links": 0
+   },
+   "percent": "100.00",
+   "state": "applicable",
+   "uncovered": 0
+  }
+ },
+ "delta": {
+  "added": [
+   "RSP-REL-007"
+  ],
+  "removed": [],
+  "changed": [],
+  "other_graph_sections_changed": [
+   "incoming"
+  ],
+  "counts": [
+   637,
+   638
+  ],
+  "coverage_identical": true,
+  "policies_identical": true,
+  "policy_results_identical": true
+ }
+}

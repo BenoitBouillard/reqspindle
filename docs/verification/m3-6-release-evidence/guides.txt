@@ -1,0 +1,10 @@
+Created directory <temporary>/guides
+Created agent-guide.md
+Created engineering-guide.md
+Created quick-start.md
+Created manifest.json
+export exit 0
+agent-guide.md current
+engineering-guide.md current
+quick-start.md current
+check exit 0

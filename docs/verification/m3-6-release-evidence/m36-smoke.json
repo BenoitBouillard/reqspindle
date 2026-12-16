@@ -1,0 +1,19 @@
+{
+ "passed": [
+  "333: defaults with empty storage (expanded navigation, default columns)",
+  "333: navigation mode and three table selections restored across navigation, reload and a new browser session, applied before the body is parsed",
+  "333: preferences survive regeneration of the same hosted portal (different generation)",
+  "333: portals under /a/portal/, /b/portal/ and / of one origin keep independent preferences",
+  "333: reset restores defaults, forgets only that table's selection and still clears search and filters",
+  "333: malformed, unknown and obsolete values ignored; stored values cannot hide ID, title or mandatory diagnostic columns",
+  "333: pages and controls work without script errors when storage is denied or writes fail",
+  "124: compact mode by pointer and keyboard, every destination reachable with its accessible name, tooltips, current section, distinct Traceability icon, unchanged narrow menu",
+  "135: 13 artifact pages of all ten types: single flow, authored values visible outside the collapsed technical section, retained anchors revealed, exact normalized copy, present/absent/incomplete diagnostics",
+  "327: title once with link and formatting, title anchor, non-leading title kept, filename title, unnumbered Contents, keyboard disclosure and section links, anchors in closed sections",
+  "137/129: identifiers, headings and statuses unsplit; indicators compact; prose wraps; table-local scrolling only; no page overflow at 1280 and 375",
+  "F-01: actual Chrome back/forward cache restoration applies the current navigation mode and catalogue and Diagnostics columns, keeping the URL query and search field",
+  "F-02: exceptionally long valid identifiers wrap within the line outside tables, short identifiers stay whole, a wide authorized title image stays within the heading; no page overflow at 1280 and 375",
+  "F-03: a leading H1 followed by an H2 and another H1 renders without a skipped level, matching Contents",
+  "333: only permitted preferences stored, no cookies/session/IndexedDB, no request carries preferences, GET only, no external request or page error"
+ ]
+}
