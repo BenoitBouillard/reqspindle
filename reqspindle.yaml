@@ -1,4 +1,5 @@
-config_version: "0.2"
+config_version: "0.5"
+context: standalone
 project: ReqSpindle
 sources:
   - key: reqspindle
@@ -17,3 +18,7 @@ policies:
   REQUIREMENT_WITHOUT_TEST_COVERAGE:
     by_status:
       approved: error
+documents:
+  - docs/engineering-process.md
+  - docs/ai-execution-policy.md
+  - docs/verification-execution-policy.md
