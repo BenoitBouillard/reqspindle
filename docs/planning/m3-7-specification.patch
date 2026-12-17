@@ -1,0 +1,29 @@
+diff --git a/docs/requirements/m3-1.yaml b/docs/requirements/m3-1.yaml
+--- a/docs/requirements/m3-1.yaml
++++ b/docs/requirements/m3-1.yaml
+@@ -214,7 +214,7 @@
+     title: "Contextual artifact detail layout"
+     status: approved
+     tags: [M3.1, I4]
+-    description: "All ten artifact types shall use the common I1 shell and a responsive detail layout prioritizing the canonical ID, title, lifecycle, description and applicable authored content. The page shall present one content flow using the available width, without a permanent secondary column. Identity and applicable metadata shall be presented once, in the page header; applicable or incomplete diagnostics shall be visible before authored content; test coverage shall be presented separately from the description; type-specific content, documents and relationships shall follow. Source information and technical inspection data, including field availability and the normalized record, shall remain accessible in a section collapsed by default. Preserve exact authored fields, canonical routes and existing section anchors, distinguishing absent, unavailable and inapplicable values."
++    description: "All ten artifact types shall use the common I1 shell and a responsive detail layout prioritizing the canonical ID, title, lifecycle, description and applicable authored content. The page shall present one content flow using the available width, without a permanent secondary column. Identity and applicable metadata shall be presented once, in the page header; applicable or incomplete diagnostics shall be visible before authored content; when the diagnostic population is complete and no diagnostics are associated with the artifact, the separate diagnostics section shall be omitted and the header shall present the no-diagnostics summary as plain text without a link, retaining the diagnostics fragment on that summary; test coverage shall be presented separately from the description; type-specific content, documents and relationships shall follow. Source information and technical inspection data, including field availability and the normalized record, shall remain accessible in a section collapsed by default. Preserve exact authored fields, canonical routes and existing section anchors, distinguishing absent, unavailable and inapplicable values."
+     relationships:
+       - {type: derives_from, target: RSP-REQ-071}
+       - {type: derives_from, target: RSP-REQ-072}
+diff --git a/tests/acceptance/m3-1.yaml b/tests/acceptance/m3-1.yaml
+--- a/tests/acceptance/m3-1.yaml
++++ b/tests/acceptance/m3-1.yaml
+@@ -202,8 +202,10 @@
+     steps:
+       - "Build a mixed fixture containing all ten types, long Markdown, optional missing fields, authored test steps and expected results, execution evidence and release sources. Inspect each canonical detail page at desktop and narrow widths in Chrome; compare displayed properties and normalized inspection with authoritative records."
+       - "Open the technical section by pointer and keyboard, follow each retained section anchor directly, and copy the normalized record."
+-    expected:
+-      - "Common shell and a single content flow at desktop and narrow widths with no permanent secondary column; identity and applicable metadata appear once in the header; applicable or incomplete diagnostics are visible before authored content; test coverage is separate from the description; technical inspection is in a section collapsed by default; all applicable authored values are readable without technical JSON as the primary presentation; exact canonical routes and existing anchors retained; absent, unavailable and inapplicable fields distinguished."
+-      - "Each retained anchor reveals its target, including inside the collapsed section; the copied normalized record is exact."
++      - "Inspect detail pages for artifacts with no associated diagnostics in a complete population, associated diagnostics in a complete population, and an incomplete population with and without associated records; follow the diagnostics fragment directly and inspect the header summary and contextual links."
++    expected:
++      - "Common shell and a single content flow at desktop and narrow widths with no permanent secondary column; identity and applicable metadata appear once in the header; applicable or incomplete diagnostics are visible before authored content; test coverage is separate from the description; technical inspection is in a section collapsed by default; all applicable authored values are readable without technical JSON as the primary presentation; exact canonical routes and existing anchors retained; absent, unavailable and inapplicable fields distinguished."
++      - "Each retained anchor reveals its target, including inside the collapsed section; the copied normalized record is exact."
++      - "In the complete no-diagnostics case, the separate diagnostics section is absent and the header indicates No selected diagnostics without a link; the diagnostics fragment still resolves to that summary. With associated diagnostics or an incomplete population, the section and applicable diagnostic links remain available; an incomplete population explicitly warns of incompleteness and never implies absence."
+     relationships:
+       - {type: verifies, target: RSP-REQ-167}
