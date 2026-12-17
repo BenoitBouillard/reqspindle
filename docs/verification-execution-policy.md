@@ -13,7 +13,7 @@ These are alternatives, not mandatory successive campaigns. Use the fallback for
 
 ## Execution by phase
 
-Apply the [engineering approval process](engineering-process.md). Combining approval requests does not combine definition approval with verification evidence, remove applicable checks or confer publication authority. For tailored changes, record the applicable verification and its rationale; independent review precedes the applicable human acceptance.
+Apply the [engineering approval process](engineering-process.md). Combining approval requests does not combine definition approval with verification evidence, remove applicable checks or confer publication authority. For tailored changes, record the applicable verification and its rationale; when independent review is retained or required under the engineering approval process, it precedes the applicable human acceptance. Record omitted reviews under that process without reducing the applicable verification.
 
 | Phase | Default verification |
 | --- | --- |
@@ -21,14 +21,14 @@ Apply the [engineering approval process](engineering-process.md). Combining appr
 | Requirements and design | ReqSpindle validation |
 | Implementation in progress | Targeted affected tests |
 | End of implementation | Full applicable regression suite |
-| Independent review | Inspect evidence; complementary tests when needed |
+| Independent review (when applicable) | Inspect evidence; complementary tests when needed |
 | Corrections | Impacted tests, broader regression when impact is uncertain |
 | Final verification | Reuse applicable evidence; rerun full suite if prior full-suite evidence is no longer applicable |
 | Human approval | No automatic rerun |
 | Release | Reuse valid evidence |
 | Documentation-only changes | Applicable documentation and baseline validation |
 
-Record tested revision, environment, commands, results and skipped/not-run tests. Reuse evidence only after checking revision, change impact, environment and acceptance obligations; document the rationale. Independent review does not require independent repetition of every test. Never weaken tests to obtain a pass or report unexecuted tests as passed. Preserve requirement-to-test traceability, independent review and human approval gates.
+Record tested revision, environment, commands, results and skipped/not-run tests. Reuse evidence only after checking revision, change impact, environment and acceptance obligations; document the rationale. Independent review does not require independent repetition of every test. Never weaken tests to obtain a pass or report unexecuted tests as passed. Preserve requirement-to-test traceability, required independent review and human approval gates.
 
 ## Pragmatism and proportionality in verification
 
@@ -39,7 +39,7 @@ Owner-approved amendment, 2026-12-14, applicable to M4 and future milestones.
 - Prefer representative controlled failures and fault injection to reproducing expensive or environment-dependent physical conditions when they exercise the same relevant product path and observable failure contract. Document equivalence, including error propagation, output integrity, cleanup and security as applicable.
 - For browser-managed resources, verify application-owned reference lifetime, cancellation, stale-state invalidation and URL revocation. Do not require proof of browser-internal garbage collection or native backing-store reclamation unless a material product risk or explicit approved obligation warrants it.
 - Distinguish binding product acceptance assertions from a particular verification method and optional exploratory measurements. An unperformed experiment is not automatically incomplete product verification. Record actual results, evidence applicability and limitations without claiming that an omitted experiment passed.
-- Reuse evidence proportionately. Where a planned method is replaced, record why equivalent evidence satisfies the same acceptance assertions; obtain explicit owner approval for changes to binding approved verification provisions. Preserve approved functional behavior, security, acceptance criteria, independent review and human approval gates.
+- Reuse evidence proportionately. Where a planned method is replaced, record why equivalent evidence satisfies the same acceptance assertions; obtain explicit owner approval for changes to binding approved verification provisions. Preserve approved functional behavior, security, acceptance criteria, required independent review and human approval gates.
 
 The [M4 verification-method amendment](reviews/m4-verification-proportionality-approval.md) records the approved application of this policy to the current candidate.
 
