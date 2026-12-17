@@ -46,7 +46,7 @@ body { margin: 0; }
 details[open] > .disclosure > .portal-icon { rotate: 90deg; }
 .portal-header {
   display: grid;
-  grid-template-columns: minmax(0, 15rem) minmax(0, 32rem);
+  grid-template-columns: minmax(0, 15rem) minmax(0, 32rem) auto;
   align-items: center;
   gap: 1rem;
   min-height: 3rem;
@@ -79,6 +79,18 @@ details[open] > .disclosure > .portal-icon { rotate: 90deg; }
 .global-search input::placeholder { color: #ccd8e9; }
 .global-search button { background: #354e70; cursor: pointer; font-weight: 650; }
 .global-search button:hover { background: #426087; }
+.print-action {
+  justify-self: start;
+  border: 1px solid #61748e;
+  border-radius: .4rem;
+  background: #354e70;
+  color: var(--header-ink);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 650;
+  padding: .45rem .7rem;
+}
+.print-action:hover { background: #426087; }
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -831,3 +843,52 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 .project-document-list code { color: var(--muted); }
 .search-results li { margin-block: .5rem; }
 #interactive fieldset { border: 1px solid var(--line); display: inline-flex; gap: .75rem; margin: .5rem 0; }
+
+/* M3.7 D01: diagnostic indicator beside the artifact ID; shape and accessible name, never colour alone. */
+[data-diagnostic-tone="clear"] { --diagnostic-ink: var(--semantic-success); }
+[data-diagnostic-tone="unknown"] { --diagnostic-ink: var(--semantic-inactive-text); }
+.diagnostic-indicator { color: var(--diagnostic-ink, var(--ink)); vertical-align: middle; }
+.diagnostic-indicator::after { content: attr(data-print-label); display: none; font-size: .8rem; }
+
+/* M3.7 D02: individually removable Combine filters selections. */
+.filter-chips ul { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; margin: .25rem 0 .5rem; padding: 0; }
+.filter-chips button {
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+  font-size: .875rem;
+  max-inline-size: 100%;
+  padding: .2rem .6rem;
+}
+.filter-chips button:hover { background: var(--highlight); color: var(--accent); }
+.print-scope { display: none; }
+
+/* M3.7 D03: native print / PDF of the current main content (screen layout is unchanged). */
+@media print {
+  :root, :root[data-theme="light"], :root[data-theme="dark"] { color-scheme: light; }
+  body { background: #fff; color: #000; }
+  .skip, .portal-header, .portal-sidebar, nav:not(.document-contents, .catalogue-pagination), .print-action, .detail-actions, #copy-status,
+  .catalogue-toolbar, .catalogue-pagination button, .diagram-controls, .graph-controls, .health-explorer .catalogue-toolbar {
+    display: none !important;
+  }
+  .graph-toolbar > :is(button, .graph-root-picker, .graph-filters), .graph-camera, .graph-branch-actions,
+  .graph-context-actions, .graph-copy-status:empty { display: none !important; }
+  .graph-root-chips .portal-icon { display: none; }
+  .portal-layout { display: block; min-height: 0; }
+  main { padding: 0; overflow: visible; }
+  a { color: inherit; text-decoration: none; }
+  h1, h2, h3, h4 { break-after: avoid; }
+  img, svg, figure, .mermaid-diagram { break-inside: avoid; }
+  tr, li { break-inside: avoid; }
+  thead { display: table-header-group; }
+  .catalogue-scroll, .markdown-table, .artifact-markdown pre, .diagram-viewport { overflow: visible; max-height: none; }
+  img { max-inline-size: 100%; height: auto; }
+  .filter-chips button { border-color: #666; color: #000; background: none; padding: .1rem .5rem; }
+  .filter-chips .portal-icon, .catalogue-table th .portal-icon, .catalogue-table td > button .portal-icon { display: none; }
+  .print-scope { display: block; margin: .25rem 0; }
+  .diagnostic-indicator::after { display: inline; }
+  .portal-footer { break-inside: avoid; }
+}

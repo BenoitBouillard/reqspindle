@@ -1,9 +1,10 @@
 /**
  * Classic head script for every portal page (M3.6). It applies the stored navigation mode before
  * the body is painted, wires the navigation toggle and reveals anchor targets inside closed
- * disclosure sections. It needs no portal data and makes no request.
+ * disclosure sections, and adds the Print / PDF action. It needs no portal data and makes no request.
  */
 
+import { action } from "./controls.ts";
 import { navigationMode, setNavigationMode } from "./preferences.ts";
 
 const root = document.documentElement;
@@ -41,6 +42,14 @@ apply(navigationMode());
 
 document.addEventListener("DOMContentLoaded", () => {
   apply(navigationMode());
+  // M3.7 D03: one shared native Print / PDF action; it only opens the browser print dialog (print CSS does the rest).
+  const header = document.querySelector<HTMLElement>(".portal-header");
+  if (header) {
+    const print = action("Print / PDF", "file-text");
+    print.classList.add("print-action");
+    print.addEventListener("click", () => window.print());
+    header.append(print);
+  }
   document.querySelectorAll<HTMLButtonElement>(".nav-toggle").forEach(toggle => {
     toggle.addEventListener("click", () => {
       const mode = root.dataset.nav === "compact" ? "expanded" : "compact";

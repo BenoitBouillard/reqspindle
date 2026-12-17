@@ -10,6 +10,7 @@ import type { JsonObject, JsonValue } from "./canonical.ts";
 import { action, copyText, element, status, withIcon } from "./controls.ts";
 import { projectHealth } from "./health.ts";
 import { catalogue } from "./catalogue.ts";
+import type { DiagnosticTally } from "./catalogue.ts";
 import { globalSearch } from "./global-search.ts";
 import type { GlobalRow } from "./global-search.ts";
 import { graphView } from "./explorer.ts";
@@ -165,8 +166,19 @@ async function main(parent: HTMLElement) {
     facet(source, "Outgoing relationship", type + " · " + target);
     facet(target, "Incoming relationship", type + " · " + source);
   }
+  const tallies = new Map<string, DiagnosticTally>();
   for (const entry of diagnosticRows) {
     const diagnostic = object(entry.record), id = text(diagnostic.artifact_id);
+    if (id) {
+      const tally = tallies.get(id) ?? {error: 0, warning: 0, info: 0, waived: 0, unknown: 0};
+      const severity = text(diagnostic.severity), outcome = text(diagnostic.outcome);
+      // No outcome (a non-policy diagnostic) or "violated" is active; "waived" is a waiver; any other outcome is indeterminate.
+      if (outcome === "waived") tally.waived++;
+      else if (outcome && outcome !== "violated") tally.unknown++;
+      else if (severity === "error" || severity === "warning" || severity === "info") tally[severity]++;
+      else tally.unknown++;
+      tallies.set(id, tally);
+    }
     facet(id, "Diagnostic code", text(diagnostic.code));
     facet(id, "Diagnostic severity", text(diagnostic.severity));
     facet(id, "Diagnostic outcome", text(diagnostic.outcome));
@@ -199,7 +211,7 @@ async function main(parent: HTMLElement) {
     if (direct) facets.Coverage = reason ? [direct, reason] : [direct];
     const record = fact ? {...row, direct_coverage: direct!, eligible_tests: fact.eligible_test_count!,
       missing_coverage: reason || (fact.assessed ? "None" : "Outside approved population")} : row;
-    return {id, title, record, url: artifact(id), facets,
+    return {id, title, record, url: artifact(id), facets, diagnostics: tallies.get(id),
       fields: [id, title, owners.get(id) ?? "", strings(row.tags).join(" "),
         ...authored.flatMap(([, value]) => strings(value))]};
   });

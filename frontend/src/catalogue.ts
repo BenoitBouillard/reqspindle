@@ -1,6 +1,6 @@
 import { JsonNumber } from "./canonical.ts";
 import { compactPagination, compactTable } from "./table.ts";
-import { action, disclosure, element, labeled, link, status, withIcon } from "./controls.ts";
+import { action, disclosure, element, labeled, link, selectionChips, status, withIcon } from "./controls.ts";
 import { catalogueUrl, emptyCatalogueState, lifecycleStatuses, readCatalogueState } from "./catalogue-state.ts";
 import type { CatalogueState } from "./catalogue-state.ts";
 import type { JsonObject } from "./canonical.ts";
@@ -15,7 +15,44 @@ export type CatalogueRow = {
   fields: string[];
   facets: Record<string, string[]>;
   url: string;
+  diagnostics?: DiagnosticTally | undefined;
 };
+// Associated diagnostic records by active severity, waived outcome, or unavailable severity/outcome (M3.7 D01).
+const facetLabel = (facet: string) => facetLabels[facet] ?? facet.charAt(0).toUpperCase() + facet.slice(1);
+export type DiagnosticTally = {error: number; warning: number; info: number; waived: number; unknown: number};
+const indicatorIcons = {error: "circle-x", warning: "triangle-exclamation-point", info: "info",
+  waived: "shield-off", clear: "circle-check", unknown: "circle-question-mark"};
+
+/**
+ * The compact indicator beside an artifact ID. Absence of records is only a clear result for a complete
+ * population; it is not an evaluation pass, verification evidence or a waiver.
+ */
+function diagnosticIndicator(tally: DiagnosticTally | undefined, complete: boolean) {
+  const found = tally ?? {error: 0, warning: 0, info: 0, waived: 0, unknown: 0};
+  const active = (["error", "warning", "info"] as const).find(severity => found[severity] > 0);
+  const tone: keyof typeof indicatorIcons = active ?? (found.unknown || !complete ? "unknown" :
+    found.waived ? "waived" : "clear");
+  const headline = active ? `Highest active diagnostic severity: ${active}` :
+    found.unknown ? "Diagnostic severity or outcome unavailable" :
+    !complete ? "No known active diagnostics; the diagnostic population is incomplete" :
+    found.waived ? "All associated diagnostics waived" : "No associated diagnostics in a complete population";
+  const counts = [["error", "errors"], ["warning", "warnings"], ["info", "information"], ["waived", "waived"],
+    ["unknown", "unavailable"]].filter(([key]) => found[key as keyof DiagnosticTally])
+    .map(([key, name]) => `${found[key as keyof DiagnosticTally]} ${name}`);
+  const label = [headline, counts.join(", "), active && !complete ? "Diagnostic population incomplete; counts cover available records only" : ""]
+    .filter(Boolean).join(". ");
+  const node = withIcon(element("span"), indicatorIcons[tone]);
+  node.classList.add("diagnostic-indicator");
+  node.dataset.diagnosticTone = tone;
+  node.dataset.diagnosticIndicator = tone;
+  // Printed beside the icon, where hover text is unavailable.
+  node.dataset.printLabel = {error: "Error", warning: "Warning", info: "Info", waived: "Waived", clear: "None",
+    unknown: "Unknown"}[tone];
+  node.setAttribute("role", "img");
+  node.setAttribute("aria-label", label);
+  node.title = label;
+  return node;
+}
 type Column = {
   key: string;
   label: string;
@@ -127,6 +164,10 @@ export function catalogue(parent: HTMLElement, rows: CatalogueRow[], artifacts: 
   fieldset.className = "catalogue-filters";
   fieldset.append(element("legend", "Combine filters"));
   filters.append(filterToggle, fieldset);
+  const chips = element("div");
+  chips.className = "filter-chips";
+  chips.setAttribute("role", "group");
+  chips.setAttribute("aria-label", "Selected filters");
   const columnMenu = element("details");
   const columnControls = element("div");
   columnControls.className = "catalogue-columns";
@@ -174,13 +215,15 @@ export function catalogue(parent: HTMLElement, rows: CatalogueRow[], artifacts: 
         state.page = 1;
         apply();
       });
-      const label = facetLabels[facet] ?? facet.charAt(0).toUpperCase() + facet.slice(1);
-      fieldset.append(labeled(select, label));
+      fieldset.append(labeled(select, facetLabel(facet)));
     }
   }
 
   const results = status();
   results.className = "catalogue-count";
+  // Shown only in print, where the toolbar is omitted: the current search text (M3.7 D03).
+  const printScope = element("p");
+  printScope.className = "print-scope";
   const warnings = element("p");
   warnings.className = "catalogue-scope";
   const {scroll, headers, body} = compactTable(
@@ -263,6 +306,7 @@ export function catalogue(parent: HTMLElement, rows: CatalogueRow[], artifacts: 
         td.dataset.column = column.key;
         const content = cell(row, column);
         if (column.key === "id" || content.links) td.classList.add("artifact-identity");
+        if (column.key === "id") td.append(diagnosticIndicator(row.diagnostics, diagnosticsComplete && !incomplete), " ");
         for (const [index, value] of content.values.entries()) {
           if (index) td.append(", ");
           if (pinned.has(column.key)) td.append(link(value, row.url));
@@ -288,6 +332,15 @@ export function catalogue(parent: HTMLElement, rows: CatalogueRow[], artifacts: 
     const sortMessage = sort ? " · " + byKey.get(sort.key)!.label + (sort.direction === "asc" ? " ↑" : " ↓") : "";
     results.textContent = `${matching.length} matches · ${rows.length} available${incomplete ? " in the partial view" : ""}${sortMessage}${pages === 1 ? " · Page 1 of 1" : ""}`;
     updatePagination(state.page, pages);
+    selectionChips(chips, state.facets, facetLabel, (name, value) => Boolean(facets.get(name)?.includes(value)), (name, value) => {
+      const rest = (state.facets.get(name) ?? []).filter(item => item !== value);
+      if (rest.length) state.facets.set(name, rest);
+      else state.facets.delete(name);
+      state.page = 1;
+      restoreControls();
+      apply();
+    }, filterToggle);
+    printScope.textContent = state.query ? `Search: ${state.query}` : "";
     activeFilters.textContent = state.facets.size ? String(state.facets.size) : "";
     activeFilters.hidden = state.facets.size === 0;
     filterToggle.setAttribute("aria-label", state.facets.size ? `Filters (${state.facets.size} active)` : "Filters");
@@ -351,7 +404,7 @@ export function catalogue(parent: HTMLElement, rows: CatalogueRow[], artifacts: 
   const summary = element("div");
   summary.className = "catalogue-summary";
   summary.append(results, pagination);
-  section.append(form, warnings, summary, scroll);
+  section.append(form, chips, printScope, warnings, summary, scroll);
   draw();
   parent.replaceChildren(section);
   window.addEventListener("popstate", () => {

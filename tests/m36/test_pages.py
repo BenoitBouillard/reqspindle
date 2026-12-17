@@ -130,7 +130,12 @@ def test_167_135_artifact_detail(portal):
     assert "<aside" not in html and "Properties" not in html
     header = html.split('<p id="overview"', 1)[1].split("</p>", 1)[0]
     assert "DEMO-UC-001" in header and "Use case" in header and "Tags: alpha, beta" in header
-    assert "Milestone" not in header and 'href="#diagnostics"' in header
+    # RSP-REQ-167 (M3.7): a complete, empty diagnostic population gives a plain, unlinked summary that keeps the
+    # diagnostics fragment, and no separate diagnostics section.
+    assert "Milestone" not in header and 'href="#diagnostics"' not in header
+    assert '<span id="diagnostics">No selected diagnostics</span>' in header
+    assert "detail-diagnostics-section" not in html and html.count('id="diagnostics"') == 1
+    assert "Explore artifact diagnostics" not in html
     order = [html.index(f'id="{anchor}"') for anchor in
              ("overview", "diagnostics", "authored", "documents", "relationships", "provenance", "availability",
               "normalized")]

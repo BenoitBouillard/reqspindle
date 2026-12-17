@@ -1,5 +1,5 @@
 import { catalogueUrl, emptyCatalogueState, readCatalogueState } from "./catalogue-state.ts";
-import { action, disclosure, element, labeled, link, status, withIcon } from "./controls.ts";
+import { action, disclosure, element, labeled, link, status, withIcon, selectionChips } from "./controls.ts";
 import { indexRows, matchRows, order, relevance } from "./search.ts";
 import { compactPagination, compactTable } from "./table.ts";
 import { forgetColumns, storeColumns, storedColumns } from "./preferences.ts";
@@ -30,6 +30,12 @@ export function healthTable(parent: HTMLElement, label: string, rows: HealthRow[
   query.type = "search";
   query.maxLength = 4096;
   const filters = element("details"), fieldset = element("fieldset");
+  const printScope = element("p");
+  printScope.className = "print-scope";
+  const chips = element("div");
+  chips.className = "filter-chips";
+  chips.setAttribute("role", "group");
+  chips.setAttribute("aria-label", "Selected filters");
   fieldset.className = "catalogue-filters";
   const filterToggle = withIcon(element("summary", "Filters"), "list-filter");
   filters.append(filterToggle, fieldset);
@@ -249,6 +255,15 @@ export function healthTable(parent: HTMLElement, label: string, rows: HealthRow[
     results.textContent = `${matches.length} matches · ${rows.length} available · Page ${state.page} of ${pages}`;
     update(state.page, pages);
     filterToggle.setAttribute("aria-label", state.facets.size ? `Filters (${state.facets.size} active)` : "Filters");
+    printScope.textContent = state.query ? `Search: ${state.query}` : "";
+    selectionChips(chips, state.facets, name => name, (name, item) => Boolean(facets.get(name)?.includes(item)), (name, item) => {
+      const rest = (state.facets.get(name) ?? []).filter(value => value !== item);
+      if (rest.length) state.facets.set(name, rest);
+      else state.facets.delete(name);
+      state.page = 1;
+      restoreFilters();
+      apply();
+    }, filterToggle);
     notice.textContent = [
       invalid.size || outsidePage ? "Some URL criteria could not be applied exactly." : "",
       missingAnchor || (anchor && hit < 0) ? "The linked record is unavailable in this selection." : "",
@@ -300,7 +315,7 @@ export function healthTable(parent: HTMLElement, label: string, rows: HealthRow[
     columnInputs.forEach((field, index) => { field.checked = visible.has(optional[index] ?? ""); });
     draw();
   });
-  section.append(context, form, notice, summary, scroll);
+  section.append(context, form, chips, printScope, notice, summary, scroll);
   parent.replaceChildren(section);
   restore();
   draw();

@@ -160,7 +160,8 @@
       · <span class="lifecycle-badge lifecycle-{{ record.status }}">{{ record.status }}</span>
       {% if detail.milestone is not none %}· <span>Milestone: {{ detail.milestone }}</span>{% endif %}
       · <span>Tags: {% if record.tags is defined %}{{ record.tags | join(", ") if record.tags else "Empty" }}{% else %}Absent{% endif %}</span>
-      · <a href="#diagnostics">{% if not detail.diagnostics_complete %}Diagnostic selection incomplete{% elif detail.diagnostics %}{{ detail.diagnostics | length }} selected diagnostic{{ "" if detail.diagnostics | length == 1 else "s" }}{% else %}No selected diagnostics{% endif %}</a></p>
+      {% if detail.diagnostics_complete and not detail.diagnostics %}· <span id="diagnostics">No selected diagnostics</span>{# RSP-REQ-167: complete, empty population; fragment kept on this plain summary #}
+      {% else %}· <a href="#diagnostics">{% if not detail.diagnostics_complete %}Diagnostic selection incomplete{% else %}{{ detail.diagnostics | length }} selected diagnostic{{ "" if detail.diagnostics | length == 1 else "s" }}{% endif %}</a>{% endif %}</p>
     <div class="detail-actions" aria-label="Artifact actions">
       <button type="button" class="icon-label" data-copy="id">{{ icon("copy") }}<span>Copy ID</span></button>
       <button type="button" class="icon-label" data-copy="link">{{ icon("copy") }}<span>Copy link</span></button>
@@ -171,13 +172,15 @@
     </div>
     <p id="copy-status" role="status"></p>
     <div class="artifact-detail">
+      {% if detail.diagnostics or not detail.diagnostics_complete %}
       <section class="detail-section detail-diagnostics-section" aria-labelledby="diagnostics">
         <h2 id="diagnostics">Selected diagnostics</h2>
         {% if not detail.diagnostics_complete %}<p class="icon-label diagnostic-label" data-diagnostic-tone="warning">{{ icon("triangle-exclamation-point") }}<span>Diagnostic selection is incomplete.</span></p>{% endif %}
         {% if detail.diagnostics %}<ul class="detail-diagnostics">{% for path, diagnostic, glyph in detail.diagnostics %}<li><span class="icon-label diagnostic-label" data-diagnostic-tone="{{ diagnostic.severity }}">{{ icon(glyph) }}<strong>{{ diagnostic.severity|capitalize }}</strong></span><a href="{{ href(path) }}">{{ diagnostic.message }}</a><code>{{ diagnostic.code }}</code></li>{% endfor %}</ul>
-        {% elif detail.diagnostics_complete %}<p>No selected diagnostics for this artifact.</p>{% endif %}
-        {% if detail.diagnostics or not detail.diagnostics_complete %}<a class="icon-label" href="{{ href(detail.diagnostic_selection) }}">{{ icon("activity") }}<span>Explore artifact diagnostics</span></a>{% endif %}
+        {% endif %}
+        <a class="icon-label" href="{{ href(detail.diagnostic_selection) }}">{{ icon("activity") }}<span>Explore artifact diagnostics</span></a>
       </section>
+      {% endif %}
       <section class="detail-section" aria-labelledby="authored">
         <h2 id="authored">Description</h2>
         <p class="description">{{ record.description }}</p>

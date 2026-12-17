@@ -338,11 +338,19 @@ try {
     }
     const order = await page.locator("main [id]").evaluateAll(nodes => nodes.map(node => node.id));
     assert(order.indexOf("diagnostics") < order.indexOf("authored") && order.indexOf("authored") < order.indexOf("relationships"));
-    if (await page.locator(".detail-diagnostics li").count()) withDiagnostics++;
-    else {
+    if (await page.locator(".detail-diagnostics li").count()) {
+      withDiagnostics++;
+      // Populated, complete population: the section, its link and a linked header summary remain.
+      assert.equal(await page.locator("#overview a[href='#diagnostics']").count(), 1);
+      assert.equal(await page.locator("section.detail-diagnostics-section h2#diagnostics").count(), 1);
+      await page.getByRole("link", {name: "Explore artifact diagnostics"}).waitFor();
+    } else {
+      // RSP-REQ-167 / RSP-TST-135 (M3.7): complete and empty: no section, plain unlinked summary keeping the fragment.
       withoutDiagnostics++;
-      await page.getByText("No selected diagnostics for this artifact.").waitFor();
-      assert.match(await page.locator("#overview").innerText(), /No selected diagnostics/u);
+      assert.equal(await page.locator(".detail-diagnostics-section").count(), 0);
+      assert.equal(await page.locator("a[href='#diagnostics']").count(), 0);
+      assert.equal(await page.getByRole("link", {name: "Explore artifact diagnostics"}).count(), 0);
+      assert.equal(await page.locator("#overview #diagnostics").evaluate(node => node.tagName + "|" + node.textContent), "SPAN|No selected diagnostics");
     }
   }
   assert.equal(seen.size, 10, [...seen].join());

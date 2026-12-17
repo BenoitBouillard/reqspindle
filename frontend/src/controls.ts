@@ -58,3 +58,37 @@ export async function copyText(value: string, feedback: HTMLElement) {
     field.select();
   }
 }
+
+/**
+ * Individually removable labels for the selected Combine filters values (M3.7 D02). The caller owns the
+ * selection and its apply path; `remove` updates the shared state, redraws and the labels are rebuilt.
+ * Focus moves to the label now at the removed position, else the last one, else `fallback`.
+ */
+export function selectionChips(host: HTMLElement, selection: ReadonlyMap<string, readonly string[]>,
+    label: (facet: string) => string, isAvailable: (facet: string, value: string) => boolean, remove: (facet: string, value: string) => void,
+    fallback: HTMLElement) {
+  host.replaceChildren();
+  host.hidden = true;
+  const items = element("ul");
+  let index = 0;
+  for (const [facet, values] of selection) {
+    for (const value of values) {
+      const position = index++;
+      const text = `${label(facet)}: ${value}${isAvailable(facet, value) ? "" : " (unavailable)"}`;
+      const item = element("li"), button = withIcon(element("button", text), "x");
+      button.type = "button";
+      button.setAttribute("aria-label", `Remove filter ${text}`);
+      button.addEventListener("click", () => {
+        remove(facet, value);
+        const buttons = host.querySelectorAll("button");
+        (buttons[Math.min(position, buttons.length - 1)] ?? fallback).focus();
+      });
+      item.append(button);
+      items.append(item);
+    }
+  }
+  if (index) {
+    host.append(items);
+    host.hidden = false;
+  }
+}
