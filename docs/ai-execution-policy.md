@@ -17,7 +17,7 @@ Owner-approved working policy, 2026-12-11, applicable from M3.1 onward. Model na
 
 Use the least costly available model capable of the task. Escalate from Low to Medium when needed; reserve High for unresolved complex problems and Astra 6.2 Medium/High for exceptional architectural or critical analysis. Do not routinely use High or Extra High. If a named model is unavailable, choose an equivalent available tier. Model selection is an operator/orchestrator responsibility; agents must not claim to have switched models without evidence.
 
-Read only the relevant repository scope and applicable baseline. Use deterministic tools for structural traceability and Git revision checks; reserve reasoning for semantic adequacy, coverage and engineering judgment. Summarize logs and extract failures rather than repeatedly reading full logs. Avoid redundant test runs and duplicate reports. Keep reports concise, factual and complete. Preserve independent reviews and explicit human approval gates. A cheaper model never authorizes weakening acceptance criteria.
+Read only the relevant repository scope and applicable baseline. Use deterministic tools for structural traceability and Git revision checks; reserve reasoning for semantic adequacy, coverage and engineering judgment. Summarize logs and extract failures rather than repeatedly reading full logs. Avoid redundant test runs and duplicate reports. Keep reports concise, factual and complete. Preserve required independent reviews and explicit human approval gates; tailor optional reviews under the engineering approval process. A cheaper model never authorizes weakening acceptance criteria.
 
 ## Allocation of work between AI environments
 
@@ -32,11 +32,11 @@ Choose the execution environment before choosing a model and reasoning effort. P
 | Architecture, design, impact analysis and implementation planning | ChatGPT | Codex for code-dependent analysis, feasibility checks and plan confirmation |
 | Implementation and automated test code | Codex | ChatGPT for clarification and engineering decisions |
 | Test execution, technical investigation and defect correction | Codex | ChatGPT for analysis of evidence and resolution proposals |
-| Independent specification, design and implementation reviews | Separate ChatGPT reviewer by default | Codex for complementary executable checks when needed |
+| Independent specification, design and implementation reviews, when applicable | Separate ChatGPT reviewer by default | Codex for complementary executable checks when needed |
 | Project documentation, user-guide drafting and release preparation | ChatGPT | Codex for implementation-dependent integration and checks |
 | Commits, merges, tags, publication and release operations | ChatGPT when safely supported by direct repository access; otherwise Codex | Explicit owner authorization wherever required |
 
-The owner retains engineering decision authority, specification approval, implementation authorization, implementation acceptance and release or publication authorization under the [engineering approval process](engineering-process.md). Group decisions at G1/G2/G3 and delegate routine engineering choices within approved scope. Neither environment may infer approval or bypass an applicable gate. Preserve independent review: use a separate reviewer context from the author or implementer, bind the review to the actual candidate revision and applicable baseline, and inspect source changes and evidence rather than accepting the implementer's report alone. If the necessary access or evidence is unavailable, state the limitation and request targeted assistance; do not claim a completed independent review.
+The owner retains engineering decision authority, specification approval, implementation authorization, implementation acceptance and release or publication authorization under the [engineering approval process](engineering-process.md). Group decisions at G1/G2/G3 and delegate routine engineering choices within approved scope. Neither environment may infer approval or bypass an applicable gate. Tailor independent review to actual impact under the engineering approval process; where review is retained or required, use a separate reviewer context from the author or implementer, bind the review to the actual candidate revision and applicable baseline, and inspect source changes and evidence rather than accepting the implementer's report alone. If the necessary access or evidence is unavailable, state the limitation and request targeted assistance; do not claim a completed independent review.
 
 ### Handoffs and token efficiency
 
@@ -47,7 +47,7 @@ The owner retains engineering decision authority, specification approval, implem
 - Codex reports completed work, exact revisions, material changes, verification results, limitations and unresolved issues concisely. Keep detailed evidence accessible in the repository or appropriate verification records.
 - ChatGPT reviews corrections against the open findings and material regressions. Reuse earlier analyses and evidence only after checking their applicability to the new revision. Do not repeat valid verification solely to change reviewer or environment.
 - Apply the existing model selection and proportionality rules after allocating work. Escalate effort or transfer a task only when access, capability, uncertainty or risk warrants it; explain material exceptions.
-- Track available indicators of Codex consumption, review cycles and engineering effort where practical. Do not claim a quantified saving without comparable measurements or reduce functional coverage, security obligations, independent review or acceptance rigor to meet a token budget.
+- Track available indicators of Codex consumption, review cycles and engineering effort where practical. Do not claim a quantified saving without comparable measurements or reduce functional coverage, security obligations, required independent review or acceptance rigor to meet a token budget.
 
 The repository policy is the authoritative shared record for this allocation. Apply it in ReqSpindle-related ChatGPT and Codex sessions. Use targeted exports now; adopt generated engineering contexts or MCP access when available and approved for use. Their development as provider-independent product capabilities remains a separate roadmap and specification matter.
 
@@ -62,4 +62,4 @@ Owner-approved amendment, 2026-12-13, applicable to current and future milestone
 - Reviewers shall distinguish blocking findings from non-blocking implementation recommendations. For deferred findings, record the affected requirement or contract, the required verification and its implementation or acceptance owner. Deferral is not closure of verification and does not constitute passing evidence.
 - Additional review rounds shall focus on unresolved blocking findings and material regressions. Reuse applicable evidence rather than extending a prototype or repeating experiments without a material benefit.
 - Avoid repeated refinement when its expected engineering benefit is lower than its cost.
-- Preserve approved scope, acceptance criteria, security obligations, independent review and explicit human approval gates. Do not waive unresolved material risks or change approved contracts without the required owner decision.
+- Preserve approved scope, acceptance criteria, security obligations, required independent review and explicit human approval gates. Do not waive unresolved material risks or change approved contracts without the required owner decision.
