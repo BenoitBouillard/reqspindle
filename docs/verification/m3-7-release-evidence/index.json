@@ -1,0 +1,18 @@
+{
+  "authorization_commit": "92f0ce5ce7cb469a494e5a863cced0fda1b9b979",
+  "accepted_product_commit": "7c331c361bf1c247a609826d55937b6dbcf1b6f8",
+  "integrated_pin_commit": "92f0ce5ce7cb469a494e5a863cced0fda1b9b979",
+  "release_commit": "c8022db051ca80c3cd428c5c217b68ea8b6e3ef2",
+  "release_tree": "926b1f49c2be3976a0dab81945ecdee1d8ed4fc4",
+  "tag": "v0.5.5",
+  "annotated_tag_object": "d4df20636c56b7f3fe3ae003c9ac8b535f8abf99",
+  "preserved_work_m5_1": "f1ce5da6426ee6fc574b7a34d5a7aa5a235124db",
+  "github_release": "https://github.com/BenoitBouillard/reqspindle/releases/tag/v0.5.5",
+  "pages_commit": "8af4524e616521f1f2f1c906e6a7309b1c0ae48f",
+  "pages_parent": "55da20b5b1ba14f3f8e82f0cdede78d4a8d00c2f",
+  "portal": {
+    "generation_id": "0483865b839cd38e238a65486c4d49ba9e6b8aad60e5c319dcbe02b435aa4c90",
+    "content_fingerprint": "71a119ccb786866b1b7f97461def7385e8242a70b95324684629d1fb674e4767",
+    "manifest_sha256": "16c37ec50a3db3ee5e5177343075de309bc961befaa3c0b3323dc369623b33a2"
+  }
+}
