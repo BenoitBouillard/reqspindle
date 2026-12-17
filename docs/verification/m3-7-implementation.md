@@ -85,6 +85,16 @@ No artifact, ID, lifecycle status or relationship changed; no approval status wa
 - The local ReqSpindle footer in screenshots shows the installed package version at the time of each build; the final regression ran against the 0.5.4 wheel.
 - The M3.7 smoke depends on `CHROME_BIN` and two fixture scripts; it is not part of the Python suite.
 
+## Post-review corrections (owner walkthrough)
+
+After the evidence above, the owner reported three print/layout issues; they were corrected without changing any requirement or test definition:
+
+- Long Combine filters lists overflowed (a legacy `#interactive fieldset` rule overrode the grid): the filters list wraps again (`status.css`).
+- Printed diagrams: the "Diagram source" disclosure is omitted; diagrams print whole at 70 % of their natural size, shrunk further only to fit the page width, without screen zoom or pan or minimum height (`status.css`).
+- Diagrams not yet scrolled into view were not drawn when printing: the Print / PDF action now draws every pending diagram before opening the print dialog, and `beforeprint` starts the drawing for ordinary browser printing (best effort: the browser does not wait) (`head.ts`, `diagrams.ts`).
+
+Re-verified after these changes: typecheck, 14 Node tests, bundle rebuild, and `m37-smoke` (19 groups, including a new check that off-screen diagrams are drawn before the print call). Checked on a temporary requirement with a small, a long and a tall diagram (since removed): A4 PDF geometry and images. The Python regression, `m36-smoke` and `portal-smoke` were **not** rerun after these changes (the first result tables above refer to the implementation commit `202e7b2`). Limitation: diagrams print with the colours of the active theme (dark theme prints dark-themed diagrams).
+
 ## Reproduce
 
 ```bash

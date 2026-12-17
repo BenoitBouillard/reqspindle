@@ -25,7 +25,7 @@ export function diagrams() {
     (document.documentElement.dataset.theme !== "light" && media.matches);
   let engine: Promise<typeof import("./mermaid.ts")> | undefined;
   let queue = Promise.resolve(), serial = 0;
-  const refresh: (() => void)[] = [];
+  const refresh: (() => void)[] = [], prepare: (() => void)[] = [];
   for (const block of Array.from(blocks)) {
     const source = block.querySelector("code")?.textContent ?? "";
     const controls = element("div"), viewport = element("div"), drawing = element("div"), feedback = status();
@@ -208,6 +208,8 @@ export function diagrams() {
       if (!suspended && entries.some(entry => entry.isIntersecting)) { visible = true; observer.disconnect(); schedule(); }
     });
     observer.observe(block);
+    // Printing needs every diagram drawn, including those not yet scrolled into view (M3.7 D03).
+    prepare.push(() => { if (!visible && !suspended) { visible = true; observer.disconnect(); schedule(); } });
     window.addEventListener("pagehide", () => {
       suspended = true; visible = false; observer.disconnect(); invalidate();
     });
@@ -215,6 +217,10 @@ export function diagrams() {
       if (event.persisted) { suspended = false; observer.observe(block); }
     });
   }
+  const drawAll = () => { prepare.forEach(run => run()); return queue; };
+  // The Print / PDF action waits for these promises; ordinary browser printing can only start the drawing.
+  document.addEventListener("portal-prepare-print", event => (event as CustomEvent<Promise<unknown>[]>).detail.push(drawAll()));
+  window.addEventListener("beforeprint", () => { void drawAll(); });
   const update = () => refresh.forEach(run => run());
   media.addEventListener("change", update);
   new MutationObserver(update).observe(document.documentElement, {attributes: true, attributeFilter: ["data-theme"]});

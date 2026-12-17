@@ -47,7 +47,13 @@ document.addEventListener("DOMContentLoaded", () => {
   if (header) {
     const print = action("Print / PDF", "file-text");
     print.classList.add("print-action");
-    print.addEventListener("click", () => window.print());
+    print.addEventListener("click", async () => {
+      // Let lazily drawn content (diagrams) finish before the print dialog opens.
+      const pending: Promise<unknown>[] = [];
+      document.dispatchEvent(new CustomEvent("portal-prepare-print", {detail: pending}));
+      await Promise.allSettled(pending);
+      window.print();
+    });
     header.append(print);
   }
   document.querySelectorAll<HTMLButtonElement>(".nav-toggle").forEach(toggle => {

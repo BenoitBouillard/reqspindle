@@ -843,6 +843,8 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 .project-document-list code { color: var(--muted); }
 .search-results li { margin-block: .5rem; }
 #interactive fieldset { border: 1px solid var(--line); display: inline-flex; gap: .75rem; margin: .5rem 0; }
+/* Long Combine filters lists wrap onto new lines instead of overflowing (M3.7). */
+#interactive fieldset.catalogue-filters { display: grid; margin: .55rem 0 0; }
 
 /* M3.7 D01: diagnostic indicator beside the artifact ID; shape and accessible name, never colour alone. */
 [data-diagnostic-tone="clear"] { --diagnostic-ink: var(--semantic-success); }
@@ -885,6 +887,12 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
   tr, li { break-inside: avoid; }
   thead { display: table-header-group; }
   .catalogue-scroll, .markdown-table, .artifact-markdown pre, .diagram-viewport { overflow: visible; max-height: none; }
+  /* Diagrams print whole at their natural size, shrunk only to fit the page width; no source, no screen zoom or pan. */
+  .diagram-source { display: none; }
+  .mermaid-diagram { padding: .25rem; margin-block: .5rem; }
+  .diagram-viewport { min-height: 0; }
+  .diagram-drawing { transform: none !important; width: auto; }
+  .diagram-drawing > svg { max-width: 100%; height: auto; zoom: .7; }
   img { max-inline-size: 100%; height: auto; }
   .filter-chips button { border-color: #666; color: #000; background: none; padding: .1rem .5rem; }
   .filter-chips .portal-icon, .catalogue-table th .portal-icon, .catalogue-table td > button .portal-icon { display: none; }

@@ -366,7 +366,21 @@ async function clickPrintDoesNotMutate() {
   await page.evaluate(() => { window.__printed = 0; window.print = () => { window.__printed++; }; });
   await page.getByRole("button", {name: "Print / PDF"}).focus();
   await page.keyboard.press("Enter");
+  await page.waitForFunction(() => window.__printed === 1);
   assert.equal(await page.evaluate(() => window.__printed), 1);
+  // Diagrams below the fold are drawn before the dialog opens (not only after scrolling to them).
+  const small = await context.newPage();
+  await small.setViewportSize({width: 900, height: 300});
+  await small.goto(origin + "/d/documents/index.html");
+  const href = await small.getByRole("link", {name: "Tables and identifiers", exact: true}).first().getAttribute("href");
+  await small.goto(new URL(href, small.url()).href);
+  await small.locator(".mermaid-diagram").first().waitFor();
+  assert.equal(await small.locator(".diagram-drawing svg").count(), 0, "diagram not drawn while off-screen");
+  await small.evaluate(() => { window.__svgs = -1; window.print = () => { window.__svgs = document.querySelectorAll(".diagram-drawing svg").length; }; });
+  await small.getByRole("button", {name: "Print / PDF"}).click();
+  await small.waitForFunction(() => window.__svgs >= 0);
+  assert.equal(await small.evaluate(() => window.__svgs), await small.locator(".mermaid-diagram").count());
+  await small.close();
   done("D03: the keyboard-accessible Print / PDF action invokes the native print call once and nothing else");
 }
 await clickPrintDoesNotMutate();
