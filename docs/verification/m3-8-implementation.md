@@ -31,3 +31,18 @@ Validation of the clean implementation revision using configuration 0.5 returned
 ## Limits
 
 This campaign used Chrome on macOS and exercised controlled activation and restoration failures through fault injection. Native Linux execution and power-loss recovery were outside the campaign. The implementation and evidence await independent G3 review and owner acceptance.
+
+## G3 review corrections
+
+The independent review of `b2bcee68bd0f2ae4bc68db03cac87536485cc70b` identified two blockers. The corrected product and tests are at `c1e93057d4223e42e9ddeeb67d77dde1c03d2c07`.
+
+- **F-01, RSP-REQ-356 / RSP-TST-334.** The monitor resolves the selected project's portal options before source admission or Git inspection. It shares the combined-portal member option selector with `build`. A secondary source's ignored presentation setting no longer suppresses change detection. Tests exercise regeneration with that setting and confirm rejection before inspection when the combined project's applicable options are invalid.
+- **F-02, RSP-REQ-356 / RSP-TST-334 / RSP-RSK-007.** The preview selects a temporary parent against the selected project and all current source declarations before any temporary write. The same choice governs Git inspection and staging during preview. If source declarations bring the previous storage location into scope, the service relocates the last verified portal before inspecting the new source. Tests exercise a redirected `TMPDIR` inside standalone and federated sources, unchanged directory timestamps, and a source declaration that makes previously permitted storage unsafe. The new source remains clean and the service avoids a rebuild loop.
+
+The macOS wheel SHA-256 is `80d67bc1ffc792447bc4dba027febbbda16ca1f9b9583ffcb08cab5f0950edc4`. Chrome 159.0.8154.112 passed `frontend/test/m38-smoke.mjs` with that installed wheel. Exact-revision validation returned exit 0 with 51 files, 643 artifacts, 268/268 covered requirements and the same empty diagnostic identity set.
+
+On macOS, all 97 selected current tests passed across `tests/m38`, the M3 build, configuration and consultation tests, M4 boundary tests and M5 collection tests. The invocation also included `tests/integration/test_local_input.py` by mistake. Its 24 failed cases and one Windows skip belong to the historical v0.1.0 contract. The documented current-contract adaptation in `tests/m2/test_regression.py` passed separately with 73 successes and one Windows skip, with loopback access enabled.
+
+Six targeted tests passed in a local Linux aarch64 Docker guest with Python 3.12.10 and Git 2.39.5. The Linux wheel SHA-256 is `e69f367da0a9621eff34d2f5f9d8c8258085cb538f6eb2bf59460a43f16bd978`. Tests ran as an unprivileged user. They exercised verified replacement, same-device staging outside sources, locking, actual exclusive activation, successful restoration after an injected activation failure, and retention of the previous portal when an intervening empty or populated directory blocked restoration. The initial archive gave the fixture a group-writable mode, which the destination guard rejected. The successful rerun extracted it with standard checkout permissions.
+
+The earlier full suite and static browser evidence remain applicable to unaffected behavior. They are bound to their original revisions. The corrections and added Linux evidence await targeted independent closure review.
