@@ -1,7 +1,6 @@
 """Generate verified portals from federation-owned input and resource facts."""
 
 from contextlib import ExitStack
-from dataclasses import replace
 from hashlib import sha256
 import os
 from pathlib import Path
@@ -18,7 +17,7 @@ from .portal.destination import UnsafeDestination
 from .portal.identity import document_tier
 from .portal.input import validate_documents, validate_graph
 from .portal.media import MediaBudget, collect as collect_media, committed_paths
-from .portal.options import PortalOverrides, resolve_portal_options
+from .portal.options import resolve_member_portal_options
 from .portal.output import generate, open_output
 from .report import Problem, render_json
 from .restitution import validation_report
@@ -94,9 +93,7 @@ def owner_options(snapshot, settings):
         if local:
             applicable = settings
         else:
-            authored = source.common.document.get("portal", {})
-            document = {"portal": {k: authored[k] for k in ("source_links", "resources") if k in authored}}
-            applicable = resolve_portal_options(replace(source.common, document=document), PortalOverrides())
+            applicable = resolve_member_portal_options(source.common)
         options[key] = {
             "file_url": applicable["source_links.file_url"]["value"],
             "revision_url": applicable["source_links.revision_url"]["value"],

@@ -1,11 +1,13 @@
 """Confined file reads and case-sensitive, segment-based discovery."""
 
 from contextlib import closing, contextmanager
+from contextvars import ContextVar
 from fnmatch import fnmatchcase
 import os
 from pathlib import Path
 import re
 import stat
+import tempfile
 
 from .report import Problem
 
@@ -13,6 +15,21 @@ FILE_LIMIT = 5 * 1024 * 1024
 TOTAL_LIMIT = 100 * 1024 * 1024
 FILE_COUNT = 10_000
 DEVICE = re.compile(r"(?:CON|PRN|AUX|NUL|COM[1-9¹²³]|LPT[1-9¹²³])", re.IGNORECASE)
+_temporary_root = ContextVar("reqspindle_temporary_root", default=None)
+
+
+def temporary_root():
+    return _temporary_root.get() or Path(tempfile.gettempdir()).resolve()
+
+
+@contextmanager
+def use_temporary_root(path):
+    """Keep nested Git and portal staging within the selected temporary policy."""
+    token = _temporary_root.set(path)
+    try:
+        yield
+    finally:
+        _temporary_root.reset(token)
 
 
 def safe_windows_entry(name):

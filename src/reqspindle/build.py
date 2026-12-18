@@ -27,6 +27,7 @@ class BuildRequest:
     project: Path
     overrides: PortalOverrides = PortalOverrides()
     gate_requested: bool = False
+    configuration_binding: tuple | None = None
 
 
 def _configuration(run, root):
@@ -78,6 +79,11 @@ def _build(request, state):
         root = authorize(request.project, stack, run)
         common = _configuration(run, root) if root is not None else None
         if common is None:
+            state["validation_exit"], state["report"] = validation_report(run.snapshot())
+            return
+        if (request.configuration_binding is not None
+                and common.file_binding != request.configuration_binding):
+            run.add("INPUT_UNREADABLE", location(None, CONFIG_PATH))
             state["validation_exit"], state["report"] = validation_report(run.snapshot())
             return
         if common.context != "standalone":

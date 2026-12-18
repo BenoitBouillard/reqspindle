@@ -1,5 +1,6 @@
 """Foreground loopback consultation of the latest verified portal."""
 
+from contextlib import ExitStack
 from dataclasses import dataclass
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
@@ -12,10 +13,13 @@ import tempfile
 from threading import Lock, Thread
 import time
 
+from . import filesystem as fs
 from .build import BuildRequest, build_project
+from .configuration import CONFIG_PATH, read_common
 from .portal.inventory import MANIFEST, path_parts
-from .portal.options import PortalOverrides
-from .preview_inputs import PreviewInputs
+from .portal.options import PortalOverrides, resolve_portal_options
+from .preview_inputs import PreviewInputs, preview_temporary_root
+from .report import Problem
 
 POLL_SECONDS = 1.0
 QUIET_SECONDS = 0.5
@@ -60,6 +64,12 @@ REFRESH = b"""
 class Portal:
     directory: Path
     files: frozenset[str]
+    storage: tempfile.TemporaryDirectory
+
+
+def _reserve_portal(base, pending):
+    storage = tempfile.TemporaryDirectory(prefix="reqspindle-preview-", dir=base)
+    return Path(pending.enter_context(storage)) / "portal", storage
 
 
 class PreviewServer(ThreadingHTTPServer):
@@ -80,7 +90,26 @@ class PreviewServer(ThreadingHTTPServer):
             else:
                 previous = None
         if previous is not None:
-            shutil.rmtree(previous.directory)
+            previous.storage.cleanup()
+
+    def relocate(self, base):
+        """Move live output before inspecting sources that now cover its old parent."""
+        with ExitStack() as pending, self.lock:
+            previous = self.current
+            if previous is None or previous.directory.parent.parent == base:
+                return
+            directory, storage = _reserve_portal(base, pending)
+            shutil.copytree(previous.directory, directory)
+            self.current = Portal(directory, previous.files, storage)
+            pending.pop_all()
+        previous.storage.cleanup()
+
+    def server_close(self):
+        super().server_close()
+        with self.lock:
+            previous, self.current = self.current, None
+        if previous is not None:
+            previous.storage.cleanup()
 
 
 class PreviewHandler(BaseHTTPRequestHandler):
@@ -160,38 +189,55 @@ class PreviewHandler(BaseHTTPRequestHandler):
     do_HEAD = do_GET
 
 
-def _regenerate(project, output, notify):
+def _regenerate(project, notify, prepare_storage):
     result = {}
 
     def encode(report):
         result.update(report)
         return b""
 
-    code = build_project(BuildRequest(project, PortalOverrides(str(output))), lambda _: 0,
-                         encode=encode, notify=notify)
-    if code != 0:
-        diagnostics = result.get("diagnostics", {})
-        errors = diagnostics.get("portal") or diagnostics.get("engineering") or ()
-        codes = sorted({item["code"] for item in errors if item.get("severity") == "error"})
-        return None, ", ".join(codes) or "Portal generation failed."
-    manifest = json.loads((output / MANIFEST).read_bytes())
-    return Portal(output, frozenset({MANIFEST, *(row["path"] for row in manifest["inventory"])})), None
+    with ExitStack() as stack, ExitStack() as pending:
+        try:
+            root = fs.anchor_directory(project, stack)
+            common = read_common(root)
+            resolve_portal_options(common, PortalOverrides())
+            temporary = preview_temporary_root(root, common)
+            if fs.stat_signature(root.stat(CONFIG_PATH)) != common.file_binding:
+                raise Problem("INPUT_UNREADABLE")
+            prepare_storage(temporary)
+            output, storage = _reserve_portal(temporary, pending)
+            request = BuildRequest(project, PortalOverrides(str(output)), configuration_binding=common.file_binding)
+            with fs.use_temporary_root(temporary):
+                code = build_project(request, lambda _: 0, encode=encode, notify=notify)
+        except FileNotFoundError:
+            return None, "CONFIG_MISSING"
+        except Problem as exc:
+            return None, str(exc)
+        except OSError:
+            return None, "PREVIEW_STORAGE_UNAVAILABLE"
+        if code != 0:
+            diagnostics = result.get("diagnostics", {})
+            errors = diagnostics.get("portal") or diagnostics.get("engineering") or ()
+            codes = sorted({item["code"] for item in errors if item.get("severity") == "error"})
+            return None, ", ".join(codes) or "Portal generation failed."
+        manifest = json.loads((output / MANIFEST).read_bytes())
+        files = frozenset({MANIFEST, *(row["path"] for row in manifest["inventory"])})
+        pending.pop_all()
+        return Portal(output, files, storage), None
 
 
-def _watch(project, scratch, server, notify):
+def _watch(project, server, notify):
     monitor = PreviewInputs(project)
     observed = None
     deadline = time.monotonic()
-    attempt = 0
     while True:
-        current = monitor.sample()
+        current = monitor.sample(server.relocate)
         if observed is not None and current != observed:
             deadline = time.monotonic() + QUIET_SECONDS
         observed = current
         now = time.monotonic()
         if deadline is not None and now >= deadline:
-            attempt += 1
-            portal, error = _regenerate(project, scratch / str(attempt), notify)
+            portal, error = _regenerate(project, notify, server.relocate)
             server.update(portal, error)
             if error:
                 notify(error)
@@ -208,15 +254,12 @@ def serve(project, port):
         print(message, file=sys.stderr, flush=True)
 
     try:
-        with PreviewServer(port) as server, tempfile.TemporaryDirectory(prefix="reqspindle-preview-") as directory:
-            scratch = Path(directory).resolve()
-            if scratch.is_relative_to(project):
-                raise OSError("Preview storage must be outside the selected project")
+        with PreviewServer(port) as server:
             worker = Thread(target=server.serve_forever)
             worker.start()
             try:
                 print(f"Serving ReqSpindle at http://127.0.0.1:{server.server_port}/", flush=True)
-                _watch(project, scratch, server, notify)
+                _watch(project, server, notify)
             except KeyboardInterrupt:
                 return 0
             finally:

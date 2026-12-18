@@ -45,9 +45,10 @@ def eventually(predicate, timeout=12):
 
 
 @contextmanager
-def preview(project, tmp_path):
-    temporary = tmp_path / "temporary"
-    temporary.mkdir()
+def preview(project, tmp_path, temporary=None):
+    if temporary is None:
+        temporary = tmp_path / "temporary"
+        temporary.mkdir()
     with socket.socket() as sock:
         sock.bind(("127.0.0.1", 0))
         port = sock.getsockname()[1]
@@ -148,7 +149,7 @@ def test_334_standalone_generation_and_operational_recovery(project_factory, tmp
         assert manifest(port) == json.loads((fresh / "manifest.json").read_bytes())
 
 
-def test_334_federated_source_edits_and_availability(project_factory, tmp_path):
+def federation_project(project_factory, tmp_path):
     members = {key: project_factory(name=key) for key in ("first", "second")}
     for key, project in members.items():
         config = project / "reqspindle.yaml"
@@ -165,6 +166,16 @@ def test_334_federated_source_edits_and_availability(project_factory, tmp_path):
     data = {"config_version": "0.4", "context": "federated-project", "project": "Combined",
             "sources": {key: f"../{key}" for key in members}}
     config.write_text(yaml.safe_dump(data))
+    return project, members, data
+
+
+def test_334_federated_source_edits_and_availability(project_factory, tmp_path):
+    project, members, data = federation_project(project_factory, tmp_path)
+    config = project / "reqspindle.yaml"
+    second_config = members["second"] / "reqspindle.yaml"
+    source = yaml.safe_load(second_config.read_text())
+    source["portal"] = {"presentation": {"theme": "ignored-in-the-combined-portal"}}
+    second_config.write_text(yaml.safe_dump(source))
     with preview(project, tmp_path) as port:
         generation = successful(port)
         before = manifest(port)["generation_id"]
@@ -180,6 +191,66 @@ def test_334_federated_source_edits_and_availability(project_factory, tmp_path):
         config.write_text(yaml.safe_dump(data))
         successful(port, generation)
         assert json.loads(request(port, "/generation.json")[1])["input"]["mode"] == "engineering"
+
+
+def test_334_invalid_federated_portal_options_precede_source_inspection(project_factory, tmp_path, monkeypatch):
+    from reqspindle import preview as module, preview_inputs
+
+    project, _, data = federation_project(project_factory, tmp_path)
+    data["portal"] = {"resources": {"include": ["image.png"]}}
+    (project / "reqspindle.yaml").write_text(yaml.safe_dump(data))
+
+    def forbidden(*_):
+        pytest.fail("Invalid project portal options must prevent source inspection and storage allocation")
+
+    monkeypatch.setattr(preview_inputs, "admit", forbidden)
+    monkeypatch.setattr(preview_inputs, "preview_temporary_root", forbidden)
+    monkeypatch.setattr(module, "preview_temporary_root", forbidden)
+    monkeypatch.setattr(module, "build_project", forbidden)
+    assert preview_inputs.PreviewInputs(project).sample(forbidden)[-1] == "PORTAL_CONFIG_INVALID"
+    assert module._regenerate(project, forbidden, forbidden) == (None, "PORTAL_CONFIG_INVALID")
+
+
+@pytest.mark.parametrize("federated", [False, True])
+def test_334_temporary_paths_never_write_in_protected_roots(project_factory, tmp_path, federated):
+    if federated:
+        project, members, _ = federation_project(project_factory, tmp_path)
+        protected = members["second"]
+    else:
+        project = protected = project_factory()
+    temporary = protected / "scratch"
+    temporary.mkdir()
+    observed = temporary.stat()
+    alias = tmp_path / "temp-alias"
+    alias.symlink_to(temporary, target_is_directory=True)
+    with preview(project, tmp_path, alias) as port:
+        successful(port)
+        assert not list(temporary.iterdir())
+    assert temporary.stat().st_mtime_ns == observed.st_mtime_ns
+    assert temporary.stat().st_ctime_ns == observed.st_ctime_ns
+
+
+def test_334_relocates_preview_before_inspecting_newly_declared_source(project_factory, tmp_path):
+    project, members, data = federation_project(project_factory, tmp_path)
+    config = project / "reqspindle.yaml"
+    second = data["sources"].pop("second")
+    config.write_text(yaml.safe_dump(data))
+    temporary = members["second"] / "scratch"
+    temporary.mkdir()
+    with preview(project, tmp_path, temporary) as port:
+        generation = successful(port)
+        assert list(temporary.glob("reqspindle-preview-*"))
+        data["sources"]["second"] = second
+        config.write_text(yaml.safe_dump(data))
+        generation = successful(port, generation)
+        sources = manifest(port)["provenance"]["sources"]
+        added, = [source for source in sources if source["key"] == "second"]
+        assert added["workspace"] == "clean"
+        assert not list(temporary.iterdir())
+        observed = temporary.stat()
+        time.sleep(2.2)
+        assert status(port)["generation"] == generation
+        assert temporary.stat().st_mtime_ns == observed.st_mtime_ns
 
 
 def test_334_schedules_follow_up_for_changes_during_build(monkeypatch, tmp_path):
@@ -205,11 +276,14 @@ def test_334_schedules_follow_up_for_changes_during_build(monkeypatch, tmp_path)
             raise KeyboardInterrupt
 
     class Monitor:
-        def sample(self):
+        def sample(self, _):
             return observed
 
     class Server:
         def update(self, *_):
+            pass
+
+        def relocate(self, _):
             pass
 
     monkeypatch.setattr(module, "PreviewInputs", lambda _: Monitor())
@@ -217,5 +291,5 @@ def test_334_schedules_follow_up_for_changes_during_build(monkeypatch, tmp_path)
     monkeypatch.setattr(module.time, "monotonic", lambda: now)
     monkeypatch.setattr(module.time, "sleep", sleep)
     with pytest.raises(KeyboardInterrupt):
-        module._watch(tmp_path, tmp_path, Server(), lambda _: None)
+        module._watch(tmp_path, Server(), lambda _: None)
     assert builds == [(0, 0), (1, 2)]

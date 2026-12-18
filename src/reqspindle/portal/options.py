@@ -1,6 +1,6 @@
 """Validate portal configuration before applying any CLI precedence."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import re
 from urllib.parse import quote, urlsplit
 
@@ -130,3 +130,10 @@ def resolve_portal_options(common: CommonConfiguration, overrides: PortalOverrid
         settings[key] = {"value": list(value) if key == "resources.include" else value,
                          "origin": origin}
     return settings
+
+
+def resolve_member_portal_options(common: CommonConfiguration):
+    """Resolve the options owned by a source participating in a combined portal."""
+    authored = common.document.get("portal", {})
+    document = {"portal": {key: authored[key] for key in ("source_links", "resources") if key in authored}}
+    return resolve_portal_options(replace(common, document=document), PortalOverrides())

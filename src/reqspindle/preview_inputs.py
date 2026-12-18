@@ -1,6 +1,8 @@
 """Observe live-preview inputs through the same confined source rules as build."""
 
 from contextlib import ExitStack
+import os
+from pathlib import Path
 import stat
 
 from . import filesystem as fs
@@ -11,7 +13,7 @@ from .federation import Budget, SourceInput, admit, load_member
 from .git_source import inspect
 from .graph import envelope, structural_error
 from .parsing import parse
-from .portal.options import PortalOverrides, resolve_portal_options
+from .portal.options import PortalOverrides, resolve_member_portal_options, resolve_portal_options
 from .report import Problem
 
 
@@ -33,12 +35,48 @@ def _stamp(root, logical):
             return type(exc).__name__
 
 
+def preview_temporary_root(root, common):
+    """Select an external temporary parent without probing it by writing."""
+    roots = {root.path}
+    identities = {root.identity()}
+    if common.context == "federated-project":
+        for declared in common.document["sources"].values():
+            path = root.path / declared
+            roots.add(Path(os.path.abspath(path)))
+            with ExitStack() as stack:
+                try:
+                    member, _, _ = fs.walk_directory(path, stack)
+                    identities.add(member.identity())
+                except FileNotFoundError:
+                    pass  # The lexical boundary still applies if the source appears.
+                except (OSError, Problem) as exc:
+                    raise Problem("PREVIEW_STORAGE_UNAVAILABLE") from exc
+
+    boundaries = tuple(Path(str(path).casefold()) for path in roots)
+    preferred = [os.environ[key] for key in ("TMPDIR", "TEMP", "TMP") if os.environ.get(key)]
+    for candidate in (*preferred, "/tmp", "/var/tmp"):
+        try:
+            base = Path(candidate).resolve(strict=True)
+            if (any(Path(str(base).casefold()).is_relative_to(path) for path in boundaries)
+                    or any(part.casefold() == ".git" for part in base.parts)):
+                continue
+            info = base.stat()
+            if (not stat.S_ISDIR(info.st_mode) or not os.access(base, os.W_OK | os.X_OK)
+                    or info.st_mode & 0o022 and not info.st_mode & stat.S_ISVTX):
+                continue
+            if all(fs.file_identity(path.stat()) not in identities for path in (base, *base.parents)):
+                return base
+        except (OSError, Problem, RuntimeError):
+            continue
+    raise Problem("PREVIEW_STORAGE_UNAVAILABLE")
+
+
 class PreviewInputs:
     def __init__(self, path):
         self.path = path
         self.declarations = {}
 
-    def sample(self):
+    def sample(self, prepare_storage):
         previous, self.declarations = self.declarations, {}
         with ExitStack() as stack:
             try:
@@ -48,36 +86,46 @@ class PreviewInputs:
             stamp = (root.identity(), _stamp(root, CONFIG_PATH))
             try:
                 common = read_common(root)
-                if common.context != "federated-project":
-                    return stamp, self._source(root, common, resolve_engineering(common), previous)
-                sources = {key: SourceInput(key) for key in common.document["sources"]}
-                bindings = admit(root, common.document["sources"], sources, Evaluation(), stack)
-                budget = Budget(fs.TOTAL_LIMIT - common.bytes_used, fs.FILE_COUNT)
-                observed = []
-                for key, source in sources.items():
-                    if key not in bindings:
-                        observed.append((key, source.reason))
-                        continue
-                    binding = bindings[key]
-                    config = _stamp(binding.root, CONFIG_PATH)
-                    try:
-                        load_member(binding, source, budget)
-                        detail = self._source(binding.root, source.common, source.config, previous)
-                    except (OSError, Problem) as exc:
-                        detail = type(exc).__name__, str(exc) if isinstance(exc, Problem) else None
-                    observed.append((key, binding.ancestors[-1], config, detail))
-                return stamp, tuple(observed)
+                options = resolve_portal_options(common, PortalOverrides())
+                temporary = preview_temporary_root(root, common)
+                if fs.stat_signature(root.stat(CONFIG_PATH)) != common.file_binding:
+                    raise Problem("INPUT_UNREADABLE")
+                prepare_storage(temporary)
+                with fs.use_temporary_root(temporary):
+                    if common.context == "federated-project":
+                        return stamp, self._federation(root, common, previous, stack)
+                    return stamp, self._source(root, common, resolve_engineering(common), previous, options)
             except (OSError, Problem) as exc:
                 return stamp, type(exc).__name__, str(exc) if isinstance(exc, Problem) else None
 
-    def _source(self, root, common, engineering, previous):
+    def _federation(self, root, common, previous, stack):
+        declarations = common.document["sources"]
+        sources = {key: SourceInput(key) for key in declarations}
+        bindings = admit(root, declarations, sources, Evaluation(), stack)
+        budget = Budget(fs.TOTAL_LIMIT - common.bytes_used, fs.FILE_COUNT)
+        observed = []
+        for key, source in sources.items():
+            if key not in bindings:
+                observed.append((key, source.reason))
+                continue
+            binding = bindings[key]
+            config = _stamp(binding.root, CONFIG_PATH)
+            try:
+                load_member(binding, source, budget)
+                options = resolve_member_portal_options(source.common)
+                detail = self._source(binding.root, source.common, source.config, previous, options)
+            except (OSError, Problem) as exc:
+                detail = type(exc).__name__, str(exc) if isinstance(exc, Problem) else None
+            observed.append((key, binding.ancestors[-1], config, detail))
+        return tuple(observed)
+
+    def _source(self, root, common, engineering, previous, options):
         git = inspect(root, include_branch=common.context != "standalone")
         observed, rejected = {}, []
         paths = fs.discover(
             root, engineering.includes, git.eligible, git.nested, lambda *item: rejected.append(item),
             observe=observed.__setitem__,
         )
-        options = resolve_portal_options(common, PortalOverrides())
         resources = options["resources.include"]["value"]
         documents = set()
         for value in common.document.get("documents", ()):

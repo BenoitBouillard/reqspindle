@@ -259,7 +259,7 @@ def test_059_stage_is_outside_sources_and_on_destination_device(project_factory,
     assert (output / "manifest.json").is_file()
 
 
-@pytest.mark.parametrize("interference", [False, True])
+@pytest.mark.parametrize("interference", [None, "empty", "sentinel"])
 def test_059_activation_rollback_never_clobbers(project_factory, tmp_path, monkeypatch, interference):
     from reqspindle import build as module
     from reqspindle.portal import output as activation
@@ -269,12 +269,16 @@ def test_059_activation_rollback_never_clobbers(project_factory, tmp_path, monke
     assert build(project, output)[0] == 0
     prior = tree(output)
     rename = activation.rename_exclusive
+    interferer = None
 
     def fail(source, name, destination, target):
+        nonlocal interferer
         if name == "new":
-            if interference:
+            if interference is not None:
                 output.mkdir()
-                (output / "sentinel.txt").write_text("Keep")
+                interferer = output.stat().st_ino
+                if interference == "sentinel":
+                    (output / "sentinel.txt").write_text("Keep")
             raise OSError("Injected activation failure")
         return rename(source, name, destination, target)
 
@@ -289,10 +293,11 @@ def test_059_activation_rollback_never_clobbers(project_factory, tmp_path, monke
     request = module.BuildRequest(project, PortalOverrides(str(output)))
     assert module.build_project(request, write, notify=notices.append) == 2
     assert json.loads(result)["generation"]["status"] == "failed"
-    if interference:
+    if interference is not None:
         backup, = tmp_path.glob("reqspindle-output-*/previous")
         assert tree(backup) == prior and str(backup) in notices[0]
-        assert tree(output) == {Path("sentinel.txt"): b"Keep"}
+        assert output.stat().st_ino == interferer
+        assert tree(output) == ({Path("sentinel.txt"): b"Keep"} if interference == "sentinel" else {})
     else:
         assert not notices and tree(output) == prior
 

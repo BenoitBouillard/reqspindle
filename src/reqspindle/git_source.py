@@ -10,7 +10,7 @@ import stat
 import subprocess
 import tempfile
 
-from .filesystem import stat_signature, unsafe_stat
+from .filesystem import stat_signature, temporary_root, unsafe_stat
 from .report import Problem
 
 OID = re.compile(rb"(?:[a-f0-9]{40}|[a-f0-9]{64})")
@@ -221,11 +221,11 @@ def _isolated_git(root, *, allow_unborn=False):
     if unsafe_stat(info) or not stat.S_ISDIR(info.st_mode):
         raise Problem("GIT_ROOT_INVALID")
     executable = trusted_git(root.path)
-    temp_root = Path(tempfile.gettempdir()).resolve()
+    temp_root = temporary_root()
     if temp_root.is_relative_to(root.path):
         raise Problem("GIT_INSPECTION_FAILED")
     try:
-        with tempfile.TemporaryDirectory(prefix="reqspindle-") as scratch:
+        with tempfile.TemporaryDirectory(prefix="reqspindle-", dir=temp_root) as scratch:
             temporary = Path(scratch)
             git = git_command(executable, temporary)
             meta_path = temporary / "metadata"

@@ -13,7 +13,7 @@ import tempfile
 from jsonschema.exceptions import ValidationError
 
 from ..build_result import VerifiedGeneration
-from ..filesystem import open_directory
+from ..filesystem import open_directory, temporary_root
 from ..report import Problem, render_json
 from .canonical import json_value, read_json
 from .destination import (UnsafeDestination, _exact_lookup, check_bound_name,
@@ -60,7 +60,7 @@ def _admit(directory):
 def _scratch(path, parent, excluded):
     """Reserve private, same-device storage outside all input roots."""
     device = parent.identity()[0]
-    candidates = (Path(tempfile.gettempdir()), Path("/var/tmp"), Path("/tmp"), *path.parents)
+    candidates = (temporary_root(), Path("/var/tmp"), Path("/tmp"), *path.parents)
     for candidate in candidates:
         try:
             base = candidate.resolve(strict=True)
