@@ -17,7 +17,7 @@ D01 and D02 are intentionally narrower than the originally deferred managed tran
 
 ## Proposed artifact changes
 
-The exact [amendment patch](m3-8-specification.patch) applies to the approved baseline; SHA-256 `57638519df582ffd479ca8cee93c36fe5aaee3639e902cc9993eb5c6e699af67`. Keep canonical approved definitions unmodified until the owner renews approval of the exact patch at G1.
+The exact [amendment patch](m3-8-specification.patch) applies to the approved baseline; SHA-256 `337298dba23d7c7bbe9fbe90d6869d6647643aedde7366f93d3ae0421d897f24`. Keep canonical approved definitions unmodified until the owner renews approval of the exact patch at G1.
 
 | Artifact | Proposed change |
 | --- | --- |
@@ -38,7 +38,7 @@ REQ-082/084/085/086 still require one offline evaluation per build and a self-co
 
 Classify this as a significant safety-impacting change because default replacement changes filesystem write authority and affects the high-severity RSK-007 boundary. A separate independent specification and design review is required under the [engineering approval process](../engineering-process.md); obtain G1 approval of the exact proposed changes and new artifact status transitions, then G2 design approval and explicit implementation authorization before code changes. A combined review request is not assumed to be authorization to skip either human gate. G3 requires independent implementation review, applicable verification and human acceptance; integration, release and publication remain separate explicit decisions. Do not reopen unrelated M3/M4/M5 decisions.
 
-## Preliminary deterministic validation — 2026-12-18
+## Preliminary deterministic validation of the original patch — 2026-12-18
 
 The local checkout was `224c97cc424dc593196045e971285864c12cd3bd`, with unrelated changes; no local project files were modified. GitHub identified the main baseline above, 80 commits ahead. Local Git network access failed (DNS), so a temporary artifact-only snapshot was reconstructed from the local committed catalogues and the exact changed/new collected files retrieved from GitHub at the remote baseline; the comparison returned 180 changed files and identified all collected catalogue changes.
 
@@ -47,3 +47,7 @@ The local checkout was `224c97cc424dc593196045e971285864c12cd3bd`, with unrelate
 - Baseline: 49 collected files, 640 artifacts; proposed: 51 files, 643 artifacts. Both reported valid integrity, complete evaluation/diagnostics, compliant policies and zero diagnostic identities. Assessed direct definition coverage remained 267/267; the new in-review requirement is not yet assessed. `next-id` proposed REQ-356 and TST-334 before the change, then REQ-357 and TST-336 after it.
 - Exact normalized record comparison confirms three additions (REQ-356, TST-334, TST-335), seven existing changes only (REQ-090, TST-059/233/283, UC-017, CMP-007 and ADR-009 body) and no removed IDs, existing relationship or status changes. New tests directly verify REQ-356.
 - Full deterministic validation of the applied candidate at its exact revision with the current tool/config and the independent review remain required before G1. No product implementation, acceptance test execution, browser test, or release verification was performed.
+
+## Independent G1 review and correction — 2026-12-18
+
+The owner supplied the independent review of `d9b1e293db3d3b2d77f18d579c0b4845c1481298`: NOT_READY_FOR_G1 with two blocking specification consistency findings. See the [review disposition and targeted correction response](../reviews/m3-8-g1-round-1-response.md). The corrected patch now reconciles the governing federation contract and restores the explicit `OUTPUT_DESTINATION_REJECTED` oracle. D01–D04 and the proposed artifact records are unchanged. Independent closure and full applied-specification validation with the current configuration remain outstanding before G1 approval.
