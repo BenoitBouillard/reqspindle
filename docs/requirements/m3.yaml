@@ -252,10 +252,10 @@ artifacts:
       - {type: mitigates, target: RSP-RSK-009}
   - id: RSP-REQ-090
     type: requirement
-    title: "Safe new output directory"
+    title: "Safe portal output replacement"
     status: approved
     milestone: M3
-    description: "ReqSpindle shall generate only into a new or empty destination, rejecting occupied directories, unsafe paths, symlink traversal, overlap with collected sources or configuration and Git metadata. Prevent ordinary concurrent builds from overwriting each other; never overwrite or delete unrelated files. Failed builds shall not qualify as complete portals; incomplete output may remain and shall not be automatically replaced."
+    description: "ReqSpindle shall generate into a new or empty safe destination or replace a complete, verified ReqSpindle portal in the selected destination without requiring a force option. Identify eligible existing output using supported manifest and complete matching inventory verification; reject unmanaged, incomplete, unrecognized or modified output and destinations containing unrelated files. Reject unsafe paths, symlink traversal, overlap with protected sources or configuration and Git metadata; preserve the applicable federated input boundaries. Prevent concurrent conflicting writes and never overwrite or delete unrelated files. Verify a complete new generation before replacing the previous one; remove obsolete generated files on successful replacement. A failed generation shall not qualify as a complete new portal and shall preserve the previous verified portal when one exists. Incomplete or unrecognized output shall not be automatically removed."
     relationships:
       - {type: addresses, target: RSP-UC-017}
       - {type: allocated_to, target: RSP-CMP-007}

@@ -697,11 +697,10 @@ artifacts:
   description: Acceptance objective for RSP-REQ-294.
   steps:
   - Prepare the applicable three-repository fixture from docs/verification/m5-acceptance-oracles.md.
-  - Try a protected secondary checkout destination, occupied destination, alias and safe new output. Use an
+  - Try a protected secondary checkout destination, unmanaged occupied destination, alias, safe new output and replacement of a verified federated portal. Use an
     escaping media reference.
   expected:
-  - Unsafe paths are rejected without protected writes or reads. Safe output retains existing verification
-    and publication boundaries.
+  - Unsafe paths are rejected without protected writes or reads. Safe new output and verified managed replacement retain existing verification and publication boundaries; no declared source or unrelated file is modified.
   relationships:
   - type: verifies
     target: RSP-REQ-294

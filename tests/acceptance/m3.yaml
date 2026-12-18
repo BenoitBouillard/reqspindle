@@ -416,12 +416,18 @@ artifacts:
     milestone: M3
     method: automated
     level: acceptance
-    description: "Reduced M3 acceptance: Safe destination."
+    description: "Safe destination and managed replacement (M3.8 amendment to the reduced M3 acceptance)."
     steps:
-      - "Attempt new and empty directories, populated directories with sentinel files, source/Git paths, symlink aliases, two concurrent writers and injected write failure."
+      - "Attempt new and empty directories, unmanaged populated directories with sentinel files, source/Git paths, symlink aliases, two concurrent writers and injected write failure."
+      - "Regenerate a verified portal in place using default build behavior; remove an artifact and its exclusively used resource, then transition to a diagnostic-only portal and back. Verify the complete output inventory and compare it with a fresh build of the same inputs."
+      - "Repeat with missing or modified inventoried files, an extra unrelated sentinel, malformed or unsupported manifest, incomplete output and redirected paths. Inject failure before and during activation of a replacement."
+      - "Repeat a replacement with an explicit rejected publication gate and examine the result and verified output."
     expected:
-      - "Only safe empty/new output accepted; no sentinel or source change, no overwrite/delete, no successful portal after failure; second writer cannot overwrite output."
+      - "Safe empty/new destinations and verified managed portals are accepted; unmanaged or unsafe destinations are rejected without sentinel or protected source changes, unrelated overwrite/delete, or successful generation reported after failure. Conflicting writers cannot overwrite each other's output."
+      - "Successful replacement yields a complete verified generation at the same destination, without obsolete generated files, with no force option; expected graph availability and diagnostics match a fresh build."
+      - "Missing, modified, extra, malformed, incomplete or redirected existing output is rejected without mutation; a controlled generation or activation failure preserves the last verified portal and no mixed/incomplete tree is reported as successful."
       - "Reject an initially nonexistent output destination matching a configured source glob before generating files, even when the path would otherwise be empty and safe; preserve occupied destination sentinels and prevent concurrent writers from overwriting output."
+      - "Publication-gate rejection retains the complete new local portal with the existing rejected-gate result and cannot authorize publication."
     relationships:
       - {type: verifies, target: RSP-REQ-090}
   - id: RSP-TST-060

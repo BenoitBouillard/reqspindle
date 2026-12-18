@@ -49,7 +49,7 @@ artifacts:
     type: component
     title: "Static portal generator"
     status: approved
-    description: "Consumes one immutable normalized evaluation input; owns portal projections, static rendering, safe new-directory output and generation completeness. CLI owns command dispatch and result; collection owns confined inputs."
+    description: "Consumes one immutable normalized evaluation input; owns portal projections, static rendering, safe output creation and replacement, and generation completeness. CLI owns command dispatch and result; collection owns confined inputs."
 
   - id: RSP-CMP-008
     type: component

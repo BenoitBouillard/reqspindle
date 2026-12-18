@@ -8,7 +8,7 @@ One installable Python package coordinates the local, provider-neutral engineeri
 4. **Engineering report generation (CMP-004)** owns the existing M1/M2 machine-readable reports and bounded restitution. M3 uses committed facts from that stage; it does not add a public engineering graph report or render through CMP-004.
 5. **Verification assessment (CMP-005)** is a future M7 capability. M4 owns test traceability and coverage. Neither is required or computed by M3.
 6. **Baseline resolution (CMP-006)** is a future M8 capability; M5 owns multi-repository collection. M3 uses the single local checkout and its observed provenance.
-7. **Static portal generator (CMP-007)** consumes the immutable single-run handoff, creates explicit safe projections, generates static HTML and local assets into a safe new or empty destination.
+7. **Static portal generator (CMP-007)** consumes the immutable single-run handoff, creates explicit safe projections, generates static HTML and local assets into a safe new, empty or verified managed portal destination.
 8. **Portal client (CMP-008)** provides interactive consultation over compatible generated projections, not evaluation.
 9. **Personal workspace (CMP-009)** is deferred beyond reduced M3; no browser-local personal state or exchange in the current portal.
 10. **Publication and verification integration (CMP-010)** owns simple reference CI, external publication conditions and acceptance evidence. It does not grant authorization or deploy from the core.

@@ -3,7 +3,7 @@ artifacts:
   - id: RSP-TST-334
     type: test_case
     title: "Automatic local portal generation and failure handling"
-    status: in_review
+    status: approved
     tags: [M3.8]
     method: automated
     level: acceptance
@@ -23,7 +23,7 @@ artifacts:
   - id: RSP-TST-335
     type: test_case
     title: "Automatic browser refresh of the current portal"
-    status: in_review
+    status: approved
     tags: [M3.8]
     method: automated
     level: acceptance

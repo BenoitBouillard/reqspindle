@@ -22,5 +22,8 @@ Retain one evaluation and immutable handoff, Python generation, pre-generated HT
 ## Owner-approved revision — 2026-12-11
 JavaScript is required for portal consultation. Static hosting, local assets, stable routes, deterministic generation and offline use via local HTTP remain required. No no-script mode or progressive enhancement obligation. Existing fallback code may be removed incrementally; no SPA migration is mandated.
 
+## M3.8 amendment — managed replacement and local preview
+The M3.8 amendment supersedes the new-or-empty-only destination restriction in the revised proposal. Reuse the existing manifest/inventory verifier, confined destination primitives and staged full generation; allow replacement only for complete supported verified managed output. The rejected alternatives are unconditional deletion of output directories (unsafe), keeping new-directory-only output (unnecessary manual work), and a persistent transaction journal or incremental generator (disproportionate). An optional loopback-only preview command serves the same static pages and triggers full rebuilds when relevant local inputs change. The published portal remains independent of the preview runtime. See the [M3.8 decisions](../planning/m3-8-decisions.md) for precise scope and failure handling.
+
 ## Consequences
-No backend, duplicate evaluation or workspace runtime. Stable routes and fixed-environment repeatability remain required. Ordinary non-destructive output handling replaces the former native recovery protocol.
+No required backend, duplicate evaluation or workspace runtime. Stable routes and fixed-environment repeatability remain required. Verified managed replacement is supported without restoring the former native recovery protocol.

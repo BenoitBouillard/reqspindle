@@ -1,10 +1,10 @@
 # M3.8 — Live Local Portal and Safe Regeneration
 
-Status: proposed specification amendment and preliminary design, for review. Baseline: `2691a5cb9744bcd94745a24758350dd2e46567db` (main, v0.5.6 release preparation). Working branch: `work-m3.8`. No release version or delivery authorization is assigned.
+Status: G1 specification approved; preliminary design pending G2. Baseline: `2691a5cb9744bcd94745a24758350dd2e46567db` (main, v0.5.6 release preparation). Working branch: `work-m3.8`. No release version or delivery authorization is assigned.
 
 ## Scope and owner direction
 
-In the ChatGPT conversation on 2026-12-18, the owner requested automatic local portal updates following file changes, agreed to a simple local `serve` command, challenged the new-or-empty-only restriction of RSP-REQ-090, and requested preparation of the artifacts for the proposed relaxation and live preview. The selected behavior is ordinary regeneration of an identifiable ReqSpindle portal without a force flag, refusing unrelated files and protected paths and retaining the last successful portal on generation failure. This is authorization to prepare a reviewable specification, not G1 approval of the exact normative changes or G2 implementation authorization.
+In the ChatGPT conversation on 2026-12-18, the owner requested automatic local portal updates following file changes, agreed to a simple local `serve` command, challenged the new-or-empty-only restriction of RSP-REQ-090, and requested preparation of the artifacts for the proposed relaxation and live preview. The selected behavior is ordinary regeneration of an identifiable ReqSpindle portal without a force flag, refusing unrelated files and protected paths and retaining the last successful portal on generation failure. This initially authorized preparation of a reviewable specification. The owner subsequently approved G1; see the [G1 approval record](../reviews/m3-8-g1-approval.md). G2 implementation authorization remains separate.
 
 | Decision | Proposed design |
 | --- | --- |
@@ -17,18 +17,18 @@ D01 and D02 are intentionally narrower than the originally deferred managed tran
 
 ## Proposed artifact changes
 
-The exact [amendment patch](m3-8-specification.patch) applies to the approved baseline; SHA-256 `337298dba23d7c7bbe9fbe90d6869d6647643aedde7366f93d3ae0421d897f24`. Keep canonical approved definitions unmodified until the owner renews approval of the exact patch at G1.
+The exact [amendment patch](m3-8-specification.patch) applies to the approved baseline; SHA-256 `337298dba23d7c7bbe9fbe90d6869d6647643aedde7366f93d3ae0421d897f24`. The patch was preserved for review and has been applied under the [G1 approval record](../reviews/m3-8-g1-approval.md); the canonical catalogs now contain the approved specification. Do not reapply the historical patch.
 
 | Artifact | Proposed change |
 | --- | --- |
 | RSP-REQ-090 | Permit verified managed replacement by default, protect unrelated data and retain the prior generation on failure. |
 | RSP-TST-059 | Verify ordinary replacement, stale output removal and diagnostic-only transition, malformed/modified/unmanaged refusal, protected paths, conflicting writers, controlled failures and explicit gate rejection. |
 | RSP-UC-017, RSP-CMP-007 | Align the existing build/inspect use case and generator responsibilities with safe replacement and optional preview. |
-| RSP-ADR-009 | Amend the existing significant architecture decision to supersede its new-or-empty-only restriction, with alternatives and consequences. Retain its identity and existing approved/accepted baseline pending renewed approval. |
+| RSP-ADR-009 | Amend the existing significant architecture decision to supersede its new-or-empty-only restriction, with alternatives and consequences. Retain its identity and approved/accepted disposition under the scoped G1 amendment; detailed implementation design remains pending G2. |
 | RSP-TST-233, RSP-REQ-247's compatibility contract | Narrowly supersede the M4 blanket occupied-destination rejection. Preserve the rest of the compatibility and proof-consumption obligations and historical evidence. |
 | RSP-TST-283 | Clarify safe federated replacement versus unmanaged occupied destinations; RSP-REQ-294 and all protected-input obligations remain unchanged. |
-| RSP-REQ-356 | New [live local preview requirement](../requirements/m3-8.yaml), in review. Reuses UC-017/018 and CMP-001/007/008. |
-| RSP-TST-334/335 | New [acceptance definitions](../../tests/acceptance/m3-8.yaml), in review; typed verifies links to REQ-356. |
+| RSP-REQ-356 | New [live local preview requirement](../requirements/m3-8.yaml), approved at G1. Reuses UC-017/018 and CMP-001/007/008. |
+| RSP-TST-334/335 | New [acceptance definitions](../../tests/acceptance/m3-8.yaml), approved at G1; typed verifies links to REQ-356. |
 
 The patch also reconciles the M3, M4 and M5 architecture and the M4 acceptance oracle. Update the installed quick-start/user guides, README, CLI help and local development instructions during implementation, not as claims about the released executable. No changes to artifact schemas, configuration formats, evaluation, traceability, publication policy or release authority are proposed.
 
@@ -50,4 +50,4 @@ The local checkout was `224c97cc424dc593196045e971285864c12cd3bd`, with unrelate
 
 ## Independent G1 review and correction — 2026-12-18
 
-The owner supplied the independent review of `d9b1e293db3d3b2d77f18d579c0b4845c1481298`: NOT_READY_FOR_G1 with two blocking specification consistency findings. See the [review disposition and targeted correction response](../reviews/m3-8-g1-round-1-response.md). The corrected patch now reconciles the governing federation contract and restores the explicit `OUTPUT_DESTINATION_REJECTED` oracle. D01–D04 and the proposed artifact records are unchanged. The owner subsequently reported successful validation of the corrected applied specification at `67eec612a8c439ec11cf04fabed99b289d08efa8` in an ordinary clone with the actual configuration (51 files, 643 artifacts, zero diagnostics, valid integrity, compliant policies and complete evaluation). The [response record](../reviews/m3-8-g1-round-1-response.md#owner-executed-applied-specification-validation--2026-12-18) preserves the revision-bound evidence and tool-version limitation. The [independent G1 closure review](../reviews/m3-8-g1-independent-closure-review.md) of `9dd96b00514d1daa13baa95c0646952f6f0ceb6d` returned READY_FOR_G1 with both findings closed and no blockers. Human G1 specification approval and G2 design approval and implementation authorization remain outstanding.
+The owner supplied the independent review of `d9b1e293db3d3b2d77f18d579c0b4845c1481298`: NOT_READY_FOR_G1 with two blocking specification consistency findings. See the [review disposition and targeted correction response](../reviews/m3-8-g1-round-1-response.md). The corrected patch now reconciles the governing federation contract and restores the explicit `OUTPUT_DESTINATION_REJECTED` oracle. D01–D04 and the proposed artifact records are unchanged. The owner subsequently reported successful validation of the corrected applied specification at `67eec612a8c439ec11cf04fabed99b289d08efa8` in an ordinary clone with the actual configuration (51 files, 643 artifacts, zero diagnostics, valid integrity, compliant policies and complete evaluation). The [response record](../reviews/m3-8-g1-round-1-response.md#owner-executed-applied-specification-validation--2026-12-18) preserves the revision-bound evidence and tool-version limitation. The [independent G1 closure review](../reviews/m3-8-g1-independent-closure-review.md) of `9dd96b00514d1daa13baa95c0646952f6f0ceb6d` returned READY_FOR_G1 with both findings closed and no blockers. The owner subsequently granted [G1 specification approval](../reviews/m3-8-g1-approval.md). G2 design approval and explicit implementation authorization remain outstanding.

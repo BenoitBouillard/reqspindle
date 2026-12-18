@@ -4,7 +4,7 @@ artifacts:
     type: use_case
     title: "Build and inspect a portal"
     status: approved
-    description: "Developer builds into a new or empty destination and inspects independent validation, generation and eligibility results. Normal invalid data with valid configuration may yield diagnostic-only output; invalid configuration or operational failure prevents successful generation."
+    description: "Developer builds into a new or empty destination or regenerates an existing verified portal at the same destination, and inspects independent validation, generation and eligibility results. The developer can also start a local preview that automatically regenerates and refreshes the open portal while source files are edited. Normal invalid data with valid configuration may yield diagnostic-only output; invalid configuration or operational failure prevents successful generation."
     relationships:
       - {type: involves, target: RSP-ACT-003}
       - {type: involves, target: RSP-ACT-005}

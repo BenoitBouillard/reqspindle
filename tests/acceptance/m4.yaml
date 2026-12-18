@@ -417,7 +417,7 @@ artifacts:
   - Execute the applicable fixture oracles for this case in docs/verification/m4-acceptance-oracles.md.
   expected:
   - Only the documented catalogue, format and guidance changes occur. CLI syntax, usage/exits, graph
-    gating, starter behavior, build safety and existing config versions remain supported.
+    gating, starter behavior, build safety and existing config versions remain supported; the documented M3.8 managed replacement exception is the only change to destination acceptance.
   relationships:
   - type: verifies
     target: RSP-REQ-247
