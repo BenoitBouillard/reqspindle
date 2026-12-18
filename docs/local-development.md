@@ -35,13 +35,15 @@ PYTHONPATH="$PWD/build/local-source" .venv/bin/python -m reqspindle validate --p
 
 ## Preview the portal
 
-`scripts/portal.sh` regenerates this project's portal into `build/portal` from the checkout sources and serves it on [http://127.0.0.1:8000/](http://127.0.0.1:8000/). It checks the port first and keeps the previous portal if the build fails. Options: `--port PORT`, `--no-open` (do not open the browser) and `--installed` (use the wheel installed in `.venv`). Stop it with Ctrl+C.
+Run the foreground live preview using the checkout sources.
 
 ```sh
-scripts/portal.sh
+PYTHONPATH="$PWD/build/local-source" .venv/bin/python -m reqspindle serve --project . --port 8000
 ```
 
-To do the same by hand, build into a fresh output directory and serve that same directory on loopback.
+Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/). The preview regenerates after changes to project inputs and refreshes the current page. Stop it with Ctrl+C.
+
+To check ordinary static hosting, generate a portal and serve its output directory on loopback.
 
 ```sh
 output_dir=$(mktemp -d "$PWD/build/portal-dev.XXXXXX")
@@ -50,7 +52,7 @@ PYTHONPATH="$PWD/build/local-source" .venv/bin/python -m reqspindle build \
 .venv/bin/python -m http.server 8001 --bind 127.0.0.1 --directory "$output_dir"
 ```
 
-Open [http://127.0.0.1:8001/](http://127.0.0.1:8001/). To see a subsequent build, stop the server with Ctrl+C and run the block again. Each build requires a new or empty destination. An already running server continues to serve the directory it was started with.
+Open [http://127.0.0.1:8001/](http://127.0.0.1:8001/). To regenerate, rerun `build` with the same `--output-dir` and refresh the browser after the build completes. A complete verified portal can be replaced in place. Use a new directory if the previous output was edited or is incomplete.
 
 When changing `frontend/src/`, use a Node.js release line still supported by the Node.js project (24 or later) with its bundled npm (11 or later). Exact versions are not prescribed. Install the locked dependencies with `npm ci` on first use and after lockfile changes; never update `package-lock.json` incidentally. Check the TypeScript and rebuild the browser bundle before generating another portal. Record `node --version` and `npm --version` in any evidence that rebuilds or reproduces the bundle. A committed bundle must be reproduced byte for byte by `npm ci` and `npm run build` under the recorded toolchain; if another toolchain produces different bytes, rebuild and commit the bundle with that toolchain recorded rather than mixing outputs.
 

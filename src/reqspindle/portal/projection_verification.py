@@ -182,3 +182,4 @@ def verify_projection(root, proof, entries):
             verify_trace(semantic, locators, pointer, read_trace)
     if any(path.startswith(("data/", "parts/", "trace/")) and path not in visited for path in inventory):
         raise ValueError("Unreachable portal projection bytes")
+    return visited

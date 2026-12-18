@@ -65,13 +65,14 @@ def test_installed_policy_rejection_build_and_proof(mixed_boundary_project):
     for policy, expected_exit, eligible in [
         ("validated", 1, False), ("integrity_valid", 0, True), ("diagnostic_allowed", 0, True)
     ]:
-        code, result = cli(project, "build", "--publication-policy", policy,
-                           "--require-publishable", "--allow-dirty", "--output-dir", policy)
+        output = project.parent / policy
+        args = ("--publication-policy", policy, "--require-publishable", "--allow-dirty",
+                "--output-dir", output)
+        code, result = cli(project, "build", *args)
         assert code == expected_exit, result
         assert_schema("build-result", "0.2", "0.1", result)
         assert result["generation"]["status"] == "verified"
         assert result["publication"]["eligible"] == eligible
-        output = project / policy
         manifest = json.loads((output / "manifest.json").read_bytes())
         validator(portal_schema("portal-manifest-0.1")).validate(manifest)
         raw = (output / "generation.json").read_bytes()
@@ -86,9 +87,11 @@ def test_installed_policy_rejection_build_and_proof(mixed_boundary_project):
         assert bootstrap["global_coverage"] == report["coverage"]["global"]
         pointer = bootstrap["traceability_index"]
         assert sha256((output / pointer["path"]).read_bytes()).hexdigest() == pointer["sha256"]
+        assert cli(project, "build", *args) == (code, result)
+        (output / "keep.txt").write_bytes(b"Unrelated")
         before = {path.relative_to(output): sha256(path.read_bytes()).hexdigest()
                   for path in output.rglob("*") if path.is_file()}
-        refused, rejected = cli(project, "build", "--output-dir", policy)
+        refused, rejected = cli(project, "build", *args)
         assert refused == 2
         assert rejected["diagnostics"]["portal"][0]["code"] == "OUTPUT_DESTINATION_REJECTED"
         after = {path.relative_to(output): sha256(path.read_bytes()).hexdigest()

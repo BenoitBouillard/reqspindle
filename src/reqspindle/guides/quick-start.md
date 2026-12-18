@@ -47,6 +47,16 @@ Validate and build require a Git commit. They can accept an empty collection
 under the configured policy. Read the build report to confirm publication
 eligibility. Review the portal locally with JavaScript enabled.
 
+For live consultation, run `reqspindle serve --project . --port 8000` and
+open `http://127.0.0.1:8000/`. Open pages refresh as project inputs change.
+Complete diagnostic-only output is available for local review. On an
+operational failure, the preview marks the last successful portal as stale
+and retries after further edits. Press Ctrl+C to stop.
+
+For a static copy, rerun `reqspindle build` in the same destination to replace
+a complete verified portal. Use a fresh destination if the previous output
+is incomplete or contains local edits or unrelated files.
+
 ## Add your first artifact
 
 `reqspindle next-id --type actor` uses current configured project files, including

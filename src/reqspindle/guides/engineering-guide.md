@@ -394,6 +394,24 @@ link; follow diagram links only when you trust their destination. Do not treat
 strict mode as a guarantee against engine defects or expensive layouts. Reconsider
 the trust assumptions before hosting untrusted projects for other users.
 
+## Regenerate and preview a portal
+
+`reqspindle build --project PATH --output-dir DEST` writes to a safe new or
+empty destination or replaces a complete verified ReqSpindle portal. The
+previous portal may come from another project. The command refuses modified,
+incomplete or unrelated contents and protects source and configuration paths.
+A failed generation preserves the previous verified portal. A publication
+gate rejection still leaves a complete local portal. Keep ordinary output in
+an ignored directory or outside the project when using clean-workspace gates.
+
+`reqspindle serve --project PATH --port 8000` generates in private temporary
+storage and serves the latest successful portal on loopback. Open the URL
+printed by the command. The service coalesces changes to relevant standalone
+or federated project inputs, then refreshes open pages at their current URL.
+An operational error displays an unavailable or stale state until a later
+successful build. Use Ctrl+C to stop. Use an ordinary static host with
+`build` output for sharing and continue to apply the usual publication gates.
+
 ## Portal presentation preferences
 
 The portal remembers two presentation preferences in the reader's browser:

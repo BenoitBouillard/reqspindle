@@ -30,6 +30,7 @@ class PosixStageWriter:
         self.files = set()
         self.bytes = 0
         self.finalized = False
+        self.verified = False
 
     def _walk(self, parts, stack, *, create):
         current = self.directory

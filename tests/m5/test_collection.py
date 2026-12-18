@@ -768,6 +768,16 @@ def test_relocated_exports_and_secondary_output_confinement(roots, tmp_path):
     assert first.returncode == second.returncode == 0
     original, copied = json.loads(first.stdout), json.loads(second.stdout)
     assert original["generation"] == copied["generation"]
+    replaced = cli("build", integration, "--format", "json", "--output-dir", "stage")
+    assert replaced.returncode == 0
+    assert json.loads(replaced.stdout)["generation"] == original["generation"]
+    occupied = integration / "occupied"
+    occupied.mkdir()
+    sentinel = occupied / "keep.txt"
+    sentinel.write_bytes(b"Unrelated")
+    rejected = cli("build", integration, "--format", "json", "--output-dir", "occupied")
+    assert rejected.returncode == 2 and sentinel.read_bytes() == b"Unrelated"
+    assert json.loads(rejected.stdout)["diagnostics"]["portal"][0]["code"] == "OUTPUT_DESTINATION_REJECTED"
     assert original["federation_config_sha256"] != copied["federation_config_sha256"]
     out = members["second"] / "forbidden"
     protected = cli("build", integration, "--output-dir", str(out), "--format", "json")

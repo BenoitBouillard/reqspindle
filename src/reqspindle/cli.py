@@ -35,6 +35,16 @@ def raw_stdout(data):
     return os.write(descriptor, data)
 
 
+def port_number(value):
+    try:
+        port = int(value)
+    except ValueError:
+        port = 0
+    if not 1 <= port <= 65535:
+        raise argparse.ArgumentTypeError("port must be an integer from 1 to 65535")
+    return port
+
+
 def deliver_onboarding(operation):
     lines = []
 
@@ -74,9 +84,11 @@ def main(argv=None):
     trace.add_argument("--coverage", action=OnceFlag, const=True)
     for facet in ("namespace", "milestone", "tag", "allocated-to", "addresses"):
         trace.add_argument(f"--{facet}", action="append")
-    portal = commands.add_parser("build", allow_abbrev=False)
+    portal = commands.add_parser("build", allow_abbrev=False,
+                                 help="generate or safely replace a static portal")
     portal.add_argument("--project", action=Once, type=Path)
-    portal.add_argument("--output-dir", action=Once)
+    portal.add_argument("--output-dir", action=Once,
+                        help="safe output path (default: build/portal or project setting)")
     portal.add_argument("--format", action=Once, choices=("text", "json"))
     portal.add_argument("--publication-policy", action=Once,
                         choices=("validated", "integrity_valid", "diagnostic_allowed"))
@@ -84,6 +96,10 @@ def main(argv=None):
     cleanliness.add_argument("--require-clean", action=OnceFlag, dest="require_clean", const=True)
     cleanliness.add_argument("--allow-dirty", action=OnceFlag, dest="require_clean", const=False)
     portal.add_argument("--require-publishable", action=OnceFlag, const=True)
+    preview = commands.add_parser("serve", allow_abbrev=False,
+                                  help="generate and refresh a local portal on loopback")
+    preview.add_argument("--project", action=Once, type=Path, help="project root (default: current directory)")
+    preview.add_argument("--port", action=Once, type=port_number, help="HTTP port (default: 8000)")
     candidate = commands.add_parser("next-id", allow_abbrev=False)
     candidate.add_argument("--project", action=Once, type=Path)
     candidate.add_argument("--type", action=Once, required=True)
@@ -166,7 +182,13 @@ def dispatch(options, parser, trace):
                                PortalOverrides(options.output_dir, options.publication_policy,
                                                options.require_clean), bool(options.require_publishable))
         return build_project(request, raw_stdout,
-                             encode=encode_result if options.format == "json" else render_text)
+                             encode=encode_result if options.format == "json" else render_text,
+                             notify=lambda message: print(message, file=sys.stderr, flush=True))
+
+    if options.command == "serve":
+        from .preview import serve
+
+        return serve(options.project or Path("."), options.port or 8000)
 
     from .evaluation import Evaluation
     from .engine import SourceSelectionError

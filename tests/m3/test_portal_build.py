@@ -19,7 +19,12 @@ def build(project, output, *options):
 pytestmark = pytest.mark.skipif(sys.platform not in {"linux", "darwin"}, reason="POSIX portal output")
 
 
-def test_build_is_repeatable_and_keeps_occupied_output(project_factory, tmp_path):
+def tree(directory):
+    return {path.relative_to(directory): path.read_bytes()
+            for path in directory.rglob("*") if path.is_file()}
+
+
+def test_build_is_repeatable_and_replaces_verified_output(project_factory, tmp_path):
     project = project_factory()
     one, two = tmp_path / "one", tmp_path / "two"
     code, report = build(project, one, "--allow-dirty")
@@ -27,14 +32,9 @@ def test_build_is_repeatable_and_keeps_occupied_output(project_factory, tmp_path
     assert report["generation"]["mode"] == "engineering"
     assert report["publication"]["eligible"]
     assert build(project, two, "--allow-dirty") == (code, report)
-    assert {p.relative_to(one): p.read_bytes() for p in one.rglob("*") if p.is_file()} == {
-        p.relative_to(two): p.read_bytes() for p in two.rglob("*") if p.is_file()
-    }
-    sentinel = one / "index.html"
-    prior = sentinel.read_bytes()
-    code, report = build(project, one)
-    assert code == 2 and not report["publication"]["eligible"]
-    assert sentinel.read_bytes() == prior
+    assert tree(one) == tree(two)
+    assert build(project, one, "--allow-dirty") == (code, report)
+    assert tree(one) == tree(two)
     assert not (two / "workspace").exists()
 
 
@@ -128,15 +128,173 @@ def test_output_failure_and_delivery_recovery(project_factory, tmp_path, monkeyp
         raise OSError("injected generation failure")
 
     monkeypatch.setattr(module, "generate", failed)
-    output = tmp_path / "failed"
-    request = module.BuildRequest(project, PortalOverrides(str(output)), True)
+    before = tree(output)
     recovery.clear()
     assert module.build_project(request, interrupted) == 2
     result = json.loads(recovery)
     assert result["generation"]["status"] == "failed"
     assert not result["publication"]["eligible"]
-    assert (output / "partial.html").read_bytes() == b"incomplete"
-    assert not (output / "manifest.json").exists()
+    assert tree(output) == before
+    failed_output = tmp_path / "failed"
+    request = module.BuildRequest(project, PortalOverrides(str(failed_output)), True)
+    assert module.build_project(request, interrupted) == 2
+    assert not failed_output.exists()
+
+
+@pytest.mark.parametrize("defect", [
+    "extra", "modified", "missing", "malformed", "unsupported", "linked", "inventoried", "inventoried_route",
+])
+def test_059_refuses_unmanaged_or_modified_tree(project_factory, tmp_path, defect):
+    from hashlib import sha256
+
+    from reqspindle.portal.identity import route_for_artifact
+    from reqspindle.portal.inventory import InventoryEntry, content_fingerprint
+    from reqspindle.report import render_json
+
+    project = project_factory()
+    output = tmp_path / "portal"
+    assert build(project, output)[0] == 0
+    manifest_path = output / "manifest.json"
+    page = output / "index.html"
+    sentinel = b"Unrelated bytes\n"
+    if defect == "missing":
+        page.unlink()
+    elif defect == "modified":
+        page.write_bytes(sentinel)
+    elif defect == "malformed":
+        manifest_path.write_bytes(b"{")
+    elif defect == "unsupported":
+        manifest = json.loads(manifest_path.read_bytes())
+        manifest["manifest_version"] = "999"
+        manifest_path.write_bytes(render_json(manifest))
+    elif defect == "linked":
+        external = tmp_path / "keep.html"
+        external.write_bytes(page.read_bytes())
+        page.unlink()
+        page.symlink_to(external)
+    else:
+        logical = route_for_artifact("DEMO-REQ-999") if defect == "inventoried_route" else "keep.txt"
+        (output / logical).write_bytes(sentinel)
+        if defect.startswith("inventoried"):
+            manifest = json.loads(manifest_path.read_bytes())
+            entries = [InventoryEntry(**row) for row in manifest["inventory"]]
+            entries.append(InventoryEntry(logical, len(sentinel), sha256(sentinel).hexdigest()))
+            manifest["inventory"] = [row.wire() for row in sorted(entries, key=lambda row: row.path)]
+            manifest["content_fingerprint"] = content_fingerprint(entries)
+            manifest_path.write_bytes(render_json(manifest))
+    prior = tree(output)
+    exit_code, result = build(project, output)
+    assert exit_code == 2 and result["generation"]["status"] == "not_run"
+    assert not result["publication"]["eligible"]
+    assert result["diagnostics"]["portal"][0]["code"] == "OUTPUT_DESTINATION_REJECTED"
+    assert tree(output) == prior
+    if defect == "linked":
+        assert page.is_symlink() and external.read_bytes() == prior[Path("index.html")]
+
+
+def test_059_regenerates_artifacts_resources_and_diagnostic_portal(project_factory, tmp_path):
+    from PIL import Image
+
+    project = project_factory()
+    item = project / "artifacts/health-check.md"
+    item.write_text(item.read_text() + "\n![Health image](sample.png)\n")
+    Image.new("RGB", (4, 3), "teal").save(item.with_name("sample.png"))
+    config = project / "reqspindle.yaml"
+    config.write_text(config.read_text().replace('"0.1"', '"0.3"') +
+                      "portal:\n  resources:\n    include: [artifacts/sample.png]\n")
+    output, fresh = tmp_path / "portal", tmp_path / "fresh"
+    assert build(project, output)[0] == 0
+    assert len(list((output / "media").iterdir())) == 1
+    item.unlink()
+    assert build(project, output)[0] == build(project, fresh)[0] == 0
+    assert tree(output) == tree(fresh)
+    assert not (output / "media").exists()
+
+    item.write_text("---\n[broken")
+    code, result = build(project, output, "--require-publishable")
+    assert code == 1 and result["generation"]["mode"] == "diagnostic_only"
+    assert not result["publication"]["eligible"] and not (output / "artifacts").exists()
+    item.unlink()
+    assert build(project, output)[0] == 0 and tree(output) == tree(fresh)
+
+
+def test_059_protects_documents_and_resources_outside_artifact_globs(project_factory):
+    import yaml
+
+    project = project_factory()
+    config = project / "reqspindle.yaml"
+    data = yaml.safe_load(config.read_text())
+    data.update(config_version="0.5", context="standalone", documents=["guides/review.md"],
+                portal={"resources": {"include": ["images/raster.png"]}})
+    config.write_text(yaml.safe_dump(data))
+    for protected in (project / "guides", project / "images"):
+        code, result = build(project, protected)
+        assert code == 2 and result["diagnostics"]["portal"][0]["code"] == "OUTPUT_DESTINATION_REJECTED"
+        assert not protected.exists()
+
+
+def test_059_stage_is_outside_sources_and_on_destination_device(project_factory, monkeypatch):
+    from conftest import commit
+    from reqspindle import build as module
+    from reqspindle.portal.options import PortalOverrides
+
+    project = project_factory()
+    (project / ".gitignore").write_text("/build/\n")
+    commit(project)
+    output = project / "build" / "new" / "portal"
+    generate = module.generate
+    seen = []
+
+    def observe(writer, normalized, **options):
+        assert not writer.directory.path.is_relative_to(project)
+        assert writer.directory.identity()[0] == project.stat().st_dev
+        assert normalized["provenance"]["cleanliness"] == "clean"
+        seen.append(writer.directory.path)
+        return generate(writer, normalized, **options)
+
+    monkeypatch.setattr(module, "generate", observe)
+    request = module.BuildRequest(project, PortalOverrides(str(output)), True)
+    assert module.build_project(request, len) == module.build_project(request, len) == 0
+    assert len(seen) == 2 and not any(path.exists() for path in seen)
+    assert (output / "manifest.json").is_file()
+
+
+@pytest.mark.parametrize("interference", [False, True])
+def test_059_activation_rollback_never_clobbers(project_factory, tmp_path, monkeypatch, interference):
+    from reqspindle import build as module
+    from reqspindle.portal import output as activation
+    from reqspindle.portal.options import PortalOverrides
+
+    project, output = project_factory(), tmp_path / "portal"
+    assert build(project, output)[0] == 0
+    prior = tree(output)
+    rename = activation.rename_exclusive
+
+    def fail(source, name, destination, target):
+        if name == "new":
+            if interference:
+                output.mkdir()
+                (output / "sentinel.txt").write_text("Keep")
+            raise OSError("Injected activation failure")
+        return rename(source, name, destination, target)
+
+    monkeypatch.setattr(activation, "rename_exclusive", fail)
+    monkeypatch.setattr(activation.tempfile, "gettempdir", lambda: str(tmp_path))
+    result, notices = bytearray(), []
+
+    def write(data):
+        result.extend(data)
+        return len(data)
+
+    request = module.BuildRequest(project, PortalOverrides(str(output)))
+    assert module.build_project(request, write, notify=notices.append) == 2
+    assert json.loads(result)["generation"]["status"] == "failed"
+    if interference:
+        backup, = tmp_path.glob("reqspindle-output-*/previous")
+        assert tree(backup) == prior and str(backup) in notices[0]
+        assert tree(output) == {Path("sentinel.txt"): b"Keep"}
+    else:
+        assert not notices and tree(output) == prior
 
 
 @pytest.mark.parametrize(("policy", "engineering", "gate"), [

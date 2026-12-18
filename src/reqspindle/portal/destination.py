@@ -1,4 +1,4 @@
-"""POSIX protected-parent primitives for future managed output transactions."""
+"""POSIX protected-parent primitives for managed output."""
 
 from contextlib import ExitStack, contextmanager
 from dataclasses import dataclass
@@ -14,6 +14,26 @@ class UnsafeDestination(ValueError):
     """The physical output boundary cannot be established."""
 
 
+def rename_exclusive(source, name, destination, target):
+    """Move a pinned directory entry without replacing any destination entry."""
+    import ctypes
+    import errno
+
+    libc = ctypes.CDLL(None, use_errno=True)
+    try:
+        if sys.platform == "darwin":
+            rename, flag = libc.renameatx_np, 0x00000004  # RENAME_EXCL
+        else:
+            rename, flag = libc.renameat2, 1  # RENAME_NOREPLACE
+    except AttributeError as exc:
+        raise OSError(errno.ENOTSUP, "Exclusive directory activation is unavailable") from exc
+    rename.argtypes = (ctypes.c_int, ctypes.c_char_p, ctypes.c_int, ctypes.c_char_p, ctypes.c_uint)
+    rename.restype = ctypes.c_int
+    if rename(source.descriptor, os.fsencode(name), destination.descriptor, os.fsencode(target), flag):
+        error = ctypes.get_errno()
+        raise OSError(error, os.strerror(error), str(destination.path / target))
+
+
 def _check_name(name):
     if (not safe_segment(name) or not safe_windows_entry(name)
             or name.casefold() == ".git"):
@@ -26,8 +46,6 @@ def _exact_lookup(directory, name):
     if names and names != [name]:
         raise UnsafeDestination("Ambiguous physical spelling")
     return bool(names)
-
-
 
 def check_bound_name(parent, leaf, observed):
     """Recheck a previously observed entry immediately before mutating its name."""

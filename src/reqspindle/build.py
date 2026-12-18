@@ -14,7 +14,8 @@ from .portal.input import freeze_input
 from .documents import normalized as normalized_documents
 from .portal.media import collect, committed_paths
 from .portal.options import PortalOverrides, resolve_portal_options
-from .portal.output import generate, open_output
+from .portal.destination import UnsafeDestination
+from .portal.output import RecoveryRequired, generate, open_output
 from .report import Problem, location, render_json
 from .restitution import qualify_portal, validation_report
 from .rules import catalogue
@@ -114,14 +115,18 @@ def _build_standalone(root, common, settings, run, state, stack):
     if code == 2:
         return
 
+    facts = snapshot.documents
+    inputs = set(settings["resources.include"]["value"])
+    if facts is not None:
+        inputs.update(row["path"] for row in facts.references if row["path"] is not None)
     try:
-        output = stack.enter_context(open_output(root, engineering, settings["output_dir"]["value"]))
+        output = stack.enter_context(open_output(root, engineering, settings["output_dir"]["value"],
+                                                 protected_inputs=inputs))
     except (ValueError, OSError, Problem):
         state["portal"].append(diagnostic("OUTPUT_DESTINATION_REJECTED"))
         return
     state["generation_started"] = True
     try:
-        facts = snapshot.documents
         files = () if facts is None else tuple(facts.files.values())
         media, resources = collect(root, report, settings["resources.include"]["value"],
                                    documents=[(item.path, item.text) for item in files])
@@ -140,12 +145,18 @@ def _build_standalone(root, common, settings, run, state, stack):
         return
 
 
-def build_project(request: BuildRequest, write, *, encode=render_json):
+def build_project(request: BuildRequest, write, *, encode=render_json, notify=None):
     """Run evaluation and rendering once, then deliver a bounded result."""
     state = {"settings": None, "report": None, "validation_exit": None, "generation": None,
              "generation_started": False, "gate_requested": request.gate_requested, "portal": []}
     try:
         _build(request, state)
+    except RecoveryRequired as exc:
+        if notify is not None:
+            notify(str(exc))
+        state["portal"].append(diagnostic("GENERATION_FAILED"))
+    except (OSError, UnsafeDestination, Problem):
+        state["portal"].append(diagnostic("GENERATION_FAILED"))
     except Exception:
         state["portal"].append(diagnostic("INTERNAL_BUILD_FAILURE"))
     return deliver(partial(make_result, **state), partial(make_result, **state, recovery=True), encode, write)

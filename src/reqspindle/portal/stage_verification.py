@@ -58,7 +58,8 @@ def _read(directory, name, observed, remaining):
 
 
 def verify_staged_inventory(root: Directory, expected_proof: bytes,
-                            expected_entries: tuple[InventoryEntry, ...], *, sealed=True) -> VerifiedInventory:
+                            expected_entries: tuple[InventoryEntry, ...], *, sealed=True,
+                            admit_existing=False) -> VerifiedInventory:
     """Check exact staged bytes independently of sink accounting.
 
     The caller supplies the canonical projection and planned output digests
@@ -110,6 +111,8 @@ def verify_staged_inventory(root: Directory, expected_proof: bytes,
             info = directory.stat(name)
             if unsafe_stat(info) or info.st_dev != root_info.st_dev:
                 raise ValueError("Staged tree contains a redirected entry")
+            if admit_existing and (info.st_uid != os.geteuid() or info.st_mode & 0o022):
+                raise ValueError("Existing output is writable by other principals")
             if stat.S_ISDIR(info.st_mode):
                 if path not in authorized_directories:
                     raise ValueError("Unexpected staged directory")
@@ -145,5 +148,10 @@ def verify_staged_inventory(root: Directory, expected_proof: bytes,
     if sealed and not manifest_seen:
         raise ValueError("Staged manifest is missing")
     verified = verify_inventory(record["inventory"], entries, directories)
-    verify_projection(root, proof, verified)
+    projection = verify_projection(root, proof, verified)
+    if admit_existing:
+        from .replacement_layout import expected_paths
+
+        if set(indexed) != expected_paths(proof, projection):
+            raise ValueError("Existing inventory differs from the recognized portal layout")
     return VerifiedInventory(verified, manifest_identity[1], record["content_fingerprint"])

@@ -54,14 +54,16 @@ ReqSpindle v0.3.2 adds empty starter projects, versioned guides and advisory ide
 
 Portal generation with `reqspindle build` is supported on Linux and macOS. Serve generated output over HTTP for static browser consultation.
 
-Use an installed wheel with Git and Python. By default, the build writes to the new or empty `build/portal` directory beneath the project. Serve the result over local HTTP from its root or a nested path.
+Use an installed wheel with Git and Python. By default, `build` targets `build/portal` beneath the project. It accepts a safe new or empty destination or replaces a complete, verified ReqSpindle portal, including one previously generated for a different project. Edited, incomplete and unrelated output is refused. A failed generation preserves the previous verified portal. Serve the result over HTTP from its root or a nested path.
 
 ```bash
 reqspindle build --project . --output-dir build/portal --format json
 python -m http.server 8000 --bind 127.0.0.1 --directory build/portal
 ```
 
-Open `http://127.0.0.1:8000/`. The catalogue, detail pages and selected diagnostics are available as HTML. Search, filters and graph controls load local assets. The output tree is a standalone artifact. A second build requires another new or empty directory.
+Open `http://127.0.0.1:8000/`. The catalogue, detail pages and selected diagnostics are available as HTML. Search, filters and graph controls load local assets.
+
+For live local review, run `reqspindle serve --project . --port 8000` and open the same URL. The foreground service listens on loopback and refreshes open pages as project inputs change. If a build fails operationally, the previous portal is marked stale until a successful rebuild. Press Ctrl+C to stop the service and remove its temporary output.
 
 For a CI gate, pass `--require-publishable`, capture stdout outside the project, and inspect both the exit code and the build result. Exit 0 means verified generation and a successful requested gate. Exit 1 means a verified local artifact with a rejected gate. Exit 2 means invocation, configuration, generation or result delivery failed. Verify the manifest digest, content fingerprint and inventory before consuming eligible output. The [restricted GitHub Actions rehearsal](.github/workflows/m3-checkpoint.yml) runs the same checks, keeps accepted and rejected review output distinct, and serves the accepted tree at root and nested paths. The official GitHub Pages portal uses verified eligible output generated from the clean, explicitly authorized accepted release revision. [Official Engineering Portal](https://benoitbouillard.github.io/reqspindle/)
 

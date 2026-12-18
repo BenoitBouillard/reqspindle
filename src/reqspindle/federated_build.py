@@ -175,10 +175,16 @@ def build_federation(request, state, root, run, common, settings, stack):
     if local and code == 2:
         return None
     engineering = next(iter(snapshot.federation.sources.values())).config if local else None
+    inputs = set(settings["resources.include"]["value"]) if local else set()
+    if local and snapshot.documents is not None:
+        inputs.update(row["path"] for row in snapshot.documents.references if row["path"] is not None)
+    source_roots = [Path(os.path.abspath(root.path / path))
+                    for path in common.document["sources"].values()] if not local else []
     try:
         output = stack.enter_context(open_output(
             root, engineering, settings["output_dir"]["value"],
             protect=protection(root, common, bindings, snapshot.federation.sources),
+            protected_inputs=inputs, source_roots=source_roots,
         ))
     except (OSError, ValueError, Problem):
         state["portal"].append(diagnostic("OUTPUT_DESTINATION_REJECTED"))

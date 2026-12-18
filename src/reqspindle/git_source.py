@@ -22,6 +22,7 @@ class Source:
     workspace: str
     eligible: set[str]
     nested: set[str]
+    branch: str | None = None
 
 
 def trusted_git(root):
@@ -286,12 +287,23 @@ def workspace_status(git, args, changed):
     return "dirty" if status or changed else "clean"
 
 
-def inspect(root):
+def _branch(git, args):
+    ref = git(*args, "symbolic-ref", "--no-recurse", "-q", "HEAD", accepts=(0, 1))
+    if ref.returncode != 0:
+        return None
+    branch = ref.stdout.rstrip(b"\n").decode("utf-8")
+    if not branch.startswith("refs/heads/"):
+        raise Problem("GIT_INSPECTION_FAILED")
+    return branch.removeprefix("refs/heads/")
+
+
+def inspect(root, *, include_branch=False):
     with _isolated_git(root) as (git, args, mirror, commit, symlinks):
         tracked = tracked_paths(git, args)
         nested, changed = populate_index_snapshot(root, mirror, tracked, symlinks)
         eligible = eligible_paths(git, args, tracked)
-        return Source(commit, workspace_status(git, args, changed), eligible, nested)
+        return Source(commit, workspace_status(git, args, changed), eligible, nested,
+                      _branch(git, args) if include_branch else None)
 
 
 class PreparedSource:
@@ -308,13 +320,7 @@ class PreparedSource:
             root, mirror, tracked, symlinks, deferred=self.pending, observed=self.observed,
         )
         self.eligible = eligible_paths(git, args, tracked)
-        ref = git(*args, "symbolic-ref", "--no-recurse", "-q", "HEAD", accepts=(0, 1))
-        self.branch = None
-        if ref.returncode == 0:
-            branch = ref.stdout.rstrip(b"\n").decode("utf-8")
-            if not branch.startswith("refs/heads/"):
-                raise Problem("GIT_INSPECTION_FAILED")
-            self.branch = branch.removeprefix("refs/heads/")
+        self.branch = _branch(git, args)
 
     def capture(self, logical, raw, info):
         if logical not in self.pending:
