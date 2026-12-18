@@ -31,4 +31,19 @@ The owner reported `reqspindle validate` with installed ReqSpindle v0.5.4 at rev
 
 For this correction the exact remote baseline federation contract was retrieved through GitHub. `git apply --check` and application of the complete corrected patch both succeeded in an isolated reconstruction of the exact affected baseline files. Comparing the old and corrected patches confirmed that the earlier patch was unchanged except restoration of the F-02 diagnostic assertion and addition of the F-01 hunk; the previous patched artifact records and all other prior amended files are unchanged. The earlier structural/diagnostic/coverage comparison (zero diagnostic identities, 267/267 assessed requirements covered) therefore remains applicable as preliminary artifact evidence, rather than newly executed validation.
 
-Full ReqSpindle validation of the applied corrected specification against the current config 0.5 and a supporting tool version is **outstanding**. The available local checkout remains the unrelated dirty v0.5.2 baseline and its network access is unavailable; the current-config check must be performed in a disposable checkout of the corrected candidate before G1 approval. Record the tool version, candidate, applied patch digest and actual success/diagnostic results. No product test, implementation verification, approval or independent closure is claimed. Request targeted review of F-01/F-02 and the validation evidence only.
+### Owner-executed applied-specification validation — 2026-12-18
+
+The owner supplied the successful console output from the prescribed disposable ordinary Git clone at exact candidate `67eec612a8c439ec11cf04fabed99b289d08efa8`. The command sequence checked out detached HEAD, applied `docs/planning/m3-8-specification.patch` (recorded and independently retrieved patch SHA-256 `337298dba23d7c7bbe9fbe90d6869d6647643aedde7366f93d3ae0421d897f24`), then ran `reqspindle validate` with the actual candidate configuration 0.5. The previously reported installed tool version was v0.5.4; the corrected run did not separately print the version. An earlier linked-worktree attempt was rejected with `GIT_ROOT_INVALID` because that Git layout is unsupported; the ordinary clone replaced that invalid test environment.
+
+Observed output supplied by the owner:
+
+```text
+HEAD is now at 67eec61 Update M3.8 amendment digest and reference G1 correction response
+Success
+ReqSpindle
+51 files, 643 artifacts, 0 errors, 0 warnings, 0 infos, 0 waived
+Integrity valid, compliance compliant.
+Evaluation complete. Diagnostics complete: 0 detected, 0 exported, 0 omitted.
+```
+
+The corrected applied specification therefore has successful validation with the actual configuration and an empty diagnostic identity set. This is owner-executed evidence, not an independently repeated product test; definition coverage from the unchanged preliminary graph comparison remains applicable. No product test, implementation verification, approval or independent closure is claimed. Request targeted closure review of F-01/F-02 and the validation evidence only.
