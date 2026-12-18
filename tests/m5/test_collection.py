@@ -785,6 +785,11 @@ def test_relocated_exports_and_secondary_output_confinement(roots, tmp_path):
     assert [row["code"] for row in json.loads(protected.stdout)["diagnostics"]["portal"]] == [
         "OUTPUT_DESTINATION_REJECTED",
     ]
+    alias = integration / "alias"
+    alias.symlink_to(members["second"], target_is_directory=True)
+    redirected = cli("build", integration, "--output-dir", str(alias / out.name), "--format", "json")
+    assert redirected.returncode == 2 and not out.exists()
+    assert json.loads(redirected.stdout)["diagnostics"]["portal"][0]["code"] == "OUTPUT_DESTINATION_REJECTED"
 
 
 def test_member_config_and_git_observation_cannot_cross_revisions(roots, monkeypatch, selected_reads):

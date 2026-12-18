@@ -222,7 +222,7 @@ async function acceptance(page, origin, output) {
   await page.goto(origin + "/diagnostics/index.html");
   await panel.getByRole("status").waitFor();
   await expectResults("non-obsolete artifact", ["ACTIVE_ARTIFACT_REFERENCES_OBSOLETE"]);
-  await panel.getByText(/non-obsolete artifact/i).first().waitFor();
+  await panel.getByRole("row").getByText(/non-obsolete artifact/i).first().waitFor();
   await panel.getByRole("link", {name: "Artifact ALL-REQ-001"}).waitFor();
   await expectResults("waiver_unused", ["WAIVER_UNUSED"]);
   await expectResults("nonexistent-message", []);
