@@ -6,6 +6,8 @@ The M1 release introduced offline validation of a single local Git project with 
 
 M2 adds decomposition-cycle checks, configurable completeness and lifecycle policies, and exact waivers. The M2 executable accepts artifacts 0.1 and configurations 0.1 and 0.2. It emits validation report 0.2 and discovery reports 0.1. Independent review and explicit owner acceptance are separate from implementation. [M1 acceptance](docs/reviews/m1-acceptance.md) · [M2 specification approval](docs/reviews/m2-baseline-approval.md)
 
+ReqSpindle v0.5.6 updates the bundled Mermaid diagram engine to 13.0.0, with no change to authored diagrams or supported data formats. [v0.5.6 release notes](releases/v0.5.6.md)
+
 ReqSpindle v0.5.5 makes the Engineering Portal easier to scan and print: diagnostic status icons in artifact catalogues, individually removable filter selections, a native Print / PDF action with a print layout, and no empty diagnostics section. [v0.5.5 release notes](releases/v0.5.5.md)
 
 ReqSpindle v0.5.4 improves reading and navigation in the Engineering Portal: pages without a permanent sidebar, an optional compact navigation, remembered column selections and tables that stay readable on narrow screens. [v0.5.4 release notes](releases/v0.5.4.md)

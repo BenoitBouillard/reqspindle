@@ -1,0 +1,13 @@
+schema_version: "0.1"
+artifacts:
+  - id: RSP-REL-009
+    type: release
+    title: ReqSpindle v0.5.6
+    status: draft
+    kind: released
+    product_version: "0.5.6"
+    description: Records the integrated source pin of the Mermaid 13.0.0 upgrade on main. The annotated v0.5.6 tag identifies the final revision including release preparation. This release record remains draft and carries no typed relationships under the current endpoint vocabulary.
+    sources:
+      - key: reqspindle
+        revision_policy: pinned
+        commit: "3405fe4c8dd11cf80b04ec57fe66442132324d99"
