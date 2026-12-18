@@ -1,0 +1,183 @@
+diff --git a/docs/requirements/m3.yaml b/docs/requirements/m3.yaml
+--- a/docs/requirements/m3.yaml
++++ b/docs/requirements/m3.yaml
+@@ -252,10 +252,10 @@
+       - {type: mitigates, target: RSP-RSK-009}
+   - id: RSP-REQ-090
+     type: requirement
+-    title: "Safe new output directory"
+-    status: approved
+-    milestone: M3
+-    description: "ReqSpindle shall generate only into a new or empty destination, rejecting occupied directories, unsafe paths, symlink traversal, overlap with collected sources or configuration and Git metadata. Prevent ordinary concurrent builds from overwriting each other; never overwrite or delete unrelated files. Failed builds shall not qualify as complete portals; incomplete output may remain and shall not be automatically replaced."
++    title: "Safe portal output replacement"
++    status: approved
++    milestone: M3
++    description: "ReqSpindle shall generate into a new or empty safe destination or replace a complete, verified ReqSpindle portal in the selected destination without requiring a force option. Identify eligible existing output using supported manifest and complete matching inventory verification; reject unmanaged, incomplete, unrecognized or modified output and destinations containing unrelated files. Reject unsafe paths, symlink traversal, overlap with protected sources or configuration and Git metadata; preserve the applicable federated input boundaries. Prevent concurrent conflicting writes and never overwrite or delete unrelated files. Verify a complete new generation before replacing the previous one; remove obsolete generated files on successful replacement. A failed generation shall not qualify as a complete new portal and shall preserve the previous verified portal when one exists. Incomplete or unrecognized output shall not be automatically removed."
+     relationships:
+       - {type: addresses, target: RSP-UC-017}
+       - {type: allocated_to, target: RSP-CMP-007}
+diff --git a/docs/use-cases/m3.yaml b/docs/use-cases/m3.yaml
+--- a/docs/use-cases/m3.yaml
++++ b/docs/use-cases/m3.yaml
+@@ -4,7 +4,7 @@
+     type: use_case
+     title: "Build and inspect a portal"
+     status: approved
+-    description: "Developer builds into a new or empty destination and inspects independent validation, generation and eligibility results. Normal invalid data with valid configuration may yield diagnostic-only output; invalid configuration or operational failure prevents successful generation."
++    description: "Developer builds into a new or empty destination or regenerates an existing verified portal at the same destination, and inspects independent validation, generation and eligibility results. The developer can also start a local preview that automatically regenerates and refreshes the open portal while source files are edited. Normal invalid data with valid configuration may yield diagnostic-only output; invalid configuration or operational failure prevents successful generation."
+     relationships:
+       - {type: involves, target: RSP-ACT-003}
+       - {type: involves, target: RSP-ACT-005}
+diff --git a/docs/architecture/components.yaml b/docs/architecture/components.yaml
+--- a/docs/architecture/components.yaml
++++ b/docs/architecture/components.yaml
+@@ -49,7 +49,7 @@
+     type: component
+     title: "Static portal generator"
+     status: approved
+-    description: "Consumes one immutable normalized evaluation input; owns portal projections, static rendering, safe new-directory output and generation completeness. CLI owns command dispatch and result; collection owns confined inputs."
++    description: "Consumes one immutable normalized evaluation input; owns portal projections, static rendering, safe output creation and replacement, and generation completeness. CLI owns command dispatch and result; collection owns confined inputs."
+ 
+   - id: RSP-CMP-008
+     type: component
+diff --git a/tests/acceptance/m3.yaml b/tests/acceptance/m3.yaml
+--- a/tests/acceptance/m3.yaml
++++ b/tests/acceptance/m3.yaml
+@@ -416,12 +416,18 @@
+     milestone: M3
+     method: automated
+     level: acceptance
+-    description: "Reduced M3 acceptance: Safe destination."
+-    steps:
+-      - "Attempt new and empty directories, populated directories with sentinel files, source/Git paths, symlink aliases, two concurrent writers and injected write failure."
+-    expected:
+-      - "Only safe empty/new output accepted; no sentinel or source change, no overwrite/delete, no successful portal after failure; second writer cannot overwrite output."
++    description: "Safe destination and managed replacement (M3.8 amendment to the reduced M3 acceptance)."
++    steps:
++      - "Attempt new and empty directories, unmanaged populated directories with sentinel files, source/Git paths, symlink aliases, two concurrent writers and injected write failure."
++      - "Regenerate a verified portal in place using default build behavior; remove an artifact and its exclusively used resource, then transition to a diagnostic-only portal and back. Verify the complete output inventory and compare it with a fresh build of the same inputs."
++      - "Repeat with missing or modified inventoried files, an extra unrelated sentinel, malformed or unsupported manifest, incomplete output and redirected paths. Inject failure before and during activation of a replacement."
++      - "Repeat a replacement with an explicit rejected publication gate and examine the result and verified output."
++    expected:
++      - "Safe empty/new destinations and verified managed portals are accepted; unmanaged or unsafe destinations are rejected without sentinel or protected source changes, unrelated overwrite/delete, or successful generation reported after failure. Conflicting writers cannot overwrite each other's output."
++      - "Successful replacement yields a complete verified generation at the same destination, without obsolete generated files, with no force option; expected graph availability and diagnostics match a fresh build."
++      - "Missing, modified, extra, malformed, incomplete or redirected existing output is rejected without mutation; a controlled generation or activation failure preserves the last verified portal and no mixed/incomplete tree is reported as successful."
+       - "Reject an initially nonexistent output destination matching a configured source glob before generating files, even when the path would otherwise be empty and safe; preserve occupied destination sentinels and prevent concurrent writers from overwriting output."
++      - "Publication-gate rejection retains the complete new local portal with the existing rejected-gate result and cannot authorize publication."
+     relationships:
+       - {type: verifies, target: RSP-REQ-090}
+   - id: RSP-TST-060
+diff --git a/tests/acceptance/m4.yaml b/tests/acceptance/m4.yaml
+--- a/tests/acceptance/m4.yaml
++++ b/tests/acceptance/m4.yaml
+@@ -417,7 +417,7 @@
+   - Execute the applicable fixture oracles for this case in docs/verification/m4-acceptance-oracles.md.
+   expected:
+   - Only the documented catalogue, format and guidance changes occur. CLI syntax, usage/exits, graph
+-    gating, starter behavior, build safety and existing config versions remain supported.
++    gating, starter behavior, build safety and existing config versions remain supported; the documented M3.8 managed replacement exception is the only change to destination acceptance.
+   relationships:
+   - type: verifies
+     target: RSP-REQ-247
+diff --git a/tests/acceptance/m5.yaml b/tests/acceptance/m5.yaml
+--- a/tests/acceptance/m5.yaml
++++ b/tests/acceptance/m5.yaml
+@@ -697,11 +697,10 @@
+   description: Acceptance objective for RSP-REQ-294.
+   steps:
+   - Prepare the applicable three-repository fixture from docs/verification/m5-acceptance-oracles.md.
+-  - Try a protected secondary checkout destination, occupied destination, alias and safe new output. Use an
++  - Try a protected secondary checkout destination, unmanaged occupied destination, alias, safe new output and replacement of a verified federated portal. Use an
+     escaping media reference.
+   expected:
+-  - Unsafe paths are rejected without protected writes or reads. Safe output retains existing verification
+-    and publication boundaries.
++  - Unsafe paths are rejected without protected writes or reads. Safe new output and verified managed replacement retain existing verification and publication boundaries; no declared source or unrelated file is modified.
+   relationships:
+   - type: verifies
+     target: RSP-REQ-294
+diff --git a/docs/architecture/m3-portal.md b/docs/architecture/m3-portal.md
+--- a/docs/architecture/m3-portal.md
++++ b/docs/architecture/m3-portal.md
+@@ -8,7 +8,7 @@
+ 
+ `reqspindle build` supports a project and output destination, optional versioned portal configuration, defaults and CLI overrides without writes. Config 0.1/0.2 remains accepted. Invalid common, engineering or applicable portal configuration prevents generation; reject invalid portal options before engineering resolution. Complete integrity-valid graphs produce full portals even when policy errors block validation. Normal invalid data with valid configuration may produce diagnostic-only portals with authoritative available facts, never partial graph. Operational failures are not successful builds.
+ 
+-Use a new or empty destination only. Reject occupied, unsafe or source-overlapping paths, Git metadata and unsafe symlinks. Use ordinary exclusive creation or equivalent to prevent overlapping writers. Never overwrite/delete unrelated files; incomplete output may remain on failure and must not qualify as complete. No managed replacement, journal or recovery protocol. If inside the project, output must not enter configured source collection.
++Under the M3.8 amendment to REQ-090, use a new or empty safe destination or replace a complete supported verified portal by default. Check the existing manifest and exact inventory, rejecting missing, changed or unexpected files, incompatible or incomplete output, unsafe paths, protected-source overlap, Git metadata and unsafe symlinks. Stage and verify the full new output before affecting the previous portal; activate under exclusive write protection, preserve the previous verified portal on controlled failure and remove only known generated files when replacement succeeds. No unrestricted force option, persistent transaction journal or automatic recovery protocol. If inside the project, output and staging must not enter configured source collection. The optional local preview command in M3.8 serves verified static output on loopback; it is not a required backend for ordinary static consultation.
+ 
+ Expose independent validation, generation and publication eligibility in text/JSON results. Exit 0 means successful generation without a failed requested gate; 1 means explicit publication gate rejected after successful generation; 2 means invocation/configuration/operational/generation/transport failure. Preserve local successful output after gate rejection. Default publication policy validated plus known clean; integrity_valid and diagnostic_allowed remain available, with configurable clean requirement. Unknown cleanliness cannot satisfy required clean. Failed or incomplete result delivery cannot authorize deployment. Exact field names and configuration options are defined in the revised implementation plan, reusing existing compatible work where practical.
+ 
+diff --git a/docs/architecture/architecture.md b/docs/architecture/architecture.md
+--- a/docs/architecture/architecture.md
++++ b/docs/architecture/architecture.md
+@@ -8,7 +8,7 @@
+ 4. **Engineering report generation (CMP-004)** owns the existing M1/M2 machine-readable reports and bounded restitution. M3 uses committed facts from that stage; it does not add a public engineering graph report or render through CMP-004.
+ 5. **Verification assessment (CMP-005)** is a future M7 capability. M4 owns test traceability and coverage. Neither is required or computed by M3.
+ 6. **Baseline resolution (CMP-006)** is a future M8 capability; M5 owns multi-repository collection. M3 uses the single local checkout and its observed provenance.
+-7. **Static portal generator (CMP-007)** consumes the immutable single-run handoff, creates explicit safe projections, generates static HTML and local assets into a safe new or empty destination.
++7. **Static portal generator (CMP-007)** consumes the immutable single-run handoff, creates explicit safe projections, generates static HTML and local assets into a safe new, empty or verified managed portal destination.
+ 8. **Portal client (CMP-008)** provides interactive consultation over compatible generated projections, not evaluation.
+ 9. **Personal workspace (CMP-009)** is deferred beyond reduced M3; no browser-local personal state or exchange in the current portal.
+ 10. **Publication and verification integration (CMP-010)** owns simple reference CI, external publication conditions and acceptance evidence. It does not grant authorization or deploy from the core.
+diff --git a/docs/architecture/m4-compatibility.md b/docs/architecture/m4-compatibility.md
+--- a/docs/architecture/m4-compatibility.md
++++ b/docs/architecture/m4-compatibility.md
+@@ -11,7 +11,7 @@
+ | IFC-001–002, REQ-083, normalized-input 1 and shared M3 schema fragments | Normalized input 2 supersedes the fixed 15-result/setting and 43-rule constraints and old closed record, diagnostics and waiver fragments. Its new required coverage and coverage-policy projection fields are nullable as specified; engineering mode carries authoritative complete facts, diagnostic-only mode with absent graph carries null. Carry exactly the already-selected diagnostic prefix and its omission facts. Extend retained `waiver_usage` rows only for the coverage rule, with the authoritative nullable `unused_reason` and availability semantics in the traceability contract. No external report import, required intermediate serialization, second evaluation or new general outcome ledger. Version shared incompatible fragments by schema identity; retain unchanged logical location, source and typed edge shapes. |
+ | REQ-097, ADR-009, reduced M3 portal and original M3 status exclusion, IFC-003 | Allow M4 structural test coverage, direct outcome display for the new rule, and typed matrix/selector views only. Portal data 0.2 replaces 0.1 for M4 generation, including affected bootstrap, policy, waiver, diagnostic, catalogue and artifact shards and new traceability data. The waiver projection preserves the exact declaration key, usage and authoritative coverage-rule reason from the handoff. All companion shards carry consistent generation and schema identity. Preserve status, routes, static consultation, disclosure and publication checks. No execution-based assessment, impact analysis or expansion of deferred workflow scope. |
+ | Generation and semantic proof, identities 1 | The existing proof references old closed graph, 43-rule catalogue, diagnostic and policy fragments. Propose identities 2 and a new generation hash domain for the changed semantic preimage/receipt. Include the M4 facts, including the coverage-rule waiver usage and nullable reason, in the committed semantic preimage and projection coherence checks. The content-fingerprint inventory/preimage is unchanged. Verify exact proof, shards and inventory before reporting a verified generation; old and new proof identities dispatch separately, with no silent fallback. |
+-| Manifest 0.1 | Keep the manifest envelope, ownership, inventory, logical provenance and fixed `generation.json` path. Its schema treats inventory digests and generation ID as opaque and does not embed the proof schema. Validate historical and current manifests and proofs with their matching consumer contracts independently of destination authorization. REQ-090 and the reduced M3 contract still permit writes only to new or empty destinations. Reject all occupied paths without mutation, including historical or current portal output and incomplete output left by a failed build. There is no managed replacement or recovery protocol. |
++| Manifest 0.1 | Keep the manifest envelope, ownership, inventory, logical provenance and fixed `generation.json` path. Its schema treats inventory digests and generation ID as opaque and does not embed the proof schema. Validate historical and current manifests and proofs with their matching consumer contracts independently of destination authorization. The original M4 contract permitted writes only to new or empty destinations. M3.8 supersedes that narrow restriction under REQ-090: accept a complete supported verified managed portal for replacement; reject unmanaged, incomplete, incompatible or modified output and unsafe destinations without mutation. No automatic interrupted-transaction recovery protocol is introduced. Manifest validation for consumption alone does not authorize destination replacement or publication. |
+ | Build-result 0.1, IFC-005 | Propose build-result 0.2. The 0.1 envelope references the closed report-0.2 engineering diagnostic item schema, so it cannot carry the new rule, outcome identity and hygiene reason unchanged. Substitute the current diagnostic type only; keep validation summary, generation status, result/exit matrix, provenance, resource/publication gates and selected diagnostic scope. No embedded report, coverage ledger or export. A completed policy rejection differs from operational failure under the unchanged publication policies and requested-gate outcomes. |
+ | Next-id report 0.1, M3.2 CLI | Keep the envelope and closed advisory diagnostic vocabulary. It carries candidate IDs and inspection summary, with no embedded artifact records or policy rows. Recognize 0.2 declarations under the mixed-version contract; preserve nonreservation, trusted selection, incomplete inspection and exit behavior. |
+ | Supplemental resources, legacy workspace/engineering handoff/disclosure projections and examples | Resource manifests, scalar generation references, location shapes and diagnostic-scope counts consumed by these schemas are unchanged. The deferred engineering handoff 0.1 and disclosure projection 0.1 schemas do not embed the complete normalized graph, rule rows or report. No M4 envelope change or feature activation. Historical report 0.1 and 0.2 examples remain tied to their format. |
+diff --git a/docs/architecture/m4-traceability.md b/docs/architecture/m4-traceability.md
+--- a/docs/architecture/m4-traceability.md
++++ b/docs/architecture/m4-traceability.md
+@@ -102,7 +102,7 @@
+ 
+ RSP-REQ-240–243, 247–248. CMP-001 owns invocation and channel/exit behavior. CMP-002 retains authorized collection, limits and provenance. CMP-003 owns typed graph indexes, eligibility, descendant reachability and policy inputs. CMP-004 owns authoritative projection, scope selection and canonical serialization. IFC-001 transfers existing completeness status and coverage facts; IFC-002 carries an immutable portal projection of evaluated facts, without a second run. CMP-007 projects through the existing generation and publication boundary; CMP-008 filters and aggregates supplied facts, preserving stable detail routes and relative navigation. IFC-003 protects generation identity, manifest and browser consistency. CMP-010 and IFC-005 keep existing build and release gates.
+ 
+-Dashboard shows global coverage and opens the covered/uncovered catalogue. Requirement catalogue adds selectable coverage, eligible count and missing-reason fields; requirement details show direct and descendant indicators, all linked tests and coverage policy outcomes. Test detail shows definition procedure, expected outcomes, direct requirements and implementation declarations. Per RSP-REQ-253, each of the eight supported artifact types has a View traceability entry carrying its canonical scope. Dedicated Traceability lists both matrices and scoped detail indicators. Default list provides exhaustive pagination and artifact navigation. Draft cross-matrix limit is 100 retained rows by 50 unique visible target IDs across those rows (5,000 cells); at the boundary display all, above either limit show the bounds and a route to narrow the selection or return to the list. This is a presentation limit. Retain associated search, sorting, filters, keyboard access, accessible table labels, themes, responsive layout, local assets, offline static hosting and provenance. Diagnostic-only portal explicitly marks traceability unavailable. Under the [reduced M3 publication contract](m3-portal.md), a completed integrity-valid graph with a blocking validation policy error still supports a verified full engineering portal. With all other gates satisfied, `validated` rejects publication while `integrity_valid` and `diagnostic_allowed` deem it eligible. Operational failure cannot qualify under any policy. Preserve the existing cleanliness condition, requested-gate exit behavior and separate publication authorization. Under REQ-090, builds accept only new or empty destinations. Reject occupied destinations regardless of portal format or proof validity, without mutation. Historical manifest and proof validation concern consumption of existing output and confer no destination write authority.
++Dashboard shows global coverage and opens the covered/uncovered catalogue. Requirement catalogue adds selectable coverage, eligible count and missing-reason fields; requirement details show direct and descendant indicators, all linked tests and coverage policy outcomes. Test detail shows definition procedure, expected outcomes, direct requirements and implementation declarations. Per RSP-REQ-253, each of the eight supported artifact types has a View traceability entry carrying its canonical scope. Dedicated Traceability lists both matrices and scoped detail indicators. Default list provides exhaustive pagination and artifact navigation. Draft cross-matrix limit is 100 retained rows by 50 unique visible target IDs across those rows (5,000 cells); at the boundary display all, above either limit show the bounds and a route to narrow the selection or return to the list. This is a presentation limit. Retain associated search, sorting, filters, keyboard access, accessible table labels, themes, responsive layout, local assets, offline static hosting and provenance. Diagnostic-only portal explicitly marks traceability unavailable. Under the [reduced M3 publication contract](m3-portal.md), a completed integrity-valid graph with a blocking validation policy error still supports a verified full engineering portal. With all other gates satisfied, `validated` rejects publication while `integrity_valid` and `diagnostic_allowed` deem it eligible. Operational failure cannot qualify under any policy. Preserve the existing cleanliness condition, requested-gate exit behavior and separate publication authorization. Under the M3.8 amendment to REQ-090, builds accept new or empty destinations and verified managed portal destinations subject to the successor safety contract. Reject unmanaged, incomplete, incompatible, modified or unsafe destinations without mutation. Historical manifest and proof validation for consumption alone confers neither destination write authority nor publication authority.
+ 
+ Preserve installed command syntax, exit meanings, config versions and unaffected normalized fields, root/Git restrictions and budgets. See the [scoped compatibility and supersession contract](m4-compatibility.md) for all proposed format versions and consumer migration. Maintain existing guide command/update mechanisms and next-id semantics. The installed engineering guide ships the authoring checklist and the V-model and historical replacement examples; the installed CLI guidance documents traceability scope, formats, failure semantics and CSV import. RSP-REQ-252 controls the optional descendant expansion, including explicit scope disclosure.
+ 
+diff --git a/docs/verification/m4-acceptance-oracles.md b/docs/verification/m4-acceptance-oracles.md
+--- a/docs/verification/m4-acceptance-oracles.md
++++ b/docs/verification/m4-acceptance-oracles.md
+@@ -108,7 +108,7 @@
+ 
+ Bare invocation defaults to requirement-to-test and text. Assert matrix/scope heading, distinct no-row marker on complete empty, direct and descendant values, and no summary until `--coverage` is set. Both aggregate summaries appear with it and machine format bytes stay identical with/without the switch. Assert exit/streams for malformed CLI (2, stderr, no stdout), rejected input/invalid graph/unknown root (1, stderr, no stdout), complete policy error with consultation (0, one complete output, empty stderr), and operational failure (2, sanitized stderr, no complete output). Inject failure before first byte and after a known output prefix, and separate collection failure from post-collection resource exhaustion. Before first byte stdout is empty; after a prefix no second payload or success marker is sent and the consumer rejects the prefix. Operational failure wins when also observing invalidity. Check escaped terminal control text, no host path or credentials, no reads outside observed authority. Compare both formats for a dense legal DAG, a deep legal chain, and a sufficiently large complete projection with repeated long titles. Require all identities and values on supported workloads and no engineering validity cap derived from presentation. Under injected memory/output exhaustion require clean operational disposition. For portal export failure exercise a controlled failure before delivery and observe no download marked complete. The verification design determines workload sizes and fault-injection seams.
+ 
+-Replay supported config versions 0.1/0.2/0.3 without migration and reject new policy settings in 0.1, then exercise the new exact error setting and REQ waiver in each policy-bearing config version. Validate rules 0.2/44, policies 0.2/16, validate 0.3, normalized input 2, portal 0.2 and build 0.2 with matching consumers; old incompatible validators reject these payloads. Validate retained historical examples against pinned old validators. Ensure wrong versions and mixed-generation shards or proof are rejected; verify manifest 0.1 with both the historical and current proof and corresponding consumer contracts in independent read-only checks. For TST-233, provide each verified portal as an occupied output destination, and separately provide occupied destinations with unrelated files or incomplete failed output. Each build exits 2 with `OUTPUT_DESTINATION_REJECTED`, no verified generation and false publication eligibility. Compare complete directory inventories and file bytes before and after each refusal, including the manifest and proof. No file is created, replaced or deleted. Accepted builds into authorized new and empty destinations still succeed. A valid proof is never an authorization to write into an occupied destination. Check next-id report 0.1 with old and mixed artifacts and confirm its original candidate/report semantics. Check rules retains `NO_ARTIFACTS` while validate never emits it for successful zero-file discovery. Old versions of commands remain usable with their pinned output contracts, and M4 existing invocation and publication behavior changes only where documented.
++Replay supported config versions 0.1/0.2/0.3 without migration and reject new policy settings in 0.1, then exercise the new exact error setting and REQ waiver in each policy-bearing config version. Validate rules 0.2/44, policies 0.2/16, validate 0.3, normalized input 2, portal 0.2 and build 0.2 with matching consumers; old incompatible validators reject these payloads. Validate retained historical examples against pinned old validators. Ensure wrong versions and mixed-generation shards or proof are rejected; verify manifest 0.1 with both the historical and current proof and corresponding consumer contracts in independent read-only checks. For TST-233, exercise the M3.8 successor to the original occupied-destination restriction: supported, complete managed portals that pass the applicable destination and exact inventory checks can be replaced; incompatible historical output, occupied destinations with unrelated files, modified inventories or incomplete failed output are rejected. Each refusal exits 2 with no verified new generation and false publication eligibility. Compare complete directory inventories and file bytes before and after each refusal, including the manifest and proof; no file is created, replaced or deleted. Accepted builds into authorized new and empty destinations still succeed. A valid proof alone is not authorization to write into an occupied destination or permission to publish. Check next-id report 0.1 with old and mixed artifacts and confirm its original candidate/report semantics. Check rules retains `NO_ARTIFACTS` while validate never emits it for successful zero-file discovery. Old versions of commands remain usable with their pinned output contracts, and M4 existing invocation and publication behavior changes only where documented.
+ 
+ ## Reference envelopes and source provenance
+ 
+diff --git a/docs/architecture/m5-detailed-design.md b/docs/architecture/m5-detailed-design.md
+--- a/docs/architecture/m5-detailed-design.md
++++ b/docs/architecture/m5-detailed-design.md
+@@ -81,7 +81,7 @@
+ 
+ For TST-290 create committed Markdown artifacts alongside selected YAML in each fixture source. Extend the applicable local include to `[engineering/*.yaml, engineering/*.md]`, then assert that the artifact IDs and source file paths appear in the collected graph before testing resource rendering. Use both same-relative-name resource references in system and server, different bytes across sources, firmware without an allowlist, and the escaping reference in the approved oracle. Assert verified bytes, owning logical origins, inert unauthorized references and no escaped reads. This is the Round 2 fixture correction.
+ 
+-Before staging, protect the selected configuration and every declared source path (including unavailable roots), observed inputs, authorized resources and Git metadata. Extend existing destination checks and identity rechecks across those protected inputs and their aliases. If a safe new or empty destination cannot be established, fail before writing. Preserve stage verification, atomic/safe finalization, cleanup and occupied-directory protection. A recoverable incomplete global collection with valid applicable options and bounded deliverable diagnostics can produce a diagnostic-only site with source outcomes, diagnostics and qualified sound observations. Omit graph, catalogue and detail shards and authoritative coverage. Build result exits remain 0 for generated without a failed requested gate, 1 for generated with a failed gate and 2 for invocation/configuration/generation/transport failure.
++Before staging, protect the selected configuration and every declared source path (including unavailable roots), observed inputs, authorized resources and Git metadata. Extend existing destination checks and identity rechecks across those protected inputs and their aliases. Apply the M3.8 successor destination contract to safe new, empty or verified managed portal destinations; otherwise fail before writing. Preserve stage verification, safe activation, cleanup and rejection of unmanaged or unsafe occupied directories. A recoverable incomplete global collection with valid applicable options and bounded deliverable diagnostics can produce a diagnostic-only site with source outcomes, diagnostics and qualified sound observations. Omit graph, catalogue and detail shards and authoritative coverage. Build result exits remain 0 for generated without a failed requested gate, 1 for generated with a failed gate and 2 for invocation/configuration/generation/transport failure.
+ 
+ Technical eligibility for official federated publication requires a complete global collection, known clean state for every participating checkout, and satisfaction of the selected publication policy and all other applicable gates. Track collection completeness, integrity validity and engineering policy compliance as separate facts. A complete, known-clean federation with invalid integrity can qualify under `diagnostic_allowed` when diagnostic-only generation is successfully verified and the other gates pass. An incomplete federation is always ineligible, even after verified diagnostic generation. `--allow-dirty` can enable a local build only. A source-local portal cannot qualify for official federation publication. Independently accepted baseline and explicit publication authorization bind the verified payload, tool identity, actual source HEADs and observed state, resource inventory, audience, destination and exact federation file digest. Recheck at the trusted deployment boundary and retain the prior authorized payload on denial or failure.
+ 
+diff --git a/docs/decisions/adr-009-m3-generation.md b/docs/decisions/adr-009-m3-generation.md
+--- a/docs/decisions/adr-009-m3-generation.md
++++ b/docs/decisions/adr-009-m3-generation.md
+@@ -22,5 +22,8 @@
+ ## Owner-approved revision — 2026-12-11
+ JavaScript is required for portal consultation. Static hosting, local assets, stable routes, deterministic generation and offline use via local HTTP remain required. No no-script mode or progressive enhancement obligation. Existing fallback code may be removed incrementally; no SPA migration is mandated.
+ 
++## M3.8 amendment — managed replacement and local preview
++The M3.8 amendment supersedes the new-or-empty-only destination restriction in the revised proposal. Reuse the existing manifest/inventory verifier, confined destination primitives and staged full generation; allow replacement only for complete supported verified managed output. The rejected alternatives are unconditional deletion of output directories (unsafe), keeping new-directory-only output (unnecessary manual work), and a persistent transaction journal or incremental generator (disproportionate). An optional loopback-only preview command serves the same static pages and triggers full rebuilds when relevant local inputs change. The published portal remains independent of the preview runtime. See the [M3.8 decisions](../planning/m3-8-decisions.md) for precise scope and failure handling.
++
+ ## Consequences
+-No backend, duplicate evaluation or workspace runtime. Stable routes and fixed-environment repeatability remain required. Ordinary non-destructive output handling replaces the former native recovery protocol.
++No required backend, duplicate evaluation or workspace runtime. Stable routes and fixed-environment repeatability remain required. Verified managed replacement is supported without restoring the former native recovery protocol.
