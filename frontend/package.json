@@ -17,6 +17,6 @@
   "dependencies": {
     "@noble/hashes": "2.0.1",
     "cytoscape": "3.33.1",
-    "mermaid": "12.4.1"
+    "mermaid": "13.0.0"
   }
 }

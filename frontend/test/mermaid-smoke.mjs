@@ -236,7 +236,7 @@ try {
   await page.setViewportSize({width:360,height:800});
   await loaded("sequence");
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-  // Native 12.4.1 can resolve a replacement error SVG rather than rejecting.
+  // Native 13.0.0 rejects over-limit text; 12.x resolved a replacement error SVG. The application rejects both.
   block = await loaded("flowchart");
   const assetUrl = new URL(await page.locator("html").getAttribute("data-mermaid-asset"), page.url()).href;
   const atEdgeLimit = await page.evaluate(async asset => {
@@ -262,11 +262,13 @@ try {
     assert.match(outputs[0], /Requirement/); assert.match(outputs[1], /Owner/);
     results.push("both exact installed Engineering Guide examples render with the bundled application configuration");
   }
-  const nativeError = await page.evaluate(async asset => {
+  const nativeRejection = await page.evaluate(async asset => {
     const engine = await import(asset);
-    return engine.renderDiagram("native-limit-probe", "flowchart LR\n A[" + "x".repeat(50001) + "]", false);
+    try { await engine.renderDiagram("native-limit-probe", "flowchart LR\n A[" + "x".repeat(50001) + "]", false); return null; }
+    catch (error) { return String(error.message); }
   }, assetUrl);
-  assert.match(nativeError.replace(/<[^>]+>/g, "").replace(/\s+/g, ""), /Maximumtextsizeindiagramexceeded/);
+  assert.match(nativeRejection ?? "", /over the limit of 50000/);
+  const nativeError = '<svg xmlns="http://www.w3.org/2000/svg"><g class="node"><text>Maximum text size in diagram exceeded</text></g></svg>';
   const validSvg = await block.locator(".diagram-drawing").innerHTML();
   await page.route(assetUrl, route => route.fulfill({contentType:"text/javascript", body:
     `let count=0; export async function renderDiagram(){return ++count === 1 ? ${JSON.stringify(validSvg)} : ${JSON.stringify(nativeError)}}`}));
@@ -281,7 +283,7 @@ try {
   assert.equal(await block.getByRole("button", {name:"Export SVG",exact:true}).isDisabled(), true);
   assert.equal(await page.evaluate(() => window.ownedUrls.size), 0);
   await page.unroute(assetUrl);
-  results.push("actual native replacement SVG rejected; stale success and downloads invalidated after failure");
+  results.push("native over-limit rejection observed; replacement SVG rejected; stale success and downloads invalidated after failure");
   block = await loaded("flowchart");
   await page.evaluate(() => {
     Image.prototype.decode = function() { window.pendingImage = this; return new Promise(resolve => { window.finishDecode = resolve; }); };
