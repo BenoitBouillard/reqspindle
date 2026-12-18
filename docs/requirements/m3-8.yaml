@@ -1,0 +1,14 @@
+schema_version: '0.1'
+artifacts:
+  - id: RSP-REQ-356
+    type: requirement
+    title: "Live local portal preview"
+    status: in_review
+    tags: [M3.8]
+    description: "ReqSpindle shall provide an optional local serve command accepting the selected project and configurable HTTP port, generating and serving the existing static portal on loopback. While running, it shall automatically regenerate and refresh open portal pages when relevant local project inputs change, including creation, modification or deletion of configured YAML and Markdown inputs, referenced documents and resources, applicable configuration and source provenance for standalone and federated projects. Coalesce successive changes, prevent overlapping builds and do not trigger rebuilds from generated output. Expose the latest successfully generated portal only; complete diagnostic-only output is a valid local generation. On operational generation failure, preserve the last successful portal when available, visibly indicate that it is stale and automatically retry after subsequent input changes. Do not silently display incomplete or mixed generations. Retain the current URL on refresh; if the route no longer exists, indicate that and provide navigation to the current portal. The service shall stop when requested. Ordinary static portal hosting, engineering evaluation and publication eligibility semantics shall remain independent of live preview."
+    relationships:
+      - {type: addresses, target: RSP-UC-017}
+      - {type: addresses, target: RSP-UC-018}
+      - {type: allocated_to, target: RSP-CMP-001}
+      - {type: allocated_to, target: RSP-CMP-007}
+      - {type: allocated_to, target: RSP-CMP-008}
