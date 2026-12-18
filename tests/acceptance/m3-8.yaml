@@ -1,0 +1,40 @@
+schema_version: '0.1'
+artifacts:
+  - id: RSP-TST-334
+    type: test_case
+    title: "Automatic local portal generation and failure handling"
+    status: in_review
+    tags: [M3.8]
+    method: automated
+    level: acceptance
+    description: "Verify the live preview command and complete-generation lifecycle."
+    steps:
+      - "Start the installed serve command for a standalone project on a selected free port. Observe loopback binding, initial generation, and ordinary static consultation; also exercise an unavailable port."
+      - "Modify, add, rename and delete collected YAML/Markdown files, edit a declared document and a referenced resource, change applicable configuration and source provenance, and make successive edits during generation. Repeat representative edits in a declared secondary source of a federation."
+      - "Inspect successful generations, including transition from full to diagnostic-only and back; compare with fresh builds of equivalent inputs. Observe idle and generated-output activity."
+      - "Introduce an operational/configuration failure before the first generation, then after a successful generation; correct the inputs. Stop the service and inspect its owned temporary output and listening port."
+    expected:
+      - "The selected port serves the initial verified portal on loopback only; an unavailable port fails clearly."
+      - "Relevant changes trigger complete updated builds, including final state after edits during generation. Builds are serialized and bursts are coalesced; no idle or output-driven rebuild loop, unauthorized source access or source mutation."
+      - "Only complete verified generation content is served; diagnostic-only output is not treated as an operational failure. Published static artifacts and existing eligibility/diagnostic semantics are unchanged."
+      - "Initial failure is visible without presenting a portal as successfully generated. Later failure retains the last successful portal with a visible stale/error state; correcting inputs restores freshness automatically. Stop releases the port and cleans only service-owned temporary resources."
+    relationships:
+      - {type: verifies, target: RSP-REQ-356}
+  - id: RSP-TST-335
+    type: test_case
+    title: "Automatic browser refresh of the current portal"
+    status: in_review
+    tags: [M3.8]
+    method: automated
+    level: acceptance
+    description: "Verify the browser-visible live preview behavior and preserve ordinary static hosting."
+    steps:
+      - "In Chrome open a canonical artifact URL with an applicable fragment or query in the local preview. Edit its content and a related artifact; wait for regeneration without manually refreshing."
+      - "Remove the open artifact and restore it; follow navigation in the current portal. Introduce and fix an operational failure while a page is open."
+      - "Serve a normal build using ordinary offline static HTTP instead of live preview; inspect navigation, stored presentation preferences and network requests."
+    expected:
+      - "Open pages automatically show the new verified generation without manual reload, retain the current URL where present and preserve existing presentation preferences."
+      - "A removed route displays a meaningful unavailable state with navigation to the current portal; operational failure is visibly stale/error and recovery updates the page. No partially generated or contradictory generation is presented as current."
+      - "The ordinary static build remains self-contained, offline-capable and usable without a preview endpoint, extra server runtime or additional outbound requests."
+    relationships:
+      - {type: verifies, target: RSP-REQ-356}
