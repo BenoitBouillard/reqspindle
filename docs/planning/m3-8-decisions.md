@@ -1,6 +1,6 @@
 # M3.8 — Live Local Portal and Safe Regeneration
 
-Status: G1 specification approved; preliminary design pending G2. Baseline: `2691a5cb9744bcd94745a24758350dd2e46567db` (main, v0.5.6 release preparation). Working branch: `work-m3.8`. No release version or delivery authorization is assigned.
+Status: G3 accepted and v0.5.7 release authorized; see the [G3 record](../reviews/m3-8-g3-release-authorization.md). Original baseline: `2691a5cb9744bcd94745a24758350dd2e46567db` (main, v0.5.6 release preparation). Working branch: `work-m3.8`.
 
 ## Scope and owner direction
 
