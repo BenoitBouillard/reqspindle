@@ -1,0 +1,5 @@
+# M3.8 — G3 acceptance and release authorization
+
+The owner explicitly stated: “J'approuve. Livre sur main et livre la version sur GitHub.” The delivery request identifies candidate `7d9befd55bee52433f95d9c492e077bd69b9d87a`, independent G3 closure record `3f99318b516a00d4a1666088b67dd0a5d93c250a`, branch `work-m3.8`, integration into `main` and GitHub release `v0.5.7` with wheel, source distribution and SHA256SUMS. This accepts the candidate at G3 and authorizes integration and that release. It does not authorize regeneration or publication of the official Engineering Portal.
+
+The [independent closure](m3-8-g3-independent-closure-review.md) reports READY_FOR_G3 with no blocking findings. The [implementation evidence](../verification/m3-8-implementation.md) records the verified revisions, limitations and applicable prior evidence. The accepted scope includes RSP-REQ-090 and RSP-REQ-356, with RSP-TST-059, RSP-TST-233, RSP-TST-283, RSP-TST-334 and RSP-TST-335; no engineering artifact status transition is made by this record.
