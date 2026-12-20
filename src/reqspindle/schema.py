@@ -48,9 +48,11 @@ PORTAL_SCHEMA_NAMES = (
     "portal-data-0.4", "portal-data-0.5", "portal-manifest-0.3", "portal-manifest-0.4",
     "normalized-input-6", "normalized-input-7", "identities-6", "identities-7",
     "portal-data-0.6", "portal-data-0.7",
+    "normalized-input-8", "normalized-input-9", "identities-8", "identities-9",
 )
-M4_SCHEMA_NAMES = PORTAL_SCHEMA_NAMES[7:-18]
-M5_SCHEMA_NAMES = PORTAL_SCHEMA_NAMES[-18:]
+FEDERATION_SCHEMA_START = PORTAL_SCHEMA_NAMES.index("normalized-input-3")
+M4_SCHEMA_NAMES = PORTAL_SCHEMA_NAMES[7:FEDERATION_SCHEMA_START]
+M5_SCHEMA_NAMES = PORTAL_SCHEMA_NAMES[FEDERATION_SCHEMA_START:]
 PORTAL_SCHEMA_IDS = {
     **{f"https://reqspindle.invalid/planning/m3/{name}.schema.json": name
        for name in PORTAL_SCHEMA_NAMES[:7]},

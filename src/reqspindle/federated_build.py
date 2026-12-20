@@ -14,7 +14,7 @@ from .federation import collect_federation
 from .git_source import git_binding, verify_observations
 from .portal.canonical import freeze
 from .portal.destination import UnsafeDestination
-from .portal.identity import document_tier
+from .portal.identity import document_tier, validate_document_source_order
 from .portal.input import validate_documents, validate_graph
 from .portal.media import MediaBudget, collect as collect_media, committed_paths
 from .portal.options import resolve_member_portal_options
@@ -24,13 +24,21 @@ from .restitution import validation_report
 from .rules import catalogue
 from .schema import portal_schema, validator
 
-NORMALIZED = validator(portal_schema("normalized-input-3"))
-DOCUMENT_NORMALIZED = validator(portal_schema("normalized-input-5"))
-PROJECT_NORMALIZED = validator(portal_schema("normalized-input-7"))
+NORMALIZED = {version: validator(portal_schema(f"normalized-input-{version}"))
+              for version in (3, 5, 7, 8, 9)}
 
 
 def normalized_input(snapshot, report, exit_code, settings, source_options, resources, documents=None):
     local = report["context"] == "federated-source"
+    tier = document_tier(documents)
+    input_version = (3, 5, 7)[tier]
+    if documents is not None and not local:
+        document_sources = {row["source"] for row in documents["files"]}
+        if len(document_sources) > 1:
+            declarations = snapshot.federation.common.document["sources"]
+            documents = {**documents, "source_order": [key for key in declarations if key in document_sources]}
+            validate_document_source_order(documents)
+            input_version = 7 + tier
     graph = (snapshot.federation.observed_graph if local and report["integrity"] == "valid"
              else report["graph"])
     coverage = report["coverage"]
@@ -50,7 +58,7 @@ def normalized_input(snapshot, report, exit_code, settings, source_options, reso
         for ordinal, item in enumerate(report["diagnostics"])
     ]
     data = {
-        "input_version": (3, 5, 7)[document_tier(documents)], "mode": "engineering" if graph is not None else "diagnostic_only",
+        "input_version": input_version, "mode": "engineering" if graph is not None else "diagnostic_only",
         "evaluation": validation, "qualified_restitution": True,
         "provenance": {"project": report["project"], "project_id": settings["project_id"]["value"],
                        "sources": report["sources"], "cleanliness": cleanliness},
@@ -70,11 +78,9 @@ def normalized_input(snapshot, report, exit_code, settings, source_options, reso
             "context", "collection_complete", "dependencies", "edge_states", "observed_edges",
         )}},
     }
-    if documents is None:
-        NORMALIZED.validate(data)
-    else:
+    if documents is not None:
         data["documents"] = documents
-        (PROJECT_NORMALIZED if document_tier(documents) == 2 else DOCUMENT_NORMALIZED).validate(data)
+    NORMALIZED[input_version].validate(data)
     if graph is not None:
         validate_graph(graph)
         if documents is not None:

@@ -75,12 +75,18 @@ try {
     return route.abort();
   });
   const page = await context.newPage();
+  await page.goto(origin + "/documents/index.html");
+  await expect(page.getByText("No documents are selected.")).toBeVisible();
+  await page.getByRole("navigation", {name: "Document views"}).getByRole("link", {name: "Tree"}).click();
+  await page.waitForURL(origin + "/documents/tree.html");
   const url = origin + route + "?review=1#authored";
   await page.goto(url);
   await expect(page.getByRole("heading", {name: "Respond to a health request"})).toBeVisible();
   await page.locator(".nav-toggle").click();
   const saved = await assertOnlyPreferences(page);
-  assert.deepEqual(saved, [["reqspindle.v1|/|navigation", "compact"]]);
+  assert.deepEqual(new Map(saved), new Map([
+    ["reqspindle.v1|/|documents", "tree"], ["reqspindle.v1|/|navigation", "compact"],
+  ]));
 
   const edited = (await readFile(artifact, "utf8")).replace("Respond to a health request", "Report service health");
   await writeFile(artifact, edited);
@@ -88,6 +94,8 @@ try {
   await expect(page.getByRole("heading", {name: "Report service health"})).toBeVisible({timeout: 12000});
   assert.equal(page.url(), url);
   assert.deepEqual(await assertOnlyPreferences(page), saved);
+  const documents = page.locator(".desktop-sidebar").getByRole("link", {name: "Documents", exact: true});
+  await expect(documents).toHaveAttribute("href", /\/documents\/tree\.html$/u);
 
   const originalConfig = await readFile(config);
   await writeFile(config, "[bad");

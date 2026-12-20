@@ -99,7 +99,8 @@ try {
     // RSP-TST-327: common catalogue, once per identity.
     await page.goto(`${url}/documents/index.html`);
     const listed = await page.locator("ol.document-list a").allInnerTexts();
-    assert.deepEqual([...listed].sort(), ["Engineering process", "Item only", "Shared guide", "System scope"]);
+    assert.deepEqual(listed, ["Engineering process", "Shared guide", "System scope", "Item only"]);
+    assert.equal(await page.locator(".document-source").count(), 0);
     checks.push(`${where}: catalogue lists each selected document once`);
 
     // RSP-TST-329: project documents through the same global search.
@@ -137,6 +138,29 @@ try {
   }
   if (roots.has("federated")) {
     const federated = origin + base + "/federated";
+    await page.setViewportSize({width: 375, height: 812});
+    await page.goto(`${federated}/documents/index.html`);
+    const groups = page.locator(".document-source");
+    const orderedSources = ["third", "first", "second", "heading"];
+    assert.deepEqual(await groups.getByRole("heading", {level: 2}).allInnerTexts(), orderedSources);
+    const third = page.getByRole("region", {name: "third", exact: true});
+    const thirdLinks = third.getByRole("link");
+    assert.deepEqual(await thirdLinks.allInnerTexts(), ["Third shared", "Third guide", "A matching title", "A matching title"]);
+    assert(await page.locator("html").evaluate(html => html.scrollWidth <= html.clientWidth));
+    const sectionBorders = await groups.evaluateAll(nodes => nodes.map(node => getComputedStyle(node).borderTopWidth));
+    assert(sectionBorders.every(width => width !== "0px"));
+    await thirdLinks.first().focus();
+    await page.keyboard.press("Tab");
+    assert(await thirdLinks.nth(1).evaluate(link => link === document.activeElement && link.matches(":focus-visible")));
+    await page.keyboard.press("Enter");
+    await page.waitForURL(new RegExp(documentRoute("third", "docs/guide.md") + "$", "u"));
+    await page.goto(`${federated}/documents/tree.html`);
+    assert.deepEqual(await page.locator(".document-tree > details > summary").allInnerTexts(), orderedSources);
+    assert.deepEqual(await page.locator(".document-tree > details").first().locator("details summary").allInnerTexts(),
+      ["docs", "a", "z"]);
+    await page.setViewportSize({width: 1100, height: 900});
+    checks.push("327: accessible source sections in declaration order, configuration documents first, narrow List and intact Tree hierarchy");
+
     await page.goto(`${federated}/index.html`);
     await page.getByRole("heading", {name: "Project documents", level: 2}).waitFor();
     // A source keyed "heading" labels its own list without colliding with the section heading (F-01).

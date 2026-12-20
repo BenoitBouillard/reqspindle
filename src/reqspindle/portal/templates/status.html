@@ -18,7 +18,7 @@
   <nav class="domain-nav" aria-label="Portal">{% for group, links in navigation %}
     <h2>{{ group }}</h2>
     <ul>{% for path, label, name in links %}
-      <li><a class="icon-label" href="{{ href(path) }}"{% if path == page %} aria-current="page"{% elif path == active_section %} aria-current="location"{% endif %}>{{ icon(name) }}<span>{{ label }}</span></a></li>
+      <li><a class="icon-label" href="{{ href(path) }}"{% if path == "documents/index.html" %} data-documents-list="{{ href(path) }}" data-documents-tree="{{ href('documents/tree.html') }}"{% endif %}{% if path == page %} aria-current="page"{% elif path == active_section %} aria-current="location"{% endif %}>{{ icon(name) }}<span>{{ label }}</span></a></li>
     {% endfor %}</ul>
   {% endfor %}</nav>
   {% endmacro %}
@@ -49,6 +49,11 @@
       <ul>{% for child in node.dirs %}<li>{{ document_tree(child, depth + 1) }}</li>{% endfor %}
       {% for row in node.files %}<li><a class="icon-label" href="{{ href(row.route) }}">{{ icon("file-text") }}<span>{{ row.title }}</span></a> <code>{{ row.path.split("/")[-1] }}</code></li>{% endfor %}</ul>
     </details>
+  {% endmacro %}
+  {% macro document_list(rows, heading) %}
+    <ol class="records document-list">{% for row in rows %}
+      <li><{{ heading }}><a class="icon-label" href="{{ href(row.route) }}">{{ icon("file-text") }}<span>{{ row.title }}</span></a></{{ heading }}><p>{{ row.source }} · <code>{{ row.path }}</code></p></li>
+    {% endfor %}</ol>
   {% endmacro %}
   {% macro field_value(value) %}
     {%- if value is mapping -%}{{ fields(value) }}
@@ -283,14 +288,21 @@
     </div>
     {% elif document_catalogue %}
     <nav class="document-views" aria-label="Document views">
-      <a class="icon-label" href="{{ href('documents/index.html') }}"{% if document_catalogue.mode == "list" %} aria-current="page"{% endif %}>{{ icon("list-checks") }}<span>List</span></a>
-      <a class="icon-label" href="{{ href('documents/tree.html') }}"{% if document_catalogue.mode == "tree" %} aria-current="page"{% endif %}>{{ icon("list-tree") }}<span>Tree</span></a>
+      <a class="icon-label" href="{{ href('documents/index.html') }}" data-document-mode="list"{% if document_catalogue.mode == "list" %} aria-current="page"{% endif %}>{{ icon("list-checks") }}<span>List</span></a>
+      <a class="icon-label" href="{{ href('documents/tree.html') }}" data-document-mode="tree"{% if document_catalogue.mode == "tree" %} aria-current="page"{% endif %}>{{ icon("list-tree") }}<span>Tree</span></a>
     </nav>
-    {% if document_catalogue.rows %}
+    {% if document_catalogue.groups %}
     {% if document_catalogue.mode == "list" %}
-    <ol class="records document-list">{% for row in document_catalogue.rows %}
-      <li><h3><a class="icon-label" href="{{ href(row.route) }}">{{ icon("file-text") }}<span>{{ row.title }}</span></a></h3><p>{{ row.source }} · <code>{{ row.path }}</code></p></li>
-    {% endfor %}</ol>
+    {% for source, rows in document_catalogue.groups.items() %}
+      {% if federation %}
+      <section class="document-source" aria-labelledby="document-source-{{ source }}">
+        <h2 id="document-source-{{ source }}">{{ source }}</h2>
+        {{ document_list(rows, "h3") }}
+      </section>
+      {% else %}
+      {{ document_list(rows, "h2") }}
+      {% endif %}
+    {% endfor %}
     {% else %}
     <div class="document-tree">{% for node in document_catalogue.tree %}{{ document_tree(node, 0) }}{% endfor %}</div>
     {% endif %}

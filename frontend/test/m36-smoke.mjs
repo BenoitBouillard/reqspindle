@@ -113,6 +113,19 @@ async function flip(page, which) {
 }
 const nav = page => page.evaluate(() => [document.documentElement.dataset.nav ?? null, window.__navAtBody,
   document.querySelector(".nav-toggle")?.getAttribute("aria-pressed")]);
+const documentsEntry = page => page.locator(".desktop-sidebar").getByRole("link", {name: "Documents", exact: true});
+const view = (page, name) => page.getByRole("navigation", {name: "Document views"}).getByRole("link", {name});
+const documentsURL = (base, mode) => base + "documents/" + (mode === "Tree" ? "tree.html" : "index.html");
+const documentsTarget = page => documentsEntry(page).evaluate(link => link.href);
+
+async function selectDocuments(page, base, mode) {
+  const link = view(page, mode);
+  await link.focus();
+  assert(await link.evaluate(node => node.matches(":focus-visible")));
+  await page.keyboard.press("Enter");
+  await page.waitForURL(documentsURL(base, mode));
+  assert.equal(await view(page, mode).getAttribute("aria-current"), "page");
+}
 
 let context = await launch();
 await instrument(context);
@@ -123,6 +136,7 @@ try {
   await page.goto(A + "index.html");
   assert.deepEqual(await nav(page), [null, null, "false"]);
   assert.deepEqual((await browserState(page)).local, []);
+  assert.equal(await documentsTarget(page), documentsURL(A, "List"));
   const defaults = {
     all: await catalogue(page, A + "catalogue/index.html"),
     requirement: await catalogue(page, A + "catalogue/requirement/index.html"),
@@ -131,7 +145,7 @@ try {
   defaults.diagnostics = await headers(page);
   for (const set of Object.values(defaults)) assert(set.length >= 2);
   assert.deepEqual(defaults.all.slice(0, 2), ["ID", "Title"]);
-  checks.push("333: defaults with empty storage (expanded navigation, default columns)");
+  checks.push("333: defaults with empty storage (expanded navigation, default columns, Documents List)");
 
   // ---------- RSP-TST-333: change and restore ----------
   await page.locator(".nav-toggle").focus();
@@ -152,6 +166,9 @@ try {
   assert.notDeepEqual(chosen.all, defaults.all);
   assert.notDeepEqual(chosen.requirement, defaults.requirement);
   assert.notDeepEqual(chosen.diagnostics, defaults.diagnostics);
+  await documentsEntry(page).click();
+  await page.waitForURL(documentsURL(A, "List"));
+  await selectDocuments(page, A, "Tree");
   async function restored(where) {
     await page.goto(A + "graph/index.html");
     assert.deepEqual(await nav(page), ["compact", "compact", "true"], where);
@@ -164,6 +181,10 @@ try {
     // A catalogue without a stored selection keeps its own defaults.
     const risks = await catalogue(page, A + "catalogue/risk/index.html");
     assert.equal(risks[0], "ID");
+    await documentsEntry(page).click();
+    await page.waitForURL(documentsURL(A, "Tree"));
+    await page.reload();
+    assert.equal(await view(page, "Tree").getAttribute("aria-current"), "page", where);
   }
   await restored("navigation and reload");
   await context.close();
@@ -181,15 +202,43 @@ try {
   assert.notEqual(await page.evaluate(() => document.documentElement.dataset.generation), firstGeneration);
   checks.push("333: preferences survive regeneration of the same hosted portal (different generation)");
 
+  // Direct links and history preserve the URL even when it differs from shared navigation.
+  await page.goto(documentsURL(A, "List"));
+  assert.equal(await view(page, "List").getAttribute("aria-current"), "page");
+  assert.equal(await documentsTarget(page), documentsURL(A, "Tree"));
+  await page.goBack({waitUntil: "commit", timeout: 10000});
+  assert.equal(page.url(), documentsURL(A, "Tree"));
+  await page.goForward({waitUntil: "commit", timeout: 10000});
+  await page.waitForFunction(() => document.readyState === "complete");
+  assert.equal(page.url(), documentsURL(A, "List"));
+  assert.equal(await documentsTarget(page), documentsURL(A, "Tree"));
+  await page.goto(documentsURL(A, "Tree"));
+  await selectDocuments(page, A, "List");
+  await page.goto(documentsURL(A, "Tree"));
+  assert.equal(await view(page, "Tree").getAttribute("aria-current"), "page");
+  await page.goBack({waitUntil: "commit", timeout: 10000});
+  assert.equal(page.url(), documentsURL(A, "List"));
+  await page.goForward({waitUntil: "commit", timeout: 10000});
+  await page.waitForFunction(() => document.readyState === "complete");
+  assert.equal(page.url(), documentsURL(A, "Tree"));
+  assert.equal(await documentsTarget(page), documentsURL(A, "List"));
+  await page.goto(documentsURL(A, "List"));
+  await selectDocuments(page, A, "Tree");
+  checks.push("333: Documents mode survives navigation, reload, browser restart and regeneration; direct URLs and history do not write it");
+
   // ---------- RSP-TST-333: independent portals on one origin ----------
   for (const other of [B, ROOT]) {
     await page.goto(other + "index.html");
     assert.deepEqual(await nav(page), [null, null, "false"], other);
+    assert.equal(await documentsTarget(page), documentsURL(other, "List"));
+    await page.goto(documentsURL(other, "Tree"));
+    await selectDocuments(page, other, "List");
     const own = await catalogue(page, other + "catalogue/index.html");
     const changed = await flip(page, "check");
     assert.notDeepEqual(changed, own);
     assert.deepEqual(await catalogue(page, A + "catalogue/index.html"), chosen.all);
     assert.deepEqual(await nav(page), ["compact", "compact", "true"]);
+    assert.equal(await documentsTarget(page), documentsURL(A, "Tree"));
     assert.deepEqual(await catalogue(page, other + "catalogue/index.html"), changed);
     assert.deepEqual(await nav(page), [null, null, "false"]);
   }
@@ -199,10 +248,11 @@ try {
   const keys = async () => (await browserState(page)).local.map(([key]) => key).filter(key => key.includes("|/a/portal/|"));
   await catalogue(page, A + "catalogue/requirement/index.html");
   await page.locator("#interactive").getByRole("searchbox", {name: "Search", exact: true}).fill("token");
-  await page.locator("#interactive").getByRole("listbox", {name: "Status"}).selectOption("draft").catch(async () => {
+  const statusFilter = page.locator("#interactive").getByRole("listbox", {name: "Status"});
+  if (!(await statusFilter.isVisible())) {
     await page.locator("#interactive summary", {hasText: "Filters"}).click();
-    await page.locator("#interactive").getByRole("listbox", {name: "Status"}).selectOption("draft");
-  });
+  }
+  await statusFilter.selectOption("draft");
   assert.match(page.url(), /q=token/u);
   await page.getByRole("button", {name: "Reset"}).click();
   assert.deepEqual(await headers(page), defaults.requirement);
@@ -224,6 +274,7 @@ try {
   await page.evaluate(() => {
     const prefix = "reqspindle.v1|/a/portal/|";
     localStorage.setItem(prefix + "navigation", "sideways");
+    localStorage.setItem(prefix + "documents", "grid");
     localStorage.setItem(prefix + "columns:catalogue:all", "not json");
     localStorage.setItem(prefix + "columns:catalogue:requirement", JSON.stringify(["obsolete_column", 7]));
     localStorage.setItem(prefix + "columns:catalogue:risk", JSON.stringify({id: true}));
@@ -233,6 +284,7 @@ try {
   });
   await page.goto(A + "index.html");
   assert.deepEqual(await nav(page), [null, null, "false"]);
+  assert.equal(await documentsTarget(page), documentsURL(A, "List"));
   assert.deepEqual(await catalogue(page, A + "catalogue/index.html"), defaults.all);
   assert.deepEqual(await catalogue(page, A + "catalogue/requirement/index.html"), defaults.requirement);
   assert.deepEqual((await catalogue(page, A + "catalogue/risk/index.html")).slice(0, 2), ["ID", "Title"]);
@@ -264,6 +316,8 @@ try {
     assert.deepEqual(shown, defaults.all, name);
     assert.notDeepEqual(await flip(probe, "check"), shown, name);
     await probe.goto(A + "documents/index.html");
+    await selectDocuments(probe, A, "Tree");
+    await selectDocuments(probe, A, "List");
     assert.deepEqual(failures, [], name);
     await isolated.browser().close();
   }
@@ -468,12 +522,15 @@ try {
   // ---------- G3 F-01: a page restored from the back/forward cache applies current preferences ----------
   {
     const search = target => target.locator("#interactive").getByRole("searchbox", {name: "Search", exact: true});
+    await page.goto(documentsURL(A, "List"));
+    await selectDocuments(page, A, "Tree");
     await page.goto(A + "diagnostics/index.html");
     await headers(page);
     await page.evaluate(() => { window.__bfToken = "diagnostics"; });
     await catalogue(page, A + "catalogue/index.html?q=token");
     await page.evaluate(() => { window.__bfToken = "catalogue"; });
     assert.equal(await search(page).inputValue(), "token");
+    assert.equal(await documentsTarget(page), documentsURL(A, "Tree"));
     const navBefore = (await nav(page))[0];
     await page.goto(A + "search/index.html");
     // Change every preference from another tab while both pages wait in the cache.
@@ -487,11 +544,14 @@ try {
     await headers(other);
     await (await columns(other)).first().click();
     const expectedDiagnostics = await headers(other);
+    await other.goto(documentsURL(A, "Tree"));
+    await selectDocuments(other, A, "List");
     await other.close();
     await page.goBack({waitUntil: "commit"});
     await page.waitForFunction(() => document.readyState === "complete");
     assert.equal(await page.evaluate(() => window.__bfToken), "catalogue", "catalogue restored from the back/forward cache");
     assert.deepEqual(await headers(page), expectedAll);
+    assert.equal(await documentsTarget(page), documentsURL(A, "List"));
     assert.equal((await nav(page))[0], navAfter);
     assert.match(page.url(), /[?&]q=token/u);
     assert.equal(await search(page).inputValue(), "token");
@@ -499,10 +559,11 @@ try {
     await page.waitForFunction(() => document.readyState === "complete");
     assert.equal(await page.evaluate(() => window.__bfToken), "diagnostics", "diagnostics restored from the back/forward cache");
     assert.deepEqual(await headers(page), expectedDiagnostics);
+    assert.equal(await documentsTarget(page), documentsURL(A, "List"));
     assert.equal((await nav(page))[0], navAfter);
     assert.equal(await page.locator(".nav-toggle").getAttribute("aria-pressed"), String(navAfter === "compact"));
   }
-  checks.push("F-01: actual Chrome back/forward cache restoration applies the current navigation mode and catalogue and Diagnostics columns, keeping the URL query and search field");
+  checks.push("F-01, 333: actual Chrome back/forward cache restoration applies current navigation, Documents mode and column preferences, keeping the URL query and search field");
 
   // ---------- G3 F-02: long identifiers outside tables and wide title images ----------
   {

@@ -1,7 +1,7 @@
 /**
  * Local presentation preferences (RSP-REQ-355).
  *
- * Only the navigation mode and the optional columns of each table are stored, in browser-local
+ * Only the navigation and Documents modes and the optional columns of each table are stored in browser-local
  * storage, under keys scoped to the hosted portal location so that portals under different paths
  * of one origin stay independent and a regenerated portal at the same location keeps them.
  * Storage failures fall back to memory for the current page; invalid values are ignored.
@@ -65,6 +65,16 @@ export function navigationMode(): NavigationMode {
 /** Expanded is the default, so it is stored as the absence of a value. */
 export function setNavigationMode(mode: NavigationMode): void {
   write("navigation", mode === "compact" ? "compact" : null);
+}
+
+export type DocumentsMode = "list" | "tree";
+
+export function documentsMode(): DocumentsMode {
+  return read("documents") === "tree" ? "tree" : "list";
+}
+
+export function setDocumentsMode(mode: DocumentsMode): void {
+  write("documents", mode);
 }
 
 /** The stored optional columns of a table, restricted to its current optional columns, or null. */

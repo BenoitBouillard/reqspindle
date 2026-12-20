@@ -250,6 +250,10 @@ def test_327_329_330_portal(project, tmp_path):
         for key in ("process", "guide", "scope", "item-only"):
             assert listed.count(Path(route[key]).name) == 1, (name, key)
         assert Path(route["unselected"]).name not in listed
+    listed = (out / "documents/index.html").read_text()
+    assert 'class="document-source"' not in listed
+    assert re.findall(r'<li><h2><a class="icon-label" href="([^"]+)"', listed) == [
+        Path(route[name]).name for name in ("process", "guide", "scope", "item-only")]
 
     process = (out / route["process"]).read_text()
     assert '<span class="project-document">Project document</span>' in process
@@ -372,14 +376,19 @@ def source(tmp_path, project_factory, key, config_version, documents=None, item_
 def test_325_327_331_federation(project_factory, tmp_path):
     source(tmp_path, project_factory, "first", "0.5", documents=["docs/guide.md", "docs/absent.md"])
     source(tmp_path, project_factory, "second", "0.4", item_documents=["../docs/guide.md"])
-    source(tmp_path, project_factory, "third", "0.5", documents=["docs/shared.md", "docs/guide.md"],
-           item_documents=["../docs/guide.md"])
+    third_root = source(tmp_path, project_factory, "third", "0.5", documents=["docs/shared.md", "docs/guide.md"],
+                        item_documents=["../docs/z/item.md", "../docs/guide.md", "../docs/a/item.md"])
+    for folder in ("z", "a"):
+        (third_root / "docs" / folder).mkdir()
+        (third_root / "docs" / folder / "item.md").write_text("# A matching title\n")
+    commit(third_root)
     integration = tmp_path / "integration"
     integration.mkdir()
-    sources = {"first": "../first", "second": "../second", "third": "../third"}
+    sources = {"third": "../third", "first": "../first", "second": "../second"}
     for version in ("0.4", "0.5"):
         (integration / "reqspindle.yaml").write_text(yaml.safe_dump({
-            "config_version": version, "context": "federated-project", "project": "Federated", "sources": sources}))
+            "config_version": version, "context": "federated-project", "project": "Federated", "sources": sources},
+            sort_keys=False))
         report = run("validate", integration)
         assert report["report_version"] == "0.8", version
         assert document_warnings(report) == [("DOCUMENT_REFERENCE_INVALID", "docs/absent.md", "missing")]
@@ -390,11 +399,18 @@ def test_325_327_331_federation(project_factory, tmp_path):
     out = tmp_path / "portal"
     manifest = json.loads((out / "manifest.json").read_text())
     proof = json.loads((out / "generation.json").read_text())
-    assert (manifest["manifest_version"], proof["domain"]) == ("0.4", "reqspindle-generation-v7")
+    assert (manifest["manifest_version"], proof["domain"]) == ("0.4", "reqspindle-generation-v9")
     assert json.loads((out / "portal.json").read_text())["schema_version"] == "0.7"
     assert [(row["source"], row["path"], row["provenance"]) for row in manifest["documents"]] == [
         ("first", "docs/guide.md", "committed_match"), ("second", "docs/guide.md", "committed_match"),
-        ("third", "docs/guide.md", "committed_match"), ("third", "docs/shared.md", "committed_match")]
+        ("third", "docs/a/item.md", "committed_match"), ("third", "docs/guide.md", "committed_match"),
+        ("third", "docs/shared.md", "committed_match"), ("third", "docs/z/item.md", "committed_match")]
+    assert proof["input"]["documents"]["source_order"] == ["third", "first", "second"]
+    listed = (out / "documents/index.html").read_text()
+    assert re.findall(r'<h2 id="document-source-([a-z]+)">', listed) == ["third", "first", "second"]
+    third_list = listed.split('id="document-source-third">', 1)[1].split("</section>", 1)[0]
+    assert re.findall(r"<code>(docs/[^<]+)</code>", third_list) == [
+        "docs/shared.md", "docs/guide.md", "docs/a/item.md", "docs/z/item.md"]
     assert proof["input"]["documents"]["project"] == [
         {"source": "first", "references": ["docs/guide.md", "docs/absent.md"]},
         {"source": "third", "references": ["docs/shared.md", "docs/guide.md"]}]
@@ -419,7 +435,7 @@ def test_325_327_331_federation(project_factory, tmp_path):
            resources=["images/ok.png"])
     (integration / "reqspindle.yaml").write_text(yaml.safe_dump({
         "config_version": "0.5", "context": "federated-project", "project": "Federated",
-        "sources": dict(sources, heading="../heading")}))
+        "sources": dict(sources, heading="../heading")}, sort_keys=False))
     report = run("validate", integration)
     assert ("heading", "complete") in [(row["key"], row["outcome"]) for row in report["sources"]]
     assert not [row for row in report["graph"]["artifacts"] if row["location"]["source"] == "heading"]
@@ -468,6 +484,60 @@ def test_325_327_331_federation(project_factory, tmp_path):
     forbidden = yaml.safe_load((integration / "reqspindle.yaml").read_text())
     (integration / "reqspindle.yaml").write_text(yaml.safe_dump(dict(forbidden, documents=["docs/guide.md"])))
     assert codes(run("validate", integration, code=1)) == ["CONFIG_INVALID"]
+
+
+# RSP-TST-284 / RSP-TST-286: effective catalogue order is bound separately from engineering facts.
+@pytest.mark.parametrize(("project_documents", "domain"), [(None, 8), (["docs/guide.md"], 9)])
+def test_284_federated_catalogue_order(project_factory, tmp_path, project_documents, domain):
+    from reqspindle.portal.identity import validate_proof
+
+    source(tmp_path, project_factory, "first", "0.5", documents=project_documents,
+           item_documents=["../docs/guide.md"])
+    source(tmp_path, project_factory, "second", "0.4", item_documents=["../docs/guide.md"])
+    source(tmp_path, project_factory, "third", "0.4")
+    integration = tmp_path / "integration"
+    integration.mkdir()
+    out = tmp_path / "portal"
+
+    def generate(order):
+        config = {"config_version": "0.5", "context": "federated-project", "project": "Federated",
+                  "sources": {key: f"../{key}" for key in order}}
+        (integration / "reqspindle.yaml").write_text(yaml.safe_dump(config, sort_keys=False))
+        built = run("build", integration, "--output-dir", str(out), "--require-publishable")
+        proof = json.loads((out / "generation.json").read_text())
+        assert proof["domain"] == f"reqspindle-generation-v{domain}"
+        return built, proof
+
+    before, original = generate(("second", "third", "first"))
+    assert original["input"]["documents"]["source_order"] == ["second", "first"]
+    before_tree = tree(out)
+    report = run("validate", integration)
+    matrices = {kind: run("traceability", integration, "--matrix", kind)
+                for kind in ("requirement-to-test", "source-verification")}
+    irrelevant, equivalent = generate(("second", "first", "third"))
+    assert irrelevant["federation_config_sha256"] != before["federation_config_sha256"]
+    assert irrelevant["generation"] == before["generation"]
+    assert equivalent == original and tree(out) == before_tree
+
+    after, reordered = generate(("first", "second", "third"))
+    assert after["generation"]["content_fingerprint"] != before["generation"]["content_fingerprint"]
+    assert json.loads((out / "manifest.json").read_text())["generation_id"] != json.loads(
+        before_tree["manifest.json"])["generation_id"]
+    assert original["input"]["documents"].pop("source_order") == ["second", "first"]
+    assert reordered["input"]["documents"].pop("source_order") == ["first", "second"]
+    assert reordered == original
+    assert run("validate", integration) == report
+    for kind, expected in matrices.items():
+        assert run("traceability", integration, "--matrix", kind) == expected
+
+    listed = (out / "documents/index.html").read_text()
+    assert re.findall(r'<h2 id="document-source-([a-z]+)">', listed) == ["first", "second"]
+    listed_tree = (out / "documents/tree.html").read_text().split('<div class="document-tree">', 1)[1]
+    assert listed_tree.index("<span>first</span>") < listed_tree.index("<span>second</span>")
+    assert "<span>third</span>" not in listed_tree
+    reordered["input"]["documents"]["source_order"] = ["first", "third"]
+    with pytest.raises(ValueError, match="document-bearing sources"):
+        validate_proof(reordered)
 
 
 # RSP-TST-332 (automated part): the installed guide's project-document example works without an item.

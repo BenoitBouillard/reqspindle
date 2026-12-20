@@ -5,7 +5,8 @@ from hashlib import sha256
 from ..report import render_json
 from ..schema import portal_schema, validator
 from .identity import (DOCUMENT_DOMAIN, FEDERATED_DOCUMENT_DOMAIN, FEDERATED_PROJECT_DOMAIN, FEDERATION_DOMAIN,
-                       GENERATION_DOMAIN, PROJECT_DOCUMENT_DOMAIN)
+                       GENERATION_DOMAIN, ORDERED_FEDERATED_DOCUMENT_DOMAIN, ORDERED_FEDERATED_PROJECT_DOMAIN,
+                       PROJECT_DOCUMENT_DOMAIN)
 from .trace_data import write_trace
 
 SHARD_TARGET = 256 * 1024
@@ -18,7 +19,8 @@ SCHEMAS = {revision: validator(portal_schema(f"portal-data-{revision}"))
 SCHEMA = SCHEMAS["0.2"]
 REVISIONS = {GENERATION_DOMAIN: "0.2", FEDERATION_DOMAIN: "0.3",
              DOCUMENT_DOMAIN: "0.4", FEDERATED_DOCUMENT_DOMAIN: "0.5",
-             PROJECT_DOCUMENT_DOMAIN: "0.6", FEDERATED_PROJECT_DOMAIN: "0.7"}
+             PROJECT_DOCUMENT_DOMAIN: "0.6", FEDERATED_PROJECT_DOMAIN: "0.7",
+             ORDERED_FEDERATED_DOCUMENT_DOMAIN: "0.5", ORDERED_FEDERATED_PROJECT_DOMAIN: "0.7"}
 
 
 def document_key(row):

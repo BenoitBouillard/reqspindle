@@ -9,7 +9,7 @@ from ..filesystem import FILE_LIMIT, read_input
 from ..schema import VERSIONED_SCHEMAS, validator
 from .canonical import json_value, read_json
 from .identity import (FEDERATED_DOCUMENT_DOMAIN, FEDERATED_PROJECT_DOMAIN, FEDERATION_DOMAIN, GENERATION_FILE,
-                       validate_proof)
+                       ORDERED_FEDERATED_DOCUMENT_DOMAIN, ORDERED_FEDERATED_PROJECT_DOMAIN, validate_proof)
 from .inventory import MANIFEST, MAX_TREE_BYTES, InventoryEntry
 from .stage_verification import verify_staged_inventory
 
@@ -54,8 +54,11 @@ def verify_federated_publication(stage, configuration_root, build, acceptance, a
     manifest_raw = read_input(stage, MANIFEST, MAX_TREE_BYTES, file_limit=MAX_TREE_BYTES)
     proof, manifest = (json_value(read_json(raw)) for raw in (proof_raw, manifest_raw))
     validate_proof(proof)
-    if proof["domain"] != {"0.3": FEDERATION_DOMAIN, "0.5": FEDERATED_DOCUMENT_DOMAIN,
-                          "0.7": FEDERATED_PROJECT_DOMAIN}[build["build_version"]]:
+    if proof["domain"] not in {
+        "0.3": (FEDERATION_DOMAIN,),
+        "0.5": (FEDERATED_DOCUMENT_DOMAIN, ORDERED_FEDERATED_DOCUMENT_DOMAIN),
+        "0.7": (FEDERATED_PROJECT_DOMAIN, ORDERED_FEDERATED_PROJECT_DOMAIN),
+    }[build["build_version"]]:
         raise ValueError("Official federation publication requires a federated proof")
     semantic = proof["input"]
     facts = semantic["facts"]

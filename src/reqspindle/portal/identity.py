@@ -17,6 +17,9 @@ DOCUMENT_DOMAIN = "reqspindle-generation-v4"
 FEDERATED_DOCUMENT_DOMAIN = "reqspindle-generation-v5"
 PROJECT_DOCUMENT_DOMAIN = "reqspindle-generation-v6"
 FEDERATED_PROJECT_DOMAIN = "reqspindle-generation-v7"
+ORDERED_FEDERATED_DOCUMENT_DOMAIN = "reqspindle-generation-v8"
+ORDERED_FEDERATED_PROJECT_DOMAIN = "reqspindle-generation-v9"
+ORDERED_DOMAINS = {8: ORDERED_FEDERATED_DOCUMENT_DOMAIN, 9: ORDERED_FEDERATED_PROJECT_DOMAIN}
 PROOF_SCHEMAS = {
     HISTORICAL_DOMAIN: validator(portal_schema("identities-1")),
     GENERATION_DOMAIN: validator(portal_schema("identities-2")),
@@ -25,6 +28,8 @@ PROOF_SCHEMAS = {
     FEDERATED_DOCUMENT_DOMAIN: validator(portal_schema("identities-5")),
     PROJECT_DOCUMENT_DOMAIN: validator(portal_schema("identities-6")),
     FEDERATED_PROJECT_DOMAIN: validator(portal_schema("identities-7")),
+    ORDERED_FEDERATED_DOCUMENT_DOMAIN: validator(portal_schema("identities-8")),
+    ORDERED_FEDERATED_PROJECT_DOMAIN: validator(portal_schema("identities-9")),
 }
 # Proof domain by (document tier, federated): no documents, artifact tier (M3.4), project tier (M3.5).
 DOMAINS = ((GENERATION_DOMAIN, FEDERATION_DOMAIN), (DOCUMENT_DOMAIN, FEDERATED_DOCUMENT_DOMAIN),
@@ -36,6 +41,18 @@ def validate_proof(proof):
     if not isinstance(domain, str) or domain not in PROOF_SCHEMAS:
         raise ValueError("Unsupported generation proof domain")
     PROOF_SCHEMAS[domain].validate(proof)
+    if domain in ORDERED_DOMAINS.values():
+        semantic = proof["input"]
+        if semantic["facts"]["federation"]["context"] != "federated-project":
+            raise ValueError("Document source order requires a federated project")
+        validate_document_source_order(semantic["documents"])
+
+
+def validate_document_source_order(documents):
+    order = documents["source_order"]
+    sources = {row["source"] for row in documents["files"]}
+    if len(order) < 2 or len(order) != len(sources) or set(order) != sources:
+        raise ValueError("Document source order differs from document-bearing sources")
 
 MANIFEST_SCHEMAS = {
     (False, False): ("0.1", validator(portal_schema("portal-manifest-0.1"))),
@@ -57,6 +74,8 @@ def proof_documents(documents):
              "references": documents["references"]}
     if "project" in documents:
         bound["project"] = documents["project"]
+    if "source_order" in documents:
+        bound["source_order"] = documents["source_order"]
     return bound
 
 
@@ -110,7 +129,8 @@ def generation_proof(normalized, *, generator_version, assets=(), templates=()):
     if len(resource_keys) != len(set(resource_keys)):
         raise ValueError("Duplicate logical portal resource")
     proof = {
-        "domain": DOMAINS[document_tier(documents)][bool(federation)],
+        "domain": ORDERED_DOMAINS.get(source["input_version"],
+                                      DOMAINS[document_tier(documents)][bool(federation)]),
         "input": {
             **{name: source[name] for name in (
                 "mode", "graph", "catalogue", "settings", "waivers", "results",

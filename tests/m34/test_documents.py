@@ -410,8 +410,8 @@ def test_325_331_federated_sources(project_factory, tmp_path):
         commit(root)
     (integration / "reqspindle.yaml").write_text(yaml.safe_dump({
         "config_version": "0.4", "context": "federated-project", "project": "Federated documents",
-        "sources": {"first": "../first", "second": "../second"},
-    }))
+        "sources": {"second": "../second", "first": "../first"},
+    }, sort_keys=False))
     report = run("validate", integration)
     assert report["report_version"] == "0.6"
     assert document_warnings(report) == [
@@ -423,7 +423,19 @@ def test_325_331_federated_sources(project_factory, tmp_path):
     assert [(row["source"], row["path"], row["provenance"]) for row in manifest["documents"]] == [
         ("first", "docs/guide.md", "committed_match"), ("second", "docs/guide.md", "committed_match")]
     proof = json.loads((tmp_path / "portal/generation.json").read_text())
-    assert proof["domain"] == "reqspindle-generation-v5"
+    assert proof["domain"] == "reqspindle-generation-v8"
+    assert proof["input"]["documents"]["source_order"] == ["second", "first"]
+    out = tmp_path / "portal"
+    listed = (out / "documents/index.html").read_text()
+    assert re.findall(r'<h2 id="document-source-[a-z]+">([a-z]+)</h2>', listed) == ["second", "first"]
+    listed_tree = (out / "documents/tree.html").read_text().split('<div class="document-tree">', 1)[1]
+    assert listed_tree.index("<span>second</span>") < listed_tree.index("<span>first</span>")
+    local_out = tmp_path / "local"
+    local_build = run("build", tmp_path / "first", "--output-dir", str(local_out))
+    assert (local_build["build_version"], local_build["generation"]["status"]) == ("0.5", "verified")
+    local_proof = json.loads((local_out / "generation.json").read_text())
+    assert local_proof["domain"] == "reqspindle-generation-v5"
+    assert "source_order" not in local_proof["input"]["documents"]
     assert len({route_for_document("first", "docs/guide.md"), route_for_document("second", "docs/guide.md")}) == 2
     local = run("validate", tmp_path / "first")
     assert local["report_version"] == "0.6"

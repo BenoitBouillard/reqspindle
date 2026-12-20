@@ -831,6 +831,14 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 /* Engineering documents (M3.4) */
 .document-views { display: flex; gap: 1rem; margin-block: .5rem 1rem; }
 .document-views a[aria-current="page"] { font-weight: 650; text-decoration: none; }
+.document-source {
+  margin-block: 1rem;
+  padding: .75rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+}
+.document-source > h2 { margin: 0; overflow-wrap: anywhere; }
+.document-list { overflow-wrap: anywhere; }
 .document-tree ul { list-style: none; padding-inline-start: 1.25rem; }
 .document-tree summary { cursor: pointer; }
 .document-contents ol { list-style: none; margin: 0; padding-inline-start: 1rem; }

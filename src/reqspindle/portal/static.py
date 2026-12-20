@@ -244,21 +244,23 @@ def _catalogue_columns(specification, kind):
     ]
 
 
-def _document_tree(rows):
-    """Group catalogue rows by source, then directory, for native disclosure widgets."""
-    sources = {}
-    for row in rows:
-        node = sources.setdefault(row["source"], {"name": row["source"], "dirs": {}, "files": []})
-        *parents, _ = row["path"].split("/")
-        for name in parents:
-            node = node["dirs"].setdefault(name, {"name": name, "dirs": {}, "files": []})
-        node["files"].append(row)
-
+def _document_tree(groups):
+    """Keep the supplied source order and sort directories and files within each source."""
     def freeze(node):
         return {"name": node["name"], "dirs": [freeze(node["dirs"][key]) for key in sorted(node["dirs"])],
                 "files": sorted(node["files"], key=lambda row: row["path"])}
 
-    return [freeze(sources[key]) for key in sorted(sources)]
+    sources = []
+    for source, rows in groups.items():
+        root = {"name": source, "dirs": {}, "files": []}
+        for row in rows:
+            node = root
+            *parents, _ = row["path"].split("/")
+            for name in parents:
+                node = node["dirs"].setdefault(name, {"name": name, "dirs": {}, "files": []})
+            node["files"].append(row)
+        sources.append(freeze(root))
+    return sources
 
 
 def _outline_levels(items):
@@ -388,7 +390,8 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version, media
     document_titles = {key: title_of(row["text"], row["path"]) for key, row in document_files.items()}
     # Project documents (M3.5): configuration declarations bound in the input, grouped by source.
     project_rows = [row for row in bound["references"] if "origin" in row]
-    project_identities = {(row["source"], row["path"]) for row in project_rows if row["state"] == "resolved"}
+    project_identities = dict.fromkeys((row["source"], row["path"]) for row in project_rows
+                                      if row["state"] == "resolved")
     project_groups = []
     for declaration in bound.get("project", ()):
         if not declaration["references"]:
@@ -570,18 +573,21 @@ def render_status_pages(normalized, sink: StageSink, *, generator_version, media
         except ValueError:
             return None
 
-    catalogue_rows = sorted(
-        ({"title": document_titles[key], "source": key[0], "path": key[1], "route": document_routes[key]}
-         for key in document_files),
-        key=lambda row: (row["title"], row["source"], row["path"]),
-    )
+    source_order = bound.get("source_order", sorted({source for source, _ in document_files}))
+    catalogue_groups = {source: [] for source in source_order}
+    project_rank = {key: index for index, key in enumerate(project_identities)}
+    for key in sorted(document_files, key=lambda key: (
+            project_rank.get(key, len(project_rank)), document_titles[key], key[1])):
+        source, path = key
+        catalogue_groups[source].append(
+            {"title": document_titles[key], "source": source, "path": path, "route": document_routes[key]})
     empty_documents = ("Engineering documents are unavailable." if graph is None
                        else "No documents are selected.")
     for mode, path, title in (("list", "documents/index.html", "Documents"),
                               ("tree", "documents/tree.html", "Documents tree")):
-        page(path, title, unavailable=None if catalogue_rows else empty_documents,
-             document_catalogue={"mode": mode, "rows": catalogue_rows,
-                                 "tree": _document_tree(catalogue_rows) if mode == "tree" else ()})
+        page(path, title, unavailable=None if catalogue_groups else empty_documents,
+             document_catalogue={"mode": mode, "groups": catalogue_groups,
+                                 "tree": _document_tree(catalogue_groups) if mode == "tree" else ()})
     page("search/index.html", "Search", unavailable=(
         "Search is unavailable because the engineering graph is unavailable." if graph is None else None))
 
