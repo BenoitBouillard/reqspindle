@@ -1,0 +1,285 @@
+<!doctype html>
+<html data-mermaid-asset="../assets/8476dc9f0035541d72cd9847c95d1a680c0314ca156087c86ed5390588319f68.js" data-portal-root="../index.html" lang="en" data-tool-version="0.5.8" data-theme="system" data-generation="9fc7e2eb5ede1a482b2a4e09d259c99f941b55dc7132f03f481256065a0340df" data-bootstrap="../portal.json" data-bootstrap-sha256="29e41342288d36ccccaa1d1f57b985a00e80b93ba6cee0605ea3484ff4909e44" data-bootstrap-size="2652" data-icons="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg" data-view="artifact" data-artifact-id="RSP-TST-335" data-artifact-type="" data-page-size="50">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; style-src-elem 'self' 'unsafe-inline'; style-src-attr 'unsafe-inline'; img-src 'self' blob:; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'">
+  <title>Automatic browser refresh of the current portal · ReqSpindle</title>
+  
+  <link rel="stylesheet" href="../assets/f74b2bde9cce61d7fa7d80d21b10db73e91113cdb3bc21ab5544a1542a58683d.css">
+  <script src="../assets/e132c2903deb29677270c2cf4f0cd6e7058423ba07ffc4c7637724ce3801a92e.js"></script>
+  <script type="module" src="../assets/dc390764b6b1d578f12ae4f717a1101bbfc6ebc45a8fdec137e3547905435a05.js"></script>
+</head>
+<body>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="portal-header">
+    <a class="brand" href="../index.html">ReqSpindle</a>
+    <form class="global-search" role="search" aria-label="Project search" method="get" action="../search/index.html">
+      <label class="visually-hidden" for="global-query">Search artifacts and documents</label>
+      <input id="global-query" type="search" name="q" maxlength="4096" placeholder="Search artifacts and documents" autocomplete="off">
+      <button type="submit" class="icon-label"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#search"></use></svg><span>Search</span></button>
+    </form>
+  </header>
+  <div class="portal-layout">
+  <div class="portal-sidebar">
+    <div class="desktop-sidebar">
+      <button type="button" class="nav-toggle icon-label" aria-pressed="false"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#panel-left-close"></use></svg><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#panel-left-open"></use></svg><span>Compact navigation</span></button>
+      
+  <nav class="domain-nav" aria-label="Portal">
+    <h2>Project</h2>
+    <ul>
+      <li><a class="icon-label" href="../index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#layout-dashboard"></use></svg><span>Overview</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#library-big"></use></svg><span>All artifacts</span></a></li>
+    
+      <li><a class="icon-label" href="../documents/index.html" data-documents-list="../documents/index.html" data-documents-tree="../documents/tree.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#file-text"></use></svg><span>Documents</span></a></li>
+    </ul>
+  
+    <h2>Engineering</h2>
+    <ul>
+      <li><a class="icon-label" href="../catalogue/actor/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#users"></use></svg><span>Actors</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/use_case/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#workflow"></use></svg><span>Use cases</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/requirement/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#list-checks"></use></svg><span>Requirements</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/component/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#boxes"></use></svg><span>Components</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/interface/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#plug"></use></svg><span>Interfaces</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/decision/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#git-pull-request"></use></svg><span>Decisions</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/risk/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#triangle-exclamation-point"></use></svg><span>Risks</span></a></li>
+    </ul>
+  
+    <h2>Verification</h2>
+    <ul>
+      <li><a class="icon-label" href="../traceability/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#grid-2x2-check"></use></svg><span>Traceability</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/test_case/index.html" aria-current="location"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#clipboard-check"></use></svg><span>Test cases</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/test_execution/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#flask-conical"></use></svg><span>Test executions</span></a></li>
+    </ul>
+  
+    <h2>Exploration</h2>
+    <ul>
+      <li><a class="icon-label" href="../graph/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#network"></use></svg><span>Relationships</span></a></li>
+    
+      <li><a class="icon-label" href="../decomposition/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#list-tree"></use></svg><span>Decomposition</span></a></li>
+    </ul>
+  
+    <h2>Project management</h2>
+    <ul>
+      <li><a class="icon-label" href="../catalogue/release/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#tag"></use></svg><span>Releases</span></a></li>
+    </ul>
+  
+    <h2>Project health</h2>
+    <ul>
+      <li><a class="icon-label" href="../diagnostics/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#activity"></use></svg><span>Diagnostics</span></a></li>
+    
+      <li><a class="icon-label" href="../rules/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#shield-check"></use></svg><span>Rules &amp; policies</span></a></li>
+    
+      <li><a class="icon-label" href="../waivers/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#shield-off"></use></svg><span>Waivers</span></a></li>
+    </ul>
+  </nav>
+  
+    </div>
+    <details class="mobile-sidebar">
+      <summary><span class="icon-label"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#menu"></use></svg><span>Portal navigation</span></span></summary>
+      
+  <nav class="domain-nav" aria-label="Portal">
+    <h2>Project</h2>
+    <ul>
+      <li><a class="icon-label" href="../index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#layout-dashboard"></use></svg><span>Overview</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#library-big"></use></svg><span>All artifacts</span></a></li>
+    
+      <li><a class="icon-label" href="../documents/index.html" data-documents-list="../documents/index.html" data-documents-tree="../documents/tree.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#file-text"></use></svg><span>Documents</span></a></li>
+    </ul>
+  
+    <h2>Engineering</h2>
+    <ul>
+      <li><a class="icon-label" href="../catalogue/actor/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#users"></use></svg><span>Actors</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/use_case/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#workflow"></use></svg><span>Use cases</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/requirement/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#list-checks"></use></svg><span>Requirements</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/component/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#boxes"></use></svg><span>Components</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/interface/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#plug"></use></svg><span>Interfaces</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/decision/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#git-pull-request"></use></svg><span>Decisions</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/risk/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#triangle-exclamation-point"></use></svg><span>Risks</span></a></li>
+    </ul>
+  
+    <h2>Verification</h2>
+    <ul>
+      <li><a class="icon-label" href="../traceability/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#grid-2x2-check"></use></svg><span>Traceability</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/test_case/index.html" aria-current="location"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#clipboard-check"></use></svg><span>Test cases</span></a></li>
+    
+      <li><a class="icon-label" href="../catalogue/test_execution/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#flask-conical"></use></svg><span>Test executions</span></a></li>
+    </ul>
+  
+    <h2>Exploration</h2>
+    <ul>
+      <li><a class="icon-label" href="../graph/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#network"></use></svg><span>Relationships</span></a></li>
+    
+      <li><a class="icon-label" href="../decomposition/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#list-tree"></use></svg><span>Decomposition</span></a></li>
+    </ul>
+  
+    <h2>Project management</h2>
+    <ul>
+      <li><a class="icon-label" href="../catalogue/release/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#tag"></use></svg><span>Releases</span></a></li>
+    </ul>
+  
+    <h2>Project health</h2>
+    <ul>
+      <li><a class="icon-label" href="../diagnostics/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#activity"></use></svg><span>Diagnostics</span></a></li>
+    
+      <li><a class="icon-label" href="../rules/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#shield-check"></use></svg><span>Rules &amp; policies</span></a></li>
+    
+      <li><a class="icon-label" href="../waivers/index.html"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#shield-off"></use></svg><span>Waivers</span></a></li>
+    </ul>
+  </nav>
+  
+    </details>
+  </div>
+  <main id="main" tabindex="-1">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol>
+      <li><a href="../index.html">Overview</a></li>
+    
+      <li><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#chevron-right"></use></svg><a href="../catalogue/index.html">All artifacts</a></li>
+    
+      <li><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#chevron-right"></use></svg><a href="../catalogue/test_case/index.html">Test cases</a></li>
+    
+      <li><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#chevron-right"></use></svg><span aria-current="page">RSP-TST-335</span></li>
+    </ol></nav>
+    <h1>Automatic browser refresh of the current portal</h1>
+    
+    
+    <p id="overview" class="metadata detail-header"><strong class="artifact-identity">RSP-TST-335</strong>
+      · <span>Test case</span>
+      · <span class="lifecycle-badge lifecycle-approved">approved</span>
+      · <span>Milestone: Absent</span>
+      · <span>Tags: M3.8</span>
+      · <span id="diagnostics">No selected diagnostics</span>
+      </p>
+    <div class="detail-actions" aria-label="Artifact actions">
+      <button type="button" class="icon-label" data-copy="id"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#copy"></use></svg><span>Copy ID</span></button>
+      <button type="button" class="icon-label" data-copy="link"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#copy"></use></svg><span>Copy link</span></button>
+      <a class="icon-label" href="../graph/index.html?root=RSP-TST-335"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#network"></use></svg><span>Explore relationships</span></a>
+      <a class="icon-label" href="../traceability/index.html?id=RSP-TST-335"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#grid-2x2-check"></use></svg><span>View traceability scope</span></a>
+      
+      
+    </div>
+    <p id="copy-status" role="status"></p>
+    <div class="artifact-detail">
+      
+      <section class="detail-section" aria-labelledby="authored">
+        <h2 id="authored">Description</h2>
+        <p class="description">Verify the browser-visible live preview behavior and preserve ordinary static hosting.</p>
+        
+    <dl class="detail-fields">
+    
+      <div><dt>Method</dt><dd>automated</dd></div>
+    
+      <div><dt>Level</dt><dd>acceptance</dd></div>
+    
+      <div><dt>Steps</dt><dd><ol><li>In Chrome open a canonical artifact URL with an applicable fragment or query in the local preview. Edit its content and a related artifact; wait for regeneration without manually refreshing.</li><li>Remove the open artifact and restore it; follow navigation in the current portal. Introduce and fix an operational failure while a page is open.</li><li>Serve a normal build using ordinary offline static HTTP instead of live preview; inspect navigation, stored presentation preferences and network requests.</li></ol></dd></div>
+    
+      <div><dt>Expected</dt><dd><ol><li>Open pages automatically show the new verified generation without manual reload, retain the current URL where present and preserve existing presentation preferences.</li><li>A removed route displays a meaningful unavailable state with navigation to the current portal; operational failure is visibly stale/error and recovery updates the page. No partially generated or contradictory generation is presented as current.</li><li>The ordinary static build remains self-contained, offline-capable and usable without a preview endpoint, extra server runtime or additional outbound requests.</li></ol></dd></div>
+    
+    </dl>
+  
+        
+        
+        <div class="artifact-markdown"></div>
+      </section>
+      
+      
+      <section class="detail-section" aria-labelledby="relationships">
+        <h2 id="relationships">Relationships</h2>
+        
+        
+        
+        <h3 id="relationships-outgoing-verifies" class="icon-label"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#network"></use></svg><span>Verified requirements</span><span class="relationship-count" aria-label="1 relationships">1</span></h3>
+        <ul class="detail-relationships">
+          
+          <li data-source="RSP-TST-335" data-target="RSP-REQ-356" data-relation="verifies"><a class="relationship-row" href="efc21dcc4d94b4da15ac012048914ef0161bb8c2d585a9339b01f69e245a8d14.html" aria-label="RSP-REQ-356 · Live local portal preview · requirement · approved"><span class="artifact-identity">RSP-REQ-356</span><span>Live local portal preview</span><span class="lifecycle-badge lifecycle-approved">approved</span></a></li>
+          
+        </ul>
+        <details class="relationship-technical"><summary>Relationship details</summary><p>Outgoing · <code>verifies</code></p><ul><li>RSP-TST-335 → RSP-REQ-356</li></ul></details>
+        
+      </section>
+      <details class="detail-section detail-technical">
+        <summary class="icon-label disclosure"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#chevron-right"></use></svg><h2>Source and technical details</h2></summary>
+        <h3 id="provenance">Provenance</h3>
+        <p>reqspindle · <code>tests/acceptance/m3-8.yaml</code></p>
+        
+    <dl class="detail-fields">
+    
+      <div><dt>Source</dt><dd>reqspindle</dd></div>
+    
+      <div><dt>Path</dt><dd>tests/acceptance/m3-8.yaml</dd></div>
+    
+      <div><dt>Revision</dt><dd>dbd48b13b3bbb0f6942cbb2464119eefd06ba9ae</dd></div>
+    
+      <div><dt>Workspace</dt><dd>clean</dd></div>
+    
+    </dl>
+  
+        <ul>
+          <li><a href="../provenance/index.html">Project source provenance</a></li>
+          
+        </ul>
+        
+        <h3 id="availability">Field availability</h3>
+        
+    <dl class="detail-fields">
+    
+      <div><dt>Description</dt><dd>Present</dd></div>
+    
+      <div><dt>Milestone</dt><dd>Absent</dd></div>
+    
+      <div><dt>Markdown</dt><dd>Absent</dd></div>
+    
+      <div><dt>Tags</dt><dd>Present</dd></div>
+    
+      <div><dt>Execution outcome</dt><dd>Inapplicable</dd></div>
+    
+      <div><dt>Policy evaluation</dt><dd>Available</dd></div>
+    
+    </dl>
+  
+        <h3 id="normalized">Normalized record</h3>
+        <pre>{&#34;description&#34;:&#34;Verify the browser-visible live preview behavior and preserve ordinary static hosting.&#34;,&#34;expected&#34;:[&#34;Open pages automatically show the new verified generation without manual reload, retain the current URL where present and preserve existing presentation preferences.&#34;,&#34;A removed route displays a meaningful unavailable state with navigation to the current portal; operational failure is visibly stale/error and recovery updates the page. No partially generated or contradictory generation is presented as current.&#34;,&#34;The ordinary static build remains self-contained, offline-capable and usable without a preview endpoint, extra server runtime or additional outbound requests.&#34;],&#34;id&#34;:&#34;RSP-TST-335&#34;,&#34;level&#34;:&#34;acceptance&#34;,&#34;method&#34;:&#34;automated&#34;,&#34;relationships&#34;:[{&#34;target&#34;:&#34;RSP-REQ-356&#34;,&#34;type&#34;:&#34;verifies&#34;}],&#34;status&#34;:&#34;approved&#34;,&#34;steps&#34;:[&#34;In Chrome open a canonical artifact URL with an applicable fragment or query in the local preview. Edit its content and a related artifact; wait for regeneration without manually refreshing.&#34;,&#34;Remove the open artifact and restore it; follow navigation in the current portal. Introduce and fix an operational failure while a page is open.&#34;,&#34;Serve a normal build using ordinary offline static HTTP instead of live preview; inspect navigation, stored presentation preferences and network requests.&#34;],&#34;tags&#34;:[&#34;M3.8&#34;],&#34;title&#34;:&#34;Automatic browser refresh of the current portal&#34;,&#34;type&#34;:&#34;test_case&#34;}
+</pre>
+        <button type="button" class="icon-label" data-copy="record"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="../assets/f487277ffc33bfd708b8b433548ef818d7edddbc63334a5cfdce043e7cab86f1.svg#copy"></use></svg><span>Copy normalized record</span></button>
+      </details>
+    </div>
+    
+    
+    
+    
+    
+    
+    <footer class="portal-footer">
+      
+      <p class="tool-version">ReqSpindle 0.5.8 · <a href="../third-party-notices.txt">Third-party notices</a></p>
+    </footer>
+  </main>
+  </div>
+</body>
+</html>
