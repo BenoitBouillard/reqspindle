@@ -715,11 +715,17 @@ artifacts:
   steps:
   - Prepare the applicable three-repository fixture from docs/verification/m5-acceptance-oracles.md.
   - Relocate equivalent worktrees, permute unordered source map entries, and change a comment in the federation
-    file. Then change an effective option or observed source state.
+    file. Then change an effective option or observed source state. Repeat with available documents in at least
+    two sources; swap their declarations in the integration configuration, then move a source without available
+    documents without disturbing the relative order of document-bearing sources. Compare evaluation, matrices,
+    document membership, generated catalogue order and generation identity.
   expected:
   - Equivalent normalized runs produce equal output. The comment changes the authorization digest only. Changed
-    effective facts alter applicable generation identity. Portable outputs contain no physical roots, discovered
-    remotes or credentials.
+    effective facts alter applicable generation identity. A permutation that changes the relative presentation
+    order of document-bearing sources changes the Documents catalogue and its bound generation identity, without
+    changing source collection, validation, traceability, document membership or document limits. Permutations
+    that do not change effective presentation or other normalized facts preserve generation equality. Portable
+    outputs contain no physical roots, discovered remotes or credentials.
   relationships:
   - type: verifies
     target: RSP-REQ-295

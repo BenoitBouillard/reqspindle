@@ -9,14 +9,14 @@ artifacts:
     level: acceptance
     description: "M3.6 acceptance procedure. Presentation preference persistence."
     steps:
-      - "With empty browser storage, open the portal and record default navigation mode and columns."
-      - "Change the navigation mode and different optional columns in two catalogues and one project health table; navigate, reload and reopen in a new browser session."
-      - "Rebuild the portal at the same location and reload; open a second portal under a different path of the same origin and change its preferences; return to the first."
-      - "Reset one catalogue and the diagnostics table; then seed malformed, unknown-column and obsolete values; then make storage reads and writes fail."
+      - "With empty browser storage, open the portal and record default navigation mode, columns and Documents List mode."
+      - "Change the navigation mode and different optional columns in two catalogues and one project health table; navigate, reload and reopen in a new browser session. Select Tree in Documents, visit another page, return through shared navigation, reload, reopen in a new session and switch back to List. With Tree saved, open the direct List URL, use back/forward (including restoration from the browser back/forward cache), and use shared Documents navigation again. Repeat with List saved and the direct Tree URL."
+      - "Rebuild the portal at the same location and reload; open a second portal under a different path of the same origin and change its preferences including Documents mode; return to the first."
+      - "Reset one catalogue and the diagnostics table; then seed malformed, unknown-column, obsolete and invalid Documents mode values; then make storage reads and writes fail."
       - "After exercising search, filters, sorting, graph and matrix views, inspect local and session storage, cookies, IndexedDB, copied URLs and network requests."
     expected:
       - "Defaults apply when nothing is stored."
-      - "Each preference is restored for its own table only; reset restores defaults and discards the stored selection for that table alone; preferences survive regeneration of the same hosted portal, and portals under different paths of the same origin keep independent preferences."
+      - "Table preferences are restored for their own table only; reset restores defaults and discards the stored selection for that table alone; the shared Documents navigation opens the last explicitly selected List or Tree mode, direct URLs and history display their requested view without overwriting the saved mode, and shared Documents navigation reflects the current saved mode after back/forward-cache restoration. Preferences survive regeneration of the same hosted portal, and portals under different paths of the same origin keep independent preferences."
       - "Invalid values are ignored and pages and controls stay usable without script errors, including when storage is unavailable."
       - "Storage holds only the permitted presentation preferences; no engineering data, identifiers, queries, filters or results; no request carries preferences; URLs and generated output are unaffected."
       - "Stored values cannot hide the ID and title columns or essential diagnostic information."
